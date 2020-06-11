@@ -7,7 +7,10 @@
     <color name="appGreen">#61D486</color>
     <color name="darkGreen">#183F19</color>
     <color name="edittext_background">#F7F9FB</color>
-    <color name="hint">#A9BEC0</color>
+    <color name="hint">#9BB4B6</color>
     <color name="black">#000000</color>
     <color name="forgotPassword">#000100</color>
+    <color name="grey">#7A7B7B</color>
+    <color name="transperent">#00000000</color>
+    <color name="textGrey">#525453</color>
 </resources>
