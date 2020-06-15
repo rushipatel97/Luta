@@ -43,4 +43,186 @@
         android:text="Please select one "
         android:textColor="@color/grey"
         android:textSize="14dp" />
+    
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="2"
+        android:id="@+id/layoutOne"
+        android:layout_margin="25dp"
+        android:layout_below="@id/selectOneText"
+        android:orientation="horizontal">
+        
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/grey_box"
+            android:elevation="5dp"
+            android:id="@+id/furnaceView">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:src="@mipmap/furnaceaudit"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/furnceImageView"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/startYourText"
+                android:text="@string/start_your"
+                android:textColor="@color/black"
+                android:layout_below="@id/furnceImageView"
+                android:textSize="13dp"
+                android:layout_centerHorizontal="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/furnaceText"
+                android:text="Furnace"
+                android:textColor="@color/appGreen"
+                android:layout_marginTop="5dp"
+                android:layout_below="@id/startYourText"
+                android:textSize="15dp"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/grey_box"
+            android:elevation="5dp"
+            android:layout_marginStart="10dp"
+            android:id="@+id/centralAcView">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:src="@mipmap/centralacaudit"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/centralAcImageView"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/startYourTextCentralAc"
+                android:text="@string/start_your"
+                android:textColor="@color/black"
+                android:layout_below="@id/centralAcImageView"
+                android:textSize="13dp"
+                android:layout_centerHorizontal="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/centralAcTextView"
+                android:text="Central AC"
+                android:textColor="@color/appGreen"
+                android:layout_marginTop="5dp"
+                android:layout_below="@id/startYourTextCentralAc"
+                android:textSize="15dp"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:weightSum="2"
+        android:id="@+id/layoutTwo"
+        android:layout_margin="20dp"
+        android:layout_below="@id/layoutOne"
+        android:orientation="horizontal">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/grey_box"
+            android:elevation="5dp"
+            android:id="@+id/autoMobileAuditView">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:src="@mipmap/automobileaudit"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/autoMobileImageView"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/startYourTextAutoMobile"
+                android:text="@string/start_your"
+                android:textColor="@color/black"
+                android:layout_below="@id/autoMobileImageView"
+                android:textSize="13dp"
+                android:layout_centerHorizontal="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/autoMobileAuditText"
+                android:text="Automobile Audit"
+                android:textColor="@color/appGreen"
+                android:layout_marginTop="5dp"
+                android:layout_below="@id/startYourTextAutoMobile"
+                android:textSize="15dp"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/grey_box"
+            android:elevation="5dp"
+            android:layout_marginStart="10dp"
+            android:id="@+id/ghgRewardsView">
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginTop="20dp"
+                android:src="@mipmap/ghg"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"
+                android:id="@+id/ghgRewardsImageView"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/startYourTextGhgRewards"
+                android:text="@string/start_your"
+                android:textColor="@color/black"
+                android:layout_below="@id/ghgRewardsImageView"
+                android:textSize="13dp"
+                android:layout_centerHorizontal="true"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:id="@+id/GHGRewardsText"
+                android:text="GHG Rewards"
+                android:textColor="@color/appGreen"
+                android:layout_marginTop="5dp"
+                android:layout_below="@id/startYourTextGhgRewards"
+                android:textSize="15dp"
+                android:layout_marginBottom="20dp"
+                android:layout_centerHorizontal="true"/>
+        </RelativeLayout>
+    </LinearLayout>
 </RelativeLayout>

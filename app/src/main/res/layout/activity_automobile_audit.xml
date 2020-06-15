@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/backButton"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:padding="8dp"
+            android:src="@mipmap/back" />
+
+        <TextView
+            android:id="@+id/titleTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="Automobile Audit"
+            android:textColor="@color/darkGreen"
+            android:textSize="20dp"
+            android:textStyle="bold" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:id="@+id/scrollView"
+        android:overScrollMode="never"
+        android:layout_above="@id/nextButton"
+        android:layout_below="@id/topView">
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:text="Howmany kilometers do you drive in a year?"
+            android:id="@+id/kmsQueText"
+            android:textSize="13dp"
+            android:textColor="@color/black"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="20dp">
+
+        </TextView>
+
+
+        <EditText
+            android:id="@+id/kmsEditText"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/edittext_background"
+            android:hint="Enter Kilometers"
+            android:inputType="number"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp"
+            android:layout_below="@id/kmsQueText"
+            android:layout_marginTop="20dp"
+            android:textColorHint="@color/hint"
+            android:textSize="13dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:text="Enter the Percentage of the city driving"
+            android:id="@+id/percentOfCityDriveQueText"
+            android:textSize="13dp"
+            android:layout_below="@id/kmsEditText"
+            android:textColor="@color/black"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="20dp">
+
+        </TextView>
+
+
+        <EditText
+            android:id="@+id/percentEditText"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/edittext_background"
+            android:hint="Enter Percentage"
+            android:inputType="number"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp"
+            android:layout_below="@id/percentOfCityDriveQueText"
+            android:layout_marginTop="20dp"
+            android:textColorHint="@color/hint"
+            android:textSize="13dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:text="Choose the year model and make"
+            android:id="@+id/modelAndMakeText"
+            android:textSize="13dp"
+            android:layout_below="@id/percentEditText"
+            android:textColor="@color/black"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="20dp">
+
+        </TextView>
+
+
+        <EditText
+            android:id="@+id/makeAndModelEditText"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/edittext_background"
+            android:hint="Choose an option"
+            android:inputType="number"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp"
+            android:layout_below="@id/modelAndMakeText"
+            android:layout_marginTop="20dp"
+            android:textColorHint="@color/hint"
+            android:textSize="13dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:text="Choose the version of your vehicle"
+            android:id="@+id/versionQueText"
+            android:textSize="13dp"
+            android:layout_below="@id/makeAndModelEditText"
+            android:textColor="@color/black"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:layout_marginTop="20dp">
+
+        </TextView>
+
+
+        <EditText
+            android:id="@+id/versionEditText"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/edittext_background"
+            android:hint="Choose an option"
+            android:inputType="number"
+            android:paddingStart="10dp"
+            android:paddingEnd="20dp"
+            android:layout_below="@id/versionQueText"
+            android:layout_marginTop="20dp"
+            android:textColorHint="@color/hint"
+            android:textSize="13dp" />
+    </RelativeLayout>
+    </ScrollView>
+    <Button
+        android:id="@+id/nextButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="20dp"
+        android:background="@drawable/selected_button"
+        android:text="Next"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="18dp" />
+</RelativeLayout>

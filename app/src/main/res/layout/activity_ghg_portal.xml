@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F9F9F9">
+
+    <RelativeLayout
+        android:id="@+id/layoutOne"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/appGreen">
+
+        <ImageView
+            android:id="@+id/menuIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="10dp"
+            android:src="@drawable/ic_baseline_dehaze_24"
+            android:tint="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_centerHorizontal="true"
+            android:gravity="center"
+            android:text="GHG Portal"
+            android:textColor="@color/white"
+            android:textSize="20dp" />
+
+        <TextView
+            android:id="@+id/yourText"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_below="@id/menuIcon"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="30dp"
+            android:gravity="center"
+            android:text="Your"
+            android:textColor="@color/white"
+            android:textSize="13dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_below="@id/yourText"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="Rewards"
+            android:textColor="@color/yellow"
+            android:textSize="18dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_below="@id/menuIcon"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@id/coinImageView"
+            android:gravity="center"
+            android:text="1500"
+            android:textColor="@color/white"
+            android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/coinImageView"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_below="@id/menuIcon"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="30dp"
+            android:layout_marginEnd="20dp"
+            android:src="@mipmap/coin" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_below="@id/coinImageView"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="30dp"
+            android:gravity="center"
+            android:text="Equivalant to 22 trees planted"
+            android:textColor="#B8F8BB"
+            android:textSize="13dp" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/furnaceRewardsView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/layoutOne"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="-15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/white_box">
+
+        <ImageView
+            android:id="@+id/rewardsImageView"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:padding="20dp"
+            android:src="@mipmap/rewards" />
+
+        <TextView
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/rewardsImageView"
+            android:text="Furnace Rewards"
+            android:textColor="@color/black"
+            android:textSize="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@id/coinImageViewFurnace"
+            android:gravity="center"
+            android:text="400"
+            android:textColor="@color/appGreen"
+            android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/coinImageViewFurnace"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:src="@mipmap/coin" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/acRewardsView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/furnaceRewardsView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/white_box">
+
+        <ImageView
+            android:id="@+id/rewardsImageViewAC"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:padding="20dp"
+            android:src="@mipmap/rewards" />
+
+        <TextView
+            android:layout_width="80dp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/rewardsImageViewAC"
+            android:text="AC Rewards"
+            android:textColor="@color/black"
+            android:textSize="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@id/coinImageViewAC"
+            android:gravity="center"
+            android:text="400"
+            android:textColor="@color/appGreen"
+            android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/coinImageViewAC"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:src="@mipmap/coin" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/automobileRewardsView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/acRewardsView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/white_box">
+
+        <ImageView
+            android:id="@+id/rewardsImageViewAutomobile"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:padding="20dp"
+            android:src="@mipmap/rewards" />
+
+        <TextView
+            android:layout_width="90dp"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_toEndOf="@id/rewardsImageViewAutomobile"
+            android:text="Automobile Rewards"
+            android:textColor="@color/black"
+            android:textSize="16dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@id/coinImageViewAutomobile"
+            android:gravity="center"
+            android:text="400"
+            android:textColor="@color/appGreen"
+            android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/coinImageViewAutomobile"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:src="@mipmap/coin" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/automobileRewardsView"
+        android:layout_marginTop="15dp"
+        android:background="@color/white">
+
+        <Button
+            android:id="@+id/redeemGHGCoinsButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_margin="15dp"
+            android:background="@drawable/selected_button"
+            android:text="Redeem GHG Coins"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16dp" />
+
+        <Button
+            android:id="@+id/accountActivityButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@id/redeemGHGCoinsButton"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:background="@drawable/selected_button"
+            android:text="Account Activity"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="16dp" />
+
+        <Button
+            android:id="@+id/equivalentTreePlantedTracker"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_below="@id/accountActivityButton"
+            android:layout_margin="15dp"
+            android:background="@drawable/unselected_button"
+            android:text="Equivalent tree planted tracker"
+            android:textAllCaps="false"
+            android:textColor="@color/appGreen"
+            android:textSize="16dp" />
+    </RelativeLayout>
+</RelativeLayout>
