@@ -9,7 +9,7 @@
         android:layout_width="match_parent"
         android:layout_height="150dp"
         android:contentDescription="@string/app_name"
-        android:scaleType="fitCenter"
+        android:scaleType="center"
         android:src="@mipmap/top" />
 
     <TextView
@@ -21,7 +21,7 @@
         android:layout_marginTop="20dp"
         android:text="Create an Account"
         android:textColor="@color/darkGreen"
-        android:textSize="16dp" />
+        android:textSize="15dp" />
 
     <TextView
         android:id="@+id/loginText"
@@ -175,6 +175,6 @@
         android:layout_marginBottom="10dp"
         android:text="Already have an account? Login Now!"
         android:textColor="@color/forgotPassword"
-        android:textSize="16dp" />
+        android:textSize="15dp" />
 
 </RelativeLayout>
