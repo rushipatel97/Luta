@@ -15,7 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="LockedOrientationActivity">
-
+        <activity android:name=".activities.ThankYouScreen"></activity>
+        <activity android:name=".activities.UploadReceipt" />
+        <activity android:name=".activities.FurnaceAgeEarn" />
         <activity
             android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
