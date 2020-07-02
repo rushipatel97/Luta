@@ -15,11 +15,9 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="LockedOrientationActivity">
-        <activity android:name=".activities.ThankYouScreen"></activity>
-        <activity android:name=".activities.UploadReceipt" />
-        <activity android:name=".activities.FurnaceAgeEarn" />
+        <activity android:name=".activities.BookEVHybridTestDrive"></activity>
         <activity
-            android:name=".activities.WelcomeScreen"
+            android:name=".activities.BookFreeHomeConsultation"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
@@ -54,6 +52,22 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.UpgradeEarn"
+            android:label="@string/title_activity_redeem_g_h_g_coins"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.WelcomeScreen"
+            android:label="@string/title_activity_redeem_g_h_g_coins"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.ThankYouScreen"
+            android:label="@string/title_activity_redeem_g_h_g_coins"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.UploadReceipt"
+            android:label="@string/title_activity_redeem_g_h_g_coins"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.FurnaceAgeEarn"
             android:label="@string/title_activity_redeem_g_h_g_coins"
             android:theme="@style/AppTheme.NoActionBar" />
     </application>

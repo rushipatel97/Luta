@@ -4,6 +4,8 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.os.Bundle;
 
+import com.luta.R;
+
 public class ThankYouScreen extends AppCompatActivity {
 
     @Override

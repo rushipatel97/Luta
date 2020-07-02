@@ -1,0 +1,465 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".activities.BookFreeHomeConsultation">
+
+    <RelativeLayout
+            android:id="@+id/topView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/backButton"
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="10dp"
+                android:padding="8dp"
+                android:src="@mipmap/back" />
+
+            <TextView
+                android:id="@+id/titleTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="50dp"
+                android:layout_centerHorizontal="true"
+                android:gravity="center"
+                android:text="Book Free Home Consultation"
+                android:textColor="@color/black"
+                android:textSize="20dp"
+                android:textStyle="bold" />
+
+
+        </RelativeLayout>
+
+        <ScrollView
+            android:id="@+id/scroolView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@id/topView"
+            android:overScrollMode="never">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/secQueTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:gravity="center"
+                    android:text="When would be the best time to contact you?"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/morningButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/secQueTextView"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/secQueTextView"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/morningButton"
+                    android:gravity="center|start"
+                    android:text="Morning"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/afternoonButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/morningButton"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/morningButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/afternoonButton"
+                    android:gravity="center|start"
+                    android:text="Afternoon"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/eveningButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/afternoonButton"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/afternoonButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/eveningButton"
+                    android:gravity="center|start"
+                    android:text="Evening"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/anytimeButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/eveningButton"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/eveningButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/anytimeButton"
+                    android:gravity="center|start"
+                    android:text="Anytime"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Name"
+                    android:id="@+id/choodeBrandText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/anytimeButton"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/selectBrandEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="John Doe"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/choodeBrandText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Address Line 1"
+                    android:id="@+id/kmsQueText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/selectBrandEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/chooseModelEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="24 Ikkina Road"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/kmsQueText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Address Line 2"
+                    android:id="@+id/dealerLocationText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/chooseModelEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/dealerLocationEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="Tellebudgera Creek"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/dealerLocationText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="City"
+                    android:id="@+id/selectDayText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/dealerLocationEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/selectDayEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="Brampton"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/selectDayText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Province"
+                    android:id="@+id/provinceText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/selectDayEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/selectTimeEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="Ontario"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/provinceText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Postal Code"
+                    android:id="@+id/postalCodeText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/selectTimeEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+
+                <EditText
+                    android:id="@+id/postalCodeEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="L6X 4M9"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/postalCodeText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Phone Number"
+                    android:id="@+id/phoneNumberText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/postalCodeEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/phoneNumEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="+1-899-5656-598"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/phoneNumberText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="Email Address"
+                    android:id="@+id/emailAddressText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/phoneNumEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <EditText
+                    android:id="@+id/emailEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/edittext_background"
+                    android:hint="test@testmail.com"
+                    android:inputType="number"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="20dp"
+                    android:layout_below="@id/emailAddressText"
+                    android:layout_marginTop="10dp"
+                    android:textColorHint="@color/hint"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:text="How would you like to be contacted?"
+                    android:id="@+id/likeToContactText"
+                    android:textSize="13dp"
+                    android:layout_below="@id/emailEditText"
+                    android:textColor="@color/black"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginTop="20dp">
+
+                </TextView>
+
+                <ImageView
+                    android:id="@+id/phoneButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/likeToContactText"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/likeToContactText"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/phoneButton"
+                    android:gravity="center|start"
+                    android:text="Phone"
+                    android:id="@+id/phoneText"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/emailButton"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/likeToContactText"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="10dp"
+                    android:padding="10dp"
+                    android:layout_toEndOf="@id/phoneText"
+                    android:src="@drawable/selected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/likeToContactText"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/emailButton"
+                    android:gravity="center|start"
+                    android:text="Email"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <Button
+                    android:id="@+id/submitButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_margin="20dp"
+                    android:background="@drawable/selected_button"
+                    android:text="Submit"
+                    android:layout_below="@id/emailButton"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="18dp" />
+
+
+            </RelativeLayout>
+        </ScrollView>
+
+</RelativeLayout>

@@ -57,7 +57,7 @@
 
 
         <EditText
-            android:id="@+id/kmsEditText"
+            android:id="@+id/chooseModelEditText"
             android:layout_width="match_parent"
             android:layout_height="45dp"
             android:layout_marginStart="20dp"
@@ -78,7 +78,7 @@
             android:text="Enter the Percentage of the city driving"
             android:id="@+id/percentOfCityDriveQueText"
             android:textSize="13dp"
-            android:layout_below="@id/kmsEditText"
+            android:layout_below="@id/chooseModelEditText"
             android:textColor="@color/black"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
@@ -107,7 +107,7 @@
             android:layout_width="wrap_content"
             android:layout_height="20dp"
             android:text="Choose the year model and make"
-            android:id="@+id/modelAndMakeText"
+            android:id="@+id/selectDayText"
             android:textSize="13dp"
             android:layout_below="@id/percentEditText"
             android:textColor="@color/black"
@@ -129,7 +129,7 @@
             android:inputType="number"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
-            android:layout_below="@id/modelAndMakeText"
+            android:layout_below="@id/selectDayText"
             android:layout_marginTop="20dp"
             android:textColorHint="@color/hint"
             android:textSize="13dp" />
