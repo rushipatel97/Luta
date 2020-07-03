@@ -16,4 +16,5 @@
     <color name="yellow">#F9F97A</color>
     <color name="background">#F9F9F9</color>
     <color name="textGreyy">#848686</color>
+    <color name="iconInactiveColor">#ACADAC</color>
 </resources>
