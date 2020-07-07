@@ -14,6 +14,8 @@ import com.google.gson.JsonElement;
 import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.UserModel;
 import com.luta.utils.ProgressDialog;
 
 import java.net.InetAddress;
@@ -31,10 +33,73 @@ public class BaseActivity extends AppCompatActivity {
     public void login(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("", "");
+            Call<JsonElement> call = apiService.serviceCall("user/login", "");
             servicecall(context, call, tag);
         }
     }
+
+    public void signUpApiCall(Context context, UserModel userModel, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.serviceCall("user/signup", userModel);
+        servicecall(context, call, tag);
+    }
+
+    public void uploadImage(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/uploadimage", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    //AirConditionAudit
+
+    public void getAirConditionAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("airconditionaudit", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addAirConditionAudit(Context context, AirConditionAuditModel addAirConditionAudit, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postAirConditionAudit("airconditionaudit", addAirConditionAudit);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getAirConditionAuditById(Context context, int airConditionAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("airconditionaudit/" + airConditionAuditId, "");
+        servicecall(context, call, tag);
+    }
+
+    //FurnaceAudit
+
+    public void getFurnaceAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("furanceaudit", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addFurnaceAudit(Context context, AirConditionAuditModel addAirConditionAudit, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postAirConditionAudit("furanceaudit", addAirConditionAudit);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getFurnaceAuditById(Context context, int furanceAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("furanceaudit/" + furanceAuditId, "");
+        servicecall(context, call, tag);
+    }
+
 
     private void servicecall(final Context context, Call<JsonElement> call, final String tag) {
 
