@@ -14,12 +14,12 @@ public class WelcomeScreen extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_select_service);
+        setContentView(R.layout.activity_welcome_screen);
 
-       // setIds();
+        setIds();
     }
 
-/*    private void setIds(){
+    private void setIds(){
         Button newUserButton = findViewById(R.id.newUserButton);
         Button exitingUserButton = findViewById(R.id.existingUserButton);
 
@@ -38,5 +38,5 @@ public class WelcomeScreen extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-    }*/
+    }
 }

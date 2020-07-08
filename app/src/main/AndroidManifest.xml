@@ -17,7 +17,7 @@
         tools:ignore="LockedOrientationActivity">
 
         <activity
-            android:name=".activities.BottomNavigation"
+            android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">
             <intent-filter>
@@ -55,7 +55,7 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.WelcomeScreen"
+            android:name=".activities.BottomNavigation"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity

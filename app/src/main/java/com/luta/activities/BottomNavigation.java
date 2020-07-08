@@ -13,6 +13,10 @@ import androidx.viewpager.widget.ViewPager;
 
 
 import com.luta.R;
+import com.luta.fragments.Earn;
+import com.luta.fragments.News;
+import com.luta.fragments.Report;
+import com.luta.fragments.Rewards;
 import com.luta.utils.NonSwipeableViewPager;
 
 import java.util.ArrayList;
@@ -119,10 +123,10 @@ public class BottomNavigation extends AppCompatActivity {
 
     private void setViewPager(ViewPager viewPager) {
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
-      /*  fragmentAdapter.addFragment(new Home());
-        fragmentAdapter.addFragment(new SignUp());
-        fragmentAdapter.addFragment(new GHGCoinsPortal());
-        fragmentAdapter.addFragment(new SignUp());*/
+        fragmentAdapter.addFragment(new Report());
+        fragmentAdapter.addFragment(new Earn());
+        fragmentAdapter.addFragment(new Rewards());
+        fragmentAdapter.addFragment(new News());
         viewPager.setAdapter(fragmentAdapter);
         viewPager.setOffscreenPageLimit(4);
     }

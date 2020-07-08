@@ -10,6 +10,7 @@
         android:layout_height="150dp"
         android:contentDescription="@string/app_name"
         android:scaleType="center"
+        android:layout_marginTop="10dp"
         android:src="@mipmap/top" />
 
     <TextView
@@ -21,7 +22,7 @@
         android:layout_marginTop="20dp"
         android:text="Welcome Back,"
         android:textColor="@color/darkGreen"
-        android:textSize="15dp" />
+        android:textSize="13dp" />
 
     <TextView
         android:id="@+id/loginText"
@@ -32,7 +33,7 @@
         android:layout_marginTop="10dp"
         android:text="Login"
         android:textColor="@color/appGreen"
-        android:textSize="24dp"
+        android:textSize="20dp"
         android:textStyle="bold" />
 
     <EditText
@@ -60,7 +61,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginTop="20dp"
         android:contentDescription="@string/app_name"
-        android:padding="10dp"
+        android:padding="12dp"
         android:src="@mipmap/mail"
         android:tint="@color/hint" />
 
@@ -89,7 +90,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginTop="20dp"
         android:contentDescription="@string/app_name"
-        android:padding="10dp"
+        android:padding="12dp"
         android:src="@mipmap/password"
         android:tint="@color/hint" />
 
@@ -109,25 +110,42 @@
         android:id="@+id/loginButton"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:layout_above="@id/dontHaveAnAccount"
+        android:layout_above="@id/bottomView"
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
         android:layout_weight="1"
         android:background="@drawable/selected_button"
         android:text="Login"
+        android:layout_marginBottom="20dp"
         android:textAllCaps="false"
         android:textColor="@color/white" />
+
+    <RelativeLayout
+        android:id="@+id/bottomView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="10dp"
+        android:layout_centerHorizontal="true">
 
     <TextView
         android:id="@+id/dontHaveAnAccount"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp"
-        android:text="Don't have an account? Register Now!"
+        android:layout_height="30dp"
+        android:gravity="center|start"
+        android:text="Don't have an account?"
         android:textColor="@color/forgotPassword"
-        android:textSize="15dp" />
+        android:textSize="13dp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="30dp"
+        android:id="@+id/registerNowTextView"
+        android:layout_toEndOf="@id/dontHaveAnAccount"
+        android:text="Register Now!"
+        android:gravity="center|start"
+        android:layout_marginStart="5dp"
+        android:textSize="13dp"
+        android:textColor="@color/forgotPassword"/>
+    </RelativeLayout>
 </RelativeLayout>
