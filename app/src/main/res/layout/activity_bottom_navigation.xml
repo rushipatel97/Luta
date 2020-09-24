@@ -25,7 +25,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentBottom="true"
-        android:layout_weight="4"
+        android:layout_weight="5"
         android:background="@color/white">
 
         <RelativeLayout
@@ -47,8 +47,34 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/homeTab"
                 android:layout_centerHorizontal="true"
-                android:text="Report"
+                android:text="Home"
                 android:textColor="@color/appGreen"
+                android:textSize="10.5dp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+            <ImageView
+                android:id="@+id/challengeTab"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
+                android:contentDescription="@string/app_name"
+                android:padding="5dp"
+                android:tint="@color/iconInactiveColor"
+                android:src="@drawable/report_active" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/challengeTab"
+                android:layout_centerHorizontal="true"
+                android:text="Challenge"
+                android:textColor="@color/iconInactiveColor"
                 android:textSize="10.5dp" />
 
         </RelativeLayout>
@@ -73,7 +99,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/reportTab"
                 android:layout_centerHorizontal="true"
-                android:text="Earn"
+                android:text="Rewards"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="10.5dp" />
 
@@ -101,7 +127,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/workTab"
                 android:layout_centerHorizontal="true"
-                android:text="Rewards"
+                android:text="Resources"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="10.5dp" />
 
@@ -127,7 +153,7 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/settingsTab"
                 android:layout_centerHorizontal="true"
-                android:text="News"
+                android:text="More"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="10.5dp" />
 
