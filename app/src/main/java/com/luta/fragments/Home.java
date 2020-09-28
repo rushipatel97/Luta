@@ -11,11 +11,11 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 
-public class News extends Fragment {
+public class Home extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_account_rewards, container, false);
+        View view = inflater.inflate(R.layout.fragment_home, container, false);
 
         return view;
     }

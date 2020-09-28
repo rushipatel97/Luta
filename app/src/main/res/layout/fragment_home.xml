@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/furnaceView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/furnaceImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/furnaceaudit" />
+
+                <TextView
+                    android:id="@+id/furnaceText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/furnaceImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Start Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/furnaceText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/furnaceImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Furnace Audit"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/centralAcView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/furnaceView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/centralAcImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/centralacaudit" />
+
+
+                <TextView
+                    android:id="@+id/centralAcText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/centralAcImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Start Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/centralAcText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/centralAcImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Central AC Audit"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/automobileView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/centralAcView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/automobileImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/automobileaudit" />
+
+
+                <TextView
+                    android:id="@+id/automobileText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/automobileImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Start Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/automobileText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/automobileImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Automobile Audit"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/dailyGHGView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/automobileView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/dailyGhgImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/ghg" />
+
+
+                <TextView
+                    android:id="@+id/dailyGHGText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/dailyGhgImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Take Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/dailyGHGText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/dailyGhgImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Daily GHG Challenge"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/viewGHGCoinsView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/dailyGHGView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/viewGHGCoinsImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/ghg" />
+
+
+                <TextView
+                    android:id="@+id/viewYourText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/viewGHGCoinsImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="View Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/viewYourText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/viewGHGCoinsImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="GHG Rewards"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+
+        </RelativeLayout>
+
+    </ScrollView>
+</RelativeLayout>

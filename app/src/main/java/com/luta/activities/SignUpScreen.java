@@ -63,5 +63,13 @@ public class SignUpScreen extends AppCompatActivity {
             }
         });
 
+        termsAndConditionsText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(SignUpScreen.this, TermsAndConditions.class);
+                startActivity(intent);
+            }
+        });
+
     }
 }

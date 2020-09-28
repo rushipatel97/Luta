@@ -1,0 +1,255 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#EDEFEE">
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/transperent"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/userInfoView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/white_box">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/userImageView"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:src="@mipmap/user" />
+
+                <TextView
+                    android:id="@+id/userNameTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="80dp"
+                    android:layout_toEndOf="@id/userImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="UserName"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+            </RelativeLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/view2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_below="@id/userInfoView"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/white_box">
+
+                <TextView
+                    android:id="@+id/submitText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="Update Profile"
+                    android:paddingStart="10dp"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor"
+                    android:id="@+id/leftIcon"/>
+
+                <View
+                    android:id="@+id/line"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint"
+                    android:layout_below="@id/submitText" />
+
+                <TextView
+                    android:id="@+id/addCarText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="Add My Car"
+                    android:layout_below="@id/line"
+                    android:paddingStart="10dp"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_below="@id/line"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/view3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_below="@id/view2"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/white_box">
+
+                <TextView
+                    android:id="@+id/privacyPolicyText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="Privacy Policy"
+                    android:paddingStart="10dp"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor" />
+
+                <View
+                    android:id="@+id/line1"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint"
+                    android:layout_below="@id/privacyPolicyText" />
+
+                <TextView
+                    android:id="@+id/termsAndCondiText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="@string/terms_conditions"
+                    android:layout_below="@id/line1"
+                    android:paddingStart="10dp"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_below="@id/line1"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor" />
+
+                <TextView
+                    android:id="@+id/faqsText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="FAQs"
+                    android:paddingStart="10dp"
+                    android:layout_below="@id/termsAndCondiText"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_below="@id/termsAndCondiText"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor" />
+
+                <View
+                    android:id="@+id/line2"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint"
+                    android:layout_below="@id/termsAndCondiText" />
+
+                <View
+                    android:id="@+id/line3"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint"
+                    android:layout_below="@id/faqsText" />
+
+                <TextView
+                    android:id="@+id/contactUsText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:textSize="13dp"
+                    android:gravity="center|start"
+                    android:text="Contact us"
+                    android:layout_below="@id/line3"
+                    android:paddingStart="10dp"
+                    android:textColor="@color/textGrey"
+                    android:fontFamily="@font/poppins_medium"/>
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:src="@drawable/left_right"
+                    android:padding="16.5dp"
+                    android:layout_below="@id/line3"
+                    android:layout_alignParentEnd="true"
+                    android:tint="@color/iconInactiveColor" />
+
+            </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/view4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_below="@id/view3"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="25dp"
+            android:background="@drawable/white_box">
+
+            <TextView
+                android:id="@+id/logoutText"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:textSize="13dp"
+                android:gravity="center|start"
+                android:text="Log Out"
+                android:paddingStart="10dp"
+                android:textColor="@color/textGrey"
+                android:fontFamily="@font/poppins_medium"/>
+
+        </RelativeLayout>
+        </RelativeLayout>
+
+    </ScrollView>
+
+</RelativeLayout>

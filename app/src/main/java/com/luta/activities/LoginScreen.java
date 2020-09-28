@@ -2,14 +2,11 @@ package com.luta.activities;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
-import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -55,13 +52,13 @@ public class LoginScreen extends AppCompatActivity {
         for (int i = 0; i < IMAGES.length; i++)
             ImagesArray.add(IMAGES[i]);
 
-        viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this,ImagesArray));
+        viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this, ImagesArray));
         dotsIndicator.setViewPager(viewPager);
 
         bottomView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(LoginScreen.this,SignUpScreen.class);
+                Intent intent = new Intent(LoginScreen.this, SignUpScreen.class);
                 startActivity(intent);
             }
         });
@@ -69,44 +66,44 @@ public class LoginScreen extends AppCompatActivity {
         loginButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(LoginScreen.this,BottomNavigation.class);
+                Intent intent = new Intent(LoginScreen.this, BottomNavigation.class);
                 startActivity(intent);
             }
         });
 
-      forgotPasswordText.setOnClickListener(new View.OnClickListener() {
-          @Override
-          public void onClick(View view) {
-              showDialog(LoginScreen.this);
-          }
-      });
+        forgotPasswordText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showDialog(LoginScreen.this);
+            }
+        });
 
     }
 
-        public void showDialog(Activity activity){
-            final Dialog dialog = new Dialog(activity);
-            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-            dialog.setCancelable(false);
-            dialog.setContentView(R.layout.popup_forgot_password);
+    public void showDialog(Activity activity) {
+        final Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_forgot_password);
 
-            TextView submit = dialog.findViewById(R.id.submitText);
-            final TextView cancel = dialog.findViewById(R.id.cancelText);
+        TextView submit = dialog.findViewById(R.id.submitText);
+        final TextView cancel = dialog.findViewById(R.id.cancelText);
 
-            cancel.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    dialog.cancel();
-                }
-            });
+        cancel.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.cancel();
+            }
+        });
 
-            submit.setOnClickListener(new View.OnClickListener() {
-                @Override
-                public void onClick(View view) {
-                    dialog.cancel();
-                }
-            });
+        submit.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.cancel();
+            }
+        });
 
-            dialog.show();
+        dialog.show();
     }
 }
 

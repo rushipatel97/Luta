@@ -11,11 +11,11 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 
-public class Earn extends Fragment {
+public class Resources extends Fragment {
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.activity_upgrade_earn, container, false);
+        View view = inflater.inflate(R.layout.fragment_resources, container, false);
 
         return view;
     }

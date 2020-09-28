@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="130dp"
+        android:background="@color/appGreen"/>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/bottomLayout"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/furnaceView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/furnaceImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/furnaceaudit" />
+
+                <TextView
+                    android:id="@+id/furnaceText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/furnaceImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Claim Rewards"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/furnaceText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/furnaceImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Furnace Upgrade"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/centralAcView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/furnaceView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/centralAcImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/centralacaudit" />
+
+
+                <TextView
+                    android:id="@+id/centralAcText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/centralAcImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Claim Rewards"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/centralAcText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/centralAcImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Central AC Upgrade"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/automobileView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/centralAcView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/automobileImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="13dp"
+                    android:scaleType="fitCenter"
+                    android:src="@mipmap/automobileaudit" />
+
+
+                <TextView
+                    android:id="@+id/automobileText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/automobileImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Claim Rewards"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_below="@id/automobileText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/automobileImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Automobile Upgrade"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+
+            </RelativeLayout>
+
+        </RelativeLayout>
+
+    </ScrollView>
+
+    <RelativeLayout
+        android:id="@+id/bottomLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true">
+
+        <TextView
+            android:id="@+id/treePlantedTrackerButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_weight="1"
+            android:background="@drawable/unselected_button"
+            android:text="Equivalent tree planted tracker"
+            android:gravity="center"
+            android:textSize="14dp"
+            android:fontFamily="@font/poppins_medium"
+            android:textAllCaps="false"
+            android:textColor="@color/appGreen" />
+
+        <LinearLayout
+            android:id="@+id/buttonsView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:layout_below="@id/treePlantedTrackerButton"
+            android:layout_marginBottom="10dp"
+            android:orientation="horizontal"
+            android:weightSum="2">
+
+            <TextView
+                android:id="@+id/newUserButton"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textSize="14dp"
+                android:background="@drawable/selected_button"
+                android:text="Redeem"
+                android:fontFamily="@font/poppins_medium"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/existingUserButton"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:textSize="14dp"
+                android:fontFamily="@font/poppins_medium"
+                android:background="@drawable/selected_button"
+                android:text="Account Activity"
+                android:textAllCaps="false"
+                android:textColor="@color/white" />
+        </LinearLayout>
+
+
+    </RelativeLayout>
+
+
+</RelativeLayout>

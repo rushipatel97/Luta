@@ -3,32 +3,63 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/white"
     tools:context=".activities.BottomNavigation">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:textColor="@color/white"
+            android:text="GHG Rewards Portal"
+            android:textSize="15dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:background="@color/iconInactiveColor"
+            android:layout_alignParentBottom="true"/>
+
+
+    </RelativeLayout>
 
     <com.luta.utils.NonSwipeableViewPager
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/bottomView"
+        android:layout_above="@+id/line"
+        android:layout_below="@id/topLayout"
         tools:layout_editor_absoluteX="0dp"
         tools:layout_editor_absoluteY="0dp" />
 
     <View
+        android:id="@+id/line"
+        android:layout_marginBottom="3dp"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:background="@color/grey">
+        android:layout_height="0.6dp"
+        android:layout_above="@id/bottomView"
+        android:background="@color/iconInactiveColor">
 
     </View>
 
     <LinearLayout
         android:id="@+id/bottomView"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
         android:layout_weight="5"
         android:background="@color/white">
 
         <RelativeLayout
+            android:id="@+id/homeView"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
@@ -39,21 +70,24 @@
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
-                android:padding="5dp"
+                android:padding="2dp"
                 android:src="@drawable/report_active" />
 
             <TextView
+                android:id="@+id/homeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/homeTab"
                 android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_regular"
                 android:text="Home"
                 android:textColor="@color/appGreen"
-                android:textSize="10.5dp" />
+                android:textSize="9dp" />
 
         </RelativeLayout>
 
         <RelativeLayout
+            android:id="@+id/challengeView"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
@@ -65,97 +99,109 @@
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
                 android:padding="5dp"
-                android:tint="@color/iconInactiveColor"
-                android:src="@drawable/report_active" />
+                android:src="@drawable/report_active"
+                android:tint="@color/iconInactiveColor" />
 
             <TextView
+                android:id="@+id/challengeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/challengeTab"
                 android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_regular"
                 android:text="Challenge"
                 android:textColor="@color/iconInactiveColor"
-                android:textSize="10.5dp" />
+                android:textSize="9dp" />
 
         </RelativeLayout>
 
         <RelativeLayout
+            android:id="@+id/rewardsView"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
 
 
             <ImageView
-                android:id="@+id/reportTab"
+                android:id="@+id/rewardsTab"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
-                android:padding="5dp"
-                android:src="@drawable/earn_inactive" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/reportTab"
-                android:layout_centerHorizontal="true"
-                android:text="Rewards"
-                android:textColor="@color/iconInactiveColor"
-                android:textSize="10.5dp" />
-
-        </RelativeLayout>
-
-
-        <RelativeLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1">
-
-
-            <ImageView
-                android:id="@+id/workTab"
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_centerHorizontal="true"
-                android:layout_weight="1"
-                android:contentDescription="@string/app_name"
-                android:padding="5dp"
+                android:padding="2dp"
                 android:src="@drawable/report_inactive" />
 
             <TextView
+                android:id="@+id/rewardsText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/workTab"
+                android:layout_below="@id/rewardsTab"
                 android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Rewards"
+                android:textColor="@color/iconInactiveColor"
+                android:textSize="9dp" />
+
+        </RelativeLayout>
+
+
+        <RelativeLayout
+            android:id="@+id/resourcesView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1">
+
+
+            <ImageView
+                android:id="@+id/resourcesTab"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
+                android:layout_weight="1"
+                android:src="@drawable/news_inactive"
+                android:contentDescription="@string/app_name"
+                android:padding="2dp"
+                 />
+
+            <TextView
+                android:id="@+id/resourceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/resourcesTab"
+                android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_regular"
                 android:text="Resources"
                 android:textColor="@color/iconInactiveColor"
-                android:textSize="10.5dp" />
+                android:textSize="9dp" />
 
         </RelativeLayout>
 
         <RelativeLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
+            android:id="@+id/moreView"
             android:layout_weight="1">
 
             <ImageView
-                android:id="@+id/settingsTab"
+                android:id="@+id/moreTab"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
                 android:layout_weight="1"
                 android:contentDescription="@string/app_name"
                 android:padding="5dp"
-                android:src="@drawable/news_inactive" />
+                 />
 
             <TextView
+                android:id="@+id/moreText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/settingsTab"
+                android:layout_below="@id/moreTab"
                 android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_regular"
                 android:text="More"
                 android:textColor="@color/iconInactiveColor"
-                android:textSize="10.5dp" />
+                android:textSize="9dp" />
 
         </RelativeLayout>
 

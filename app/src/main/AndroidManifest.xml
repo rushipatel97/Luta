@@ -15,7 +15,6 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="LockedOrientationActivity">
-
         <activity
             android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
@@ -76,6 +75,10 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.BookFreeHomeConsultation"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.TermsAndConditions"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
     </application>
