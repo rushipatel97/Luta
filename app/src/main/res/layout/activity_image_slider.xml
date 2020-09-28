@@ -10,6 +10,5 @@
         android:layout_height="fill_parent"
         android:adjustViewBounds="true"
         android:layout_gravity="center"
-        android:src="@drawable/info"
         android:scaleType="centerCrop" />
 </FrameLayout>

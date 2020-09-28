@@ -10,6 +10,7 @@ import android.widget.ImageView;
 import androidx.viewpager.widget.PagerAdapter;
 
 import com.luta.R;
+import com.luta.activities.WelcomeScreen;
 
 import java.util.ArrayList;
 

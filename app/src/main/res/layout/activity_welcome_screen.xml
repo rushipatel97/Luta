@@ -27,7 +27,7 @@
         android:textSize="24dp"
         android:textStyle="bold" />
 
-    <androidx.viewpager.widget.ViewPager
+    <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
         android:id="@+id/topImageView"
         android:layout_width="match_parent"
         android:layout_height="250dp"
@@ -40,14 +40,14 @@
         android:layout_height="wrap_content"
         app:dotsColor="@color/iconInactiveColor"
         app:dotsCornerRadius="8dp"
-        app:dotsSize="8dp"
-        android:layout_marginTop="-15dp"
+        app:dotsSize="6dp"
+        android:layout_marginTop="-35dp"
         app:dotsSpacing="4dp"
         android:layout_centerHorizontal="true"
         android:layout_below="@id/topImageView"
         app:dotsWidthFactor="1"
         app:selectedDotColor="@color/appGreen"
-        app:progressMode="true"
+        app:progressMode="false"
         />
 
 
@@ -69,7 +69,6 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
-            android:layout_marginTop="20dp"
             android:text="Your tool for reducing"
             android:textColor="@color/black"
             android:textSize="15dp" />
