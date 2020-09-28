@@ -1,31 +1,64 @@
 package com.luta.activities;
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.LayoutInflater;
 import android.view.View;
-import android.widget.Button;
+import android.view.Window;
+import android.view.WindowManager;
+import android.widget.PopupMenu;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
+import com.luta.adapters.SlidingImage_Adapter;
+import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
+
+import java.util.ArrayList;
+
+import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class LoginScreen extends AppCompatActivity {
+    ArrayList<Integer> ImagesArray = new ArrayList<Integer>();
+    final Integer[] IMAGES = {R.mipmap.top, R.mipmap.top};
+    private AutoScrollViewPager viewPager;
+    private DotsIndicator dotsIndicator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login_screen);
 
+        getWindow().setSoftInputMode(
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
+        );
+
         setIds();
     }
 
     private void setIds() {
 
-        Button loginButton = findViewById(R.id.loginButton);
-        TextView registerNowTextView = findViewById(R.id.registerNowTextView);
+        TextView loginButton = findViewById(R.id.signUpButtonButton);
+        TextView forgotPasswordText = findViewById(R.id.forgotPasswordTextView);
+        RelativeLayout bottomView = findViewById(R.id.bottomView);
+        viewPager = findViewById(R.id.topImageView);
+        dotsIndicator = findViewById(R.id.dots_indicator);
 
-        registerNowTextView.setOnClickListener(new View.OnClickListener() {
+        viewPager.startAutoScroll();
+        viewPager.setInterval(4000);
+
+        for (int i = 0; i < IMAGES.length; i++)
+            ImagesArray.add(IMAGES[i]);
+
+        viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this,ImagesArray));
+        dotsIndicator.setViewPager(viewPager);
+
+        bottomView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(LoginScreen.this,SignUpScreen.class);
@@ -41,5 +74,39 @@ public class LoginScreen extends AppCompatActivity {
             }
         });
 
+      forgotPasswordText.setOnClickListener(new View.OnClickListener() {
+          @Override
+          public void onClick(View view) {
+              showDialog(LoginScreen.this);
+          }
+      });
+
+    }
+
+        public void showDialog(Activity activity){
+            final Dialog dialog = new Dialog(activity);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setCancelable(false);
+            dialog.setContentView(R.layout.popup_forgot_password);
+
+            TextView submit = dialog.findViewById(R.id.submitText);
+            final TextView cancel = dialog.findViewById(R.id.cancelText);
+
+            cancel.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    dialog.cancel();
+                }
+            });
+
+            submit.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View view) {
+                    dialog.cancel();
+                }
+            });
+
+            dialog.show();
     }
 }
+

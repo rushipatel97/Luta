@@ -4,10 +4,10 @@
     <color name="colorPrimaryDark">#3700B3</color>
     <color name="colorAccent">#03DAC5</color>
     <color name="white">#FFFFFF</color>
-    <color name="appGreen">#61D486</color>
+    <color name="appGreen">#5FCF7C</color>
     <color name="darkGreen">#183F19</color>
     <color name="edittext_background">#F7F9FB</color>
-    <color name="hint">#9BB4B6</color>
+    <color name="hint">#A0AFA8</color>
     <color name="black">#000000</color>
     <color name="forgotPassword">#000100</color>
     <color name="grey">#7A7B7B</color>

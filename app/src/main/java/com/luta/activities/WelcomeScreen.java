@@ -27,8 +27,6 @@ import java.util.ArrayList;
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class WelcomeScreen extends AppCompatActivity {
-    private static int currentPage = 0;
-    private static int NUM_PAGES = 0;
     ArrayList<Integer> ImagesArray = new ArrayList<Integer>();
     final Integer[] IMAGES = {R.mipmap.top, R.mipmap.top};
     private AutoScrollViewPager viewPager;
@@ -43,8 +41,8 @@ public class WelcomeScreen extends AppCompatActivity {
     }
 
     private void setIds() {
-        Button newUserButton = findViewById(R.id.newUserButton);
-        Button exitingUserButton = findViewById(R.id.existingUserButton);
+        TextView newUserButton = findViewById(R.id.newUserButton);
+        TextView exitingUserButton = findViewById(R.id.existingUserButton);
         dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
         viewPager = findViewById(R.id.topImageView);
