@@ -31,7 +31,7 @@
                     android:layout_centerVertical="true"
                     android:layout_marginStart="20dp"
                     android:layout_marginEnd="20dp"
-                    android:src="@mipmap/user" />
+                    android:src="@drawable/default_user" />
 
                 <TextView
                     android:id="@+id/userNameTextView"
@@ -58,7 +58,7 @@
                 android:background="@drawable/white_box">
 
                 <TextView
-                    android:id="@+id/submitText"
+                    android:id="@+id/updateProfileText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
                     android:textSize="13dp"
@@ -83,7 +83,7 @@
                     android:layout_height="0.6dp"
                     android:layout_marginStart="10dp"
                     android:background="@color/hint"
-                    android:layout_below="@id/submitText" />
+                    android:layout_below="@id/updateProfileText" />
 
                 <TextView
                     android:id="@+id/addCarText"

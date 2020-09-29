@@ -86,7 +86,7 @@ public class LoginScreen extends AppCompatActivity {
         dialog.setCancelable(false);
         dialog.setContentView(R.layout.popup_forgot_password);
 
-        TextView submit = dialog.findViewById(R.id.submitText);
+        TextView submit = dialog.findViewById(R.id.updateProfileText);
         final TextView cancel = dialog.findViewById(R.id.cancelText);
 
         cancel.setOnClickListener(new View.OnClickListener() {

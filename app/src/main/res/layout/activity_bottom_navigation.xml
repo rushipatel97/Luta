@@ -98,8 +98,8 @@
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
-                android:padding="5dp"
-                android:src="@drawable/report_active"
+                android:padding="2dp"
+                android:src="@drawable/challenge"
                 android:tint="@color/iconInactiveColor" />
 
             <TextView
@@ -188,8 +188,9 @@
                 android:layout_height="30dp"
                 android:layout_centerHorizontal="true"
                 android:layout_weight="1"
+                android:src="@drawable/tabmore"
                 android:contentDescription="@string/app_name"
-                android:padding="5dp"
+                android:padding="2dp"
                  />
 
             <TextView

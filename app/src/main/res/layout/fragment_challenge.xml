@@ -29,7 +29,7 @@
             <ImageView
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/info"
+                android:src="@drawable/calender"
                 android:padding="5dp"
                 android:layout_marginStart="20dp"
                 android:layout_toEndOf="@id/leftIcon"
@@ -88,8 +88,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginStart="15dp"
                 android:layout_marginEnd="15dp"
-                android:scaleType="centerCrop"
-                android:background="@color/grey"
+                android:src="@drawable/smily"
                 android:id="@+id/image"/>
 
             <TextView

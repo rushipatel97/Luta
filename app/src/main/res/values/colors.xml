@@ -17,4 +17,6 @@
     <color name="background">#F9F9F9</color>
     <color name="textGreyy">#848686</color>
     <color name="iconInactiveColor">#ACADAC</color>
+    <color name="red">#ED3833</color>
+    <color name="yellloww">#F5A641</color>
 </resources>
