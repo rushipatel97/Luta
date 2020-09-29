@@ -2,6 +2,7 @@ package com.luta.fragments;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -17,6 +18,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.activities.AddCar;
 
 public class Challenge extends Fragment {
     private View view;
@@ -61,6 +63,22 @@ public class Challenge extends Fragment {
             @Override
             public void onClick(View view) {
                 dialog.cancel();
+            }
+        });
+
+        myCarView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), AddCar.class);
+                startActivity(intent);
+            }
+        });
+
+        carPoolView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), AddCar.class);
+                startActivity(intent);
             }
         });
 

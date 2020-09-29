@@ -1,15 +1,21 @@
 package com.luta.fragments;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.activities.AddCar;
+import com.luta.activities.EquivalentTreesPlanted;
+import com.luta.activities.UploadProofOfPurchase;
 
 public class Rewards extends Fragment {
     private View view;
@@ -24,6 +30,43 @@ public class Rewards extends Fragment {
     }
 
     private void setIds(){
+
+        RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
+        RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
+        RelativeLayout automobileView = view.findViewById(R.id.automobileView);
+        TextView treePlantedTrackerButton = view.findViewById(R.id.treePlantedTrackerButton);
+
+        furnaceView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), UploadProofOfPurchase.class);
+                startActivity(intent);
+            }
+        });
+
+        centralAcView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), UploadProofOfPurchase.class);
+                startActivity(intent);
+            }
+        });
+
+        automobileView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), AddCar.class);
+                startActivity(intent);
+            }
+        });
+
+        treePlantedTrackerButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), EquivalentTreesPlanted.class);
+                startActivity(intent);
+            }
+        });
 
     }
 }

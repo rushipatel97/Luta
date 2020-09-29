@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    tools:context=".activities.AddCar">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Add Car"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="16dp"
+            android:rotation="180"
+            android:src="@drawable/cancel"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/iconInactiveColor" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/selectVehicleTypeText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_below="@id/topLayout"
+        android:fontFamily="@font/poppins_medium"
+        android:text="Select your vehicle type"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp"
+        android:textStyle="bold" />
+
+    <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+        android:id="@+id/tabsView"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:layout_gravity="center_horizontal"
+        android:background="#EEEEEE"
+        app:borderWidth="0dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        app:borderColor="@color/transperent"
+        app:divider="@color/iconInactiveColor"
+        app:dividerPadding="5dp"
+        app:dividerWidth="1dp"
+        app:position="0"
+        android:layout_below="@id/selectVehicleTypeText"
+        app:radius="5dp"
+        app:ripple="false"
+        app:selectedBackground="@color/appGreen">
+
+        <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:padding="10dp"
+            app:drawable="@drawable/selected_button"
+            app:drawableGravity="top"
+            app:selectedTextColor="@color/white"
+            app:text="Gasoline"
+            app:textSize="11dp"
+            app:textColor="@color/black" />
+
+        <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:padding="10dp"
+            app:drawable="@drawable/selected_button"
+            app:drawableGravity="top"
+            app:selectedTextColor="@color/white"
+            app:text="Hybrid"
+            app:textSize="11dp"
+            app:textColor="@color/black" />
+
+
+        <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:padding="10dp"
+            app:drawable="@drawable/selected_button"
+            app:drawableGravity="top"
+            app:selectedTextColor="@color/white"
+            app:text="Electric"
+            app:textSize="11dp"
+            app:textColor="@color/black" />
+
+    </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+    <TextView
+        android:id="@+id/selectText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_below="@id/tabsView"
+        android:fontFamily="@font/poppins_medium"
+        android:text="Select your vehicle"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/carYearText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/edittext_background"
+        android:layout_below="@id/selectText"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:text="Select car year"
+        android:textSize="12dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center|start"
+        android:paddingStart="10dp"/>
+
+    <TextView
+        android:id="@+id/carMakeText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/edittext_background"
+        android:layout_below="@id/carYearText"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:text="Select car make"
+        android:textSize="12dp"
+        android:gravity="center|start"
+        android:paddingStart="10dp"/>
+
+    <TextView
+        android:id="@+id/carModelText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:background="@drawable/edittext_background"
+        android:layout_below="@id/carMakeText"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:text="Select car model"
+        android:textSize="12dp"
+        android:gravity="center|start"
+        android:paddingStart="10dp"/>
+
+
+    <TextView
+        android:id="@+id/nextButton"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/selected_button"
+        android:text="Next"
+        android:layout_alignParentBottom="true"
+        android:gravity="center"
+        android:layout_marginBottom="20dp"
+        android:textSize="14dp"
+        android:fontFamily="@font/poppins_medium"
+        android:layout_marginTop="20dp"
+        android:textAllCaps="false"
+        android:textColor="@color/white" />
+</RelativeLayout>

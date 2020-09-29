@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.EquivalentTreesPlanted">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="150dp"
+        android:background="@color/appGreen" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Equivalent Trees Planted"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="12dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/textGrey" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topLayout">
+
+        <TextView
+            android:id="@+id/youHaveText"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:text="You have"
+            android:textSize="15dp"
+            android:gravity="bottom"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="15dp"
+            android:textColor="@color/white"
+            android:fontFamily="@font/poppins_regular"/>
+
+        <TextView
+            android:id="@+id/planted"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:text="Planted"
+            android:textSize="16dp"
+            android:layout_below="@id/youHaveText"
+            android:gravity="top"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="15dp"
+            android:textColor="@color/yellow"
+            android:fontFamily="@font/poppins_bold"/>
+
+        <TextView
+            android:id="@+id/numOfTreesText"
+            android:layout_width="wrap_content"
+            android:layout_height="60dp"
+            android:text="0 Trees"
+            android:textSize="15dp"
+            android:gravity="center"
+            android:layout_toStartOf="@id/treeImage"
+            android:layout_marginStart="15dp"
+            android:textColor="@color/white"
+            android:fontFamily="@font/poppins_medium"/>
+
+        <ImageView
+            android:id="@+id/treeImage"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="8dp"
+            android:layout_marginTop="10dp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/tree"
+            android:tint="@color/white" />
+    </RelativeLayout>
+
+</RelativeLayout>
