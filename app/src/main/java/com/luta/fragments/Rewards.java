@@ -13,8 +13,10 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.activities.AccountActivityRewards;
 import com.luta.activities.AddCar;
 import com.luta.activities.EquivalentTreesPlanted;
+import com.luta.activities.RedeemGHGCoins;
 import com.luta.activities.UploadProofOfPurchase;
 
 public class Rewards extends Fragment {
@@ -35,6 +37,8 @@ public class Rewards extends Fragment {
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);
         TextView treePlantedTrackerButton = view.findViewById(R.id.treePlantedTrackerButton);
+        TextView redeemButton = view.findViewById(R.id.redeemButton);
+        TextView accountActivityButton = view.findViewById(R.id.accountActivityButton);
 
         furnaceView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -68,6 +72,21 @@ public class Rewards extends Fragment {
             }
         });
 
+        redeemButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), RedeemGHGCoins.class);
+                startActivity(intent);
+            }
+        });
+
+        accountActivityButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getContext(), AccountActivityRewards.class);
+                startActivity(intent);
+            }
+        });
     }
 }
 

@@ -28,7 +28,7 @@ import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class WelcomeScreen extends AppCompatActivity {
     ArrayList<Integer> ImagesArray = new ArrayList<Integer>();
-    final Integer[] IMAGES = {R.mipmap.top, R.mipmap.top};
+    final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
     private AutoScrollViewPager viewPager;
     private DotsIndicator dotsIndicator;
 

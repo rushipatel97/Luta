@@ -196,7 +196,7 @@
             android:weightSum="2">
 
             <TextView
-                android:id="@+id/newUserButton"
+                android:id="@+id/redeemButton"
                 android:layout_width="match_parent"
                 android:layout_height="45dp"
                 android:layout_marginStart="10dp"
@@ -211,7 +211,7 @@
                 android:textColor="@color/white" />
 
             <TextView
-                android:id="@+id/existingUserButton"
+                android:id="@+id/accountActivityButton"
                 android:layout_width="match_parent"
                 android:layout_height="45dp"
                 android:layout_marginStart="10dp"

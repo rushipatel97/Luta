@@ -27,7 +27,7 @@
             android:id="@+id/backIcon"
             android:layout_width="50dp"
             android:layout_height="50dp"
-            android:padding="12dp"
+            android:padding="15dp"
             android:rotation="180"
             android:src="@drawable/left_right"
             android:tint="@color/white" />

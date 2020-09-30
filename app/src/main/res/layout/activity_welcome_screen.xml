@@ -16,22 +16,18 @@
         android:textColor="@color/black"
         android:textSize="14dp" />
 
-    <TextView
-        android:id="@+id/lutaText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/welcomeText"
+    <ImageView
+        android:layout_width="60dp"
+        android:layout_height="50dp"
+        android:src="@drawable/banner_logo"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="10dp"
-        android:text="LUTA"
-        android:textColor="@color/appGreen"
-        android:textSize="24dp"
-        android:textStyle="bold" />
+        android:layout_below="@id/welcomeText"
+        android:id="@+id/lutaText"/>
 
     <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
         android:id="@+id/topImageView"
         android:layout_width="match_parent"
-        android:layout_height="250dp"
+        android:layout_height="220dp"
         android:layout_below="@id/lutaText"
         android:overScrollMode="never" />
 
@@ -42,7 +38,6 @@
         app:dotsColor="@color/iconInactiveColor"
         app:dotsCornerRadius="8dp"
         app:dotsSize="6dp"
-        android:layout_marginTop="-35dp"
         app:dotsSpacing="4dp"
         android:layout_centerHorizontal="true"
         android:layout_below="@id/topImageView"

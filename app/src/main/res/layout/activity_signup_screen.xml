@@ -7,19 +7,18 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_above="@id/termsAndConditionsText"
         android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center">
+            android:layout_height="wrap_content">
 
             <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
                 android:id="@+id/topImageView"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
+                android:layout_height="220dp"
                 android:overScrollMode="never" />
 
             <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
@@ -28,7 +27,6 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/topImageView"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="-35dp"
                 app:dotsColor="@color/iconInactiveColor"
                 app:dotsCornerRadius="8dp"
                 app:dotsSize="6dp"

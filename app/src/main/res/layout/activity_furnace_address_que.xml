@@ -1,32 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:background="@color/white"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent"
+    android:background="@color/white">
 
     <RelativeLayout
-        android:id="@+id/topView"
+        android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/backButton"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:padding="8dp"
-            android:src="@mipmap/back" />
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
 
         <TextView
-            android:id="@+id/titleTextView"
             android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:layout_centerHorizontal="true"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Furnace"
-            android:textColor="@color/darkGreen"
-            android:textSize="20dp"
-            android:textStyle="bold" />
+            android:text="Address"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="15dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
 
     </RelativeLayout>
 
@@ -34,89 +42,63 @@
         android:id="@+id/queTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/topView"
-        android:layout_centerHorizontal="true"
-        android:layout_margin="25dp"
-        android:gravity="center"
+        android:layout_below="@id/topLayout"
         android:layout_alignParentStart="true"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center"
         android:text="Where Do you live?"
         android:textColor="@color/appGreen"
-        android:textSize="18dp"
-        android:textStyle="bold" />
+        android:textSize="14dp" />
 
-    <ScrollView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+
+    <EditText
+        android:id="@+id/selectTimeEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/edittext_background"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="Enter your Province"
+        android:paddingStart="10dp"
+        android:paddingEnd="20dp"
         android:layout_below="@id/queTextView"
-        android:layout_marginTop="10dp"
-        android:overScrollMode="never">
-
-        <RelativeLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
-
-            <EditText
-                android:id="@+id/selectDayEditText"
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/edittext_background"
-                android:hint="Enter your city name"
-                android:inputType="textEmailAddress"
-                android:paddingStart="10dp"
-                android:paddingEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
 
 
-            <EditText
-                android:id="@+id/selectTimeEditText"
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:layout_below="@id/selectDayEditText"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/edittext_background"
-                android:hint="Enter your Province"
-                android:inputType="textEmailAddress"
-                android:paddingStart="10dp"
-                android:paddingEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+    <EditText
+        android:id="@+id/countryEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/selectTimeEditText"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/edittext_background"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="Select Your City"
+        android:paddingStart="10dp"
+        android:paddingEnd="20dp"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
 
 
-            <EditText
-                android:id="@+id/countryEditText"
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:layout_below="@id/selectTimeEditText"
-                android:layout_marginStart="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="20dp"
-                android:background="@drawable/edittext_background"
-                android:hint="Enter your Postal Code"
-                android:inputType="textEmailAddress"
-                android:paddingStart="10dp"
-                android:paddingEnd="20dp"
-                android:layout_marginTop="20dp"
-                android:textColorHint="@color/hint"
-                android:textSize="13dp" />
-
-            <Button
-                android:id="@+id/nextButton"
-                android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:layout_below="@id/countryEditText"
-                android:layout_margin="20dp"
-                android:background="@drawable/selected_button"
-                android:text="Next"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="18dp" />
-        </RelativeLayout>
-    </ScrollView>
+    <TextView
+        android:id="@+id/nextButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="15dp"
+        android:background="@drawable/selected_button"
+        android:gravity="center"
+        android:text="Next"
+        android:fontFamily="@font/poppins_medium"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
 
 </RelativeLayout>

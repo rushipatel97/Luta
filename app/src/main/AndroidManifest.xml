@@ -15,7 +15,7 @@
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         tools:ignore="LockedOrientationActivity">
-        <activity android:name=".activities.DailyEnagementGraph" />
+
         <activity
             android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
@@ -96,6 +96,18 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.EquivalentTreesPlanted"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.FurnaceAddress"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.DailyEnagementGraph"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.AccountActivityRewards"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
     </application>

@@ -2,7 +2,7 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="fill_parent"
     android:layout_height="fill_parent"
-    android:padding="1dip" >
+    android:padding="5dp" >
 
     <ImageView
         android:id="@+id/image"
@@ -10,5 +10,6 @@
         android:layout_height="fill_parent"
         android:adjustViewBounds="true"
         android:layout_gravity="center"
-        android:scaleType="centerCrop" />
+        android:padding="5dp"
+        android:scaleType="fitCenter" />
 </FrameLayout>

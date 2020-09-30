@@ -11,6 +11,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 
 import com.luta.R;
@@ -26,13 +27,15 @@ public class RedeemGHGCoins extends AppCompatActivity {
 
     }
 
-    private void setIds(){
-        RecyclerView recyclerView = findViewById(R.id.redeemGHGCoinsRecyclerView);
-        AdapterRedeemGHGCoins adapterRedeemGHGCoins = new AdapterRedeemGHGCoins(RedeemGHGCoins.this);
-        final LinearLayoutManager layoutManager = new  LinearLayoutManager(RedeemGHGCoins.this);
-        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setAdapter(adapterRedeemGHGCoins);
+    private void setIds() {
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        backIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
     }
 }

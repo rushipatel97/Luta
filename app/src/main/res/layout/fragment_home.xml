@@ -172,8 +172,9 @@
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
                     android:padding="13dp"
+                    android:tint="#767E7C"
                     android:scaleType="fitCenter"
-                    android:src="@mipmap/ghg" />
+                    android:src="@drawable/challenge" />
 
 
                 <TextView
