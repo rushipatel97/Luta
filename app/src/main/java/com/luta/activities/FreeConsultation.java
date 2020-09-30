@@ -6,12 +6,12 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
 
-public class EnterNumOfCoinsRedeem extends AppCompatActivity {
+public class FreeConsultation extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_redeem_g_h_g_coins_enter_coins);
+        setContentView(R.layout.activity_book_free_home_consultation);
 
 
     }

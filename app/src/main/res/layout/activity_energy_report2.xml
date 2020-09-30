@@ -1,0 +1,336 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.EquivalentTreesPlanted">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@color/appGreen" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Energy Report"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="15dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/iconInactiveColor" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/transperent">
+
+            <TextView
+                android:id="@+id/youHaveText"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="bottom"
+                android:text="Hello, here is your"
+                android:textColor="@color/white"
+                android:textSize="15dp" />
+
+            <TextView
+                android:id="@+id/planted"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@id/youHaveText"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_bold"
+                android:gravity="top"
+                android:text="@string/energy_ghg_reports"
+                android:textColor="@color/yellow"
+                android:textSize="16dp" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView"
+                android:layout_width="wrap_content"
+                android:layout_height="28dp"
+                android:layout_below="@id/planted"
+                android:layout_alignParentEnd="true"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="@color/appGreen"
+                app:borderColor="@color/lightYellow"
+                app:borderWidth="1dp"
+                app:divider="@color/transperent"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@color/lightYellow">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/appGreen"
+                    app:text="GHG"
+                    app:textColor="@color/lightYellow"
+                    app:textSize="11dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:layout_width="50dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/appGreen"
+                    app:text="$$$"
+                    app:textColor="@color/lightYellow"
+                    app:textSize="11dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tabsView"
+                android:layout_margin="15dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <TextView
+                    android:id="@+id/detailedStatsText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Detailed Stats"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
+
+                <TextView
+                    android:id="@+id/dropDownOptionText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:background="@drawable/grey_box"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="30dp"
+                    android:text="Detailed Stats"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+
+                <ImageView
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:padding="8dp"
+                    android:rotation="90"
+                    android:src="@drawable/left_right"
+                    android:tint="@color/iconInactiveColor" />
+
+                <RelativeLayout
+                    android:id="@+id/graphView"
+                    android:layout_width="match_parent"
+                    android:layout_height="150dp"
+                    android:layout_below="@id/detailedStatsText">
+
+                </RelativeLayout>
+
+                <TextView
+                    android:id="@+id/airCondiText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/graphView"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Air Conditioning"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+
+                <ImageView
+                    android:id="@+id/image1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/airCondiText"
+                    android:layout_marginStart="15dp"
+                    android:padding="3dp"
+                    android:src="@drawable/square"
+                    android:tint="@color/graphPink" />
+
+                <TextView
+                    android:id="@+id/text1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="15dp"
+                    android:layout_below="@id/airCondiText"
+                    android:layout_marginStart="10dp"
+                    android:layout_toEndOf="@id/image1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="Current Estimated Annual Energy Cost"
+                    android:textColor="@color/textGrey"
+                    android:textSize="12dp" />
+
+                <ImageView
+                    android:id="@+id/image2"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/image1"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:padding="3dp"
+                    android:src="@drawable/square"
+                    android:tint="@color/graphBlue" />
+
+                <TextView
+                    android:id="@+id/text2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/image1"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_toEndOf="@id/image2"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="Optimal Annual Energy Cost"
+                    android:textColor="@color/textGrey"
+                    android:textSize="12dp" />
+
+                <ImageView
+                    android:id="@+id/image3"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/image2"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_marginBottom="15dp"
+                    android:padding="3dp"
+                    android:src="@drawable/square"
+                    android:tint="@color/graphYellow" />
+
+                <TextView
+                    android:id="@+id/text3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/image2"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_toEndOf="@id/image2"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="Estimated Annual Energy Cost Reductio.."
+                    android:textColor="@color/textGrey"
+                    android:textSize="12dp" />
+
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/bookNowText"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@id/relativeLayout"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="Book Now"
+                android:textColor="@color/black"
+                android:textSize="13dp" />
+
+            <TextView
+                android:id="@+id/freeConsultasnButton"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/bookNowText"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/selected_button"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="Free Heating/Cooling Consultation"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+            <TextView
+                android:id="@+id/bookTestDriveButton"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/freeConsultasnButton"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="10dp"
+                android:layout_weight="1"
+                android:background="@drawable/unselected_button"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="Book a Test Drive"
+                android:textAllCaps="false"
+                android:textColor="@color/appGreen"
+                android:textSize="14dp" />
+
+        </RelativeLayout>
+
+    </ScrollView>
+</RelativeLayout>

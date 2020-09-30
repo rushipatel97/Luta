@@ -82,7 +82,7 @@
                     android:layout_below="@id/oneTo5TextView"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="5dp"
-                    android:padding="12dp"
+                    android:padding="10dp"
                     android:src="@drawable/unselected_radio_button" />
 
                 <TextView
@@ -105,7 +105,7 @@
                     android:layout_below="@id/sixTo10TextView"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="5dp"
-                    android:padding="12dp"
+                    android:padding="10dp"
                     android:src="@drawable/unselected_radio_button" />
 
                 <TextView
@@ -128,7 +128,7 @@
                     android:layout_below="@id/elevenTo15TextView"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="5dp"
-                    android:padding="12dp"
+                    android:padding="10dp"
                     android:src="@drawable/unselected_radio_button" />
 
                 <TextView

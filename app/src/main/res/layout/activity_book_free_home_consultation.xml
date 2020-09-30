@@ -7,29 +7,36 @@
     tools:context=".activities.BookFreeHomeConsultation">
 
     <RelativeLayout
-        android:id="@+id/topView"
+        android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/backButton"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:padding="8dp"
-            android:src="@mipmap/back" />
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
 
         <TextView
-            android:id="@+id/titleTextView"
             android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:layout_centerHorizontal="true"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
             android:gravity="center"
-            android:text="Book Free Home Consultation"
-            android:textColor="@color/black"
-            android:textSize="20dp"
-            android:textStyle="bold" />
+            android:fontFamily="@font/poppins_medium"
+            android:text="Book Free In-Home Consultation"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
 
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="15dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/iconInactiveColor" />
 
     </RelativeLayout>
 
@@ -37,7 +44,7 @@
         android:id="@+id/scroolView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/topView"
+        android:layout_below="@id/topLayout"
         android:overScrollMode="never">
 
         <RelativeLayout
@@ -45,103 +52,106 @@
             android:layout_height="wrap_content">
 
             <TextView
-                android:id="@+id/secQueTextView"
+                android:id="@+id/queTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:gravity="center"
+                android:layout_centerHorizontal="true"
+                android:layout_margin="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center|start"
                 android:text="When would be the best time to contact you?"
                 android:textColor="@color/black"
-                android:textSize="13dp" />
+                android:textSize="14dp" />
 
             <ImageView
                 android:id="@+id/morningButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_below="@id/secQueTextView"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_below="@id/queTextView"
+                android:layout_marginStart="15dp"
                 android:padding="10dp"
                 android:src="@drawable/selected_radio_button" />
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:layout_below="@id/secQueTextView"
+                android:layout_height="40dp"
+                android:layout_below="@id/queTextView"
                 android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
                 android:layout_toEndOf="@id/morningButton"
                 android:gravity="center|start"
                 android:text="Morning"
-                android:textColor="@color/black"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
             <ImageView
                 android:id="@+id/afternoonButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/morningButton"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
                 android:padding="10dp"
-                android:src="@drawable/selected_radio_button" />
+                android:src="@drawable/unselected_radio_button" />
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/morningButton"
                 android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="5dp"
                 android:layout_toEndOf="@id/afternoonButton"
                 android:gravity="center|start"
                 android:text="Afternoon"
-                android:textColor="@color/black"
-                android:textSize="13dp" />
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/textGrey"
+                android:textSize="13dp"/>
 
             <ImageView
                 android:id="@+id/eveningButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/afternoonButton"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
                 android:padding="10dp"
-                android:src="@drawable/selected_radio_button" />
+                android:src="@drawable/unselected_radio_button" />
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/afternoonButton"
                 android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
-                android:layout_toEndOf="@id/eveningButton"
+                android:layout_marginTop="5dp"
+                android:layout_toEndOf="@id/afternoonButton"
                 android:gravity="center|start"
                 android:text="Evening"
-                android:textColor="@color/black"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
             <ImageView
                 android:id="@+id/anytimeButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/eveningButton"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
                 android:padding="10dp"
-                android:src="@drawable/selected_radio_button" />
+                android:src="@drawable/unselected_radio_button" />
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/eveningButton"
                 android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
-                android:layout_toEndOf="@id/anytimeButton"
+                android:layout_marginTop="5dp"
+                android:layout_toEndOf="@id/eveningButton"
                 android:gravity="center|start"
                 android:text="Anytime"
-                android:textColor="@color/black"
+                android:fontFamily="@font/poppins_medium"
+                android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
             <TextView
@@ -153,15 +163,16 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Name"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/selectBrandEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/choodeBrandText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -170,9 +181,10 @@
                 android:hint="John Doe"
                 android:inputType="number"
                 android:paddingStart="10dp"
+                android:fontFamily="@font/poppins_regular"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/kmsQueText"
@@ -183,15 +195,16 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Address Line 1"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/chooseModelEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/kmsQueText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -199,10 +212,11 @@
                 android:background="@drawable/edittext_background"
                 android:hint="24 Ikkina Road"
                 android:inputType="number"
+                android:fontFamily="@font/poppins_regular"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/dealerLocationText"
@@ -211,17 +225,18 @@
                 android:layout_below="@id/chooseModelEditText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppins_medium"
                 android:layout_marginEnd="20dp"
                 android:text="Address Line 2"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/dealerLocationEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/dealerLocationText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -230,9 +245,10 @@
                 android:hint="Tellebudgera Creek"
                 android:inputType="number"
                 android:paddingStart="10dp"
+                android:fontFamily="@font/poppins_regular"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/selectDayText"
@@ -243,15 +259,16 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="City"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/selectDayEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/selectDayText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -259,10 +276,11 @@
                 android:background="@drawable/edittext_background"
                 android:hint="Brampton"
                 android:inputType="number"
+                android:fontFamily="@font/poppins_regular"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/provinceText"
@@ -273,26 +291,28 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Province"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/selectTimeEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/provinceText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:hint="Ontario"
+                android:fontFamily="@font/poppins_regular"
                 android:inputType="number"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/postalCodeText"
@@ -303,8 +323,9 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Postal Code"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
@@ -312,7 +333,7 @@
             <EditText
                 android:id="@+id/postalCodeEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/postalCodeText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -322,8 +343,9 @@
                 android:inputType="number"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
+                android:fontFamily="@font/poppins_regular"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/phoneNumberText"
@@ -334,15 +356,16 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Phone Number"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/phoneNumEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/phoneNumberText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -352,8 +375,9 @@
                 android:inputType="number"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
+                android:fontFamily="@font/poppins_regular"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/emailAddressText"
@@ -364,15 +388,16 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:text="Email Address"
+                android:fontFamily="@font/poppins_medium"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <EditText
                 android:id="@+id/emailEditText"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/emailAddressText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
@@ -382,8 +407,9 @@
                 android:inputType="number"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
+                android:fontFamily="@font/poppins_regular"
                 android:textColorHint="@color/hint"
-                android:textSize="13dp" />
+                android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/likeToContactText"
@@ -393,69 +419,74 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_medium"
                 android:text="How would you like to be contacted?"
                 android:textColor="@color/black"
-                android:textSize="13dp">
+                android:textSize="12dp">
 
             </TextView>
 
             <ImageView
                 android:id="@+id/phoneButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/likeToContactText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginStart="15dp"
                 android:padding="10dp"
+                android:layout_marginTop="10dp"
                 android:src="@drawable/selected_radio_button" />
 
             <TextView
                 android:id="@+id/phoneText"
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_height="40dp"
+                android:fontFamily="@font/poppins_regular"
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="10dp"
                 android:layout_toEndOf="@id/phoneButton"
                 android:gravity="center|start"
                 android:text="Phone"
-                android:textColor="@color/black"
-                android:textSize="13dp" />
+                android:textColor="@color/textGrey"
+                android:textSize="12dp" />
 
             <ImageView
                 android:id="@+id/emailButton"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/likeToContactText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_toEndOf="@id/phoneText"
+                android:layout_marginStart="15dp"
                 android:padding="10dp"
+                android:layout_toEndOf="@id/phoneText"
+                android:layout_marginTop="10dp"
                 android:src="@drawable/selected_radio_button" />
 
             <TextView
                 android:layout_width="wrap_content"
-                android:layout_height="50dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="10dp"
                 android:layout_toEndOf="@id/emailButton"
                 android:gravity="center|start"
                 android:text="Email"
-                android:textColor="@color/black"
-                android:textSize="13dp" />
+                android:fontFamily="@font/poppins_regular"
+                android:textColor="@color/textGrey"
+                android:textSize="12dp" />
 
-            <Button
+            <TextView
                 android:id="@+id/submitButton"
                 android:layout_width="match_parent"
                 android:layout_height="45dp"
                 android:layout_below="@id/emailButton"
-                android:layout_margin="20dp"
+                android:layout_margin="15dp"
                 android:background="@drawable/selected_button"
                 android:text="Submit"
+                android:gravity="center"
+                android:fontFamily="@font/poppins_medium"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
-                android:textSize="18dp" />
+                android:textSize="14dp" />
 
 
         </RelativeLayout>
