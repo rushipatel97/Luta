@@ -23,4 +23,6 @@
     <color name="graphPink">#CE65D6</color>
     <color name="graphBlue">#4DA8EB</color>
     <color name="graphYellow">#F5AB6C</color>
+    <color name="grey_1">#9E9E9E</color>
+    <color name="view1">#E0DFDF</color>
 </resources>

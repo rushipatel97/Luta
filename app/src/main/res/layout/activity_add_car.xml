@@ -61,11 +61,11 @@
         android:layout_height="28dp"
         android:layout_gravity="center_horizontal"
         android:background="#EEEEEE"
-        app:borderWidth="0dp"
+        app:borderWidth="2dp"
+        app:borderColor="#EEEEEE"
         android:layout_marginTop="15dp"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
-        app:borderColor="@color/transperent"
         app:divider="@color/iconInactiveColor"
         app:dividerPadding="5dp"
         app:dividerWidth="1dp"
@@ -141,6 +141,7 @@
         android:layout_marginTop="15dp"
         android:text="Select car year"
         android:textSize="12dp"
+        android:textColor="@color/hint"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
         android:paddingStart="10dp"/>
@@ -157,6 +158,7 @@
         android:layout_marginTop="15dp"
         android:text="Select car make"
         android:textSize="12dp"
+        android:textColor="@color/hint"
         android:gravity="center|start"
         android:paddingStart="10dp"/>
 
@@ -172,6 +174,7 @@
         android:fontFamily="@font/poppins_regular"
         android:text="Select car model"
         android:textSize="12dp"
+        android:textColor="@color/hint"
         android:gravity="center|start"
         android:paddingStart="10dp"/>
 

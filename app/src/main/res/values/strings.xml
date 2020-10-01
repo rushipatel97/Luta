@@ -10,9 +10,14 @@
     <string name="previous">Previous</string>
 
     <string name="hello_first_fragment">Hello first fragment</string>
+    <string name="disclaimer_text">The values presented are estimates, based on average house gas consumption and average gas cost. The actual emissions and costs may differ.
+                     An accurate estimate may be obtained through an "in-home consultation"
+                     from one of our experts. Please contact our vendor partner for a free consultation. To book an appointment see above.</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
     <string name="redemption_terms_conditions"><![CDATA[Redemption Terms & Conditions]]></string>
-    <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points">Our team is going through it.Check back after some time for the credited rewards points</string>
+    <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points">Our team is going through it.Check back after some time for the credited rewards coins</string>
     <string name="terms_conditions"><![CDATA[Terms & Conditions]]></string>
     <string name="energy_ghg_reports"><![CDATA[Energy & GHG Reports]]></string>
+
+
 </resources>

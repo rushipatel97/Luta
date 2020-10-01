@@ -4,6 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="#F9F9F7"
     tools:context=".activities.EquivalentTreesPlanted">
 
     <RelativeLayout
@@ -187,6 +188,36 @@
                     android:layout_height="150dp"
                     android:layout_below="@id/detailedStatsText">
 
+                    <com.github.mikephil.charting.charts.HorizontalBarChart
+                        android:id="@+id/chart1"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@android:color/white"
+                        android:layout_above="@+id/seekBar1"/>
+
+                    <SeekBar
+                        android:id="@+id/seekBar2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentBottom="true"
+                        android:layout_alignParentLeft="true"
+                        android:layout_margin="8dp"
+                        android:layout_marginRight="5dp"
+                        android:max="200"
+                        android:paddingBottom="12dp" />
+
+                    <SeekBar
+                        android:id="@+id/seekBar1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_above="@+id/seekBar2"
+                        android:layout_margin="8dp"
+                        android:layout_marginBottom="35dp"
+                        android:layout_marginRight="5dp"
+                        android:max="500"
+                        android:paddingBottom="12dp" />
+
+
                 </RelativeLayout>
 
                 <TextView
@@ -280,11 +311,17 @@
 
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/buttonRelativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/relativeLayout"
+                android:background="@color/white">
+
             <TextView
                 android:id="@+id/bookNowText"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
-                android:layout_below="@id/relativeLayout"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="10dp"
@@ -330,7 +367,66 @@
                 android:textColor="@color/appGreen"
                 android:textSize="14dp" />
 
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_below="@id/buttonRelativeLayout">
+
+                <TextView
+                    android:id="@+id/dataSourcesText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Data Sources:"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textSize="8dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="10dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Natural Resources Canada, Enbridge Gas"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="8dp"
+                    android:layout_toEndOf="@id/dataSourcesText"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="5dp"/>
+
+                <TextView
+                    android:id="@+id/disclaimerText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Disclaimer:"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textSize="8dp"
+                    android:layout_below="@id/dataSourcesText"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="10dp"/>
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/disclaimer_text"
+                    android:textColor="@color/black"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textSize="8dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_below="@id/dataSourcesText"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginStart="70dp"/>
+
+
+            </RelativeLayout>
+
         </RelativeLayout>
+
+
 
     </ScrollView>
 </RelativeLayout>

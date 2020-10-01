@@ -7,32 +7,6 @@
     tools:context=".activities.ThankYouScreen">
 
     <RelativeLayout
-        android:id="@+id/topView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/backButton"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:padding="8dp"
-            android:src="@mipmap/back" />
-
-        <TextView
-            android:id="@+id/titleTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:layout_centerHorizontal="true"
-            android:gravity="center"
-            android:text="Earn(Furnace)"
-            android:textColor="@color/black"
-            android:textSize="20dp"
-            android:textStyle="bold" />
-
-    </RelativeLayout>
-
-    <RelativeLayout
         android:id="@+id/mainLayout"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -51,8 +25,11 @@
             android:layout_height="wrap_content"
             android:layout_below="@id/likeIcon"
             android:layout_centerHorizontal="true"
+            android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
-            android:text="Thank You! Receipt Uploaded"
+            android:layout_marginEnd="20dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Thank You! Proof of Purchase Uploaded"
             android:textColor="@color/appGreen"
             android:textSize="16dp"
             android:textStyle="bold" />
@@ -66,6 +43,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
+            android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points"
             android:textColor="@color/textGreyy"
@@ -73,5 +51,19 @@
             android:textStyle="bold" />
 
     </RelativeLayout>
+
+    <TextView
+        android:id="@+id/signUpButtonButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="15dp"
+        android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="Got it!"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
 
 </RelativeLayout>
