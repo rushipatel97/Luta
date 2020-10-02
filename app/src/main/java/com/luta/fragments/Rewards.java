@@ -43,7 +43,7 @@ public class Rewards extends Fragment {
         furnaceView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), UploadProofOfPurchase.class);
+                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
                 startActivity(intent);
             }
         });
@@ -51,7 +51,7 @@ public class Rewards extends Fragment {
         centralAcView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), UploadProofOfPurchase.class);
+                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
                 startActivity(intent);
             }
         });
@@ -59,7 +59,7 @@ public class Rewards extends Fragment {
         automobileView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), AddCar.class);
+                Intent intent = new Intent(getActivity(), AddCar.class);
                 startActivity(intent);
             }
         });
@@ -67,7 +67,7 @@ public class Rewards extends Fragment {
         treePlantedTrackerButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), EquivalentTreesPlanted.class);
+                Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
                 startActivity(intent);
             }
         });
@@ -75,7 +75,7 @@ public class Rewards extends Fragment {
         redeemButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), RedeemGHGCoins.class);
+                Intent intent = new Intent(getActivity(), RedeemGHGCoins.class);
                 startActivity(intent);
             }
         });
@@ -83,7 +83,7 @@ public class Rewards extends Fragment {
         accountActivityButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), AccountActivityRewards.class);
+                Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
                 startActivity(intent);
             }
         });

@@ -6,7 +6,6 @@
     android:background="@color/white"
     tools:context=".activities.UploadProofOfPurchase">
 
-
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"

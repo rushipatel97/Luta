@@ -34,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="0.6dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/grey" />
+            android:background="@color/iconInactiveColor" />
 
     </RelativeLayout>
 
@@ -75,11 +75,10 @@
         <RelativeLayout
             android:id="@+id/relativeLayout"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/selectOneText">
+            android:layout_height="wrap_content">
 
             <RelativeLayout
-                android:id="@+id/highEfficiencyView"
+                android:id="@+id/standardEffeciencyView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_marginStart="20dp"
@@ -124,7 +123,7 @@
                 android:id="@+id/midEfficiencyView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
-                android:layout_below="@id/highEfficiencyView"
+                android:layout_below="@id/standardEffeciencyView"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
@@ -164,7 +163,7 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/standardEfficiencyView"
+                android:id="@+id/hignEfficiencyView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_below="@id/midEfficiencyView"

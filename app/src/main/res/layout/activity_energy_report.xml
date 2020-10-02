@@ -192,15 +192,15 @@
                         android:id="@+id/chart1"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:background="@android:color/white"
-                        android:layout_above="@+id/seekBar1"/>
+                        android:layout_above="@+id/seekBar1"
+                        android:background="@android:color/white" />
 
                     <SeekBar
                         android:id="@+id/seekBar2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentBottom="true"
                         android:layout_alignParentLeft="true"
+                        android:layout_alignParentBottom="true"
                         android:layout_margin="8dp"
                         android:layout_marginRight="5dp"
                         android:max="200"
@@ -212,8 +212,8 @@
                         android:layout_height="wrap_content"
                         android:layout_above="@+id/seekBar2"
                         android:layout_margin="8dp"
-                        android:layout_marginBottom="35dp"
                         android:layout_marginRight="5dp"
+                        android:layout_marginBottom="35dp"
                         android:max="500"
                         android:paddingBottom="12dp" />
 
@@ -318,114 +318,113 @@
                 android:layout_below="@id/relativeLayout"
                 android:background="@color/white">
 
-            <TextView
-                android:id="@+id/bookNowText"
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_alignParentStart="true"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Book Now"
-                android:textColor="@color/black"
-                android:textSize="13dp" />
+                <TextView
+                    android:id="@+id/bookNowText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Book Now"
+                    android:textColor="@color/black"
+                    android:textSize="13dp" />
 
-            <TextView
-                android:id="@+id/freeConsultasnButton"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_below="@id/bookNowText"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="15dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/selected_button"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Free Heating/Cooling Consultation"
-                android:textAllCaps="false"
-                android:textColor="@color/white"
-                android:textSize="14dp" />
+                <TextView
+                    android:id="@+id/freeConsultasnButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/bookNowText"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/selected_button"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Free Heating/Cooling Consultation"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="14dp" />
 
-            <TextView
-                android:id="@+id/bookTestDriveButton"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_below="@id/freeConsultasnButton"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="15dp"
-                android:layout_marginBottom="10dp"
-                android:layout_weight="1"
-                android:background="@drawable/unselected_button"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Book a Test Drive"
-                android:textAllCaps="false"
-                android:textColor="@color/appGreen"
-                android:textSize="14dp" />
+                <TextView
+                    android:id="@+id/bookTestDriveButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/freeConsultasnButton"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unselected_button"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Book a Test Drive"
+                    android:textAllCaps="false"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
 
             </RelativeLayout>
 
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:layout_below="@id/buttonRelativeLayout">
+                android:layout_below="@id/buttonRelativeLayout"
+                android:layout_marginTop="10dp">
 
                 <TextView
                     android:id="@+id/dataSourcesText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
                     android:text="Data Sources:"
                     android:textColor="@color/black"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textSize="8dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="10dp"/>
+                    android:textSize="8dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/dataSourcesText"
+                    android:fontFamily="@font/poppins_regular"
                     android:text="Natural Resources Canada, Enbridge Gas"
                     android:textColor="@color/black"
-                    android:fontFamily="@font/poppins_regular"
-                    android:textSize="8dp"
-                    android:layout_toEndOf="@id/dataSourcesText"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="5dp"/>
+                    android:textSize="8dp" />
 
                 <TextView
                     android:id="@+id/disclaimerText"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/dataSourcesText"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
                     android:text="Disclaimer:"
                     android:textColor="@color/black"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textSize="8dp"
-                    android:layout_below="@id/dataSourcesText"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="10dp"/>
+                    android:textSize="8dp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_below="@id/dataSourcesText"
+                    android:layout_marginStart="70dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins_regular"
                     android:text="@string/disclaimer_text"
                     android:textColor="@color/black"
-                    android:fontFamily="@font/poppins_regular"
-                    android:textSize="8dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_below="@id/dataSourcesText"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="70dp"/>
+                    android:textSize="8dp" />
 
 
             </RelativeLayout>
 
         </RelativeLayout>
-
 
 
     </ScrollView>

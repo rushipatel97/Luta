@@ -1,8 +1,14 @@
 package com.luta.activities;
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -31,7 +37,9 @@ public class BottomNavigation extends AppCompatActivity {
     private ImageView lastItem;
     private RelativeLayout homeView, challengeView, rewardsView, resourcesView, moreView;
     private ImageView homeTab, challengeTab, rewardsTab, resourceTab, moreTab;
+    private ImageView editCarIcon,addDataIcon,graphIcon;
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
+    private TextView titleText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +64,34 @@ public class BottomNavigation extends AppCompatActivity {
         rewardsText = findViewById(R.id.rewardsText);
         resourceText = findViewById(R.id.resourceText);
         moreText = findViewById(R.id.moreText);
+        editCarIcon = findViewById(R.id.editCarIcon);
+        addDataIcon = findViewById(R.id.addDataIcon);
+        graphIcon = findViewById(R.id.graphIcon);
+        titleText = findViewById(R.id.titleText);
+
+        addDataIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                showDialog(BottomNavigation.this);
+            }
+        });
+
+        editCarIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+               Intent intent = new Intent(BottomNavigation.this,AddCar.class);
+               intent.putExtra("updateCar",true);
+               startActivity(intent);
+            }
+        });
+
+        graphIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(BottomNavigation.this,DailyEnagementGraph.class);
+                startActivity(intent);
+            }
+        });
 
         viewPager = findViewById(R.id.viewPager);
         setViewPager(viewPager);
@@ -65,6 +101,7 @@ public class BottomNavigation extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 setTab(1);
+                setTitleTextAndIcons(1);
             }
         });
 
@@ -72,6 +109,7 @@ public class BottomNavigation extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 setTab(2);
+                setTitleTextAndIcons(2);
             }
         });
 
@@ -79,6 +117,7 @@ public class BottomNavigation extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 setTab(3);
+                setTitleTextAndIcons(3);
             }
         });
 
@@ -86,6 +125,7 @@ public class BottomNavigation extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 setTab(4);
+                setTitleTextAndIcons(4);
             }
         });
 
@@ -93,8 +133,45 @@ public class BottomNavigation extends AppCompatActivity {
             @Override
             public void onClick(View view) {
                 setTab(5);
+                setTitleTextAndIcons(5);
             }
         });
+    }
+
+    public void setTitleTextAndIcons(int pageNum){
+
+        if (graphIcon.getVisibility()!=View.GONE){
+            graphIcon.setVisibility(View.GONE);
+        }
+        if (addDataIcon.getVisibility()!=View.GONE){
+            addDataIcon.setVisibility(View.GONE);
+        }
+        if (editCarIcon.getVisibility()!=View.GONE){
+            editCarIcon.setVisibility(View.GONE);
+        }
+
+        if (pageNum==1){
+            titleText.setText("Home");
+        }else if (pageNum==2){
+            titleText.setText("Daily GHG Challenge");
+            if (graphIcon.getVisibility()!=View.VISIBLE){
+                graphIcon.setVisibility(View.VISIBLE);
+            }
+            if (addDataIcon.getVisibility()!=View.VISIBLE){
+                addDataIcon.setVisibility(View.VISIBLE);
+            }
+            if (editCarIcon.getVisibility()!=View.VISIBLE){
+                editCarIcon.setVisibility(View.VISIBLE);
+            }
+        }else if (pageNum==3){
+            titleText.setText("GHG Rewards Portal");
+        }else if (pageNum==4){
+            titleText.setText("Resources");
+        }else if (pageNum==5){
+            titleText.setText("More");
+        }
+
+
     }
 
     private void setBottomView(int position, ImageView item) {
@@ -118,7 +195,7 @@ public class BottomNavigation extends AppCompatActivity {
         }
     }
 
-    private void setTab(int whichTab) {
+    public void setTab(int whichTab) {
         if (whichTab == 1) {
             setBottomView(position, lastItem);
             viewPager.setCurrentItem(0);
@@ -198,5 +275,45 @@ public class BottomNavigation extends AppCompatActivity {
         viewPager.setOffscreenPageLimit(5);
     }
 
+    public void showDialog(Context context) {
+        final Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_add_data);
 
+        EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
+        TextView addButton = dialog.findViewById(R.id.addButton);
+        ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
+        RelativeLayout myCarView = dialog.findViewById(R.id.myCarView);
+        RelativeLayout publicTransportView = dialog.findViewById(R.id.publicTransportView);
+        RelativeLayout carPoolView = dialog.findViewById(R.id.carPoolView);
+        RelativeLayout motorBikeView = dialog.findViewById(R.id.motorBikeView);
+        RelativeLayout bikeView = dialog.findViewById(R.id.bikeView);
+        RelativeLayout walkView = dialog.findViewById(R.id.walkView);
+
+        cancelIcon.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                dialog.cancel();
+            }
+        });
+
+        myCarView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+                startActivity(intent);
+            }
+        });
+
+        carPoolView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+                startActivity(intent);
+            }
+        });
+
+        dialog.show();
+    }
 }

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/background">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -39,7 +39,7 @@
             android:layout_width="match_parent"
             android:layout_height="0.6dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/grey" />
+            android:background="@color/iconInactiveColor" />
 
     </RelativeLayout>
 
@@ -86,20 +86,20 @@
         android:id="@+id/buttonView"
         android:layout_width="match_parent"
         android:layout_height="80dp"
-        android:layout_margin="15dp"
-        android:elevation="3dp"
         android:layout_alignParentBottom="true"
-        android:background="@drawable/white_box">
+        android:layout_margin="15dp"
+        android:background="@drawable/white_box"
+        android:elevation="3dp">
 
         <TextView
             android:layout_width="80dp"
             android:layout_height="wrap_content"
             android:layout_alignParentStart="true"
-            android:gravity="center|start"
-            android:layout_marginStart="15dp"
             android:layout_centerVertical="true"
-            android:text="Current Balance"
+            android:layout_marginStart="15dp"
             android:fontFamily="@font/poppins_medium"
+            android:gravity="center|start"
+            android:text="Current Balance"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -110,24 +110,24 @@
             android:layout_centerVertical="true"
             android:layout_marginEnd="15dp">
 
-        <TextView
-            android:id="@+id/twentyFiveText"
-            android:layout_width="wrap_content"
-            android:layout_height="40dp"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="bottom"
-            android:text="0"
-            android:textColor="@color/black"
-            android:textSize="16dp" />
+            <TextView
+                android:id="@+id/twentyFiveText"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="bottom"
+                android:text="0"
+                android:textColor="@color/black"
+                android:textSize="16dp" />
 
-        <ImageView
-            android:id="@+id/coinImage"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginTop="6dp"
-            android:layout_toEndOf="@id/twentyFiveText"
-            android:padding="3dp"
-            android:src="@mipmap/coin" />
+            <ImageView
+                android:id="@+id/coinImage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginTop="6dp"
+                android:layout_toEndOf="@id/twentyFiveText"
+                android:padding="3dp"
+                android:src="@mipmap/coin" />
 
         </RelativeLayout>
     </RelativeLayout>

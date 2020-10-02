@@ -1,181 +1,865 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/white"
+    tools:context=".activities.AutomobileAudit">
 
     <RelativeLayout
-        android:id="@+id/topView"
+        android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/backButton"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:layout_marginStart="10dp"
-            android:padding="8dp"
-            android:src="@mipmap/back" />
+        android:layout_height="50.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
 
         <TextView
-            android:id="@+id/titleTextView"
             android:layout_width="wrap_content"
-            android:layout_height="50dp"
-            android:layout_centerHorizontal="true"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Automobile Audit"
-            android:textColor="@color/darkGreen"
-            android:textSize="20dp"
-            android:textStyle="bold" />
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:padding="15dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            android:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.6dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/iconInactiveColor" />
 
     </RelativeLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/scrollView"
-        android:overScrollMode="never"
-        android:layout_above="@id/nextButton"
-        android:layout_below="@id/topView">
+        android:layout_above="@id/buttonView"
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never">
 
-    <RelativeLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:text="Howmany kilometers do you drive in a year?"
-            android:id="@+id/emailText"
-            android:textSize="13dp"
-            android:textColor="@color/black"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp">
-
-        </TextView>
-
-
-        <EditText
-            android:id="@+id/emailEditText"
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Enter Kilometers"
-            android:inputType="number"
-            android:paddingStart="10dp"
-            android:paddingEnd="20dp"
-            android:layout_below="@id/emailText"
-            android:layout_marginTop="20dp"
-            android:textColorHint="@color/hint"
-            android:textSize="13dp" />
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:text="Enter the Percentage of the city driving"
-            android:id="@+id/percentOfCityDriveQueText"
-            android:textSize="13dp"
-            android:layout_below="@id/emailEditText"
-            android:textColor="@color/black"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp">
+            <TextView
+                android:id="@+id/annualTravelText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Annual Travels (km)"
+                android:textColor="@color/black"
+                android:textSize="12dp"
+                android:textStyle="bold" />
 
-        </TextView>
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_below="@id/annualTravelText"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="#EEEEEE"
+                app:borderColor="#EEEEEE"
+                app:borderWidth="2dp"
+                app:divider="@color/iconInactiveColor"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@color/appGreen">
 
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="10,000"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
 
-        <EditText
-            android:id="@+id/percentEditText"
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Enter Percentage"
-            android:inputType="number"
-            android:paddingStart="10dp"
-            android:paddingEnd="20dp"
-            android:layout_below="@id/percentOfCityDriveQueText"
-            android:layout_marginTop="20dp"
-            android:textColorHint="@color/hint"
-            android:textSize="13dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:text="Choose the year model and make"
-            android:id="@+id/selectDayText"
-            android:textSize="13dp"
-            android:layout_below="@id/percentEditText"
-            android:textColor="@color/black"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp">
-
-        </TextView>
-
-
-        <EditText
-            android:id="@+id/makeAndModelEditText"
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Choose an option"
-            android:inputType="number"
-            android:paddingStart="10dp"
-            android:paddingEnd="20dp"
-            android:layout_below="@id/selectDayText"
-            android:layout_marginTop="20dp"
-            android:textColorHint="@color/hint"
-            android:textSize="13dp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:text="Choose the version of your vehicle"
-            android:id="@+id/versionQueText"
-            android:textSize="13dp"
-            android:layout_below="@id/makeAndModelEditText"
-            android:textColor="@color/black"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:layout_marginTop="20dp">
-
-        </TextView>
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="20,000"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
 
 
-        <EditText
-            android:id="@+id/versionEditText"
-            android:layout_width="match_parent"
-            android:layout_height="45dp"
-            android:layout_marginStart="20dp"
-            android:layout_marginEnd="20dp"
-            android:background="@drawable/edittext_background"
-            android:hint="Choose an option"
-            android:inputType="number"
-            android:paddingStart="10dp"
-            android:paddingEnd="20dp"
-            android:layout_below="@id/versionQueText"
-            android:layout_marginTop="20dp"
-            android:textColorHint="@color/hint"
-            android:textSize="13dp" />
-    </RelativeLayout>
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="30,000"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            <TextView
+                android:id="@+id/provinceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tabsView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Province"
+                android:textColor="@color/black"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/provinceTextData"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/provinceText"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/edittext_background"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:paddingStart="10dp"
+                android:text="Ontario"
+                android:textColor="@color/textGrey"
+                android:textSize="12dp" />
+
+            <View
+                android:id="@+id/line"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_below="@id/provinceTextData"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="#F3F3F3" />
+
+            <TextView
+                android:id="@+id/suggestByLutaText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/line"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Your New Car - Suggested by Luta"
+                android:textColor="@color/black"
+                android:textSize="13dp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/linearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/suggestByLutaText"
+                android:layout_marginTop="10dp"
+                android:weightSum="2">
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/suggestedCarTextOne"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="Gasoline"
+                        android:textColor="@color/grey_1"
+                        android:textSize="12dp" />
+
+                    <TextView
+                        android:id="@+id/yearText1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/suggestedCarTextOne"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Year"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/yearTextData1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/yearText1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/yearLine1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/yearTextData1"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/makeText1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/yearLine1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Make"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/makeTextData1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/makeText1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="Audi"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/makeLine1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/makeTextData1"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/modelText1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/makeLine1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Model"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/modelTextData1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/modelText1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/modelLine1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/modelTextData1"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/trimText1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/modelLine1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Trim"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/trimDataText1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/trimText1"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/trimLine1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/trimDataText1"
+                        android:layout_marginStart="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/chooseYourOwnButton1"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:layout_below="@id/trimLine1"
+                        android:layout_margin="15dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/selected_button"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="Choose Your Own"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="11.5dp" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/suggestedCarTextTwo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="30dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:text="Gasoline"
+                        android:textColor="@color/grey_1"
+                        android:textSize="12dp" />
+
+                    <TextView
+                        android:id="@+id/yearText2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/suggestedCarTextTwo"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Year"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/yearTextData2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/yearText2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/yearLine2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/yearTextData2"
+                        android:layout_marginEnd="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/makeText2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/yearLine2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Make"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/makeTextData2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/makeText2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="Audi"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/makeLine2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/makeTextData2"
+                        android:layout_marginEnd="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/modelText2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/makeLine2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Model"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/modelTextData2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/modelText2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/modelLine2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/modelTextData2"
+                        android:layout_marginEnd="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/trimText2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/modelLine2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|bottom"
+                        android:maxLines="1"
+                        android:text="Trim"
+                        android:textColor="@color/grey_1"
+                        android:textSize="10.5dp" />
+
+                    <TextView
+                        android:id="@+id/trimDataText2"
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:layout_below="@id/trimText2"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|top"
+                        android:maxLines="1"
+                        android:text="2020"
+                        android:textColor="@color/black"
+                        android:textSize="11dp" />
+
+                    <View
+                        android:id="@+id/trimLine2"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.7dp"
+                        android:layout_below="@id/trimDataText2"
+                        android:layout_marginEnd="15dp"
+                        android:background="@color/view1" />
+
+                    <TextView
+                        android:id="@+id/chooseYourOwnButton2"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp"
+                        android:layout_below="@id/trimLine2"
+                        android:layout_margin="15dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:background="@drawable/selected_button"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="Choose Your Own"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="11.5dp" />
+                </RelativeLayout>
+            </LinearLayout>
+
+            <View
+                android:id="@+id/lineVerticle"
+                android:layout_width="0.8dp"
+                android:layout_height="30dp"
+                android:layout_below="@id/suggestByLutaText"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="45dp"
+                android:background="@color/view1" />
+
+            <View
+                android:id="@+id/lineVerticle1"
+                android:layout_width="0.8dp"
+                android:layout_height="30dp"
+                android:layout_below="@id/lineVerticle"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:background="@color/view1" />
+
+            <View
+                android:id="@+id/lineVerticle2"
+                android:layout_width="0.8dp"
+                android:layout_height="30dp"
+                android:layout_below="@id/lineVerticle1"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:background="@color/view1" />
+
+            <View
+                android:id="@+id/lineVerticle3"
+                android:layout_width="0.8dp"
+                android:layout_height="30dp"
+                android:layout_below="@id/lineVerticle2"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="10dp"
+                android:background="@color/view1" />
+
+            <View
+                android:id="@+id/lin1"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_below="@id/linearLayout"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="#F3F3F3" />
+
+            <RelativeLayout
+                android:id="@+id/relativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/lin1"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/grey_box">
+
+                <TextView
+                    android:id="@+id/comparisnText"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_margin="1dp"
+                    android:background="@drawable/grey_box_filled"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="Comparison"
+                    android:textColor="@color/black"
+                    android:textSize="11.5dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/comparisnText"
+                    android:weightSum="3">
+
+                    <RelativeLayout
+                        android:id="@+id/layont1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.2">
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="Annual GHG Emissions"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line11"
+                            android:layout_width="0.8dp"
+                            android:layout_height="50dp"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+                        <TextView
+                            android:id="@+id/totalCostText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@id/annualGHGEmissionText"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="Total Cost of Ownership per year"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line1111"
+                            android:layout_width="0.8dp"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/annualGHGEmissionText"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/layont2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.9">
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="1111"
+                            android:textColor="@color/grey_1"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line22"
+                            android:layout_width="0.8dp"
+                            android:layout_height="50dp"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+                        <TextView
+                            android:id="@+id/totalCostTextData1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@id/annualGHGEmissionTextAmount1"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="11111"
+                            android:textColor="@color/grey_1"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line222"
+                            android:layout_width="0.8dp"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/line22"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/layont3"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.9">
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextDta"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="1111"
+                            android:textColor="@color/grey_1"
+                            android:textSize="10.5dp" />
+
+
+                        <TextView
+                            android:id="@+id/totalCostTextData2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@id/annualGHGEmissionTextDta"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="1111"
+                            android:textColor="@color/grey_1"
+                            android:textSize="10.5dp" />
+
+
+                    </RelativeLayout>
+                </LinearLayout>
+
+                <View
+                    android:id="@+id/line111"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.7dp"
+                    android:layout_marginTop="90dp"
+                    android:background="@color/view1" />
+
+            </RelativeLayout>
+
+            <View
+                android:id="@+id/lin11"
+                android:layout_width="match_parent"
+                android:layout_height="4dp"
+                android:layout_below="@id/relativeLayout"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="15dp"
+                android:background="#F3F3F3" />
+
+            <ImageView
+                android:id="@+id/carChoiceOneButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_below="@id/lin11"
+                android:layout_marginStart="15dp"
+                android:padding="10dp"
+                android:src="@drawable/selected_radio_button" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_below="@id/lin11"
+                android:layout_marginStart="5dp"
+                android:layout_toEndOf="@id/carChoiceOneButton"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="carOne"
+                android:textColor="@color/textGrey"
+                android:textSize="11.5dp" />
+
+            <ImageView
+                android:id="@+id/carChoiceTwoButton"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_below="@id/carChoiceOneButton"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:padding="10dp"
+                android:src="@drawable/unselected_radio_button" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_below="@id/carChoiceOneButton"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="5dp"
+                android:layout_toEndOf="@id/carChoiceOneButton"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="CarTwo"
+                android:textColor="@color/textGrey"
+                android:textSize="11.5dp" />
+
+
+        </RelativeLayout>
     </ScrollView>
 
-    <Button
-        android:id="@+id/nextButton"
+    <RelativeLayout
+        android:id="@+id/buttonView"
         android:layout_width="match_parent"
-        android:layout_height="45dp"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:layout_margin="20dp"
-        android:background="@drawable/selected_button"
-        android:text="Next"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="18dp" />
+        android:background="@color/white">
+
+        <TextView
+            android:id="@+id/saveButton"
+            android:layout_width="match_parent"
+            android:layout_height="45dp"
+            android:layout_margin="15dp"
+            android:layout_weight="1"
+            android:background="@drawable/selected_button"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Save"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+    </RelativeLayout>
 </RelativeLayout>

@@ -1,31 +1,85 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
 
 public class BookTestDrive extends AppCompatActivity {
+    private ImageView morningButton, afternoonButton, eveningButton, anytimeButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_test_drive);
+
+        setIds();
     }
 
-    private void setIds(){
+    private void setIds() {
         TextView submitButton = findViewById(R.id.submitButton);
+        morningButton = findViewById(R.id.morningButton);
+        afternoonButton = findViewById(R.id.afternoonButton);
+        eveningButton = findViewById(R.id.eveningButton);
+        anytimeButton = findViewById(R.id.anytimeButton);
 
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(BookTestDrive.this,ThankYouScreen.class);
+                Intent intent = new Intent(BookTestDrive.this, ThankYouScreen.class);
                 startActivity(intent);
             }
         });
+
+        morningButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setRadioButtons(0);
+            }
+        });
+
+        afternoonButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setRadioButtons(1);
+            }
+        });
+
+        eveningButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setRadioButtons(2);
+            }
+        });
+
+        anytimeButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                setRadioButtons(3);
+            }
+        });
+    }
+
+    private void setRadioButtons(int i) {
+        morningButton.setImageResource(R.drawable.unselected_radio_button);
+        afternoonButton.setImageResource(R.drawable.unselected_radio_button);
+        eveningButton.setImageResource(R.drawable.unselected_radio_button);
+        anytimeButton.setImageResource(R.drawable.unselected_radio_button);
+
+        if (i == 0) {
+            morningButton.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 1) {
+            afternoonButton.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 2) {
+            eveningButton.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 3) {
+            anytimeButton.setImageResource(R.drawable.selected_radio_button);
+        }
+
     }
 }

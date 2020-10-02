@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/background">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -98,7 +98,7 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/furnaceaudit" />
 
@@ -144,7 +144,7 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/centralacaudit" />
 
@@ -192,7 +192,7 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/automobileaudit" />
 
@@ -231,6 +231,7 @@
         android:id="@+id/bottomLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@color/white"
         android:layout_alignParentBottom="true">
 
         <TextView
@@ -240,6 +241,7 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
+            android:layout_marginTop="10dp"
             android:background="@drawable/unselected_button"
             android:text="Equivalent tree planted tracker"
             android:gravity="center"

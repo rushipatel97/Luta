@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.activities.AddCar;
 import com.luta.activities.UpdateProfile;
 
 public class More extends Fragment {
@@ -37,8 +38,52 @@ public class More extends Fragment {
         updateProfileText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(getContext(), UpdateProfile.class);
+                Intent intent = new Intent(getActivity(), UpdateProfile.class);
                 startActivity(intent);
+            }
+        });
+
+        addCarText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getActivity(), AddCar.class);
+                intent.putExtra("updateCar",false);
+                startActivity(intent);
+            }
+        });
+
+        privacyPolicyText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        termsAndCondiText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        faqsText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        contactUsText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
+            }
+        });
+
+        logoutText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+
             }
         });
 

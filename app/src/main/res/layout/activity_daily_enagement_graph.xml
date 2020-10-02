@@ -17,8 +17,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:gravity="center"
             android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
             android:text="Daily Enagement Graph"
             android:textColor="@color/white"
             android:textSize="15dp" />
@@ -43,28 +43,28 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:weightSum="3"
+        android:layout_below="@id/topLayout"
+        android:layout_marginStart="15dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="15dp"
-        android:layout_marginStart="15dp"
         android:layout_marginBottom="15dp"
-        android:layout_below="@id/topLayout">
+        android:weightSum="3">
 
         <RelativeLayout
             android:layout_width="0dp"
-            android:background="@drawable/white_box"
-            android:backgroundTint="@color/red"
             android:layout_height="wrap_content"
-            android:layout_weight="1">
+            android:layout_weight="1"
+            android:background="@drawable/white_box"
+            android:backgroundTint="@color/red">
 
             <TextView
                 android:id="@+id/typeOfTransportText"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
                 android:text="Best"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 
@@ -72,29 +72,29 @@
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_below="@id/typeOfTransportText"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:text="Transport"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
         </RelativeLayout>
 
         <RelativeLayout
             android:layout_width="0dp"
-            android:layout_marginStart="15dp"
-            android:background="@drawable/white_box"
-            android:backgroundTint="@color/appGreen"
             android:layout_height="wrap_content"
-            android:layout_weight="1">
+            android:layout_marginStart="15dp"
+            android:layout_weight="1"
+            android:background="@drawable/white_box"
+            android:backgroundTint="@color/appGreen">
 
             <TextView
                 android:id="@+id/travelledKmText"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
                 android:text="Your"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 
@@ -102,29 +102,29 @@
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_below="@id/travelledKmText"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:text="Transport"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
         </RelativeLayout>
 
         <RelativeLayout
             android:layout_width="0dp"
-            android:layout_marginStart="15dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            android:layout_weight="1"
             android:background="@drawable/white_box"
-            android:backgroundTint="@color/yellloww"
-            android:layout_weight="1">
+            android:backgroundTint="@color/yellloww">
 
             <TextView
                 android:id="@+id/GHGAmount"
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
                 android:text="High"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="12dp" />
 
@@ -132,16 +132,15 @@
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_below="@id/GHGAmount"
+                android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_medium"
                 android:text="GHG"
-                android:layout_centerHorizontal="true"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
         </RelativeLayout>
 
 
     </LinearLayout>
-
 
 
 </RelativeLayout>

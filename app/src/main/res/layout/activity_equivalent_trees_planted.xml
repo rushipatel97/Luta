@@ -21,8 +21,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:gravity="center"
             android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
             android:text="Equivalent Trees Planted"
             android:textColor="@color/white"
             android:textSize="15dp" />
@@ -53,46 +53,46 @@
             android:id="@+id/youHaveText"
             android:layout_width="wrap_content"
             android:layout_height="30dp"
-            android:text="You have"
-            android:textSize="15dp"
-            android:gravity="bottom"
             android:layout_alignParentStart="true"
             android:layout_marginStart="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:text="You have"
             android:textColor="@color/white"
-            android:fontFamily="@font/poppins_regular"/>
+            android:textSize="15dp" />
 
         <TextView
             android:id="@+id/planted"
             android:layout_width="wrap_content"
             android:layout_height="30dp"
-            android:text="Planted"
-            android:textSize="16dp"
             android:layout_below="@id/youHaveText"
-            android:gravity="top"
             android:layout_alignParentStart="true"
             android:layout_marginStart="15dp"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="top"
+            android:text="Planted"
             android:textColor="@color/yellow"
-            android:fontFamily="@font/poppins_bold"/>
+            android:textSize="16dp" />
 
         <TextView
             android:id="@+id/numOfTreesText"
             android:layout_width="wrap_content"
             android:layout_height="60dp"
-            android:text="0 Trees"
-            android:textSize="15dp"
-            android:gravity="center"
-            android:layout_toStartOf="@id/treeImage"
             android:layout_marginStart="15dp"
+            android:layout_toStartOf="@id/treeImage"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="0 Trees"
             android:textColor="@color/white"
-            android:fontFamily="@font/poppins_medium"/>
+            android:textSize="15dp" />
 
         <ImageView
             android:id="@+id/treeImage"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="8dp"
-            android:layout_marginTop="10dp"
             android:layout_alignParentEnd="true"
+            android:layout_marginTop="10dp"
+            android:padding="8dp"
             android:src="@drawable/tree"
             android:tint="@color/white" />
     </RelativeLayout>

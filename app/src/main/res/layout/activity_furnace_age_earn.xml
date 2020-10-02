@@ -35,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="0.6dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/grey" />
+            android:background="@color/iconInactiveColor" />
 
     </RelativeLayout>
 
@@ -53,97 +53,96 @@
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
-                <ImageView
-                    android:id="@+id/oneTo5TextView"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/queTextView"
-                    android:layout_marginStart="15dp"
-                    android:padding="10dp"
-                    android:src="@drawable/selected_radio_button" />
+    <ImageView
+        android:id="@+id/oneTo5TextView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="15dp"
+        android:padding="10dp"
+        android:src="@drawable/selected_radio_button" />
 
-                <TextView
-                    android:id="@+id/oneto5TextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/queTextView"
-                    android:layout_marginStart="5dp"
-                    android:layout_toEndOf="@id/oneTo5TextView"
-                    android:gravity="center|start"
-                    android:text="1-5 Years"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+    <TextView
+        android:id="@+id/oneto5TextView"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@id/oneTo5TextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="1-5 Years"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
 
-                <ImageView
-                    android:id="@+id/sixTo10TextView"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/oneTo5TextView"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="5dp"
-                    android:padding="10dp"
-                    android:src="@drawable/unselected_radio_button" />
+    <ImageView
+        android:id="@+id/sixTo10TextView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/oneTo5TextView"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/oneTo5TextView"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_toEndOf="@id/sixTo10TextView"
-                    android:gravity="center|start"
-                    android:text="6-10 Years"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/oneTo5TextView"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/sixTo10TextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="6-10 Years"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
 
-                <ImageView
-                    android:id="@+id/elevenTo15TextView"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/sixTo10TextView"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="5dp"
-                    android:padding="10dp"
-                    android:src="@drawable/unselected_radio_button" />
+    <ImageView
+        android:id="@+id/elevenTo15TextView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/sixTo10TextView"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/sixTo10TextView"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_toEndOf="@id/sixTo10TextView"
-                    android:gravity="center|start"
-                    android:text="11-15 Years"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/sixTo10TextView"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/sixTo10TextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="11-15 Years"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
 
-                <ImageView
-                    android:id="@+id/fifteenPlusText"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/elevenTo15TextView"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="5dp"
-                    android:padding="10dp"
-                    android:src="@drawable/unselected_radio_button" />
+    <ImageView
+        android:id="@+id/fifteenPlusText"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/elevenTo15TextView"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button" />
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_below="@id/elevenTo15TextView"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_toEndOf="@id/fifteenPlusText"
-                    android:gravity="center|start"
-                    android:text="15+ Years"
-                    android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
-
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/elevenTo15TextView"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/fifteenPlusText"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="15+ Years"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
 
 
     <TextView
@@ -153,9 +152,9 @@
         android:layout_alignParentBottom="true"
         android:layout_margin="15dp"
         android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
         android:gravity="center"
         android:text="Next"
-        android:fontFamily="@font/poppins_medium"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

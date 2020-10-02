@@ -2,7 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white">
+    android:background="@color/background">
 
     <ScrollView
         android:layout_width="match_parent"
@@ -29,9 +29,19 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/furnaceaudit" />
+
+                <ImageView
+                    android:id="@+id/editFurnaceIcon"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_alignParentBottom="true"
+                    android:layout_alignParentEnd="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/edit_icon" />
 
                 <TextView
                     android:id="@+id/furnaceText"
@@ -75,9 +85,19 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/centralacaudit" />
+
+                <ImageView
+                    android:id="@+id/centralAcEditIcon"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/edit_icon" />
 
 
                 <TextView
@@ -123,10 +143,19 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/automobileaudit" />
 
+                <ImageView
+                    android:id="@+id/autoMobileEditIcon"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_alignParentBottom="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/edit_icon" />
 
                 <TextView
                     android:id="@+id/automobileText"
@@ -171,7 +200,7 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:tint="#767E7C"
                     android:scaleType="fitCenter"
                     android:src="@drawable/challenge" />
@@ -220,7 +249,7 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
-                    android:padding="13dp"
+                    android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/ghg" />
 
