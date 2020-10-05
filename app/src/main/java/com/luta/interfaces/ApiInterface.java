@@ -2,25 +2,85 @@ package com.luta.interfaces;
 
 import com.google.gson.JsonElement;
 import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.CarModel;
+import com.luta.models.DailyEngagementModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.models.InHomeConsultationModel;
+import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.models.RedemRequestModel;
+import com.luta.models.TestDriveModel;
 import com.luta.models.UserModel;
+import com.luta.models.VincentricGasEvCostModel;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
+import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Part;
 import retrofit2.http.Url;
 
 public interface ApiInterface {
+
+    @POST()
+    Call<JsonElement> serviceCall(@Url String url);
 
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken);
 
     @POST
-    Call<JsonElement> serviceCall(@Url String url, UserModel userModel);
+    Call<JsonElement> signUpApiCall(@Url String url, UserModel userModel);
 
     @GET
     Call<JsonElement> getserviceCall(@Url String url, @Header("Accesstoken") String authToken);
 
+    @DELETE
+    Call<JsonElement> deleteserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @GET
+    Call<JsonElement> getStatesServiceCall(@Url String url);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
     @POST
-    Call<JsonElement> postAirConditionAudit(@Url String url, AirConditionAuditModel addAirConditionAudit);
+    Call<JsonElement> postAirConditionAudit(@Url String url, AirConditionAuditModel addAirConditionAudit, String authToken);
+
+    @POST
+    Call<JsonElement> postAutoMobileAuditAudit(@Url String url, AutoMobileAuditModel autoMobileAuditModel, String authToken);
+
+    @POST
+    Call<JsonElement> postUserCar(@Url String url, CarModel carModel, String authToken);
+
+    @POST
+    Call<JsonElement> postNrCanAutomobileAudit(@Url String url, NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, String authToken);
+
+    @POST
+    Call<JsonElement> postFurnaceAudit(@Url String url, FurnaceAuditModel furnaceAuditModel, String authToken);
+
+    @POST
+    Call<JsonElement> postInHomeConsultation(@Url String url, InHomeConsultationModel inHomeConsultationModel, String authToken);
+
+    @POST
+    Call<JsonElement> postVincentricGasEvCost(@Url String url, VincentricGasEvCostModel vincentricGasEvCostModel, String authToken);
+
+    @POST
+    Call<JsonElement> postRedemRequest(@Url String url, RedemRequestModel redemRequestModel, String authToken);
+
+    @POST
+    Call<JsonElement> postTestDrive(@Url String url, TestDriveModel testDriveModel, String authToken);
+
+    @POST
+    Call<JsonElement> postDailyEngagement(@Url String url, DailyEngagementModel dailyEngagementModel, String authToken);
+
+    @POST
+    Call<JsonElement> updateUser(@Url String url, UserModel userModel, String authToken);
+
+    @Multipart
+    @POST("uploadproofofpurchase")
+    Call<JsonElement> uploadProof(@Part MultipartBody.Part file, @Header("Accesstoken") String header);
 }

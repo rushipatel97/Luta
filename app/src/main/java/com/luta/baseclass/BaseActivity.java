@@ -15,11 +15,22 @@ import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.CarModel;
+import com.luta.models.DailyEngagementModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.models.InHomeConsultationModel;
+import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.models.RedemRequestModel;
+import com.luta.models.TestDriveModel;
 import com.luta.models.UserModel;
+import com.luta.models.VincentricGasEvCostModel;
+import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
 
 import java.net.InetAddress;
 
+import okhttp3.MultipartBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -29,28 +40,6 @@ import static com.luta.utils.Commons.NoInternetConnection;
 public class BaseActivity extends AppCompatActivity {
 
     private ProgressDialog progressDialog;
-
-    public void login(Context context, String tag) {
-        if (context != null && !isDestroyed()) {
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/login", "");
-            servicecall(context, call, tag);
-        }
-    }
-
-    public void signUpApiCall(Context context, UserModel userModel, String tag) {
-        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.serviceCall("user/signup", userModel);
-        servicecall(context, call, tag);
-    }
-
-    public void uploadImage(Context context, String tag) {
-        if (context != null && !isDestroyed()) {
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/uploadimage", "");
-            servicecall(context, call, tag);
-        }
-    }
 
     //AirConditionAudit
 
@@ -65,7 +54,7 @@ public class BaseActivity extends AppCompatActivity {
     public void addAirConditionAudit(Context context, AirConditionAuditModel addAirConditionAudit, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postAirConditionAudit("airconditionaudit", addAirConditionAudit);
+            Call<JsonElement> call = apiService.postAirConditionAudit("airconditionaudit", addAirConditionAudit, "");
             servicecall(context, call, tag);
         }
     }
@@ -75,6 +64,226 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("airconditionaudit/" + airConditionAuditId, "");
         servicecall(context, call, tag);
     }
+
+    public void updateAirConditionAuditById(Context context, int airConditionAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + airConditionAuditId, "");
+        servicecall(context, call, tag);
+    }
+
+
+    //AutoMobileAudit
+
+    public void getAutomobileAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("automobileaudit", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addAutoMobileAudit(Context context, AutoMobileAuditModel autoMobileAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postAutoMobileAuditAudit("automobileaudit", autoMobileAuditModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getAutoMobileAuditById(Context context, int autoMobileAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("automobileaudit" + autoMobileAuditId, "");
+        servicecall(context, call, tag);
+    }
+
+    public void updateAutoMobileAuditById(Context context, int autoMobileAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + autoMobileAuditId, "");
+        servicecall(context, call, tag);
+    }
+
+    //Car
+
+    public void getElectricalCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("electricalcaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getElectricalCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getElectricalCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getHybridCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("hybridcaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getHybridCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("hybridcarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getHybridCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("hybridcarmodel/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getGasolineCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("gasolinecaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getGasolineCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getGasolineCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmodel/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getAllUserCar(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("usercar", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addAllUserCar(Context context, CarModel carModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postUserCar("usercar", carModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void updateUserCar(Context context, int userCarId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.putserviceCall("usercar/" + userCarId, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricUsedCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("vincentricusedcaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getVincentricUsedCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricUsedCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmodel/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricNewCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("vincentricnewcaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getVincentricNewCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricNewCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmodel/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricEvPhevCarYear(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcaryear", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getVincentricEvPhevCarMake(Context context, int carYear, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmake/" + carYear, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricEvPhevCarModel(Context context, int carYear, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmodel/" + carYear + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getVincentricGasEvCost(Context context, VincentricGasEvCostModel vincentricGasEvCostModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postVincentricGasEvCost("usercar", vincentricGasEvCostModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getUserCarSuggestion(Context context, int vc_trimid, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getusercarsuggestion/" + vc_trimid, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getCarDetails(Context context, int carYear, int carModel, int carMake, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getcardetail/" + carYear + "/" + carModel + "/" + carMake, "");
+        servicecall(context, call, tag);
+    }
+
+    //cityState
+
+    public void getAllStatesOfCanada(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getStatesServiceCall("states");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getAllCitiesByState(Context context, int stateId, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getStatesServiceCall("cities/" + stateId);
+            servicecall(context, call, tag);
+        }
+    }
+
 
     //FurnaceAudit
 
@@ -86,10 +295,10 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void addFurnaceAudit(Context context, AirConditionAuditModel addAirConditionAudit, String tag) {
+    public void addFurnaceAudit(Context context, FurnaceAuditModel furnaceAuditModel, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postAirConditionAudit("furanceaudit", addAirConditionAudit);
+            Call<JsonElement> call = apiService.postFurnaceAudit("furanceaudit", furnaceAuditModel, "");
             servicecall(context, call, tag);
         }
     }
@@ -100,6 +309,257 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void updateFurnaceAuditById(Context context, int furanceAuditId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.putserviceCall("furanceaudit/" + furanceAuditId, "");
+        servicecall(context, call, tag);
+    }
+
+    public void uploadProofOfPurchase(Context context, String tag, MultipartBody.Part part) {
+        String accessToken = LutaPreferences.getInstance().getPref().getString("accesstoken", "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.uploadProof(part, accessToken);
+        servicecall(context, call, tag);
+    }
+
+
+    //inHomeConsultation
+
+    public void getAllInHomeConsultation(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addInHomeConsultation(Context context, InHomeConsultationModel inHomeConsultationModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postInHomeConsultation("inhomeconsultation", inHomeConsultationModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getInHomeConsultationById(Context context, int inHomeConsultationId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation/" + inHomeConsultationId, "");
+        servicecall(context, call, tag);
+    }
+
+    //newsLetter
+
+    public void getNewsLetters(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("newsletter", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    //NrCanAutoMobileAudit
+
+    public void getAllNrCanAutoMobileAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("nrcanautomobileaudit", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addNrCanAutoMobileAudit(Context context, NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postNrCanAutomobileAudit("nrcanautomobileaudit", nrCanAutoMobileAuditModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void updateNrCanAutoMobileAudit(Context context, int nrCanAutoMobileAuditId, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.putserviceCall("nrcanautomobileaudit/" + nrCanAutoMobileAuditId, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    //RedemRequest
+
+    public void addRedemRequest(Context context, RedemRequestModel redemRequestModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postRedemRequest("redemrequest", redemRequestModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    //Redemoption
+
+    public void getRedemOption(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("redemoption", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getRedemOptionById(Context context, int redemOptionId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("redemoption/" + redemOptionId, "");
+        servicecall(context, call, tag);
+    }
+
+    //TestDriveBooking
+
+    public void getAllTestDrive(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("testdrivebooking", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addTestDrivebooking(Context context, TestDriveModel testDriveModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postTestDrive("redemrequest", testDriveModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getAllTestDriveById(Context context, int testDriveBookingId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("testdrivebooking/" + testDriveBookingId, "");
+        servicecall(context, call, tag);
+    }
+
+    //UserDailyEngagement
+
+    public void getUserDailyEngagement(Context context, String entryDate, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("userdailyengagement/" + entryDate, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getMonthlyUserEngagement(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("monthlyuserengagement", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getUserEngagementByMonthAndYear(Context context, String month, String year, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("userengagementbymonthyear/" + month + "/" + year, "");
+        servicecall(context, call, tag);
+    }
+
+    public void getUserEngagementOfLastSevenDays(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("lastsevendaysuserengagement", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addUserDailyEngagement(Context context, DailyEngagementModel dailyEngagementModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void deleteDailyEngagement(Context context, int userDailyEngagementId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.deleteserviceCall("userdailyengagement/" + userDailyEngagementId, "");
+        servicecall(context, call, tag);
+    }
+
+    //User
+
+    public void loginApiCall(Context context, String email_address, String password, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/login?email_address= " + email_address + "&password=" + password);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void signUpApiCall(Context context, UserModel userModel, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.signUpApiCall("user/signup", userModel);
+        servicecall(context, call, tag);
+    }
+
+    public void forgotPasswordApiCall(Context context, String email_address, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/forgotpassword?email_address=" + email_address, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void updateUser(Context context, UserModel userModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.updateUser("user/updateuser", userModel, "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getUserDetailsById(Context context, int userId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/profile/" + userId, "");
+        servicecall(context, call, tag);
+    }
+
+    public void updateDeviceToken(Context context, int userId, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.serviceCall("user/updatedevicetoken", "");
+        servicecall(context, call, tag);
+    }
+
+    public void getAllActivity(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/getallactivity", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getEarning(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/getearnings", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getHighLowDailyEngageAvg(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowdailyengavg", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getHighLowGHGEmission(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowavgghgemission", "");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void changePassword(Context context, String old_password, String new_password, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/changepassword?old_password=" + old_password + "&new_password =" + new_password);
+            servicecall(context, call, tag);
+        }
+    }
 
     private void servicecall(final Context context, Call<JsonElement> call, final String tag) {
 
