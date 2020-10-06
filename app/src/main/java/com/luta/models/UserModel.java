@@ -1,5 +1,9 @@
 package com.luta.models;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.luta.utils.Commons;
+
 public class UserModel {
     private int id;
     private String full_name;
@@ -10,9 +14,14 @@ public class UserModel {
     private String city;
     private String province;
     private String postalcode;
-    private String rewards_points;
+    private int rewards_points;
+    private String air_mile_collector_number;
+    private int daily_avarage_ghg;
+    private int number_of_engagement_count;
+    private int avg_ghg_emission_per_kilometer;
+    private int total_kilometers;
 
-    public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, String rewards_points) {
+    public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers) {
         this.id = id;
         this.full_name = full_name;
         this.username = username;
@@ -23,5 +32,42 @@ public class UserModel {
         this.province = province;
         this.postalcode = postalcode;
         this.rewards_points = rewards_points;
+        this.air_mile_collector_number = air_mile_collector_number;
+        this.daily_avarage_ghg = daily_avarage_ghg;
+        this.number_of_engagement_count = number_of_engagement_count;
+        this.avg_ghg_emission_per_kilometer = avg_ghg_emission_per_kilometer;
+        this.total_kilometers = total_kilometers;
+    }
+
+    public UserModel() {
+
+    }
+
+    public static UserModel userModel(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            UserModel userModel = new UserModel();
+            userModel.decodeJson(jsonElement.getAsJsonObject());
+            return userModel;
+        }
+        return null;
+    }
+
+    public void decodeJson(JsonObject jsonObject) {
+        id = Commons.getJsonInt(jsonObject, "id");
+        full_name = Commons.getJsonString(jsonObject, "full_name");
+        username = Commons.getJsonString(jsonObject, "username");
+        email_address = Commons.getJsonString(jsonObject, "email_address");
+        password = Commons.getJsonString(jsonObject, "password");
+        profile_image = Commons.getJsonString(jsonObject, "profile_image");
+        city = Commons.getJsonString(jsonObject, "city");
+        province = Commons.getJsonString(jsonObject, "province");
+        postalcode = Commons.getJsonString(jsonObject, "postalcode");
+        rewards_points = Commons.getJsonInt(jsonObject, "rewards_points");
+        air_mile_collector_number = Commons.getJsonString(jsonObject, "air_mile_collector_number");
+        daily_avarage_ghg = Commons.getJsonInt(jsonObject, "daily_avarage_ghg");
+        number_of_engagement_count = Commons.getJsonInt(jsonObject, "number_of_engagement_count");
+        avg_ghg_emission_per_kilometer = Commons.getJsonInt(jsonObject, "avg_ghg_emission_per_kilometer");
+        total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
+
     }
 }

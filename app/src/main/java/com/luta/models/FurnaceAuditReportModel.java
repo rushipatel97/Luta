@@ -1,5 +1,8 @@
 package com.luta.models;
 
+import com.google.gson.JsonObject;
+import com.luta.utils.Commons;
+
 public class FurnaceAuditReportModel {
     private int gas_cost;
     private int typical_average_house_gas_consumption;
@@ -29,5 +32,25 @@ public class FurnaceAuditReportModel {
         this.equivalent_to_number_of_trees = equivalent_to_number_of_trees;
         this.existing_furance = existing_furance;
         this.new_furance = new_furance;
+    }
+
+    public FurnaceAuditReportModel() {
+
+    }
+
+    public void decodeJson(JsonObject jsonObject) {
+        gas_cost = Commons.getJsonInt(jsonObject, "gas_cost");
+        typical_average_house_gas_consumption = Commons.getJsonInt(jsonObject, "typical_average_house_gas_consumption");
+        typical_portion_of_gas_uses_for_space_heating_percentage = Commons.getJsonInt(jsonObject, "typical_portion_of_gas_uses_for_space_heating_percentage");
+        natural_gas_carbon_content = Commons.getJsonInt(jsonObject, "natural_gas_carbon_content");
+        co2_sequestration_per_tree_per_year = Commons.getJsonInt(jsonObject, "co2_sequestration_per_tree_per_year");
+        report_efficiency_percentage = Commons.getJsonInt(jsonObject, "report_efficiency_percentage");
+        new_furance_efficiency = Commons.getJsonInt(jsonObject, "new_furance_efficiency");
+        gas_consumtion_reduction = Commons.getJsonInt(jsonObject, "gas_consumtion_reduction");
+        savings = Commons.getJsonInt(jsonObject, "savings");
+        ghg_reduction = Commons.getJsonInt(jsonObject, "ghg_reduction");
+        equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
+        existing_furance = Commons.getJsonInt(jsonObject, "existing_furance");
+        new_furance = Commons.getJsonInt(jsonObject, "new_furance");
     }
 }
