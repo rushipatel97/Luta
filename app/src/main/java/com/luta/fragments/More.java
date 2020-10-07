@@ -1,20 +1,26 @@
 package com.luta.fragments;
 
+import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
+import com.luta.activities.WelcomeScreen;
+import com.luta.utils.LutaPreferences;
 
 public class More extends Fragment {
 
@@ -67,14 +73,46 @@ public class More extends Fragment {
         });
 
         contactUsText.setOnClickListener(view -> {
-            Intent intent = new Intent(Intent.ACTION_SENDTO);
-            intent.setType("text/html");
-            intent.putExtra(Intent.EXTRA_EMAIL, "help@lutaapp.com");
-            startActivity(Intent.createChooser(intent, "New Message"));
+            String[] address = {"help@lutaapp.com"};
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+            emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Luta User");
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
+            emailIntent.putExtra(Intent.EXTRA_TEXT, "");
+            try {
+                startActivity(Intent.createChooser(emailIntent, "Send mail"));
+            } catch (android.content.ActivityNotFoundException ex) {
+                Toast.makeText(getActivity(), "There is no email client installed.", Toast.LENGTH_SHORT).show();
+            }
         });
 
         logoutText.setOnClickListener(view -> {
-
+            showAlert();
         });
+    }
+
+    private void showAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setMessage("Are you sure you want to logout?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.dismiss();
+
+                        LutaPreferences.getInstance().getEditor().clear().apply();
+
+                        Intent intent = new Intent(getActivity(), WelcomeScreen.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        getActivity().finish();
+                    }
+                })
+                .setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface dialog, int id) {
+                        dialog.dismiss();
+                    }
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

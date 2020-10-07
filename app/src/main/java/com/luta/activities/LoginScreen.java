@@ -11,8 +11,6 @@ import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.SlidingImage_Adapter;
@@ -34,17 +32,12 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
-    private AutoScrollViewPager viewPager;
-    private DotsIndicator dotsIndicator;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_login_screen);
-
-        getWindow().setSoftInputMode(
-                WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN
-        );
+        getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
 
         setIds();
     }
@@ -57,8 +50,8 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         RelativeLayout bottomView = findViewById(R.id.bottomView);
 
-        viewPager = findViewById(R.id.topImageView);
-        dotsIndicator = findViewById(R.id.dots_indicator);
+        AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
+        DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
 
         viewPager.startAutoScroll();
         viewPager.setInterval(4000);
@@ -80,16 +73,13 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             String emailStr = emailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
 
+            emailStr = "nihar.patel@weisetech.com";
+            passwordStr = "111111";
+
             loginApiCall(this, emailStr, passwordStr, loginApi);
         });
 
-        forgotPasswordText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog(LoginScreen.this);
-            }
-        });
-
+        forgotPasswordText.setOnClickListener(view -> showDialog(this));
     }
 
     public void showDialog(Activity activity) {
@@ -99,32 +89,22 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         dialog.setContentView(R.layout.popup_forgot_password);
 
         TextView submit = dialog.findViewById(R.id.updateProfileText);
-        final TextView cancel = dialog.findViewById(R.id.cancelText);
+        TextView cancel = dialog.findViewById(R.id.cancelText);
 
-        cancel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                dialog.cancel();
-            }
-        });
+        cancel.setOnClickListener(view -> dialog.cancel());
 
-        submit.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                dialog.cancel();
-            }
-        });
+        submit.setOnClickListener(view -> dialog.cancel());
 
         dialog.show();
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(loginApi)){
+        if (apiTag.equalsIgnoreCase(loginApi)) {
 
             String authToken = Commons.getJsonString(jsonElement.getAsJsonObject(), "authenticationToken");
 
-            if (authToken == null || authToken.equalsIgnoreCase("")){
+            if (authToken == null || authToken.equalsIgnoreCase("")) {
                 showMessage("Username and password do not match");
                 return;
             }
@@ -137,4 +117,3 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         }
     }
 }
-

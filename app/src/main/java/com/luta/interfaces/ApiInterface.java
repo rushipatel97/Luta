@@ -26,7 +26,7 @@ import retrofit2.http.Url;
 
 public interface ApiInterface {
 
-    @POST()
+    @POST
     Call<JsonElement> serviceCall(@Url String url);
 
     @POST

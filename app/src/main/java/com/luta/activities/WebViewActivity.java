@@ -46,6 +46,5 @@ public class WebViewActivity extends AppCompatActivity {
             titleText.setText(R.string.termsAndCondiTitle);
             myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions.pdf");
         }
-
     }
 }

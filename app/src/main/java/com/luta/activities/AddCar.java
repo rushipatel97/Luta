@@ -5,8 +5,6 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
@@ -30,12 +28,7 @@ public class AddCar extends BaseActivity {
         SegmentedButton hybridText = findViewById(R.id.hybridText);
         SegmentedButton electricText = findViewById(R.id.electricText);
 
-        backButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        backButton.setOnClickListener(view -> finish());
 
         boolean updateCar = getIntent().getBooleanExtra("updateCar",true);
 
@@ -45,22 +38,17 @@ public class AddCar extends BaseActivity {
             titleText.setText("Add Car");
         }
 
-        nextButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (carYearText.getText().equals("")){
-                    Commons.showSnackbar(AddCar.this,"Please Enter Car Year",false);
-                }else if (carMakeText.getText().equals("")){
-                    Commons.showSnackbar(AddCar.this,"Please Enter Car Make",false);
-                }else if (carModelText.getText().equals("")){
-                    Commons.showSnackbar(AddCar.this,"Please Enter Car Model",false);
-                }else {
-                    CarModel carModel = new CarModel();
-                    addUserCar(AddCar.this, carModel,"addCar");
-                }
+        nextButton.setOnClickListener(view -> {
+            if (carYearText.getText().equals("")){
+                Commons.showSnackbar(AddCar.this,"Please Enter Car Year",false);
+            }else if (carMakeText.getText().equals("")){
+                Commons.showSnackbar(AddCar.this,"Please Enter Car Make",false);
+            }else if (carModelText.getText().equals("")){
+                Commons.showSnackbar(AddCar.this,"Please Enter Car Model",false);
+            }else {
+                CarModel carModel = new CarModel();
+                addUserCar(AddCar.this, carModel,"addCar");
             }
         });
-
     }
-
 }
