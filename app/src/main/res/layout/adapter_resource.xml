@@ -34,6 +34,7 @@
             android:textSize="13dp" />
 
         <TextView
+            android:id="@+id/textView2"
             android:layout_width="match_parent"
             android:layout_height="25dp"
             android:layout_below="@id/titleOne"

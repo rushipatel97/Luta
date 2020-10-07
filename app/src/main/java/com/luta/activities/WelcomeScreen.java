@@ -1,41 +1,41 @@
 package com.luta.activities;
 
-import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.Html;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.Animation;
-import android.view.animation.AnimationUtils;
-import android.widget.Button;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.viewpager.widget.PagerAdapter;
-import androidx.viewpager.widget.ViewPager;
 
 import com.luta.R;
 import com.luta.adapters.SlidingImage_Adapter;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class WelcomeScreen extends AppCompatActivity {
-    ArrayList<Integer> ImagesArray = new ArrayList<Integer>();
-    final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
-    private AutoScrollViewPager viewPager;
-    private DotsIndicator dotsIndicator;
+
+    private ArrayList<Integer> ImagesArray = new ArrayList<>();
+    private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome_screen);
+
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+
+        if (authToken != null && !authToken.equalsIgnoreCase("")) {
+            Intent intent = new Intent(WelcomeScreen.this, BottomNavigation.class);
+            startActivity(intent);
+            finish();
+            return;
+        }
 
         setIds();
     }
@@ -43,37 +43,29 @@ public class WelcomeScreen extends AppCompatActivity {
     private void setIds() {
         TextView newUserButton = findViewById(R.id.newUserButton);
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
-        dotsIndicator = findViewById(R.id.dots_indicator);
+        DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
-        viewPager = findViewById(R.id.topImageView);
+        AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
         String text = "<font color=#61D486>Energy</font> <font color=#000000>&</font> <font color=#61D486>GHG footprint</font>";
         footprintText.setText(Html.fromHtml(text));
 
-        newUserButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(WelcomeScreen.this, SignUpScreen.class);
-                startActivity(intent);
-            }
+        newUserButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SignUpScreen.class);
+            startActivity(intent);
         });
 
-        exitingUserButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(WelcomeScreen.this, LoginScreen.class);
-                startActivity(intent);
-            }
+        exitingUserButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, LoginScreen.class);
+            startActivity(intent);
         });
 
         viewPager.startAutoScroll();
         viewPager.setInterval(4000);
 
-        for (int i = 0; i < IMAGES.length; i++)
-            ImagesArray.add(IMAGES[i]);
+        ImagesArray.addAll(Arrays.asList(IMAGES));
 
-        viewPager.setAdapter(new SlidingImage_Adapter(WelcomeScreen.this,ImagesArray));
+        viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
         dotsIndicator.setViewPager(viewPager);
     }
-
 }

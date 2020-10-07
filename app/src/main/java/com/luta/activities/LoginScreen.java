@@ -113,7 +113,9 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
 
             Intent intent = new Intent(LoginScreen.this, BottomNavigation.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
+            finish();
         }
     }
 }

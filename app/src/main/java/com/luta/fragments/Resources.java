@@ -12,31 +12,27 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
+import com.luta.adapters.AdapterResources;
 import com.luta.models.NewsLetterModel;
 
 import java.util.ArrayList;
-import com.luta.activities.AccountActivityRewards;
-import com.luta.adapters.AdapterAccountActivity;
-import com.luta.adapters.AdapterResources;
 
 public class Resources extends Fragment {
+
+    private RecyclerView recyclerView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_resources, container, false);
 
-        RecyclerView recyclerView = view.findViewById(R.id.resourcesRecyclerView);
-
-        AdapterResources adapterResources = new AdapterResources(getActivity());
-        final LinearLayoutManager layoutManager = new  LinearLayoutManager(getActivity());
-        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setAdapter(adapterResources);
+        recyclerView = view.findViewById(R.id.resourcesRecyclerView);
 
         return view;
     }
 
-    public void setAdapter(ArrayList<NewsLetterModel> newsLetterModels){
-
+    public void setAdapter(ArrayList<NewsLetterModel> newsLetterModels) {
+        AdapterResources adapterResources = new AdapterResources(getActivity(), newsLetterModels);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+        recyclerView.setAdapter(adapterResources);
     }
 }

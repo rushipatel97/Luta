@@ -25,6 +25,7 @@ import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserModel;
 import com.luta.models.VincentricGasEvCostModel;
+import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
 
@@ -45,229 +46,257 @@ public class BaseActivity extends AppCompatActivity {
 
     public void getAirConditionAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("airconditionaudit", "");
+            Call<JsonElement> call = apiService.getserviceCall("airconditionaudit", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addAirConditionAudit(Context context, AirConditionAuditModel addAirConditionAudit, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postAirConditionAudit("airconditionaudit", addAirConditionAudit, "");
+            Call<JsonElement> call = apiService.postAirConditionAudit("airconditionaudit", addAirConditionAudit, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getAirConditionAuditById(Context context, int airConditionAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("airconditionaudit/" + airConditionAuditId, "");
+        Call<JsonElement> call = apiService.getserviceCall("airconditionaudit/" + airConditionAuditId, authToken);
         servicecall(context, call, tag);
     }
 
     public void updateAirConditionAuditById(Context context, int airConditionAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + airConditionAuditId, "");
+        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + airConditionAuditId, authToken);
         servicecall(context, call, tag);
     }
 
-
     //AutoMobileAudit
-
     public void getAutomobileAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("automobileaudit", "");
+            Call<JsonElement> call = apiService.getserviceCall("automobileaudit", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addAutoMobileAudit(Context context, AutoMobileAuditModel autoMobileAuditModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postAutoMobileAuditAudit("automobileaudit", autoMobileAuditModel, "");
+            Call<JsonElement> call = apiService.postAutoMobileAuditAudit("automobileaudit", autoMobileAuditModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getAutoMobileAuditById(Context context, int autoMobileAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("automobileaudit" + autoMobileAuditId, "");
+        Call<JsonElement> call = apiService.getserviceCall("automobileaudit" + autoMobileAuditId, authToken);
         servicecall(context, call, tag);
     }
 
     public void updateAutoMobileAuditById(Context context, int autoMobileAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + autoMobileAuditId, "");
+        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + autoMobileAuditId, authToken);
         servicecall(context, call, tag);
     }
 
     //Car
-
     public void getElectricalCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("electricalcaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("electricalcaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getElectricalCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getElectricalCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getHybridCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("hybridcaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("hybridcaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getHybridCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("hybridcarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("hybridcarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getHybridCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("hybridcarmodel/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("hybridcarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getGasolineCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("gasolinecaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("gasolinecaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getGasolineCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getGasolineCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmodel/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("gasolinecarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getAllUserCar(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("usercar", "");
+            Call<JsonElement> call = apiService.getserviceCall("usercar", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addUserCar(Context context, CarModel carModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postUserCar("usercar", carModel, "");
+            Call<JsonElement> call = apiService.postUserCar("usercar", carModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void updateUserCar(Context context, int userCarId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("usercar/" + userCarId, "");
+        Call<JsonElement> call = apiService.putserviceCall("usercar/" + userCarId, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricUsedCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("vincentricusedcaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("vincentricusedcaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getVincentricUsedCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricUsedCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmodel/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricNewCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("vincentricnewcaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("vincentricnewcaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getVincentricNewCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricNewCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmodel/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricnewcarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricEvPhevCarYear(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcaryear", "");
+            Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcaryear", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getVincentricEvPhevCarMake(Context context, int carYear, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmake/" + carYear, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmake/" + carYear, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricEvPhevCarModel(Context context, int carYear, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmodel/" + carYear + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("vincentricevphevcarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     public void getVincentricGasEvCost(Context context, VincentricGasEvCostModel vincentricGasEvCostModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postVincentricGasEvCost("usercar", vincentricGasEvCostModel, "");
+            Call<JsonElement> call = apiService.postVincentricGasEvCost("usercar", vincentricGasEvCostModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getUserCarSuggestion(Context context, int vc_trimid, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getusercarsuggestion/" + vc_trimid, "");
+        Call<JsonElement> call = apiService.getserviceCall("getusercarsuggestion/" + vc_trimid, authToken);
         servicecall(context, call, tag);
     }
 
     public void getCarDetails(Context context, int carYear, int carModel, int carMake, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getcardetail/" + carYear + "/" + carModel + "/" + carMake, "");
+        Call<JsonElement> call = apiService.getserviceCall("getcardetail/" + carYear + "/" + carModel + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
     //cityState
-
     public void getAllStatesOfCanada(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -284,201 +313,212 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-
     //FurnaceAudit
-
     public void getFurnaceAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("furanceaudit", "");
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("furanceaudit", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addFurnaceAudit(Context context, FurnaceAuditModel furnaceAuditModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postFurnaceAudit("furanceaudit", furnaceAuditModel, "");
+            Call<JsonElement> call = apiService.postFurnaceAudit("furanceaudit", furnaceAuditModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getFurnaceAuditById(Context context, int furanceAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("furanceaudit/" + furanceAuditId, "");
+        Call<JsonElement> call = apiService.getserviceCall("furanceaudit/" + furanceAuditId, authToken);
         servicecall(context, call, tag);
     }
 
     public void updateFurnaceAuditById(Context context, int furanceAuditId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("furanceaudit/" + furanceAuditId, "");
+        Call<JsonElement> call = apiService.putserviceCall("furanceaudit/" + furanceAuditId, authToken);
         servicecall(context, call, tag);
     }
 
     public void uploadProofOfPurchase(Context context, String tag, MultipartBody.Part part) {
-        String accessToken = LutaPreferences.getInstance().getPref().getString("accesstoken", "");
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.uploadProof(part, accessToken);
+        Call<JsonElement> call = apiService.uploadProof(part, authToken);
         servicecall(context, call, tag);
     }
 
-
     //inHomeConsultation
-
     public void getAllInHomeConsultation(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation", "");
+            Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addInHomeConsultation(Context context, InHomeConsultationModel inHomeConsultationModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postInHomeConsultation("inhomeconsultation", inHomeConsultationModel, "");
+            Call<JsonElement> call = apiService.postInHomeConsultation("inhomeconsultation", inHomeConsultationModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getInHomeConsultationById(Context context, int inHomeConsultationId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation/" + inHomeConsultationId, "");
+        Call<JsonElement> call = apiService.getserviceCall("inhomeconsultation/" + inHomeConsultationId, authToken);
         servicecall(context, call, tag);
     }
 
     //newsLetter
-
     public void getNewsLetters(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("newsletter", "");
+            Call<JsonElement> call = apiService.getserviceCall("newsletter", authToken);
             servicecall(context, call, tag);
         }
     }
 
     //NrCanAutoMobileAudit
-
     public void getAllNrCanAutoMobileAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("nrcanautomobileaudit", "");
+            Call<JsonElement> call = apiService.getserviceCall("nrcanautomobileaudit", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addNrCanAutoMobileAudit(Context context, NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postNrCanAutomobileAudit("nrcanautomobileaudit", nrCanAutoMobileAuditModel, "");
+            Call<JsonElement> call = apiService.postNrCanAutomobileAudit("nrcanautomobileaudit", nrCanAutoMobileAuditModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void updateNrCanAutoMobileAudit(Context context, int nrCanAutoMobileAuditId, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.putserviceCall("nrcanautomobileaudit/" + nrCanAutoMobileAuditId, "");
+            Call<JsonElement> call = apiService.putserviceCall("nrcanautomobileaudit/" + nrCanAutoMobileAuditId, authToken);
             servicecall(context, call, tag);
         }
     }
 
     //RedemRequest
-
     public void addRedemRequest(Context context, RedemRequestModel redemRequestModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postRedemRequest("redemrequest", redemRequestModel, "");
+            Call<JsonElement> call = apiService.postRedemRequest("redemrequest", redemRequestModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     //Redemoption
-
     public void getRedemOption(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("redemoption", "");
+            Call<JsonElement> call = apiService.getserviceCall("redemoption", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getRedemOptionById(Context context, int redemOptionId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("redemoption/" + redemOptionId, "");
+        Call<JsonElement> call = apiService.getserviceCall("redemoption/" + redemOptionId, authToken);
         servicecall(context, call, tag);
     }
 
     //TestDriveBooking
-
     public void getAllTestDrive(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("testdrivebooking", "");
+            Call<JsonElement> call = apiService.getserviceCall("testdrivebooking", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addTestDrivebooking(Context context, TestDriveModel testDriveModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postTestDrive("redemrequest", testDriveModel, "");
+            Call<JsonElement> call = apiService.postTestDrive("redemrequest", testDriveModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getAllTestDriveById(Context context, int testDriveBookingId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("testdrivebooking/" + testDriveBookingId, "");
+        Call<JsonElement> call = apiService.getserviceCall("testdrivebooking/" + testDriveBookingId, authToken);
         servicecall(context, call, tag);
     }
 
     //UserDailyEngagement
-
     public void getUserDailyEngagement(Context context, String entryDate, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("userdailyengagement/" + entryDate, "");
+        Call<JsonElement> call = apiService.getserviceCall("userdailyengagement/" + entryDate, authToken);
         servicecall(context, call, tag);
     }
 
     public void getMonthlyUserEngagement(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("monthlyuserengagement", "");
+            Call<JsonElement> call = apiService.getserviceCall("monthlyuserengagement", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getUserEngagementByMonthAndYear(Context context, String month, String year, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("userengagementbymonthyear/" + month + "/" + year, "");
+        Call<JsonElement> call = apiService.getserviceCall("userengagementbymonthyear/" + month + "/" + year, authToken);
         servicecall(context, call, tag);
     }
 
     public void getUserEngagementOfLastSevenDays(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("lastsevendaysuserengagement", "");
+            Call<JsonElement> call = apiService.getserviceCall("lastsevendaysuserengagement", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void addUserDailyEngagement(Context context, DailyEngagementModel dailyEngagementModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, "");
+            Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void deleteDailyEngagement(Context context, int userDailyEngagementId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.deleteserviceCall("userdailyengagement/" + userDailyEngagementId, "");
+        Call<JsonElement> call = apiService.deleteserviceCall("userdailyengagement/" + userDailyEngagementId, authToken);
         servicecall(context, call, tag);
     }
 
     //User
-
     public void loginApiCall(Context context, String email_address, String password, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -495,68 +535,77 @@ public class BaseActivity extends AppCompatActivity {
 
     public void forgotPasswordApiCall(Context context, String email_address, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/forgotpassword?email_address=" + email_address, "");
+            Call<JsonElement> call = apiService.serviceCall("user/forgotpassword?email_address=" + email_address, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void updateUser(Context context, UserModel userModel, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.updateUser("user/updateuser", userModel, "");
+            Call<JsonElement> call = apiService.updateUser("user/updateuser", userModel, authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getUserDetailsById(Context context, int userId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("user/profile/" + userId, "");
+        Call<JsonElement> call = apiService.getserviceCall("user/profile/" + userId, authToken);
         servicecall(context, call, tag);
     }
 
     public void updateDeviceToken(Context context, int userId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.serviceCall("user/updatedevicetoken", "");
+        Call<JsonElement> call = apiService.serviceCall("user/updatedevicetoken", authToken);
         servicecall(context, call, tag);
     }
 
     public void getAllActivity(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("user/getallactivity", "");
+            Call<JsonElement> call = apiService.getserviceCall("user/getallactivity", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getEarning(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("user/getearnings", "");
+            Call<JsonElement> call = apiService.getserviceCall("user/getearnings", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getHighLowDailyEngageAvg(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowdailyengavg", "");
+            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowdailyengavg", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void getHighLowGHGEmission(Context context, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowavgghgemission", "");
+            Call<JsonElement> call = apiService.getserviceCall("user/gethighlowavgghgemission", authToken);
             servicecall(context, call, tag);
         }
     }
 
     public void changePassword(Context context, String old_password, String new_password, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/changepassword?old_password=" + old_password + "&new_password =" + new_password);
+            Call<JsonElement> call = apiService.serviceCall("user/changepassword?old_password=" + old_password + "&new_password =" + new_password, authToken);
             servicecall(context, call, tag);
         }
     }

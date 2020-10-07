@@ -5,42 +5,41 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
-    <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
-        android:id="@+id/topImageView"
-        android:layout_width="match_parent"
-        android:layout_height="220dp"
-        android:overScrollMode="never" />
-
-    <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
-        android:id="@+id/dots_indicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/topImageView"
-        android:layout_centerHorizontal="true"
-        app:dotsColor="@color/iconInactiveColor"
-        app:dotsCornerRadius="8dp"
-        app:dotsSize="6dp"
-        app:dotsSpacing="4dp"
-        app:dotsWidthFactor="1"
-        app:progressMode="false"
-        app:selectedDotColor="@color/appGreen" />
-
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
         android:layout_above="@id/signUpButtonButton"
-        android:layout_below="@id/topImageView"
         android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center">
+            android:layout_height="wrap_content">
+
+            <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
+                android:id="@+id/topImageView"
+                android:layout_width="match_parent"
+                android:layout_height="220dp"
+                android:overScrollMode="never" />
+
+            <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
+                android:id="@+id/dots_indicator"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/topImageView"
+                android:layout_centerHorizontal="true"
+                app:dotsColor="@color/iconInactiveColor"
+                app:dotsCornerRadius="8dp"
+                app:dotsSize="6dp"
+                app:dotsSpacing="4dp"
+                app:dotsWidthFactor="1"
+                app:progressMode="false"
+                app:selectedDotColor="@color/appGreen" />
 
             <TextView
                 android:id="@+id/welcomeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@+id/topImageView"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"

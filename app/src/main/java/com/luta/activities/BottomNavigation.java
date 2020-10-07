@@ -1,6 +1,5 @@
 package com.luta.activities;
 
-import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -14,7 +13,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -22,6 +20,7 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
 import com.luta.fragments.More;
@@ -35,14 +34,14 @@ import com.luta.utils.NonSwipeableViewPager;
 import java.util.ArrayList;
 import java.util.List;
 
-public class BottomNavigation extends AppCompatActivity implements ResponseInterface {
+public class BottomNavigation extends BaseActivity implements ResponseInterface {
 
     private NonSwipeableViewPager viewPager;
     private int position = 0;
     private ImageView lastItem;
     private RelativeLayout homeView, challengeView, rewardsView, resourcesView, moreView;
     private ImageView homeTab, challengeTab, rewardsTab, resourceTab, moreTab;
-    private ImageView editCarIcon,addDataIcon,graphIcon;
+    private ImageView editCarIcon, addDataIcon, graphIcon;
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
     private TextView titleText;
     private Resources resourcesFrag;
@@ -75,109 +74,83 @@ public class BottomNavigation extends AppCompatActivity implements ResponseInter
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
 
-        addDataIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog(BottomNavigation.this);
-            }
+        addDataIcon.setOnClickListener(view -> showDialog(BottomNavigation.this));
+
+        editCarIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+            intent.putExtra("updateCar", true);
+            startActivity(intent);
         });
 
-        editCarIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-               Intent intent = new Intent(BottomNavigation.this,AddCar.class);
-               intent.putExtra("updateCar",true);
-               startActivity(intent);
-            }
-        });
-
-        graphIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(BottomNavigation.this,DailyEnagementGraph.class);
-                startActivity(intent);
-            }
+        graphIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(BottomNavigation.this, DailyEnagementGraph.class);
+            startActivity(intent);
         });
 
         viewPager = findViewById(R.id.viewPager);
         setViewPager(viewPager);
         setTab(1);
 
-        homeView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setTab(1);
-                setTitleTextAndIcons(1);
-            }
+        homeView.setOnClickListener(view -> {
+            setTab(1);
+            setTitleTextAndIcons(1);
         });
 
-        challengeView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setTab(2);
-                setTitleTextAndIcons(2);
-            }
+        challengeView.setOnClickListener(view -> {
+            setTab(2);
+            setTitleTextAndIcons(2);
         });
 
-        rewardsView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setTab(3);
-                setTitleTextAndIcons(3);
-            }
+        rewardsView.setOnClickListener(view -> {
+            setTab(3);
+            setTitleTextAndIcons(3);
         });
 
-        resourcesView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setTab(4);
-                setTitleTextAndIcons(4);
-            }
+        resourcesView.setOnClickListener(view -> {
+            setTab(4);
+            setTitleTextAndIcons(4);
         });
 
-        moreView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setTab(5);
-                setTitleTextAndIcons(5);
-            }
+        moreView.setOnClickListener(view -> {
+            setTab(5);
+            setTitleTextAndIcons(5);
         });
+
+        getNewsLetters(this, Commons.newsLetterApi);
     }
 
-    public void setTitleTextAndIcons(int pageNum){
+    public void setTitleTextAndIcons(int pageNum) {
 
-        if (graphIcon.getVisibility()!=View.GONE){
+        if (graphIcon.getVisibility() != View.GONE) {
             graphIcon.setVisibility(View.GONE);
         }
-        if (addDataIcon.getVisibility()!=View.GONE){
+        if (addDataIcon.getVisibility() != View.GONE) {
             addDataIcon.setVisibility(View.GONE);
         }
-        if (editCarIcon.getVisibility()!=View.GONE){
+        if (editCarIcon.getVisibility() != View.GONE) {
             editCarIcon.setVisibility(View.GONE);
         }
 
-        if (pageNum==1){
+        if (pageNum == 1) {
             titleText.setText("Home");
-        }else if (pageNum==2){
+        } else if (pageNum == 2) {
             titleText.setText("Daily GHG Challenge");
-            if (graphIcon.getVisibility()!=View.VISIBLE){
+            if (graphIcon.getVisibility() != View.VISIBLE) {
                 graphIcon.setVisibility(View.VISIBLE);
             }
-            if (addDataIcon.getVisibility()!=View.VISIBLE){
+            if (addDataIcon.getVisibility() != View.VISIBLE) {
                 addDataIcon.setVisibility(View.VISIBLE);
             }
-            if (editCarIcon.getVisibility()!=View.VISIBLE){
+            if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
-        }else if (pageNum==3){
+        } else if (pageNum == 3) {
             titleText.setText("GHG Rewards Portal");
-        }else if (pageNum==4){
+        } else if (pageNum == 4) {
             titleText.setText("Resources");
-        }else if (pageNum==5){
+        } else if (pageNum == 5) {
             titleText.setText("More");
         }
-
-
     }
 
     private void setBottomView(int position, ImageView item) {
@@ -206,34 +179,34 @@ public class BottomNavigation extends AppCompatActivity implements ResponseInter
             setBottomView(position, lastItem);
             viewPager.setCurrentItem(0);
             position = 0;
-            lastItem= homeTab;
+            lastItem = homeTab;
             homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             homeText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 2) {
             setBottomView(position, lastItem);
             position = 1;
-            lastItem= challengeTab;
+            lastItem = challengeTab;
             viewPager.setCurrentItem(1);
             challengeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             challengeText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 3) {
             setBottomView(position, lastItem);
             position = 2;
-            lastItem= rewardsTab;
+            lastItem = rewardsTab;
             viewPager.setCurrentItem(2);
             rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 4) {
             setBottomView(position, lastItem);
             position = 3;
-            lastItem= resourceTab;
+            lastItem = resourceTab;
             viewPager.setCurrentItem(3);
             resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             resourceText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 5) {
             setBottomView(position, lastItem);
             position = 4;
-            lastItem= moreTab;
+            lastItem = moreTab;
             viewPager.setCurrentItem(4);
             moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             moreText.setTextColor(getResources().getColor(R.color.appGreen));
@@ -242,7 +215,7 @@ public class BottomNavigation extends AppCompatActivity implements ResponseInter
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)){
+        if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
             ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
             resourcesFrag.setAdapter(newsLetterModels);
         }
