@@ -8,13 +8,13 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class CarModel {
-    private int id;
-    private String car_make;
-    private String car_model;
-    private int car_year;
-    private String vehicle_class;
-    private int motor_size;
-    private int co2_emission;
+    public int id;
+    public String car_make;
+    public String car_model;
+    public int car_year;
+    public String vehicle_class;
+    public int motor_size;
+    public int co2_emission;
 
     public CarModel(int id, String car_make, String car_model, int car_year, String vehicle_class, int motor_size, int co2_emission) {
         this.id = id;
@@ -30,7 +30,7 @@ public class CarModel {
 
     }
 
-    public static ArrayList<CarModel> carModels(JsonElement jsonElement) {
+    public static ArrayList<CarModel> getCarModels(JsonElement jsonElement) {
         ArrayList<CarModel> carModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {
             JsonArray jsonArray = jsonElement.getAsJsonArray();
@@ -42,7 +42,14 @@ public class CarModel {
             }
         }
         return carModels;
+    }
 
+    public static CarModel getCarModel(JsonObject jsonObject) {
+        CarModel carModel = new CarModel();
+        if (jsonObject != null) {
+            carModel.decodeJson(jsonObject);
+        }
+        return carModel;
     }
 
     public void decodeJson(JsonObject jsonObject) {

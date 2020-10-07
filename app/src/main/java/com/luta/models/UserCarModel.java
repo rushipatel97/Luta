@@ -9,10 +9,10 @@ import java.util.ArrayList;
 
 public class UserCarModel {
     public CarModel carModel = new CarModel();
-    private int id;
-    private int fk_user_id;
-    private int fk_car_id;
-    private String car_type;
+    public int id;
+    public int fk_user_id;
+    public int fk_car_id;
+    public String car_type;
 
     public UserCarModel(int id, int fk_user_id, int fk_car_id, String car_type) {
         this.id = id;
@@ -55,8 +55,7 @@ public class UserCarModel {
         car_type = Commons.getJsonString(jsonObject, "car_type");
 
         if (jsonObject.get("carInfo") != null && !jsonObject.get("carInfo").isJsonNull()) {
-            carModel.decodeJson(jsonObject.get("carInfo").getAsJsonObject());
-
+            carModel = CarModel.getCarModel(jsonObject.get("carInfo").getAsJsonObject());
         }
     }
 }

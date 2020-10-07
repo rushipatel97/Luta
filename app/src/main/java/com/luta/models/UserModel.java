@@ -5,21 +5,23 @@ import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
 public class UserModel {
-    private int id;
-    private String full_name;
-    private String username;
-    private String email_address;
-    private String password;
-    private String profile_image;
-    private String city;
-    private String province;
-    private String postalcode;
-    private int rewards_points;
-    private String air_mile_collector_number;
-    private int daily_avarage_ghg;
-    private int number_of_engagement_count;
-    private int avg_ghg_emission_per_kilometer;
-    private int total_kilometers;
+
+    public int id;
+    public String full_name;
+    public String username;
+    public String email_address;
+    public String password;
+    public String profile_image;
+    public String city;
+    public String province;
+    public String postalcode;
+    public int rewards_points;
+    public String air_mile_collector_number;
+    public int daily_avarage_ghg;
+    public int number_of_engagement_count;
+    public int avg_ghg_emission_per_kilometer;
+    public int total_kilometers;
+    public UserCarModel carModel;
 
     public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers) {
         this.id = id;
@@ -43,7 +45,7 @@ public class UserModel {
 
     }
 
-    public static UserModel userModel(JsonElement jsonElement) {
+    public static UserModel getUserModel(JsonElement jsonElement) {
         if (jsonElement instanceof JsonObject) {
             UserModel userModel = new UserModel();
             userModel.decodeJson(jsonElement.getAsJsonObject());
@@ -69,5 +71,10 @@ public class UserModel {
         avg_ghg_emission_per_kilometer = Commons.getJsonInt(jsonObject, "avg_ghg_emission_per_kilometer");
         total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
 
+        JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
+
+        if (carInfo != null){
+            carModel = UserCarModel.userCarModel(carInfo);
+        }
     }
 }
