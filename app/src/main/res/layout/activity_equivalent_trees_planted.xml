@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     tools:context=".activities.EquivalentTreesPlanted">
 
     <RelativeLayout
@@ -13,7 +14,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="50.7dp"
+        android:layout_height="40.7dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -29,72 +30,87 @@
 
         <ImageView
             android:id="@+id/backIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:padding="15dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
             android:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.6dp"
+            android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/iconInactiveColor" />
+            android:background="@color/grey" />
 
     </RelativeLayout>
 
-    <RelativeLayout
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/topLayout">
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never"
+        android:fillViewport="true">
 
-        <TextView
-            android:id="@+id/youHaveText"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="15dp"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="bottom"
-            android:text="You have"
-            android:textColor="@color/white"
-            android:textSize="15dp" />
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/planted"
-            android:layout_width="wrap_content"
-            android:layout_height="30dp"
-            android:layout_below="@id/youHaveText"
-            android:layout_alignParentStart="true"
-            android:layout_marginStart="15dp"
-            android:fontFamily="@font/poppins_bold"
-            android:gravity="top"
-            android:text="Planted"
-            android:textColor="@color/yellow"
-            android:textSize="16dp" />
+            <TextView
+                android:id="@+id/youHaveText"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="bottom"
+                android:text="You have"
+                android:textColor="@color/white"
+                android:textSize="15dp" />
 
-        <TextView
-            android:id="@+id/numOfTreesText"
-            android:layout_width="wrap_content"
-            android:layout_height="60dp"
-            android:layout_marginStart="15dp"
-            android:layout_toStartOf="@id/treeImage"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="center"
-            android:text="0 Trees"
-            android:textColor="@color/white"
-            android:textSize="15dp" />
+            <TextView
+                android:id="@+id/planted"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_below="@id/youHaveText"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_bold"
+                android:gravity="top"
+                android:text="Planted"
+                android:textColor="@color/yellow"
+                android:textSize="18dp" />
 
-        <ImageView
-            android:id="@+id/treeImage"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
-            android:layout_marginTop="10dp"
-            android:padding="8dp"
-            android:src="@drawable/tree"
-            android:tint="@color/white" />
-    </RelativeLayout>
+            <TextView
+                android:id="@+id/numOfTreesText"
+                android:layout_width="wrap_content"
+                android:layout_height="80dp"
+                android:layout_marginStart="15dp"
+                android:layout_toStartOf="@id/treeImage"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="0 Trees"
+                android:textColor="@color/white"
+                android:textSize="15dp" />
 
+            <ImageView
+                android:id="@+id/treeImage"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="18dp"
+                android:padding="8dp"
+                android:layout_marginEnd="10dp"
+                android:src="@drawable/tree"
+                android:tint="@color/white" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:id="@+id/treesPlantedRecyclerView"
+                android:overScrollMode="never"
+                android:nestedScrollingEnabled="false"
+                android:layout_below="@id/planted"/>
+        </RelativeLayout>
+    </ScrollView>
 </RelativeLayout>

@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 
-public class AdapterRedeemGHGCoins extends RecyclerView.Adapter<AdapterRedeemGHGCoins.MyViewHolder> {
+public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountActivity.MyViewHolder> {
 
     private Context context;
 
@@ -22,7 +22,7 @@ public class AdapterRedeemGHGCoins extends RecyclerView.Adapter<AdapterRedeemGHG
         }
     }
 
-    public AdapterRedeemGHGCoins(Context context) {
+    public AdapterAccountActivity(Context context) {
         this.context = context;
 
     }
@@ -31,7 +31,7 @@ public class AdapterRedeemGHGCoins extends RecyclerView.Adapter<AdapterRedeemGHG
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.adapter_redeem_ghg_coins, parent, false);
+                .inflate(R.layout.adapter_account_activity, parent, false);
         return new MyViewHolder(itemView);
 
     }
@@ -43,7 +43,7 @@ public class AdapterRedeemGHGCoins extends RecyclerView.Adapter<AdapterRedeemGHG
 
     @Override
     public int getItemCount() {
-        return 3;
+        return 10;
     }
 }
 

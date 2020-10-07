@@ -172,7 +172,7 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void addAllUserCar(Context context, CarModel carModel, String tag) {
+    public void addUserCar(Context context, CarModel carModel, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.postUserCar("usercar", carModel, "");

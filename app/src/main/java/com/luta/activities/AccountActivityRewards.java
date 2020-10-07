@@ -9,7 +9,8 @@ import android.view.View;
 import android.widget.ImageView;
 
 import com.luta.R;
-import com.luta.adapters.AdapterRewardsAccount;
+import com.luta.adapters.AdapterAccountActivity;
+import com.luta.adapters.AdapterUploadImages;
 
 public class AccountActivityRewards extends AppCompatActivity {
 
@@ -24,6 +25,13 @@ public class AccountActivityRewards extends AppCompatActivity {
     private void setIds(){
 
         ImageView backButton = findViewById(R.id.backIcon);
+        RecyclerView recyclerView = findViewById(R.id.accountActivityRecyclerView);
+
+        AdapterAccountActivity adapterAccountActivity = new AdapterAccountActivity(AccountActivityRewards.this);
+        final LinearLayoutManager layoutManager = new  LinearLayoutManager(AccountActivityRewards.this);
+        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
+        recyclerView.setLayoutManager(layoutManager);
+        recyclerView.setAdapter(adapterAccountActivity);
 
         backButton.setOnClickListener(new View.OnClickListener() {
             @Override

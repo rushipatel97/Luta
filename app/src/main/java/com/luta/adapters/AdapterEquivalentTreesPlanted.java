@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 
-public class AdapterRewardsAccount extends RecyclerView.Adapter<AdapterRewardsAccount.MyViewHolder> {
+public class AdapterEquivalentTreesPlanted extends RecyclerView.Adapter<AdapterEquivalentTreesPlanted.MyViewHolder> {
 
     private Context context;
 
@@ -22,7 +22,7 @@ public class AdapterRewardsAccount extends RecyclerView.Adapter<AdapterRewardsAc
         }
     }
 
-    public AdapterRewardsAccount(Context context) {
+    public AdapterEquivalentTreesPlanted(Context context) {
         this.context = context;
 
     }
@@ -31,7 +31,7 @@ public class AdapterRewardsAccount extends RecyclerView.Adapter<AdapterRewardsAc
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.adapter_rewards_account_activity, parent, false);
+                .inflate(R.layout.adapter_tree_planted, parent, false);
         return new MyViewHolder(itemView);
 
     }
@@ -43,7 +43,7 @@ public class AdapterRewardsAccount extends RecyclerView.Adapter<AdapterRewardsAc
 
     @Override
     public int getItemCount() {
-        return 3;
+        return 10;
     }
 }
 

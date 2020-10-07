@@ -18,6 +18,10 @@
     <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points">Our team is going through it.Check back after some time for the credited rewards coins</string>
     <string name="terms_conditions"><![CDATA[Terms & Conditions]]></string>
     <string name="energy_ghg_reports"><![CDATA[Energy & GHG Reports]]></string>
+    <string name="termsAndCondiTitle"><![CDATA[Rewards Terms & Conditions]]></string>
+    <string name="privacy_policy_title">Privacy Policy</string>
+    <string name="terms_conditions_title"><![CDATA[Terms & Conditions]]></string>
+    <string name="faqs_title">FAQs</string>
 
 
 </resources>

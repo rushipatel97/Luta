@@ -66,8 +66,10 @@ public class SignUpScreen extends AppCompatActivity {
         termsAndConditionsText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-                Intent intent = new Intent(SignUpScreen.this, TermsAndConditions.class);
+                Intent intent = new Intent(SignUpScreen.this, WebViewActivity.class);
+                intent.putExtra("webview",2);
                 startActivity(intent);
+
             }
         });
 

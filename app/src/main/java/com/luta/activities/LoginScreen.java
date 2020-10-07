@@ -53,6 +53,8 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
         TextView loginButton = findViewById(R.id.signUpButtonButton);
         TextView forgotPasswordText = findViewById(R.id.forgotPasswordTextView);
+        EditText emailEditText = findViewById(R.id.emailEditText);
+        EditText passwordEditText = findViewById(R.id.passwordEditText);
         RelativeLayout bottomView = findViewById(R.id.bottomView);
         EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);

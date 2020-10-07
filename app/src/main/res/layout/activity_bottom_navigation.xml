@@ -9,16 +9,16 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="50.7dp"
+        android:layout_height="40.4dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
         <ImageView
             android:id="@+id/editCarIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_alignParentStart="true"
-            android:padding="14dp"
+            android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/edit_icon"
             android:tint="@color/white"
@@ -30,7 +30,7 @@
             android:layout_height="40dp"
             android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
-            android:padding="8dp"
+            android:padding="5dp"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_baseline_add_24"
             android:tint="@color/white"
@@ -42,7 +42,7 @@
             android:layout_height="40dp"
             android:layout_centerVertical="true"
             android:layout_toStartOf="@id/addDataIcon"
-            android:padding="10dp"
+            android:padding="7dp"
             android:scaleType="fitCenter"
             android:src="@drawable/graph"
             android:tint="@color/white"
@@ -60,9 +60,9 @@
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.6dp"
+            android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/iconInactiveColor" />
+            android:background="@color/grey" />
 
 
     </RelativeLayout>

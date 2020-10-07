@@ -1,11 +1,19 @@
 package com.luta.utils;
 
 import android.app.Activity;
+import android.content.Context;
+import android.graphics.Color;
+import android.graphics.Typeface;
+import android.view.Gravity;
 import android.view.View;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
+import com.androidadvance.topsnackbar.TSnackbar;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
+import com.luta.R;
 
 public class Commons {
 
@@ -161,6 +169,24 @@ public class Commons {
             if (imm != null) {
                 imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
             }
+        }
+    }
+
+    public static void showSnackbar(Context context, String message, boolean isSuccess) {
+        if (context != null && !((Activity) context).isDestroyed()) {
+            TSnackbar snackbar = TSnackbar.make(((Activity) context).findViewById(android.R.id.content), message, TSnackbar.LENGTH_LONG);
+            View snackbarView = snackbar.getView();
+            if (isSuccess) {
+                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.successToastColorGreen));
+            } else {
+                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.errorToastColorRed));
+            }
+            TextView textView = snackbarView.findViewById(com.androidadvance.topsnackbar.R.id.snackbar_text);
+            textView.setWidth(RelativeLayout.LayoutParams.WRAP_CONTENT);
+            textView.setGravity(Gravity.CENTER);
+            textView.setTextColor(Color.WHITE);
+
+            snackbar.show();
         }
     }
 }

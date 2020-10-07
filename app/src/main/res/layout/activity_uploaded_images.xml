@@ -10,7 +10,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="50.7dp"
+        android:layout_height="40.7dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -26,18 +26,18 @@
 
         <ImageView
             android:id="@+id/backIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:padding="15dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
             android:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.6dp"
+            android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/iconInactiveColor" />
+            android:background="@color/grey" />
 
     </RelativeLayout>
 

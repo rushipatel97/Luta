@@ -10,7 +10,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="50.7dp"
+        android:layout_height="40.4dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -27,18 +27,18 @@
 
         <ImageView
             android:id="@+id/backIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:padding="16dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/cancel"
             android:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.6dp"
+            android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/iconInactiveColor" />
+            android:background="@color/grey" />
 
     </RelativeLayout>
 
@@ -77,19 +77,21 @@
         app:selectedBackground="@color/appGreen">
 
         <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:id="@+id/gasolineText"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:fontFamily="@font/poppins_regular"
             android:padding="10dp"
             app:drawable="@drawable/selected_button"
-            app:drawableGravity="top"
+            app:drawableGravity="bottom"
             app:selectedTextColor="@color/white"
             app:text="Gasoline"
             app:textColor="@color/black"
             app:textSize="11dp" />
 
         <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:id="@+id/hybridText"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
@@ -104,6 +106,7 @@
 
 
         <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:id="@+id/electricText"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"

@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.WebView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -14,6 +15,7 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.UpdateProfile;
+import com.luta.activities.WebViewActivity;
 
 public class More extends Fragment {
     private View view;
@@ -55,6 +57,9 @@ public class More extends Fragment {
         privacyPolicyText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                Intent intent = new Intent(getActivity(), WebViewActivity.class);
+                intent.putExtra("webview",1);
+                startActivity(intent);
 
             }
         });
@@ -62,21 +67,28 @@ public class More extends Fragment {
         termsAndCondiText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                Intent intent = new Intent(getActivity(), WebViewActivity.class);
+                intent.putExtra("webview",2);
+                startActivity(intent);
             }
         });
 
         faqsText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                Intent intent = new Intent(getActivity(), WebViewActivity.class);
+                intent.putExtra("webview",3);
+                startActivity(intent);
             }
         });
 
         contactUsText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
-
+                Intent intent = new Intent(Intent.ACTION_SENDTO);
+                intent.setType("text/html");
+                intent.putExtra(Intent.EXTRA_EMAIL, "help@lutaapp.com");
+                startActivity(Intent.createChooser(intent, "New Message"));
             }
         });
 
