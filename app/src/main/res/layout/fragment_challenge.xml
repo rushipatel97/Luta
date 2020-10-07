@@ -4,10 +4,19 @@
     android:layout_height="match_parent"
     android:background="@color/background">
 
+    <FrameLayout
+        android:id="@+id/parentLayout"
+        android:layout_width="match_parent"
+        android:layout_height="250dp"
+        android:orientation="vertical">
+        <!-- We add the chart programmatically here. See BarChartFrag.java -->
+    </FrameLayout>
+
     <RelativeLayout
         android:id="@+id/dateLayut"
         android:layout_width="match_parent"
         android:layout_height="40dp"
+        android:layout_below="@+id/parentLayout"
         android:background="#EDEFEE">
 
         <RelativeLayout
@@ -16,53 +25,53 @@
             android:layout_centerHorizontal="true">
 
             <ImageView
+                android:id="@+id/leftIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/left_right"
-                android:padding="8dp"
-                android:rotation="180"
                 android:layout_centerVertical="true"
                 android:background="@drawable/white_box"
-                android:tint="@color/black"
-                android:id="@+id/leftIcon"/>
+                android:padding="8dp"
+                android:rotation="180"
+                android:src="@drawable/left_right"
+                android:tint="@color/black" />
 
             <ImageView
+                android:id="@+id/calenderIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/calender"
-                android:padding="5dp"
+                android:layout_centerVertical="true"
                 android:layout_marginStart="20dp"
                 android:layout_toEndOf="@id/leftIcon"
+                android:padding="5dp"
                 android:rotation="180"
-                android:layout_centerVertical="true"
-                android:tint="@color/appGreen"
-                android:id="@+id/calenderIcon"/>
+                android:src="@drawable/calender"
+                android:tint="@color/appGreen" />
 
             <TextView
                 android:id="@+id/dateText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_toEndOf="@id/calenderIcon"
-                android:fontFamily="@font/poppins_medium"
-                android:text="28-09-2020"
-                android:layout_centerVertical="true"
                 android:layout_centerHorizontal="true"
+                android:layout_centerVertical="true"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
+                android:layout_toEndOf="@id/calenderIcon"
+                android:fontFamily="@font/poppins_medium"
+                android:text="28-09-2020"
                 android:textColor="@color/appGreen"
                 android:textSize="13dp" />
 
             <ImageView
+                android:id="@+id/rightIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:src="@drawable/left_right"
-                android:padding="8dp"
                 android:layout_centerVertical="true"
-                android:background="@drawable/white_box"
-                android:tint="@color/black"
                 android:layout_toEndOf="@id/dateText"
-                android:id="@+id/rightIcon"/>
+                android:background="@drawable/white_box"
+                android:padding="8dp"
+                android:src="@drawable/left_right"
+                android:tint="@color/black" />
         </RelativeLayout>
 
     </RelativeLayout>
@@ -70,44 +79,44 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/dateLayut"
-        android:layout_above="@id/bottomLayout">
+        android:layout_above="@id/bottomLayout"
+        android:layout_below="@id/dateLayut">
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/ghgChallengeRecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/ghgChallengeRecyclerView"
-            android:overScrollMode="never"/>
+            android:overScrollMode="never" />
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/white_box"
-            android:elevation="2dp"
+            android:layout_centerInParent="true"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
-            android:layout_centerInParent="true">
+            android:background="@drawable/white_box"
+            android:elevation="2dp">
 
             <ImageView
+                android:id="@+id/image"
                 android:layout_width="match_parent"
                 android:layout_height="80dp"
-                android:layout_marginTop="15dp"
                 android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
-                android:src="@drawable/smily"
-                android:id="@+id/image"/>
+                android:src="@drawable/smily" />
 
             <TextView
                 android:id="@+id/sorryText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/image"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Sorry, you don't have any records yet!"
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Sorry, you don't have any records yet!"
                 android:textColor="@color/grey"
                 android:textSize="11dp" />
 
@@ -116,11 +125,11 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/sorryText"
-                android:fontFamily="@font/poppins_regular"
-                android:text="Take your daily GHG challenge"
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginBottom="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Take your daily GHG challenge"
                 android:textColor="@color/black"
                 android:textSize="11dp" />
 
@@ -128,17 +137,17 @@
                 android:id="@+id/addDataButton"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
+                android:layout_below="@id/takeChallengeText"
+                android:layout_centerHorizontal="true"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="15dp"
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Add Data"
                 android:paddingStart="15dp"
                 android:paddingEnd="15dp"
-                android:layout_centerHorizontal="true"
-                android:layout_below="@id/takeChallengeText"
+                android:text="Add Data"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
@@ -153,36 +162,36 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:weightSum="2"
-        android:background="@color/appGreen">
+        android:background="@color/appGreen"
+        android:weightSum="2">
 
         <RelativeLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/totalEmissionsAmount"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="bottom"
-            android:text="0.00kg"
-            android:layout_marginTop="15dp"
-            android:layout_marginStart="15dp"
-            android:textColor="@color/white"
-            android:textSize="13dp" />
+            <TextView
+                android:id="@+id/totalEmissionsAmount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="bottom"
+                android:text="0.00kg"
+                android:textColor="@color/white"
+                android:textSize="13dp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/totalEmissionsAmount"
-            android:fontFamily="@font/poppins_medium"
-            android:text="Total Emissions"
-            android:layout_marginStart="15dp"
-            android:layout_marginBottom="15dp"
-            android:textColor="@color/white"
-            android:textSize="11dp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/totalEmissionsAmount"
+                android:layout_marginStart="15dp"
+                android:layout_marginBottom="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Total Emissions"
+                android:textColor="@color/white"
+                android:textSize="11dp" />
 
         </RelativeLayout>
 
@@ -195,11 +204,11 @@
                 android:id="@+id/totalTraveledKms"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
                 android:text="0kms"
-                android:layout_marginTop="15dp"
-                android:layout_marginStart="15dp"
                 android:textColor="@color/white"
                 android:textSize="13dp" />
 
@@ -207,10 +216,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/totalTraveledKms"
-                android:fontFamily="@font/poppins_medium"
-                android:text="Total Kms Travelled"
                 android:layout_marginStart="15dp"
                 android:layout_marginBottom="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Total Kms Travelled"
                 android:textColor="@color/white"
                 android:textSize="11dp" />
 
