@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    style="?android:attr/spinnerDropDownItemStyle"
+    android:singleLine="true"
+    android:gravity="center|start"
+    android:paddingStart="15dp"
+    android:paddingEnd="15dp"
+    android:textSize="12dp"
+    android:textColor="@color/textGrey"
+    android:layout_marginStart="15dp"
+    android:layout_marginEnd="15dp"
+    android:fontFamily="@font/poppins_regular"
+    android:layout_width="match_parent"
+    android:layout_height="40dp"
+    android:ellipsize="marquee"/>
