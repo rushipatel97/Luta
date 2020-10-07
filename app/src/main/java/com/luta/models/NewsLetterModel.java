@@ -8,14 +8,14 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class NewsLetterModel {
-    private int id;
-    private String newsletter_title;
-    private String short_description;
-    private String long_description;
-    private String media_url;
-    private String preview_url;
-    private String newsletter_type;
-    private String newsletter_status;
+    public int id;
+    public String newsletter_title;
+    public String short_description;
+    public String long_description;
+    public String media_url;
+    public String preview_url;
+    public String newsletter_type;
+    public String newsletter_status;
 
     public static ArrayList<NewsLetterModel> getNewsLetterModels(JsonElement jsonElement) {
         ArrayList<NewsLetterModel> newsLetterModels = new ArrayList<>();

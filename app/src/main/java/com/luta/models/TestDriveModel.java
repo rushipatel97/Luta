@@ -9,20 +9,20 @@ import java.util.ArrayList;
 
 public class TestDriveModel {
 
-    private int id;
-    private String name;
-    private String email;
-    private String phone_number;
-    private String test_drive_brand;
-    private String test_drive_model;
-    private String preferred_dealer_location;
-    private String province;
-    private String city;
-    private String postal_code;
-    private String selected_day;
-    private String selected_time;
-    private String best_time_to_contact;
-    private String like_to_be_contacted;
+    public int id;
+    public String name;
+    public String email;
+    public String phone_number;
+    public String test_drive_brand;
+    public String test_drive_model;
+    public String preferred_dealer_location;
+    public String province;
+    public String city;
+    public String postal_code;
+    public String selected_day;
+    public String selected_time;
+    public String best_time_to_contact;
+    public String like_to_be_contacted;
 
     public TestDriveModel(int id, String name, String email, String phone_number, String test_drive_brand, String test_drive_model, String preferred_dealer_location, String province, String city, String postal_code, String selected_day, String selected_time, String best_time_to_contact, String like_to_be_contacted) {
         this.id = id;

@@ -7,16 +7,16 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
-    public class NrCanAutoMobileAuditModel {
-    private int id;
-    private int fk_user_id;
-    private int old_nr_can_car_id;
-    private int new_nr_can_car_id;
-    private String kilometer_per_year;
-    private String old_nr_can_car_type;
-    private String new_nr_can_car_type;
-    private int equivalent_trees_planted;
-    private String status;
+public class NrCanAutoMobileAuditModel {
+    public int id;
+    public int fk_user_id;
+    public int old_nr_can_car_id;
+    public int new_nr_can_car_id;
+    public String kilometer_per_year;
+    public String old_nr_can_car_type;
+    public String new_nr_can_car_type;
+    public int equivalent_trees_planted;
+    public String status;
 
     public NrCanAutoMobileAuditModel(int id, int fk_user_id, int old_nr_can_car_id, int new_nr_can_car_id, String kilometer_per_year, String old_nr_can_car_type, String new_nr_can_car_type, int equivalent_trees_planted, String status) {
         this.id = id;

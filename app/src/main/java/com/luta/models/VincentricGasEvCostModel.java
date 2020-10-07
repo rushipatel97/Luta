@@ -1,11 +1,11 @@
 package com.luta.models;
 
 public class VincentricGasEvCostModel {
-    private int TrimID1;
-    private int TrimId2;
-    private String AnnualMileage;
-    private String LifeCyclePeriod;
-    private String State;
+    public int TrimID1;
+    public int TrimId2;
+    public String AnnualMileage;
+    public String LifeCyclePeriod;
+    public String State;
 
     public VincentricGasEvCostModel(int trimID1, int trimId2, String annualMileage, String lifeCyclePeriod, String state) {
         TrimID1 = trimID1;

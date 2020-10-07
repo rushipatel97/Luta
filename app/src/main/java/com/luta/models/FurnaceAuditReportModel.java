@@ -4,19 +4,19 @@ import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
 public class FurnaceAuditReportModel {
-    private int gas_cost;
-    private int typical_average_house_gas_consumption;
-    private int typical_portion_of_gas_uses_for_space_heating_percentage;
-    private int natural_gas_carbon_content;
-    private int co2_sequestration_per_tree_per_year;
-    private int report_efficiency_percentage;
-    private int new_furance_efficiency;
-    private int gas_consumtion_reduction;
-    private int savings;
-    private int ghg_reduction;
-    private int equivalent_to_number_of_trees;
-    private int existing_furance;
-    private int new_furance;
+    public int gas_cost;
+    public int typical_average_house_gas_consumption;
+    public int typical_portion_of_gas_uses_for_space_heating_percentage;
+    public int natural_gas_carbon_content;
+    public int co2_sequestration_per_tree_per_year;
+    public int report_efficiency_percentage;
+    public int new_furance_efficiency;
+    public int gas_consumtion_reduction;
+    public int savings;
+    public int ghg_reduction;
+    public int equivalent_to_number_of_trees;
+    public int existing_furance;
+    public int new_furance;
 
     public FurnaceAuditReportModel(int gas_cost, int typical_average_house_gas_consumption, int typical_portion_of_gas_uses_for_space_heating_percentage, int natural_gas_carbon_content, int co2_sequestration_per_tree_per_year, int report_efficiency_percentage, int new_furance_efficiency, int gas_consumtion_reduction, int savings, int ghg_reduction, int equivalent_to_number_of_trees, int existing_furance, int new_furance) {
         this.gas_cost = gas_cost;

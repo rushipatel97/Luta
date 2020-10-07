@@ -8,16 +8,16 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class InHomeConsultationModel {
-    private int id;
-    private String name;
-    private String email;
-    private String address_line_1;
-    private String address_line_2;
-    private String province;
-    private String postal_code;
-    private String phone_number;
-    private String best_time_to_contact;
-    private String like_to_be_contacted;
+    public int id;
+    public String name;
+    public String email;
+    public String address_line_1;
+    public String address_line_2;
+    public String province;
+    public String postal_code;
+    public String phone_number;
+    public String best_time_to_contact;
+    public String like_to_be_contacted;
 
     public InHomeConsultationModel(int id, String name, String email, String address_line_1, String address_line_2, String province, String postal_code, String phone_number, String best_time_to_contact, String like_to_be_contacted) {
         this.id = id;

@@ -5,20 +5,20 @@ import com.luta.utils.Commons;
 
 public class AutoMobileAuditModel {
     public VincentricCarModel vincentricCarModel = new VincentricCarModel();
-    private int id;
-    private int fk_user_id;
-    private int user_car_vincentric_trimid;
-    private int gasoline_car_vincentric_trimid;
-    private int ev_car_vincentric_trimid;
-    private String kilometer_travel_per_year;
-    private String province;
-    private double current_car_ghg_emission;
-    private double current_car_cost;
-    private int selected_car_id;
-    private double selected_car_ghg_emission;
-    private double selected_car_cost;
-    private String yearofownership;
-    private String status;
+    public int id;
+    public int fk_user_id;
+    public int user_car_vincentric_trimid;
+    public int gasoline_car_vincentric_trimid;
+    public int ev_car_vincentric_trimid;
+    public String kilometer_travel_per_year;
+    public String province;
+    public double current_car_ghg_emission;
+    public double current_car_cost;
+    public int selected_car_id;
+    public double selected_car_ghg_emission;
+    public double selected_car_cost;
+    public String yearofownership;
+    public String status;
 
     public AutoMobileAuditModel(int id, int fk_user_id, int user_car_vincentric_trimid, int gasoline_car_vincentric_trimid, int ev_car_vincentric_trimid, String kilometer_travel_per_year, String province, double current_car_ghg_emission, double current_car_cost, int selected_car_id, double selected_car_ghg_emission, double selected_car_cost, String yearofownership, String status) {
         this.id = id;

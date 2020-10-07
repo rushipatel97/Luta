@@ -8,10 +8,10 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class RedemOptionModel {
-    private int id;
-    private int ghg_coins;
-    private int third_party_coins;
-    private String type;
+    public int id;
+    public int ghg_coins;
+    public int third_party_coins;
+    public String type;
 
     public static ArrayList<RedemOptionModel> redemOptionModels(JsonElement jsonElement) {
         ArrayList<RedemOptionModel> redemOptionModels = new ArrayList<>();

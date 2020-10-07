@@ -6,14 +6,14 @@ import com.luta.utils.Commons;
 
 public class AirConditionAuditModel {
     public AcAuditReportModel acAuditReportModel = new AcAuditReportModel();
-    private int id;
-    private int fk_user_id;
-    private String current_furnace_age;
-    private String state_name;
-    private String city_name;
-    private String postal_code;
-    private String equivalent_trees_planted;
-    private String status;
+    public int id;
+    public int fk_user_id;
+    public String current_furnace_age;
+    public String state_name;
+    public String city_name;
+    public String postal_code;
+    public String equivalent_trees_planted;
+    public String status;
 
     public AirConditionAuditModel(int id, int fk_user_id, String current_furnace_age, String state_name, String city_name, String postal_code, String equivalent_trees_planted, String status) {
         this.id = id;
