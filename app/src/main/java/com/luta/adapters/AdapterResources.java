@@ -1,6 +1,7 @@
 package com.luta.adapters;
 
 import android.content.Context;
+import android.text.Html;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -53,7 +54,7 @@ public class AdapterResources extends RecyclerView.Adapter<AdapterResources.MyVi
 
         NewsLetterModel newsLetterModel = newsLetterModels.get(position);
 
-        holder.textView2.setText(newsLetterModel.long_description);
+        holder.textView2.setText(Html.fromHtml(newsLetterModel.short_description));
         holder.titleOne.setText(newsLetterModel.newsletter_title);
         Glide.with(context).load(newsLetterModel.media_url).into(holder.imageView);
     }

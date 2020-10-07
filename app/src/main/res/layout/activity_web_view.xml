@@ -19,7 +19,8 @@
             android:src="@drawable/cancel"
             android:padding="11dp"
             android:tint="@color/white"
-            android:id="@+id/cancelIcon"/>
+            android:id="@+id/cancelIcon"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:id="@+id/titleText"
@@ -44,5 +45,11 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/topView"/>
+
+    <com.github.barteksc.pdfviewer.PDFView
+        android:id="@+id/pdfView"
+        android:layout_below="@id/topView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 
 </RelativeLayout>

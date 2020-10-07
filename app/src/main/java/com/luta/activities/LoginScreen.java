@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
@@ -26,6 +27,7 @@ import java.util.Arrays;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
+import static com.luta.utils.Commons.forgetApi;
 import static com.luta.utils.Commons.loginApi;
 
 public class LoginScreen extends BaseActivity implements ResponseInterface {
@@ -76,6 +78,21 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             emailStr = "nihar.patel@weisetech.com";
             passwordStr = "111111";
 
+            if (emailStr.equalsIgnoreCase("")) {
+                showMessage("Please enter email address");
+                return;
+            }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
+                showMessage("Please enter valid email address");
+                return;
+            }
+
+            if (passwordStr.equalsIgnoreCase("")) {
+                showMessage("Please enter password");
+                return;
+            }
+
             loginApiCall(this, emailStr, passwordStr, loginApi);
         });
 
@@ -90,10 +107,27 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
         TextView submit = dialog.findViewById(R.id.updateProfileText);
         TextView cancel = dialog.findViewById(R.id.cancelText);
+        EditText emailEditText = dialog.findViewById(R.id.emailEditText);
 
         cancel.setOnClickListener(view -> dialog.cancel());
 
-        submit.setOnClickListener(view -> dialog.cancel());
+        submit.setOnClickListener(view -> {
+
+            String emailEditTextStr = emailEditText.getText().toString().trim();
+
+            if (emailEditTextStr.equalsIgnoreCase("")) {
+                showMessage("Please enter email address");
+                return;
+            }
+
+            if (!Patterns.EMAIL_ADDRESS.matcher(emailEditTextStr).matches()) {
+                showMessage("Please enter valid email address");
+                return;
+            }
+
+            forgotPasswordApiCall(this, emailEditTextStr, forgetApi);
+            dialog.cancel();
+        });
 
         dialog.show();
     }
@@ -108,14 +142,19 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 showMessage("Username and password do not match");
                 return;
             }
-            LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
 
             UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
 
-            Intent intent = new Intent(LoginScreen.this, BottomNavigation.class);
+            LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
+            LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+
+            Intent intent = new Intent(this, BottomNavigation.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
+        } else if (apiTag.equalsIgnoreCase(forgetApi)) {
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            showMessage(msg);
         }
     }
 }

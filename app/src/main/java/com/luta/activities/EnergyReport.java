@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Html;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -24,17 +25,16 @@ public class EnergyReport extends AppCompatActivity {
     private void setId() {
         TextView freeConsultasnButton = findViewById(R.id.freeConsultasnButton);
         TextView bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
-        TextView disclaimerText = findViewById(R.id.disclaimerText);
+        TextView disclaimerTextView = findViewById(R.id.disclaimerTextView);
         ImageView backIcon = findViewById(R.id.backIcon);
         SegmentedButton ghgButton = findViewById(R.id.ghgButton);
         SegmentedButton $$$Button = findViewById(R.id.buttonTwo);
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        String text = getResources().getString(R.string.disclaimer_text);
+        text = "<b>Disclaimer:</b> " + text;
+        disclaimerTextView.setText(Html.fromHtml(text));
+
+        backIcon.setOnClickListener(view -> finish());
 
         freeConsultasnButton.setOnClickListener(new View.OnClickListener() {
             @Override

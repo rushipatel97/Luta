@@ -9,7 +9,12 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.github.barteksc.pdfviewer.PDFView;
 import com.luta.R;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
 
 public class WebViewActivity extends AppCompatActivity {
 
@@ -21,30 +26,49 @@ public class WebViewActivity extends AppCompatActivity {
         ImageView cancelImageView = findViewById(R.id.cancelIcon);
         WebView myWebView = findViewById(R.id.webView);
         TextView titleText = findViewById(R.id.titleText);
+        PDFView pdfView = findViewById(R.id.pdfView);
 
-        cancelImageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        cancelImageView.setOnClickListener(view -> finish());
 
         Intent intent = getIntent();
 
         int titleTextValue = intent.getIntExtra("webview", 0);
 
+        if (titleTextValue == 3) {
+            pdfView.setVisibility(View.GONE);
+            myWebView.setVisibility(View.VISIBLE);
+        } else {
+            myWebView.setVisibility(View.GONE);
+            pdfView.setVisibility(View.VISIBLE);
+        }
+
         if (titleTextValue == 1) {
             titleText.setText(R.string.privacy_policy_title);
-            myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/privacy_policy_luta.pdf");
+            try {
+                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/privacy_policy_luta.pdf").openStream();
+                pdfView.fromStream(input).load();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         } else if (titleTextValue == 2) {
             titleText.setText(R.string.terms_conditions_title);
-            myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/Terms_and_conditions.pdf");
+            try {
+                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/Terms_and_conditions.pdf").openStream();
+                pdfView.fromStream(input).load();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         } else if (titleTextValue == 3) {
             titleText.setText(R.string.faqs_title);
             myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
         } else if (titleTextValue == 4) {
             titleText.setText(R.string.termsAndCondiTitle);
-            myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions.pdf");
+            try {
+                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions.pdf").openStream();
+                pdfView.fromStream(input).load();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 }

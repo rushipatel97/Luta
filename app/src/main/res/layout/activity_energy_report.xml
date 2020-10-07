@@ -409,8 +409,9 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="5dp"
                     android:layout_marginTop="10dp"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="10dp"
                     android:layout_toEndOf="@id/dataSourcesText"
                     android:fontFamily="@font/poppins_regular"
                     android:text="Natural Resources Canada, Enbridge Gas"
@@ -418,24 +419,13 @@
                     android:textSize="8dp" />
 
                 <TextView
-                    android:id="@+id/disclaimerText"
+                    android:id="@+id/disclaimerTextView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/dataSourcesText"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="10dp"
                     android:layout_marginStart="10dp"
-                    android:layout_marginTop="10dp"
-                    android:fontFamily="@font/poppins_medium"
-                    android:text="Disclaimer:"
-                    android:textColor="@color/black"
-                    android:textSize="8dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/dataSourcesText"
-                    android:layout_marginStart="70dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:text="@string/disclaimer_text"
                     android:textColor="@color/black"

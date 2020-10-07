@@ -316,7 +316,8 @@ public class BaseActivity extends AppCompatActivity {
     //FurnaceAudit
     public void getFurnaceAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("furanceaudit", authToken);
             servicecall(context, call, tag);
         }
@@ -535,9 +536,8 @@ public class BaseActivity extends AppCompatActivity {
 
     public void forgotPasswordApiCall(Context context, String email_address, String tag) {
         if (context != null && !isDestroyed()) {
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/forgotpassword?email_address=" + email_address, authToken);
+            Call<JsonElement> call = apiService.serviceCall("user/forgotpassword?email_address=" + email_address);
             servicecall(context, call, tag);
         }
     }

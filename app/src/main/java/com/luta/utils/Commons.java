@@ -20,7 +20,13 @@ public class Commons {
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
+    public static final String userName = "userName";
+
+
+    /*Api Calls*/
     public static final String loginApi = "loginApiCall";
+    public static final String signupApi = "signupApi";
+    public static final String forgetApi = "forgetApi";
     public static final String newsLetterApi = "newsLetterApi";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
