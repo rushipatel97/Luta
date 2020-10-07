@@ -17,7 +17,7 @@ public class NewsLetterModel {
     private String newsletter_type;
     private String newsletter_status;
 
-    public static ArrayList<NewsLetterModel> newsLetterModels(JsonElement jsonElement) {
+    public static ArrayList<NewsLetterModel> getNewsLetterModels(JsonElement jsonElement) {
         ArrayList<NewsLetterModel> newsLetterModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {
             JsonArray jsonArray = jsonElement.getAsJsonArray();
@@ -29,7 +29,6 @@ public class NewsLetterModel {
             }
         }
         return newsLetterModels;
-
     }
 
     public void decodeJson(JsonObject jsonObject) {

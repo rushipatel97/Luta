@@ -21,6 +21,7 @@ public class Commons {
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
     public static final String loginApi = "loginApiCall";
+    public static final String newsLetterApi = "newsLetterApi";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

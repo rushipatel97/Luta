@@ -10,6 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.models.NewsLetterModel;
+
+import java.util.ArrayList;
 
 public class Resources extends Fragment {
 
@@ -20,6 +23,7 @@ public class Resources extends Fragment {
         return view;
     }
 
+    public void setAdapter(ArrayList<NewsLetterModel> newsLetterModels){
 
     }
-
+}

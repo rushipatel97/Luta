@@ -20,18 +20,23 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
+import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
 import com.luta.fragments.More;
 import com.luta.fragments.Resources;
 import com.luta.fragments.Rewards;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.NewsLetterModel;
+import com.luta.utils.Commons;
 import com.luta.utils.NonSwipeableViewPager;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class BottomNavigation extends AppCompatActivity {
+public class BottomNavigation extends AppCompatActivity implements ResponseInterface {
+
     private NonSwipeableViewPager viewPager;
     private int position = 0;
     private ImageView lastItem;
@@ -40,6 +45,7 @@ public class BottomNavigation extends AppCompatActivity {
     private ImageView editCarIcon,addDataIcon,graphIcon;
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
     private TextView titleText;
+    private Resources resourcesFrag;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -234,6 +240,14 @@ public class BottomNavigation extends AppCompatActivity {
         }
     }
 
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)){
+            ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
+            resourcesFrag.setAdapter(newsLetterModels);
+        }
+    }
+
     private static class ViewPagerAdapter extends FragmentPagerAdapter {
         private final List<Fragment> mFragmentList = new ArrayList<>();
 
@@ -262,14 +276,14 @@ public class BottomNavigation extends AppCompatActivity {
         }
     }
 
-
-
     private void setViewPager(ViewPager viewPager) {
+        resourcesFrag = new Resources();
+
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(new Home());
         fragmentAdapter.addFragment(new Challenge());
         fragmentAdapter.addFragment(new Rewards());
-        fragmentAdapter.addFragment(new Resources());
+        fragmentAdapter.addFragment(resourcesFrag);
         fragmentAdapter.addFragment(new More());
         viewPager.setAdapter(fragmentAdapter);
         viewPager.setOffscreenPageLimit(5);

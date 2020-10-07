@@ -19,7 +19,7 @@
         <activity
             android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar">
+            android:theme="@style/LoginAppTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -33,7 +33,7 @@
         <activity
             android:name=".activities.SignUpScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name=".baseclass.BaseActivity"
             android:screenOrientation="portrait"
@@ -41,7 +41,7 @@
         <activity
             android:name=".activities.LoginScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name=".activities.RedeemGHGCoins"
             android:screenOrientation="portrait"
