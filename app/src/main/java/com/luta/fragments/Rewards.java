@@ -66,37 +66,25 @@ public class Rewards extends Fragment {
             }
         });
 
-        treePlantedTrackerButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
-                startActivity(intent);
-            }
+        treePlantedTrackerButton.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
+            startActivity(intent);
         });
 
-        redeemButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), RedeemGHGCoins.class);
-                startActivity(intent);
-            }
+        redeemButton.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), RedeemGHGCoins.class);
+            startActivity(intent);
         });
 
-        accountActivityButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
-                startActivity(intent);
-            }
+        accountActivityButton.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
+            startActivity(intent);
         });
 
-        termsAndCondiText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), WebViewActivity.class);
-                intent.putExtra("webview",4);
-                startActivity(intent);
-            }
+        termsAndCondiText.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), WebViewActivity.class);
+            intent.putExtra("webview",4);
+            startActivity(intent);
         });
     }
 }

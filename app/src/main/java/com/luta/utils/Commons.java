@@ -27,7 +27,9 @@ public class Commons {
     public static final String loginApi = "loginApiCall";
     public static final String signupApi = "signupApi";
     public static final String forgetApi = "forgetApi";
+    public static final String getAllActivityApi = "getAllActivityApi";
     public static final String newsLetterApi = "newsLetterApi";
+    public static final String redeemApi = "redeemApi";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

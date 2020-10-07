@@ -2,6 +2,7 @@ package com.luta.baseclass;
 
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.os.StrictMode;
 import android.widget.EditText;
@@ -11,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.gson.JsonElement;
+import com.luta.activities.BottomNavigation;
 import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
@@ -680,5 +682,28 @@ public class BaseActivity extends AppCompatActivity {
 
     public String getStringFromEditText(EditText editText) {
         return editText.getText().toString().trim();
+    }
+
+    public void parseLoginSignup(JsonElement jsonElement, boolean isLogin) {
+        String authToken = Commons.getJsonString(jsonElement.getAsJsonObject(), "authenticationToken");
+
+        if (authToken == null || authToken.equalsIgnoreCase("")) {
+            if (isLogin) {
+                showMessage("Username and password do not match");
+            } else {
+                showMessage("Something went wrong");
+            }
+            return;
+        }
+
+        UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
+
+        LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+
+        Intent intent = new Intent(this, BottomNavigation.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

@@ -1,15 +1,13 @@
 package com.luta.activities;
 
+import android.os.Bundle;
+import android.widget.ImageView;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.ImageView;
-
 import com.luta.R;
-import com.luta.adapters.AdapterAccountActivity;
 import com.luta.adapters.AdapterEquivalentTreesPlanted;
 
 public class EquivalentTreesPlanted extends AppCompatActivity {
@@ -22,21 +20,13 @@ public class EquivalentTreesPlanted extends AppCompatActivity {
         setIds();
     }
 
-    private void setIds(){
+    private void setIds() {
         ImageView backIcon = findViewById(R.id.backIcon);
         RecyclerView recyclerView = findViewById(R.id.treesPlantedRecyclerView);
+        backIcon.setOnClickListener(view -> finish());
 
         AdapterEquivalentTreesPlanted adapterEquivalentTreesPlanted = new AdapterEquivalentTreesPlanted(EquivalentTreesPlanted.this);
-        final LinearLayoutManager layoutManager = new  LinearLayoutManager(EquivalentTreesPlanted.this);
-        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        recyclerView.setLayoutManager(layoutManager);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapterEquivalentTreesPlanted);
-
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
     }
 }

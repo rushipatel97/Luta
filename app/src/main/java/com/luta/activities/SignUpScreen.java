@@ -14,8 +14,6 @@ import com.luta.adapters.SlidingImage_Adapter;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.UserModel;
-import com.luta.utils.Commons;
-import com.luta.utils.LutaPreferences;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
@@ -122,21 +120,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(signupApi)) {
-            String authToken = Commons.getJsonString(jsonElement.getAsJsonObject(), "authenticationToken");
-
-            if (authToken == null || authToken.equalsIgnoreCase("")) {
-                showMessage("Something went wrong");
-                return;
-            }
-
-            UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
-            LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
-            LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
-
-            Intent intent = new Intent(this, BottomNavigation.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
+            parseLoginSignup(jsonElement, false);
         }
     }
 }

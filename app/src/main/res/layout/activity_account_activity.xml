@@ -30,6 +30,7 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
@@ -48,8 +49,8 @@
         android:layout_height="match_parent"
         android:layout_above="@id/buttonView"
         android:layout_below="@id/topLayout"
-        android:fillViewport="true"
         android:background="@color/transperent"
+        android:fillViewport="true"
         android:overScrollMode="never">
 
         <RelativeLayout
@@ -82,12 +83,12 @@
                 android:textSize="15dp" />
 
             <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/accountActivityRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/accountActivityRecyclerView"
-                android:overScrollMode="never"
+                android:layout_below="@id/planted"
                 android:nestedScrollingEnabled="false"
-                android:layout_below="@id/planted"/>
+                android:overScrollMode="never" />
         </RelativeLayout>
     </ScrollView>
 
@@ -136,8 +137,8 @@
                 android:layout_marginTop="6dp"
                 android:layout_toEndOf="@id/twentyFiveText"
                 android:padding="3dp"
-                android:src="@mipmap/coin" />
-
+                android:src="@mipmap/coin"
+                android:contentDescription="@string/app_name" />
         </RelativeLayout>
     </RelativeLayout>
 </RelativeLayout>

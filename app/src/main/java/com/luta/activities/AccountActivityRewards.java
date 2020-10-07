@@ -1,44 +1,63 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
+import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
+
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import android.os.Bundle;
-import android.view.View;
-import android.widget.ImageView;
-
+import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterAccountActivity;
-import com.luta.adapters.AdapterUploadImages;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.GetAllActivityAndGetEarningModel;
 
-public class AccountActivityRewards extends AppCompatActivity {
+import java.util.ArrayList;
+
+import static com.luta.utils.Commons.getAllActivityApi;
+
+public class AccountActivityRewards extends BaseActivity implements ResponseInterface {
+
+    private RecyclerView recyclerView;
+    private TextView twentyFiveText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_account_activity);
         setIds();
-
     }
 
-    private void setIds(){
-
+    private void setIds() {
         ImageView backButton = findViewById(R.id.backIcon);
-        RecyclerView recyclerView = findViewById(R.id.accountActivityRecyclerView);
+        recyclerView = findViewById(R.id.accountActivityRecyclerView);
+        twentyFiveText = findViewById(R.id.twentyFiveText);
+        backButton.setOnClickListener(view -> finish());
+        getAllActivity(this, getAllActivityApi);
+    }
 
-        AdapterAccountActivity adapterAccountActivity = new AdapterAccountActivity(AccountActivityRewards.this);
-        final LinearLayoutManager layoutManager = new  LinearLayoutManager(AccountActivityRewards.this);
-        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setAdapter(adapterAccountActivity);
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(getAllActivityApi)) {
+            ArrayList<GetAllActivityAndGetEarningModel> getAllActivityAndGetEarningModel =
+                    GetAllActivityAndGetEarningModel.getAllActivityAndGetEarningModels(jsonElement);
 
-        backButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
+            AdapterAccountActivity adapterAccountActivity = new AdapterAccountActivity(this, getAllActivityAndGetEarningModel);
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            recyclerView.setAdapter(adapterAccountActivity);
+
+            int count = 0;
+
+            for (int i = 0; i < getAllActivityAndGetEarningModel.size(); i++){
+                if (getAllActivityAndGetEarningModel.get(i).transaction_type.equalsIgnoreCase("0")) {
+                    count  = count + getAllActivityAndGetEarningModel.get(i).ghg_coins;
+                } else {
+                    count  = count - getAllActivityAndGetEarningModel.get(i).ghg_coins;
+                }
             }
-        });
-
+            twentyFiveText.setText(String.valueOf(count));
+        }
     }
 }

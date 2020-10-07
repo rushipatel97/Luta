@@ -8,6 +8,7 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class RedemOptionModel {
+
     public int id;
     public int ghg_coins;
     public int third_party_coins;

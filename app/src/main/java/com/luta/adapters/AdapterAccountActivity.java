@@ -4,27 +4,36 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
+import com.luta.models.GetAllActivityAndGetEarningModel;
+
+import java.util.ArrayList;
 
 public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountActivity.MyViewHolder> {
 
     private Context context;
+    private ArrayList<GetAllActivityAndGetEarningModel> models;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
+        private TextView twentyFiveText;
+        private TextView textView;
+
         MyViewHolder(View view) {
             super(view);
-
+            twentyFiveText = view.findViewById(R.id.twentyFiveText);
+            textView = view.findViewById(R.id.textView);
         }
     }
 
-    public AdapterAccountActivity(Context context) {
+    public AdapterAccountActivity(Context context, ArrayList<GetAllActivityAndGetEarningModel> models) {
         this.context = context;
-
+        this.models = models;
     }
 
     @NonNull
@@ -33,17 +42,35 @@ public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountA
         View itemView = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.adapter_account_activity, parent, false);
         return new MyViewHolder(itemView);
-
     }
 
     @Override
-    public void onBindViewHolder(@NonNull final MyViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        GetAllActivityAndGetEarningModel model = models.get(position);
+
+        if (model.transaction_type.equalsIgnoreCase("0")) {
+            holder.twentyFiveText.setText(model.ghg_coins + "");
+        } else {
+            holder.twentyFiveText.setText("-" + model.ghg_coins);
+        }
+
+        if (model.transaction_type.equalsIgnoreCase("1")) {
+            holder.textView.setText("Redeemed");
+        } else {
+            if (model.rewards_type.equalsIgnoreCase("0")) {
+                holder.textView.setText("Automobile\nRewards");
+            } else if (model.rewards_type.equalsIgnoreCase("1")) {
+                holder.textView.setText("Aircondition\nRewards");
+            } else if (model.rewards_type.equalsIgnoreCase("2")) {
+                holder.textView.setText("Automobile\nRewards");
+            }
+        }
 
     }
 
     @Override
     public int getItemCount() {
-        return 10;
+        return models.size();
     }
 }
 
