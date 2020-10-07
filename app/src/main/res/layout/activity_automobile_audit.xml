@@ -131,10 +131,90 @@
             </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
 
             <TextView
+                android:id="@+id/yearOfOwnershipText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_below="@id/tabsView"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Years of Ownership"
+                android:textColor="@color/black"
+                android:textSize="12dp"
+                android:textStyle="bold" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView2"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_below="@id/yearOfOwnershipText"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="#EEEEEE"
+                app:borderColor="#EEEEEE"
+                app:borderWidth="2dp"
+                app:divider="@color/iconInactiveColor"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@color/appGreen">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text3Years"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="3 Years"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text5Years"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="5 Years"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text7Years"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="7 Years"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+
+            <TextView
                 android:id="@+id/provinceText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/tabsView"
+                android:layout_below="@id/tabsView2"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
@@ -660,12 +740,12 @@
                             android:id="@+id/annualGHGEmissionText"
                             android:layout_width="wrap_content"
                             android:layout_height="50dp"
-                            android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
+                            android:gravity="center|start"
+                            android:padding="5dp"
                             android:text="Annual GHG Emissions"
                             android:textColor="@color/black"
-                            android:textSize="10.5dp" />
+                            android:textSize="10dp" />
 
                         <View
                             android:id="@+id/line11"
@@ -681,10 +761,11 @@
                             android:layout_below="@id/annualGHGEmissionText"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
+                            android:gravity="center|start"
+                            android:padding="5dp"
                             android:text="Total Cost of Ownership per year"
                             android:textColor="@color/black"
-                            android:textSize="10.5dp" />
+                            android:textSize="10dp" />
 
                         <View
                             android:id="@+id/line1111"
@@ -708,10 +789,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="50dp"
                             android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_regular"
+                            android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:text="1111"
-                            android:textColor="@color/grey_1"
+                            android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
                         <View
@@ -727,10 +808,10 @@
                             android:layout_height="50dp"
                             android:layout_below="@id/annualGHGEmissionTextAmount1"
                             android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_regular"
+                            android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:text="11111"
-                            android:textColor="@color/grey_1"
+                            android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
                         <View
@@ -755,10 +836,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="50dp"
                             android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_regular"
+                            android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:text="1111"
-                            android:textColor="@color/grey_1"
+                            android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
 
@@ -768,10 +849,10 @@
                             android:layout_height="50dp"
                             android:layout_below="@id/annualGHGEmissionTextDta"
                             android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_regular"
+                            android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:text="1111"
-                            android:textColor="@color/grey_1"
+                            android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
 
