@@ -31,7 +31,7 @@ public class AdapterResources extends RecyclerView.Adapter<AdapterResources.MyVi
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         View itemView = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.adapter_account_activity, parent, false);
+                .inflate(R.layout.adapter_resource, parent, false);
         return new MyViewHolder(itemView);
 
     }

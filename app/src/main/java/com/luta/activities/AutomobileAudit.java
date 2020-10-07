@@ -1,5 +1,6 @@
 package com.luta.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -46,6 +47,22 @@ public class AutomobileAudit extends AppCompatActivity {
         TextView totalCostTextData1 = findViewById(R.id.totalCostTextData1);
         TextView totalCostTextData2 = findViewById(R.id.totalCostTextData2);
         TextView saveButton = findViewById(R.id.saveButton);
+
+        totalCostTextData1.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AutomobileAudit.this,TotalCostofOwnership.class);
+                startActivity(intent);
+            }
+        });
+
+        totalCostTextData2.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(AutomobileAudit.this,TotalCostofOwnership.class);
+                startActivity(intent);
+            }
+        });
 
         backIcon.setOnClickListener(new View.OnClickListener() {
             @Override
