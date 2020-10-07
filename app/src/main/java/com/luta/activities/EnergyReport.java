@@ -4,7 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.ImageView;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,6 +16,7 @@ import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.luta.R;
 
 public class EnergyReport extends AppCompatActivity {
+    String[] dropdownOptionStrings = { "Furnace", "Automobile", "Total"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,9 +30,34 @@ public class EnergyReport extends AppCompatActivity {
         TextView freeConsultasnButton = findViewById(R.id.freeConsultasnButton);
         TextView bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
         TextView disclaimerTextView = findViewById(R.id.disclaimerTextView);
+        //TextView dropDownOptionText = findViewById(R.id.dropDownOptionText);
         ImageView backIcon = findViewById(R.id.backIcon);
         SegmentedButton ghgButton = findViewById(R.id.ghgButton);
         SegmentedButton $$$Button = findViewById(R.id.buttonTwo);
+        Spinner selectionSpinner = findViewById(R.id.selectionSpinner);
+
+        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,dropdownOptionStrings);
+        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+        selectionSpinner.setAdapter(spinnerAdapter);
+
+     /*   dropDownOptionText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                selectionSpinner.performClick();
+            }
+        });*/
+
+        selectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+               // dropDownOptionText.setText(dropdownOptionStrings[i]);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
 
         String text = getResources().getString(R.string.disclaimer_text);
         text = "<b>Disclaimer:</b> " + text;

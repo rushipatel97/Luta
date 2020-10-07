@@ -73,6 +73,12 @@
         android:layout_below="@id/dateLayut"
         android:layout_above="@id/bottomLayout">
 
+        <androidx.recyclerview.widget.RecyclerView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/ghgChallengeRecyclerView"
+            android:overScrollMode="never"/>
+
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
