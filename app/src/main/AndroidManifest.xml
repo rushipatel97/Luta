@@ -21,7 +21,7 @@
         tools:replace="android:allowBackup">
 
         <activity
-            android:name=".activities.WelcomeScreen"
+            android:name=".activities.Splash"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme">
             <intent-filter>
@@ -131,9 +131,9 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.Splash"
+            android:name=".activities.WelcomeScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name=".activities.SearchAddress"
             android:screenOrientation="portrait"

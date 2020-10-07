@@ -28,15 +28,6 @@ public class WelcomeScreen extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome_screen);
 
-        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-
-        if (authToken != null && !authToken.equalsIgnoreCase("")) {
-            Intent intent = new Intent(WelcomeScreen.this, BottomNavigation.class);
-            startActivity(intent);
-            finish();
-            return;
-        }
-
         setIds();
     }
 
