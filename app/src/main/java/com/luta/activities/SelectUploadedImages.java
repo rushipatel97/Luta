@@ -1,6 +1,5 @@
 package com.luta.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -11,7 +10,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
-import com.luta.adapters.AdapterRedeemGHGCoins;
 import com.luta.adapters.AdapterUploadImages;
 
 public class SelectUploadedImages extends AppCompatActivity {

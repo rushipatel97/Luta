@@ -3,6 +3,7 @@ package com.luta.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -27,6 +28,14 @@ public class BookTestDrive extends AppCompatActivity {
         afternoonButton = findViewById(R.id.afternoonButton);
         eveningButton = findViewById(R.id.eveningButton);
         anytimeButton = findViewById(R.id.anytimeButton);
+        EditText nameEditText = findViewById(R.id.nameEditText);
+        EditText emailEditText = findViewById(R.id.emailEditText);
+        EditText phNumEditText = findViewById(R.id.phNumEditText);
+        EditText cityEditText = findViewById(R.id.cityEditText);
+        EditText provinceEditText = findViewById(R.id.provinceEditText);
+        EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        EditText carModelEditText = findViewById(R.id.carModelEditText);
+        EditText carMakeEditText = findViewById(R.id.carMakeEditText);
 
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override

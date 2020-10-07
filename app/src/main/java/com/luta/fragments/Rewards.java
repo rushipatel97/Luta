@@ -18,6 +18,7 @@ import com.luta.activities.AddCar;
 import com.luta.activities.EquivalentTreesPlanted;
 import com.luta.activities.RedeemGHGCoins;
 import com.luta.activities.UploadProofOfPurchase;
+import com.luta.activities.WebViewActivity;
 
 public class Rewards extends Fragment {
     private View view;
@@ -39,6 +40,7 @@ public class Rewards extends Fragment {
         TextView treePlantedTrackerButton = view.findViewById(R.id.treePlantedTrackerButton);
         TextView redeemButton = view.findViewById(R.id.redeemButton);
         TextView accountActivityButton = view.findViewById(R.id.accountActivityButton);
+        TextView termsAndCondiText = view.findViewById(R.id.termsAndCondiText);
 
         furnaceView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,6 +86,15 @@ public class Rewards extends Fragment {
             @Override
             public void onClick(View view) {
                 Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
+                startActivity(intent);
+            }
+        });
+
+        termsAndCondiText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent intent = new Intent(getActivity(), WebViewActivity.class);
+                intent.putExtra("webview",4);
                 startActivity(intent);
             }
         });

@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -42,6 +43,8 @@ public class LoginScreen extends AppCompatActivity {
 
         TextView loginButton = findViewById(R.id.signUpButtonButton);
         TextView forgotPasswordText = findViewById(R.id.forgotPasswordTextView);
+        EditText emailEditText = findViewById(R.id.emailEditText);
+        EditText passwordEditText = findViewById(R.id.passwordEditText);
         RelativeLayout bottomView = findViewById(R.id.bottomView);
         viewPager = findViewById(R.id.topImageView);
         dotsIndicator = findViewById(R.id.dots_indicator);

@@ -3,6 +3,7 @@ package com.luta.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -23,6 +24,8 @@ public class FurnaceAddress extends AppCompatActivity {
     private void setIds(){
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView backIcon = findViewById(R.id.backIcon);
+        EditText provinceEditText = findViewById(R.id.provinceEditText);
+        EditText cityEditText = findViewById(R.id.cityEditText);
 
         backIcon.setOnClickListener(new View.OnClickListener() {
             @Override

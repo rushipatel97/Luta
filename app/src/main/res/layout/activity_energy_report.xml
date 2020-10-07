@@ -15,7 +15,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="50.7dp"
+        android:layout_height="40.7dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -31,18 +31,18 @@
 
         <ImageView
             android:id="@+id/backIcon"
-            android:layout_width="50dp"
-            android:layout_height="50dp"
-            android:padding="15dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
             android:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
-            android:layout_height="0.6dp"
+            android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
-            android:background="@color/iconInactiveColor" />
+            android:background="@color/grey" />
 
     </RelativeLayout>
 
@@ -80,7 +80,7 @@
                 android:gravity="top"
                 android:text="@string/energy_ghg_reports"
                 android:textColor="@color/yellow"
-                android:textSize="16dp" />
+                android:textSize="18dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
                 android:id="@+id/tabsView"
@@ -104,6 +104,7 @@
                 app:selectedBackground="@color/lightYellow">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/ghgButton"
                     android:layout_width="50dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"
@@ -117,6 +118,7 @@
                     app:textSize="11dp" />
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/buttonTwo"
                     android:layout_width="50dp"
                     android:layout_height="match_parent"
                     android:layout_weight="1"

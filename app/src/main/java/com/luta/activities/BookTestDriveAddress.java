@@ -5,6 +5,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
 
 import com.luta.R;
@@ -23,6 +24,9 @@ public class BookTestDriveAddress extends AppCompatActivity {
 
     private void setId(){
         TextView nextButton = findViewById(R.id.nextButton);
+        EditText postalEditText = findViewById(R.id.postalEditText);
+        EditText carMakeEditText = findViewById(R.id.carMakeEditText);
+        EditText carModelEditText = findViewById(R.id.carModelEditText);
 
         nextButton.setOnClickListener(new View.OnClickListener() {
             @Override
