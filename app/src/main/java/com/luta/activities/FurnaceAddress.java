@@ -3,6 +3,7 @@ package com.luta.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -30,6 +31,7 @@ public class FurnaceAddress extends AppCompatActivity {
         EditText provinceEditText = findViewById(R.id.provinceEditText);
         EditText cityEditText = findViewById(R.id.cityEditText);
         Spinner provinceSpinner = findViewById(R.id.provinceSpinner);
+        Spinner citySpinner = findViewById(R.id.citySpinner);
 
         backIcon.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -46,16 +48,45 @@ public class FurnaceAddress extends AppCompatActivity {
             }
         });
 
-        ArrayAdapter aa = new ArrayAdapter(this,R.layout.activity_spinner,country);
-        aa.setDropDownViewResource(R.layout.activity_spinner);
-        //Setting the ArrayAdapter data on the Spinner
-        provinceSpinner.setAdapter(aa);
-        provinceSpinner.setBackground(getDrawable(R.drawable.grey_box));
+        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,country);
+        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+        provinceSpinner.setAdapter(spinnerAdapter);
 
         provinceEditText.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 provinceSpinner.performClick();
+            }
+        });
+
+        cityEditText.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                citySpinner.performClick();
+            }
+        });
+
+        provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                provinceEditText.setText(country[i]);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                provinceEditText.setText(country[i]);
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
             }
         });
 

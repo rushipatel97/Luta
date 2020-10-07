@@ -40,6 +40,17 @@
 
     </RelativeLayout>
 
+    <Spinner
+        android:id="@+id/carYearSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:dropDownWidth="match_parent"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/grey_box"
+        android:layout_below="@id/topLayout" />
+
     <TextView
         android:id="@+id/carYearText"
         android:layout_width="match_parent"
@@ -56,6 +67,17 @@
         android:gravity="center|start"
         android:paddingStart="10dp"/>
 
+    <Spinner
+        android:id="@+id/carMakeSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:dropDownWidth="match_parent"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/grey_box"
+        android:layout_below="@id/carYearText" />
+
     <TextView
         android:id="@+id/carMakeText"
         android:layout_width="match_parent"
@@ -71,6 +93,17 @@
         android:textColor="@color/hint"
         android:gravity="center|start"
         android:paddingStart="10dp"/>
+
+    <Spinner
+        android:id="@+id/carModelSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:dropDownWidth="match_parent"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/grey_box"
+        android:layout_below="@id/carMakeText" />
 
     <TextView
         android:id="@+id/carModelText"

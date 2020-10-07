@@ -1,11 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F9F9F7"
-    tools:context=".activities.EquivalentTreesPlanted">
+    android:background="#F9F9F7">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -156,22 +154,34 @@
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
-                <TextView
-                    android:id="@+id/dropDownOptionText"
-                    android:layout_width="wrap_content"
+                <Spinner
+                    android:id="@+id/selectionSpinner"
+                    android:layout_width="120dp"
                     android:layout_height="30dp"
                     android:layout_alignParentEnd="true"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"
                     android:background="@drawable/grey_box"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center|start"
-                    android:paddingStart="10dp"
-                    android:paddingEnd="30dp"
-                    android:text="Detailed Stats"
-                    android:textColor="@color/black"
-                    android:textSize="12dp" />
+                    android:dropDownWidth="match_parent" />
+
+                <!--     <TextView
+                         android:id="@+id/dropDownOptionText"
+                         android:layout_width="wrap_content"
+                         android:layout_height="30dp"
+                         android:layout_alignParentEnd="true"
+                         android:layout_marginStart="15dp"
+                         android:layout_marginTop="10dp"
+                         android:layout_marginEnd="15dp"
+                         android:background="@drawable/grey_box"
+                         android:fontFamily="@font/poppins_regular"
+                         android:gravity="center|start"
+                         android:paddingStart="10dp"
+                         android:paddingEnd="30dp"
+                         android:text="Detailed Stats"
+                         android:textColor="@color/black"
+                         android:textSize="12dp" />-->
+
 
                 <ImageView
                     android:layout_width="30dp"
@@ -190,34 +200,55 @@
                     android:layout_height="150dp"
                     android:layout_below="@id/detailedStatsText">
 
-                    <com.github.mikephil.charting.charts.HorizontalBarChart
-                        android:id="@+id/chart1"
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:layout_above="@+id/seekBar1"
-                        android:background="@android:color/white" />
-
-                    <SeekBar
-                        android:id="@+id/seekBar2"
-                        android:layout_width="match_parent"
+                    <com.sasank.roundedhorizontalprogress.RoundedHorizontalProgressBar
+                        android:id="@+id/progress_bar_1"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="200dp"
                         android:layout_height="wrap_content"
-                        android:layout_alignParentLeft="true"
-                        android:layout_alignParentBottom="true"
-                        android:layout_margin="8dp"
-                        android:layout_marginRight="5dp"
-                        android:max="200"
-                        android:paddingBottom="12dp" />
+                        android:indeterminate="false"
+                        android:maxHeight="12dp"
+                        android:minHeight="12dp"
+                        android:progress="40"
+                        app:isRounded="false"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="15dp"
+                        app:backgroundColor="@color/transperent"
+                        app:progressColor="@color/graphPink"/>
 
-                    <SeekBar
-                        android:id="@+id/seekBar1"
-                        android:layout_width="match_parent"
+                    <com.sasank.roundedhorizontalprogress.RoundedHorizontalProgressBar
+                        android:id="@+id/progress_bar_2"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="200dp"
                         android:layout_height="wrap_content"
-                        android:layout_above="@+id/seekBar2"
-                        android:layout_margin="8dp"
-                        android:layout_marginRight="5dp"
-                        android:layout_marginBottom="35dp"
-                        android:max="500"
-                        android:paddingBottom="12dp" />
+                        android:indeterminate="false"
+                        android:maxHeight="12dp"
+                        android:minHeight="12dp"
+                        android:progress="40"
+                        app:isRounded="false"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_below="@id/progress_bar_1"
+                        app:backgroundColor="@color/transperent"
+                        app:progressColor="@color/graphBlue"/>
+
+                    <com.sasank.roundedhorizontalprogress.RoundedHorizontalProgressBar
+                        android:id="@+id/progress_bar_3"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="200dp"
+                        android:layout_height="wrap_content"
+                        android:indeterminate="false"
+                        android:maxHeight="12dp"
+                        android:layout_below="@id/progress_bar_2"
+                        android:minHeight="12dp"
+                        android:progress="40"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="15dp"
+                        app:isRounded="false"
+                        app:backgroundColor="@color/transperent"
+                        app:progressColor="@color/graphYellow"/>
 
 
                 </RelativeLayout>
@@ -409,8 +440,8 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:layout_marginStart="5dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_toEndOf="@id/dataSourcesText"
                     android:fontFamily="@font/poppins_regular"
@@ -423,9 +454,9 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/dataSourcesText"
+                    android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
-                    android:layout_marginStart="10dp"
                     android:fontFamily="@font/poppins_regular"
                     android:text="@string/disclaimer_text"
                     android:textColor="@color/black"
