@@ -8,8 +8,8 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class StatesListModel {
-    private int id;
-    private String state_name;
+    public int id;
+    public String state_name;
 
     public static ArrayList<StatesListModel> getStates(JsonElement jsonElement) {
         ArrayList<StatesListModel> statesListModels = new ArrayList<>();

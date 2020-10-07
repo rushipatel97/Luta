@@ -1,15 +1,15 @@
 package com.luta.models;
 
 public class RedemRequestModel {
-    private int id;
-    private int fk_user_id;
-    private String transaction_type;
-    private String rewards_type;
-    private int ghg_coins;
-    private int third_party_coins;
-    private String redem_type;
-    private String status;
-    private String air_mile_collector_number;
+    public int id;
+    public int fk_user_id;
+    public String transaction_type;
+    public String rewards_type;
+    public int ghg_coins;
+    public int third_party_coins;
+    public String redem_type;
+    public String status;
+    public String air_mile_collector_number;
 
     public RedemRequestModel(int id, int fk_user_id, String transaction_type, String rewards_type, int ghg_coins, int third_party_coins, String redem_type, String status, String air_mile_collector_number) {
         this.id = id;

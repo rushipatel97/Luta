@@ -8,9 +8,9 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class CitiesListModel {
-    private int id;
-    private int state_id;
-    private String city_name;
+    public int id;
+    public int state_id;
+    public String city_name;
 
     public static ArrayList<CitiesListModel> citiesListModels(JsonElement jsonElement) {
         ArrayList<CitiesListModel> citiesListModels = new ArrayList<>();

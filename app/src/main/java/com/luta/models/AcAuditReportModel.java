@@ -4,17 +4,17 @@ import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
 public class AcAuditReportModel {
-    private int cooling_capacity_tons;
-    private int cooling_capacity_btu_hr;
-    private int full_load_cooling_hours;
-    private int existing_energy_usage;
-    private int new_energy_usage;
-    private int energy_reduction;
-    private int electricity_cost;
-    private int ghg_emissions_cost;
-    private int savings;
-    private int ghg_emission_reduction;
-    private int equivalent_to_number_of_trees;
+    public int cooling_capacity_tons;
+    public int cooling_capacity_btu_hr;
+    public int full_load_cooling_hours;
+    public int existing_energy_usage;
+    public int new_energy_usage;
+    public int energy_reduction;
+    public int electricity_cost;
+    public int ghg_emissions_cost;
+    public int savings;
+    public int ghg_emission_reduction;
+    public int equivalent_to_number_of_trees;
 
 
     public AcAuditReportModel() {

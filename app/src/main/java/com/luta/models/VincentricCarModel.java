@@ -8,18 +8,18 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class VincentricCarModel {
-    private int id;
-    private int vc_trimid;
-    private String car_make;
-    private String car_model;
-    private int car_year;
-    private String series;
-    private String body_style_name;
-    private String ev_indicator;
-    private String segment;
-    private String tco;
-    private String city_energy_consumed;
-    private String highway_energy_consumed;
+    public int id;
+    public int vc_trimid;
+    public String car_make;
+    public String car_model;
+    public int car_year;
+    public String series;
+    public String body_style_name;
+    public String ev_indicator;
+    public String segment;
+    public String tco;
+    public String city_energy_consumed;
+    public String highway_energy_consumed;
 
     public VincentricCarModel(int id, int vc_trimid, String car_make, String car_model, int car_year, String series, String body_style_name, String ev_indicator, String segment, String tco, String city_energy_consumed, String highway_energy_consumed) {
         this.id = id;

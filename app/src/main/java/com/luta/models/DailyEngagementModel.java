@@ -9,15 +9,15 @@ import java.util.ArrayList;
 
 public class DailyEngagementModel {
 
-    private int id;
-    private int fk_user_id;
-    private String entry_date;
-    private String travel_kilometers;
-    private String mode_of_transportation;
-    private String ghg_emission;
-    private String car_type;
-    private int number_of_people;
-    private int creationTimestamp;
+    public int id;
+    public int fk_user_id;
+    public String entry_date;
+    public String travel_kilometers;
+    public String mode_of_transportation;
+    public String ghg_emission;
+    public String car_type;
+    public int number_of_people;
+    public int creationTimestamp;
 
     public DailyEngagementModel(int id, int fk_user_id, String entry_date, String travel_kilometers, String mode_of_transportation, String ghg_emission, String car_type, int number_of_people, int creationTimestamp) {
         this.id = id;

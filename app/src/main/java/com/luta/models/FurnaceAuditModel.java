@@ -9,15 +9,15 @@ import java.util.ArrayList;
 
 public class FurnaceAuditModel {
     public FurnaceAuditReportModel furnaceAuditReportModel = new FurnaceAuditReportModel();
-    private int id;
-    private int fk_user_id;
-    private String current_furnace_age;
-    private String current_furnace_type;
-    private String state_name;
-    private String city_name;
-    private String postal_code;
-    private int equivalent_trees_planted;
-    private String status;
+    public int id;
+    public int fk_user_id;
+    public String current_furnace_age;
+    public String current_furnace_type;
+    public String state_name;
+    public String city_name;
+    public String postal_code;
+    public int equivalent_trees_planted;
+    public String status;
 
     public FurnaceAuditModel(int id, int fk_user_id, String current_furnace_age, String current_furnace_type, String state_name, String city_name, String postal_code, int equivalent_trees_planted, String status) {
         this.id = id;
