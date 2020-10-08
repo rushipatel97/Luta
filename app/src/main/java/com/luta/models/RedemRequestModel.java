@@ -11,6 +11,10 @@ public class RedemRequestModel {
     public String status;
     public String air_mile_collector_number;
 
+    public RedemRequestModel(){
+
+    }
+
     public RedemRequestModel(int id, int fk_user_id, String transaction_type, String rewards_type, int ghg_coins, int third_party_coins, String redem_type, String status, String air_mile_collector_number) {
         this.id = id;
         this.fk_user_id = fk_user_id;

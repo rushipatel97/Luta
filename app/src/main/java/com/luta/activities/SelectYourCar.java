@@ -26,6 +26,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private ArrayList<Integer> years = new ArrayList<>();
     private ArrayList<String> make = new ArrayList<>();
     private ArrayList<String> models = new ArrayList<>();
+    private ArrayList<String> modelsTrimId = new ArrayList<>();
     private Spinner carYearSpinner;
     private Spinner carMakeSpinner;
     private Spinner carModelSpinner;

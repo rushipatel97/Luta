@@ -7,6 +7,7 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
@@ -42,7 +43,6 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         View itemView = LayoutInflater.from(parent.getContext())
                 .inflate(R.layout.adapter_redeem, parent, false);
         return new MyViewHolder(itemView);
-
     }
 
     @Override
@@ -53,11 +53,31 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         holder.twentyFiveText.setText(String.valueOf(redemOptionModel.ghg_coins));
         holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Air Miles");
 
+        holder.itemView.setOnClickListener(view -> {
+            showAlert(redemOptionModel);
+        });
     }
 
     @Override
     public int getItemCount() {
         return redemOptionModels.size();
     }
-}
 
+    public interface RedeemCoins {
+        void redeem(RedemOptionModel redemOptionModel);
+    }
+
+    private void showAlert(RedemOptionModel redemOptionModel) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage("Are you sure you want to redeem?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    RedeemCoins redeemCoins = (RedeemCoins) context;
+                    redeemCoins.redeem(redemOptionModel);
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+}

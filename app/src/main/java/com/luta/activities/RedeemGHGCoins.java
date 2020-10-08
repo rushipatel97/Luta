@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -12,13 +13,18 @@ import com.luta.adapters.AdapterRedeem;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.RedemOptionModel;
+import com.luta.models.RedemRequestModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
-public class RedeemGHGCoins extends BaseActivity implements ResponseInterface {
+import static com.luta.utils.Commons.redeemPosApi;
+
+public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, AdapterRedeem.RedeemCoins {
 
     private RecyclerView recyclerView;
+    private TextView rewardsTotalAmount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,6 +39,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface {
 
         recyclerView = findViewById(R.id.recyclerView);
 
+        int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
+
+        rewardsTotalAmount = findViewById(R.id.rewardsTotalAmount);
+        rewardsTotalAmount.setText(String.valueOf(coins));
         getRedemOption(this, Commons.redeemApi);
     }
 
@@ -44,6 +54,31 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface {
             AdapterRedeem adapterRedeem = new AdapterRedeem(this, redemOptionModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterRedeem);
+        } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
+            showMessage("Redeemed");
         }
+    }
+
+    @Override
+    public void redeem(RedemOptionModel redemOptionModel) {
+        int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
+
+        if (coins < redemOptionModel.third_party_coins) {
+            showMessage("You do not have enough coins");
+            return;
+        }
+        coins = coins - redemOptionModel.third_party_coins;
+        LutaPreferences.getInstance().getEditor().putInt(Commons.coins, coins).apply();
+        rewardsTotalAmount.setText(String.valueOf(coins));
+
+        RedemRequestModel redemRequestModel = new RedemRequestModel();
+        redemRequestModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        redemRequestModel.transaction_type = "1";
+        redemRequestModel.rewards_type = "1";
+        redemRequestModel.ghg_coins = redemOptionModel.ghg_coins;
+        redemRequestModel.third_party_coins = redemOptionModel.third_party_coins;
+        redemRequestModel.redem_type = "0";
+        redemRequestModel.air_mile_collector_number = String.valueOf(redemOptionModel.id);
+        addRedemRequest(this, redemRequestModel, redeemPosApi);
     }
 }

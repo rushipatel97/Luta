@@ -701,6 +701,7 @@ public class BaseActivity extends AppCompatActivity {
 
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+        LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
 
         Intent intent = new Intent(this, BottomNavigation.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

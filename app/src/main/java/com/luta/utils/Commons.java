@@ -25,6 +25,8 @@ public class Commons {
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
     public static final String userId = "userId";
+    public static final String air_mile_collector_number = "air_mile_collector_number";
+    public static final String coins = "coins";
     public static final String userName = "userName";
 
 
@@ -35,6 +37,7 @@ public class Commons {
     public static final String getAllActivityApi = "getAllActivityApi";
     public static final String newsLetterApi = "newsLetterApi";
     public static final String redeemApi = "redeemApi";
+    public static final String redeemPosApi = "redeemPosApi";
     public static final String stateApi = "stateApi";
     public static final String cityApi = "cityApi";
     public static final String furancePostApi = "furancePostApi";
@@ -42,6 +45,7 @@ public class Commons {
     public static final String furanceGetApi = "airPostApi";
     public static final String airGetApi = "airGetApi";
     public static final String automobileGetApi = "automobileGetApi";
+    public static final String UsergetApi = "UsergetApi";
     public static final String furancePutApi = "furancePutApi";
     public static final String airconditionPutApi = "airconditionPutApi";
     public static final String automobilePutApi = "automobilePutApi";

@@ -4,27 +4,37 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 
+import java.util.ArrayList;
+
 public class AdapterEquivalentTreesPlanted extends RecyclerView.Adapter<AdapterEquivalentTreesPlanted.MyViewHolder> {
 
     private Context context;
+    private ArrayList<Integer> strings;
+    private ArrayList<String> stringsNames;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
+        private TextView twentyFiveText;
+        private TextView textView;
+
         MyViewHolder(View view) {
             super(view);
-
+            twentyFiveText = view.findViewById(R.id.twentyFiveText);
+            textView = view.findViewById(R.id.textView);
         }
     }
 
-    public AdapterEquivalentTreesPlanted(Context context) {
+    public AdapterEquivalentTreesPlanted(Context context, ArrayList<Integer> strings, ArrayList<String> stringsNames) {
         this.context = context;
-
+        this.strings = strings;
+        this.stringsNames = stringsNames;
     }
 
     @NonNull
@@ -37,13 +47,14 @@ public class AdapterEquivalentTreesPlanted extends RecyclerView.Adapter<AdapterE
     }
 
     @Override
-    public void onBindViewHolder(@NonNull final MyViewHolder holder, int position) {
-
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        holder.twentyFiveText.setText(strings.get(position) + " Trees Planted");
+        holder.textView.setText(stringsNames.get(position));
     }
 
     @Override
     public int getItemCount() {
-        return 10;
+        return strings.size();
     }
 }
 

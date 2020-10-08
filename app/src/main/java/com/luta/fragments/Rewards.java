@@ -19,9 +19,20 @@ import com.luta.activities.EquivalentTreesPlanted;
 import com.luta.activities.RedeemGHGCoins;
 import com.luta.activities.UploadProofOfPurchase;
 import com.luta.activities.WebViewActivity;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+
+import java.util.ArrayList;
 
 public class Rewards extends Fragment {
+
     private View view;
+    private TextView rewardsTotalAmount;
+    private ArrayList<Integer> strings = new ArrayList<>();
+    private ArrayList<String> stringsNames = new ArrayList<>();
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -32,7 +43,7 @@ public class Rewards extends Fragment {
 
     }
 
-    private void setIds(){
+    private void setIds() {
 
         RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
@@ -41,33 +52,27 @@ public class Rewards extends Fragment {
         TextView redeemButton = view.findViewById(R.id.redeemButton);
         TextView accountActivityButton = view.findViewById(R.id.accountActivityButton);
         TextView termsAndCondiText = view.findViewById(R.id.termsAndCondiText);
+        rewardsTotalAmount = view.findViewById(R.id.rewardsTotalAmount);
 
-        furnaceView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-                startActivity(intent);
-            }
+        furnaceView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            startActivity(intent);
         });
 
-        centralAcView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-                startActivity(intent);
-            }
+        centralAcView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            startActivity(intent);
         });
 
-        automobileView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), AddCar.class);
-                startActivity(intent);
-            }
+        automobileView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), AddCar.class);
+            startActivity(intent);
         });
 
         treePlantedTrackerButton.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
+            intent.putExtra("strings", strings);
+            intent.putExtra("stringsNames", stringsNames);
             startActivity(intent);
         });
 
@@ -83,9 +88,39 @@ public class Rewards extends Fragment {
 
         termsAndCondiText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
-            intent.putExtra("webview",4);
+            intent.putExtra("webview", 4);
             startActivity(intent);
         });
+    }
+
+    public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
+                        AutoMobileAuditModel autoMobileAuditModel) {
+
+        if (furnaceAuditModel != null) {
+            if (furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees > 0) {
+                strings.add(furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees);
+                stringsNames.add("Furance\nAudit");
+            }
+        }
+
+        if (airConditionAuditModel != null) {
+            if (airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees > 0) {
+                strings.add(airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
+                stringsNames.add("AC\nAudit");
+            }
+        }
+    }
+
+    @Override
+    public void setMenuVisibility(boolean menuVisible) {
+        super.setMenuVisibility(menuVisible);
+
+        if (menuVisible && isVisible()) {
+            int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
+            if (rewardsTotalAmount != null) {
+                rewardsTotalAmount.setText(String.valueOf(coins));
+            }
+        }
     }
 }
 

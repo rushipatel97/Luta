@@ -31,11 +31,15 @@ import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NewsLetterModel;
+import com.luta.models.UserModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import static com.luta.utils.Commons.UsergetApi;
 
 public class BottomNavigation extends BaseActivity implements ResponseInterface {
 
@@ -49,8 +53,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     private TextView titleText;
     private Resources resourcesFrag;
     private Home home;
+    private Rewards rewards;
     private int apiCounter;
-    private int totalApiCount = 4;
+    private int totalApiCount = 5;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -125,10 +130,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
             setTitleTextAndIcons(5);
         });
 
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         getNewsLetters(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);
         getAutomobileAudit(this, Commons.automobileGetApi);
+        getUserDetailsById(this, userId, UsergetApi);
     }
 
     public void setTitleTextAndIcons(int pageNum) {
@@ -249,6 +257,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
                 autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
             }
             counter();
+        } else if (apiTag.equalsIgnoreCase(UsergetApi)){
+            UserModel userModel = UserModel.getUserModel(jsonElement);
+
+            if (userModel != null){
+                LutaPreferences.getInstance().getEditor().putInt(Commons.coins, userModel.rewards_points).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
+            }
+            counter();
         }
     }
 
@@ -283,11 +299,12 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     private void setViewPager(ViewPager viewPager) {
         resourcesFrag = new Resources();
         home = new Home();
+        rewards = new Rewards();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
         fragmentAdapter.addFragment(new Challenge());
-        fragmentAdapter.addFragment(new Rewards());
+        fragmentAdapter.addFragment(rewards);
         fragmentAdapter.addFragment(resourcesFrag);
         fragmentAdapter.addFragment(new More());
         viewPager.setAdapter(fragmentAdapter);
@@ -329,6 +346,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount){
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
+            rewards.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
         }
     }
 }
