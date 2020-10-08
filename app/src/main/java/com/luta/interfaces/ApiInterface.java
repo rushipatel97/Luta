@@ -55,37 +55,37 @@ public interface ApiInterface {
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AirConditionAuditModel airConditionAuditModel);
 
     @POST
-    Call<JsonElement> postAirConditionAudit(@Url String url, AirConditionAuditModel addAirConditionAudit, String authToken);
+    Call<JsonElement> postAirConditionAudit(@Url String url, @Body AirConditionAuditModel addAirConditionAudit, String authToken);
 
     @POST
-    Call<JsonElement> postAutoMobileAuditAudit(@Url String url, AutoMobileAuditModel autoMobileAuditModel, String authToken);
+    Call<JsonElement> postAutoMobileAuditAudit(@Url String url, @Body AutoMobileAuditModel autoMobileAuditModel, String authToken);
 
     @POST
-    Call<JsonElement> postUserCar(@Url String url, CarModel carModel, String authToken);
+    Call<JsonElement> postUserCar(@Url String url, @Body CarModel carModel, String authToken);
 
     @POST
-    Call<JsonElement> postNrCanAutomobileAudit(@Url String url, NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, String authToken);
+    Call<JsonElement> postNrCanAutomobileAudit(@Url String url, @Body NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, String authToken);
 
     @POST
-    Call<JsonElement> postFurnaceAudit(@Url String url, FurnaceAuditModel furnaceAuditModel, String authToken);
+    Call<JsonElement> postFurnaceAudit(@Url String url, @Body FurnaceAuditModel furnaceAuditModel, String authToken);
 
     @POST
-    Call<JsonElement> postInHomeConsultation(@Url String url, InHomeConsultationModel inHomeConsultationModel, String authToken);
+    Call<JsonElement> postInHomeConsultation(@Url String url, @Body InHomeConsultationModel inHomeConsultationModel, String authToken);
 
     @POST
-    Call<JsonElement> postVincentricGasEvCost(@Url String url, VincentricGasEvCostModel vincentricGasEvCostModel, String authToken);
+    Call<JsonElement> postVincentricGasEvCost(@Url String url, @Body VincentricGasEvCostModel vincentricGasEvCostModel, String authToken);
 
     @POST
-    Call<JsonElement> postRedemRequest(@Url String url, RedemRequestModel redemRequestModel, String authToken);
+    Call<JsonElement> postRedemRequest(@Url String url, @Body RedemRequestModel redemRequestModel, String authToken);
 
     @POST
-    Call<JsonElement> postTestDrive(@Url String url, TestDriveModel testDriveModel, String authToken);
+    Call<JsonElement> postTestDrive(@Url String url, @Body TestDriveModel testDriveModel, String authToken);
 
     @POST
-    Call<JsonElement> postDailyEngagement(@Url String url, DailyEngagementModel dailyEngagementModel, String authToken);
+    Call<JsonElement> postDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, String authToken);
 
     @POST
-    Call<JsonElement> updateUser(@Url String url, UserModel userModel, String authToken);
+    Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, String authToken);
 
     @Multipart
     @POST("uploadproofofpurchase")
