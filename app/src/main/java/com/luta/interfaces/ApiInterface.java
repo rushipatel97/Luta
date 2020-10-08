@@ -15,6 +15,7 @@ import com.luta.models.VincentricGasEvCostModel;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
+import retrofit2.http.Body;
 import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
@@ -46,6 +47,12 @@ public interface ApiInterface {
 
     @PUT
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body FurnaceAuditModel furnaceAuditModel);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AirConditionAuditModel airConditionAuditModel);
 
     @POST
     Call<JsonElement> postAirConditionAudit(@Url String url, AirConditionAuditModel addAirConditionAudit, String authToken);

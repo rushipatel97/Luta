@@ -2,21 +2,42 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 
 public class FurnaceAgeEarn extends AppCompatActivity {
+
     private ImageView oneTo5TextView, sixTo10TextView, elevenTo15TextView, fifteenPlusText;
+    private int furanceAge = 0;
+    private String stateName;
+    private String cityName;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_furnace_age_earn);
+
+        stateName = getIntent().getStringExtra("stateName");
+        cityName = getIntent().getStringExtra("cityName");
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
 
         setIds();
     }
@@ -29,53 +50,29 @@ public class FurnaceAgeEarn extends AppCompatActivity {
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView backIcon = findViewById(R.id.backIcon);
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
+        backIcon.setOnClickListener(view -> finish());
+
+        nextButton.setOnClickListener(view -> {
+            Intent intent = new Intent(FurnaceAgeEarn.this, FurnaceSelectImage.class);
+            intent = getIntent(intent);
+            intent.putExtra("stateName", stateName);
+            intent.putExtra("cityName", cityName);
+            intent.putExtra("furanceAge", furanceAge);
+            startActivity(intent);
         });
 
-        nextButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(FurnaceAgeEarn.this, FurnaceSelectImage.class);
-                startActivity(intent);
-            }
-        });
+        oneTo5TextView.setOnClickListener(view -> setRadioButtons(0));
 
-        oneTo5TextView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(0);
-            }
-        });
+        sixTo10TextView.setOnClickListener(view -> setRadioButtons(1));
 
-        sixTo10TextView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(1);
-            }
-        });
+        elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
-        elevenTo15TextView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(2);
-            }
-        });
-
-        fifteenPlusText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(3);
-            }
-        });
-
-
+        fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
     }
 
     private void setRadioButtons(int i) {
+        furanceAge = i;
+
         oneTo5TextView.setImageResource(R.drawable.unselected_radio_button);
         sixTo10TextView.setImageResource(R.drawable.unselected_radio_button);
         elevenTo15TextView.setImageResource(R.drawable.unselected_radio_button);
@@ -90,6 +87,15 @@ public class FurnaceAgeEarn extends AppCompatActivity {
         } else if (i == 3) {
             fifteenPlusText.setImageResource(R.drawable.selected_radio_button);
         }
+    }
 
+    private Intent getIntent(Intent intent) {
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
     }
 }

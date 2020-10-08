@@ -9,12 +9,32 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.VincentricCarModel;
 
-public class SelectYourCar extends AppCompatActivity {
-    String[] country = { "India", "USA", "China", "Japan", "Other"};
+import java.util.ArrayList;
+
+import static com.luta.utils.Commons.carMake;
+import static com.luta.utils.Commons.carYear;
+
+public class SelectYourCar extends BaseActivity implements ResponseInterface {
+
+    private ArrayList<Integer> years = new ArrayList<>();
+    private ArrayList<String> make = new ArrayList<>();
+    private ArrayList<String> models = new ArrayList<>();
+    private Spinner carYearSpinner;
+    private Spinner carMakeSpinner;
+    private Spinner carModelSpinner;
+    private TextView carYearText;
+    private TextView carMakeText;
+    private TextView carModelText;
+    private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
+    private boolean isYear;
+    private boolean isMake;
+    private boolean isModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,95 +42,134 @@ public class SelectYourCar extends AppCompatActivity {
         setContentView(R.layout.activity_select_your_car);
 
         setIds();
+
+        getVincentricEvPhevCarYear(this, carYear);
     }
 
     private void setIds() {
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView backIcon = findViewById(R.id.backIcon);
-        Spinner carYearSpinner = findViewById(R.id.carYearSpinner);
-        Spinner carMakeSpinner = findViewById(R.id.carMakeSpinner);
-        Spinner carModelSpinner = findViewById(R.id.carModelSpinner);
-        TextView carYearText = findViewById(R.id.carYearText);
-        TextView carMakeText = findViewById(R.id.carMakeText);
-        TextView carModelText = findViewById(R.id.carModelText);
+        carYearSpinner = findViewById(R.id.carYearSpinner);
+        carMakeSpinner = findViewById(R.id.carMakeSpinner);
+        carModelSpinner = findViewById(R.id.carModelSpinner);
+        carYearText = findViewById(R.id.carYearText);
+        carMakeText = findViewById(R.id.carMakeText);
+        carModelText = findViewById(R.id.carModelText);
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
+        backIcon.setOnClickListener(view -> finish());
+
+        nextButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, AutomobileAudit.class);
+            startActivity(intent);
         });
 
-        nextButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(SelectYourCar.this, AutomobileAudit.class);
-                startActivity(intent);
-            }
-        });
+        carYearText.setOnClickListener(view -> carYearSpinner.performClick());
 
-        carYearText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carYearSpinner.performClick();
-            }
-        });
+        carMakeText.setOnClickListener(view -> carMakeSpinner.performClick());
 
-        carMakeText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carMakeSpinner.performClick();
-            }
-        });
+        carModelText.setOnClickListener(view -> carModelSpinner.performClick());
+    }
 
-        carModelText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carYearSpinner.performClick();
-            }
-        });
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(carYear)) {
+            make = new ArrayList<>();
+            models = new ArrayList<>();
 
-        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,country);
-        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
-        carMakeSpinner.setAdapter(spinnerAdapter);
-        carYearSpinner.setAdapter(spinnerAdapter);
-        carModelSpinner.setAdapter(spinnerAdapter);
-
-        carYearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                carYearText.setText(country[i]);
+            ArrayList<VincentricCarModel> vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
+            for (int i = 0; i < vincentricCarModels.size(); i++) {
+                years.add(vincentricCarModels.get(i).car_year);
             }
 
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
+            this.vincentricCarModels = new ArrayList<>();
+            setSpinner(1);
+        } else if (apiTag.equalsIgnoreCase(carMake)) {
+            vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
+            make = new ArrayList<>();
+            models = new ArrayList<>();
+
+            for (int i = 0; i < vincentricCarModels.size(); i++) {
+                make.add(vincentricCarModels.get(i).car_make);
             }
-        });
+            setSpinner(2);
+        }
+    }
 
-        carMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                carMakeText.setText(country[i]);
-            }
+    private void setSpinner(int which) {
+        if (which == 1) {
+            carModelText.setText("");
+            carMakeText.setText("");
+            ArrayAdapter<Integer> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, years);
+            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
 
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
+            carYearSpinner.setAdapter(spinnerAdapter);
 
-            }
-        });
+            carYearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (!isYear) {
+                        isYear = true;
+                        return;
+                    }
+                    carYearText.setText(years.get(i) + "");
+                    getVincentricNewCarMake(SelectYourCar.this, years.get(i), carMake);
+                }
 
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
 
-        carModelSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                carModelText.setText(country[i]);
-            }
+                }
+            });
+        } else if (which == 2) {
+            carModelText.setText("");
+            carMakeText.setText("");
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, make);
+            carMakeSpinner.setAdapter(spinnerAdapter);
 
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
+            carMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (!isMake) {
+                        isMake = true;
+                        return;
+                    }
 
-            }
-        });
+                    carMakeText.setText(make.get(i));
+
+                    models = new ArrayList<>();
+
+                    for (int ii = 0; ii < vincentricCarModels.size(); ii++) {
+                        models.add(vincentricCarModels.get(ii).car_model);
+                    }
+
+                    setSpinner(3);
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+        } else if (which == 3) {
+            carModelText.setText("");
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, models);
+            carModelSpinner.setAdapter(spinnerAdapter);
+            carModelSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (!isModel) {
+                        isModel = true;
+                        return;
+                    }
+                    carModelText.setText(models.get(i));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+        }
     }
 }

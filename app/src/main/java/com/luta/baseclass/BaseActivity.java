@@ -71,10 +71,10 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void updateAirConditionAuditById(Context context, int airConditionAuditId, String tag) {
+    public void updateAirConditionAuditById(Context context, int airConditionAuditId, AirConditionAuditModel airConditionAuditModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + airConditionAuditId, authToken);
+        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + airConditionAuditId, authToken, airConditionAuditModel);
         servicecall(context, call, tag);
     }
 
@@ -341,10 +341,11 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void updateFurnaceAuditById(Context context, int furanceAuditId, String tag) {
+    public void updateFurnaceAuditById(Context context, int furanceAuditId, FurnaceAuditModel furnaceAuditModel,
+                                       String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("furanceaudit/" + furanceAuditId, authToken);
+        Call<JsonElement> call = apiService.putserviceCall("furanceaudit/" + furanceAuditId, authToken, furnaceAuditModel);
         servicecall(context, call, tag);
     }
 

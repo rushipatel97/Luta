@@ -1,9 +1,12 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class AcAuditReportModel {
+public class AcAuditReportModel implements Parcelable {
     public int cooling_capacity_tons;
     public int cooling_capacity_btu_hr;
     public int full_load_cooling_hours;
@@ -45,4 +48,50 @@ public class AcAuditReportModel {
         equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
 
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.cooling_capacity_tons);
+        dest.writeInt(this.cooling_capacity_btu_hr);
+        dest.writeInt(this.full_load_cooling_hours);
+        dest.writeInt(this.existing_energy_usage);
+        dest.writeInt(this.new_energy_usage);
+        dest.writeInt(this.energy_reduction);
+        dest.writeInt(this.electricity_cost);
+        dest.writeInt(this.ghg_emissions_cost);
+        dest.writeInt(this.savings);
+        dest.writeInt(this.ghg_emission_reduction);
+        dest.writeInt(this.equivalent_to_number_of_trees);
+    }
+
+    protected AcAuditReportModel(Parcel in) {
+        this.cooling_capacity_tons = in.readInt();
+        this.cooling_capacity_btu_hr = in.readInt();
+        this.full_load_cooling_hours = in.readInt();
+        this.existing_energy_usage = in.readInt();
+        this.new_energy_usage = in.readInt();
+        this.energy_reduction = in.readInt();
+        this.electricity_cost = in.readInt();
+        this.ghg_emissions_cost = in.readInt();
+        this.savings = in.readInt();
+        this.ghg_emission_reduction = in.readInt();
+        this.equivalent_to_number_of_trees = in.readInt();
+    }
+
+    public static final Creator<AcAuditReportModel> CREATOR = new Creator<AcAuditReportModel>() {
+        @Override
+        public AcAuditReportModel createFromParcel(Parcel source) {
+            return new AcAuditReportModel(source);
+        }
+
+        @Override
+        public AcAuditReportModel[] newArray(int size) {
+            return new AcAuditReportModel[size];
+        }
+    };
 }

@@ -16,7 +16,8 @@ import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.luta.R;
 
 public class EnergyReport extends AppCompatActivity {
-    String[] dropdownOptionStrings = { "Furnace", "Automobile", "Total"};
+
+    private String[] dropdownOptionStrings = {"Furnace", "Automobile", "Total"};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,7 +37,7 @@ public class EnergyReport extends AppCompatActivity {
         SegmentedButton $$$Button = findViewById(R.id.buttonTwo);
         Spinner selectionSpinner = findViewById(R.id.selectionSpinner);
 
-        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,dropdownOptionStrings);
+        ArrayAdapter spinnerAdapter = new ArrayAdapter(this, R.layout.activity_spinner, dropdownOptionStrings);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         selectionSpinner.setAdapter(spinnerAdapter);
 
@@ -50,7 +51,7 @@ public class EnergyReport extends AppCompatActivity {
         selectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-               // dropDownOptionText.setText(dropdownOptionStrings[i]);
+                // dropDownOptionText.setText(dropdownOptionStrings[i]);
             }
 
             @Override

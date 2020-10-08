@@ -1,9 +1,13 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class FurnaceAuditReportModel {
+public class FurnaceAuditReportModel implements Parcelable {
+
     public int gas_cost;
     public int typical_average_house_gas_consumption;
     public int typical_portion_of_gas_uses_for_space_heating_percentage;
@@ -53,4 +57,54 @@ public class FurnaceAuditReportModel {
         existing_furance = Commons.getJsonInt(jsonObject, "existing_furance");
         new_furance = Commons.getJsonInt(jsonObject, "new_furance");
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.gas_cost);
+        dest.writeInt(this.typical_average_house_gas_consumption);
+        dest.writeInt(this.typical_portion_of_gas_uses_for_space_heating_percentage);
+        dest.writeInt(this.natural_gas_carbon_content);
+        dest.writeInt(this.co2_sequestration_per_tree_per_year);
+        dest.writeInt(this.report_efficiency_percentage);
+        dest.writeInt(this.new_furance_efficiency);
+        dest.writeInt(this.gas_consumtion_reduction);
+        dest.writeInt(this.savings);
+        dest.writeInt(this.ghg_reduction);
+        dest.writeInt(this.equivalent_to_number_of_trees);
+        dest.writeInt(this.existing_furance);
+        dest.writeInt(this.new_furance);
+    }
+
+    protected FurnaceAuditReportModel(Parcel in) {
+        this.gas_cost = in.readInt();
+        this.typical_average_house_gas_consumption = in.readInt();
+        this.typical_portion_of_gas_uses_for_space_heating_percentage = in.readInt();
+        this.natural_gas_carbon_content = in.readInt();
+        this.co2_sequestration_per_tree_per_year = in.readInt();
+        this.report_efficiency_percentage = in.readInt();
+        this.new_furance_efficiency = in.readInt();
+        this.gas_consumtion_reduction = in.readInt();
+        this.savings = in.readInt();
+        this.ghg_reduction = in.readInt();
+        this.equivalent_to_number_of_trees = in.readInt();
+        this.existing_furance = in.readInt();
+        this.new_furance = in.readInt();
+    }
+
+    public static final Creator<FurnaceAuditReportModel> CREATOR = new Creator<FurnaceAuditReportModel>() {
+        @Override
+        public FurnaceAuditReportModel createFromParcel(Parcel source) {
+            return new FurnaceAuditReportModel(source);
+        }
+
+        @Override
+        public FurnaceAuditReportModel[] newArray(int size) {
+            return new FurnaceAuditReportModel[size];
+        }
+    };
 }

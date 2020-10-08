@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 
 import androidx.annotation.NonNull;
@@ -13,12 +14,22 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 import com.luta.activities.BottomNavigation;
-import com.luta.activities.CentralAcAudit;
+import com.luta.activities.EnergyReport;
 import com.luta.activities.FurnaceAddress;
 import com.luta.activities.SelectYourCar;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 
 public class Home extends Fragment {
+
     private View view;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -29,59 +40,119 @@ public class Home extends Fragment {
         return view;
     }
 
-    private void setIds(){
+    private void setIds() {
         RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);
         RelativeLayout dailyGHGView = view.findViewById(R.id.dailyGHGView);
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
 
-        furnaceView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), FurnaceAddress.class);
-                startActivity(intent);
+        ImageView editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
+        ImageView centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
+        ImageView autoMobileEditIcon = view.findViewById(R.id.autoMobileEditIcon);
+
+        editFurnaceIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+        });
+
+        centralAcEditIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+            intent = getIntent(intent);
+            intent.putExtra("isAcAudit", true);
+            startActivity(intent);
+        });
+
+        autoMobileEditIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), SelectYourCar.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+        });
+
+        furnaceView.setOnClickListener(view -> {
+            if (isFuranceAdded) {
+                startActivity(setIntent());
+                return;
+            }
+            Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+        });
+
+        centralAcView.setOnClickListener(view -> {
+            if (isAirConditionAdded) {
+                startActivity(setIntent());
+                return;
+            }
+            Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+            intent = getIntent(intent);
+            intent.putExtra("isAcAudit", true);
+            startActivity(intent);
+        });
+
+        automobileView.setOnClickListener(view -> {
+            if (isAutoMobileAdded) {
+                startActivity(setIntent());
+                return;
+            }
+            Intent intent = new Intent(getActivity(), SelectYourCar.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+        });
+
+        dailyGHGView.setOnClickListener(view -> {
+            if (getActivity() instanceof BottomNavigation) {
+                ((BottomNavigation) getActivity()).setTab(2);
+                ((BottomNavigation) getActivity()).setTitleTextAndIcons(2);
             }
         });
 
-        centralAcView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), CentralAcAudit.class);
-                startActivity(intent);
+        viewGHGCoinsView.setOnClickListener(view -> {
+            if (getActivity() instanceof BottomNavigation) {
+                ((BottomNavigation) getActivity()).setTab(3);
+                ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
             }
         });
-
-        automobileView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(getActivity(), SelectYourCar.class);
-                startActivity(intent);
-            }
-        });
-
-        dailyGHGView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (getActivity() instanceof BottomNavigation) {
-                    ((BottomNavigation) getActivity()).setTab(2);
-                    ((BottomNavigation) getActivity()).setTitleTextAndIcons(2);
-                }
-            }
-        });
-
-        viewGHGCoinsView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                if (getActivity() instanceof BottomNavigation) {
-                    ((BottomNavigation) getActivity()).setTab(3);
-                    ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
-                }
-            }
-        });
-
     }
 
+    public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
+                        AutoMobileAuditModel autoMobileAuditModel) {
 
+        if (furnaceAuditModel != null) {
+            isFuranceAdded = true;
+            this.autoMobileAuditModel = autoMobileAuditModel;
+        }
+
+        if (airConditionAuditModel != null) {
+            isAirConditionAdded = true;
+            this.airConditionAuditModel = airConditionAuditModel;
+        }
+
+        if (autoMobileAuditModel != null) {
+            isAutoMobileAdded = true;
+            this.autoMobileAuditModel = autoMobileAuditModel;
+        }
     }
 
+    private Intent setIntent(){
+        Intent intent = new Intent(getActivity(), EnergyReport.class);
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
+
+    private Intent getIntent(Intent intent){
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
+}

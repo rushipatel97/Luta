@@ -17,9 +17,14 @@ import com.luta.R;
 
 public class Commons {
 
+    // 0=>1-5 years old, 1=>6-10, 2=>11-15, 3=>15+
+    // 0=>low, 1=>medium, 2=>high
+    // 0=>non, 1=>submitted, 2=>approved,3=>declined
+
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
+    public static final String userId = "userId";
     public static final String userName = "userName";
 
 
@@ -30,6 +35,18 @@ public class Commons {
     public static final String getAllActivityApi = "getAllActivityApi";
     public static final String newsLetterApi = "newsLetterApi";
     public static final String redeemApi = "redeemApi";
+    public static final String stateApi = "stateApi";
+    public static final String cityApi = "cityApi";
+    public static final String furancePostApi = "furancePostApi";
+    public static final String airPostApi = "airPostApi";
+    public static final String furanceGetApi = "airPostApi";
+    public static final String airGetApi = "airPostApi";
+    public static final String automobileGetApi = "airPostApi";
+    public static final String furancePutApi = "furancePutApi";
+    public static final String airconditionPutApi = "airconditionPutApi";
+    public static final String automobilePutApi = "automobilePutApi";
+    public static final String carYear = "carYear";
+    public static final String carMake = "carMake";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

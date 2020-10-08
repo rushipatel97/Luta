@@ -15,13 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.mikephil.charting.charts.BarChart;
-import com.github.mikephil.charting.components.AxisBase;
 import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.components.YAxis;
-import com.github.mikephil.charting.formatter.IAxisValueFormatter;
-import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
-import com.github.mikephil.charting.formatter.ValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.luta.R;
@@ -97,7 +93,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         chart.getAxisRight().setEnabled(false);
         chart.getXAxis().setAxisLineWidth(100f);
 
-        XAxis xAxis = chart.getXAxis();;
+        XAxis xAxis = chart.getXAxis();
+        ;
         xAxis.setEnabled(false);
 
         // programmatically add the chart

@@ -10,87 +10,164 @@ import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.CitiesListModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.models.StatesListModel;
+import com.luta.utils.Commons;
 
-public class FurnaceAddress extends AppCompatActivity {
-    String[] country = { "India", "USA", "China", "Japan", "Other"};
+import java.util.ArrayList;
+
+import static com.luta.utils.Commons.stateApi;
+
+public class FurnaceAddress extends BaseActivity implements ResponseInterface {
+
+    private ArrayList<String> country = new ArrayList<>();
+    private ArrayList<String> cities = new ArrayList<>();
+    private ArrayList<StatesListModel> statesListModel = new ArrayList<>();
+    private boolean state;
+    private boolean city;
+    private boolean isAcAudit;
+    private EditText cityEditText;
+    private EditText provinceEditText;
+    private Spinner provinceSpinner;
+    private Spinner citySpinner;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_furnace_address_que);
 
+        isAcAudit = getIntent().getBooleanExtra("isAcAudit", false);
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+
         setIds();
+
+        getAllStatesOfCanada(this, stateApi);
     }
 
-    private void setIds(){
+    private void setIds() {
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView backIcon = findViewById(R.id.backIcon);
-        EditText provinceEditText = findViewById(R.id.provinceEditText);
-        EditText cityEditText = findViewById(R.id.cityEditText);
-        Spinner provinceSpinner = findViewById(R.id.provinceSpinner);
-        Spinner citySpinner = findViewById(R.id.citySpinner);
+        provinceEditText = findViewById(R.id.provinceEditText);
+        cityEditText = findViewById(R.id.cityEditText);
+        provinceSpinner = findViewById(R.id.provinceSpinner);
+        citySpinner = findViewById(R.id.citySpinner);
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        backIcon.setOnClickListener(view -> finish());
 
-        nextButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(FurnaceAddress.this,FurnaceAgeEarn.class);
+        nextButton.setOnClickListener(view -> {
+            if (isAcAudit){
+                Intent intent = new Intent(FurnaceAddress.this, CentralAcAudit.class);
+                intent = getIntent(intent);
+                intent.putExtra("stateName", provinceEditText.getText().toString().trim());
+                intent.putExtra("cityName", cityEditText.getText().toString().trim());
+                startActivity(intent);
+            }else{
+                Intent intent = new Intent(FurnaceAddress.this, FurnaceAgeEarn.class);
+                intent = getIntent(intent);
+                intent.putExtra("stateName", provinceEditText.getText().toString().trim());
+                intent.putExtra("cityName", cityEditText.getText().toString().trim());
                 startActivity(intent);
             }
+
         });
 
-        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,country);
-        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
-        provinceSpinner.setAdapter(spinnerAdapter);
+        provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
-        provinceEditText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                provinceSpinner.performClick();
-            }
-        });
-
-        cityEditText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                citySpinner.performClick();
-            }
-        });
-
-        provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                provinceEditText.setText(country[i]);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
-
-        citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                provinceEditText.setText(country[i]);
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
-
-
+        cityEditText.setOnClickListener(view -> citySpinner.performClick());
     }
 
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(stateApi)) {
+            statesListModel = StatesListModel.getStates(jsonElement);
+            for (int i = 0; i < statesListModel.size(); i++) {
+                country.add(statesListModel.get(i).state_name);
+            }
+            cities = new ArrayList<>();
+            setSpinners(0);
+        } else if (apiTag.equalsIgnoreCase(Commons.cityApi)) {
+            cities = new ArrayList<>();
+            ArrayList<CitiesListModel> citiesListModels = CitiesListModel.citiesListModels(jsonElement);
+            for (int i = 0; i < citiesListModels.size(); i++) {
+                cities.add(citiesListModels.get(i).city_name);
+            }
+            setSpinners(1);
+        }
+    }
+
+    private void setSpinners(int whichSpinner) {
+        cityEditText.setText("");
+
+        if (whichSpinner == 0){
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, country);
+            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+            provinceSpinner.setAdapter(spinnerAdapter);
+
+            provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (!state) {
+                        state = true;
+                        return;
+                    }
+                    provinceEditText.setText(country.get(i));
+
+                    getAllCitiesByState(FurnaceAddress.this, statesListModel.get(i).id, Commons.cityApi);
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+        }else if (whichSpinner == 1){
+            ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, cities);
+            cityAdapter.setDropDownViewResource(R.layout.activity_spinner);
+            citySpinner.setAdapter(cityAdapter);
+
+            citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (!city) {
+                        city = true;
+                        return;
+                    }
+                    cityEditText.setText(cities.get(i));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+        }
+    }
+
+    private Intent getIntent(Intent intent){
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
 }

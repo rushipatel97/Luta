@@ -1,5 +1,8 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -7,7 +10,7 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
-public class VincentricCarModel {
+public class VincentricCarModel implements Parcelable {
     public int id;
     public int vc_trimid;
     public String car_make;
@@ -69,4 +72,52 @@ public class VincentricCarModel {
         city_energy_consumed = Commons.getJsonString(jsonObject, "city_energy_consumed");
         highway_energy_consumed = Commons.getJsonString(jsonObject, "highway_energy_consumed");
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeInt(this.vc_trimid);
+        dest.writeString(this.car_make);
+        dest.writeString(this.car_model);
+        dest.writeInt(this.car_year);
+        dest.writeString(this.series);
+        dest.writeString(this.body_style_name);
+        dest.writeString(this.ev_indicator);
+        dest.writeString(this.segment);
+        dest.writeString(this.tco);
+        dest.writeString(this.city_energy_consumed);
+        dest.writeString(this.highway_energy_consumed);
+    }
+
+    protected VincentricCarModel(Parcel in) {
+        this.id = in.readInt();
+        this.vc_trimid = in.readInt();
+        this.car_make = in.readString();
+        this.car_model = in.readString();
+        this.car_year = in.readInt();
+        this.series = in.readString();
+        this.body_style_name = in.readString();
+        this.ev_indicator = in.readString();
+        this.segment = in.readString();
+        this.tco = in.readString();
+        this.city_energy_consumed = in.readString();
+        this.highway_energy_consumed = in.readString();
+    }
+
+    public static final Creator<VincentricCarModel> CREATOR = new Creator<VincentricCarModel>() {
+        @Override
+        public VincentricCarModel createFromParcel(Parcel source) {
+            return new VincentricCarModel(source);
+        }
+
+        @Override
+        public VincentricCarModel[] newArray(int size) {
+            return new VincentricCarModel[size];
+        }
+    };
 }

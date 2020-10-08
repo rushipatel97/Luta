@@ -4,23 +4,53 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
-public class FurnaceSelectImage extends AppCompatActivity {
+import static com.luta.utils.Commons.furancePostApi;
+import static com.luta.utils.Commons.furancePutApi;
+import static com.luta.utils.Commons.userId;
+
+public class FurnaceSelectImage extends BaseActivity implements ResponseInterface {
+
     private RelativeLayout standardEffeciencyView, midEfficiencyView, hignEfficiencyView;
+    private int furanceType = 0;
+    private int furanceAge = 0;
+    private String stateName;
+    private String cityName;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_furnace_select_image);
+
+        stateName = getIntent().getStringExtra("stateName");
+        cityName = getIntent().getStringExtra("cityName");
+        furanceAge = getIntent().getIntExtra("furanceAge", 0);
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
 
         setIdsAndClicks();
     }
@@ -36,67 +66,49 @@ public class FurnaceSelectImage extends AppCompatActivity {
         midEfficiencyView = findViewById(R.id.midEfficiencyView);
         hignEfficiencyView = findViewById(R.id.hignEfficiencyView);
 
+        backIcon.setOnClickListener(view -> finish());
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
+        getReportButton.setOnClickListener(view -> {
+            FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
+            furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+            furnaceAuditModel.current_furnace_age = furanceAge;
+            furnaceAuditModel.current_furnace_type = furanceType;
+            furnaceAuditModel.state_name = stateName;
+            furnaceAuditModel.city_name = cityName;
+            furnaceAuditModel.postal_code = "";
+            furnaceAuditModel.status = "0";
+
+            if (this.furnaceAuditModel != null){
+                this.furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+                this.furnaceAuditModel.current_furnace_age = furanceAge;
+                this.furnaceAuditModel.current_furnace_type = furanceType;
+                this.furnaceAuditModel.state_name = stateName;
+                this.furnaceAuditModel.city_name = cityName;
+                this.furnaceAuditModel.postal_code = "";
+                this.furnaceAuditModel.status = "0";
+
+                updateFurnaceAuditById(this, this.furnaceAuditModel.id, this.furnaceAuditModel, furancePutApi);
+            }else {
+                addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
             }
         });
 
-        getReportButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(FurnaceSelectImage.this, EnergyReport.class);
-                startActivity(intent);
-            }
-        });
+        furnaceInfoIconMid.setOnClickListener(view -> showDialog(this, 1));
 
-        furnaceInfoIconMid.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog(FurnaceSelectImage.this, 1);
-            }
-        });
+        furnaceInfoIconHigh.setOnClickListener(view -> showDialog(this, 2));
 
-        furnaceInfoIconHigh.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog(FurnaceSelectImage.this, 2);
-            }
-        });
+        furnaceInfoIconStandard.setOnClickListener(view -> showDialog(this, 0));
 
-        furnaceInfoIconStandard.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                showDialog(FurnaceSelectImage.this, 0);
-            }
-        });
+        standardEffeciencyView.setOnClickListener(view -> setViewBackground(0));
 
-        standardEffeciencyView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setViewBackground(0);
-            }
-        });
+        midEfficiencyView.setOnClickListener(view -> setViewBackground(1));
 
-        midEfficiencyView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setViewBackground(1);
-            }
-        });
-
-        hignEfficiencyView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setViewBackground(2);
-            }
-        });
-
+        hignEfficiencyView.setOnClickListener(view -> setViewBackground(2));
     }
 
     private void setViewBackground(int j) {
+        furanceType = j;
+
         standardEffeciencyView.setBackgroundResource(R.drawable.grey_box);
         midEfficiencyView.setBackgroundResource(R.drawable.grey_box);
         hignEfficiencyView.setBackgroundResource(R.drawable.grey_box);
@@ -108,9 +120,7 @@ public class FurnaceSelectImage extends AppCompatActivity {
         } else if (j == 2) {
             hignEfficiencyView.setBackgroundResource(R.drawable.unselected_button);
         }
-
     }
-
 
     public void showDialog(Activity activity, int i) {
         final Dialog dialog = new Dialog(activity);
@@ -121,12 +131,7 @@ public class FurnaceSelectImage extends AppCompatActivity {
         final ImageView cancel = dialog.findViewById(R.id.cancelIcon);
         ImageView imageView1 = dialog.findViewById(R.id.imageView);
 
-        cancel.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                dialog.cancel();
-            }
-        });
+        cancel.setOnClickListener(view -> dialog.cancel());
 
         if (i == 0) {
             imageView1.setImageResource((R.drawable.standard_efficiency_description));
@@ -135,8 +140,28 @@ public class FurnaceSelectImage extends AppCompatActivity {
         } else if (i == 2) {
             imageView1.setImageResource((R.drawable.high_efficiency_description));
         }
-
         dialog.show();
     }
 
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(furancePostApi) ||
+        apiTag.equalsIgnoreCase(furancePutApi)) {
+            this.furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+            finish();
+        }
+    }
+
+    private Intent getIntent(Intent intent) {
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
 }

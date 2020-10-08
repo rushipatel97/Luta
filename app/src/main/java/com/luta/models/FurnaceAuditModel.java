@@ -1,5 +1,8 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -7,19 +10,22 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
-public class FurnaceAuditModel {
+public class FurnaceAuditModel implements Parcelable {
+
     public FurnaceAuditReportModel furnaceAuditReportModel = new FurnaceAuditReportModel();
     public int id;
     public int fk_user_id;
-    public String current_furnace_age;
-    public String current_furnace_type;
+    public int current_furnace_age;
+    public int current_furnace_type;
     public String state_name;
     public String city_name;
     public String postal_code;
     public int equivalent_trees_planted;
     public String status;
 
-    public FurnaceAuditModel(int id, int fk_user_id, String current_furnace_age, String current_furnace_type, String state_name, String city_name, String postal_code, int equivalent_trees_planted, String status) {
+    public FurnaceAuditModel(int id, int fk_user_id, int current_furnace_age,
+                             int current_furnace_type, String state_name, String city_name,
+                             String postal_code, int equivalent_trees_planted, String status) {
         this.id = id;
         this.fk_user_id = fk_user_id;
         this.current_furnace_age = current_furnace_age;
@@ -47,14 +53,23 @@ public class FurnaceAuditModel {
             }
         }
         return furnaceAuditModels;
+    }
 
+    public static FurnaceAuditModel furnaceAuditModel(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            JsonObject jsonObject = jsonElement.getAsJsonObject();
+                FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
+                furnaceAuditModel.decodeJson(jsonObject);
+                return furnaceAuditModel;
+        }
+        return null;
     }
 
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
-        current_furnace_age = Commons.getJsonString(jsonObject, "current_furnace_age");
-        current_furnace_type = Commons.getJsonString(jsonObject, "current_furnace_type");
+        current_furnace_age = Commons.getJsonInt(jsonObject, "current_furnace_age");
+        current_furnace_type = Commons.getJsonInt(jsonObject, "current_furnace_type");
         state_name = Commons.getJsonString(jsonObject, "state_name");
         city_name = Commons.getJsonString(jsonObject, "city_name");
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
@@ -67,4 +82,48 @@ public class FurnaceAuditModel {
 
         }
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeParcelable(this.furnaceAuditReportModel, flags);
+        dest.writeInt(this.id);
+        dest.writeInt(this.fk_user_id);
+        dest.writeInt(this.current_furnace_age);
+        dest.writeInt(this.current_furnace_type);
+        dest.writeString(this.state_name);
+        dest.writeString(this.city_name);
+        dest.writeString(this.postal_code);
+        dest.writeInt(this.equivalent_trees_planted);
+        dest.writeString(this.status);
+    }
+
+    protected FurnaceAuditModel(Parcel in) {
+        this.furnaceAuditReportModel = in.readParcelable(FurnaceAuditReportModel.class.getClassLoader());
+        this.id = in.readInt();
+        this.fk_user_id = in.readInt();
+        this.current_furnace_age = in.readInt();
+        this.current_furnace_type = in.readInt();
+        this.state_name = in.readString();
+        this.city_name = in.readString();
+        this.postal_code = in.readString();
+        this.equivalent_trees_planted = in.readInt();
+        this.status = in.readString();
+    }
+
+    public static final Creator<FurnaceAuditModel> CREATOR = new Creator<FurnaceAuditModel>() {
+        @Override
+        public FurnaceAuditModel createFromParcel(Parcel source) {
+            return new FurnaceAuditModel(source);
+        }
+
+        @Override
+        public FurnaceAuditModel[] newArray(int size) {
+            return new FurnaceAuditModel[size];
+        }
+    };
 }

@@ -27,6 +27,9 @@ import com.luta.fragments.More;
 import com.luta.fragments.Resources;
 import com.luta.fragments.Rewards;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NewsLetterModel;
 import com.luta.utils.Commons;
 import com.luta.utils.NonSwipeableViewPager;
@@ -45,6 +48,12 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
     private TextView titleText;
     private Resources resourcesFrag;
+    private Home home;
+    private int apiCounter;
+    private int totalApiCount = 4;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -117,6 +126,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         });
 
         getNewsLetters(this, Commons.newsLetterApi);
+        getAirConditionAudit(this, Commons.airGetApi);
+        getFurnaceAudit(this, Commons.furanceGetApi);
+        getAutomobileAudit(this, Commons.automobileGetApi);
     }
 
     public void setTitleTextAndIcons(int pageNum) {
@@ -218,6 +230,25 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
             ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
             resourcesFrag.setAdapter(newsLetterModels);
+            counter();
+        } else if (apiTag.equalsIgnoreCase(Commons.furanceGetApi)) {
+            ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
+            if (furnaceAuditModels.size() > 0) {
+                furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
+            }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
+            ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
+            if (airConditionAuditModels.size() > 0) {
+                airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
+            }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
+            ArrayList<AutoMobileAuditModel> automobileAudits = AutoMobileAuditModel.autoMobileAuditModels(jsonElement);
+            if (automobileAudits.size() > 0) {
+                autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
+            }
+            counter();
         }
     }
 
@@ -251,9 +282,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
 
     private void setViewPager(ViewPager viewPager) {
         resourcesFrag = new Resources();
+        home = new Home();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
-        fragmentAdapter.addFragment(new Home());
+        fragmentAdapter.addFragment(home);
         fragmentAdapter.addFragment(new Challenge());
         fragmentAdapter.addFragment(new Rewards());
         fragmentAdapter.addFragment(resourcesFrag);
@@ -278,29 +310,25 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         RelativeLayout bikeView = dialog.findViewById(R.id.bikeView);
         RelativeLayout walkView = dialog.findViewById(R.id.walkView);
 
-        cancelIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                dialog.cancel();
-            }
+        cancelIcon.setOnClickListener(view -> dialog.cancel());
+
+        myCarView.setOnClickListener(view -> {
+            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+            startActivity(intent);
         });
 
-        myCarView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(BottomNavigation.this, AddCar.class);
-                startActivity(intent);
-            }
-        });
-
-        carPoolView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(BottomNavigation.this, AddCar.class);
-                startActivity(intent);
-            }
+        carPoolView.setOnClickListener(view -> {
+            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+            startActivity(intent);
         });
 
         dialog.show();
+    }
+
+    private void counter() {
+        apiCounter = apiCounter++;
+        if (apiCounter == totalApiCount){
+            home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
+        }
     }
 }

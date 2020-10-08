@@ -1,9 +1,17 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class AutoMobileAuditModel {
+import java.util.ArrayList;
+
+public class AutoMobileAuditModel implements Parcelable {
+
     public VincentricCarModel vincentricCarModel = new VincentricCarModel();
     public int id;
     public int fk_user_id;
@@ -20,6 +28,10 @@ public class AutoMobileAuditModel {
     public String yearofownership;
     public String status;
 
+    public AutoMobileAuditModel(){
+
+    }
+
     public AutoMobileAuditModel(int id, int fk_user_id, int user_car_vincentric_trimid, int gasoline_car_vincentric_trimid, int ev_car_vincentric_trimid, String kilometer_travel_per_year, String province, double current_car_ghg_emission, double current_car_cost, int selected_car_id, double selected_car_ghg_emission, double selected_car_cost, String yearofownership, String status) {
         this.id = id;
         this.fk_user_id = fk_user_id;
@@ -35,6 +47,28 @@ public class AutoMobileAuditModel {
         this.selected_car_cost = selected_car_cost;
         this.yearofownership = yearofownership;
         this.status = status;
+    }
+
+    public static ArrayList<AutoMobileAuditModel> autoMobileAuditModels(JsonElement jsonElement) {
+        ArrayList<AutoMobileAuditModel> airConditionAuditModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            JsonArray jsonArray = jsonElement.getAsJsonArray();
+            for (int i = 0; i < jsonArray.size(); i++) {
+                AutoMobileAuditModel airConditionAuditModel = new AutoMobileAuditModel();
+                airConditionAuditModel.decodeJson(jsonArray.get(i).getAsJsonObject());
+                airConditionAuditModels.add(airConditionAuditModel);
+            }
+        }
+        return airConditionAuditModels;
+    }
+
+    public static AutoMobileAuditModel autoMobileAuditModel(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            AutoMobileAuditModel airConditionAuditModel = new AutoMobileAuditModel();
+            airConditionAuditModel.decodeJson(jsonElement.getAsJsonObject());
+            return airConditionAuditModel;
+        }
+        return null;
     }
 
     public void decodeJson(JsonObject jsonObject) {
@@ -68,4 +102,58 @@ public class AutoMobileAuditModel {
 
         }
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeParcelable(this.vincentricCarModel, flags);
+        dest.writeInt(this.id);
+        dest.writeInt(this.fk_user_id);
+        dest.writeInt(this.user_car_vincentric_trimid);
+        dest.writeInt(this.gasoline_car_vincentric_trimid);
+        dest.writeInt(this.ev_car_vincentric_trimid);
+        dest.writeString(this.kilometer_travel_per_year);
+        dest.writeString(this.province);
+        dest.writeDouble(this.current_car_ghg_emission);
+        dest.writeDouble(this.current_car_cost);
+        dest.writeInt(this.selected_car_id);
+        dest.writeDouble(this.selected_car_ghg_emission);
+        dest.writeDouble(this.selected_car_cost);
+        dest.writeString(this.yearofownership);
+        dest.writeString(this.status);
+    }
+
+    protected AutoMobileAuditModel(Parcel in) {
+        this.vincentricCarModel = in.readParcelable(VincentricCarModel.class.getClassLoader());
+        this.id = in.readInt();
+        this.fk_user_id = in.readInt();
+        this.user_car_vincentric_trimid = in.readInt();
+        this.gasoline_car_vincentric_trimid = in.readInt();
+        this.ev_car_vincentric_trimid = in.readInt();
+        this.kilometer_travel_per_year = in.readString();
+        this.province = in.readString();
+        this.current_car_ghg_emission = in.readDouble();
+        this.current_car_cost = in.readDouble();
+        this.selected_car_id = in.readInt();
+        this.selected_car_ghg_emission = in.readDouble();
+        this.selected_car_cost = in.readDouble();
+        this.yearofownership = in.readString();
+        this.status = in.readString();
+    }
+
+    public static final Creator<AutoMobileAuditModel> CREATOR = new Creator<AutoMobileAuditModel>() {
+        @Override
+        public AutoMobileAuditModel createFromParcel(Parcel source) {
+            return new AutoMobileAuditModel(source);
+        }
+
+        @Override
+        public AutoMobileAuditModel[] newArray(int size) {
+            return new AutoMobileAuditModel[size];
+        }
+    };
 }
