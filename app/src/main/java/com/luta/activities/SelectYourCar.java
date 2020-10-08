@@ -18,6 +18,7 @@ import com.luta.models.VincentricCarModel;
 import java.util.ArrayList;
 
 import static com.luta.utils.Commons.carMake;
+import static com.luta.utils.Commons.carModel;
 import static com.luta.utils.Commons.carYear;
 
 public class SelectYourCar extends BaseActivity implements ResponseInterface {
@@ -43,7 +44,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         setIds();
 
-        getVincentricEvPhevCarYear(this, carYear);
+        getVincentricUsedCarYear(this, carYear);
     }
 
     private void setIds() {
@@ -93,6 +94,17 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 make.add(vincentricCarModels.get(i).car_make);
             }
             setSpinner(2);
+        } else if (apiTag.equalsIgnoreCase(carModel)) {
+            vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
+
+            models = new ArrayList<>();
+
+            for (int ii = 0; ii < vincentricCarModels.size(); ii++) {
+                    models.add(vincentricCarModels.get(ii).car_model + " " +
+                            vincentricCarModels.get(ii).body_style_name + " " +
+                            vincentricCarModels.get(ii).series);
+            }
+            setSpinner(3);
         }
     }
 
@@ -113,7 +125,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                         return;
                     }
                     carYearText.setText(years.get(i) + "");
-                    getVincentricNewCarMake(SelectYourCar.this, years.get(i), carMake);
+                    getVincentricUsedCarMake(SelectYourCar.this, years.get(i), carMake);
                 }
 
                 @Override
@@ -124,6 +136,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         } else if (which == 2) {
             carModelText.setText("");
             carMakeText.setText("");
+
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, make);
             carMakeSpinner.setAdapter(spinnerAdapter);
 
@@ -137,13 +150,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
                     carMakeText.setText(make.get(i));
 
-                    models = new ArrayList<>();
-
-                    for (int ii = 0; ii < vincentricCarModels.size(); ii++) {
-                        models.add(vincentricCarModels.get(ii).car_model);
-                    }
-
-                    setSpinner(3);
+                    getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                            make.get(i), carModel);
                 }
 
                 @Override

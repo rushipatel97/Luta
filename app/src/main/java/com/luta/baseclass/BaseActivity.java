@@ -222,7 +222,7 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getVincentricUsedCarModel(Context context, int carYear, int carMake, String tag) {
+    public void getVincentricUsedCarModel(Context context, String carYear, String carMake, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.getserviceCall("vincentricusedcarmodel/" + carYear + "/" + carMake, authToken);

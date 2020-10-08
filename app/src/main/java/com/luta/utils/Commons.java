@@ -47,6 +47,7 @@ public class Commons {
     public static final String automobilePutApi = "automobilePutApi";
     public static final String carYear = "carYear";
     public static final String carMake = "carMake";
+    public static final String carModel = "carModel";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

@@ -326,7 +326,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     }
 
     private void counter() {
-        apiCounter = apiCounter++;
+        apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount){
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
         }
