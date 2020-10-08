@@ -101,8 +101,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
             for (int ii = 0; ii < vincentricCarModels.size(); ii++) {
                     models.add(vincentricCarModels.get(ii).car_model + " " +
-                            vincentricCarModels.get(ii).body_style_name + " " +
-                            vincentricCarModels.get(ii).series);
+                            vincentricCarModels.get(ii).body_style_name + " " + vincentricCarModels.get(ii).series);
             }
             setSpinner(3);
         }

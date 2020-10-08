@@ -40,8 +40,8 @@ public class Commons {
     public static final String furancePostApi = "furancePostApi";
     public static final String airPostApi = "airPostApi";
     public static final String furanceGetApi = "airPostApi";
-    public static final String airGetApi = "airPostApi";
-    public static final String automobileGetApi = "airPostApi";
+    public static final String airGetApi = "airGetApi";
+    public static final String automobileGetApi = "automobileGetApi";
     public static final String furancePutApi = "furancePutApi";
     public static final String airconditionPutApi = "airconditionPutApi";
     public static final String automobilePutApi = "automobilePutApi";
