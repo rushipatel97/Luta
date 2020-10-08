@@ -23,6 +23,7 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
+import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.stateApi;
 
 public class FurnaceAddress extends BaseActivity implements ResponseInterface {
@@ -73,18 +74,27 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         backIcon.setOnClickListener(view -> finish());
 
         nextButton.setOnClickListener(view -> {
-            if (isAcAudit){
-                Intent intent = new Intent(FurnaceAddress.this, CentralAcAudit.class);
-                intent = getIntent(intent);
-                intent.putExtra("stateName", provinceEditText.getText().toString().trim());
-                intent.putExtra("cityName", cityEditText.getText().toString().trim());
-                startActivity(intent);
-            }else{
-                Intent intent = new Intent(FurnaceAddress.this, FurnaceAgeEarn.class);
-                intent = getIntent(intent);
-                intent.putExtra("stateName", provinceEditText.getText().toString().trim());
-                intent.putExtra("cityName", cityEditText.getText().toString().trim());
-                startActivity(intent);
+            String provinceString = provinceEditText.getText().toString().trim();
+            String cityString = cityEditText.getText().toString().trim();
+
+            if (provinceString.equalsIgnoreCase("Enter your Province")) {
+                showSnackbar(FurnaceAddress.this, "Please Select Province", false);
+            } else if (cityString.equalsIgnoreCase("Select Your City")) {
+                showSnackbar(FurnaceAddress.this, "Please Select City", false);
+            } else {
+                if (isAcAudit) {
+                    Intent intent = new Intent(FurnaceAddress.this, CentralAcAudit.class);
+                    intent = getIntent(intent);
+                    intent.putExtra("stateName", provinceEditText.getText().toString().trim());
+                    intent.putExtra("cityName", cityEditText.getText().toString().trim());
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(FurnaceAddress.this, FurnaceAgeEarn.class);
+                    intent = getIntent(intent);
+                    intent.putExtra("stateName", provinceEditText.getText().toString().trim());
+                    intent.putExtra("cityName", cityEditText.getText().toString().trim());
+                    startActivity(intent);
+                }
             }
 
         });
@@ -92,6 +102,16 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         cityEditText.setOnClickListener(view -> citySpinner.performClick());
+
+        if (isAcAudit) {
+            if (airConditionAuditModel != null) {
+                provinceEditText.setText(airConditionAuditModel.state_name);
+            }
+        } else {
+            if (furnaceAuditModel != null) {
+                provinceEditText.setText(furnaceAuditModel.state_name);
+            }
+        }
     }
 
     @Override
@@ -103,6 +123,16 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             }
             cities = new ArrayList<>();
             setSpinners(0);
+
+            if (isAcAudit) {
+                if (airConditionAuditModel != null) {
+                    cityEditText.setText(airConditionAuditModel.city_name);
+                }
+            } else {
+                if (furnaceAuditModel != null) {
+                    cityEditText.setText(furnaceAuditModel.city_name);
+                }
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.cityApi)) {
             cities = new ArrayList<>();
             ArrayList<CitiesListModel> citiesListModels = CitiesListModel.citiesListModels(jsonElement);
@@ -116,7 +146,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     private void setSpinners(int whichSpinner) {
         cityEditText.setText("");
 
-        if (whichSpinner == 0){
+        if (whichSpinner == 0) {
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, country);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
             provinceSpinner.setAdapter(spinnerAdapter);
@@ -138,7 +168,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
 
                 }
             });
-        }else if (whichSpinner == 1){
+        } else if (whichSpinner == 1) {
             ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, cities);
             cityAdapter.setDropDownViewResource(R.layout.activity_spinner);
             citySpinner.setAdapter(cityAdapter);
@@ -161,7 +191,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         }
     }
 
-    private Intent getIntent(Intent intent){
+    private Intent getIntent(Intent intent) {
         intent.putExtra("isFuranceAdded", isFuranceAdded);
         intent.putExtra("isAirConditionAdded", isAirConditionAdded);
         intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);

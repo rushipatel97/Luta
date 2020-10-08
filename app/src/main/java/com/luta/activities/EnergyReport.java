@@ -18,6 +18,7 @@ import com.luta.R;
 public class EnergyReport extends AppCompatActivity {
 
     private String[] dropdownOptionStrings = {"Furnace", "Automobile", "Total"};
+    private boolean isGhgButtonSelected;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +32,9 @@ public class EnergyReport extends AppCompatActivity {
         TextView freeConsultasnButton = findViewById(R.id.freeConsultasnButton);
         TextView bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
         TextView disclaimerTextView = findViewById(R.id.disclaimerTextView);
+        TextView currentEstimatedAnnualEnergyCostValue = findViewById(R.id.currentEstimatedAnnualEnergyCostValue);
+        TextView optimalAnnualEnegyValue = findViewById(R.id.optimalAnnualEnegyValue);
+        TextView estimatedAnnualenergyCostReductionValue = findViewById(R.id.estimatedAnnualenergyCostReductionValue);
         //TextView dropDownOptionText = findViewById(R.id.dropDownOptionText);
         ImageView backIcon = findViewById(R.id.backIcon);
         SegmentedButton ghgButton = findViewById(R.id.ghgButton);
@@ -81,5 +85,23 @@ public class EnergyReport extends AppCompatActivity {
                 startActivity(intent);
             }
         });
+
+        ghgButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isGhgButtonSelected =true;
+            }
+        });
+
+        $$$Button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                isGhgButtonSelected =false;
+            }
+        });
+
+        if (isGhgButtonSelected){
+           //currentEstimatedAnnualEnergyCostValue.setText();
+        }
     }
 }
