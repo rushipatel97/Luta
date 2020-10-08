@@ -131,7 +131,7 @@ public class Home extends Fragment {
 
         if (furnaceAuditModel != null) {
             isFuranceAdded = true;
-            this.autoMobileAuditModel = autoMobileAuditModel;
+            this.furnaceAuditModel = furnaceAuditModel;
         }
 
         if (airConditionAuditModel != null) {
