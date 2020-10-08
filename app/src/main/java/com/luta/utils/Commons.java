@@ -56,6 +56,15 @@ public class Commons {
     public static final String carModel = "carModel";
     public static final String updateCar = "updateCar";
     public static final String addCar = "addCar";
+    public static final String gasolineGetYearApi = "gasolineGetYearApi";
+    public static final String gasolineGetMakeApi = "gasolineGetMakeApi";
+    public static final String gasolineGetModelApi = "gasolineGetModelApi";
+    public static final String pGetYearApi = "pGetYearApi";
+    public static final String pGetMakeApi = "pGetMakeApi";
+    public static final String pGetModelApi = "pGetModelApi";
+    public static final String eGetYearApi = "eGetYearApi";
+    public static final String eGetMakeApi = "eGetMakeApi";
+    public static final String eGetModelApi = "eGetModelApi";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

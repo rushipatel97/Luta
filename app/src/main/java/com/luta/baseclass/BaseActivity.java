@@ -129,7 +129,7 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getElectricalCarModel(Context context, int carYear, int carMake, String tag) {
+    public void getElectricalCarModel(Context context, String carYear, String carMake, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear + "/" + carMake, authToken);
@@ -152,7 +152,7 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getHybridCarModel(Context context, int carYear, int carMake, String tag) {
+    public void getHybridCarModel(Context context, String carYear, String carMake, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.getserviceCall("hybridcarmodel/" + carYear + "/" + carMake, authToken);
@@ -175,7 +175,7 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getGasolineCarModel(Context context, int carYear, int carMake, String tag) {
+    public void getGasolineCarModel(Context context, String carYear, String carMake, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.getserviceCall("gasolinecarmodel/" + carYear + "/" + carMake, authToken);
