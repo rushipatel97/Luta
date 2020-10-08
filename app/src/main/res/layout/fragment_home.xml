@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background">
@@ -40,6 +41,7 @@
                     android:layout_alignParentBottom="true"
                     android:layout_alignParentEnd="true"
                     android:padding="14dp"
+                    android:visibility="gone"
                     android:scaleType="fitCenter"
                     android:src="@drawable/edit_icon" />
 
@@ -51,18 +53,17 @@
                     android:layout_toEndOf="@id/furnaceImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="Start Your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/furnaceReportAuditText"
                     android:layout_width="wrap_content"
                     android:layout_height="50dp"
                     android:layout_below="@id/furnaceText"
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/furnaceImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Furnace Audit"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
 
@@ -96,6 +97,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentBottom="true"
                     android:padding="14dp"
+                    android:visibility="gone"
                     android:scaleType="fitCenter"
                     android:src="@drawable/edit_icon" />
 
@@ -108,18 +110,17 @@
                     android:layout_toEndOf="@id/centralAcImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="Start Your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/centralAcTextReportAuditText"
                     android:layout_width="wrap_content"
                     android:layout_height="50dp"
                     android:layout_below="@id/centralAcText"
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/centralAcImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Central AC Audit"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
 
@@ -154,6 +155,7 @@
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentBottom="true"
                     android:padding="14dp"
+                    android:visibility="gone"
                     android:scaleType="fitCenter"
                     android:src="@drawable/edit_icon" />
 
@@ -165,18 +167,17 @@
                     android:layout_toEndOf="@id/automobileImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="Start Your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
                 <TextView
+                    android:id="@+id/automobileAuditReportText"
                     android:layout_width="wrap_content"
                     android:layout_height="50dp"
                     android:layout_below="@id/automobileText"
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/automobileImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Automobile Audit"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
 
@@ -201,9 +202,9 @@
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
                     android:padding="14dp"
-                    android:tint="#767E7C"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/challenge" />
+                    android:src="@drawable/challenge"
+                    app:tint="#767E7C" />
 
 
                 <TextView

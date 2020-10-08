@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -30,6 +31,8 @@ public class Home extends Fragment {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    ImageView editFurnaceIcon,centralAcEditIcon,autoMobileEditIcon;
+    public TextView furnaceText, furnaceReportAuditText, centralAcText, centralAcTextReportAuditText, automobileText, automobileAuditReportText;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -47,9 +50,16 @@ public class Home extends Fragment {
         RelativeLayout dailyGHGView = view.findViewById(R.id.dailyGHGView);
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
 
-        ImageView editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
-        ImageView centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
-        ImageView autoMobileEditIcon = view.findViewById(R.id.autoMobileEditIcon);
+         editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
+         centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
+         autoMobileEditIcon = view.findViewById(R.id.autoMobileEditIcon);
+
+        furnaceText = view.findViewById(R.id.furnaceText);
+        furnaceReportAuditText = view.findViewById(R.id.furnaceReportAuditText);
+        centralAcText = view.findViewById(R.id.centralAcText);
+        centralAcTextReportAuditText = view.findViewById(R.id.centralAcTextReportAuditText);
+        automobileText = view.findViewById(R.id.automobileText);
+        automobileAuditReportText = view.findViewById(R.id.automobileAuditReportText);
 
         editFurnaceIcon.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), FurnaceAddress.class);
@@ -133,9 +143,60 @@ public class Home extends Fragment {
             isAutoMobileAdded = true;
             this.autoMobileAuditModel = autoMobileAuditModel;
         }
+
+        if (isFuranceAdded) {
+            furnaceText.setText("View Your");
+            furnaceReportAuditText.setText("Furnace Report");
+
+            if (editFurnaceIcon.getVisibility() != View.VISIBLE){
+                editFurnaceIcon.setVisibility(View.VISIBLE);
+            }
+
+        } else {
+            furnaceText.setText("Start Your");
+            furnaceReportAuditText.setText("Furnace Audit");
+
+            if (editFurnaceIcon.getVisibility() != View.GONE){
+                editFurnaceIcon.setVisibility(View.GONE);
+            }
+        }
+
+        if (isAirConditionAdded) {
+            centralAcText.setText("View Your");
+            centralAcTextReportAuditText.setText("Central AC Report");
+
+            if (centralAcEditIcon.getVisibility() != View.VISIBLE){
+                centralAcEditIcon.setVisibility(View.VISIBLE);
+            }
+
+        } else {
+            centralAcText.setText("Start Your");
+            centralAcTextReportAuditText.setText("Central AC Audit");
+
+            if (centralAcEditIcon.getVisibility() != View.GONE){
+                centralAcEditIcon.setVisibility(View.GONE);
+            }
+        }
+
+        if (isAutoMobileAdded) {
+            automobileText.setText("View Your");
+            automobileAuditReportText.setText("Automobile Report");
+
+            if (autoMobileEditIcon.getVisibility() != View.VISIBLE){
+                autoMobileEditIcon.setVisibility(View.VISIBLE);
+            }
+
+        } else {
+            automobileText.setText("Start Your");
+            automobileAuditReportText.setText("Automobile Audit");
+
+            if (autoMobileEditIcon.getVisibility() != View.GONE){
+                autoMobileEditIcon.setVisibility(View.GONE);
+            }
+        }
     }
 
-    private Intent setIntent(){
+    private Intent setIntent() {
         Intent intent = new Intent(getActivity(), EnergyReport.class);
         intent.putExtra("isFuranceAdded", isFuranceAdded);
         intent.putExtra("isAirConditionAdded", isAirConditionAdded);
@@ -146,7 +207,7 @@ public class Home extends Fragment {
         return intent;
     }
 
-    private Intent getIntent(Intent intent){
+    private Intent getIntent(Intent intent) {
         intent.putExtra("isFuranceAdded", isFuranceAdded);
         intent.putExtra("isAirConditionAdded", isAirConditionAdded);
         intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
