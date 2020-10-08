@@ -42,9 +42,23 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         postalCodeEditText.setText(postalCode);
 
         updateButton.setOnClickListener(view -> {
+            String userNameString = userNameEditText.getText().toString().trim();
+            String postalCodeString = postalCodeEditText.getText().toString().trim();
+
+            if (userNameString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(UpdateProfile.this, "Please Enter User Name", false);
+                return;
+            }
+            if (postalCodeString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(UpdateProfile.this, "Please Enter Postal Code", false);
+                return;
+            }
+
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            getUserDetailsById(this, userId, UsergetApi);
+            getUserDetailsById(UpdateProfile.this, userId, UsergetApi);
         });
+
+        backIcon.setOnClickListener(view -> finish());
     }
 
     @Override

@@ -21,6 +21,7 @@ import java.util.Arrays;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
+import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.signupApi;
 
 public class SignUpScreen extends BaseActivity implements ResponseInterface {
@@ -82,27 +83,27 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
-                showMessage("Please enter username");
+                showSnackbar(SignUpScreen.this,"Please enter username",false);
                 return;
             }
 
             if (emailStr.equalsIgnoreCase("")) {
-                showMessage("Please enter email address");
+                showSnackbar(SignUpScreen.this,"Please enter email address",false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showMessage("Please enter valid email address");
+                showSnackbar(SignUpScreen.this,"Please enter valid email address",false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showMessage("Please enter password");
+                showSnackbar(SignUpScreen.this,"Please enter password",false);
                 return;
             }
 
             if (postalStr.equalsIgnoreCase("")) {
-                showMessage("Please enter postal code");
+                showSnackbar(SignUpScreen.this,"Please enter postal code",false);
                 return;
             }
 
