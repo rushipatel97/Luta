@@ -25,6 +25,7 @@ import com.luta.models.InHomeConsultationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
+import com.luta.models.UserCarModel;
 import com.luta.models.UserModel;
 import com.luta.models.VincentricGasEvCostModel;
 import com.luta.utils.Commons;
@@ -190,7 +191,7 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void addUserCar(Context context, CarModel carModel, String tag) {
+    public void addUserCar(Context context, UserCarModel carModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -199,10 +200,10 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void updateUserCar(Context context, int userCarId, String tag) {
+    public void updateUserCar(Context context, int userCarId, UserCarModel userCarModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("usercar/" + userCarId, authToken);
+        Call<JsonElement> call = apiService.putserviceCall("usercar/" + userCarId, authToken, userCarModel);
         servicecall(context, call, tag);
     }
 

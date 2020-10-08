@@ -54,11 +54,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     private Resources resourcesFrag;
     private Home home;
     private Rewards rewards;
+    private More more;
     private int apiCounter;
     private int totalApiCount = 5;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    public UserModel userModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -258,11 +260,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(UsergetApi)){
-            UserModel userModel = UserModel.getUserModel(jsonElement);
+            userModel = UserModel.getUserModel(jsonElement);
 
             if (userModel != null){
                 LutaPreferences.getInstance().getEditor().putInt(Commons.coins, userModel.rewards_points).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
             }
             counter();
         }
@@ -300,13 +304,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         resourcesFrag = new Resources();
         home = new Home();
         rewards = new Rewards();
+        more = new More();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
         fragmentAdapter.addFragment(new Challenge());
         fragmentAdapter.addFragment(rewards);
         fragmentAdapter.addFragment(resourcesFrag);
-        fragmentAdapter.addFragment(new More());
+        fragmentAdapter.addFragment(more);
         viewPager.setAdapter(fragmentAdapter);
         viewPager.setOffscreenPageLimit(5);
     }
@@ -347,6 +352,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         if (apiCounter == totalApiCount){
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
             rewards.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
+            more.setView(userModel);
         }
     }
 }

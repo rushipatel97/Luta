@@ -98,7 +98,7 @@
             app:drawable="@drawable/selected_button"
             app:drawableGravity="top"
             app:selectedTextColor="@color/white"
-            app:text="Hybrid"
+            app:text="PHEV"
             app:textColor="@color/black"
             app:textSize="11dp" />
 

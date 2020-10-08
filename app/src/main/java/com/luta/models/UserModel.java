@@ -1,10 +1,13 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class UserModel {
+public class UserModel implements Parcelable {
 
     public int id;
     public String full_name;
@@ -77,4 +80,60 @@ public class UserModel {
             carModel = UserCarModel.userCarModel(carInfo);
         }
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeString(this.full_name);
+        dest.writeString(this.username);
+        dest.writeString(this.email_address);
+        dest.writeString(this.password);
+        dest.writeString(this.profile_image);
+        dest.writeString(this.city);
+        dest.writeString(this.province);
+        dest.writeString(this.postalcode);
+        dest.writeInt(this.rewards_points);
+        dest.writeString(this.air_mile_collector_number);
+        dest.writeInt(this.daily_avarage_ghg);
+        dest.writeInt(this.number_of_engagement_count);
+        dest.writeInt(this.avg_ghg_emission_per_kilometer);
+        dest.writeInt(this.total_kilometers);
+        dest.writeParcelable(this.carModel, flags);
+    }
+
+    protected UserModel(Parcel in) {
+        this.id = in.readInt();
+        this.full_name = in.readString();
+        this.username = in.readString();
+        this.email_address = in.readString();
+        this.password = in.readString();
+        this.profile_image = in.readString();
+        this.city = in.readString();
+        this.province = in.readString();
+        this.postalcode = in.readString();
+        this.rewards_points = in.readInt();
+        this.air_mile_collector_number = in.readString();
+        this.daily_avarage_ghg = in.readInt();
+        this.number_of_engagement_count = in.readInt();
+        this.avg_ghg_emission_per_kilometer = in.readInt();
+        this.total_kilometers = in.readInt();
+        this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
+    }
+
+    public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {
+        @Override
+        public UserModel createFromParcel(Parcel source) {
+            return new UserModel(source);
+        }
+
+        @Override
+        public UserModel[] newArray(int size) {
+            return new UserModel[size];
+        }
+    };
 }

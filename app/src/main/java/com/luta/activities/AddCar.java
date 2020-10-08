@@ -9,13 +9,21 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
+import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
 import com.luta.models.CarModel;
+import com.luta.models.UserCarModel;
 import com.luta.utils.Commons;
 
-public class AddCar extends BaseActivity {
-    String[] country = { "India", "USA", "China", "Japan", "Other"};
+import static com.luta.utils.Commons.addCar;
+
+public class AddCar extends BaseActivity implements ResponseInterface {
+    String[] country = {"India", "USA", "China", "Japan", "Other"};
+    private int vehicleType;
+    private UserCarModel userCarModel;
+    private boolean updateCar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,51 +43,59 @@ public class AddCar extends BaseActivity {
         Spinner carMakeSpinner = findViewById(R.id.carMakeSpinner);
         Spinner carModelSpinner = findViewById(R.id.carModelSpinner);
 
+        gasolineText.setOnClickListener(view -> {
+            vehicleType = 2;
+        });
+
+        electricText.setOnClickListener(view -> vehicleType = 0);
+        hybridText.setOnClickListener(view -> vehicleType = 1);
+
         backButton.setOnClickListener(view -> finish());
 
-        boolean updateCar = getIntent().getBooleanExtra("updateCar",true);
+        updateCar = getIntent().getBooleanExtra("updateCar", true);
 
-        if (updateCar){
+        if (updateCar) {
             titleText.setText("Update Car");
-        }else {
+
+            userCarModel = getIntent().getParcelableExtra("carModel");
+        } else {
             titleText.setText("Add Car");
         }
 
         nextButton.setOnClickListener(view -> {
-            if (carYearText.getText().equals("")){
-                Commons.showSnackbar(AddCar.this,"Please Enter Car Year",false);
-            }else if (carMakeText.getText().equals("")){
-                Commons.showSnackbar(AddCar.this,"Please Enter Car Make",false);
-            }else if (carModelText.getText().equals("")){
-                Commons.showSnackbar(AddCar.this,"Please Enter Car Model",false);
-            }else {
+            if (carYearText.getText().toString().equalsIgnoreCase("")) {
+                Commons.showSnackbar(AddCar.this, "Please Enter Car Year", false);
+            } else if (carMakeText.getText().toString().equalsIgnoreCase("")) {
+                Commons.showSnackbar(AddCar.this, "Please Enter Car Make", false);
+            } else if (carModelText.getText().toString().equalsIgnoreCase("")) {
+                Commons.showSnackbar(AddCar.this, "Please Enter Car Model", false);
+            } else {
                 CarModel carModel = new CarModel();
-                addUserCar(AddCar.this, carModel,"addCar");
+                carModel.car_make = carMakeText.getText().toString().trim();
+                carModel.car_model = carModelText.getText().toString().trim();
+                carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
+                carModel.vehicle_class = "";
+
+                UserCarModel userCarModel = new UserCarModel();
+                userCarModel.carModel = carModel;
+                userCarModel.car_type = String.valueOf(vehicleType);
+                if (updateCar) {
+                    userCarModel.fk_car_id = this.userCarModel.fk_car_id;
+                    updateUserCar(this, userCarModel.fk_car_id, userCarModel, Commons.updateCar);
+                } else {
+                    userCarModel.fk_car_id = 0;
+                    addUserCar(this, userCarModel, addCar);
+                }
             }
         });
 
-        carYearText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carYearSpinner.performClick();
-            }
-        });
+        carYearText.setOnClickListener(view -> carYearSpinner.performClick());
 
-        carMakeText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carMakeSpinner.performClick();
-            }
-        });
+        carMakeText.setOnClickListener(view -> carMakeSpinner.performClick());
 
-        carModelText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                carYearSpinner.performClick();
-            }
-        });
+        carModelText.setOnClickListener(view -> carYearSpinner.performClick());
 
-        ArrayAdapter spinnerAdapter = new ArrayAdapter(this,R.layout.activity_spinner,country);
+        ArrayAdapter spinnerAdapter = new ArrayAdapter(this, R.layout.activity_spinner, country);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         carMakeSpinner.setAdapter(spinnerAdapter);
         carYearSpinner.setAdapter(spinnerAdapter);
@@ -121,5 +137,16 @@ public class AddCar extends BaseActivity {
 
             }
         });
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(addCar)) {
+            Commons.showSnackbar(this, "Car Added", true);
+            finish();
+        } else if (apiTag.equalsIgnoreCase(Commons.updateCar)) {
+            Commons.showSnackbar(this, "Car Update", true);
+            finish();
+        }
     }
 }

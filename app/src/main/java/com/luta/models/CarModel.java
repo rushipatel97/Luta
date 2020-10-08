@@ -1,5 +1,8 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -7,7 +10,7 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
-public class CarModel {
+public class CarModel implements Parcelable {
     public int id;
     public String car_make;
     public String car_model;
@@ -61,4 +64,42 @@ public class CarModel {
         motor_size = Commons.getJsonInt(jsonObject, "motor_size");
         co2_emission = Commons.getJsonInt(jsonObject, "co2_emission");
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeString(this.car_make);
+        dest.writeString(this.car_model);
+        dest.writeInt(this.car_year);
+        dest.writeString(this.vehicle_class);
+        dest.writeInt(this.motor_size);
+        dest.writeInt(this.co2_emission);
+    }
+
+    protected CarModel(Parcel in) {
+        this.id = in.readInt();
+        this.car_make = in.readString();
+        this.car_model = in.readString();
+        this.car_year = in.readInt();
+        this.vehicle_class = in.readString();
+        this.motor_size = in.readInt();
+        this.co2_emission = in.readInt();
+    }
+
+    public static final Creator<CarModel> CREATOR = new Creator<CarModel>() {
+        @Override
+        public CarModel createFromParcel(Parcel source) {
+            return new CarModel(source);
+        }
+
+        @Override
+        public CarModel[] newArray(int size) {
+            return new CarModel[size];
+        }
+    };
 }

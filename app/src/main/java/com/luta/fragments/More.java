@@ -20,11 +20,16 @@ import com.luta.activities.AddCar;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
 import com.luta.activities.WelcomeScreen;
+import com.luta.models.UserModel;
+import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 public class More extends Fragment {
 
     private View view;
+    private TextView userNameTextView;
+    private TextView addCarText;
+    private UserModel userModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -36,12 +41,13 @@ public class More extends Fragment {
 
     private void setIds() {
         TextView updateProfileText = view.findViewById(R.id.updateProfileText);
-        TextView addCarText = view.findViewById(R.id.addCarText);
+        addCarText = view.findViewById(R.id.addCarText);
         TextView privacyPolicyText = view.findViewById(R.id.privacyPolicyText);
         TextView termsAndCondiText = view.findViewById(R.id.termsAndCondiText);
         TextView faqsText = view.findViewById(R.id.faqsText);
         TextView contactUsText = view.findViewById(R.id.contactUsText);
         TextView logoutText = view.findViewById(R.id.logoutText);
+        userNameTextView = view.findViewById(R.id.userNameTextView);
 
         updateProfileText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), UpdateProfile.class);
@@ -50,7 +56,11 @@ public class More extends Fragment {
 
         addCarText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), AddCar.class);
-            intent.putExtra("updateCar", false);
+
+            if (userModel.carModel != null){
+                intent.putExtra("updateCar", true);
+                intent.putExtra("carModel", userModel.carModel);
+            }
             startActivity(intent);
         });
 
@@ -114,5 +124,25 @@ public class More extends Fragment {
                 });
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    @Override
+    public void setMenuVisibility(boolean menuVisible) {
+        super.setMenuVisibility(menuVisible);
+
+        if (menuVisible && isVisible()) {
+            String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
+            if (userNameTextView != null) {
+                userNameTextView.setText(userName);
+            }
+        }
+    }
+
+    public void setView(UserModel userModel){
+        this.userModel = userModel;
+
+        if (userModel.carModel != null){
+            addCarText.setText("Update My Car");
+        }
     }
 }

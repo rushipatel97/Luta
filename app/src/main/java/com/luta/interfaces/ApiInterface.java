@@ -10,6 +10,7 @@ import com.luta.models.InHomeConsultationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
+import com.luta.models.UserCarModel;
 import com.luta.models.UserModel;
 import com.luta.models.VincentricGasEvCostModel;
 
@@ -49,6 +50,9 @@ public interface ApiInterface {
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken);
 
     @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body UserCarModel userCarModel);
+
+    @PUT
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body FurnaceAuditModel furnaceAuditModel);
 
     @PUT
@@ -61,7 +65,7 @@ public interface ApiInterface {
     Call<JsonElement> postAutoMobileAuditAudit(@Url String url, @Body AutoMobileAuditModel autoMobileAuditModel, @Header("Accesstoken") String authToken);
 
     @POST
-    Call<JsonElement> postUserCar(@Url String url, @Body CarModel carModel, @Header("Accesstoken") String authToken);
+    Call<JsonElement> postUserCar(@Url String url, @Body UserCarModel carModel, @Header("Accesstoken") String authToken);
 
     @POST
     Call<JsonElement> postNrCanAutomobileAudit(@Url String url, @Body NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, @Header("Accesstoken") String authToken);

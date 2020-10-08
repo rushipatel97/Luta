@@ -1,16 +1,25 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.UserModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
-public class UpdateProfile extends AppCompatActivity {
+import static com.luta.utils.Commons.UserPutApi;
+import static com.luta.utils.Commons.UsergetApi;
+
+public class UpdateProfile extends BaseActivity implements ResponseInterface {
+
+    private EditText userNameEditText;
+    private EditText postalCodeEditText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -19,17 +28,38 @@ public class UpdateProfile extends AppCompatActivity {
         setIds();
     }
 
-    private void setIds(){
+    private void setIds() {
         ImageView backIcon = findViewById(R.id.backIcon);
-        EditText userNameEditText = findViewById(R.id.userNameEditText);
-        EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        userNameEditText = findViewById(R.id.userNameEditText);
+        postalCodeEditText = findViewById(R.id.postalCodeEditText);
         TextView updateButton = findViewById(R.id.updateButton);
+        backIcon.setOnClickListener(view -> finish());
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
+        String postalCode = LutaPreferences.getInstance().getPref().getString(Commons.postalCode, "");
+        String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
+
+        userNameEditText.setText(userName);
+        postalCodeEditText.setText(postalCode);
+
+        updateButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(this, userId, UsergetApi);
         });
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(UsergetApi)) {
+            UserModel userModel = UserModel.getUserModel(jsonElement);
+
+            if (userModel != null) {
+                userModel.postalcode = postalCodeEditText.getText().toString().trim();
+                userModel.username = userNameEditText.getText().toString().trim();
+                updateUser(this, userModel, UserPutApi);
+            }
+        } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
+            showMessage("Updated");
+            finish();
+        }
     }
 }

@@ -20,7 +20,7 @@ public class Commons {
     // 0=>1-5 years old, 1=>6-10, 2=>11-15, 3=>15+
     // 0=>low, 1=>medium, 2=>high
     // 0=>non, 1=>submitted, 2=>approved,3=>declined
-
+    // 0=>electric, 1=>hybrid, 2=>gasoline
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
@@ -28,6 +28,7 @@ public class Commons {
     public static final String air_mile_collector_number = "air_mile_collector_number";
     public static final String coins = "coins";
     public static final String userName = "userName";
+    public static final String postalCode = "postalCode";
 
 
     /*Api Calls*/
@@ -46,12 +47,15 @@ public class Commons {
     public static final String airGetApi = "airGetApi";
     public static final String automobileGetApi = "automobileGetApi";
     public static final String UsergetApi = "UsergetApi";
+    public static final String UserPutApi = "UserPutApi";
     public static final String furancePutApi = "furancePutApi";
     public static final String airconditionPutApi = "airconditionPutApi";
     public static final String automobilePutApi = "automobilePutApi";
     public static final String carYear = "carYear";
     public static final String carMake = "carMake";
     public static final String carModel = "carModel";
+    public static final String updateCar = "updateCar";
+    public static final String addCar = "addCar";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
