@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
+import com.luta.utils.Commons;
 
 public class BookTestDrive extends AppCompatActivity {
     private ImageView morningButton, afternoonButton, eveningButton, anytimeButton;
@@ -40,6 +41,48 @@ public class BookTestDrive extends AppCompatActivity {
         submitButton.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
+                String nameString = nameEditText.getText().toString().trim();
+                String emailString = emailEditText.getText().toString().trim();
+                String phNumString = phNumEditText.getText().toString().trim();
+                String cityString = cityEditText.getText().toString().trim();
+                String provinceString = provinceEditText.getText().toString().trim();
+                String postalCodeString = postalCodeEditText.getText().toString().trim();
+                String carModelString = carModelEditText.getText().toString().trim();
+                String carMakeString = carMakeEditText.getText().toString().trim();
+
+                if (nameString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Name", false);
+                    return;
+                }
+                if (emailString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Email Address", false);
+                    return;
+                }
+                if (phNumString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Phone Number", false);
+                    return;
+                }
+                if (cityString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter City", false);
+                    return;
+                }
+                if (provinceString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Province", false);
+                    return;
+                }
+                if (postalCodeString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Postal Code", false);
+                    return;
+                }
+                if (carMakeString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Make ", false);
+                    return;
+                }
+                if (carModelString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Model", false);
+                    return;
+                }
+
                 Intent intent = new Intent(BookTestDrive.this, ThankYouScreen.class);
                 startActivity(intent);
             }

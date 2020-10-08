@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -30,7 +31,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            android:tint="@color/white" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"

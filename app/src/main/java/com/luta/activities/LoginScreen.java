@@ -27,6 +27,7 @@ import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 import static com.luta.utils.Commons.forgetApi;
 import static com.luta.utils.Commons.loginApi;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class LoginScreen extends BaseActivity implements ResponseInterface {
 
@@ -77,17 +78,17 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             passwordStr = "111111";
 
             if (emailStr.equalsIgnoreCase("")) {
-                showMessage("Please enter email address");
+                showSnackbar(LoginScreen.this,"Please enter email address",false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showMessage("Please enter valid email address");
+                showSnackbar(LoginScreen.this,"Please enter valid email address",false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showMessage("Please enter password");
+                showSnackbar(LoginScreen.this,"Please enter password",false);
                 return;
             }
 
@@ -114,12 +115,12 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             String emailEditTextStr = emailEditText.getText().toString().trim();
 
             if (emailEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter email address");
+                showSnackbar(LoginScreen.this,"Please enter email address",false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailEditTextStr).matches()) {
-                showMessage("Please enter valid email address");
+                showSnackbar(LoginScreen.this,"Please enter valid email address",false);
                 return;
             }
 
@@ -136,7 +137,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             parseLoginSignup(jsonElement, true);
         } else if (apiTag.equalsIgnoreCase(forgetApi)) {
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
-            showMessage(msg);
+            Commons.showSnackbar(LoginScreen.this,msg,true);
         }
     }
 }

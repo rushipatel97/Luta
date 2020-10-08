@@ -1,16 +1,18 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
+import com.luta.utils.Commons;
 
 public class BookFreeHomeConsultation extends AppCompatActivity {
-    private ImageView morningButton, afternoonButton, eveningButton, anytimeButton,phoneButton, emailButton;
+    private ImageView morningButton, afternoonButton, eveningButton, anytimeButton, phoneButton, emailButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -26,6 +28,7 @@ public class BookFreeHomeConsultation extends AppCompatActivity {
         anytimeButton = findViewById(R.id.anytimeButton);
         phoneButton = findViewById(R.id.phoneButton);
         emailButton = findViewById(R.id.emailButton);
+        TextView submitButton = findViewById(R.id.submitButton);
         EditText nameEdtText = findViewById(R.id.nameEdtText);
         EditText addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
         EditText addressLineTwoEditText = findViewById(R.id.addressLineTwoEditText);
@@ -34,6 +37,53 @@ public class BookFreeHomeConsultation extends AppCompatActivity {
         EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
+
+        submitButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                String nameString = nameEdtText.getText().toString().trim();
+                String addressLineOneString = addressLineOneEditText.getText().toString().trim();
+                String addressLineTwoString = addressLineTwoEditText.getText().toString().trim();
+                String cityString = cityEditText.getText().toString().trim();
+                String provinceString = provinceEditText.getText().toString().trim();
+                String postalCodeString = postalCodeEditText.getText().toString().trim();
+                String phoneNumString = phoneNumEditText.getText().toString().trim();
+                String emailString = emailEditText.getText().toString().trim();
+
+                if (nameString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Name", false);
+                    return;
+                }
+                if (addressLineOneString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Address", false);
+                    return;
+                }
+                if (addressLineTwoString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Address", false);
+                    return;
+                }
+                if (cityString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter City", false);
+                    return;
+                }
+                if (provinceString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Province", false);
+                    return;
+                }
+                if (postalCodeString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Postal Code", false);
+                    return;
+                }
+                if (phoneNumString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Phone Number", false);
+                    return;
+                }
+                if (emailString.equalsIgnoreCase("")) {
+                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Email", false);
+                    return;
+                }
+            }
+        });
 
         morningButton.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -96,7 +146,7 @@ public class BookFreeHomeConsultation extends AppCompatActivity {
 
     }
 
-    private void setPhoneEmailButton(int j){
+    private void setPhoneEmailButton(int j) {
         phoneButton.setImageResource(R.drawable.unselected_radio_button);
         emailButton.setImageResource(R.drawable.unselected_radio_button);
 
