@@ -44,6 +44,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private TextView carYearText, carMakeText, carModelText;
     private NDSpinner carYearSpinner, carMakeSpinner, carModelSpinner;
     private boolean isAdapterSet;
+    private CarModel carModel;
+    private ArrayList<CarModel> carModels = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -114,18 +116,18 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 carModel.car_make = carMakeText.getText().toString().trim();
                 carModel.car_model = carModelText.getText().toString().trim();
                 carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
-                carModel.vehicle_class = "";
+                carModel.vehicle_class = this.carModel.vehicle_class;
+                carModel.motor_size = this.carModel.motor_size;
+                carModel.co2_emission = this.carModel.co2_emission;
 
                 UserCarModel userCarModel = new UserCarModel();
                 userCarModel.carInfo = carModel;
                 userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                 userCarModel.car_type = String.valueOf(vehicleType);
+                userCarModel.fk_car_id = this.carModel.id;
                 if (updateCar) {
-                    userCarModel.id = this.userCarModel.id;
-                    userCarModel.fk_car_id = this.userCarModel.fk_car_id;
                     updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
                 } else {
-                    userCarModel.fk_car_id = 0;
                     addUserCar(this, userCarModel, addCar);
                 }
             }
@@ -164,7 +166,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             }
             setSpinner(1);
         } else if (apiTag.equalsIgnoreCase(pGetModelApi)) {
-            ArrayList<CarModel> carModels = CarModel.getCarModels(jsonElement);
+            carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
                 models.add(carModels.get(i).car_model);
@@ -196,7 +198,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             }
             setSpinner(2);
         } else if (apiTag.equalsIgnoreCase(eGetModelApi)) {
-            ArrayList<CarModel> carModels = CarModel.getCarModels(jsonElement);
+           carModels = CarModel.getCarModels(jsonElement);
 
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
@@ -221,7 +223,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             }
             setSpinner(2);
         } else if (apiTag.equalsIgnoreCase(gasolineGetModelApi)) {
-            ArrayList<CarModel> carModels = CarModel.getCarModels(jsonElement);
+            carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
                 models.add(carModels.get(i).car_model);
@@ -321,6 +323,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                         isAdapterSet = false;
                         return;
                     }
+
+                    carModel = carModels.get(i);
                     carModelText.setText(models.get(i));
                 }
 

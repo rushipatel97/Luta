@@ -38,9 +38,8 @@ public class CarModel implements Parcelable {
         if (jsonElement instanceof JsonArray) {
             JsonArray jsonArray = jsonElement.getAsJsonArray();
             for (int i = 0; i < jsonArray.size(); i++) {
-                JsonObject j = jsonArray.get(i).getAsJsonObject();
                 CarModel carModel = new CarModel();
-                carModel.decodeJson(j);
+                carModel.decodeJson(jsonArray.get(i).getAsJsonObject());
                 carModels.add(carModel);
             }
         }
