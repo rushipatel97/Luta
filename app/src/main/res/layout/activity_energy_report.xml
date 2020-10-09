@@ -223,7 +223,6 @@
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
                         android:text="27kg"
-
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
@@ -244,13 +243,13 @@
                         android:id="@+id/optimalAnnualEnegyValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_below="@+id/currentEstimatedAnnualEnergyCostProgress"
                         android:layout_alignParentEnd="true"
                         android:layout_marginTop="20dp"
                         android:layout_marginEnd="10dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
                         android:text="27kg"
-                        android:layout_below="@+id/currentEstimatedAnnualEnergyCostProgress"
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
@@ -271,43 +270,74 @@
                         android:id="@+id/estimatedAnnualenergyCostReductionValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_below="@id/optimalAnnualEnegyProgressBar"
                         android:layout_alignParentEnd="true"
                         android:layout_marginTop="20dp"
                         android:layout_marginEnd="10dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
                         android:text="27kg"
-                        android:layout_below="@id/optimalAnnualEnegyProgressBar"
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
-
-                    <ImageView
-                        android:id="@+id/treeImage"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_below="@id/estimatedAnnualenergyCostReduction"
-                        android:layout_alignParentStart="true"
-                        android:layout_alignParentBottom="true"
-                        android:contentDescription="@string/app_name"
-                        android:padding="8dp"
-                        android:src="@drawable/tree"
-                        app:tint="@color/appGreen" />
-
-                    <TextView
-                        android:id="@+id/equivalentTreePlantedText"
+                    <RelativeLayout
+                        android:id="@+id/treeValueTextView"
                         android:layout_width="wrap_content"
-                        android:layout_height="40dp"
+                        android:layout_height="wrap_content"
                         android:layout_below="@id/estimatedAnnualenergyCostReduction"
-                        android:layout_marginStart="5dp"
-                        android:layout_marginTop="10dp"
-                        android:layout_toEndOf="@id/treeImage"
+                        android:visibility="visible">
 
-                        android:fontFamily="@font/poppins_medium"
-                        android:gravity="center|start"
-                        android:text="Equivalent to 14 trees Planted"
-                        android:textColor="@color/black"
-                        android:textSize="13dp" />
+
+                        <ImageView
+                            android:id="@+id/treeImage"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_alignParentStart="true"
+                            android:layout_alignParentBottom="true"
+                            android:contentDescription="@string/app_name"
+                            android:padding="8dp"
+                            android:src="@drawable/tree"
+                            app:tint="@color/appGreen" />
+
+                        <TextView
+                            android:id="@+id/equivalentTreePlantedText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_toEndOf="@id/treeImage"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center|start"
+                            android:text="Equivalent to"
+                            android:textColor="@color/black"
+                            android:textSize="13dp" />
+
+                        <TextView
+                            android:id="@+id/numOfTrees"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_toEndOf="@id/equivalentTreePlantedText"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center|start"
+                            android:text="14"
+                            android:textColor="@color/appGreen"
+                            android:textSize="13dp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
+                            android:layout_marginStart="5dp"
+                            android:layout_marginTop="10dp"
+                            android:layout_toEndOf="@id/numOfTrees"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center|start"
+                            android:text="trees Planted"
+                            android:textColor="@color/black"
+                            android:textSize="13dp" />
+
+                    </RelativeLayout>
 
                 </RelativeLayout>
 
