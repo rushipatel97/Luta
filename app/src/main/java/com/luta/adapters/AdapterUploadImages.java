@@ -1,30 +1,38 @@
 package com.luta.adapters;
 
 import android.content.Context;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.luta.R;
+
+import java.util.ArrayList;
 
 public class AdapterUploadImages extends RecyclerView.Adapter<AdapterUploadImages.MyViewHolder> {
 
     private Context context;
+    private ArrayList<Uri> uris = new ArrayList<>();
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
+        private ImageView imageView;
+
         MyViewHolder(View view) {
             super(view);
-
+            imageView = view.findViewById(R.id.imageView);
         }
     }
 
-    public AdapterUploadImages(Context context) {
+    public AdapterUploadImages(Context context, ArrayList<Uri> uris) {
         this.context = context;
-
+        this.uris = uris;
     }
 
     @NonNull
@@ -37,13 +45,13 @@ public class AdapterUploadImages extends RecyclerView.Adapter<AdapterUploadImage
     }
 
     @Override
-    public void onBindViewHolder(@NonNull final MyViewHolder holder, int position) {
-
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        Glide.with(context).load(uris.get(position)).into(holder.imageView);
     }
 
     @Override
     public int getItemCount() {
-        return 10;
+        return uris.size();
     }
 }
 

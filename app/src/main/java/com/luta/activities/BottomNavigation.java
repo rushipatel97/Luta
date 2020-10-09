@@ -312,7 +312,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             challenge.setView(dailyEngagementModels, last7EngagementModels);
         } else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
             ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
-            if (nrCanAutoMobileAuditModels.size() > 0){
+            if (nrCanAutoMobileAuditModels.size() > 0) {
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
             }
             counter();
@@ -540,7 +540,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount) {
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
-            rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel);
+            rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel, autoMobileAuditModel);
             more.setView(userModel);
             challenge.setView(dailyEngagementModels, last7EngagementModels);
         }

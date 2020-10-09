@@ -1,6 +1,8 @@
 package com.luta.fragments;
 
 import android.os.Bundle;
+import android.text.Html;
+import android.text.format.DateFormat;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
@@ -17,7 +19,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.mikephil.charting.charts.BarChart;
-import com.github.mikephil.charting.components.Legend;
 import com.github.mikephil.charting.components.XAxis;
 import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.listener.ChartTouchListener;
@@ -29,7 +30,12 @@ import com.luta.baseclass.MyMarkerView;
 import com.luta.baseclass.SimpleFragment;
 import com.luta.models.DailyEngagementModel;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collections;
+import java.util.Date;
+import java.util.Locale;
 
 import static com.luta.activities.BottomNavigation.getCurrentDate;
 
@@ -41,6 +47,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
     private RecyclerView recyclerView;
     private TextView totalEmissionsAmount;
     private TextView totalTraveledKms;
+    private TextView textView;
+    private ArrayList<String> daysList = new ArrayList<>();
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -60,6 +68,9 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         ImageView rightIcon = view.findViewById(R.id.rightIcon);
         ImageView leftIcon = view.findViewById(R.id.leftIcon);
         TextView dateText = view.findViewById(R.id.dateText);
+        textView = view.findViewById(R.id.textView);
+
+        getListFordays();
 
         dateText.setText(getCurrentDate());
 
@@ -80,11 +91,9 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
                 ((BottomNavigation) getActivity()).showDialog(getActivity());
             }
         });
-
-        setChart(view);
     }
 
-    private void setChart(View v) {
+    private void setChart(View v, ArrayList<DailyEngagementModel> last7EngagementModels) {
         // create a new chart object
         chart = new BarChart(getActivity());
         chart.getDescription().setEnabled(false);
@@ -106,9 +115,35 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         xAxisLables.add("6");
         xAxisLables.add("7");
 
-        chart.setData(generateBarData(1, 20000, 7, xAxisLables));
+        ArrayList<String> doubles = new ArrayList<>();
 
-        Legend l = chart.getLegend();
+        Collections.reverse(last7EngagementModels);
+
+        ArrayList<String> dates = new ArrayList<>();
+        for (int i = 0; i < 7; i++) {
+            dates.add(getCurrentDateApi(i));
+        }
+
+        double totaGhg = 0;
+        double totalKm = 0;
+        for (int j = 0; j < dates.size(); j++) {
+            double ghg = 0;
+            double kms = 0;
+            for (int i = 0; i < last7EngagementModels.size(); i++) {
+                if (last7EngagementModels.get(i).entry_date.equalsIgnoreCase(dates.get(j))) {
+                    ghg = ghg + Double.parseDouble(last7EngagementModels.get(i).ghg_emission);
+                    kms = kms + Double.parseDouble(last7EngagementModels.get(i).travel_kilometers);
+                }
+            }
+            totaGhg = totaGhg + ghg;
+            totalKm = totalKm + kms;
+            doubles.add(String.valueOf(ghg / kms));
+        }
+
+        String s = "Your Average GHG for last 7 days is: <b>" + Math.round(totaGhg / totalKm) + " gm/km</b>";
+        textView.setText(Html.fromHtml(s));
+
+        chart.setData(generateBarData(7, xAxisLables, doubles, daysList));
 
         YAxis leftAxis = chart.getAxisLeft();
         leftAxis.setAxisMinimum(0f); // this replaces setStartAtZero(true)
@@ -117,7 +152,7 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         chart.getXAxis().setAxisLineWidth(100f);
 
         XAxis xAxis = chart.getXAxis();
-        ;
+
         xAxis.setEnabled(false);
 
         // programmatically add the chart
@@ -166,7 +201,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         Log.i("Translate / Move", "dX: " + dX + ", dY: " + dY);
     }
 
-    public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels, ArrayList<DailyEngagementModel> last7EngagementModels) {
+    public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
+                        ArrayList<DailyEngagementModel> last7EngagementModels) {
         if (dailyEngagementModels.size() == 0) {
             nodataRelativeLayout.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.INVISIBLE);
@@ -183,7 +219,7 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
             int gm = 0;
             int km = 0;
 
-            for (int i = 0; i < dailyEngagementModels.size(); i++){
+            for (int i = 0; i < dailyEngagementModels.size(); i++) {
                 km = km + Integer.parseInt(dailyEngagementModels.get(i).travel_kilometers);
                 gm = gm + Math.round(Float.parseFloat(dailyEngagementModels.get(i).ghg_emission));
             }
@@ -191,5 +227,47 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
             totalTraveledKms.setText(km + "km");
             totalEmissionsAmount.setText(gm + "gm");
         }
+
+        if (last7EngagementModels != null) {
+            setChart(view, last7EngagementModels);
+        }
+    }
+
+    private void getListFordays() {
+        Date date = new Date();
+        date.setTime(Calendar.getInstance().getTimeInMillis());
+        String dayOfTheWeek = (String) DateFormat.format("EEE", date);
+
+        String two = (String) DateFormat.format("EEE", decrementDateByOne(date, -1));
+        String three = (String) DateFormat.format("EEE", decrementDateByOne(date, -2));
+        String four = (String) DateFormat.format("EEE", decrementDateByOne(date, -3));
+        String five = (String) DateFormat.format("EEE", decrementDateByOne(date, -4));
+        String six = (String) DateFormat.format("EEE", decrementDateByOne(date, -5));
+        String seven = (String) DateFormat.format("EEE", decrementDateByOne(date, -6));
+
+        daysList = new ArrayList<>();
+
+        daysList.add(dayOfTheWeek);
+        daysList.add(two);
+        daysList.add(three);
+        daysList.add(four);
+        daysList.add(five);
+        daysList.add(six);
+        daysList.add(seven);
+    }
+
+    public String getCurrentDateApi(int i) {
+        i = -i;
+        Date c = Calendar.getInstance().getTime();
+        c = decrementDateByOne(c, i);
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        return df.format(c);
+    }
+
+    public Date decrementDateByOne(Date date, int i) {
+        Calendar c = Calendar.getInstance();
+        c.setTime(date);
+        c.add(Calendar.DAY_OF_YEAR, i);
+        return c.getTime();
     }
 }

@@ -22,6 +22,7 @@ import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.models.ProofPurchaseModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
@@ -31,9 +32,12 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
 
+import java.io.File;
 import java.net.InetAddress;
 
+import okhttp3.MediaType;
 import okhttp3.MultipartBody;
+import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -43,7 +47,7 @@ import static com.luta.utils.Commons.NoInternetConnection;
 public class BaseActivity extends AppCompatActivity {
 
     private ProgressDialog progressDialog;
-
+    public static final String MULTIPART_FORM_DATA = "multipart/form-data";
     //AirConditionAudit
 
     public void getAirConditionAudit(Context context, String tag) {
@@ -349,7 +353,14 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void uploadProofOfPurchase(Context context, String tag, MultipartBody.Part part) {
+    public void uploadProofOfPurchase(Context context, String tag, ProofPurchaseModel proofPurchaseModel) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.postProof("uploadproofofpurchase", proofPurchaseModel, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void uploadImage(Context context, String tag, MultipartBody.Part part) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.uploadProof(part, authToken);
@@ -709,5 +720,12 @@ public class BaseActivity extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    @NonNull
+    public static MultipartBody.Part prepareFilePart(String fileUri) {
+        File file = new File(fileUri);
+        RequestBody requestFile = RequestBody.create(MediaType.parse(MULTIPART_FORM_DATA), file);
+        return MultipartBody.Part.createFormData("fileMedia", file.getName(), requestFile);
     }
 }

@@ -8,6 +8,7 @@ import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.models.ProofPurchaseModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
@@ -71,6 +72,9 @@ public interface ApiInterface {
     Call<JsonElement> postUserCar(@Url String url, @Body UserCarModel carModel, @Header("Accesstoken") String authToken);
 
     @POST
+    Call<JsonElement> postProof(@Url String url, @Body ProofPurchaseModel carModel, @Header("Accesstoken") String authToken);
+
+    @POST
     Call<JsonElement> postNrCanAutomobileAudit(@Url String url, @Body NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, @Header("Accesstoken") String authToken);
 
     @POST
@@ -95,6 +99,6 @@ public interface ApiInterface {
     Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken);
 
     @Multipart
-    @POST("uploadproofofpurchase")
+    @POST("user/uploadimage")
     Call<JsonElement> uploadProof(@Part MultipartBody.Part file, @Header("Accesstoken") String header);
 }

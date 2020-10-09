@@ -1,31 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/mainLayout"
+    android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="@drawable/white_box">
 
-    <RelativeLayout
-        android:id="@+id/topLayout"
+    <ImageView
+        android:id="@+id/cancelIcon"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/ic_baseline_close_24"
+        app:tint="@color/iconInactiveColor" />
+
+    <TextView
+        android:id="@+id/textView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
-
-        <ImageView
-            android:id="@+id/imageView"
-            android:layout_width="match_parent"
-            android:scaleType="fitXY"
-            android:layout_below="@id/cancelIcon"
-            android:layout_height="300dp"/>
-
-        <ImageView
-            android:id="@+id/cancelIcon"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
-            android:padding="10dp"
-            android:src="@drawable/ic_baseline_close_24"
-            android:tint="#6A6A6A"/>
-
-    </RelativeLayout>
-
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cancelIcon"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:textColor="@color/iconInactiveColor"
+        android:gravity="center|start"
+        android:layout_marginBottom="20dp"
+        android:textSize="16dp" />
 </RelativeLayout>
