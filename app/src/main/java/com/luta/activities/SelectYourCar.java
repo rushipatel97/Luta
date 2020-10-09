@@ -14,6 +14,7 @@ import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.VincentricCarModel;
+import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
 
@@ -27,9 +28,9 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private ArrayList<String> make = new ArrayList<>();
     private ArrayList<String> models = new ArrayList<>();
     private ArrayList<String> modelsTrimId = new ArrayList<>();
-    private Spinner carYearSpinner;
-    private Spinner carMakeSpinner;
-    private Spinner carModelSpinner;
+    private NDSpinner carYearSpinner;
+    private NDSpinner carMakeSpinner;
+    private NDSpinner carModelSpinner;
     private TextView carYearText;
     private TextView carMakeText;
     private TextView carModelText;
