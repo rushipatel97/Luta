@@ -83,6 +83,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private String modeOfTransportation = "";
     public String entryDate = "";
     public NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
+    private RelativeLayout myCarView, publicTransportView, carPoolView, motorBikeView, bikeView, walkView;
+    private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -384,12 +386,20 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
         TextView addButton = dialog.findViewById(R.id.addButton);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
-        RelativeLayout myCarView = dialog.findViewById(R.id.myCarView);
-        RelativeLayout publicTransportView = dialog.findViewById(R.id.publicTransportView);
-        RelativeLayout carPoolView = dialog.findViewById(R.id.carPoolView);
-        RelativeLayout motorBikeView = dialog.findViewById(R.id.motorBikeView);
-        RelativeLayout bikeView = dialog.findViewById(R.id.bikeView);
-        RelativeLayout walkView = dialog.findViewById(R.id.walkView);
+        myCarView = dialog.findViewById(R.id.myCarView);
+        publicTransportView = dialog.findViewById(R.id.publicTransportView);
+        carPoolView = dialog.findViewById(R.id.carPoolView);
+        motorBikeView = dialog.findViewById(R.id.motorBikeView);
+        bikeView = dialog.findViewById(R.id.bikeView);
+        walkView = dialog.findViewById(R.id.walkView);
+
+        myCarText = dialog.findViewById(R.id.myCarText);
+        publicTransportText = dialog.findViewById(R.id.publicTransportText);
+        carPoolText = dialog.findViewById(R.id.carPoolText);
+        motorBikeText = dialog.findViewById(R.id.motorBikeText);
+        bikeText = dialog.findViewById(R.id.bikeText);
+        walkText = dialog.findViewById(R.id.walkText);
+
         RelativeLayout carPoolExtraLayout = dialog.findViewById(R.id.carPoolExtraLayout);
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
@@ -397,6 +407,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
         myCarView.setOnClickListener(view -> {
+            setPopupBoxBackground(1);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
@@ -411,6 +422,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         publicTransportView.setOnClickListener(view -> {
+            setPopupBoxBackground(2);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
@@ -419,6 +431,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         motorBikeView.setOnClickListener(view -> {
+            setPopupBoxBackground(4);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
@@ -428,6 +441,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         bikeView.setOnClickListener(view -> {
+            setPopupBoxBackground(5);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
@@ -436,6 +450,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         walkView.setOnClickListener(view -> {
+            setPopupBoxBackground(6);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
@@ -444,6 +459,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         carPoolView.setOnClickListener(view -> {
+            setPopupBoxBackground(3);
             if (carPoolExtraLayout.getVisibility() != View.VISIBLE) {
                 carPoolExtraLayout.setVisibility(View.VISIBLE);
             }
@@ -481,6 +497,42 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
                 RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
+    }
+
+    private void setPopupBoxBackground(int i) {
+        myCarView.setBackgroundResource(R.drawable.grey_box);
+        publicTransportView.setBackgroundResource(R.drawable.grey_box);
+        carPoolView.setBackgroundResource(R.drawable.grey_box);
+        motorBikeView.setBackgroundResource(R.drawable.grey_box);
+        bikeView.setBackgroundResource(R.drawable.grey_box);
+        walkView.setBackgroundResource(R.drawable.grey_box);
+
+        myCarText.setTextColor(getResources().getColor(R.color.black));
+        publicTransportText.setTextColor(getResources().getColor(R.color.black));
+        carPoolText.setTextColor(getResources().getColor(R.color.black));
+        motorBikeText.setTextColor(getResources().getColor(R.color.black));
+        bikeText.setTextColor(getResources().getColor(R.color.black));
+        walkText.setTextColor(getResources().getColor(R.color.black));
+
+        if (i == 1) {
+            myCarView.setBackgroundResource(R.drawable.unselected_button);
+            myCarText.setTextColor(getResources().getColor(R.color.appGreen));
+        } else if (i == 2) {
+            publicTransportView.setBackgroundResource(R.drawable.unselected_button);
+            publicTransportText.setTextColor(getResources().getColor(R.color.appGreen));
+        } else if (i == 3) {
+            carPoolView.setBackgroundResource(R.drawable.unselected_button);
+            carPoolText.setTextColor(getResources().getColor(R.color.appGreen));
+        } else if (i == 4) {
+            motorBikeView.setBackgroundResource(R.drawable.unselected_button);
+            motorBikeText.setTextColor(getResources().getColor(R.color.appGreen));
+        } else if (i == 5) {
+            bikeView.setBackgroundResource(R.drawable.unselected_button);
+            bikeText.setTextColor(getResources().getColor(R.color.appGreen));
+        } else if (i == 6) {
+            walkView.setBackgroundResource(R.drawable.unselected_button);
+            walkText.setTextColor(getResources().getColor(R.color.appGreen));
+        }
     }
 
     private void counter() {

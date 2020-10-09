@@ -80,8 +80,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/myCarImage"
@@ -92,6 +91,7 @@
                     android:src="@drawable/car" />
 
                 <TextView
+                    android:id="@+id/myCarText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/myCarImage"
@@ -116,8 +116,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/publicTransportImage"
@@ -128,6 +127,7 @@
                     android:src="@drawable/publictransport" />
 
                 <TextView
+                    android:id="@+id/publicTransportText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/publicTransportImage"
@@ -151,8 +151,7 @@
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/carPoolImage"
@@ -163,6 +162,7 @@
                     android:src="@drawable/carpool" />
 
                 <TextView
+                    android:id="@+id/carPoolText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/carPoolImage"
@@ -198,8 +198,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/motorBikeImage"
@@ -210,6 +209,7 @@
                     android:src="@drawable/motorbike" />
 
                 <TextView
+                    android:id="@+id/motorBikeText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/motorBikeImage"
@@ -234,8 +234,7 @@
                 android:layout_marginTop="5dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/bikeImage"
@@ -246,6 +245,7 @@
                     android:src="@drawable/bike" />
 
                 <TextView
+                    android:id="@+id/bikeText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/bikeImage"
@@ -271,8 +271,7 @@
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="5dp"
                 android:layout_weight="1"
-                android:background="@drawable/white_box"
-                android:elevation="3dp">
+                android:background="@drawable/grey_box">
 
                 <ImageView
                     android:id="@+id/walkImage"
@@ -283,6 +282,7 @@
                     android:src="@drawable/walk" />
 
                 <TextView
+                    android:id="@+id/walkText"
                     android:layout_width="wrap_content"
                     android:layout_height="30dp"
                     android:layout_below="@id/walkImage"
