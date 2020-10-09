@@ -19,7 +19,10 @@ public class DailyEngagementModel {
     public int number_of_people;
     public int creationTimestamp;
 
-    public DailyEngagementModel(int id, int fk_user_id, String entry_date, String travel_kilometers, String mode_of_transportation, String ghg_emission, String car_type, int number_of_people, int creationTimestamp) {
+    public DailyEngagementModel(int id, int fk_user_id, String entry_date,
+                                String travel_kilometers, String mode_of_transportation,
+                                String ghg_emission, String car_type, int number_of_people,
+                                int creationTimestamp) {
         this.id = id;
         this.fk_user_id = fk_user_id;
         this.entry_date = entry_date;
@@ -40,9 +43,8 @@ public class DailyEngagementModel {
         if (jsonElement instanceof JsonArray) {
             JsonArray jsonArray = jsonElement.getAsJsonArray();
             for (int i = 0; i < jsonArray.size(); i++) {
-                JsonObject j = jsonArray.get(i).getAsJsonObject();
                 DailyEngagementModel dailyEngagementModel = new DailyEngagementModel();
-                dailyEngagementModel.decodeJson(j);
+                dailyEngagementModel.decodeJson(jsonArray.get(i).getAsJsonObject());
                 dailyEngagementModels.add(dailyEngagementModel);
             }
         }

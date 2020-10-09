@@ -131,7 +131,7 @@ public class More extends Fragment {
         super.setMenuVisibility(menuVisible);
 
         if (menuVisible && isVisible()) {
-            String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
+            String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
             if (userNameTextView != null) {
                 userNameTextView.setText(userName);
             }

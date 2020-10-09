@@ -11,7 +11,7 @@ import com.luta.utils.Commons;
 import java.util.ArrayList;
 
 public class UserCarModel implements Parcelable {
-    public CarModel carModel = new CarModel();
+    public CarModel carInfo = new CarModel();
     public int id;
     public int fk_user_id;
     public int fk_car_id;
@@ -58,7 +58,7 @@ public class UserCarModel implements Parcelable {
         car_type = Commons.getJsonString(jsonObject, "car_type");
 
         if (jsonObject.get("carInfo") != null && !jsonObject.get("carInfo").isJsonNull()) {
-            carModel = CarModel.getCarModel(jsonObject.get("carInfo").getAsJsonObject());
+            carInfo = CarModel.getCarModel(jsonObject.get("carInfo").getAsJsonObject());
         }
     }
 
@@ -69,7 +69,7 @@ public class UserCarModel implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeParcelable(this.carModel, flags);
+        dest.writeParcelable(this.carInfo, flags);
         dest.writeInt(this.id);
         dest.writeInt(this.fk_user_id);
         dest.writeInt(this.fk_car_id);
@@ -77,7 +77,7 @@ public class UserCarModel implements Parcelable {
     }
 
     protected UserCarModel(Parcel in) {
-        this.carModel = in.readParcelable(CarModel.class.getClassLoader());
+        this.carInfo = in.readParcelable(CarModel.class.getClassLoader());
         this.id = in.readInt();
         this.fk_user_id = in.readInt();
         this.fk_car_id = in.readInt();

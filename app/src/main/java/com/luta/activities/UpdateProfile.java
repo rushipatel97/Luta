@@ -36,7 +36,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         backIcon.setOnClickListener(view -> finish());
 
         String postalCode = LutaPreferences.getInstance().getPref().getString(Commons.postalCode, "");
-        String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
+        String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
 
         userNameEditText.setText(userName);
         postalCodeEditText.setText(postalCode);
@@ -68,7 +68,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
 
             if (userModel != null) {
                 userModel.postalcode = postalCodeEditText.getText().toString().trim();
-                userModel.username = userNameEditText.getText().toString().trim();
+                userModel.full_name = userNameEditText.getText().toString().trim();
                 updateUser(this, userModel, UserPutApi);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {

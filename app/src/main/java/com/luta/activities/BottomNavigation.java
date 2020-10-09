@@ -29,6 +29,7 @@ import com.luta.fragments.Rewards;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NewsLetterModel;
 import com.luta.models.UserModel;
@@ -39,6 +40,8 @@ import com.luta.utils.NonSwipeableViewPager;
 import java.util.ArrayList;
 import java.util.List;
 
+import static com.luta.utils.Commons.Get7DaysChallenge;
+import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.UsergetApi;
 
 public class BottomNavigation extends BaseActivity implements ResponseInterface {
@@ -55,12 +58,15 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     private Home home;
     private Rewards rewards;
     private More more;
+    private Challenge challenge;
     private int apiCounter;
     private int totalApiCount = 5;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
     public UserModel userModel;
+    public ArrayList<DailyEngagementModel> dailyEngagementModels = new ArrayList<>();
+    public ArrayList<DailyEngagementModel> last7EngagementModels = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -139,6 +145,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         getFurnaceAudit(this, Commons.furanceGetApi);
         getAutomobileAudit(this, Commons.automobileGetApi);
         getUserDetailsById(this, userId, UsergetApi);
+        getUserDailyEngagement(this, "2020-10-09", GetDailyChallenge);
+        getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
     }
 
     public void setTitleTextAndIcons(int pageNum) {
@@ -259,15 +267,22 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
                 autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
             }
             counter();
-        } else if (apiTag.equalsIgnoreCase(UsergetApi)){
+        } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            if (userModel != null){
+            if (userModel != null) {
                 LutaPreferences.getInstance().getEditor().putInt(Commons.coins, userModel.rewards_points).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
             }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(GetDailyChallenge)) {
+            dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
+            counter();
+        } else if (apiTag.equalsIgnoreCase(Get7DaysChallenge)) {
+            last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             counter();
         }
     }
@@ -305,10 +320,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         home = new Home();
         rewards = new Rewards();
         more = new More();
+        challenge = new Challenge();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
-        fragmentAdapter.addFragment(new Challenge());
+        fragmentAdapter.addFragment(challenge);
         fragmentAdapter.addFragment(rewards);
         fragmentAdapter.addFragment(resourcesFrag);
         fragmentAdapter.addFragment(more);
@@ -344,15 +360,25 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
             startActivity(intent);
         });
 
+
+        addButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
+                    userId, "", "", "", "",
+                    "0", 0, 0);
+            addUserDailyEngagement(this, dailyEngagementModel, "");
+        });
+
         dialog.show();
     }
 
     private void counter() {
         apiCounter = apiCounter + 1;
-        if (apiCounter == totalApiCount){
+        if (apiCounter == totalApiCount) {
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
             rewards.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
             more.setView(userModel);
+            challenge.setView(dailyEngagementModels, last7EngagementModels);
         }
     }
 }

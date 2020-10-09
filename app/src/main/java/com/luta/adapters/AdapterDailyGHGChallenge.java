@@ -11,10 +11,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.chauthai.swipereveallayout.SwipeRevealLayout;
 import com.chauthai.swipereveallayout.ViewBinderHelper;
 import com.luta.R;
+import com.luta.activities.DailyEnagementGraph;
+import com.luta.models.DailyEngagementModel;
+
+import java.util.ArrayList;
 
 public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyGHGChallenge.MyViewHolder> {
 
     private Context context;
+    private ArrayList<DailyEngagementModel> dailyEngagementModels;
     private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
@@ -26,10 +31,10 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         }
     }
 
-    public AdapterDailyGHGChallenge(Context context) {
+    public AdapterDailyGHGChallenge(Context context, ArrayList<DailyEngagementModel> dailyEngagementModels) {
         this.context = context;
+        this.dailyEngagementModels = dailyEngagementModels;
         viewBinderHelper.setOpenOnlyOne(true);
-
     }
 
     @NonNull
@@ -42,13 +47,13 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     }
 
     @Override
-    public void onBindViewHolder(@NonNull final MyViewHolder holder, int position) {
-
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        DailyEngagementModel dailyEngagementModel = dailyEngagementModels.get(position);
     }
 
     @Override
     public int getItemCount() {
-        return 10;
+        return dailyEngagementModels.size();
     }
 }
 

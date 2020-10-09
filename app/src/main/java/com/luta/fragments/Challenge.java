@@ -7,6 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -22,9 +23,11 @@ import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.luta.R;
 import com.luta.activities.BottomNavigation;
+import com.luta.activities.DailyEnagementGraph;
 import com.luta.adapters.AdapterDailyGHGChallenge;
 import com.luta.baseclass.MyMarkerView;
 import com.luta.baseclass.SimpleFragment;
+import com.luta.models.DailyEngagementModel;
 
 import java.util.ArrayList;
 
@@ -32,6 +35,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
 
     private View view;
     private BarChart chart;
+    private RelativeLayout nodataRelativeLayout;
+    private RecyclerView recyclerView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -44,13 +49,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
 
     private void setId() {
         TextView addDataButton = view.findViewById(R.id.addDataButton);
-        RecyclerView recyclerView = view.findViewById(R.id.ghgChallengeRecyclerView);
-
-        AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(getActivity());
-        final LinearLayoutManager layoutManager = new LinearLayoutManager(getActivity());
-        layoutManager.setOrientation(LinearLayoutManager.VERTICAL);
-        recyclerView.setLayoutManager(layoutManager);
-        recyclerView.setAdapter(adapterDailyGHGChallenge);
+        recyclerView = view.findViewById(R.id.ghgChallengeRecyclerView);
+        nodataRelativeLayout = view.findViewById(R.id.nodataRelativeLayout);
 
         addDataButton.setOnClickListener(view -> {
             if (getActivity() instanceof BottomNavigation) {
@@ -141,5 +141,17 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
     @Override
     public void onChartTranslate(MotionEvent me, float dX, float dY) {
         Log.i("Translate / Move", "dX: " + dX + ", dY: " + dY);
+    }
+
+    public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels, ArrayList<DailyEngagementModel> last7EngagementModels) {
+        if (dailyEngagementModels.size() == 0) {
+            nodataRelativeLayout.setVisibility(View.VISIBLE);
+        } else {
+            nodataRelativeLayout.setVisibility(View.GONE);
+
+            AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(getActivity(), dailyEngagementModels);
+            recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
+            recyclerView.setAdapter(adapterDailyGHGChallenge);
+        }
     }
 }

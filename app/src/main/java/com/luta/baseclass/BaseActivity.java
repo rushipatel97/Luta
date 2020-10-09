@@ -18,7 +18,6 @@ import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
-import com.luta.models.CarModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
@@ -132,7 +131,7 @@ public class BaseActivity extends AppCompatActivity {
     public void getElectricalCarModel(Context context, String carYear, String carMake, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("electricalcarmake/" + carYear + "/" + carMake, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("electricalcarmodel/" + carYear + "/" + carMake, authToken);
         servicecall(context, call, tag);
     }
 
@@ -702,6 +701,7 @@ public class BaseActivity extends AppCompatActivity {
 
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
 
         Intent intent = new Intent(this, BottomNavigation.class);

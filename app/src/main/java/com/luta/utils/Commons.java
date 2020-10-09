@@ -28,6 +28,7 @@ public class Commons {
     public static final String air_mile_collector_number = "air_mile_collector_number";
     public static final String coins = "coins";
     public static final String userName = "userName";
+    public static final String fullName = "fullName";
     public static final String postalCode = "postalCode";
 
 
@@ -65,6 +66,8 @@ public class Commons {
     public static final String eGetYearApi = "eGetYearApi";
     public static final String eGetMakeApi = "eGetMakeApi";
     public static final String eGetModelApi = "eGetModelApi";
+    public static final String GetDailyChallenge = "GetDailyChallenge";
+    public static final String Get7DaysChallenge = "Get7DaysChallenge";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

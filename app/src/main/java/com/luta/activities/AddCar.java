@@ -5,7 +5,6 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
@@ -17,6 +16,8 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.CarModel;
 import com.luta.models.UserCarModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
 
@@ -41,7 +42,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private boolean updateCar;
     private boolean isFirstTime;
     private TextView carYearText, carMakeText, carModelText;
-    private Spinner carYearSpinner, carMakeSpinner, carModelSpinner;
+    private NDSpinner carYearSpinner, carMakeSpinner, carModelSpinner;
+    private boolean isAdapterSet;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -115,11 +117,13 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 carModel.vehicle_class = "";
 
                 UserCarModel userCarModel = new UserCarModel();
-                userCarModel.carModel = carModel;
+                userCarModel.carInfo = carModel;
+                userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                 userCarModel.car_type = String.valueOf(vehicleType);
                 if (updateCar) {
+                    userCarModel.id = this.userCarModel.id;
                     userCarModel.fk_car_id = this.userCarModel.fk_car_id;
-                    updateUserCar(this, userCarModel.fk_car_id, userCarModel, Commons.updateCar);
+                    updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
                 } else {
                     userCarModel.fk_car_id = 0;
                     addUserCar(this, userCarModel, addCar);
@@ -194,7 +198,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         } else if (apiTag.equalsIgnoreCase(eGetModelApi)) {
             ArrayList<CarModel> carModels = CarModel.getCarModels(jsonElement);
 
-            makes = new ArrayList<>();
+            models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
                 models.add(carModels.get(i).car_model);
             }
@@ -236,11 +240,12 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
             if (!isFirstTime) {
                 isFirstTime = true;
-                carMakeText.setText(userCarModel.carModel.car_make);
-                carModelText.setText(userCarModel.carModel.car_model);
-                carYearText.setText(userCarModel.carModel.car_year + "");
+                carMakeText.setText(userCarModel.carInfo.car_make);
+                carModelText.setText(userCarModel.carInfo.car_model);
+                carYearText.setText(userCarModel.carInfo.car_year + "");
             }
 
+            isAdapterSet = true;
             ArrayAdapter<String> spinnerAdapter1 = new ArrayAdapter<>(this, R.layout.activity_spinner, years);
             spinnerAdapter1.setDropDownViewResource(R.layout.activity_spinner);
             carYearSpinner.setAdapter(spinnerAdapter1);
@@ -248,6 +253,10 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carYearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (isAdapterSet) {
+                        isAdapterSet = false;
+                        return;
+                    }
                     carYearText.setText(years.get(i));
 
                     if (vehicleType == 2) {
@@ -267,6 +276,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         } else if (which == 2) {
             carMakeText.setText("");
             carModelText.setText("");
+            isAdapterSet = true;
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, makes);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
             carMakeSpinner.setAdapter(spinnerAdapter);
@@ -274,6 +284,10 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (isAdapterSet) {
+                        isAdapterSet = false;
+                        return;
+                    }
                     carMakeText.setText(makes.get(i));
 
                     if (vehicleType == 2) {
@@ -295,6 +309,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             });
         } else if (which == 3) {
             carModelText.setText("");
+            isAdapterSet = true;
             ArrayAdapter<String> spinnerAdapter2 = new ArrayAdapter<>(this, R.layout.activity_spinner, models);
             spinnerAdapter2.setDropDownViewResource(R.layout.activity_spinner);
             carModelSpinner.setAdapter(spinnerAdapter2);
@@ -302,6 +317,10 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModelSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (isAdapterSet) {
+                        isAdapterSet = false;
+                        return;
+                    }
                     carModelText.setText(models.get(i));
                 }
 
