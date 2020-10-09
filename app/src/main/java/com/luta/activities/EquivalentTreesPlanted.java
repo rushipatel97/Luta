@@ -42,6 +42,6 @@ public class EquivalentTreesPlanted extends AppCompatActivity {
             }
         }
 
-        numOfTreesText.setText(String.valueOf(count));
+        numOfTreesText.setText(String.valueOf(count) + " Trees");
     }
 }

@@ -224,6 +224,17 @@
                 android:textSize="12dp"
                 android:textStyle="bold" />
 
+            <com.luta.utils.NDSpinner
+                android:id="@+id/provinceSpinner"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:dropDownWidth="match_parent"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/grey_box"
+                android:layout_below="@id/provinceText" />
+
             <TextView
                 android:id="@+id/provinceTextData"
                 android:layout_width="match_parent"
@@ -887,6 +898,7 @@
                 android:src="@drawable/selected_radio_button" />
 
             <TextView
+                android:id="@+id/carOneTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
                 android:layout_below="@id/lin11"
@@ -909,6 +921,7 @@
                 android:src="@drawable/unselected_radio_button" />
 
             <TextView
+                android:id="@+id/carTwoTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
                 android:layout_below="@id/carChoiceOneButton"

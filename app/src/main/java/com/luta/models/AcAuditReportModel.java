@@ -46,7 +46,6 @@ public class AcAuditReportModel implements Parcelable {
         savings = Commons.getJsonInt(jsonObject, "savings");
         ghg_emission_reduction = Commons.getJsonInt(jsonObject, "ghg_emission_reduction");
         equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
-
     }
 
     @Override

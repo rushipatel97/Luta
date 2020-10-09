@@ -7,6 +7,7 @@ import android.view.View;
 import android.widget.ImageView;
 
 import com.luta.R;
+import com.luta.models.VincentricGasEvCostModel;
 
 public class TotalCostofOwnership extends AppCompatActivity {
 
@@ -16,12 +17,8 @@ public class TotalCostofOwnership extends AppCompatActivity {
         setContentView(R.layout.activity_total_costof_ownership);
 
         ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        VincentricGasEvCostModel vincentricGasEvCostModel = getIntent().getParcelableExtra("vincentricGasEvCostModel");
     }
 }

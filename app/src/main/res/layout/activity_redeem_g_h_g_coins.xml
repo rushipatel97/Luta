@@ -77,7 +77,7 @@
                 android:gravity="top"
                 android:text="Rewards"
                 android:textColor="@color/yellow"
-                android:textSize="16dp" />
+                android:textSize="18dp" />
 
             <TextView
                 android:id="@+id/rewardsTotalAmount"
@@ -119,6 +119,7 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="15dp"
                 android:layout_below="@id/planted">
 
                 <androidx.recyclerview.widget.RecyclerView

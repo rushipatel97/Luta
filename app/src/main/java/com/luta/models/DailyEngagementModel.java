@@ -17,12 +17,12 @@ public class DailyEngagementModel {
     public String ghg_emission;
     public String car_type;
     public int number_of_people;
-    public int creationTimestamp;
+    public long creationTimestamp;
 
     public DailyEngagementModel(int id, int fk_user_id, String entry_date,
                                 String travel_kilometers, String mode_of_transportation,
                                 String ghg_emission, String car_type, int number_of_people,
-                                int creationTimestamp) {
+                                long creationTimestamp) {
         this.id = id;
         this.fk_user_id = fk_user_id;
         this.entry_date = entry_date;
@@ -61,6 +61,6 @@ public class DailyEngagementModel {
         ghg_emission = Commons.getJsonString(jsonObject, "ghg_emission");
         car_type = Commons.getJsonString(jsonObject, "car_type");
         number_of_people = Commons.getJsonInt(jsonObject, "number_of_people");
-        creationTimestamp = Commons.getJsonInt(jsonObject, "creationTimestamp");
+        creationTimestamp = Commons.getJsonLong(jsonObject, "creationTimestamp");
     }
 }

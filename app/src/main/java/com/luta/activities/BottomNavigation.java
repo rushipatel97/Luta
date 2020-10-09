@@ -13,13 +13,16 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
+import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.adapters.AdapterDailyGHGChallenge;
 import com.luta.baseclass.BaseActivity;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
@@ -37,14 +40,21 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
 
+import java.text.DateFormat;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 import static com.luta.utils.Commons.Get7DaysChallenge;
 import static com.luta.utils.Commons.GetDailyChallenge;
+import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.showSnackbar;
 
-public class BottomNavigation extends BaseActivity implements ResponseInterface {
+public class BottomNavigation extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry {
 
     private NonSwipeableViewPager viewPager;
     private int position = 0;
@@ -67,6 +77,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
     public UserModel userModel;
     public ArrayList<DailyEngagementModel> dailyEngagementModels = new ArrayList<>();
     public ArrayList<DailyEngagementModel> last7EngagementModels = new ArrayList<>();
+    private String carType = "";
+    private String modeOfTransportation = "";
+    public String entryDate = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -100,8 +113,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
 
         editCarIcon.setOnClickListener(view -> {
             Intent intent = new Intent(BottomNavigation.this, AddCar.class);
-            intent.putExtra("updateCar", true);
-            startActivity(intent);
+            if (userModel.carModel != null) {
+                intent.putExtra("updateCar", true);
+                intent.putExtra("carModel", userModel.carModel);
+            }
+            startActivityForResult(intent, 111);
         });
 
         graphIcon.setOnClickListener(view -> {
@@ -145,7 +161,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         getFurnaceAudit(this, Commons.furanceGetApi);
         getAutomobileAudit(this, Commons.automobileGetApi);
         getUserDetailsById(this, userId, UsergetApi);
-        getUserDailyEngagement(this, "2020-10-09", GetDailyChallenge);
+        getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
     }
 
@@ -284,7 +300,24 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallenge)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             counter();
+        } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
+            dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
+            challenge.setView(dailyEngagementModels, last7EngagementModels);
         }
+    }
+
+    @Override
+    public void delete(DailyEngagementModel dailyEngagementModel) {
+        deleteDailyEngagement(this, dailyEngagementModel.id, Commons.deleteDailyChallenge);
+
+        for (int i = 0; i < dailyEngagementModels.size(); i++) {
+            if (dailyEngagementModel.id == dailyEngagementModels.get(i).id) {
+                dailyEngagementModels.remove(i);
+                break;
+            }
+        }
+
+        challenge.setView(dailyEngagementModels, last7EngagementModels);
     }
 
     private static class ViewPagerAdapter extends FragmentPagerAdapter {
@@ -348,59 +381,95 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         RelativeLayout bikeView = dialog.findViewById(R.id.bikeView);
         RelativeLayout walkView = dialog.findViewById(R.id.walkView);
         RelativeLayout carPoolExtraLayout = dialog.findViewById(R.id.carPoolExtraLayout);
+        SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
+        SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
         myCarView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.GONE){
+            if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
-            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
-            startActivity(intent);
+            if (userModel.carModel == null) {
+                Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+                startActivityForResult(intent, 111);
+                return;
+            }
+
+            carType = userModel.carModel.car_type;
+            modeOfTransportation = "0";
         });
 
         publicTransportView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.GONE){
+            if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
+            modeOfTransportation = "1";
+            carType = "";
         });
 
         motorBikeView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.GONE){
+            if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
+
+            modeOfTransportation = "3";
+            carType = "";
         });
 
         bikeView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.GONE){
+            if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
+            modeOfTransportation = "4";
+            carType = "";
         });
 
         walkView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.GONE){
+            if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
+            modeOfTransportation = "5";
+            carType = "";
         });
 
         carPoolView.setOnClickListener(view -> {
-            if (carPoolExtraLayout.getVisibility() != View.VISIBLE){
+            if (carPoolExtraLayout.getVisibility() != View.VISIBLE) {
                 carPoolExtraLayout.setVisibility(View.VISIBLE);
             }
-
-            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
-            startActivity(intent);
+            modeOfTransportation = "2";
         });
-
 
         addButton.setOnClickListener(view -> {
+            String kms = kmsEditText.getText().toString().trim();
+            if (kms.equalsIgnoreCase("")) {
+                showSnackbar(this, "Please select how many kilometers did you travel today", false);
+                return;
+            }
+
+            int number = 0;
+            if (modeOfTransportation.equalsIgnoreCase("2")) {
+                if (tabsView.getPosition() == 2) {
+                    carType = "0";
+                } else if (tabsView.getPosition() == 1) {
+                    carType = "1";
+                } else {
+                    carType = "2";
+                }
+                number = tabsView1.getPosition() + 2;
+            }
+
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
-                    userId, "", "", "", "",
-                    "0", 0, 0);
-            addUserDailyEngagement(this, dailyEngagementModel, "");
+                    userId, entryDate, kms, modeOfTransportation, "",
+                    carType, number, System.currentTimeMillis());
+            addUserDailyEngagement(this, dailyEngagementModel, Commons.postDailyChallenge);
+
+            dialog.dismiss();
         });
 
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
     }
 
@@ -412,5 +481,73 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
             more.setView(userModel);
             challenge.setView(dailyEngagementModels, last7EngagementModels);
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 111 && resultCode == RESULT_OK) {
+            if (data != null) {
+                this.userModel.carModel = data.getParcelableExtra("carInfo");
+                more.setView(userModel);
+            }
+        }
+    }
+
+    public void setDateForChallege(TextView textView, boolean isAdd) {
+        DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+        DateFormat dateFormatApi = new SimpleDateFormat("yyyy-MM-dd");
+
+        try {
+            Date date = dateFormat.parse(textView.getText().toString());
+            if (isAdd) {
+                date = incrementDateByOne(date);
+                if (date == null) {
+                    showSnackbar(this, "You can not see the future date", false);
+                    return;
+                }
+            } else {
+                date = decrementDateByOne(date);
+            }
+
+            String dateString = dateFormat.format(date);
+            String dateStringApi = dateFormatApi.format(date);
+
+            textView.setText(dateString);
+            entryDate = dateStringApi;
+            getUserDailyEngagement(this, dateStringApi, GetDailyChallengeTab);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    public Date incrementDateByOne(Date date) {
+        Calendar c = Calendar.getInstance();
+        c.setTime(date);
+        if (c.getTimeInMillis() > (System.currentTimeMillis() - 24 * 60 * 60 * 1000)) {
+            return null;
+        }
+        c.add(Calendar.DAY_OF_YEAR, 1);
+        return c.getTime();
+    }
+
+    public Date decrementDateByOne(Date date) {
+        Calendar c = Calendar.getInstance();
+        c.setTime(date);
+        c.add(Calendar.DAY_OF_YEAR, -1);
+        return c.getTime();
+    }
+
+    public static String getCurrentDate() {
+        Date c = Calendar.getInstance().getTime();
+        SimpleDateFormat df = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
+        return df.format(c);
+    }
+
+    public String getCurrentDateApi() {
+        Date c = Calendar.getInstance().getTime();
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        entryDate = df.format(c);
+        return df.format(c);
     }
 }

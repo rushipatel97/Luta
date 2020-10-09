@@ -57,11 +57,11 @@ public class More extends Fragment {
         addCarText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), AddCar.class);
 
-            if (userModel.carModel != null){
+            if (userModel.carModel != null) {
                 intent.putExtra("updateCar", true);
                 intent.putExtra("carModel", userModel.carModel);
             }
-            startActivity(intent);
+            getActivity().startActivityForResult(intent, 111);
         });
 
         privacyPolicyText.setOnClickListener(view -> {
@@ -138,10 +138,19 @@ public class More extends Fragment {
         }
     }
 
-    public void setView(UserModel userModel){
+    @Override
+    public void onResume() {
+        super.onResume();
+        String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
+        if (userNameTextView != null) {
+            userNameTextView.setText(userName);
+        }
+    }
+
+    public void setView(UserModel userModel) {
         this.userModel = userModel;
 
-        if (userModel.carModel != null){
+        if (userModel.carModel != null) {
             addCarText.setText("Update My Car");
         }
     }

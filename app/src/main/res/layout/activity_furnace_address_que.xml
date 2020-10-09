@@ -78,6 +78,7 @@
         android:hint="Enter your Province"
         android:paddingStart="10dp"
         android:paddingEnd="20dp"
+        android:textColor="@color/black"
         android:textColorHint="@color/hint"
         android:textSize="12dp" />
 
@@ -112,6 +113,7 @@
         android:layout_marginEnd="15dp"
         android:focusableInTouchMode="false"
         android:focusable="false"
+        android:textColor="@color/black"
         android:layout_marginBottom="20dp"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
@@ -130,7 +132,6 @@
         android:layout_marginEnd="15dp"
         android:layout_marginTop="15dp"
         android:src="@drawable/drop_down" />
-
 
     <TextView
         android:id="@+id/nextButton"

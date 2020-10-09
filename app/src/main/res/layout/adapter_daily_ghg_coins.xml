@@ -69,7 +69,9 @@
                         android:layout_height="30dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
-                        android:text="Bike"
+                        android:layout_marginEnd="10dp"
+                        android:maxLines="1"
+                        android:ellipsize="end"
                         android:textColor="@color/black"
                         android:textSize="12dp" />
 
@@ -95,6 +97,8 @@
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
                         android:text="25kms"
+                        android:maxLines="1"
+                        android:ellipsize="end"
                         android:textColor="@color/black"
                         android:textSize="12dp" />
 
@@ -103,7 +107,7 @@
                         android:layout_height="30dp"
                         android:layout_below="@id/travelledKmText"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="Transport"
+                        android:text="Travelled"
                         android:textColor="@color/textGrey"
                         android:textSize="12dp" />
                 </RelativeLayout>
@@ -114,19 +118,21 @@
                     android:layout_weight="1">
 
                     <TextView
-                        android:id="@+id/GHGAmount"
+                        android:id="@+id/gHGAmountTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
                         android:text="0.00kg"
+                        android:maxLines="1"
+                        android:ellipsize="end"
                         android:textColor="@color/black"
                         android:textSize="12dp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
-                        android:layout_below="@id/GHGAmount"
+                        android:layout_below="@id/gHGAmountTextView"
                         android:fontFamily="@font/poppins_regular"
                         android:text="GHG"
                         android:textColor="@color/textGrey"

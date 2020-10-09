@@ -4,17 +4,20 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.chauthai.swipereveallayout.SwipeRevealLayout;
 import com.chauthai.swipereveallayout.ViewBinderHelper;
 import com.luta.R;
-import com.luta.activities.DailyEnagementGraph;
 import com.luta.models.DailyEngagementModel;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyGHGChallenge.MyViewHolder> {
 
@@ -24,10 +27,20 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private SwipeRevealLayout swipeRevealLayout;
+        private TextView gHGAmountTextView;
+        private TextView travelledKmText;
+        private TextView typeOfTransportText;
+        private TextView deleteButton;
+        private ImageView imageView;
 
         MyViewHolder(View view) {
             super(view);
             swipeRevealLayout = view.findViewById(R.id.swipeRevealLayout);
+            gHGAmountTextView = view.findViewById(R.id.gHGAmountTextView);
+            travelledKmText = view.findViewById(R.id.travelledKmText);
+            typeOfTransportText = view.findViewById(R.id.typeOfTransportText);
+            deleteButton = view.findViewById(R.id.deleteButton);
+            imageView = view.findViewById(R.id.imageView);
         }
     }
 
@@ -49,11 +62,64 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         DailyEngagementModel dailyEngagementModel = dailyEngagementModels.get(position);
+
+        viewBinderHelper.bind(holder.swipeRevealLayout, String.valueOf(dailyEngagementModel.id));
+
+        if ((dailyEngagementModel.creationTimestamp * 1000) > (Calendar.getInstance().getTimeInMillis() - (24 * 60 * 60 * 1000))) {
+            viewBinderHelper.unlockSwipe(String.valueOf(dailyEngagementModel.id));
+        } else {
+            viewBinderHelper.lockSwipe(String.valueOf(dailyEngagementModel.id));
+        }
+
+        if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
+            holder.typeOfTransportText.setText("My Car");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.car));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("1")) {
+            holder.typeOfTransportText.setText("Public Transport");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.publictransport));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("2")) {
+            holder.typeOfTransportText.setText("Car Pool");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.carpool));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("3")) {
+            holder.typeOfTransportText.setText("Motor Bike");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.motorbike));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("4")) {
+            holder.typeOfTransportText.setText("Bike");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.bike));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("5")) {
+            holder.typeOfTransportText.setText("Walking");
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.walk));
+        }
+
+        holder.travelledKmText.setText(dailyEngagementModel.travel_kilometers + "kms");
+        holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + "gm");
+
+        holder.deleteButton.setOnClickListener(view -> {
+            showAlert(dailyEngagementModel);
+        });
     }
 
     @Override
     public int getItemCount() {
         return dailyEngagementModels.size();
+    }
+
+    public interface DeleteDailyEntry {
+        void delete(DailyEngagementModel dailyEngagementModel);
+    }
+
+    private void showAlert(DailyEngagementModel redemOptionModel) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage("Are you sure you want to delete this entry?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    DeleteDailyEntry redeemCoins = (DeleteDailyEntry) context;
+                    redeemCoins.delete(redemOptionModel);
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }
 

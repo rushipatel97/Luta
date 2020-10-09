@@ -40,11 +40,9 @@ public class Rewards extends Fragment {
 
         setIds();
         return view;
-
     }
 
     private void setIds() {
-
         RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);

@@ -1,5 +1,6 @@
 package com.luta.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
@@ -83,7 +84,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         backButton.setOnClickListener(view -> finish());
 
-        updateCar = getIntent().getBooleanExtra("updateCar", true);
+        updateCar = getIntent().getBooleanExtra("updateCar", false);
 
         if (updateCar) {
             titleText.setText("Update Car");
@@ -152,9 +153,17 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(addCar)) {
             Commons.showSnackbar(this, "Car Added", true);
+            UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
+            Intent intent = new Intent();
+            intent.putExtra("carInfo", userCarModel);
+            setResult(RESULT_OK, intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(Commons.updateCar)) {
             Commons.showSnackbar(this, "Car Update", true);
+            UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
+            Intent intent = new Intent();
+            intent.putExtra("carInfo", userCarModel);
+            setResult(RESULT_OK, intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(pGetYearApi)) {
             ArrayList<CarModel> carModels = CarModel.getCarModels(jsonElement);
@@ -240,7 +249,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModelText.setText("");
             carYearText.setText("");
 
-            if (!isFirstTime) {
+            if (!isFirstTime && updateCar) {
                 isFirstTime = true;
                 carMakeText.setText(userCarModel.carInfo.car_make);
                 carModelText.setText(userCarModel.carInfo.car_model);

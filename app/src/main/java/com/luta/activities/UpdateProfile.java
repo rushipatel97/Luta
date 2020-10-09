@@ -69,6 +69,10 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
             if (userModel != null) {
                 userModel.postalcode = postalCodeEditText.getText().toString().trim();
                 userModel.full_name = userNameEditText.getText().toString().trim();
+
+                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+
                 updateUser(this, userModel, UserPutApi);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {

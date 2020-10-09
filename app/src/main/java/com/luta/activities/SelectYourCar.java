@@ -38,6 +38,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private boolean isYear;
     private boolean isMake;
     private boolean isModel;
+    private int vc_trimid = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -63,6 +64,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, AutomobileAudit.class);
+            intent.putExtra("vc_trimid", vc_trimid);
             startActivity(intent);
         });
 
@@ -172,6 +174,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                         return;
                     }
                     carModelText.setText(models.get(i));
+                    vc_trimid = vincentricCarModels.get(i).vc_trimid;
                 }
 
                 @Override

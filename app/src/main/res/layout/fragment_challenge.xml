@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/background">
@@ -15,49 +16,48 @@
     <RelativeLayout
         android:id="@+id/dateLayut"
         android:layout_width="match_parent"
-        android:layout_height="40dp"
+        android:layout_height="50dp"
         android:layout_below="@+id/parentLayout"
-        android:background="#EDEFEE">
+        android:background="#EDEFEE"
+        android:gravity="center">
 
         <RelativeLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_centerHorizontal="true">
+            android:gravity="center">
 
             <ImageView
                 android:id="@+id/leftIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_centerVertical="true"
                 android:background="@drawable/white_box"
+                android:contentDescription="@string/app_name"
                 android:padding="8dp"
                 android:rotation="180"
                 android:src="@drawable/left_right"
-                android:tint="@color/black" />
+                app:tint="@color/black" />
 
             <ImageView
                 android:id="@+id/calenderIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_centerVertical="true"
                 android:layout_marginStart="20dp"
                 android:layout_toEndOf="@id/leftIcon"
+                android:contentDescription="@string/app_name"
                 android:padding="5dp"
                 android:rotation="180"
                 android:src="@drawable/calender"
-                android:tint="@color/appGreen" />
+                app:tint="@color/appGreen" />
 
             <TextView
                 android:id="@+id/dateText"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerHorizontal="true"
-                android:layout_centerVertical="true"
+                android:layout_height="32dp"
                 android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
                 android:layout_toEndOf="@id/calenderIcon"
                 android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
                 android:text="28-09-2020"
                 android:textColor="@color/appGreen"
                 android:textSize="13dp" />
@@ -66,14 +66,13 @@
                 android:id="@+id/rightIcon"
                 android:layout_width="30dp"
                 android:layout_height="30dp"
-                android:layout_centerVertical="true"
                 android:layout_toEndOf="@id/dateText"
                 android:background="@drawable/white_box"
+                android:contentDescription="@string/app_name"
                 android:padding="8dp"
                 android:src="@drawable/left_right"
-                android:tint="@color/black" />
+                app:tint="@color/black" />
         </RelativeLayout>
-
     </RelativeLayout>
 
     <RelativeLayout
@@ -85,7 +84,7 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/ghgChallengeRecyclerView"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:overScrollMode="never" />
 
         <RelativeLayout
@@ -103,9 +102,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="80dp"
                 android:layout_marginStart="15dp"
-                android:layout_marginTop="15dp"
+                android:layout_marginTop="30dp"
                 android:layout_marginEnd="15dp"
-                android:src="@drawable/smily" />
+                android:src="@drawable/smily"
+                android:contentDescription="@string/app_name" />
 
             <TextView
                 android:id="@+id/sorryText"
@@ -132,7 +132,8 @@
                 android:fontFamily="@font/poppins_regular"
                 android:text="Take your daily GHG challenge"
                 android:textColor="@color/black"
-                android:textSize="11dp" />
+                android:textSize="13dp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/addDataButton"
@@ -142,7 +143,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
-                android:layout_marginBottom="15dp"
+                android:layout_marginBottom="30dp"
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
@@ -181,7 +182,8 @@
                 android:gravity="bottom"
                 android:text="0.00kg"
                 android:textColor="@color/white"
-                android:textSize="13dp" />
+                android:textSize="15dp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -211,7 +213,8 @@
                 android:gravity="bottom"
                 android:text="0kms"
                 android:textColor="@color/white"
-                android:textSize="13dp" />
+                android:textSize="15dp"
+                android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"

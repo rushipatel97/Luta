@@ -279,7 +279,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postVincentricGasEvCost("usercar", vincentricGasEvCostModel, authToken);
+            Call<JsonElement> call = apiService.postVincentricGasEvCost("vincentricgasevcost", vincentricGasEvCostModel, authToken);
             servicecall(context, call, tag);
         }
     }

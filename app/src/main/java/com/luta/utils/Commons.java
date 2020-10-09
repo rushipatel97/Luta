@@ -21,6 +21,7 @@ public class Commons {
     // 0=>low, 1=>medium, 2=>high
     // 0=>non, 1=>submitted, 2=>approved,3=>declined
     // 0=>electric, 1=>hybrid, 2=>gasoline
+    //0=>My Car,1=>Public Transportation,2=>Car pool,3=>Motorbike,4=>Bike,5=>Walking
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
@@ -67,7 +68,12 @@ public class Commons {
     public static final String eGetMakeApi = "eGetMakeApi";
     public static final String eGetModelApi = "eGetModelApi";
     public static final String GetDailyChallenge = "GetDailyChallenge";
+    public static final String GetDailyChallengeTab = "GetDailyChallengeTab";
     public static final String Get7DaysChallenge = "Get7DaysChallenge";
+    public static final String postDailyChallenge = "postDailyChallenge";
+    public static final String deleteDailyChallenge = "deleteDailyChallenge";
+    public static final String getCaraSuggestion = "getCaraSuggestion";
+    public static final String getGasCosting = "getGasCosting";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -106,6 +112,21 @@ public class Commons {
             }
             if (jsonObject.get(key) != null && !jsonObject.get(key).isJsonNull()) {
                 return jsonObject.get(key).getAsInt();
+            }
+            return 0;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return 0;
+        }
+    }
+
+    public static long getJsonLong(JsonObject jsonObject, String key) {
+        try {
+            if (jsonObject == null || !jsonObject.has(key)) {
+                return 0;
+            }
+            if (jsonObject.get(key) != null && !jsonObject.get(key).isJsonNull()) {
+                return jsonObject.get(key).getAsLong();
             }
             return 0;
         } catch (Exception e) {
