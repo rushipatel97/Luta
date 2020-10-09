@@ -115,24 +115,30 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
         text10000.setOnClickListener(view -> {
             annualMilleage = "10000";
+            callCostingApi();
         });
         text20000.setOnClickListener(view -> {
             annualMilleage = "20000";
+            callCostingApi();
         });
         text30000.setOnClickListener(view -> {
             annualMilleage = "30000";
+            callCostingApi();
         });
 
         text3Years.setOnClickListener(view -> {
             period = "36";
+            callCostingApi();
         });
 
         text5Years.setOnClickListener(view -> {
             period = "60";
+            callCostingApi();
         });
 
         text7Years.setOnClickListener(view -> {
             period = "84";
+            callCostingApi();
         });
 
         provinceSpinner = findViewById(R.id.provinceSpinner);
@@ -205,11 +211,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
             if (vincentricCarModels.size() > 1) {
-                VincentricGasEvCostModel vincentricGasEvCostModel = new VincentricGasEvCostModel(
-                        vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
-                        annualMilleage, period, provinceTextData.getText().toString().trim());
-                getVincentricGasEvCost(this, vincentricGasEvCostModel, getGasCosting);
 
+                callCostingApi();
                 carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
                         + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
                         " " + vincentricCarModels.get(0).series);
@@ -251,8 +254,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
             }
 
-            totalCostTextData1.setText(cost1 + "");
-            totalCostTextData2.setText(cost2 + "");
+            totalCostTextData1.setText(Math.round(cost1) + "");
+            totalCostTextData2.setText(Math.round(cost2) + "");
         } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi)) {
 
             showSnackbar(this, "Audit Submitted", true);
@@ -290,6 +293,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                     return;
                 }
                 provinceTextData.setText(provinces.get(i));
+                callCostingApi();
             }
 
             @Override
@@ -307,5 +311,12 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
         return intent;
+    }
+
+    private void callCostingApi() {
+        VincentricGasEvCostModel vincentricGasEvCostModel = new VincentricGasEvCostModel(
+                vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
+                annualMilleage, period, provinceTextData.getText().toString().trim());
+        getVincentricGasEvCost(this, vincentricGasEvCostModel, getGasCosting);
     }
 }
