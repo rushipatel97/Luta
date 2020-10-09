@@ -54,7 +54,7 @@
         android:textSize="14dp" />
 
 
-    <Spinner
+    <com.luta.utils.NDSpinner
         android:id="@+id/provinceSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -90,7 +90,7 @@
         android:layout_marginEnd="15dp"
         android:src="@drawable/drop_down" />
 
-    <Spinner
+    <com.luta.utils.NDSpinner
         android:id="@+id/citySpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"

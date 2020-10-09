@@ -1,316 +1,489 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@drawable/white_box">
+    android:background="@drawable/white_box"
+    android:overScrollMode="never">
 
-    <TextView
-        android:id="@+id/addDataText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="15dp"
-        android:fontFamily="@font/poppins_medium"
-        android:text="Add Data"
-        android:textColor="@color/black"
-        android:textSize="13dp" />
-
-    <ImageView
-        android:id="@+id/cancelIcon"
-        android:layout_width="40dp"
-        android:layout_height="40dp"
-        android:layout_alignParentEnd="true"
-        android:padding="13dp"
-        android:src="@drawable/cancel"
-        android:tint="@color/black" />
-
-    <EditText
-        android:id="@+id/kmsEditText"
+    <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="40dp"
-        android:layout_below="@id/addDataText"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="10dp"
-        android:background="@drawable/edittext_background"
-        android:fontFamily="@font/poppins_regular"
-        android:hint="How many kms did you travel today?"
-        android:importantForAutofill="no"
-        android:inputType="number"
-        android:paddingStart="10dp"
-        android:paddingEnd="10dp"
-        android:textColor="@color/black"
-        android:textColorHint="@color/hint"
-        android:textSize="12.5dp" />
+        android:layout_height="wrap_content">
 
-    <TextView
-        android:id="@+id/titleText"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/kmsEditText"
-        android:layout_alignParentStart="true"
-        android:layout_marginStart="15dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="15dp"
-        android:fontFamily="@font/poppins_regular"
-        android:text="Select mode of transport"
-        android:textColor="@color/black"
-        android:textSize="12.5dp" />
-
-    <LinearLayout
-        android:id="@+id/layOutOne"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/titleText"
-        android:layout_marginTop="15dp"
-        android:orientation="horizontal"
-        android:weightSum="3">
-
-        <RelativeLayout
-            android:id="@+id/myCarView"
-            android:layout_width="0dp"
+        <TextView
+            android:id="@+id/addDataText"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Add Data"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
+
+        <ImageView
+            android:id="@+id/cancelIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:padding="13dp"
+            android:src="@drawable/cancel"
+            app:tint="@color/black" />
+
+        <EditText
+            android:id="@+id/kmsEditText"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@id/addDataText"
             android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
-
-            <ImageView
-                android:id="@+id/myCarImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/car" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/myCarImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="My Car"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
-
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/publicTransportView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
-
-            <ImageView
-                android:id="@+id/publicTransportImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/publictransport" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/publicTransportImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Public Transport"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
-
-
-        </RelativeLayout>
-
-        <RelativeLayout
-            android:id="@+id/carPoolView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="20dp"
             android:layout_marginEnd="10dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
+            android:background="@drawable/edittext_background"
+            android:fontFamily="@font/poppins_regular"
+            android:hint="How many kms did you travel today?"
+            android:importantForAutofill="no"
+            android:inputType="number"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/hint"
+            android:textSize="12.5dp" />
 
-            <ImageView
-                android:id="@+id/carPoolImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/carpool" />
+        <TextView
+            android:id="@+id/titleText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/kmsEditText"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Select mode of transport"
+            android:textColor="@color/black"
+            android:textSize="12.5dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/carPoolImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
+        <LinearLayout
+            android:id="@+id/layOutOne"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/titleText"
+            android:layout_marginTop="15dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <RelativeLayout
+                android:id="@+id/myCarView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Car Pool"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
 
-        </RelativeLayout>
+                <ImageView
+                    android:id="@+id/myCarImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/car" />
 
-    </LinearLayout>
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/myCarImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="My Car"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
 
-    <LinearLayout
-        android:id="@+id/layOutTwo"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/layOutOne"
-        android:layout_marginTop="15dp"
-        android:elevation="2dp"
-        android:orientation="horizontal"
-        android:weightSum="3">
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/publicTransportView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:id="@+id/publicTransportImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/publictransport" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/publicTransportImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Public Transport"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/carPoolView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:id="@+id/carPoolImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/carpool" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/carPoolImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Car Pool"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layOutTwo"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/layOutOne"
+            android:layout_marginTop="15dp"
+            android:elevation="2dp"
+            android:orientation="horizontal"
+            android:weightSum="3">
+
+            <RelativeLayout
+                android:id="@+id/motorBikeView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:id="@+id/motorBikeImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/motorbike" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/motorBikeImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Motor Bike"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/bikeView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:id="@+id/bikeImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/bike" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/bikeImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Bike"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/walkView"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="5dp"
+                android:layout_weight="1"
+                android:background="@drawable/white_box"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:id="@+id/walkImage"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_margin="10dp"
+                    android:src="@drawable/walk" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="30dp"
+                    android:layout_below="@id/walkImage"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_marginBottom="5dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Walk"
+                    android:textColor="@color/black"
+                    android:textSize="10dp" />
+
+            </RelativeLayout>
+
+        </LinearLayout>
 
         <RelativeLayout
-            android:id="@+id/motorBikeView"
-            android:layout_width="0dp"
+            android:id="@+id/carPoolExtraLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
+            android:visibility="gone"
+            android:layout_below="@id/layOutTwo">
 
-            <ImageView
-                android:id="@+id/motorBikeImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/motorbike" />
 
             <TextView
+                android:id="@+id/selectVehicleTypeText"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/motorBikeImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Motor Bike"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Select your vehicle type"
+                android:textColor="@color/appGreen"
+                android:textSize="12.5dp" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_below="@id/selectVehicleTypeText"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="#EEEEEE"
+                app:borderColor="#EEEEEE"
+                app:borderWidth="2dp"
+                app:divider="@color/iconInactiveColor"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="2"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@color/appGreen">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/gasolineText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="bottom"
+                    app:selectedTextColor="@color/white"
+                    app:text="Gasoline"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/hybridText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="Hybrid"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
 
 
-        </RelativeLayout>
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/electricText"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="Electric"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
 
-        <RelativeLayout
-            android:id="@+id/bikeView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
-
-            <ImageView
-                android:id="@+id/bikeImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/bike" />
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
 
             <TextView
+                android:id="@+id/selectNumOfPeopleText"
                 android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/bikeImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Bike"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
+                android:layout_height="wrap_content"
+                android:layout_below="@id/tabsView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Select number of people"
+                android:textColor="@color/appGreen"
+                android:textSize="12.5dp" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView1"
+                android:layout_width="match_parent"
+                android:layout_height="28dp"
+                android:layout_below="@id/selectNumOfPeopleText"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:background="#EEEEEE"
+                app:borderColor="#EEEEEE"
+                app:borderWidth="2dp"
+                app:divider="@color/iconInactiveColor"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="2"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@color/appGreen">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text2"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="bottom"
+                    app:selectedTextColor="@color/white"
+                    app:text="2"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text3"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="3"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
 
 
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/text4Plus"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawable="@drawable/selected_button"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="4+"
+                    app:textColor="@color/black"
+                    app:textSize="11dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
         </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/walkView"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
+        <TextView
+            android:id="@+id/addButton"
+            android:layout_width="100dp"
+            android:layout_height="40dp"
+            android:layout_below="@id/carPoolExtraLayout"
+            android:layout_centerHorizontal="true"
             android:layout_marginStart="10dp"
-            android:layout_marginTop="5dp"
+            android:layout_marginTop="15dp"
             android:layout_marginEnd="10dp"
-            android:layout_marginBottom="5dp"
-            android:layout_weight="1"
-            android:background="@drawable/white_box"
-            android:elevation="3dp">
-
-            <ImageView
-                android:id="@+id/walkImage"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerHorizontal="true"
-                android:layout_margin="10dp"
-                android:src="@drawable/walk" />
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_below="@id/walkImage"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="5dp"
-                android:layout_marginEnd="5dp"
-                android:layout_marginBottom="5dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center"
-                android:text="Walk"
-                android:textColor="@color/black"
-                android:textSize="10dp" />
-
-        </RelativeLayout>
-
-    </LinearLayout>
-
-    <TextView
-        android:id="@+id/addButton"
-        android:layout_width="wrap_content"
-        android:layout_height="40dp"
-        android:layout_below="@id/layOutTwo"
-        android:layout_centerHorizontal="true"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="10dp"
-        android:layout_marginBottom="15dp"
-        android:background="@drawable/selected_button"
-        android:fontFamily="@font/poppins_medium"
-        android:gravity="center"
-        android:paddingStart="25dp"
-        android:paddingEnd="25dp"
-        android:text="Add"
-        android:textAllCaps="false"
-        android:textColor="@color/white"
-        android:textSize="14dp" />
-</RelativeLayout>
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/selected_button"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:paddingStart="25dp"
+            android:paddingEnd="25dp"
+            android:text="Add"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
+    </RelativeLayout>
+</ScrollView>

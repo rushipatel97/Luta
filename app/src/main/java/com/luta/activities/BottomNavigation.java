@@ -347,15 +347,47 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface 
         RelativeLayout motorBikeView = dialog.findViewById(R.id.motorBikeView);
         RelativeLayout bikeView = dialog.findViewById(R.id.bikeView);
         RelativeLayout walkView = dialog.findViewById(R.id.walkView);
+        RelativeLayout carPoolExtraLayout = dialog.findViewById(R.id.carPoolExtraLayout);
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
         myCarView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.GONE){
+                carPoolExtraLayout.setVisibility(View.GONE);
+            }
             Intent intent = new Intent(BottomNavigation.this, AddCar.class);
             startActivity(intent);
         });
 
+        publicTransportView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.GONE){
+                carPoolExtraLayout.setVisibility(View.GONE);
+            }
+        });
+
+        motorBikeView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.GONE){
+                carPoolExtraLayout.setVisibility(View.GONE);
+            }
+        });
+
+        bikeView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.GONE){
+                carPoolExtraLayout.setVisibility(View.GONE);
+            }
+        });
+
+        walkView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.GONE){
+                carPoolExtraLayout.setVisibility(View.GONE);
+            }
+        });
+
         carPoolView.setOnClickListener(view -> {
+            if (carPoolExtraLayout.getVisibility() != View.VISIBLE){
+                carPoolExtraLayout.setVisibility(View.VISIBLE);
+            }
+
             Intent intent = new Intent(BottomNavigation.this, AddCar.class);
             startActivity(intent);
         });

@@ -20,6 +20,7 @@ import com.luta.models.CitiesListModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.StatesListModel;
 import com.luta.utils.Commons;
+import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
 
@@ -36,8 +37,8 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     private boolean isAcAudit;
     private EditText cityEditText;
     private EditText provinceEditText;
-    private Spinner provinceSpinner;
-    private Spinner citySpinner;
+    private NDSpinner provinceSpinner;
+    private NDSpinner citySpinner;
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
     private boolean isAutoMobileAdded;
