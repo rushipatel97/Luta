@@ -315,6 +315,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (nrCanAutoMobileAuditModels.size() > 0){
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
             }
+            counter();
         }
     }
 
