@@ -20,8 +20,8 @@ import com.luta.activities.RedeemGHGCoins;
 import com.luta.activities.UploadProofOfPurchase;
 import com.luta.activities.WebViewActivity;
 import com.luta.models.AirConditionAuditModel;
-import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
@@ -33,6 +33,9 @@ public class Rewards extends Fragment {
     private TextView rewardsTotalAmount;
     private ArrayList<Integer> strings = new ArrayList<>();
     private ArrayList<String> stringsNames = new ArrayList<>();
+    private FurnaceAuditModel furnaceAuditModel;
+    private NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
+    private AirConditionAuditModel airConditionAuditModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -53,8 +56,12 @@ public class Rewards extends Fragment {
         rewardsTotalAmount = view.findViewById(R.id.rewardsTotalAmount);
 
         furnaceView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-            startActivity(intent);
+            if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")){
+                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+                intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                intent.putExtra("isFurnace", true);
+                startActivity(intent);
+            }
         });
 
         centralAcView.setOnClickListener(view -> {
@@ -64,6 +71,7 @@ public class Rewards extends Fragment {
 
         automobileView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), AddCar.class);
+            intent.putExtra("isFromRewards", true);
             startActivity(intent);
         });
 
@@ -92,7 +100,11 @@ public class Rewards extends Fragment {
     }
 
     public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
-                        AutoMobileAuditModel autoMobileAuditModel) {
+                        NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel) {
+
+        this.airConditionAuditModel = airConditionAuditModel;
+        this.furnaceAuditModel = furnaceAuditModel;
+        this.nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModel;
 
         if (furnaceAuditModel != null) {
             if (furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees > 0) {
@@ -105,6 +117,13 @@ public class Rewards extends Fragment {
             if (airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees > 0) {
                 strings.add(airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
                 stringsNames.add("AC\nAudit");
+            }
+        }
+
+        if (nrCanAutoMobileAuditModel != null) {
+            if (nrCanAutoMobileAuditModel.equivalent_trees_planted > 0) {
+                strings.add(nrCanAutoMobileAuditModel.equivalent_trees_planted);
+                stringsNames.add("Automobile\nAudit");
             }
         }
     }

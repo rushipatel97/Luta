@@ -1,8 +1,9 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.R;
 
@@ -12,5 +13,19 @@ public class ThankYouScreen extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_thank_you_screen);
+
+        TextView thanksTextView = findViewById(R.id.thanksTextView);
+        TextView text = findViewById(R.id.text);
+        TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
+
+        boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
+        if (isFromBooking) {
+            String s = "Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.";
+            String s2 = "Don't forget to claim your GHG coins adter you complete your purhcase from our partner who will be in touch with you.";
+            thanksTextView.setText(s);
+            text.setText(s2);
+        }
+
+        signUpButtonButton.setOnClickListener(view -> finish());
     }
 }

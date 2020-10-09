@@ -3,17 +3,27 @@ package com.luta.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.View.OnClickListener;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.TestDriveModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
-public class BookTestDrive extends AppCompatActivity {
+import static com.luta.utils.Commons.bookTestDrive;
+
+public class BookTestDrive extends BaseActivity implements ResponseInterface {
+
     private ImageView morningButton, afternoonButton, eveningButton, anytimeButton;
+    private int bestTime = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,86 +48,81 @@ public class BookTestDrive extends AppCompatActivity {
         EditText carModelEditText = findViewById(R.id.carModelEditText);
         EditText carMakeEditText = findViewById(R.id.carMakeEditText);
 
-        submitButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String nameString = nameEditText.getText().toString().trim();
-                String emailString = emailEditText.getText().toString().trim();
-                String phNumString = phNumEditText.getText().toString().trim();
-                String cityString = cityEditText.getText().toString().trim();
-                String provinceString = provinceEditText.getText().toString().trim();
-                String postalCodeString = postalCodeEditText.getText().toString().trim();
-                String carModelString = carModelEditText.getText().toString().trim();
-                String carMakeString = carMakeEditText.getText().toString().trim();
+        postalCodeEditText.setText(getIntent().getStringExtra("postalCodeString"));
+        nameEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
+        emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));
+        carMakeEditText.setText(getIntent().getStringExtra("carMake"));
+        carModelEditText.setText(getIntent().getStringExtra("carModel"));
 
-                if (nameString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Name", false);
-                    return;
-                }
-                if (emailString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Email Address", false);
-                    return;
-                }
-                if (phNumString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Phone Number", false);
-                    return;
-                }
-                if (cityString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter City", false);
-                    return;
-                }
-                if (provinceString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Province", false);
-                    return;
-                }
-                if (postalCodeString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Postal Code", false);
-                    return;
-                }
-                if (carMakeString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Make ", false);
-                    return;
-                }
-                if (carModelString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Model", false);
-                    return;
-                }
+        submitButton.setOnClickListener(view -> {
+            String nameString = nameEditText.getText().toString().trim();
+            String emailString = emailEditText.getText().toString().trim();
+            String phNumString = phNumEditText.getText().toString().trim();
+            String cityString = cityEditText.getText().toString().trim();
+            String provinceString = provinceEditText.getText().toString().trim();
+            String postalCodeString = postalCodeEditText.getText().toString().trim();
+            String carModelString = carModelEditText.getText().toString().trim();
+            String carMakeString = carMakeEditText.getText().toString().trim();
 
-                Intent intent = new Intent(BookTestDrive.this, ThankYouScreen.class);
-                startActivity(intent);
+            if (nameString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Name", false);
+                return;
             }
+            if (emailString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Email Address", false);
+                return;
+            }
+            if (phNumString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Phone Number", false);
+                return;
+            }
+            if (cityString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter City", false);
+                return;
+            }
+            if (provinceString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Province", false);
+                return;
+            }
+            if (postalCodeString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Postal Code", false);
+                return;
+            }
+            if (carMakeString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Make ", false);
+                return;
+            }
+            if (carModelString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Model", false);
+                return;
+            }
+
+            TestDriveModel bookTestDrive = new TestDriveModel();
+            bookTestDrive.best_time_to_contact = String.valueOf(bestTime);
+            bookTestDrive.name = nameString;
+            bookTestDrive.name = emailString;
+            bookTestDrive.name = phNumString;
+            bookTestDrive.name = cityString;
+            bookTestDrive.name = provinceString;
+            bookTestDrive.name = postalCodeString;
+            bookTestDrive.name = carMakeString;
+            bookTestDrive.name = carModelString;
+            bookTestDrive.like_to_be_contacted = "0";
+
+            addTestDrivebooking(this, bookTestDrive, Commons.bookTestDrive);
         });
 
-        morningButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(0);
-            }
-        });
+        morningButton.setOnClickListener(view -> setRadioButtons(0));
 
-        afternoonButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(1);
-            }
-        });
+        afternoonButton.setOnClickListener(view -> setRadioButtons(1));
 
-        eveningButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(2);
-            }
-        });
+        eveningButton.setOnClickListener(view -> setRadioButtons(2));
 
-        anytimeButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(3);
-            }
-        });
+        anytimeButton.setOnClickListener(view -> setRadioButtons(3));
     }
 
     private void setRadioButtons(int i) {
+        bestTime = i;
         morningButton.setImageResource(R.drawable.unselected_radio_button);
         afternoonButton.setImageResource(R.drawable.unselected_radio_button);
         eveningButton.setImageResource(R.drawable.unselected_radio_button);
@@ -133,5 +138,15 @@ public class BookTestDrive extends AppCompatActivity {
             anytimeButton.setImageResource(R.drawable.selected_radio_button);
         }
 
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(bookTestDrive)){
+            Intent intent = new Intent(BookTestDrive.this, ThankYouScreen.class);
+            intent.putExtra("isFromBooking", true);
+            startActivity(intent);
+            finish();
+        }
     }
 }

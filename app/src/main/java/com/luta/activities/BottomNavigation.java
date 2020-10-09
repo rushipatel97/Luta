@@ -35,6 +35,7 @@ import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NewsLetterModel;
+import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
@@ -52,6 +53,7 @@ import static com.luta.utils.Commons.Get7DaysChallenge;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.showSnackbar;
 
 public class BottomNavigation extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry {
@@ -70,7 +72,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private More more;
     private Challenge challenge;
     private int apiCounter;
-    private int totalApiCount = 5;
+    private int totalApiCount = 8;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -80,6 +82,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private String carType = "";
     private String modeOfTransportation = "";
     public String entryDate = "";
+    public NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -163,6 +166,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getUserDetailsById(this, userId, UsergetApi);
         getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
+        getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
     }
 
     public void setTitleTextAndIcons(int pageNum) {
@@ -291,6 +295,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
             }
             counter();
@@ -303,6 +308,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             challenge.setView(dailyEngagementModels, last7EngagementModels);
+        } else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
+            ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
+            if (nrCanAutoMobileAuditModels.size() > 0){
+                nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
+            }
         }
     }
 
@@ -477,7 +487,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount) {
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
-            rewards.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
+            rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel);
             more.setView(userModel);
             challenge.setView(dailyEngagementModels, last7EngagementModels);
         }

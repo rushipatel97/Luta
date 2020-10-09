@@ -461,7 +461,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postTestDrive("redemrequest", testDriveModel, authToken);
+            Call<JsonElement> call = apiService.postTestDrive("testdrivebooking", testDriveModel, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -702,6 +702,7 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
 
         Intent intent = new Intent(this, BottomNavigation.class);

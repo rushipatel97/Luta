@@ -30,6 +30,7 @@ public class Commons {
     public static final String coins = "coins";
     public static final String userName = "userName";
     public static final String fullName = "fullName";
+    public static final String email = "email";
     public static final String postalCode = "postalCode";
 
 
@@ -76,6 +77,9 @@ public class Commons {
     public static final String getGasCosting = "getGasCosting";
     public static final String postAutomobileAPi = "postAutomobileAPi";
     public static final String updateAutomobileAPi = "updateAutomobileAPi";
+    public static final String getNrCanAutomobileAPi = "getNrCanAutomobileAPi";
+    public static final String bookTestDrive = "bookTestDrive";
+    public static final String inhomeConsultation = "inhomeConsultation";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

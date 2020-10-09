@@ -1,18 +1,26 @@
 package com.luta.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.InHomeConsultationModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
-public class BookFreeHomeConsultation extends AppCompatActivity {
+import static com.luta.utils.Commons.inhomeConsultation;
+
+public class BookFreeHomeConsultation extends BaseActivity implements ResponseInterface {
+
     private ImageView morningButton, afternoonButton, eveningButton, anytimeButton, phoneButton, emailButton;
+    private int bestTime = 0;
+    private int contactMethod = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,97 +46,78 @@ public class BookFreeHomeConsultation extends AppCompatActivity {
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
 
-        submitButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                String nameString = nameEdtText.getText().toString().trim();
-                String addressLineOneString = addressLineOneEditText.getText().toString().trim();
-                String addressLineTwoString = addressLineTwoEditText.getText().toString().trim();
-                String cityString = cityEditText.getText().toString().trim();
-                String provinceString = provinceEditText.getText().toString().trim();
-                String postalCodeString = postalCodeEditText.getText().toString().trim();
-                String phoneNumString = phoneNumEditText.getText().toString().trim();
-                String emailString = emailEditText.getText().toString().trim();
+        nameEdtText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
+        postalCodeEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.postalCode, ""));
+        emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));
 
-                if (nameString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Name", false);
-                    return;
-                }
-                if (addressLineOneString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Address", false);
-                    return;
-                }
-                if (addressLineTwoString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Address", false);
-                    return;
-                }
-                if (cityString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter City", false);
-                    return;
-                }
-                if (provinceString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Province", false);
-                    return;
-                }
-                if (postalCodeString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Postal Code", false);
-                    return;
-                }
-                if (phoneNumString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Phone Number", false);
-                    return;
-                }
-                if (emailString.equalsIgnoreCase("")) {
-                    Commons.showSnackbar(BookFreeHomeConsultation.this, "Please Enter Email", false);
-                    return;
-                }
+        submitButton.setOnClickListener(view -> {
+            String nameString = nameEdtText.getText().toString().trim();
+            String addressLineOneString = addressLineOneEditText.getText().toString().trim();
+            String addressLineTwoString = addressLineTwoEditText.getText().toString().trim();
+            String cityString = cityEditText.getText().toString().trim();
+            String provinceString = provinceEditText.getText().toString().trim();
+            String postalCodeString = postalCodeEditText.getText().toString().trim();
+            String phoneNumString = phoneNumEditText.getText().toString().trim();
+            String emailString = emailEditText.getText().toString().trim();
+
+            if (nameString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Name", false);
+                return;
             }
+            if (addressLineOneString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Address", false);
+                return;
+            }
+            if (cityString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter City", false);
+                return;
+            }
+            if (provinceString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Province", false);
+                return;
+            }
+            if (postalCodeString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Postal Code", false);
+                return;
+            }
+            if (phoneNumString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Phone Number", false);
+                return;
+            }
+            if (emailString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, "Please Enter Email", false);
+                return;
+            }
+
+            InHomeConsultationModel inHomeConsultationModel = new InHomeConsultationModel();
+            inHomeConsultationModel.best_time_to_contact = String.valueOf(bestTime);
+            inHomeConsultationModel.like_to_be_contacted = String.valueOf(contactMethod);
+            inHomeConsultationModel.city = cityString;
+            inHomeConsultationModel.name = nameString;
+            inHomeConsultationModel.email = emailString;
+            inHomeConsultationModel.address_line_1 = addressLineOneString;
+            inHomeConsultationModel.address_line_2 = addressLineTwoString;
+            inHomeConsultationModel.province = provinceString;
+            inHomeConsultationModel.postal_code = postalCodeString;
+
+            addInHomeConsultation(this, inHomeConsultationModel, inhomeConsultation);
         });
 
-        morningButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(0);
-            }
-        });
+        morningButton.setOnClickListener(view -> setRadioButtons(0));
 
-        afternoonButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(1);
-            }
-        });
+        afternoonButton.setOnClickListener(view -> setRadioButtons(1));
 
-        eveningButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(2);
-            }
-        });
+        eveningButton.setOnClickListener(view -> setRadioButtons(2));
 
-        anytimeButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setRadioButtons(3);
-            }
-        });
+        anytimeButton.setOnClickListener(view -> setRadioButtons(3));
 
-        phoneButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setPhoneEmailButton(0);
-            }
-        });
+        phoneButton.setOnClickListener(view -> setPhoneEmailButton(0));
 
-        emailButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                setPhoneEmailButton(1);
-            }
-        });
+        emailButton.setOnClickListener(view -> setPhoneEmailButton(1));
     }
 
     private void setRadioButtons(int i) {
+        bestTime = i;
         morningButton.setImageResource(R.drawable.unselected_radio_button);
         afternoonButton.setImageResource(R.drawable.unselected_radio_button);
         eveningButton.setImageResource(R.drawable.unselected_radio_button);
@@ -147,13 +136,25 @@ public class BookFreeHomeConsultation extends AppCompatActivity {
     }
 
     private void setPhoneEmailButton(int j) {
+
+        contactMethod = j;
         phoneButton.setImageResource(R.drawable.unselected_radio_button);
         emailButton.setImageResource(R.drawable.unselected_radio_button);
 
         if (j == 0) {
-            morningButton.setImageResource(R.drawable.selected_radio_button);
+            phoneButton.setImageResource(R.drawable.selected_radio_button);
         } else if (j == 1) {
-            afternoonButton.setImageResource(R.drawable.selected_radio_button);
+            emailButton.setImageResource(R.drawable.selected_radio_button);
+        }
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(inhomeConsultation)) {
+            Intent intent = new Intent(BookFreeHomeConsultation.this, ThankYouScreen.class);
+            intent.putExtra("isFromBooking", true);
+            startActivity(intent);
+            finish();
         }
     }
 }

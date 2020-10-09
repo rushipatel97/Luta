@@ -14,16 +14,32 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.luta.R;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 
 public class EnergyReport extends AppCompatActivity {
 
     private String[] dropdownOptionStrings = {"Furnace", "Automobile", "Total"};
     private boolean isGhgButtonSelected;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_energy_report);
+
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
 
         setId();
     }
@@ -70,35 +86,20 @@ public class EnergyReport extends AppCompatActivity {
 
         backIcon.setOnClickListener(view -> finish());
 
-        freeConsultasnButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(EnergyReport.this, BookFreeHomeConsultation.class);
-                startActivity(intent);
-            }
+        freeConsultasnButton.setOnClickListener(view -> {
+            Intent intent = new Intent(EnergyReport.this, BookFreeHomeConsultation.class);
+            startActivity(intent);
         });
 
-        bookTestDriveButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(EnergyReport.this, BookTestDriveAddress.class);
-                startActivity(intent);
-            }
+        bookTestDriveButton.setOnClickListener(view -> {
+            Intent intent = new Intent(EnergyReport.this, BookTestDriveAddress.class);
+            intent.putExtra("automobileAudit", autoMobileAuditModel);
+            startActivity(intent);
         });
 
-        ghgButton.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                isGhgButtonSelected =true;
-            }
-        });
+        ghgButton.setOnClickListener(view -> isGhgButtonSelected =true);
 
-        $$$Button.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                isGhgButtonSelected =false;
-            }
-        });
+        $$$Button.setOnClickListener(view -> isGhgButtonSelected =false);
 
         if (isGhgButtonSelected){
            //currentEstimatedAnnualEnergyCostValue.setText();

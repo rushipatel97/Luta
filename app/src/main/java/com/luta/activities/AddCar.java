@@ -1,10 +1,15 @@
 package com.luta.activities;
 
+import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -26,12 +31,14 @@ import static com.luta.utils.Commons.addCar;
 import static com.luta.utils.Commons.eGetMakeApi;
 import static com.luta.utils.Commons.eGetModelApi;
 import static com.luta.utils.Commons.eGetYearApi;
+import static com.luta.utils.Commons.forgetApi;
 import static com.luta.utils.Commons.gasolineGetMakeApi;
 import static com.luta.utils.Commons.gasolineGetModelApi;
 import static com.luta.utils.Commons.gasolineGetYearApi;
 import static com.luta.utils.Commons.pGetMakeApi;
 import static com.luta.utils.Commons.pGetModelApi;
 import static com.luta.utils.Commons.pGetYearApi;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class AddCar extends BaseActivity implements ResponseInterface {
 
@@ -41,6 +48,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private int vehicleType;
     private UserCarModel userCarModel;
     private boolean updateCar;
+    private boolean isFromRewards;
+    private boolean oldCar;
     private boolean isFirstTime;
     private TextView carYearText, carMakeText, carModelText;
     private NDSpinner carYearSpinner, carMakeSpinner, carModelSpinner;
@@ -85,6 +94,12 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         backButton.setOnClickListener(view -> finish());
 
         updateCar = getIntent().getBooleanExtra("updateCar", false);
+        isFromRewards = getIntent().getBooleanExtra("isFromRewards", false);
+        oldCar = getIntent().getBooleanExtra("oldCar", false);
+
+        if (isFromRewards) {
+            titleText.setText("Select Your old Car");
+        }
 
         if (updateCar) {
             titleText.setText("Update Car");
@@ -113,23 +128,36 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             } else if (carModelText.getText().toString().equalsIgnoreCase("")) {
                 Commons.showSnackbar(AddCar.this, "Please Enter Car Model", false);
             } else {
-                CarModel carModel = new CarModel();
-                carModel.car_make = carMakeText.getText().toString().trim();
-                carModel.car_model = carModelText.getText().toString().trim();
-                carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
-                carModel.vehicle_class = this.carModel.vehicle_class;
-                carModel.motor_size = this.carModel.motor_size;
-                carModel.co2_emission = this.carModel.co2_emission;
-
-                UserCarModel userCarModel = new UserCarModel();
-                userCarModel.carInfo = carModel;
-                userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                userCarModel.car_type = String.valueOf(vehicleType);
-                userCarModel.fk_car_id = this.carModel.id;
-                if (updateCar) {
-                    updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
+                if (isFromRewards) {
+                    if (oldCar){
+                        showDialog(this);
+                        return;
+                    }
+                    Intent intent = new Intent(this, AddCar.class);
+                    intent.putExtra("carId", this.carModel.id);
+                    intent.putExtra("vehicleType", vehicleType);
+                    intent.putExtra("isFromRewards", isFromRewards);
+                    intent.putExtra("oldCar", true);
+                    startActivity(intent);
                 } else {
-                    addUserCar(this, userCarModel, addCar);
+                    CarModel carModel = new CarModel();
+                    carModel.car_make = carMakeText.getText().toString().trim();
+                    carModel.car_model = carModelText.getText().toString().trim();
+                    carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
+                    carModel.vehicle_class = this.carModel.vehicle_class;
+                    carModel.motor_size = this.carModel.motor_size;
+                    carModel.co2_emission = this.carModel.co2_emission;
+
+                    UserCarModel userCarModel = new UserCarModel();
+                    userCarModel.carInfo = carModel;
+                    userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                    userCarModel.car_type = String.valueOf(vehicleType);
+                    userCarModel.fk_car_id = this.carModel.id;
+                    if (updateCar) {
+                        updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
+                    } else {
+                        addUserCar(this, userCarModel, addCar);
+                    }
                 }
             }
         });
@@ -207,7 +235,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             }
             setSpinner(2);
         } else if (apiTag.equalsIgnoreCase(eGetModelApi)) {
-           carModels = CarModel.getCarModels(jsonElement);
+            carModels = CarModel.getCarModels(jsonElement);
 
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
@@ -343,5 +371,39 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 }
             });
         }
+    }
+
+    public void showDialog(Activity activity) {
+        final Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_km_add);
+
+        TextView submit = dialog.findViewById(R.id.updateProfileText);
+        TextView cancel = dialog.findViewById(R.id.cancelText);
+        EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
+
+        cancel.setOnClickListener(view -> dialog.cancel());
+
+        submit.setOnClickListener(view -> {
+
+            String kmsEditTextStr = kmsEditText.getText().toString().trim();
+            if (kmsEditTextStr.equalsIgnoreCase("")){
+                showMessage("Please enter kms you drive per year");
+                return;
+            }
+
+            Intent intent = new Intent(this, UploadProofOfPurchase.class);
+            intent.putExtra("carId", getIntent().getIntExtra("carId", 0));
+            intent.putExtra("vehicleType", getIntent().getIntExtra("vehicleType", 0));
+            intent.putExtra("newcarId", this.carModel.id);
+            intent.putExtra("newvehicleType", vehicleType);
+            intent.putExtra("isFromRewards", isFromRewards);
+            intent.putExtra("kms", kmsEditTextStr);
+            startActivity(intent);
+            dialog.cancel();
+        });
+
+        dialog.show();
     }
 }
