@@ -59,11 +59,10 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
-                android:fontFamily="@font/poppins_regular"
+                android:fontFamily="@font/poppins_medium"
                 android:text="Annual Travels (km)"
                 android:textColor="@color/black"
-                android:textSize="12dp"
-                android:textStyle="bold" />
+                android:textSize="12dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
                 android:id="@+id/tabsView"
@@ -138,11 +137,10 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:layout_below="@id/tabsView"
-                android:fontFamily="@font/poppins_regular"
+                android:fontFamily="@font/poppins_medium"
                 android:text="Years of Ownership"
                 android:textColor="@color/black"
-                android:textSize="12dp"
-                android:textStyle="bold" />
+                android:textSize="12dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
                 android:id="@+id/tabsView2"
@@ -218,11 +216,11 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
-                android:fontFamily="@font/poppins_regular"
+                android:fontFamily="@font/poppins_medium"
                 android:text="Province"
                 android:textColor="@color/black"
                 android:textSize="12dp"
-                android:textStyle="bold" />
+                />
 
             <com.luta.utils.NDSpinner
                 android:id="@+id/provinceSpinner"
@@ -267,11 +265,10 @@
                 android:layout_below="@id/line"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
-                android:fontFamily="@font/poppins_regular"
+                android:fontFamily="@font/poppins_medium"
                 android:text="Your New Car - Suggested by Luta"
                 android:textColor="@color/black"
-                android:textSize="13dp"
-                android:textStyle="bold" />
+                android:textSize="13dp" />
 
             <LinearLayout
                 android:id="@+id/linearLayout"
@@ -313,7 +310,7 @@
                         android:maxLines="1"
                         android:text="Year"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/yearTextData1"
@@ -352,7 +349,7 @@
                         android:maxLines="1"
                         android:text="Make"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/makeTextData1"
@@ -391,7 +388,7 @@
                         android:maxLines="1"
                         android:text="Model"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/modelTextData1"
@@ -430,7 +427,7 @@
                         android:maxLines="1"
                         android:text="Trim"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/trimDataText1"
@@ -459,7 +456,7 @@
                     <TextView
                         android:id="@+id/chooseYourOwnButton1"
                         android:layout_width="match_parent"
-                        android:layout_height="30dp"
+                        android:layout_height="40dp"
                         android:layout_below="@id/trimLine1"
                         android:layout_margin="15dp"
                         android:layout_marginStart="10dp"
@@ -507,7 +504,7 @@
                         android:maxLines="1"
                         android:text="Year"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/yearTextData2"
@@ -546,7 +543,7 @@
                         android:maxLines="1"
                         android:text="Make"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/makeTextData2"
@@ -585,7 +582,7 @@
                         android:maxLines="1"
                         android:text="Model"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/modelTextData2"
@@ -624,7 +621,7 @@
                         android:maxLines="1"
                         android:text="Trim"
                         android:textColor="@color/grey_1"
-                        android:textSize="10.5dp" />
+                        android:textSize="10dp" />
 
                     <TextView
                         android:id="@+id/trimDataText2"
@@ -653,7 +650,7 @@
                     <TextView
                         android:id="@+id/chooseYourOwnButton2"
                         android:layout_width="match_parent"
-                        android:layout_height="30dp"
+                        android:layout_height="40dp"
                         android:layout_below="@id/trimLine2"
                         android:layout_margin="15dp"
                         android:layout_marginStart="10dp"
@@ -683,7 +680,7 @@
                 android:layout_height="30dp"
                 android:layout_below="@id/lineVerticle"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="11dp"
                 android:background="@color/view1" />
 
             <View
@@ -692,7 +689,7 @@
                 android:layout_height="30dp"
                 android:layout_below="@id/lineVerticle1"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="11dp"
                 android:background="@color/view1" />
 
             <View
@@ -701,7 +698,7 @@
                 android:layout_height="30dp"
                 android:layout_below="@id/lineVerticle2"
                 android:layout_centerHorizontal="true"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="11dp"
                 android:background="@color/view1" />
 
             <View
@@ -720,7 +717,6 @@
                 android:layout_below="@id/lin1"
                 android:layout_marginStart="15dp"
                 android:layout_marginEnd="15dp"
-                android:layout_marginBottom="15dp"
                 android:background="@drawable/grey_box">
 
                 <TextView
@@ -729,7 +725,7 @@
                     android:layout_height="40dp"
                     android:layout_margin="1dp"
                     android:background="@drawable/grey_box_filled"
-                    android:fontFamily="@font/poppins_regular"
+                    android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
                     android:text="Comparison"
                     android:textColor="@color/black"
@@ -760,7 +756,7 @@
 
                         <View
                             android:id="@+id/line11"
-                            android:layout_width="0.8dp"
+                            android:layout_width="0.9dp"
                             android:layout_height="50dp"
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
@@ -780,7 +776,7 @@
 
                         <View
                             android:id="@+id/line1111"
-                            android:layout_width="0.8dp"
+                            android:layout_width="0.9dp"
                             android:layout_height="50dp"
                             android:layout_below="@+id/annualGHGEmissionText"
                             android:layout_alignParentEnd="true"
@@ -808,7 +804,7 @@
 
                         <View
                             android:id="@+id/line22"
-                            android:layout_width="0.8dp"
+                            android:layout_width="0.9dp"
                             android:layout_height="50dp"
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
@@ -827,7 +823,7 @@
 
                         <View
                             android:id="@+id/line222"
-                            android:layout_width="0.8dp"
+                            android:layout_width="0.9dp"
                             android:layout_height="50dp"
                             android:layout_below="@+id/line22"
                             android:layout_alignParentEnd="true"
@@ -873,7 +869,7 @@
                 <View
                     android:id="@+id/line111"
                     android:layout_width="match_parent"
-                    android:layout_height="0.7dp"
+                    android:layout_height="0.9dp"
                     android:layout_marginTop="90dp"
                     android:background="@color/view1" />
 
@@ -884,55 +880,69 @@
                 android:layout_width="match_parent"
                 android:layout_height="4dp"
                 android:layout_below="@id/relativeLayout"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="15dp"
                 android:layout_marginBottom="15dp"
                 android:background="#F3F3F3" />
 
+            <TextView
+                android:id="@+id/planYourChoiceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/lin11"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Plan Your Choice"
+                android:textColor="@color/black"
+                android:textSize="13dp" />
+
             <ImageView
                 android:id="@+id/carChoiceOneButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_below="@id/lin11"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_marginTop="5dp"
+                android:layout_below="@id/planYourChoiceText"
                 android:layout_marginStart="15dp"
-                android:padding="10dp"
+                android:padding="9dp"
                 android:src="@drawable/selected_radio_button" />
 
             <TextView
                 android:id="@+id/carOneTextView"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_below="@id/lin11"
-                android:layout_marginStart="5dp"
+                android:layout_height="35dp"
+                android:layout_below="@id/planYourChoiceText"
+                android:layout_marginStart="0dp"
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="carOne"
+                android:layout_marginTop="5dp"
                 android:textColor="@color/textGrey"
-                android:textSize="11.5dp" />
+                android:textSize="11dp" />
 
             <ImageView
                 android:id="@+id/carChoiceTwoButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
                 android:layout_below="@id/carChoiceOneButton"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="5dp"
-                android:padding="10dp"
+                android:padding="11dp"
                 android:src="@drawable/unselected_radio_button" />
 
             <TextView
                 android:id="@+id/carTwoTextView"
                 android:layout_width="wrap_content"
-                android:layout_height="40dp"
+                android:layout_height="35dp"
                 android:layout_below="@id/carChoiceOneButton"
-                android:layout_marginStart="5dp"
+                android:layout_marginStart="0dp"
                 android:layout_marginTop="5dp"
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="CarTwo"
                 android:textColor="@color/textGrey"
-                android:textSize="11.5dp" />
+                android:textSize="11dp" />
 
 
         </RelativeLayout>
