@@ -61,6 +61,13 @@ public class Home extends Fragment {
         automobileText = view.findViewById(R.id.automobileText);
         automobileAuditReportText = view.findViewById(R.id.automobileAuditReportText);
 
+        furnaceText.setText("Start Your");
+        furnaceReportAuditText.setText("Furnace Audit");
+        centralAcText.setText("Start Your");
+        centralAcTextReportAuditText.setText("Central AC Audit");
+        automobileText.setText("Start Your");
+        automobileAuditReportText.setText("Automobile Report");
+
         editFurnaceIcon.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), FurnaceAddress.class);
             intent = getIntent(intent);
@@ -84,7 +91,7 @@ public class Home extends Fragment {
 
         furnaceView.setOnClickListener(view -> {
             if (isFuranceAdded) {
-                startActivity(setIntent());
+                startActivity(setIntent(1));
                 return;
             }
             Intent intent = new Intent(getActivity(), FurnaceAddress.class);
@@ -94,7 +101,7 @@ public class Home extends Fragment {
 
         centralAcView.setOnClickListener(view -> {
             if (isAirConditionAdded) {
-                startActivity(setIntent());
+                startActivity(setIntent(2));
                 return;
             }
             Intent intent = new Intent(getActivity(), FurnaceAddress.class);
@@ -105,7 +112,7 @@ public class Home extends Fragment {
 
         automobileView.setOnClickListener(view -> {
             if (isAutoMobileAdded) {
-                startActivity(setIntent());
+                startActivity(setIntent(3));
                 return;
             }
             Intent intent = new Intent(getActivity(), SelectYourCar.class);
@@ -190,7 +197,7 @@ public class Home extends Fragment {
 
         } else {
             automobileText.setText("Start Your");
-            automobileAuditReportText.setText("Automobile Audit");
+            automobileAuditReportText.setText("Automobile Report");
 
             if (autoMobileEditIcon.getVisibility() != View.GONE){
                 autoMobileEditIcon.setVisibility(View.GONE);
@@ -198,7 +205,7 @@ public class Home extends Fragment {
         }
     }
 
-    private Intent setIntent() {
+    private Intent setIntent(int i) {
         Intent intent = new Intent(getActivity(), EnergyReport.class);
         intent.putExtra("isFuranceAdded", isFuranceAdded);
         intent.putExtra("isAirConditionAdded", isAirConditionAdded);
@@ -206,6 +213,7 @@ public class Home extends Fragment {
         intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        intent.putExtra("whichView", i);
         return intent;
     }
 

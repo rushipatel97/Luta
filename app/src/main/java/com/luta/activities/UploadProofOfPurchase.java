@@ -65,7 +65,7 @@ public class UploadProofOfPurchase extends AppCompatActivity {
             nrCanAutoMobileAuditModel.new_nr_can_car_type = String.valueOf(newvehicleType);
             nrCanAutoMobileAuditModel.old_nr_can_car_type = String.valueOf(oldvehicleType);
             nrCanAutoMobileAuditModel.kilometer_per_year = kilometer_per_year;
-            nrCanAutoMobileAuditModel.status = "0";
+            nrCanAutoMobileAuditModel.status = "1";
         }
 
         setIds();

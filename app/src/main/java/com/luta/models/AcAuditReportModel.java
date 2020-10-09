@@ -17,8 +17,8 @@ public class AcAuditReportModel implements Parcelable {
     public int ghg_emissions_cost;
     public int savings;
     public int ghg_emission_reduction;
-    public int equivalent_to_number_of_trees;
-
+    public double equivalent_to_number_of_trees;
+    public double equivalent_to_number_of_trees_old;
 
     public AcAuditReportModel() {
         this.cooling_capacity_tons = cooling_capacity_tons;
@@ -45,7 +45,8 @@ public class AcAuditReportModel implements Parcelable {
         ghg_emissions_cost = Commons.getJsonInt(jsonObject, "ghg_emissions_cost");
         savings = Commons.getJsonInt(jsonObject, "savings");
         ghg_emission_reduction = Commons.getJsonInt(jsonObject, "ghg_emission_reduction");
-        equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
+        equivalent_to_number_of_trees = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees");
+        equivalent_to_number_of_trees_old = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees_old");
     }
 
     @Override
@@ -65,7 +66,8 @@ public class AcAuditReportModel implements Parcelable {
         dest.writeInt(this.ghg_emissions_cost);
         dest.writeInt(this.savings);
         dest.writeInt(this.ghg_emission_reduction);
-        dest.writeInt(this.equivalent_to_number_of_trees);
+        dest.writeDouble(this.equivalent_to_number_of_trees);
+        dest.writeDouble(this.equivalent_to_number_of_trees_old);
     }
 
     protected AcAuditReportModel(Parcel in) {
@@ -79,7 +81,8 @@ public class AcAuditReportModel implements Parcelable {
         this.ghg_emissions_cost = in.readInt();
         this.savings = in.readInt();
         this.ghg_emission_reduction = in.readInt();
-        this.equivalent_to_number_of_trees = in.readInt();
+        this.equivalent_to_number_of_trees = in.readDouble();
+        this.equivalent_to_number_of_trees_old = in.readDouble();
     }
 
     public static final Creator<AcAuditReportModel> CREATOR = new Creator<AcAuditReportModel>() {

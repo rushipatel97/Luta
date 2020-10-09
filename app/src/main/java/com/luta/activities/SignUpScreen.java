@@ -108,11 +108,14 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             }
 
             UserModel userModel = new UserModel();
+            userModel.username = userNameStr;
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
             userModel.email_address = emailStr;
             userModel.postalcode = postalStr;
             userModel.password = passwordStr;
+            userModel.city = "Toronto";
+            userModel.province = "Canada";
 
             signUpApiCall(this, userModel, signupApi);
         });

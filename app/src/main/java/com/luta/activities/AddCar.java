@@ -97,10 +97,6 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         isFromRewards = getIntent().getBooleanExtra("isFromRewards", false);
         oldCar = getIntent().getBooleanExtra("oldCar", false);
 
-        if (isFromRewards) {
-            titleText.setText("Select Your old Car");
-        }
-
         if (updateCar) {
             titleText.setText("Update Car");
             userCarModel = getIntent().getParcelableExtra("carModel");
@@ -118,6 +114,13 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         } else {
             titleText.setText("Add Car");
             nextButton.setText("Add");
+        }
+
+        if (isFromRewards) {
+            titleText.setText("Select Your old car");
+            if (oldCar){
+                titleText.setText("Select Your new car");
+            }
         }
 
         nextButton.setOnClickListener(view -> {

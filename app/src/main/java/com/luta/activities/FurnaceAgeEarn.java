@@ -68,6 +68,10 @@ public class FurnaceAgeEarn extends AppCompatActivity {
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        if (furnaceAuditModel != null){
+            setRadioButtons(furnaceAuditModel.current_furnace_age);
+        }
     }
 
     private void setRadioButtons(int i) {

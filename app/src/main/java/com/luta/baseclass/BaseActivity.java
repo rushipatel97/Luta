@@ -12,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.luta.activities.BottomNavigation;
 import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
@@ -19,6 +20,7 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
+import com.luta.models.DeviceTokenModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
@@ -42,7 +44,15 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
+import static com.luta.utils.Commons.Get7DaysChallenge;
+import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.NoInternetConnection;
+import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.airGetApi;
+import static com.luta.utils.Commons.automobileGetApi;
+import static com.luta.utils.Commons.furanceGetApi;
+import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.newsLetterApi;
 
 public class BaseActivity extends AppCompatActivity {
 
@@ -572,10 +582,10 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void updateDeviceToken(Context context, int userId, String tag) {
+    public void updateDeviceToken(Context context, DeviceTokenModel deviceTokenModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.serviceCall("user/updatedevicetoken", authToken);
+        Call<JsonElement> call = apiService.serviceCall("user/updatedevicetoken", authToken, deviceTokenModel);
         servicecall(context, call, tag);
     }
 
@@ -633,13 +643,30 @@ public class BaseActivity extends AppCompatActivity {
             }
         }
 
-        progressDialog = ProgressDialog.show(context);
+        if (!tag.equalsIgnoreCase(newsLetterApi) && !tag.equalsIgnoreCase(airGetApi) &&
+                !tag.equalsIgnoreCase(furanceGetApi) &&
+                !tag.equalsIgnoreCase(automobileGetApi) &&
+                !tag.equalsIgnoreCase(UsergetApi) &&
+                !tag.equalsIgnoreCase(GetDailyChallenge) &&
+                !tag.equalsIgnoreCase(Get7DaysChallenge) &&
+                !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
+            progressDialog = ProgressDialog.show(context);
+        }
 
         call.enqueue(new Callback<JsonElement>() {
             @Override
             public void onResponse(@NonNull Call<JsonElement> call, @NonNull Response<JsonElement> jsonElement) {
                 if (!((AppCompatActivity) context).isDestroyed()) {
-                    dismissDialog(context);
+                    if (!tag.equalsIgnoreCase(newsLetterApi) &&
+                            !tag.equalsIgnoreCase(airGetApi) &&
+                            !tag.equalsIgnoreCase(furanceGetApi) &&
+                            !tag.equalsIgnoreCase(automobileGetApi) &&
+                            !tag.equalsIgnoreCase(UsergetApi) &&
+                            !tag.equalsIgnoreCase(GetDailyChallenge) &&
+                            !tag.equalsIgnoreCase(Get7DaysChallenge) &&
+                            !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
+                        dismissDialog(context);
+                    }
 
                     if (!tag.equalsIgnoreCase("accesstoken")) {
                         ResponseInterface responseInterface = (ResponseInterface) context;
@@ -697,6 +724,14 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void parseLoginSignup(JsonElement jsonElement, boolean isLogin) {
+        if (jsonElement == null || !(jsonElement instanceof JsonObject)){
+            if (isLogin) {
+                showMessage("Username and password do not match");
+            } else {
+                showMessage("Something went wrong");
+            }
+            return;
+        }
         String authToken = Commons.getJsonString(jsonElement.getAsJsonObject(), "authenticationToken");
 
         if (authToken == null || authToken.equalsIgnoreCase("")) {
@@ -715,6 +750,10 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
+
+        DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
+                authToken, "", 0, "", 1);
+        //updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
         Intent intent = new Intent(this, BottomNavigation.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

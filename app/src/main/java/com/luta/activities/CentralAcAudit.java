@@ -94,6 +94,10 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        if (airConditionAuditModel != null) {
+            setRadioButtons(airConditionAuditModel.current_furnace_age);
+        }
     }
 
     private void setRadioButtons(int i) {

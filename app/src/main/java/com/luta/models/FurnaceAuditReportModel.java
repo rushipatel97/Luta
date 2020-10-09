@@ -8,7 +8,7 @@ import com.luta.utils.Commons;
 
 public class FurnaceAuditReportModel implements Parcelable {
 
-    public int gas_cost;
+    public double gas_cost;
     public int typical_average_house_gas_consumption;
     public int typical_portion_of_gas_uses_for_space_heating_percentage;
     public int natural_gas_carbon_content;
@@ -43,7 +43,7 @@ public class FurnaceAuditReportModel implements Parcelable {
     }
 
     public void decodeJson(JsonObject jsonObject) {
-        gas_cost = Commons.getJsonInt(jsonObject, "gas_cost");
+        gas_cost = Commons.getJsonDouble(jsonObject, "gas_cost");
         typical_average_house_gas_consumption = Commons.getJsonInt(jsonObject, "typical_average_house_gas_consumption");
         typical_portion_of_gas_uses_for_space_heating_percentage = Commons.getJsonInt(jsonObject, "typical_portion_of_gas_uses_for_space_heating_percentage");
         natural_gas_carbon_content = Commons.getJsonInt(jsonObject, "natural_gas_carbon_content");
@@ -65,7 +65,7 @@ public class FurnaceAuditReportModel implements Parcelable {
 
     @Override
     public void writeToParcel(Parcel dest, int flags) {
-        dest.writeInt(this.gas_cost);
+        dest.writeDouble(this.gas_cost);
         dest.writeInt(this.typical_average_house_gas_consumption);
         dest.writeInt(this.typical_portion_of_gas_uses_for_space_heating_percentage);
         dest.writeInt(this.natural_gas_carbon_content);
@@ -81,7 +81,7 @@ public class FurnaceAuditReportModel implements Parcelable {
     }
 
     protected FurnaceAuditReportModel(Parcel in) {
-        this.gas_cost = in.readInt();
+        this.gas_cost = in.readDouble();
         this.typical_average_house_gas_consumption = in.readInt();
         this.typical_portion_of_gas_uses_for_space_heating_percentage = in.readInt();
         this.natural_gas_carbon_content = in.readInt();

@@ -206,7 +206,7 @@ public class Rewards extends Fragment {
 
         if (airConditionAuditModel != null) {
             if (airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees > 0) {
-                strings.add(airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
+                strings.add((int) airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
                 stringsNames.add("AC\nAudit");
             }
         }

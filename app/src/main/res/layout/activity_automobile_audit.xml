@@ -798,7 +798,6 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="1111"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
@@ -817,7 +816,6 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="11111"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
@@ -845,7 +843,6 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="1111"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
@@ -858,11 +855,8 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="1111"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
-
-
                     </RelativeLayout>
                 </LinearLayout>
 
@@ -927,7 +921,7 @@
                 android:layout_below="@id/carChoiceOneButton"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="5dp"
-                android:padding="11dp"
+                android:padding="9dp"
                 android:src="@drawable/unselected_radio_button" />
 
             <TextView

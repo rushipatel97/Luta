@@ -78,7 +78,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
             furnaceAuditModel.postal_code = "";
             furnaceAuditModel.status = "0";
 
-            if (this.furnaceAuditModel != null){
+            if (this.furnaceAuditModel != null) {
                 this.furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
                 this.furnaceAuditModel.current_furnace_age = furanceAge;
                 this.furnaceAuditModel.current_furnace_type = furanceType;
@@ -88,7 +88,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
                 this.furnaceAuditModel.status = "0";
 
                 updateFurnaceAuditById(this, this.furnaceAuditModel.id, this.furnaceAuditModel, furancePutApi);
-            }else {
+            } else {
                 addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
             }
         });
@@ -104,6 +104,10 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
         midEfficiencyView.setOnClickListener(view -> setViewBackground(1));
 
         hignEfficiencyView.setOnClickListener(view -> setViewBackground(2));
+
+        if (furnaceAuditModel != null) {
+            setViewBackground(furnaceAuditModel.current_furnace_type);
+        }
     }
 
     private void setViewBackground(int j) {
@@ -146,7 +150,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(furancePostApi) ||
-        apiTag.equalsIgnoreCase(furancePutApi)) {
+                apiTag.equalsIgnoreCase(furancePutApi)) {
             this.furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
             Intent intent = new Intent(this, EnergyReport.class);
             intent = getIntent(intent);

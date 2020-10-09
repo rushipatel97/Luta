@@ -29,7 +29,6 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private ArrayList<Integer> years = new ArrayList<>();
     private ArrayList<String> make = new ArrayList<>();
     private ArrayList<String> models = new ArrayList<>();
-    private ArrayList<String> modelsTrimId = new ArrayList<>();
     private NDSpinner carYearSpinner;
     private NDSpinner carMakeSpinner;
     private NDSpinner carModelSpinner;
@@ -37,9 +36,6 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private TextView carMakeText;
     private TextView carModelText;
     private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
-    private boolean isYear;
-    private boolean isMake;
-    private boolean isModel;
     private int vc_trimid = 0;
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
@@ -47,6 +43,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    private boolean isFirst;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,18 +128,26 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
     private void setSpinner(int which) {
         if (which == 1) {
+            isFirst = true;
             carModelText.setText("");
             carMakeText.setText("");
             ArrayAdapter<Integer> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, years);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
 
+            if (autoMobileAuditModel != null && isFirst) {
+                vc_trimid = autoMobileAuditModel.user_car_vincentric_trimid;
+
+                carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model);
+                carMakeText.setText(autoMobileAuditModel.vincentricCarModel.car_make);
+                carYearText.setText(autoMobileAuditModel.vincentricCarModel.car_year + "");
+            }
             carYearSpinner.setAdapter(spinnerAdapter);
 
             carYearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isYear) {
-                        isYear = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     carYearText.setText(years.get(i) + "");
@@ -155,6 +160,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
         } else if (which == 2) {
+            isFirst = true;
             carModelText.setText("");
             carMakeText.setText("");
 
@@ -164,11 +170,10 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
             carMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isMake) {
-                        isMake = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
-
                     carMakeText.setText(make.get(i));
 
                     getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
@@ -181,14 +186,16 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
         } else if (which == 3) {
+            isFirst = true;
             carModelText.setText("");
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, models);
             carModelSpinner.setAdapter(spinnerAdapter);
             carModelSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isModel) {
-                        isModel = true;
+
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     carModelText.setText(models.get(i));

@@ -40,6 +40,7 @@ import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
+import com.luta.utils.ProgressDialog;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -50,18 +51,20 @@ import java.util.List;
 import java.util.Locale;
 
 import static com.luta.utils.Commons.Get7DaysChallenge;
+import static com.luta.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
 public class BottomNavigation extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry {
 
+    private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
     private int position = 0;
     private ImageView lastItem;
-    private RelativeLayout homeView, challengeView, rewardsView, resourcesView, moreView;
     private ImageView homeTab, challengeTab, rewardsTab, resourceTab, moreTab;
     private ImageView editCarIcon, addDataIcon, graphIcon;
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
@@ -94,11 +97,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     }
 
     private void setIds() {
-        homeView = findViewById(R.id.homeView);
-        challengeView = findViewById(R.id.challengeView);
-        rewardsView = findViewById(R.id.rewardsView);
-        resourcesView = findViewById(R.id.resourcesView);
-        moreView = findViewById(R.id.moreView);
+        RelativeLayout homeView = findViewById(R.id.homeView);
+        RelativeLayout challengeView = findViewById(R.id.challengeView);
+        RelativeLayout rewardsView = findViewById(R.id.rewardsView);
+        RelativeLayout resourcesView = findViewById(R.id.resourcesView);
+        RelativeLayout moreView = findViewById(R.id.moreView);
         homeTab = findViewById(R.id.homeTab);
         challengeTab = findViewById(R.id.challengeTab);
         rewardsTab = findViewById(R.id.rewardsTab);
@@ -159,16 +162,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             setTitleTextAndIcons(5);
         });
 
-
-        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-        getNewsLetters(this, Commons.newsLetterApi);
-        getAirConditionAudit(this, Commons.airGetApi);
-        getFurnaceAudit(this, Commons.furanceGetApi);
-        getAutomobileAudit(this, Commons.automobileGetApi);
-        getUserDetailsById(this, userId, UsergetApi);
-        getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
-        getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
-        getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
+        callApis();
     }
 
     public void setTitleTextAndIcons(int pageNum) {
@@ -307,9 +301,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallenge)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             counter();
+        } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
+            last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
+            getUserDailyEngagement(this, entryDate, GetDailyChallengeTab);
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             challenge.setView(dailyEngagementModels, last7EngagementModels);
+        } else if (apiTag.equalsIgnoreCase(postDailyChallenge)) {
+            getUserEngagementOfLastSevenDays(this, Get7DaysChallengeTab);
         } else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
             ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
             if (nrCanAutoMobileAuditModels.size() > 0) {
@@ -490,7 +489,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
                     userId, entryDate, kms, modeOfTransportation, "",
                     carType, number, System.currentTimeMillis());
-            addUserDailyEngagement(this, dailyEngagementModel, Commons.postDailyChallenge);
+            addUserDailyEngagement(this, dailyEngagementModel, postDailyChallenge);
 
             dialog.dismiss();
         });
@@ -539,6 +538,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private void counter() {
         apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount) {
+
+            if (!isDestroyed() && progressDialog != null && progressDialog.isShowing()) {
+                progressDialog.dismiss();
+            }
             home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
             rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel, autoMobileAuditModel);
             more.setView(userModel);
@@ -612,5 +615,21 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         entryDate = df.format(c);
         return df.format(c);
+    }
+
+    private void callApis(){
+        totalApiCount = 8;
+        apiCounter = 0;
+
+        progressDialog = ProgressDialog.show(this);
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        getNewsLetters(this, Commons.newsLetterApi);
+        getAirConditionAudit(this, Commons.airGetApi);
+        getFurnaceAudit(this, Commons.furanceGetApi);
+        getAutomobileAudit(this, Commons.automobileGetApi);
+        getUserDetailsById(this, userId, UsergetApi);
+        getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
+        getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
+        getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
     }
 }

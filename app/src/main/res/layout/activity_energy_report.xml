@@ -156,7 +156,7 @@
 
                 <Spinner
                     android:id="@+id/selectionSpinner"
-                    android:layout_width="120dp"
+                    android:layout_width="150dp"
                     android:layout_height="30dp"
                     android:layout_alignParentEnd="true"
                     android:layout_marginStart="15dp"
@@ -182,7 +182,6 @@
                          android:textColor="@color/black"
                          android:textSize="12dp" />-->
 
-
                 <ImageView
                     android:layout_width="30dp"
                     android:layout_height="30dp"
@@ -192,7 +191,8 @@
                     android:padding="8dp"
                     android:rotation="90"
                     android:src="@drawable/left_right"
-                    app:tint="@color/iconInactiveColor" />
+                    app:tint="@color/iconInactiveColor"
+                    android:contentDescription="@string/app_name" />
 
                 <RelativeLayout
                     android:id="@+id/graphView"
@@ -206,7 +206,7 @@
                         android:layout_height="10dp"
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="30dp"
-                        android:layout_marginEnd="15dp"
+                        android:layout_marginEnd="55dp"
                         android:layout_toStartOf="@id/currentEstimatedAnnualEnergyCostValue"
                         android:progress="60"
                         app:ahp_backgroundColor="@color/transperent"
@@ -233,7 +233,7 @@
                         android:layout_below="@id/currentEstimatedAnnualEnergyCostProgress"
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="20dp"
-                        android:layout_marginEnd="15dp"
+                        android:layout_marginEnd="55dp"
                         android:progress="46"
                         app:ahp_backgroundColor="@color/transperent"
                         app:ahp_cornerRadius="0dp"
@@ -260,7 +260,7 @@
                         android:layout_below="@id/optimalAnnualEnegyProgressBar"
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="20dp"
-                        android:layout_marginEnd="15dp"
+                        android:layout_marginEnd="55dp"
                         android:progress="40"
                         app:ahp_backgroundColor="@color/transperent"
                         app:ahp_cornerRadius="0dp"
@@ -470,10 +470,28 @@
                     android:textSize="14dp" />
 
                 <TextView
-                    android:id="@+id/takeAcAuditButton"
+                    android:id="@+id/takeFuranceAuditButton"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
                     android:layout_below="@id/freeConsultasnButton"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/unselected_button"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="Take Furance Audit"
+                    android:textAllCaps="false"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/takeAccAuditButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/takeFuranceAuditButton"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"
@@ -491,7 +509,7 @@
                     android:id="@+id/bookTestDriveButton"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
-                    android:layout_below="@id/takeAcAuditButton"
+                    android:layout_below="@id/takeAccAuditButton"
                     android:layout_marginStart="15dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"

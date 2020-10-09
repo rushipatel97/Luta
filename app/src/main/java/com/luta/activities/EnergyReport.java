@@ -14,19 +14,19 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
+import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.daasuu.ahp.AnimateHorizontalProgressBar;
 import com.luta.R;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 
+import java.util.ArrayList;
+
 public class EnergyReport extends AppCompatActivity {
 
-    private String[] dropdownOptionStrings = {"Furnace", "Automobile", "Air Conditioning", "Total"};
-    private boolean isGhgButtonSelected;
-    private boolean isFuranceAdded;
-    private boolean isAirConditionAdded;
-    private boolean isAutoMobileAdded;
+    private ArrayList<String> dropdownOptionStrings = new ArrayList<>();
+    private boolean isGhgButtonSelected = true;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -34,8 +34,16 @@ public class EnergyReport extends AppCompatActivity {
     private TextView numOfTrees;
     private int valueCurrentGhgFurnace, valueOptimalGhgFurnace, valueEstimatedGhgFurnace, valueCurrent$$$Furnace, valueOptimal$$$Furnace, valueEstimated$$$Furnace;
     private int valueCurrentGhgAC, valueOptimalGhgAc, valueEstimatedGhgAC, valueCurrent$$$AC, valueOptimal$$$AC, valueEstimated$$$AC;
-    private double valueCurrentGhgAutoMobile, valueOptimalGhgAutoMobile, valueEstimatedGhgAutoMobile;
+    private int valueCurrentGhgAutoMobile, valueOptimalGhgAutoMobile, valueEstimatedGhgAutoMobile;
     private int numOfTreesValueFurnace, numOfTreesValueAC;
+    private TextView bookTestDriveButton;
+    private TextView currentEstimatedAnnualEnergyCostValue;
+    private TextView optimalAnnualEnegyValue;
+    private TextView estimatedAnnualenergyCostReductionValue;
+    private AnimateHorizontalProgressBar currentEstimatedAnnualEnergyCostProgress;
+    private AnimateHorizontalProgressBar optimalAnnualEnegyProgressBar;
+    private AnimateHorizontalProgressBar estimatedAnnualenergyCostReduction;
+    private SegmentedButtonGroup tabsView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -45,46 +53,108 @@ public class EnergyReport extends AppCompatActivity {
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
         autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
-        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
-        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
-        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+
+        if (furnaceAuditModel != null) {
+            dropdownOptionStrings.add("Furnace");
+        }
+
+        if (airConditionAuditModel != null) {
+            dropdownOptionStrings.add("Air Conditioning");
+        }
+
+        if (autoMobileAuditModel != null) {
+            dropdownOptionStrings.add("Automobile");
+        }
+
+        if (dropdownOptionStrings.size() > 1) {
+            dropdownOptionStrings.add("Total");
+        }
 
         setId();
     }
 
     private void setId() {
         TextView freeConsultasnButton = findViewById(R.id.freeConsultasnButton);
-        TextView bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
+        bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
+        TextView takeFuranceAuditButton = findViewById(R.id.takeFuranceAuditButton);
+        TextView takeAccAuditButton = findViewById(R.id.takeAccAuditButton);
         TextView disclaimerTextView = findViewById(R.id.disclaimerTextView);
-        TextView currentEstimatedAnnualEnergyCostValue = findViewById(R.id.currentEstimatedAnnualEnergyCostValue);
-        TextView optimalAnnualEnegyValue = findViewById(R.id.optimalAnnualEnegyValue);
-        TextView estimatedAnnualenergyCostReductionValue = findViewById(R.id.estimatedAnnualenergyCostReductionValue);
-        AnimateHorizontalProgressBar currentEstimatedAnnualEnergyCostProgress = findViewById(R.id.currentEstimatedAnnualEnergyCostProgress);
-        AnimateHorizontalProgressBar optimalAnnualEnegyProgressBar = findViewById(R.id.optimalAnnualEnegyProgressBar);
-        AnimateHorizontalProgressBar estimatedAnnualenergyCostReduction = findViewById(R.id.estimatedAnnualenergyCostReduction);
-        //TextView dropDownOptionText = findViewById(R.id.dropDownOptionText);
+        currentEstimatedAnnualEnergyCostValue = findViewById(R.id.currentEstimatedAnnualEnergyCostValue);
+        optimalAnnualEnegyValue = findViewById(R.id.optimalAnnualEnegyValue);
+        estimatedAnnualenergyCostReductionValue = findViewById(R.id.estimatedAnnualenergyCostReductionValue);
+        currentEstimatedAnnualEnergyCostProgress = findViewById(R.id.currentEstimatedAnnualEnergyCostProgress);
+        optimalAnnualEnegyProgressBar = findViewById(R.id.optimalAnnualEnegyProgressBar);
+        estimatedAnnualenergyCostReduction = findViewById(R.id.estimatedAnnualenergyCostReduction);
         ImageView backIcon = findViewById(R.id.backIcon);
         SegmentedButton ghgButton = findViewById(R.id.ghgButton);
         SegmentedButton $$$Button = findViewById(R.id.buttonTwo);
         Spinner selectionSpinner = findViewById(R.id.selectionSpinner);
         treeValueTextView = findViewById(R.id.treeValueTextView);
         numOfTrees = findViewById(R.id.numOfTrees);
+        tabsView = findViewById(R.id.tabsView);
 
-        ArrayAdapter spinnerAdapter = new ArrayAdapter(this, R.layout.activity_spinner, dropdownOptionStrings);
+        if (furnaceAuditModel != null || airConditionAuditModel != null) {
+            freeConsultasnButton.setVisibility(View.VISIBLE);
+        } else {
+            freeConsultasnButton.setVisibility(View.GONE);
+        }
+
+        if (furnaceAuditModel != null) {
+            takeFuranceAuditButton.setVisibility(View.GONE);
+        } else {
+            takeFuranceAuditButton.setVisibility(View.VISIBLE);
+        }
+
+        if (airConditionAuditModel != null) {
+            takeAccAuditButton.setVisibility(View.GONE);
+        } else {
+            takeAccAuditButton.setVisibility(View.VISIBLE);
+        }
+
+        if (autoMobileAuditModel != null) {
+            bookTestDriveButton.setText("Book a Test Drive");
+        } else {
+            bookTestDriveButton.setText("Take Automobile Audit");
+        }
+
+        tabsView.setOnPositionChangedListener(position -> {
+            isGhgButtonSelected = position == 0;
+
+            if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Furnace")) {
+                setFurance();
+                tabsView.setVisibility(View.VISIBLE);
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Air Conditioning")) {
+                setAirCondition();
+                tabsView.setVisibility(View.VISIBLE);
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+                setAutomobile();
+                tabsView.setVisibility(View.INVISIBLE);
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Total")) {
+                setTotal();
+                tabsView.setVisibility(View.VISIBLE);
+            }
+        });
+
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, dropdownOptionStrings);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         selectionSpinner.setAdapter(spinnerAdapter);
-
-     /*   dropDownOptionText.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                selectionSpinner.performClick();
-            }
-        });*/
 
         selectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                // dropDownOptionText.setText(dropdownOptionStrings[i]);
+                if (dropdownOptionStrings.get(i).equalsIgnoreCase("Furnace")) {
+                    setFurance();
+                    tabsView.setVisibility(View.VISIBLE);
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Air Conditioning")) {
+                    setAirCondition();
+                    tabsView.setVisibility(View.VISIBLE);
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Automobile")) {
+                    setAutomobile();
+                    tabsView.setVisibility(View.INVISIBLE);
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Total")) {
+                    setTotal();
+                    tabsView.setVisibility(View.VISIBLE);
+                }
             }
 
             @Override
@@ -97,127 +167,56 @@ public class EnergyReport extends AppCompatActivity {
         text = "<b>Disclaimer:</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
 
-        backIcon.setOnClickListener(view -> finish());
+        backIcon.setOnClickListener(view -> onBackPressed());
 
         freeConsultasnButton.setOnClickListener(view -> {
             Intent intent = new Intent(EnergyReport.this, BookFreeHomeConsultation.class);
             startActivity(intent);
         });
 
-        bookTestDriveButton.setOnClickListener(view -> {
-            Intent intent = new Intent(EnergyReport.this, BookTestDriveAddress.class);
-            intent.putExtra("automobileAudit", autoMobileAuditModel);
+        takeAccAuditButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FurnaceAddress.class);
+            intent = getIntent(intent);
+            intent.putExtra("isAcAudit", true);
             startActivity(intent);
         });
 
-        ghgButton.setOnClickListener(view -> isGhgButtonSelected = true);
+        takeFuranceAuditButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FurnaceAddress.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+        });
 
-        $$$Button.setOnClickListener(view -> isGhgButtonSelected = false);
-
-        if (furnaceAuditModel != null) {
-            valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
-            valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
-            valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
-
-            valueCurrent$$$Furnace = valueCurrentGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost;
-            valueOptimal$$$Furnace = valueOptimalGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost;
-            valueEstimated$$$Furnace = valueEstimatedGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost;
-
-            numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
-
-            if (isGhgButtonSelected) {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgFurnace);
-                optimalAnnualEnegyValue.setText(valueOptimalGhgFurnace);
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgFurnace);
-
-                currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrentGhgFurnace);
-                optimalAnnualEnegyProgressBar.setProgress(valueOptimalGhgFurnace);
-                estimatedAnnualenergyCostReduction.setProgress(valueEstimatedGhgFurnace);
-
-                if (treeValueTextView.getVisibility() != View.VISIBLE) {
-                    treeValueTextView.setVisibility(View.VISIBLE);
-                }
-                numOfTrees.setText(numOfTreesValueFurnace);
+        bookTestDriveButton.setOnClickListener(view -> {
+            if (bookTestDriveButton.getText().toString().trim().equalsIgnoreCase("Book a Test Drive")) {
+                Intent intent = new Intent(EnergyReport.this, BookTestDriveAddress.class);
+                intent.putExtra("automobileAudit", autoMobileAuditModel);
+                startActivity(intent);
             } else {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrent$$$Furnace);
-                optimalAnnualEnegyValue.setText(valueOptimal$$$Furnace);
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimated$$$Furnace);
-
-                currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrent$$$Furnace);
-                optimalAnnualEnegyProgressBar.setProgress(valueOptimal$$$Furnace);
-                estimatedAnnualenergyCostReduction.setProgress(valueEstimated$$$Furnace);
-
-                if (treeValueTextView.getVisibility() != View.GONE) {
-                    treeValueTextView.setVisibility(View.GONE);
-                }
+                Intent intent = new Intent(this, SelectYourCar.class);
+                intent = getIntent(intent);
+                startActivity(intent);
+                finish();
             }
-        }
-        if (airConditionAuditModel != null) {
-            valueCurrentGhgAC = airConditionAuditModel.acAuditReportModel.existing_energy_usage / airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees;
-            valueOptimalGhgAc = airConditionAuditModel.acAuditReportModel.new_energy_usage / airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees;
-            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.energy_reduction / airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees;
+        });
 
-            valueCurrent$$$AC = valueCurrentGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
-            valueOptimal$$$AC = valueOptimalGhgAc * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
-            valueEstimated$$$AC = valueEstimatedGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
+    }
 
-            numOfTreesValueAC = (int) (valueEstimatedGhgAC / 10.2);
+    private Intent getIntent(Intent intent) {
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
 
+    private void setTotal() {
+        setFurance();
+        setAirCondition();
+        setAutomobile();
 
-            if (isGhgButtonSelected) {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAC);
-                optimalAnnualEnegyValue.setText(valueOptimalGhgAc);
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAC);
-
-                currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrentGhgAC);
-                optimalAnnualEnegyProgressBar.setProgress(valueOptimalGhgAc);
-                estimatedAnnualenergyCostReduction.setProgress(valueEstimatedGhgAC);
-
-                if (treeValueTextView.getVisibility() != View.VISIBLE) {
-                    treeValueTextView.setVisibility(View.VISIBLE);
-                }
-
-                numOfTrees.setText(numOfTreesValueAC);
-
-            } else {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrent$$$AC);
-                optimalAnnualEnegyValue.setText(valueOptimal$$$AC);
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimated$$$AC);
-
-                currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrent$$$AC);
-                optimalAnnualEnegyProgressBar.setProgress(valueOptimal$$$AC);
-                estimatedAnnualenergyCostReduction.setProgress(valueEstimated$$$AC);
-
-                if (treeValueTextView.getVisibility() != View.GONE) {
-                    treeValueTextView.setVisibility(View.GONE);
-                }
-            }
-        }
-
-        if (autoMobileAuditModel != null) {
-            valueCurrentGhgAutoMobile = autoMobileAuditModel.current_car_ghg_emission * 1000;
-            valueOptimalGhgAutoMobile = autoMobileAuditModel.selected_car_ghg_emission * 1000;
-            valueEstimatedGhgAutoMobile = valueCurrentGhgAutoMobile - valueOptimalGhgAutoMobile;
-
-            if (treeValueTextView.getVisibility() != View.VISIBLE) {
-                treeValueTextView.setVisibility(View.VISIBLE);
-            }
-
-            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + "");
-            optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "");
-            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAutoMobile + "");
-
-            currentEstimatedAnnualEnergyCostProgress.setProgress(Integer.parseInt(valueCurrentGhgAutoMobile + ""));
-            optimalAnnualEnegyProgressBar.setProgress(Integer.parseInt(valueOptimalGhgAutoMobile + ""));
-            estimatedAnnualenergyCostReduction.setProgress(Integer.parseInt(valueEstimatedGhgAutoMobile + ""));
-
-        }
-
-        //setTotalTab
-
-        int valueCurrentGhgTotal = (int) (valueCurrentGhgFurnace + valueCurrentGhgAC + valueCurrentGhgAutoMobile);
-        int valueOptimalGhgTotal = (int) (valueOptimalGhgFurnace + valueOptimalGhgAc + valueOptimalGhgAutoMobile);
-        int valueEstimatedGhgTotal = (int) (valueEstimatedGhgFurnace + valueEstimatedGhgAC + valueEstimatedGhgAutoMobile);
+        int valueCurrentGhgTotal = valueCurrentGhgFurnace + valueCurrentGhgAC + valueCurrentGhgAutoMobile;
+        int valueOptimalGhgTotal = valueOptimalGhgFurnace + valueOptimalGhgAc + valueOptimalGhgAutoMobile;
+        int valueEstimatedGhgTotal = (valueEstimatedGhgFurnace + valueEstimatedGhgAC + valueEstimatedGhgAutoMobile);
 
         int valueCurrent$$$Total = valueCurrent$$$Furnace + valueCurrent$$$AC;
         int valueOptimal$$$Total = valueOptimal$$$Furnace + valueOptimal$$$AC;
@@ -226,32 +225,150 @@ public class EnergyReport extends AppCompatActivity {
         int numOfTreesValue = numOfTreesValueFurnace + numOfTreesValueAC;
 
         if (isGhgButtonSelected) {
-            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal);
-            optimalAnnualEnegyValue.setText(valueOptimalGhgTotal);
-            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgTotal);
+            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal + "kg");
+            optimalAnnualEnegyValue.setText(valueOptimalGhgTotal + "kg");
+            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgTotal + "kg");
 
-            currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrentGhgTotal);
-            optimalAnnualEnegyProgressBar.setProgress(valueOptimalGhgTotal);
-            estimatedAnnualenergyCostReduction.setProgress(valueEstimatedGhgTotal);
+            currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgTotal * 100) / valueCurrentGhgTotal);
+            optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgTotal * 100) / valueCurrentGhgTotal);
+            estimatedAnnualenergyCostReduction.setProgress((valueEstimatedGhgTotal * 100) / valueCurrentGhgTotal);
 
             if (treeValueTextView.getVisibility() != View.VISIBLE) {
                 treeValueTextView.setVisibility(View.VISIBLE);
             }
 
-            numOfTrees.setText(numOfTreesValue);
+            numOfTrees.setText(numOfTreesValue + "");
 
         } else {
-            currentEstimatedAnnualEnergyCostValue.setText(valueCurrent$$$Total);
-            optimalAnnualEnegyValue.setText(valueOptimal$$$Total);
-            estimatedAnnualenergyCostReductionValue.setText(valueEstimated$$$Total);
+            currentEstimatedAnnualEnergyCostValue.setText("$" + valueCurrent$$$Total);
+            optimalAnnualEnegyValue.setText("$" + valueOptimal$$$Total);
+            estimatedAnnualenergyCostReductionValue.setText("$" + valueEstimated$$$Total);
 
-            currentEstimatedAnnualEnergyCostProgress.setProgress(valueCurrent$$$Total);
-            optimalAnnualEnegyProgressBar.setProgress(valueOptimal$$$Total);
-            estimatedAnnualenergyCostReduction.setProgress(valueEstimated$$$Total);
+            currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrent$$$Total * 100) / valueCurrent$$$Total);
+            optimalAnnualEnegyProgressBar.setProgress((valueOptimal$$$Total * 100) / valueCurrent$$$Total);
+            estimatedAnnualenergyCostReduction.setProgress((valueEstimated$$$Total * 100) / valueCurrent$$$Total);
 
             if (treeValueTextView.getVisibility() != View.GONE) {
                 treeValueTextView.setVisibility(View.GONE);
             }
         }
+    }
+
+    private void setAutomobile() {
+        if (autoMobileAuditModel != null) {
+            valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission * 1000);
+            valueOptimalGhgAutoMobile = (int) (autoMobileAuditModel.selected_car_ghg_emission * 1000);
+            valueEstimatedGhgAutoMobile = valueCurrentGhgAutoMobile - valueOptimalGhgAutoMobile;
+
+            if (treeValueTextView.getVisibility() != View.VISIBLE) {
+                treeValueTextView.setVisibility(View.VISIBLE);
+            }
+
+            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + "kg");
+            optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "kg");
+            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAutoMobile + "kg");
+
+            if (valueCurrentGhgAutoMobile == 0){
+                valueCurrentGhgAutoMobile = 1;
+            }
+            currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgAutoMobile * 100) / valueCurrentGhgAutoMobile);
+            optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgAutoMobile * 100) / valueCurrentGhgAutoMobile);
+            estimatedAnnualenergyCostReduction.setProgress((valueEstimatedGhgAutoMobile * 100) / valueCurrentGhgAutoMobile);
+        }
+    }
+
+    private void setAirCondition() {
+        if (airConditionAuditModel != null) {
+
+            double equivalentTress = airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees_old;
+            if (equivalentTress == 0) {
+                equivalentTress = 1;
+            }
+            valueCurrentGhgAC = (int) (airConditionAuditModel.acAuditReportModel.existing_energy_usage / equivalentTress);
+            valueOptimalGhgAc = (int) (airConditionAuditModel.acAuditReportModel.new_energy_usage / equivalentTress);
+            valueEstimatedGhgAC = (int) (airConditionAuditModel.acAuditReportModel.energy_reduction / equivalentTress);
+
+            valueCurrent$$$AC = valueCurrentGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
+            valueOptimal$$$AC = valueOptimalGhgAc * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
+            valueEstimated$$$AC = valueEstimatedGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
+
+            numOfTreesValueAC = (int) (valueEstimatedGhgAC / 10.2);
+
+            if (isGhgButtonSelected) {
+                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAC + "kg");
+                optimalAnnualEnegyValue.setText(valueOptimalGhgAc + "kg");
+                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAC + "kg");
+
+                currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgAC * 100) / valueCurrentGhgAC);
+                optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgAc * 100) / valueCurrentGhgAC);
+                estimatedAnnualenergyCostReduction.setProgress((valueEstimatedGhgAC * 100) / valueCurrentGhgAC);
+
+                if (treeValueTextView.getVisibility() != View.VISIBLE) {
+                    treeValueTextView.setVisibility(View.VISIBLE);
+                }
+                numOfTrees.setText(numOfTreesValueAC + "");
+            } else {
+                currentEstimatedAnnualEnergyCostValue.setText("$" + valueCurrent$$$AC);
+                optimalAnnualEnegyValue.setText("$" + valueOptimal$$$AC);
+                estimatedAnnualenergyCostReductionValue.setText("$" + valueEstimated$$$AC);
+
+                currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrent$$$AC * 100) / valueCurrent$$$AC);
+                optimalAnnualEnegyProgressBar.setProgress((valueOptimal$$$AC * 100) / valueCurrent$$$AC);
+                estimatedAnnualenergyCostReduction.setProgress((valueEstimated$$$AC * 100) / valueCurrent$$$AC);
+
+                if (treeValueTextView.getVisibility() != View.GONE) {
+                    treeValueTextView.setVisibility(View.GONE);
+                }
+            }
+        }
+    }
+
+    private void setFurance() {
+        if (furnaceAuditModel != null) {
+            valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
+            valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
+            valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
+
+            valueCurrent$$$Furnace = (int) (valueCurrentGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
+            valueOptimal$$$Furnace = (int) (valueOptimalGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
+            valueEstimated$$$Furnace = (int) (valueEstimatedGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
+
+            numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
+
+            if (isGhgButtonSelected) {
+                currentEstimatedAnnualEnergyCostValue.setText("$" + valueCurrentGhgFurnace);
+                optimalAnnualEnegyValue.setText("$" + valueOptimalGhgFurnace);
+                estimatedAnnualenergyCostReductionValue.setText("$" + valueEstimatedGhgFurnace);
+
+                currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgFurnace * 100) / valueCurrentGhgFurnace);
+                optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgFurnace * 100) / valueCurrentGhgFurnace);
+                estimatedAnnualenergyCostReduction.setProgress((valueEstimatedGhgFurnace * 100) / valueCurrentGhgFurnace);
+
+                if (treeValueTextView.getVisibility() != View.VISIBLE) {
+                    treeValueTextView.setVisibility(View.VISIBLE);
+                }
+                numOfTrees.setText(numOfTreesValueFurnace + "");
+            } else {
+                currentEstimatedAnnualEnergyCostValue.setText(valueCurrent$$$Furnace + "kg");
+                optimalAnnualEnegyValue.setText(valueOptimal$$$Furnace + "kg");
+                estimatedAnnualenergyCostReductionValue.setText(valueEstimated$$$Furnace + "kg");
+
+                currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrent$$$Furnace * 100) / valueCurrent$$$Furnace);
+                optimalAnnualEnegyProgressBar.setProgress((valueOptimal$$$Furnace * 100) / valueCurrent$$$Furnace);
+                estimatedAnnualenergyCostReduction.setProgress((valueEstimated$$$Furnace * 100) / valueCurrent$$$Furnace);
+
+                if (treeValueTextView.getVisibility() != View.GONE) {
+                    treeValueTextView.setVisibility(View.GONE);
+                }
+            }
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        Intent intent = new Intent(this, BottomNavigation.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }

@@ -37,6 +37,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private ArrayList<StatesListModel> statesListModel = new ArrayList<>();
     private NDSpinner provinceSpinner;
     private TextView provinceTextData;
+    private TextView annualGHGEmissionTextDt1;
+    private TextView annualGHGEmissionTextDta2;
     private TextView totalCostTextData1;
     private TextView totalCostTextData2;
     private TextView carOneTextView;
@@ -103,10 +105,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         modelTextData2 = findViewById(R.id.modelTextData2);
         trimDataText1 = findViewById(R.id.trimDataText1);
         trimDataText2 = findViewById(R.id.trimDataText2);
-        TextView chooseYourOwnButton1 = findViewById(R.id.chooseYourOwnButton1);
-        TextView chooseYourOwnButton2 = findViewById(R.id.chooseYourOwnButton2);
-        TextView annualGHGEmissionTextAmount1 = findViewById(R.id.annualGHGEmissionTextAmount1);
-        TextView annualGHGEmissionTextDta = findViewById(R.id.annualGHGEmissionTextDta);
+        annualGHGEmissionTextDt1 = findViewById(R.id.annualGHGEmissionTextAmount1);
+        annualGHGEmissionTextDta2 = findViewById(R.id.annualGHGEmissionTextDta);
         totalCostTextData1 = findViewById(R.id.totalCostTextData1);
         totalCostTextData2 = findViewById(R.id.totalCostTextData2);
         carOneTextView = findViewById(R.id.carOneTextView);
@@ -173,6 +173,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
+            autoMobileAuditModel.current_car_ghg_emission = vincentricCarModels.get(0).vc_trimid;
             autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
             autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
             autoMobileAuditModel.province = provinceTextData.getText().toString().trim();
@@ -254,8 +255,12 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
             }
 
-            totalCostTextData1.setText(Math.round(cost1) + "");
-            totalCostTextData2.setText(Math.round(cost2) + "");
+            totalCostTextData1.setText("$" + Math.round(cost1));
+            totalCostTextData2.setText("$" + Math.round(cost2) + "");
+            double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
+
+            annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");
+            annualGHGEmissionTextDta2.setText(getss() + "Kg");
         } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi)) {
 
             showSnackbar(this, "Audit Submitted", true);
@@ -267,7 +272,6 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             startActivity(intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
-
             showSnackbar(this, "Audit Submitted", true);
             AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
             this.autoMobileAuditModel = autoMobileAuditModel;
@@ -318,5 +322,45 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
                 annualMilleage, period, provinceTextData.getText().toString().trim());
         getVincentricGasEvCost(this, vincentricGasEvCostModel, getGasCosting);
+    }
+
+    private Double getss() {
+        return Double.parseDouble(vincentricCarModels.get(1).city_energy_consumed)
+                * (Double.parseDouble(annualMilleage) / 100.0) * getDouble(provinceTextData.getText().toString().trim());
+    }
+
+    private double getDouble(String text) {
+        switch (text.toLowerCase()) {
+            case "ontario":
+                return 0.020;
+            case "alberta":
+                return 0.800;
+            case "britishColumbia":
+                return 0.010;
+            case "manitoba":
+                return 0.002;
+            case "newBrunswick":
+                return 0.330;
+            case "newfoundlandandLabrador":
+                return 0.040;
+            case "northwestTerritories":
+                return 0.180;
+            case "novaScotia":
+                return 0.720;
+            case "nunavut":
+                return 0.790;
+            case "princeEdwardIsland":
+                return 0.330;
+            case "quebec":
+                return 0.002;
+            case "saskatchewan":
+                return 0.710;
+            case "yukon":
+                return 0.057;
+            case "labrador":
+                return 0.040;
+            default:
+                return 0.020;
+        }
     }
 }

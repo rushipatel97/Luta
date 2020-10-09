@@ -142,7 +142,7 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
                 proofPurchaseModel.proof_of_purchase_image_type = 0;
             } else if (isFromRewards) {
                 proofPurchaseModel.fk_reference_id = nrCanId;
-                proofPurchaseModel.proof_of_purchase_image_type = 0;
+                proofPurchaseModel.proof_of_purchase_image_type = 2;
             }
 
             uploadProofOfPurchase(this, "proof", proofPurchaseModel);

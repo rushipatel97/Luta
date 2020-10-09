@@ -7,7 +7,6 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -32,8 +31,6 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     private ArrayList<String> country = new ArrayList<>();
     private ArrayList<String> cities = new ArrayList<>();
     private ArrayList<StatesListModel> statesListModel = new ArrayList<>();
-    private boolean state;
-    private boolean city;
     private boolean isAcAudit;
     private EditText cityEditText;
     private EditText provinceEditText;
@@ -45,6 +42,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    private boolean isFirst;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -103,16 +101,6 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         cityEditText.setOnClickListener(view -> citySpinner.performClick());
-
-        if (isAcAudit) {
-            if (airConditionAuditModel != null) {
-                provinceEditText.setText(airConditionAuditModel.state_name);
-            }
-        } else {
-            if (furnaceAuditModel != null) {
-                provinceEditText.setText(furnaceAuditModel.state_name);
-            }
-        }
     }
 
     @Override
@@ -124,16 +112,6 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             }
             cities = new ArrayList<>();
             setSpinners(0);
-
-            if (isAcAudit) {
-                if (airConditionAuditModel != null) {
-                    cityEditText.setText(airConditionAuditModel.city_name);
-                }
-            } else {
-                if (furnaceAuditModel != null) {
-                    cityEditText.setText(furnaceAuditModel.city_name);
-                }
-            }
         } else if (apiTag.equalsIgnoreCase(Commons.cityApi)) {
             cities = new ArrayList<>();
             ArrayList<CitiesListModel> citiesListModels = CitiesListModel.citiesListModels(jsonElement);
@@ -148,15 +126,28 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         cityEditText.setText("");
 
         if (whichSpinner == 0) {
+            isFirst = true;
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, country);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
             provinceSpinner.setAdapter(spinnerAdapter);
 
+            if (isAcAudit) {
+                if (airConditionAuditModel != null && isFirst) {
+                    provinceEditText.setText(airConditionAuditModel.state_name);
+                    cityEditText.setText(airConditionAuditModel.city_name);
+                }
+            } else {
+                if (furnaceAuditModel != null && isFirst) {
+                    provinceEditText.setText(furnaceAuditModel.state_name);
+                    cityEditText.setText(furnaceAuditModel.city_name);
+                }
+            }
+
             provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!state) {
-                        state = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     provinceEditText.setText(country.get(i));
@@ -170,6 +161,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
                 }
             });
         } else if (whichSpinner == 1) {
+            isFirst = true;
             ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, cities);
             cityAdapter.setDropDownViewResource(R.layout.activity_spinner);
             citySpinner.setAdapter(cityAdapter);
@@ -177,8 +169,8 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!city) {
-                        city = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     cityEditText.setText(cities.get(i));
