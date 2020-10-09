@@ -13,16 +13,21 @@ import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 import com.luta.models.StatesListModel;
 import com.luta.models.VincentricCarModel;
 import com.luta.models.VincentricGasCostResponseModel;
 import com.luta.models.VincentricGasEvCostModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
 
 import static com.luta.utils.Commons.getGasCosting;
+import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.stateApi;
 
 public class AutomobileAudit extends BaseActivity implements ResponseInterface {
@@ -48,11 +53,33 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private TextView makeTextData2;
     private TextView modelTextData1;
     private TextView modelTextData2;
+    private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
+    private int vc_trimid;
+    private int selectedCar = 0;
+    private double cost1 = 0;
+    private double cost2 = 0;
+    private boolean isFromEdit;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_automobile_audit);
+
+        isFromEdit = getIntent().getBooleanExtra("isFromEdit", false);
+        vc_trimid = getIntent().getIntExtra("vc_trimid", 0);
+
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
 
         setIds();
     }
@@ -64,9 +91,10 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         SegmentedButton text10000 = findViewById(R.id.text10000);
         SegmentedButton text20000 = findViewById(R.id.text20000);
         SegmentedButton text30000 = findViewById(R.id.text30000);
+        SegmentedButton text3Years = findViewById(R.id.text3Years);
+        SegmentedButton text5Years = findViewById(R.id.text5Years);
+        SegmentedButton text7Years = findViewById(R.id.text7Years);
         provinceTextData = findViewById(R.id.provinceTextData);
-        TextView suggestedCarTextOne = findViewById(R.id.suggestedCarTextOne);
-        TextView suggestedCarTextTwo = findViewById(R.id.suggestedCarTextTwo);
         yearTextData1 = findViewById(R.id.yearTextData1);
         yearTextData2 = findViewById(R.id.yearTextData2);
         makeTextData1 = findViewById(R.id.makeTextData1);
@@ -84,6 +112,28 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         carOneTextView = findViewById(R.id.carOneTextView);
         carTwoTextView = findViewById(R.id.carTwoTextView);
         TextView saveButton = findViewById(R.id.saveButton);
+
+        text10000.setOnClickListener(view -> {
+            annualMilleage = "10000";
+        });
+        text20000.setOnClickListener(view -> {
+            annualMilleage = "20000";
+        });
+        text30000.setOnClickListener(view -> {
+            annualMilleage = "30000";
+        });
+
+        text3Years.setOnClickListener(view -> {
+            period = "36";
+        });
+
+        text5Years.setOnClickListener(view -> {
+            period = "60";
+        });
+
+        text7Years.setOnClickListener(view -> {
+            period = "84";
+        });
 
         provinceSpinner = findViewById(R.id.provinceSpinner);
 
@@ -105,12 +155,40 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
         carChoiceTwoButton.setOnClickListener(view -> setRadioButtonClick(1));
 
-        int vc_trimid = getIntent().getIntExtra("vc_trimid", 0);
+        saveButton.setOnClickListener(view -> {
+            AutoMobileAuditModel autoMobileAuditModel = new AutoMobileAuditModel();
+
+            autoMobileAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
+            if (selectedCar == 1) {
+                autoMobileAuditModel.selected_car_cost = cost2;
+            } else {
+                autoMobileAuditModel.selected_car_cost = cost1;
+            }
+            autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
+            autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
+            autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
+            autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
+            autoMobileAuditModel.province = provinceTextData.getText().toString().trim();
+            autoMobileAuditModel.yearofownership = period;
+            autoMobileAuditModel.status = "1";
+
+            if (isFromEdit) {
+                int id = getIntent().getIntExtra("automobileId", 0);
+                updateAutoMobileAuditById(this, id, autoMobileAuditModel, Commons.updateAutomobileAPi);
+            } else {
+                addAutoMobileAudit(this, autoMobileAuditModel, Commons.postAutomobileAPi);
+            }
+        });
+
         getUserCarSuggestion(this, vc_trimid, Commons.getCaraSuggestion);
         getAllStatesOfCanada(this, Commons.stateApi);
     }
 
     private void setRadioButtonClick(int i) {
+
+        selectedCar = i;
+
         carChoiceOneButton.setImageResource(R.drawable.unselected_radio_button);
         carChoiceTwoButton.setImageResource(R.drawable.unselected_radio_button);
 
@@ -124,7 +202,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.getCaraSuggestion)) {
-            ArrayList<VincentricCarModel> vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
+            vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
             if (vincentricCarModels.size() > 1) {
                 VincentricGasEvCostModel vincentricGasEvCostModel = new VincentricGasEvCostModel(
@@ -161,8 +239,9 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         } else if (apiTag.equalsIgnoreCase(getGasCosting)) {
             vincentricGasEvCostModel = VincentricGasCostResponseModel.getGasCosting(jsonElement);
 
-            double cost1 = 0;
-            double cost2 = 0;
+            cost1 = 0;
+            cost2 = 0;
+
             for (int i = 0; i < vincentricGasEvCostModel.size(); i++) {
                 VincentricGasCostResponseModel vin = vincentricGasEvCostModel.get(i);
                 if (i == 0) {
@@ -174,6 +253,26 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
             totalCostTextData1.setText(cost1 + "");
             totalCostTextData2.setText(cost2 + "");
+        } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi)) {
+
+            showSnackbar(this, "Audit Submitted", true);
+            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
+            this.autoMobileAuditModel = autoMobileAuditModel;
+
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+            finish();
+        } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
+
+            showSnackbar(this, "Audit Submitted", true);
+            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
+            this.autoMobileAuditModel = autoMobileAuditModel;
+
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent = getIntent(intent);
+            startActivity(intent);
+            finish();
         }
     }
 
@@ -198,5 +297,15 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
             }
         });
+    }
+
+    private Intent getIntent(Intent intent) {
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
     }
 }

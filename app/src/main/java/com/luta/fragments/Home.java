@@ -77,6 +77,8 @@ public class Home extends Fragment {
         autoMobileEditIcon.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), SelectYourCar.class);
             intent = getIntent(intent);
+            intent.putExtra("automobileId", autoMobileAuditModel.id);
+            intent.putExtra("isFromEdit", true);
             startActivity(intent);
         });
 

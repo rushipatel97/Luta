@@ -74,6 +74,8 @@ public class Commons {
     public static final String deleteDailyChallenge = "deleteDailyChallenge";
     public static final String getCaraSuggestion = "getCaraSuggestion";
     public static final String getGasCosting = "getGasCosting";
+    public static final String postAutomobileAPi = "postAutomobileAPi";
+    public static final String updateAutomobileAPi = "updateAutomobileAPi";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

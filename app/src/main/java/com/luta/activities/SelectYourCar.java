@@ -6,13 +6,15 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 import com.luta.models.VincentricCarModel;
 import com.luta.utils.NDSpinner;
 
@@ -39,11 +41,24 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private boolean isMake;
     private boolean isModel;
     private int vc_trimid = 0;
+    private boolean isFuranceAdded;
+    private boolean isAirConditionAdded;
+    private boolean isAutoMobileAdded;
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_select_your_car);
+
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
+        isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+        isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
 
         setIds();
 
@@ -64,7 +79,10 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, AutomobileAudit.class);
+            intent = getIntent(intent);
             intent.putExtra("vc_trimid", vc_trimid);
+            intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
+            intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
             startActivity(intent);
         });
 
@@ -104,8 +122,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
             models = new ArrayList<>();
 
             for (int ii = 0; ii < vincentricCarModels.size(); ii++) {
-                    models.add(vincentricCarModels.get(ii).car_model + " " +
-                            vincentricCarModels.get(ii).body_style_name + " " + vincentricCarModels.get(ii).series);
+                models.add(vincentricCarModels.get(ii).car_model + " " +
+                        vincentricCarModels.get(ii).body_style_name + " " + vincentricCarModels.get(ii).series);
             }
             setSpinner(3);
         }
@@ -183,5 +201,15 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
         }
+    }
+
+    private Intent getIntent(Intent intent) {
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
     }
 }
