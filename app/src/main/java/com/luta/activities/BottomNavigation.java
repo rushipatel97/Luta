@@ -117,10 +117,17 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
 
-        addDataIcon.setOnClickListener(view -> showDialog(BottomNavigation.this));
+        addDataIcon.setOnClickListener(view -> {
+            showDialog(this);
+        });
 
         editCarIcon.setOnClickListener(view -> {
-            Intent intent = new Intent(BottomNavigation.this, AddCar.class);
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(this, "Please login first", false);
+                return;
+            }
+            Intent intent = new Intent(this, AddCar.class);
             if (userModel.carModel != null) {
                 intent.putExtra("updateCar", true);
                 intent.putExtra("carModel", userModel.carModel);
@@ -129,7 +136,12 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         graphIcon.setOnClickListener(view -> {
-            Intent intent = new Intent(BottomNavigation.this, DailyEnagementGraph.class);
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(this, "Please login first", false);
+                return;
+            }
+            Intent intent = new Intent(this, DailyEnagementGraph.class);
             startActivity(intent);
         });
 
@@ -378,6 +390,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     }
 
     public void showDialog(Context context) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            showSnackbar(this, "Please login first", false);
+            return;
+        }
         final Dialog dialog = new Dialog(context);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setCancelable(false);
@@ -485,7 +502,6 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 number = tabsView1.getPosition() + 2;
             }
 
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
                     userId, entryDate, kms, modeOfTransportation, "",
                     carType, number, System.currentTimeMillis());
@@ -617,12 +633,15 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         return df.format(c);
     }
 
-    private void callApis(){
+    private void callApis() {
         totalApiCount = 8;
         apiCounter = 0;
 
-        progressDialog = ProgressDialog.show(this);
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            return;
+        }
+        progressDialog = ProgressDialog.show(this);
         getNewsLetters(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);

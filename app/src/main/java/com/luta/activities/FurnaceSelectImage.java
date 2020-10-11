@@ -78,8 +78,10 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
             furnaceAuditModel.postal_code = "";
             furnaceAuditModel.status = "0";
 
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
             if (this.furnaceAuditModel != null) {
-                this.furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+                this.furnaceAuditModel.fk_user_id = userId;
                 this.furnaceAuditModel.current_furnace_age = furanceAge;
                 this.furnaceAuditModel.current_furnace_type = furanceType;
                 this.furnaceAuditModel.state_name = stateName;
@@ -87,8 +89,31 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
                 this.furnaceAuditModel.postal_code = "";
                 this.furnaceAuditModel.status = "0";
 
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isFuranceSignup", true);
+                    intent.putExtra("isFromEdit", true);
+                    intent.putExtra("furnaceAuditModel", this.furnaceAuditModel);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+
                 updateFurnaceAuditById(this, this.furnaceAuditModel.id, this.furnaceAuditModel, furancePutApi);
             } else {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isFuranceSignup", true);
+                    intent.putExtra("isFromEdit", false);
+                    intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
                 addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
             }
         });

@@ -12,6 +12,7 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import static com.luta.utils.Commons.airPostApi;
@@ -78,11 +79,34 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
                 airConditionAuditModel.postal_code = "";
                 airConditionAuditModel.status = "0";
             }
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
             if (this.airConditionAuditModel != null) {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isAcAuditSignup", true);
+                    intent.putExtra("isFromEdit", true);
+                    intent.putExtra("airConditionAuditModel", this.airConditionAuditModel);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
                 updateAirConditionAuditById(this, this.airConditionAuditModel.id,
                         this.airConditionAuditModel, airconditionPutApi);
             } else {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isAcAuditSignup", true);
+                    intent.putExtra("isFromEdit", false);
+                    intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);
             }
         });
@@ -127,6 +151,7 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(CentralAcAudit.this, EnergyReport.class);
             intent = getIntent(intent);
             startActivity(intent);
+            finish();
         }
     }
 

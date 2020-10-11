@@ -724,7 +724,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void parseLoginSignup(JsonElement jsonElement, boolean isLogin) {
-        if (jsonElement == null || !(jsonElement instanceof JsonObject)){
+        if (jsonElement == null || !(jsonElement instanceof JsonObject)) {
             if (isLogin) {
                 showMessage("Username and password do not match");
             } else {
@@ -750,6 +750,7 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
 
         DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
                 authToken, "", 0, "", 1);
@@ -766,5 +767,28 @@ public class BaseActivity extends AppCompatActivity {
         File file = new File(fileUri);
         RequestBody requestFile = RequestBody.create(MediaType.parse(MULTIPART_FORM_DATA), file);
         return MultipartBody.Part.createFormData("fileMedia", file.getName(), requestFile);
+    }
+
+    public boolean callWhenNotLoggedin(JsonElement jsonElement) {
+        if (jsonElement == null || !(jsonElement instanceof JsonObject)) {
+            showMessage("Something went wrong");
+            return false;
+        }
+        String authToken = Commons.getJsonString(jsonElement.getAsJsonObject(), "authenticationToken");
+
+        if (authToken == null || authToken.equalsIgnoreCase("")) {
+            showMessage("Something went wrong");
+            return false;
+        }
+
+        UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
+
+        LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
+        LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
+        return true;
     }
 }

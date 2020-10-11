@@ -54,7 +54,8 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Air Miles");
 
         holder.itemView.setOnClickListener(view -> {
-            showAlert(redemOptionModel);
+            RedeemCoins redeemCoins = (RedeemCoins) context;
+            redeemCoins.redeem(redemOptionModel);
         });
     }
 
@@ -65,19 +66,5 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
 
     public interface RedeemCoins {
         void redeem(RedemOptionModel redemOptionModel);
-    }
-
-    private void showAlert(RedemOptionModel redemOptionModel) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setMessage("Are you sure you want to redeem?")
-                .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
-                    dialog.dismiss();
-                    RedeemCoins redeemCoins = (RedeemCoins) context;
-                    redeemCoins.redeem(redemOptionModel);
-                })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
-        AlertDialog alert = builder.create();
-        alert.show();
     }
 }

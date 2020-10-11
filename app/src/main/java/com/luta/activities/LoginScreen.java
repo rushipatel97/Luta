@@ -5,7 +5,6 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
-import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
@@ -62,33 +61,27 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this, ImagesArray));
         dotsIndicator.setViewPager(viewPager);
 
-        bottomView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                Intent intent = new Intent(LoginScreen.this, SignUpScreen.class);
-                startActivity(intent);
-            }
+        bottomView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SignUpScreen.class);
+            startActivity(intent);
         });
 
         loginButton.setOnClickListener(view -> {
             String emailStr = emailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
 
-            emailStr = "nihar.patel@weisetech.com";
-            passwordStr = "111111";
-
             if (emailStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this,"Please enter email address",false);
+                showSnackbar(LoginScreen.this, "Please enter email address", false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showSnackbar(LoginScreen.this,"Please enter valid email address",false);
+                showSnackbar(LoginScreen.this, "Please enter valid email address", false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this,"Please enter password",false);
+                showSnackbar(LoginScreen.this, "Please enter password", false);
                 return;
             }
 
@@ -96,6 +89,9 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         });
 
         forgotPasswordText.setOnClickListener(view -> showDialog(this));
+
+        //emailEditText.setText("nihar.patel@weisetech.com");
+        //passwordEditText.setText("111111");
     }
 
     public void showDialog(Activity activity) {
@@ -115,12 +111,12 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             String emailEditTextStr = emailEditText.getText().toString().trim();
 
             if (emailEditTextStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this,"Please enter email address",false);
+                showSnackbar(LoginScreen.this, "Please enter email address", false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailEditTextStr).matches()) {
-                showSnackbar(LoginScreen.this,"Please enter valid email address",false);
+                showSnackbar(LoginScreen.this, "Please enter valid email address", false);
                 return;
             }
 
@@ -137,7 +133,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             parseLoginSignup(jsonElement, true);
         } else if (apiTag.equalsIgnoreCase(forgetApi)) {
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
-            Commons.showSnackbar(LoginScreen.this,msg,true);
+            Commons.showSnackbar(LoginScreen.this, msg, true);
         }
     }
 }

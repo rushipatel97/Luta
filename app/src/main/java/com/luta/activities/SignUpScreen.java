@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
 import android.util.Patterns;
+import android.view.View;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.TextView;
@@ -13,7 +14,11 @@ import com.luta.R;
 import com.luta.adapters.SlidingImage_Adapter;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.FurnaceAuditModel;
 import com.luta.models.UserModel;
+import com.luta.utils.Commons;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
@@ -21,6 +26,8 @@ import java.util.Arrays;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
+import static com.luta.utils.Commons.airPostApi;
+import static com.luta.utils.Commons.furancePostApi;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.signupApi;
 
@@ -28,6 +35,13 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
+    private FurnaceAuditModel furnaceAuditModel;
+    private AirConditionAuditModel airConditionAuditModel;
+    private AutoMobileAuditModel autoMobileAuditModel;
+    private boolean isFromReportAdd;
+    private boolean isFuranceSignup;
+    private boolean isAcAuditSignup;
+    private boolean isAutomobileAuditSignup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -56,6 +70,25 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         String termsAndCondi = "<font color=#C3C3C3>By signing up you agree to our </font><font color=#61D486>Terms & Conditions</font>";
         termsAndConditionsText.setText(Html.fromHtml(termsAndCondi));
 
+        isFromReportAdd = getIntent().getBooleanExtra("isFromReportAdd", false);
+        isFuranceSignup = getIntent().getBooleanExtra("isFuranceSignup", false);
+        isAcAuditSignup = getIntent().getBooleanExtra("isAcAuditSignup", false);
+        isAutomobileAuditSignup = getIntent().getBooleanExtra("isAutomobileAuditSignup", false);
+
+        if (isFuranceSignup) {
+            furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        } else if (isAcAuditSignup) {
+            airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        } else if (isAutomobileAuditSignup) {
+            autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        }
+
+        if (isFromReportAdd) {
+            dontHaveAnAccount.setVisibility(View.INVISIBLE);
+        } else {
+            dontHaveAnAccount.setVisibility(View.VISIBLE);
+        }
+
         viewPager.startAutoScroll();
         viewPager.setInterval(4000);
 
@@ -83,27 +116,27 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this,"Please enter username",false);
+                showSnackbar(SignUpScreen.this, "Please enter username", false);
                 return;
             }
 
             if (emailStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this,"Please enter email address",false);
+                showSnackbar(SignUpScreen.this, "Please enter email address", false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showSnackbar(SignUpScreen.this,"Please enter valid email address",false);
+                showSnackbar(SignUpScreen.this, "Please enter valid email address", false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this,"Please enter password",false);
+                showSnackbar(SignUpScreen.this, "Please enter password", false);
                 return;
             }
 
             if (postalStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this,"Please enter postal code",false);
+                showSnackbar(SignUpScreen.this, "Please enter postal code", false);
                 return;
             }
 
@@ -124,7 +157,44 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(signupApi)) {
-            parseLoginSignup(jsonElement, false);
+            if (isFromReportAdd) {
+                boolean success = callWhenNotLoggedin(jsonElement);
+                if (!success) {
+                    return;
+                }
+                if (isAcAuditSignup) {
+                    addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+                } else if (isAutomobileAuditSignup) {
+                    addAutoMobileAudit(this, autoMobileAuditModel, Commons.postAutomobileAPi);
+                } else if (isFuranceSignup) {
+                    addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
+                }
+            } else {
+                parseLoginSignup(jsonElement, false);
+            }
+        } else if (apiTag.equalsIgnoreCase(furancePostApi)) {
+            showSnackbar(this, "Audit Submitted", true);
+            this.furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+            startActivity(intent);
+            finish();
+        } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
+            showSnackbar(this, "Audit Submitted", true);
+            this.autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
+
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+            startActivity(intent);
+            finish();
+        } else if (apiTag.equalsIgnoreCase(airPostApi)) {
+            showSnackbar(this, "Audit Submitted", true);
+            this.airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
+
+            Intent intent = new Intent(this, EnergyReport.class);
+            intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            startActivity(intent);
+            finish();
         }
     }
 }

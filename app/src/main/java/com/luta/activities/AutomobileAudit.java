@@ -180,6 +180,19 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.yearofownership = period;
             autoMobileAuditModel.status = "1";
 
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                Intent intent = new Intent(this, SignUpScreen.class);
+                intent.putExtra("isFromReportAdd", true);
+                intent.putExtra("isAutomobileAuditSignup", true);
+                intent.putExtra("isFromEdit", isFromEdit);
+                intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+                return;
+            }
+
             if (isFromEdit) {
                 int id = getIntent().getIntExtra("automobileId", 0);
                 updateAutoMobileAuditById(this, id, autoMobileAuditModel, Commons.updateAutomobileAPi);
@@ -241,7 +254,18 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             }
             setSpinners();
         } else if (apiTag.equalsIgnoreCase(getGasCosting)) {
-            vincentricGasEvCostModel = VincentricGasCostResponseModel.getGasCosting(jsonElement);
+            ArrayList<VincentricGasCostResponseModel> vincentricGasEvCostModels = VincentricGasCostResponseModel.getGasCosting(jsonElement);
+
+            if (vincentricGasEvCostModels.size() < 2) {
+                return;
+            }
+
+            if (vincentricCarModels.get(0).vc_trimid == vincentricGasEvCostModels.get(0).vc_Trimid) {
+                vincentricGasEvCostModel.addAll(vincentricGasEvCostModels);
+            } else {
+                vincentricGasEvCostModel.add(vincentricGasEvCostModels.get(1));
+                vincentricGasEvCostModel.add(vincentricGasEvCostModels.get(0));
+            }
 
             cost1 = 0;
             cost2 = 0;
@@ -261,20 +285,10 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");
             annualGHGEmissionTextDta2.setText(getss() + "Kg");
-        } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi)) {
-
+        } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi) ||
+                apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
             showSnackbar(this, "Audit Submitted", true);
-            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
-            this.autoMobileAuditModel = autoMobileAuditModel;
-
-            Intent intent = new Intent(this, EnergyReport.class);
-            intent = getIntent(intent);
-            startActivity(intent);
-            finish();
-        } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
-            showSnackbar(this, "Audit Submitted", true);
-            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
-            this.autoMobileAuditModel = autoMobileAuditModel;
+            this.autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
 
             Intent intent = new Intent(this, EnergyReport.class);
             intent = getIntent(intent);

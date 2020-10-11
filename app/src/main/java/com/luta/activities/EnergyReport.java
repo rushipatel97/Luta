@@ -268,7 +268,7 @@ public class EnergyReport extends AppCompatActivity {
             optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "kg");
             estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAutoMobile + "kg");
 
-            if (valueCurrentGhgAutoMobile == 0){
+            if (valueCurrentGhgAutoMobile == 0) {
                 valueCurrentGhgAutoMobile = 1;
             }
             currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgAutoMobile * 100) / valueCurrentGhgAutoMobile);

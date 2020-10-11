@@ -34,6 +34,8 @@ import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
+import static com.luta.utils.Commons.showSnackbar;
+
 public class Rewards extends Fragment {
 
     private View view;
@@ -97,6 +99,11 @@ public class Rewards extends Fragment {
         });
 
         automobileView.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             if (nrCanAutoMobileAuditModel == null) {
                 Intent intent = new Intent(getActivity(), AddCar.class);
                 intent.putExtra("isFromRewards", true);
@@ -105,6 +112,11 @@ public class Rewards extends Fragment {
         });
 
         treePlantedTrackerButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
             intent.putExtra("strings", strings);
             intent.putExtra("stringsNames", stringsNames);
@@ -112,11 +124,21 @@ public class Rewards extends Fragment {
         });
 
         redeemButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), RedeemGHGCoins.class);
             startActivity(intent);
         });
 
         accountActivityButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
             startActivity(intent);
         });
