@@ -4,7 +4,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
@@ -31,21 +30,19 @@ import static com.luta.utils.Commons.addCar;
 import static com.luta.utils.Commons.eGetMakeApi;
 import static com.luta.utils.Commons.eGetModelApi;
 import static com.luta.utils.Commons.eGetYearApi;
-import static com.luta.utils.Commons.forgetApi;
 import static com.luta.utils.Commons.gasolineGetMakeApi;
 import static com.luta.utils.Commons.gasolineGetModelApi;
 import static com.luta.utils.Commons.gasolineGetYearApi;
 import static com.luta.utils.Commons.pGetMakeApi;
 import static com.luta.utils.Commons.pGetModelApi;
 import static com.luta.utils.Commons.pGetYearApi;
-import static com.luta.utils.Commons.showSnackbar;
 
 public class AddCar extends BaseActivity implements ResponseInterface {
 
     private ArrayList<String> years = new ArrayList<>();
     private ArrayList<String> makes = new ArrayList<>();
     private ArrayList<String> models = new ArrayList<>();
-    private int vehicleType;
+    private int vehicleType = 2;
     private UserCarModel userCarModel;
     private boolean updateCar;
     private boolean isFromRewards;
@@ -118,7 +115,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         if (isFromRewards) {
             titleText.setText("Select Your old car");
-            if (oldCar){
+            if (oldCar) {
                 titleText.setText("Select Your new car");
             }
         }
@@ -132,7 +129,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 Commons.showSnackbar(AddCar.this, "Please Enter Car Model", false);
             } else {
                 if (isFromRewards) {
-                    if (oldCar){
+                    if (oldCar) {
                         showDialog(this);
                         return;
                     }
@@ -165,11 +162,26 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             }
         });
 
-        carYearText.setOnClickListener(view -> carYearSpinner.performClick());
+        carYearText.setOnClickListener(view -> {
+            if (years == null || years.size() == 0) {
+                return;
+            }
+            carYearSpinner.performClick();
+        });
 
-        carMakeText.setOnClickListener(view -> carMakeSpinner.performClick());
+        carMakeText.setOnClickListener(view -> {
+            if (makes == null || makes.size() == 0) {
+                return;
+            }
+            carMakeSpinner.performClick();
+        });
 
-        carModelText.setOnClickListener(view -> carModelSpinner.performClick());
+        carModelText.setOnClickListener(view -> {
+            if (models == null || models.size() == 0) {
+                return;
+            }
+            carModelSpinner.performClick();
+        });
 
         if (vehicleType == 0) {
             getElectricalCarYear(this, eGetYearApi);
@@ -209,7 +221,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model);
+                models.add(carModels.get(i).car_model + " " +
+                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
             setSpinner(3);
         } else if (apiTag.equalsIgnoreCase(pGetMakeApi)) {
@@ -242,7 +255,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model);
+                models.add(carModels.get(i).car_model + " " +
+                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
             setSpinner(3);
         } else if (apiTag.equalsIgnoreCase(gasolineGetYearApi)) {
@@ -266,7 +280,8 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model);
+                models.add(carModels.get(i).car_model + " " +
+                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
 
             setSpinner(3);
@@ -391,7 +406,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         submit.setOnClickListener(view -> {
 
             String kmsEditTextStr = kmsEditText.getText().toString().trim();
-            if (kmsEditTextStr.equalsIgnoreCase("")){
+            if (kmsEditTextStr.equalsIgnoreCase("")) {
                 showMessage("Please enter kms you drive per year");
                 return;
             }

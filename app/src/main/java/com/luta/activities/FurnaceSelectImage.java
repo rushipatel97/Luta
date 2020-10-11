@@ -95,9 +95,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
                     intent.putExtra("isFuranceSignup", true);
                     intent.putExtra("isFromEdit", true);
                     intent.putExtra("furnaceAuditModel", this.furnaceAuditModel);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    finish();
                     return;
                 }
 
@@ -109,9 +107,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
                     intent.putExtra("isFuranceSignup", true);
                     intent.putExtra("isFromEdit", false);
                     intent.putExtra("furnaceAuditModel", furnaceAuditModel);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    finish();
                     return;
                 }
                 addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);

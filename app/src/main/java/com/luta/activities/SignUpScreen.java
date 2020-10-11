@@ -176,6 +176,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             showSnackbar(this, "Audit Submitted", true);
             this.furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
             Intent intent = new Intent(this, EnergyReport.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("furnaceAuditModel", furnaceAuditModel);
             startActivity(intent);
             finish();
@@ -184,6 +185,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             this.autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
 
             Intent intent = new Intent(this, EnergyReport.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
             startActivity(intent);
             finish();
@@ -192,6 +194,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             this.airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
 
             Intent intent = new Intent(this, EnergyReport.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("airConditionAuditModel", airConditionAuditModel);
             startActivity(intent);
             finish();

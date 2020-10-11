@@ -222,7 +222,7 @@ public class EnergyReport extends AppCompatActivity {
         int valueOptimal$$$Total = valueOptimal$$$Furnace + valueOptimal$$$AC;
         int valueEstimated$$$Total = valueEstimated$$$Furnace + valueEstimated$$$AC;
 
-        int numOfTreesValue = numOfTreesValueFurnace + numOfTreesValueAC;
+        int numOfTreesValue = (int) (numOfTreesValueFurnace + numOfTreesValueAC + valueEstimatedGhgAutoMobile / 10.2);
 
         if (isGhgButtonSelected) {
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal + "kg");
@@ -263,6 +263,8 @@ public class EnergyReport extends AppCompatActivity {
             if (treeValueTextView.getVisibility() != View.VISIBLE) {
                 treeValueTextView.setVisibility(View.VISIBLE);
             }
+
+            numOfTrees.setText(valueEstimatedGhgAutoMobile / 10.2 + "");
 
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + "kg");
             optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "kg");
@@ -336,9 +338,9 @@ public class EnergyReport extends AppCompatActivity {
             numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
 
             if (isGhgButtonSelected) {
-                currentEstimatedAnnualEnergyCostValue.setText("$" + valueCurrentGhgFurnace);
-                optimalAnnualEnegyValue.setText("$" + valueOptimalGhgFurnace);
-                estimatedAnnualenergyCostReductionValue.setText("$" + valueEstimatedGhgFurnace);
+                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgFurnace + "kg");
+                optimalAnnualEnegyValue.setText(valueOptimalGhgFurnace + "kg");
+                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgFurnace + "kg");
 
                 currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgFurnace * 100) / valueCurrentGhgFurnace);
                 optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgFurnace * 100) / valueCurrentGhgFurnace);
@@ -349,9 +351,9 @@ public class EnergyReport extends AppCompatActivity {
                 }
                 numOfTrees.setText(numOfTreesValueFurnace + "");
             } else {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrent$$$Furnace + "kg");
-                optimalAnnualEnegyValue.setText(valueOptimal$$$Furnace + "kg");
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimated$$$Furnace + "kg");
+                currentEstimatedAnnualEnergyCostValue.setText("$" + valueCurrent$$$Furnace);
+                optimalAnnualEnegyValue.setText("$" + valueOptimal$$$Furnace);
+                estimatedAnnualenergyCostReductionValue.setText("$" + valueEstimated$$$Furnace);
 
                 currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrent$$$Furnace * 100) / valueCurrent$$$Furnace);
                 optimalAnnualEnegyProgressBar.setProgress((valueOptimal$$$Furnace * 100) / valueCurrent$$$Furnace);

@@ -88,9 +88,7 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
                     intent.putExtra("isAcAuditSignup", true);
                     intent.putExtra("isFromEdit", true);
                     intent.putExtra("airConditionAuditModel", this.airConditionAuditModel);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    finish();
                     return;
                 }
                 updateAirConditionAuditById(this, this.airConditionAuditModel.id,
@@ -102,9 +100,7 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
                     intent.putExtra("isAcAuditSignup", true);
                     intent.putExtra("isFromEdit", false);
                     intent.putExtra("airConditionAuditModel", airConditionAuditModel);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
-                    finish();
                     return;
                 }
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);

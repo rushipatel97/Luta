@@ -187,9 +187,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 intent.putExtra("isAutomobileAuditSignup", true);
                 intent.putExtra("isFromEdit", isFromEdit);
                 intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
-                finish();
                 return;
             }
 
@@ -202,7 +200,6 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         });
 
         getUserCarSuggestion(this, vc_trimid, Commons.getCaraSuggestion);
-        getAllStatesOfCanada(this, Commons.stateApi);
     }
 
     private void setRadioButtonClick(int i) {
@@ -225,8 +222,6 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
             if (vincentricCarModels.size() > 1) {
-
-                callCostingApi();
                 carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
                         + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
                         " " + vincentricCarModels.get(0).series);
@@ -246,6 +241,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
                 trimDataText1.setText(vincentricCarModels.get(0).body_style_name + " " + vincentricCarModels.get(0).series);
                 trimDataText2.setText(vincentricCarModels.get(1).body_style_name + " " + vincentricCarModels.get(1).series);
+                getAllStatesOfCanada(this, Commons.stateApi);
             }
         } else if (apiTag.equalsIgnoreCase(stateApi)) {
             statesListModel = StatesListModel.getStates(jsonElement);
@@ -253,6 +249,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 provinces.add(statesListModel.get(i).state_name);
             }
             setSpinners();
+            callCostingApi();
         } else if (apiTag.equalsIgnoreCase(getGasCosting)) {
             ArrayList<VincentricGasCostResponseModel> vincentricGasEvCostModels = VincentricGasCostResponseModel.getGasCosting(jsonElement);
 

@@ -95,6 +95,15 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
 
     private void setChart(View v, ArrayList<DailyEngagementModel> last7EngagementModels) {
         // create a new chart object
+
+        if (chart != null) {
+            chart.fitScreen();
+            chart.getBarData().clearValues();
+            chart.getXAxis().setValueFormatter(null);;
+            chart.notifyDataSetChanged();
+            chart.invalidate();
+        }
+
         chart = new BarChart(getActivity());
         chart.getDescription().setEnabled(false);
         chart.setOnChartGestureListener(this);

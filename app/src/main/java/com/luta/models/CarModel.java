@@ -14,9 +14,11 @@ public class CarModel implements Parcelable {
     public int id;
     public String car_make;
     public String car_model;
+    public String transmission;
     public int car_year;
     public String vehicle_class;
     public int motor_size;
+    public double engine_size;
     public int co2_emission;
 
     public CarModel(int id, String car_make, String car_model, int car_year, String vehicle_class, int motor_size, int co2_emission) {
@@ -58,10 +60,12 @@ public class CarModel implements Parcelable {
         id = Commons.getJsonInt(jsonObject, "id");
         car_make = Commons.getJsonString(jsonObject, "car_make");
         car_model = Commons.getJsonString(jsonObject, "car_model");
+        transmission = Commons.getJsonString(jsonObject, "transmission");
         car_year = Commons.getJsonInt(jsonObject, "car_year");
         vehicle_class = Commons.getJsonString(jsonObject, "vehicle_class");
         motor_size = Commons.getJsonInt(jsonObject, "motor_size");
         co2_emission = Commons.getJsonInt(jsonObject, "co2_emission");
+        engine_size = Commons.getJsonDouble(jsonObject, "engine_size");
     }
 
     @Override
@@ -74,9 +78,11 @@ public class CarModel implements Parcelable {
         dest.writeInt(this.id);
         dest.writeString(this.car_make);
         dest.writeString(this.car_model);
+        dest.writeString(this.transmission);
         dest.writeInt(this.car_year);
         dest.writeString(this.vehicle_class);
         dest.writeInt(this.motor_size);
+        dest.writeDouble(this.engine_size);
         dest.writeInt(this.co2_emission);
     }
 
@@ -84,9 +90,11 @@ public class CarModel implements Parcelable {
         this.id = in.readInt();
         this.car_make = in.readString();
         this.car_model = in.readString();
+        this.transmission = in.readString();
         this.car_year = in.readInt();
         this.vehicle_class = in.readString();
         this.motor_size = in.readInt();
+        this.engine_size = in.readDouble();
         this.co2_emission = in.readInt();
     }
 
