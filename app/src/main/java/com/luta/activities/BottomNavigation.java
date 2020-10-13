@@ -283,12 +283,29 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
             }
             counter();
+        } else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
+            ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
+            if (furnaceAuditModels.size() > 0) {
+                furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
+            }
+            if (rewards != null) {
+                rewards.setFurance(furnaceAuditModel);
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
             counter();
+        } else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
+            ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
+            if (airConditionAuditModels.size() > 0) {
+                airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
+            }
+
+            if (rewards != null) {
+                rewards.setAcAudit(airConditionAuditModel);
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
             ArrayList<AutoMobileAuditModel> automobileAudits = AutoMobileAuditModel.autoMobileAuditModels(jsonElement);
             if (automobileAudits.size() > 0) {
@@ -650,5 +667,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
         getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
+    }
+
+    public void getFuranceAudit() {
+        getFurnaceAudit(this, Commons.furanceGetRewardsApi);
+    }
+
+    public void getAcAudit() {
+        getAirConditionAudit(this, Commons.airGetRewardsApi);
     }
 }

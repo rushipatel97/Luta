@@ -12,8 +12,6 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.luta.R;
-import com.luta.models.AirConditionAuditModel;
-import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
@@ -42,15 +40,9 @@ public class UploadProofOfPurchase extends AppCompatActivity {
         isAC = getIntent().getBooleanExtra("isAC", false);
 
         if (isAC) {
-            AirConditionAuditModel airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
-            if (airConditionAuditModel != null) {
-                airId = airConditionAuditModel.id;
-            }
+            airId = getIntent().getIntExtra("airConditionId", 0);
         } else if (isFurnace) {
-            FurnaceAuditModel furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
-            if (furnaceAuditModel != null) {
-                furanceId = furnaceAuditModel.id;
-            }
+            furanceId = getIntent().getIntExtra("furanceId", 0);
         } else if (isFromRewards) {
             oldcarId = getIntent().getIntExtra("carId", 0);
             oldvehicleType = getIntent().getIntExtra("vehicleType", 0);

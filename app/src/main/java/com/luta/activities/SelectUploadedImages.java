@@ -136,13 +136,13 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
 
             if (isAC) {
                 proofPurchaseModel.fk_reference_id = airId;
-                proofPurchaseModel.proof_of_purchase_image_type = 1;
+                proofPurchaseModel.proof_of_purchase_image_type = "1";
             } else if (isFurnace) {
                 proofPurchaseModel.fk_reference_id = furanceId;
-                proofPurchaseModel.proof_of_purchase_image_type = 0;
+                proofPurchaseModel.proof_of_purchase_image_type = "0";
             } else if (isFromRewards) {
                 proofPurchaseModel.fk_reference_id = nrCanId;
-                proofPurchaseModel.proof_of_purchase_image_type = 2;
+                proofPurchaseModel.proof_of_purchase_image_type = "2";
             }
 
             uploadProofOfPurchase(this, "proof", proofPurchaseModel);

@@ -295,12 +295,12 @@
                         android:maxLines="1"
                         android:text="Gasoline"
                         android:textColor="@color/grey_1"
-                        android:textSize="12dp" />
+                        android:textSize="13dp" />
 
                     <TextView
                         android:id="@+id/yearText1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/suggestedCarTextOne"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -315,7 +315,7 @@
                     <TextView
                         android:id="@+id/yearTextData1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/yearText1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -326,7 +326,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/yearLine1"
@@ -339,7 +339,7 @@
                     <TextView
                         android:id="@+id/makeText1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/yearLine1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -354,7 +354,7 @@
                     <TextView
                         android:id="@+id/makeTextData1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/makeText1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -365,7 +365,7 @@
                         android:maxLines="1"
                         android:text="Audi"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/makeLine1"
@@ -378,7 +378,7 @@
                     <TextView
                         android:id="@+id/modelText1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/makeLine1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -393,7 +393,7 @@
                     <TextView
                         android:id="@+id/modelTextData1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/modelText1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -404,7 +404,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/modelLine1"
@@ -417,7 +417,7 @@
                     <TextView
                         android:id="@+id/trimText1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/modelLine1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -432,7 +432,7 @@
                     <TextView
                         android:id="@+id/trimDataText1"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/trimText1"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -443,7 +443,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/trimLine1"
@@ -486,14 +486,14 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:text="Gasoline"
+                        android:text="EV/PHEV"
                         android:textColor="@color/grey_1"
-                        android:textSize="12dp" />
+                        android:textSize="13dp" />
 
                     <TextView
                         android:id="@+id/yearText2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/suggestedCarTextTwo"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -504,12 +504,12 @@
                         android:maxLines="1"
                         android:text="Year"
                         android:textColor="@color/grey_1"
-                        android:textSize="10dp" />
+                        android:textSize="11dp" />
 
                     <TextView
                         android:id="@+id/yearTextData2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/yearText2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -520,7 +520,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/yearLine2"
@@ -533,7 +533,7 @@
                     <TextView
                         android:id="@+id/makeText2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/yearLine2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -548,7 +548,7 @@
                     <TextView
                         android:id="@+id/makeTextData2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/makeText2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -559,7 +559,7 @@
                         android:maxLines="1"
                         android:text="Audi"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/makeLine2"
@@ -572,7 +572,7 @@
                     <TextView
                         android:id="@+id/modelText2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/makeLine2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -587,7 +587,7 @@
                     <TextView
                         android:id="@+id/modelTextData2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/modelText2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -598,7 +598,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/modelLine2"
@@ -611,7 +611,7 @@
                     <TextView
                         android:id="@+id/trimText2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/modelLine2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -626,7 +626,7 @@
                     <TextView
                         android:id="@+id/trimDataText2"
                         android:layout_width="wrap_content"
-                        android:layout_height="20dp"
+                        android:layout_height="25dp"
                         android:layout_below="@id/trimText2"
                         android:layout_centerHorizontal="true"
                         android:layout_marginStart="10dp"
@@ -637,7 +637,7 @@
                         android:maxLines="1"
                         android:text="2020"
                         android:textColor="@color/black"
-                        android:textSize="11dp" />
+                        android:textSize="13dp" />
 
                     <View
                         android:id="@+id/trimLine2"
@@ -668,7 +668,7 @@
             <View
                 android:id="@+id/lineVerticle"
                 android:layout_width="0.8dp"
-                android:layout_height="30dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/suggestByLutaText"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="45dp"
@@ -677,7 +677,7 @@
             <View
                 android:id="@+id/lineVerticle1"
                 android:layout_width="0.8dp"
-                android:layout_height="30dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/lineVerticle"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="11dp"
@@ -686,7 +686,7 @@
             <View
                 android:id="@+id/lineVerticle2"
                 android:layout_width="0.8dp"
-                android:layout_height="30dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/lineVerticle1"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="11dp"
@@ -695,7 +695,7 @@
             <View
                 android:id="@+id/lineVerticle3"
                 android:layout_width="0.8dp"
-                android:layout_height="30dp"
+                android:layout_height="40dp"
                 android:layout_below="@id/lineVerticle2"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="11dp"

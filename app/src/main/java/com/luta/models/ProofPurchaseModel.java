@@ -3,5 +3,5 @@ package com.luta.models;
 public class ProofPurchaseModel {
     public int fk_reference_id;
     public String proof_of_purchase_image_url;
-    public int proof_of_purchase_image_type;
+    public String proof_of_purchase_image_type;
 }

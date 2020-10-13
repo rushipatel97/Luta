@@ -39,6 +39,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
     private boolean isAutoMobileAdded;
+    private boolean directAddImage;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -56,6 +57,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
         isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
         isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
         isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+        directAddImage = getIntent().getBooleanExtra("directAddImage", false);
 
         setIds();
 
@@ -86,12 +88,14 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
                     intent = getIntent(intent);
                     intent.putExtra("stateName", provinceEditText.getText().toString().trim());
                     intent.putExtra("cityName", cityEditText.getText().toString().trim());
+                    intent.putExtra("directAddImage", directAddImage);
                     startActivity(intent);
                 } else {
                     Intent intent = new Intent(FurnaceAddress.this, FurnaceAgeEarn.class);
                     intent = getIntent(intent);
                     intent.putExtra("stateName", provinceEditText.getText().toString().trim());
                     intent.putExtra("cityName", cityEditText.getText().toString().trim());
+                    intent.putExtra("directAddImage", directAddImage);
                     startActivity(intent);
                 }
             }

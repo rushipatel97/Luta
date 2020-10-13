@@ -21,6 +21,7 @@ public class FurnaceAgeEarn extends AppCompatActivity {
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
     private boolean isAutoMobileAdded;
+    private boolean directAddImage;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -38,6 +39,7 @@ public class FurnaceAgeEarn extends AppCompatActivity {
         isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
         isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
         isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+        directAddImage = getIntent().getBooleanExtra("directAddImage", false);
 
         setIds();
     }
@@ -58,6 +60,7 @@ public class FurnaceAgeEarn extends AppCompatActivity {
             intent.putExtra("stateName", stateName);
             intent.putExtra("cityName", cityName);
             intent.putExtra("furanceAge", furanceAge);
+            intent.putExtra("directAddImage", directAddImage);
             startActivity(intent);
         });
 
@@ -69,8 +72,8 @@ public class FurnaceAgeEarn extends AppCompatActivity {
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
 
-        if (furnaceAuditModel != null){
-            setRadioButtons(furnaceAuditModel.current_furnace_age);
+        if (furnaceAuditModel != null) {
+            setRadioButtons(Integer.parseInt(furnaceAuditModel.current_furnace_age));
         }
     }
 

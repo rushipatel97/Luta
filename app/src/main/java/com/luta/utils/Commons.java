@@ -33,6 +33,8 @@ public class Commons {
     public static final String fullName = "fullName";
     public static final String email = "email";
     public static final String postalCode = "postalCode";
+    public static final String airConditionId = "airConditionId";
+    public static final String furanceId = "furanceId";
 
 
     /*Api Calls*/
@@ -48,6 +50,8 @@ public class Commons {
     public static final String furancePostApi = "furancePostApi";
     public static final String airPostApi = "airPostApi";
     public static final String furanceGetApi = "furanceGetApi";
+    public static final String furanceGetRewardsApi = "furanceGetRewardsApi";
+    public static final String airGetRewardsApi = "airGetRewardsApi";
     public static final String airGetApi = "airGetApi";
     public static final String automobileGetApi = "automobileGetApi";
     public static final String UsergetApi = "UsergetApi";

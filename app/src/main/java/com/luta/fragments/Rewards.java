@@ -20,6 +20,7 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.AccountActivityRewards;
 import com.luta.activities.AddCar;
+import com.luta.activities.BottomNavigation;
 import com.luta.activities.EquivalentTreesPlanted;
 import com.luta.activities.FurnaceAddress;
 import com.luta.activities.RedeemGHGCoins;
@@ -72,28 +73,40 @@ public class Rewards extends Fragment {
         infoImageView3 = view.findViewById(R.id.infoImageView3);
 
         furnaceView.setOnClickListener(view -> {
-            if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")) {
+            int furanceId = LutaPreferences.getInstance().getPref().getInt(Commons.furanceId, 0);
+            if (furanceId != 0 && this.furnaceAuditModel == null) {
+                if (getActivity() != null && getActivity() instanceof BottomNavigation) {
+                    ((BottomNavigation) getActivity()).getFuranceAudit();
+                }
+            } else if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")) {
                 Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-                intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                intent.putExtra("furanceId", furnaceAuditModel.id);
                 intent.putExtra("isFurnace", true);
                 startActivity(intent);
             } else if (this.furnaceAuditModel == null) {
                 Intent intent = new Intent(getActivity(), FurnaceAddress.class);
                 intent = getIntent(intent);
+                intent.putExtra("directAddImage", true);
                 startActivity(intent);
             }
         });
 
         centralAcView.setOnClickListener(view -> {
-            if (this.airConditionAuditModel != null && this.airConditionAuditModel.status.equalsIgnoreCase("0")) {
+            int airConditionId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+            if (airConditionId != 0 && this.airConditionAuditModel == null) {
+                if (getActivity() != null && getActivity() instanceof BottomNavigation) {
+                    ((BottomNavigation) getActivity()).getAcAudit();
+                }
+            } else if (this.airConditionAuditModel != null && this.airConditionAuditModel.status.equalsIgnoreCase("0")) {
                 Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-                intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+                intent.putExtra("airConditionId", airConditionAuditModel.id);
                 intent.putExtra("isAC", true);
                 startActivity(intent);
             } else if (this.airConditionAuditModel == null) {
                 Intent intent = new Intent(getActivity(), FurnaceAddress.class);
                 intent = getIntent(intent);
                 intent.putExtra("isAcAudit", true);
+                intent.putExtra("directAddImage", true);
                 startActivity(intent);
             }
         });
@@ -299,5 +312,27 @@ public class Rewards extends Fragment {
         dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
                 RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
+    }
+
+    public void setFurance(FurnaceAuditModel furnaceAuditModel) {
+        this.furnaceAuditModel = furnaceAuditModel;
+
+        if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")) {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            intent.putExtra("furanceId", furnaceAuditModel.id);
+            intent.putExtra("isFurnace", true);
+            startActivity(intent);
+        }
+    }
+
+    public void setAcAudit(AirConditionAuditModel airConditionAuditModel) {
+        this.airConditionAuditModel = airConditionAuditModel;
+
+        if (this.airConditionAuditModel != null && this.airConditionAuditModel.status.equalsIgnoreCase("0")) {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            intent.putExtra("airConditionId", airConditionAuditModel.id);
+            intent.putExtra("isAC", true);
+            startActivity(intent);
+        }
     }
 }

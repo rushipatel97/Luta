@@ -8,6 +8,8 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.google.gson.JsonElement;
 import com.luta.R;
@@ -112,6 +114,20 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         carOneTextView = findViewById(R.id.carOneTextView);
         carTwoTextView = findViewById(R.id.carTwoTextView);
         TextView saveButton = findViewById(R.id.saveButton);
+        TextView chooseYourOwnButton1 = findViewById(R.id.chooseYourOwnButton1);
+        TextView chooseYourOwnButton2 = findViewById(R.id.chooseYourOwnButton2);
+
+        chooseYourOwnButton1.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SelectYourCar.class);
+            intent.putExtra("isGas", true);
+            startActivityForResult(intent, 111);
+        });
+
+        chooseYourOwnButton2.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SelectYourCar.class);
+            intent.putExtra("isEVPhev", true);
+            startActivityForResult(intent, 112);
+        });
 
         text10000.setOnClickListener(view -> {
             annualMilleage = "10000";
@@ -222,25 +238,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
             if (vincentricCarModels.size() > 1) {
-                carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
-                        + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
-                        " " + vincentricCarModels.get(0).series);
-
-                carTwoTextView.setText(vincentricCarModels.get(1).car_year + " " + vincentricCarModels.get(1).car_make
-                        + " " + vincentricCarModels.get(1).car_model + " " + vincentricCarModels.get(1).body_style_name +
-                        " " + vincentricCarModels.get(1).series);
-
-                yearTextData1.setText(vincentricCarModels.get(0).car_year + "");
-                yearTextData2.setText(vincentricCarModels.get(1).car_year + "");
-
-                modelTextData1.setText(vincentricCarModels.get(0).car_model);
-                modelTextData2.setText(vincentricCarModels.get(1).car_model);
-
-                makeTextData1.setText(vincentricCarModels.get(0).car_make);
-                makeTextData2.setText(vincentricCarModels.get(1).car_make);
-
-                trimDataText1.setText(vincentricCarModels.get(0).body_style_name + " " + vincentricCarModels.get(0).series);
-                trimDataText2.setText(vincentricCarModels.get(1).body_style_name + " " + vincentricCarModels.get(1).series);
+                setCar1();
+                setCar2();
                 getAllStatesOfCanada(this, Commons.stateApi);
             }
         } else if (apiTag.equalsIgnoreCase(stateApi)) {
@@ -373,5 +372,41 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             default:
                 return 0.020;
         }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data != null) {
+            if (requestCode == 111 && resultCode == RESULT_OK) {
+                vincentricCarModels.set(0, data.getParcelableExtra("vincentricCarModel"));
+                setCar1();
+                callCostingApi();
+            } else if (requestCode == 112 && resultCode == RESULT_OK) {
+                vincentricCarModels.set(1, data.getParcelableExtra("vincentricCarModel"));
+                setCar2();
+                callCostingApi();
+            }
+        }
+    }
+
+    private void setCar1() {
+        carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
+                + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
+                " " + vincentricCarModels.get(0).series);
+        yearTextData1.setText(vincentricCarModels.get(0).car_year + "");
+        modelTextData1.setText(vincentricCarModels.get(0).car_model);
+        makeTextData1.setText(vincentricCarModels.get(0).car_make);
+        trimDataText1.setText(vincentricCarModels.get(0).body_style_name + " " + vincentricCarModels.get(0).series);
+    }
+
+    private void setCar2() {
+        carTwoTextView.setText(vincentricCarModels.get(1).car_year + " " + vincentricCarModels.get(1).car_make
+                + " " + vincentricCarModels.get(1).car_model + " " + vincentricCarModels.get(1).body_style_name +
+                " " + vincentricCarModels.get(1).series);
+        yearTextData2.setText(vincentricCarModels.get(1).car_year + "");
+        modelTextData2.setText(vincentricCarModels.get(1).car_model);
+        makeTextData2.setText(vincentricCarModels.get(1).car_make);
+        trimDataText2.setText(vincentricCarModels.get(1).body_style_name + " " + vincentricCarModels.get(1).series);
     }
 }

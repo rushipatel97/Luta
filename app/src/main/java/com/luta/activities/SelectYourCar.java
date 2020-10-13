@@ -35,6 +35,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private TextView carYearText;
     private TextView carMakeText;
     private TextView carModelText;
+    private TextView titleTextView;
     private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
     private int vc_trimid = 0;
     private boolean isFuranceAdded;
@@ -44,6 +45,9 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
     private boolean isFirst;
+    private boolean isGas;
+    private boolean isEVPhev;
+    private VincentricCarModel vincentricCarModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -59,7 +63,18 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         setIds();
 
-        getVincentricUsedCarYear(this, carYear);
+        isGas = getIntent().getBooleanExtra("isGas", false);
+        isEVPhev = getIntent().getBooleanExtra("isEVPhev", false);
+
+        if (isGas) {
+            titleTextView.setText("Select New Gasoline Car");
+            getVincentricNewCarYear(this, carYear);
+        } else if (isEVPhev) {
+            titleTextView.setText("Select New EV Car");
+            getVincentricEvPhevCarYear(this, carYear);
+        } else {
+            getVincentricUsedCarYear(this, carYear);
+        }
     }
 
     private void setIds() {
@@ -71,16 +86,25 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         carYearText = findViewById(R.id.carYearText);
         carMakeText = findViewById(R.id.carMakeText);
         carModelText = findViewById(R.id.carModelText);
+        titleTextView = findViewById(R.id.titleTextView);
 
         backIcon.setOnClickListener(view -> finish());
 
         nextButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, AutomobileAudit.class);
-            intent = getIntent(intent);
-            intent.putExtra("vc_trimid", vc_trimid);
-            intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
-            intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
-            startActivity(intent);
+
+            if (isGas || isEVPhev) {
+                Intent intent = new Intent();
+                intent.putExtra("vincentricCarModel", vincentricCarModel);
+                setResult(RESULT_OK, intent);
+                finish();
+            } else {
+                Intent intent = new Intent(this, AutomobileAudit.class);
+                intent = getIntent(intent);
+                intent.putExtra("vc_trimid", vc_trimid);
+                intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
+                intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
+                startActivity(intent);
+            }
         });
 
         carYearText.setOnClickListener(view -> carYearSpinner.performClick());
@@ -151,7 +175,13 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                         return;
                     }
                     carYearText.setText(years.get(i) + "");
-                    getVincentricUsedCarMake(SelectYourCar.this, years.get(i), carMake);
+                    if (isGas) {
+                        getVincentricNewCarMake(SelectYourCar.this, years.get(i), carMake);
+                    } else if (isEVPhev) {
+                        getVincentricEvPhevCarMake(SelectYourCar.this, years.get(i), carMake);
+                    } else {
+                        getVincentricUsedCarMake(SelectYourCar.this, years.get(i), carMake);
+                    }
                 }
 
                 @Override
@@ -176,8 +206,16 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                     }
                     carMakeText.setText(make.get(i));
 
-                    getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
-                            make.get(i), carModel);
+                    if (isGas) {
+                        getVincentricNewCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    } else if (isEVPhev) {
+                        getVincentricEvPhevCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    } else {
+                        getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    }
                 }
 
                 @Override
@@ -199,6 +237,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                         return;
                     }
                     carModelText.setText(models.get(i));
+                    vincentricCarModel = vincentricCarModels.get(i);
                     vc_trimid = vincentricCarModels.get(i).vc_trimid;
                 }
 
