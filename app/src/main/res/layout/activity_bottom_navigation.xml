@@ -175,12 +175,10 @@
                 android:layout_below="@id/rewardsTab"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Rewards"
+                android:text="Deals"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
-
         </RelativeLayout>
-
 
         <RelativeLayout
             android:id="@+id/resourcesView"

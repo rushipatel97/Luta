@@ -33,6 +33,7 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
+import com.luta.models.DealsModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NewsLetterModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
@@ -55,6 +56,7 @@ import static com.luta.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.changePassword;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
@@ -205,7 +207,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         } else if (pageNum == 3) {
             titleText.setText("GHG Rewards Portal");
         } else if (pageNum == 4) {
-            titleText.setText("Resources");
+            titleText.setText("Deals & Promotions");
         } else if (pageNum == 5) {
             titleText.setText("More");
         }
@@ -274,7 +276,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
-            ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
+            //ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
+            ArrayList<DealsModel> newsLetterModels = DealsModel.getDealsModel(jsonElement);
             resourcesFrag.setAdapter(newsLetterModels);
             counter();
         } else if (apiTag.equalsIgnoreCase(Commons.furanceGetApi)) {
@@ -344,6 +347,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
             }
             counter();
+        } else if (apiTag.equalsIgnoreCase(changePassword)) {
+
+            String message = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            showSnackbar(this, message, true);
         }
     }
 
@@ -659,7 +666,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             return;
         }
         progressDialog = ProgressDialog.show(this);
-        getNewsLetters(this, Commons.newsLetterApi);
+        getdeals(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);
         getAutomobileAudit(this, Commons.automobileGetApi);
@@ -675,5 +682,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
     public void getAcAudit() {
         getAirConditionAudit(this, Commons.airGetRewardsApi);
+    }
+
+    public void changePassword(String current, String newConfirm){
+        changePassword(this, current, newConfirm, changePassword);
     }
 }

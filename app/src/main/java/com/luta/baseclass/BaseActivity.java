@@ -34,7 +34,11 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
 
+import org.json.JSONException;
+import org.json.JSONObject;
+
 import java.io.File;
+import java.io.IOException;
 import java.net.InetAddress;
 
 import okhttp3.MediaType;
@@ -53,6 +57,7 @@ import static com.luta.utils.Commons.automobileGetApi;
 import static com.luta.utils.Commons.furanceGetApi;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.newsLetterApi;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class BaseActivity extends AppCompatActivity {
 
@@ -413,6 +418,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    //deals
+    public void getdeals(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("dealsandoffers/active", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     //NrCanAutoMobileAudit
     public void getAllNrCanAutoMobileAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
@@ -629,7 +644,8 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/changepassword?old_password=" + old_password + "&new_password =" + new_password, authToken);
+            Call<JsonElement> call = apiService.serviceCall("user/changepassword?old_password=" +
+                    old_password + "&new_password=" + new_password, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -668,9 +684,25 @@ public class BaseActivity extends AppCompatActivity {
                         dismissDialog(context);
                     }
 
-                    if (!tag.equalsIgnoreCase("accesstoken")) {
-                        ResponseInterface responseInterface = (ResponseInterface) context;
-                        responseInterface.success(jsonElement.body(), tag);
+                    if (jsonElement.isSuccessful()) {
+                        if (!tag.equalsIgnoreCase("accesstoken")) {
+                            ResponseInterface responseInterface = (ResponseInterface) context;
+                            responseInterface.success(jsonElement.body(), tag);
+                        }
+                    } else {
+                        try {
+                            if (jsonElement.errorBody() != null) {
+                                JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
+                                if (jObjError != null) {
+                                    String message = jObjError.getString("msg");
+                                    if (message != null) {
+                                        showSnackbar(context, message, false);
+                                    }
+                                }
+                            }
+                        } catch (JSONException | IOException e) {
+                            e.printStackTrace();
+                        }
                     }
                 }
             }

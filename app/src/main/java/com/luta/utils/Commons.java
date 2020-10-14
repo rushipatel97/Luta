@@ -87,6 +87,7 @@ public class Commons {
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
     public static final String nrcanPostApi = "nrcanPostApi";
+    public static final String changePassword = "changePassword";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
