@@ -60,6 +60,7 @@ public class WebViewActivity extends AppCompatActivity {
             }
         } else if (titleTextValue == 3) {
             titleText.setText(R.string.faqs_title);
+            myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
         }  else if (titleTextValue == 5) {
             titleText.setText("Deals & Promotions");

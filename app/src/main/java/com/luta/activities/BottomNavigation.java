@@ -149,6 +149,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
         viewPager = findViewById(R.id.viewPager);
         setViewPager(viewPager);
+        resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
         setTab(1);
 
         homeView.setOnClickListener(view -> {
