@@ -26,6 +26,7 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 import static com.luta.utils.Commons.getGasCosting;
@@ -59,6 +60,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private TextView modelTextData2;
     private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
     private int vc_trimid;
+    private double co2ttw;
+    private double co2wtt;
     private int selectedCar = 0;
     private double cost1 = 0;
     private double cost2 = 0;
@@ -69,6 +72,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    private DecimalFormat form = new DecimalFormat("0.00");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +81,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
         isFromEdit = getIntent().getBooleanExtra("isFromEdit", false);
         vc_trimid = getIntent().getIntExtra("vc_trimid", 0);
+        co2wtt = getIntent().getDoubleExtra("co2wtt", 0);
+        co2ttw = getIntent().getDoubleExtra("co2ttw", 0);
 
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
@@ -184,12 +190,19 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
+                autoMobileAuditModel.selected_car_ghg_emission = getss();
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
+                autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
-            autoMobileAuditModel.current_car_ghg_emission = vincentricCarModels.get(0).vc_trimid;
+            autoMobileAuditModel.current_car_ghg_emission = co2ttw + co2wtt;
+            try {
+                autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((co2ttw + co2wtt) * (Double.parseDouble(annualMilleage) / 10000)));
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
             autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
             autoMobileAuditModel.province = provinceTextData.getText().toString().trim();

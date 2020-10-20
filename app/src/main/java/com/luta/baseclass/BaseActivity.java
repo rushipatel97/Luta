@@ -126,7 +126,7 @@ public class BaseActivity extends AppCompatActivity {
     public void updateAutoMobileAuditById(Context context, int autoMobileAuditId, AutoMobileAuditModel autoMobileAuditModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putserviceCall("airconditionaudit/" + autoMobileAuditId, authToken, autoMobileAuditModel);
+        Call<JsonElement> call = apiService.putserviceCall("automobileaudit/" + autoMobileAuditId, authToken, autoMobileAuditModel);
         servicecall(context, call, tag);
     }
 

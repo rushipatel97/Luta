@@ -48,6 +48,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private boolean isGas;
     private boolean isEVPhev;
     private VincentricCarModel vincentricCarModel;
+    private double co2wtt = 0;
+    private double co2ttw = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -101,6 +103,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 Intent intent = new Intent(this, AutomobileAudit.class);
                 intent = getIntent(intent);
                 intent.putExtra("vc_trimid", vc_trimid);
+                intent.putExtra("co2wtt", co2wtt);
+                intent.putExtra("co2ttw", co2ttw);
                 intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
                 intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
                 startActivity(intent);
@@ -160,6 +164,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
             if (autoMobileAuditModel != null && isFirst) {
                 vc_trimid = autoMobileAuditModel.user_car_vincentric_trimid;
+                co2ttw = autoMobileAuditModel.vincentricCarModel.co2ttw;
+                co2wtt = autoMobileAuditModel.vincentricCarModel.co2wtt;
 
                 carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model);
                 carMakeText.setText(autoMobileAuditModel.vincentricCarModel.car_make);
@@ -239,6 +245,8 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                     carModelText.setText(models.get(i));
                     vincentricCarModel = vincentricCarModels.get(i);
                     vc_trimid = vincentricCarModels.get(i).vc_trimid;
+                    co2ttw = vincentricCarModels.get(i).co2ttw;
+                    co2wtt = vincentricCarModels.get(i).co2wtt;
                 }
 
                 @Override

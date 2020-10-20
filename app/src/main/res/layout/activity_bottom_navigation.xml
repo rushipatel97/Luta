@@ -175,7 +175,7 @@
                 android:layout_below="@id/rewardsTab"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Deals"
+                android:text="Rewards"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
         </RelativeLayout>
@@ -237,9 +237,6 @@
                 android:text="More"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
-
         </RelativeLayout>
-
-
     </LinearLayout>
 </RelativeLayout>
