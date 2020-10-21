@@ -264,7 +264,8 @@ public class EnergyReport extends AppCompatActivity {
                 treeValueTextView.setVisibility(View.VISIBLE);
             }
 
-            numOfTrees.setText(valueEstimatedGhgAutoMobile / 10.2 + "");
+            int numTress = (int) (valueEstimatedGhgAutoMobile / 10.2);
+            numOfTrees.setText(numTress + "");
 
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + "kg");
             optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "kg");
