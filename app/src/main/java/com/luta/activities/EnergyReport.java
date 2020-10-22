@@ -44,6 +44,9 @@ public class EnergyReport extends AppCompatActivity {
     private AnimateHorizontalProgressBar optimalAnnualEnegyProgressBar;
     private AnimateHorizontalProgressBar estimatedAnnualenergyCostReduction;
     private SegmentedButtonGroup tabsView;
+    private boolean showAuto;
+    private boolean furanceshow;
+    private boolean acaudit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,6 +56,9 @@ public class EnergyReport extends AppCompatActivity {
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
         autoMobileAuditModel = getIntent().getParcelableExtra("autoMobileAuditModel");
+        showAuto = getIntent().getBooleanExtra("showAuto", false);
+        acaudit = getIntent().getBooleanExtra("acaudit", false);
+        furanceshow = getIntent().getBooleanExtra("furanceshow", false);
 
         if (furnaceAuditModel != null) {
             dropdownOptionStrings.add("Furnace");
@@ -200,6 +206,13 @@ public class EnergyReport extends AppCompatActivity {
             }
         });
 
+        if (furanceshow) {
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Furnace"));
+        } else if (acaudit) {
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Air Conditioning"));
+        } else {
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Automobile"));
+        }
     }
 
     private Intent getIntent(Intent intent) {
@@ -256,8 +269,8 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setAutomobile() {
         if (autoMobileAuditModel != null) {
-            valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission * 1000);
-            valueOptimalGhgAutoMobile = (int) (autoMobileAuditModel.selected_car_ghg_emission * 1000);
+            valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission);
+            valueOptimalGhgAutoMobile = (int) (autoMobileAuditModel.selected_car_ghg_emission);
             valueEstimatedGhgAutoMobile = valueCurrentGhgAutoMobile - valueOptimalGhgAutoMobile;
 
             if (treeValueTextView.getVisibility() != View.VISIBLE) {

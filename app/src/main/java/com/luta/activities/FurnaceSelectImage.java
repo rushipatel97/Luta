@@ -186,6 +186,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
             } else {
                 Intent intent = new Intent(this, EnergyReport.class);
                 intent = getIntent(intent);
+                intent.putExtra("furanceshow", true);
                 startActivity(intent);
                 finish();
             }

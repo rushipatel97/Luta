@@ -193,13 +193,19 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 autoMobileAuditModel.selected_car_ghg_emission = getss();
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
-                autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
+                double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
+                d = d * 1000;
+                autoMobileAuditModel.selected_car_ghg_emission = d;
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
-            autoMobileAuditModel.current_car_ghg_emission = co2ttw + co2wtt;
+
+            double dd = co2ttw + co2wtt;
+                dd = dd * 1000;
+
+            autoMobileAuditModel.current_car_ghg_emission = dd;
             try {
-                autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((co2ttw + co2wtt) * (Double.parseDouble(annualMilleage) / 10000)));
+                autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((dd))) * (Double.parseDouble(annualMilleage) / 10000);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -288,10 +294,21 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
             }
 
+            if (period.equalsIgnoreCase("36")){
+                cost1 = cost1/3;
+                cost2 = cost2/3;
+            }else if (period.equalsIgnoreCase("60")){
+                cost1 = cost1/5;
+                cost2 = cost2/5;
+            }else{
+                cost1 = cost1/7;
+                cost2 = cost2/7;
+            }
+
             totalCostTextData1.setText("$" + Math.round(cost1));
             totalCostTextData2.setText("$" + Math.round(cost2) + "");
             double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
-
+            d = d * 1000;
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");
             annualGHGEmissionTextDta2.setText(getss() + "Kg");
         } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi) ||
@@ -301,6 +318,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
             Intent intent = new Intent(this, EnergyReport.class);
             intent = getIntent(intent);
+            intent.putExtra("showAuto", true);
             startActivity(intent);
             finish();
         }

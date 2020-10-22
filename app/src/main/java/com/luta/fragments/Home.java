@@ -31,7 +31,7 @@ public class Home extends Fragment {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
-    ImageView editFurnaceIcon,centralAcEditIcon,autoMobileEditIcon;
+    ImageView editFurnaceIcon, centralAcEditIcon, autoMobileEditIcon;
     public TextView furnaceText, furnaceReportAuditText, centralAcText, centralAcTextReportAuditText, automobileText, automobileAuditReportText;
 
     @Override
@@ -50,9 +50,9 @@ public class Home extends Fragment {
         RelativeLayout dailyGHGView = view.findViewById(R.id.dailyGHGView);
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
 
-         editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
-         centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
-         autoMobileEditIcon = view.findViewById(R.id.autoMobileEditIcon);
+        editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
+        centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
+        autoMobileEditIcon = view.findViewById(R.id.autoMobileEditIcon);
 
         furnaceText = view.findViewById(R.id.furnaceText);
         furnaceReportAuditText = view.findViewById(R.id.furnaceReportAuditText);
@@ -157,7 +157,7 @@ public class Home extends Fragment {
             furnaceText.setText("View Your");
             furnaceReportAuditText.setText("Furnace Report");
 
-            if (editFurnaceIcon.getVisibility() != View.VISIBLE){
+            if (editFurnaceIcon.getVisibility() != View.VISIBLE) {
                 editFurnaceIcon.setVisibility(View.VISIBLE);
             }
 
@@ -165,7 +165,7 @@ public class Home extends Fragment {
             furnaceText.setText("Start Your");
             furnaceReportAuditText.setText("Furnace Audit");
 
-            if (editFurnaceIcon.getVisibility() != View.GONE){
+            if (editFurnaceIcon.getVisibility() != View.GONE) {
                 editFurnaceIcon.setVisibility(View.GONE);
             }
         }
@@ -174,7 +174,7 @@ public class Home extends Fragment {
             centralAcText.setText("View Your");
             centralAcTextReportAuditText.setText("Central AC Report");
 
-            if (centralAcEditIcon.getVisibility() != View.VISIBLE){
+            if (centralAcEditIcon.getVisibility() != View.VISIBLE) {
                 centralAcEditIcon.setVisibility(View.VISIBLE);
             }
 
@@ -182,7 +182,7 @@ public class Home extends Fragment {
             centralAcText.setText("Start Your");
             centralAcTextReportAuditText.setText("Central AC Audit");
 
-            if (centralAcEditIcon.getVisibility() != View.GONE){
+            if (centralAcEditIcon.getVisibility() != View.GONE) {
                 centralAcEditIcon.setVisibility(View.GONE);
             }
         }
@@ -191,7 +191,7 @@ public class Home extends Fragment {
             automobileText.setText("View Your");
             automobileAuditReportText.setText("Automobile Report");
 
-            if (autoMobileEditIcon.getVisibility() != View.VISIBLE){
+            if (autoMobileEditIcon.getVisibility() != View.VISIBLE) {
                 autoMobileEditIcon.setVisibility(View.VISIBLE);
             }
 
@@ -199,7 +199,7 @@ public class Home extends Fragment {
             automobileText.setText("Start Your");
             automobileAuditReportText.setText("Automobile Report");
 
-            if (autoMobileEditIcon.getVisibility() != View.GONE){
+            if (autoMobileEditIcon.getVisibility() != View.GONE) {
                 autoMobileEditIcon.setVisibility(View.GONE);
             }
         }
@@ -214,6 +214,13 @@ public class Home extends Fragment {
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
         intent.putExtra("whichView", i);
+        if (i == 1) {
+            intent.putExtra("furanceshow", true);
+        } else if (i == 2) {
+            intent.putExtra("acaudit", true);
+        } else {
+            intent.putExtra("showAuto", true);
+        }
         return intent;
     }
 

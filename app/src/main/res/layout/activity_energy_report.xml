@@ -207,8 +207,7 @@
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="30dp"
                         android:layout_marginEnd="55dp"
-                        android:layout_toStartOf="@id/currentEstimatedAnnualEnergyCostValue"
-                        android:progress="60"
+                        android:progress="99"
                         app:ahp_backgroundColor="@color/transperent"
                         app:ahp_cornerRadius="0dp"
                         app:ahp_progressColor="@color/graphPink" />
@@ -234,7 +233,7 @@
                         android:layout_marginStart="15dp"
                         android:layout_marginTop="20dp"
                         android:layout_marginEnd="55dp"
-                        android:progress="46"
+                        android:progress="99"
                         app:ahp_backgroundColor="@color/transperent"
                         app:ahp_cornerRadius="0dp"
                         app:ahp_progressColor="@color/graphBlue" />

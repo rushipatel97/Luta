@@ -178,6 +178,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(this, EnergyReport.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+            intent.putExtra("furanceshow", true);
             startActivity(intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
@@ -187,6 +188,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(this, EnergyReport.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+            intent.putExtra("showAuto", true);
             startActivity(intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(airPostApi)) {
@@ -196,6 +198,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(this, EnergyReport.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            intent.putExtra("acaudit", true);
             startActivity(intent);
             finish();
         }
