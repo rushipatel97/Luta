@@ -100,13 +100,13 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
             TestDriveModel bookTestDrive = new TestDriveModel();
             bookTestDrive.best_time_to_contact = String.valueOf(bestTime);
             bookTestDrive.name = nameString;
-            bookTestDrive.name = emailString;
-            bookTestDrive.name = phNumString;
-            bookTestDrive.name = cityString;
-            bookTestDrive.name = provinceString;
-            bookTestDrive.name = postalCodeString;
-            bookTestDrive.name = carMakeString;
-            bookTestDrive.name = carModelString;
+            bookTestDrive.email = emailString;
+            bookTestDrive.phone_number = phNumString;
+            bookTestDrive.city = cityString;
+            bookTestDrive.province = provinceString;
+            bookTestDrive.postal_code = postalCodeString;
+            bookTestDrive.test_drive_brand = carMakeString;
+            bookTestDrive.test_drive_model = carModelString;
             bookTestDrive.like_to_be_contacted = "0";
 
             addTestDrivebooking(this, bookTestDrive, Commons.bookTestDrive);

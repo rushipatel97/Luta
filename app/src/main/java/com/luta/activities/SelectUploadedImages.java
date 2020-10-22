@@ -124,10 +124,10 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
         if (apiCounter == total) {
             StringBuilder stringBuilder = new StringBuilder();
             for (int i = 0; i < urls.size(); i++) {
-                if (uris.size() == (i + 1)) {
-                    stringBuilder.append(uris.get(i));
+                if (urls.size() == (i + 1)) {
+                    stringBuilder.append(urls.get(i));
                 } else {
-                    stringBuilder.append(uris.get(i)).append(",");
+                    stringBuilder.append(urls.get(i)).append(",");
                 }
             }
 
