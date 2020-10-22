@@ -366,7 +366,8 @@
                 <TextView
                     android:id="@+id/text1"
                     android:layout_width="wrap_content"
-                    android:layout_height="15dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="20dp"
                     android:layout_below="@id/airCondiText"
                     android:layout_marginStart="10dp"
                     android:layout_toEndOf="@id/image1"
@@ -423,7 +424,7 @@
                     android:layout_toEndOf="@id/image2"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Estimated Annual Energy Cost Reductio.."
+                    android:text="Estimated Annual Energy Cost Reduction"
                     android:textColor="@color/textGrey"
                     android:textSize="12dp" />
 

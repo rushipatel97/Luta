@@ -32,6 +32,7 @@ public class EnergyReport extends AppCompatActivity {
     public FurnaceAuditModel furnaceAuditModel;
     public RelativeLayout treeValueTextView;
     private TextView numOfTrees;
+    private TextView airCondiText;
     private int valueCurrentGhgFurnace, valueOptimalGhgFurnace, valueEstimatedGhgFurnace, valueCurrent$$$Furnace, valueOptimal$$$Furnace, valueEstimated$$$Furnace;
     private int valueCurrentGhgAC, valueOptimalGhgAc, valueEstimatedGhgAC, valueCurrent$$$AC, valueOptimal$$$AC, valueEstimated$$$AC;
     private int valueCurrentGhgAutoMobile, valueOptimalGhgAutoMobile, valueEstimatedGhgAutoMobile;
@@ -98,6 +99,7 @@ public class EnergyReport extends AppCompatActivity {
         treeValueTextView = findViewById(R.id.treeValueTextView);
         numOfTrees = findViewById(R.id.numOfTrees);
         tabsView = findViewById(R.id.tabsView);
+        airCondiText = findViewById(R.id.airCondiText);
 
         if (furnaceAuditModel != null || airConditionAuditModel != null) {
             freeConsultasnButton.setVisibility(View.VISIBLE);
@@ -227,6 +229,8 @@ public class EnergyReport extends AppCompatActivity {
         setAirCondition();
         setAutomobile();
 
+        airCondiText.setText("Total");
+
         int valueCurrentGhgTotal = valueCurrentGhgFurnace + valueCurrentGhgAC + valueCurrentGhgAutoMobile;
         int valueOptimalGhgTotal = valueOptimalGhgFurnace + valueOptimalGhgAc + valueOptimalGhgAutoMobile;
         int valueEstimatedGhgTotal = (valueEstimatedGhgFurnace + valueEstimatedGhgAC + valueEstimatedGhgAutoMobile);
@@ -268,6 +272,7 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setAutomobile() {
+        airCondiText.setText("Automobile");
         if (autoMobileAuditModel != null) {
             valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission);
             valueOptimalGhgAutoMobile = (int) (autoMobileAuditModel.selected_car_ghg_emission);
@@ -297,6 +302,7 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setAirCondition() {
+        airCondiText.setText("Air Conditioning");
         if (airConditionAuditModel != null) {
 
             double equivalentTress = airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees_old;
@@ -343,6 +349,7 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setFurance() {
+        airCondiText.setText("Furance");
         if (furnaceAuditModel != null) {
             valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
             valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
