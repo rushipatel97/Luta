@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.luta.R;
 import com.luta.models.VincentricGasCostResponseModel;
 
+import static com.luta.activities.AutomobileAudit.form;
+
 public class TotalCostofOwnership extends AppCompatActivity {
 
     @Override
@@ -24,19 +26,31 @@ public class TotalCostofOwnership extends AppCompatActivity {
         TextView maintenanceAmount = findViewById(R.id.maintenanceAmount);
         TextView repairAmount = findViewById(R.id.repairAmount);
         TextView depreciationAmount = findViewById(R.id.depreciationAmount);
+        TextView titleCarName = findViewById(R.id.titleCarName);
 
         backIcon.setOnClickListener(view -> finish());
 
         VincentricGasCostResponseModel vincentricGasEvCostModel = getIntent().getParcelableExtra("vincentricGasEvCostModel");
+        String period = getIntent().getStringExtra("period");
+        String carName = getIntent().getStringExtra("carName");
+
+        titleCarName.setText(carName);
+
+        int years = 7;
+        if (period.equalsIgnoreCase("36")) {
+            years = 3;
+        } else if (period.equalsIgnoreCase("60")) {
+            years = 5;
+        }
 
         if (vincentricGasEvCostModel != null) {
-            feesTaxesAmount.setText(vincentricGasEvCostModel.Fees + "");
-            financeAmount.setText(vincentricGasEvCostModel.Fin + "");
-            fuelAmount.setText(vincentricGasEvCostModel.Fuel + "");
-            insuranceAmount.setText(vincentricGasEvCostModel.Ins + "");
-            maintenanceAmount.setText(vincentricGasEvCostModel.Maint + "");
-            repairAmount.setText(vincentricGasEvCostModel.Rep + "");
-            depreciationAmount.setText(vincentricGasEvCostModel.Dep + "");
+            feesTaxesAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fees / years));
+            financeAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fin / years));
+            fuelAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fuel / years));
+            insuranceAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Ins / years));
+            maintenanceAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Maint / years));
+            repairAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Rep / years));
+            depreciationAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Dep / years));
         }
     }
 }

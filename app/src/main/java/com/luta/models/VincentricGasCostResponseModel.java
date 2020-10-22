@@ -25,7 +25,6 @@ public class VincentricGasCostResponseModel implements Parcelable {
     public double Rep;
     public int vc_Trimid;
 
-
     public static ArrayList<VincentricGasCostResponseModel> getGasCosting(JsonElement jsonElement) {
         ArrayList<VincentricGasCostResponseModel> nrCanAutoMobileAuditModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {

@@ -72,7 +72,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
-    private DecimalFormat form = new DecimalFormat("0.00");
+    public static DecimalFormat form = new DecimalFormat("0.00");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -168,12 +168,16 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         totalCostTextData1.setOnClickListener(view -> {
             Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
             intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(0));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carOneTextView.getText().toString().trim());
             startActivity(intent);
         });
 
         totalCostTextData2.setOnClickListener(view -> {
             Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
             intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(1));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carTwoTextView.getText().toString().trim());
             startActivity(intent);
         });
 
@@ -275,6 +279,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 return;
             }
 
+            vincentricGasEvCostModel = new ArrayList<>();
             if (vincentricCarModels.get(0).vc_trimid == vincentricGasEvCostModels.get(0).vc_Trimid) {
                 vincentricGasEvCostModel.addAll(vincentricGasEvCostModels);
             } else {
@@ -305,8 +310,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 cost2 = cost2/7;
             }
 
-            totalCostTextData1.setText("$" + Math.round(cost1));
-            totalCostTextData2.setText("$" + Math.round(cost2) + "");
+            totalCostTextData1.setText("\u20B9 " + Math.round(cost1));
+            totalCostTextData2.setText("\u20B9 " + Math.round(cost2) + "");
             double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
             d = d * 1000;
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");

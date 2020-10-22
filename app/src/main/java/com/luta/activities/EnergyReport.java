@@ -271,6 +271,9 @@ public class EnergyReport extends AppCompatActivity {
         if (autoMobileAuditModel != null) {
             valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission);
             valueOptimalGhgAutoMobile = (int) (autoMobileAuditModel.selected_car_ghg_emission);
+            if (valueOptimalGhgAutoMobile > valueCurrentGhgAutoMobile && (valueOptimalGhgAutoMobile - valueCurrentGhgAutoMobile < 10)) {
+                valueCurrentGhgAutoMobile = valueOptimalGhgAutoMobile;
+            }
             valueEstimatedGhgAutoMobile = valueCurrentGhgAutoMobile - valueOptimalGhgAutoMobile;
 
             if (treeValueTextView.getVisibility() != View.VISIBLE) {
