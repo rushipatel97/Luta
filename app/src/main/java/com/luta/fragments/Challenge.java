@@ -152,6 +152,12 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         String s = "Your Average GHG for last 7 days is: <b>" + Math.round(totaGhg / totalKm) + " gm/km</b>";
         textView.setText(Html.fromHtml(s));
 
+        for (int i = 0; i < doubles.size(); i++){
+            if (doubles.get(i) != null && doubles.get(i).equalsIgnoreCase("NaN")){
+                doubles.set(i, "0");
+            }
+        }
+
         chart.setData(generateBarData(7, xAxisLables, doubles, daysList));
 
         YAxis leftAxis = chart.getAxisLeft();
