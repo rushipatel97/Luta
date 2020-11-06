@@ -1,7 +1,9 @@
 package com.luta.activities;
 
 import android.app.Dialog;
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -44,6 +46,13 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         backIcon.setOnClickListener(view -> finish());
 
         recyclerView = findViewById(R.id.recyclerView);
+        TextView termsAndCondiText = findViewById(R.id.termsAndCondiText);
+
+        termsAndCondiText.setOnClickListener(view -> {
+            Intent intent = new Intent(this, WebViewActivity.class);
+            intent.putExtra("webview", 4);
+            startActivity(intent);
+        });
 
         int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
 

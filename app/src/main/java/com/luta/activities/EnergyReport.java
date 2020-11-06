@@ -20,6 +20,8 @@ import com.luta.R;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -100,6 +102,10 @@ public class EnergyReport extends AppCompatActivity {
         numOfTrees = findViewById(R.id.numOfTrees);
         tabsView = findViewById(R.id.tabsView);
         airCondiText = findViewById(R.id.airCondiText);
+        TextView youHaveText = findViewById(R.id.youHaveText);
+
+        String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
+        youHaveText.setText("Hello" + userName + ", here is your");
 
         if (furnaceAuditModel != null || airConditionAuditModel != null) {
             freeConsultasnButton.setVisibility(View.VISIBLE);

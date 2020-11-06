@@ -310,8 +310,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 cost2 = cost2/7;
             }
 
-            totalCostTextData1.setText("\u20B9 " + Math.round(cost1));
-            totalCostTextData2.setText("\u20B9 " + Math.round(cost2) + "");
+            totalCostTextData1.setText("$ " + Math.round(cost1));
+            totalCostTextData2.setText("$ " + Math.round(cost2) + "");
             double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
             d = d * 1000;
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");

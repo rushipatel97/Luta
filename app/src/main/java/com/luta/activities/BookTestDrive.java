@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.telephony.PhoneNumberUtils;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.EditText;
@@ -48,11 +49,18 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
         EditText carModelEditText = findViewById(R.id.carModelEditText);
         EditText carMakeEditText = findViewById(R.id.carMakeEditText);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        backIcon.setOnClickListener(view -> finish());
+
         postalCodeEditText.setText(getIntent().getStringExtra("postalCodeString"));
         nameEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
         emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));
         carMakeEditText.setText(getIntent().getStringExtra("carMake"));
         carModelEditText.setText(getIntent().getStringExtra("carModel"));
+
+        // PhoneNumberUtils.formatNumber(phNumEditText.getText().toString(), "1");
+
 
         submitButton.setOnClickListener(view -> {
             String nameString = nameEditText.getText().toString().trim();

@@ -68,7 +68,7 @@
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Your Email"
+                android:hint="Email"
                 android:importantForAutofill="no"
                 android:inputType="textEmailAddress"
                 android:paddingStart="45dp"
@@ -86,7 +86,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="10dp"
                 android:src="@mipmap/mail"
-                android:tint="@color/hint" />
+                app:tint="@color/hint" />
 
             <EditText
                 android:id="@+id/passwordEditText"
@@ -98,7 +98,7 @@
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Your Password"
+                android:hint="Password"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingStart="45dp"
@@ -116,7 +116,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="10dp"
                 android:src="@mipmap/password"
-                android:tint="@color/hint" />
+                app:tint="@color/hint" />
 
             <TextView
                 android:id="@+id/forgotPasswordTextView"

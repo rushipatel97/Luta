@@ -58,9 +58,9 @@ public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountA
             holder.textView.setText("Redeemed");
         } else {
             if (model.rewards_type.equalsIgnoreCase("0")) {
-                holder.textView.setText("Automobile\nRewards");
+                holder.textView.setText("Furance\nRewards");
             } else if (model.rewards_type.equalsIgnoreCase("1")) {
-                holder.textView.setText("Aircondition\nRewards");
+                holder.textView.setText("Air Conditioning\nRewards");
             } else if (model.rewards_type.equalsIgnoreCase("2")) {
                 holder.textView.setText("Automobile\nRewards");
             }

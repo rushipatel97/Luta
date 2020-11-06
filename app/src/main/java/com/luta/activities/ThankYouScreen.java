@@ -22,7 +22,7 @@ public class ThankYouScreen extends AppCompatActivity {
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
         if (isFromBooking) {
             String s = "Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.";
-            String s2 = "Don't forget to claim your GHG coins adter you complete your purhcase from our partner who will be in touch with you.";
+            String s2 = "Don't forget to claim your GHG coins after you complete your purchase from our partner who will be in touch with you.";
             thanksTextView.setText(s);
             text.setText(s2);
         }

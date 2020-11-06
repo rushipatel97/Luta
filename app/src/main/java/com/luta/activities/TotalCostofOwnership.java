@@ -44,13 +44,13 @@ public class TotalCostofOwnership extends AppCompatActivity {
         }
 
         if (vincentricGasEvCostModel != null) {
-            feesTaxesAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fees / years));
-            financeAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fin / years));
-            fuelAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Fuel / years));
-            insuranceAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Ins / years));
-            maintenanceAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Maint / years));
-            repairAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Rep / years));
-            depreciationAmount.setText("\u20B9 " + form.format(vincentricGasEvCostModel.Dep / years));
+            feesTaxesAmount.setText("$ " + form.format(vincentricGasEvCostModel.Fees / years));
+            financeAmount.setText("$ " + form.format(vincentricGasEvCostModel.Fin / years));
+            fuelAmount.setText("$ " + form.format(vincentricGasEvCostModel.Fuel / years));
+            insuranceAmount.setText("$ " + form.format(vincentricGasEvCostModel.Ins / years));
+            maintenanceAmount.setText("$ " + form.format(vincentricGasEvCostModel.Maint / years));
+            repairAmount.setText("$ " + form.format(vincentricGasEvCostModel.Rep / years));
+            depreciationAmount.setText("$ " + form.format(vincentricGasEvCostModel.Dep / years));
         }
     }
 }
