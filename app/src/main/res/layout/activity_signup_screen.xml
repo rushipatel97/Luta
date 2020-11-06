@@ -87,7 +87,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="10dp"
                 android:src="@mipmap/user"
-                android:tint="@color/hint" />
+                app:tint="@color/hint" />
 
             <EditText
                 android:id="@+id/emailEditText"

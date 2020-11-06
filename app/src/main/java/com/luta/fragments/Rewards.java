@@ -1,10 +1,15 @@
 package com.luta.fragments;
 
+import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -15,17 +20,22 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.AccountActivityRewards;
 import com.luta.activities.AddCar;
+import com.luta.activities.BottomNavigation;
 import com.luta.activities.EquivalentTreesPlanted;
+import com.luta.activities.FurnaceAddress;
 import com.luta.activities.RedeemGHGCoins;
 import com.luta.activities.UploadProofOfPurchase;
 import com.luta.activities.WebViewActivity;
 import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
+
+import static com.luta.utils.Commons.showSnackbar;
 
 public class Rewards extends Fragment {
 
@@ -36,6 +46,10 @@ public class Rewards extends Fragment {
     private FurnaceAuditModel furnaceAuditModel;
     private NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     private AirConditionAuditModel airConditionAuditModel;
+    private AutoMobileAuditModel autoMobileAuditModel;
+    private ImageView infoImageView1;
+    private ImageView infoImageView2;
+    private ImageView infoImageView3;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -54,28 +68,68 @@ public class Rewards extends Fragment {
         TextView accountActivityButton = view.findViewById(R.id.accountActivityButton);
         TextView termsAndCondiText = view.findViewById(R.id.termsAndCondiText);
         rewardsTotalAmount = view.findViewById(R.id.rewardsTotalAmount);
+        infoImageView1 = view.findViewById(R.id.infoImageView1);
+        infoImageView2 = view.findViewById(R.id.infoImageView2);
+        infoImageView3 = view.findViewById(R.id.infoImageView3);
 
         furnaceView.setOnClickListener(view -> {
-            if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")){
+            int furanceId = LutaPreferences.getInstance().getPref().getInt(Commons.furanceId, 0);
+            if (furanceId != 0 && this.furnaceAuditModel == null) {
+                if (getActivity() != null && getActivity() instanceof BottomNavigation) {
+                    ((BottomNavigation) getActivity()).getFuranceAudit();
+                }
+            } else if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")) {
                 Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-                intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                intent.putExtra("furanceId", furnaceAuditModel.id);
                 intent.putExtra("isFurnace", true);
+                startActivity(intent);
+            } else if (this.furnaceAuditModel == null) {
+                Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+                intent = getIntent(intent);
+                intent.putExtra("directAddImage", true);
                 startActivity(intent);
             }
         });
 
         centralAcView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
-            startActivity(intent);
+            int airConditionId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+            if (airConditionId != 0 && this.airConditionAuditModel == null) {
+                if (getActivity() != null && getActivity() instanceof BottomNavigation) {
+                    ((BottomNavigation) getActivity()).getAcAudit();
+                }
+            } else if (this.airConditionAuditModel != null && this.airConditionAuditModel.status.equalsIgnoreCase("0")) {
+                Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+                intent.putExtra("airConditionId", airConditionAuditModel.id);
+                intent.putExtra("isAC", true);
+                startActivity(intent);
+            } else if (this.airConditionAuditModel == null) {
+                Intent intent = new Intent(getActivity(), FurnaceAddress.class);
+                intent = getIntent(intent);
+                intent.putExtra("isAcAudit", true);
+                intent.putExtra("directAddImage", true);
+                startActivity(intent);
+            }
         });
 
         automobileView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), AddCar.class);
-            intent.putExtra("isFromRewards", true);
-            startActivity(intent);
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
+            if (nrCanAutoMobileAuditModel == null) {
+                Intent intent = new Intent(getActivity(), AddCar.class);
+                intent.putExtra("isFromRewards", true);
+                startActivity(intent);
+            }
         });
 
         treePlantedTrackerButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
             intent.putExtra("strings", strings);
             intent.putExtra("stringsNames", stringsNames);
@@ -83,11 +137,21 @@ public class Rewards extends Fragment {
         });
 
         redeemButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), RedeemGHGCoins.class);
             startActivity(intent);
         });
 
         accountActivityButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
             startActivity(intent);
         });
@@ -100,11 +164,73 @@ public class Rewards extends Fragment {
     }
 
     public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
-                        NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel) {
+                        NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel,
+                        AutoMobileAuditModel autoMobileAuditModel) {
 
         this.airConditionAuditModel = airConditionAuditModel;
         this.furnaceAuditModel = furnaceAuditModel;
         this.nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModel;
+        this.autoMobileAuditModel = autoMobileAuditModel;
+
+        if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("1")) {
+            infoImageView1.setImageTintList(ColorStateList.valueOf(Color.parseColor("#F5A641")));
+        } else if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("2")) {
+            infoImageView1.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
+        } else if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("3")) {
+            infoImageView1.setImageTintList(ColorStateList.valueOf(Color.parseColor("#ED3833")));
+        }
+
+        if (airConditionAuditModel != null && airConditionAuditModel.status.equalsIgnoreCase("1")) {
+            infoImageView2.setImageTintList(ColorStateList.valueOf(Color.parseColor("#F5A641")));
+        } else if (airConditionAuditModel != null && airConditionAuditModel.status.equalsIgnoreCase("2")) {
+            infoImageView2.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
+        } else if (airConditionAuditModel != null && airConditionAuditModel.status.equalsIgnoreCase("3")) {
+            infoImageView2.setImageTintList(ColorStateList.valueOf(Color.parseColor("#ED3833")));
+        }
+
+        if (nrCanAutoMobileAuditModel != null && nrCanAutoMobileAuditModel.status.equalsIgnoreCase("1")) {
+            infoImageView3.setImageTintList(ColorStateList.valueOf(Color.parseColor("#F5A641")));
+        } else if (nrCanAutoMobileAuditModel != null && nrCanAutoMobileAuditModel.status.equalsIgnoreCase("2")) {
+            infoImageView3.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
+        } else if (nrCanAutoMobileAuditModel != null && nrCanAutoMobileAuditModel.status.equalsIgnoreCase("3")) {
+            infoImageView3.setImageTintList(ColorStateList.valueOf(Color.parseColor("#ED3833")));
+        }
+
+        infoImageView1.setOnClickListener(view -> {
+            if (furnaceAuditModel != null) {
+                if (furnaceAuditModel.status.equalsIgnoreCase("1")) {
+                    showDialogs(1);
+                } else if (furnaceAuditModel.status.equalsIgnoreCase("2")) {
+                    showDialogs(2);
+                } else if (furnaceAuditModel.status.equalsIgnoreCase("3")) {
+                    showDialogs(3);
+                }
+            }
+        });
+
+        infoImageView2.setOnClickListener(view -> {
+            if (airConditionAuditModel != null) {
+                if (airConditionAuditModel.status.equalsIgnoreCase("1")) {
+                    showDialogs(1);
+                } else if (airConditionAuditModel.status.equalsIgnoreCase("2")) {
+                    showDialogs(2);
+                } else if (airConditionAuditModel.status.equalsIgnoreCase("3")) {
+                    showDialogs(3);
+                }
+            }
+        });
+
+        infoImageView3.setOnClickListener(view -> {
+            if (nrCanAutoMobileAuditModel != null) {
+                if (nrCanAutoMobileAuditModel.status.equalsIgnoreCase("1")) {
+                    showDialogs(1);
+                } else if (nrCanAutoMobileAuditModel.status.equalsIgnoreCase("2")) {
+                    showDialogs(2);
+                } else if (nrCanAutoMobileAuditModel.status.equalsIgnoreCase("3")) {
+                    showDialogs(3);
+                }
+            }
+        });
 
         if (furnaceAuditModel != null) {
             if (furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees > 0) {
@@ -115,7 +241,7 @@ public class Rewards extends Fragment {
 
         if (airConditionAuditModel != null) {
             if (airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees > 0) {
-                strings.add(airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
+                strings.add((int) airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
                 stringsNames.add("AC\nAudit");
             }
         }
@@ -139,5 +265,74 @@ public class Rewards extends Fragment {
             }
         }
     }
-}
 
+    private Intent getIntent(Intent intent) {
+        boolean isFuranceAdded = false;
+        boolean isAirConditionAdded = false;
+        boolean isAutoMobileAdded = false;
+        if (furnaceAuditModel != null) {
+            isFuranceAdded = true;
+        }
+
+        if (airConditionAuditModel != null) {
+            isAirConditionAdded = true;
+        }
+
+        if (autoMobileAuditModel != null) {
+            isAutoMobileAdded = true;
+        }
+
+        intent.putExtra("isFuranceAdded", isFuranceAdded);
+        intent.putExtra("isAirConditionAdded", isAirConditionAdded);
+        intent.putExtra("isAutoMobileAdded", isAutoMobileAdded);
+        intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        return intent;
+    }
+
+    private void showDialogs(int i) {
+        Dialog dialog = new Dialog(getActivity());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.activity_popup_info);
+
+        TextView textView = dialog.findViewById(R.id.textView);
+        ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
+        String show = "Thanks for uploading the Proof of Purchase, it is under review.";
+
+        if (i == 2) {
+            show = "Thanks for uploading the Proof of Purchase. Congratulations!! Your rewards for the new purchase have been credited to your account";
+        } else if (i == 3) {
+            show = "Thanks for uploading the Proof of Purchase. Unfortunately, it could not qualify for rewards. Please check your email/notifications to learn more.";
+        }
+        textView.setText(show);
+
+        cancelIcon.setOnClickListener(view -> dialog.dismiss());
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
+    }
+
+    public void setFurance(FurnaceAuditModel furnaceAuditModel) {
+        this.furnaceAuditModel = furnaceAuditModel;
+
+        if (this.furnaceAuditModel != null && this.furnaceAuditModel.status.equalsIgnoreCase("0")) {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            intent.putExtra("furanceId", furnaceAuditModel.id);
+            intent.putExtra("isFurnace", true);
+            startActivity(intent);
+        }
+    }
+
+    public void setAcAudit(AirConditionAuditModel airConditionAuditModel) {
+        this.airConditionAuditModel = airConditionAuditModel;
+
+        if (this.airConditionAuditModel != null && this.airConditionAuditModel.status.equalsIgnoreCase("0")) {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            intent.putExtra("airConditionId", airConditionAuditModel.id);
+            intent.putExtra("isAC", true);
+            startActivity(intent);
+        }
+    }
+}

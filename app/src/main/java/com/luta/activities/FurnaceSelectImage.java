@@ -32,6 +32,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
     private String cityName;
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
+    private boolean directAddImage;
     private boolean isAutoMobileAdded;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
@@ -51,6 +52,7 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
         isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
         isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
         isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+        directAddImage = getIntent().getBooleanExtra("directAddImage", false);
 
         setIdsAndClicks();
     }
@@ -71,24 +73,45 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
         getReportButton.setOnClickListener(view -> {
             FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
             furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-            furnaceAuditModel.current_furnace_age = furanceAge;
-            furnaceAuditModel.current_furnace_type = furanceType;
+            furnaceAuditModel.current_furnace_age = String.valueOf(furanceAge);
+            furnaceAuditModel.current_furnace_type = String.valueOf(furanceType);
             furnaceAuditModel.state_name = stateName;
             furnaceAuditModel.city_name = cityName;
             furnaceAuditModel.postal_code = "";
             furnaceAuditModel.status = "0";
 
-            if (this.furnaceAuditModel != null){
-                this.furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-                this.furnaceAuditModel.current_furnace_age = furanceAge;
-                this.furnaceAuditModel.current_furnace_type = furanceType;
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            if (this.furnaceAuditModel != null) {
+                this.furnaceAuditModel.fk_user_id = userId;
+                this.furnaceAuditModel.current_furnace_age = String.valueOf(furanceAge);
+                this.furnaceAuditModel.current_furnace_type = String.valueOf(furanceType);
                 this.furnaceAuditModel.state_name = stateName;
                 this.furnaceAuditModel.city_name = cityName;
                 this.furnaceAuditModel.postal_code = "";
                 this.furnaceAuditModel.status = "0";
 
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isFuranceSignup", true);
+                    intent.putExtra("isFromEdit", true);
+                    intent.putExtra("furnaceAuditModel", this.furnaceAuditModel);
+                    startActivity(intent);
+                    return;
+                }
+
                 updateFurnaceAuditById(this, this.furnaceAuditModel.id, this.furnaceAuditModel, furancePutApi);
-            }else {
+            } else {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isFuranceSignup", true);
+                    intent.putExtra("isFromEdit", false);
+                    intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                    startActivity(intent);
+                    return;
+                }
                 addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
             }
         });
@@ -104,6 +127,10 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
         midEfficiencyView.setOnClickListener(view -> setViewBackground(1));
 
         hignEfficiencyView.setOnClickListener(view -> setViewBackground(2));
+
+        if (furnaceAuditModel != null) {
+            setViewBackground(Integer.parseInt(furnaceAuditModel.current_furnace_type));
+        }
     }
 
     private void setViewBackground(int j) {
@@ -146,12 +173,23 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(furancePostApi) ||
-        apiTag.equalsIgnoreCase(furancePutApi)) {
+                apiTag.equalsIgnoreCase(furancePutApi)) {
             this.furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
-            Intent intent = new Intent(this, EnergyReport.class);
-            intent = getIntent(intent);
-            startActivity(intent);
-            finish();
+
+            LutaPreferences.getInstance().getEditor().putInt(Commons.furanceId, this.furnaceAuditModel.id).apply();
+
+            if (directAddImage) {
+                Intent intent = new Intent(this, UploadProofOfPurchase.class);
+                intent.putExtra("furanceId", furnaceAuditModel.id);
+                intent.putExtra("isFurnace", true);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(this, EnergyReport.class);
+                intent = getIntent(intent);
+                intent.putExtra("furanceshow", true);
+                startActivity(intent);
+                finish();
+            }
         }
     }
 

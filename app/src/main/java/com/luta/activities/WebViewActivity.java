@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.StrictMode;
 import android.view.View;
 import android.webkit.WebView;
 import android.widget.ImageView;
@@ -23,6 +24,9 @@ public class WebViewActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_web_view);
 
+        StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+        StrictMode.setThreadPolicy(policy);
+
         ImageView cancelImageView = findViewById(R.id.cancelIcon);
         WebView myWebView = findViewById(R.id.webView);
         TextView titleText = findViewById(R.id.titleText);
@@ -34,7 +38,7 @@ public class WebViewActivity extends AppCompatActivity {
 
         int titleTextValue = intent.getIntExtra("webview", 0);
 
-        if (titleTextValue == 3) {
+        if (titleTextValue == 3 || titleTextValue == 5) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
         } else {
@@ -60,7 +64,12 @@ public class WebViewActivity extends AppCompatActivity {
             }
         } else if (titleTextValue == 3) {
             titleText.setText(R.string.faqs_title);
+            myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
+        }  else if (titleTextValue == 5) {
+            titleText.setText("Deals & Promotions");
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 4) {
             titleText.setText(R.string.termsAndCondiTitle);
             try {

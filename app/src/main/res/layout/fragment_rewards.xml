@@ -94,6 +94,16 @@
                 android:elevation="2dp">
 
                 <ImageView
+                    android:id="@+id/infoImageView1"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="15dp"
+                    android:layout_alignParentEnd="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/info" />
+
+                <ImageView
                     android:id="@+id/furnaceImageView"
                     android:layout_width="100dp"
                     android:layout_height="80dp"
@@ -162,6 +172,16 @@
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
+                <ImageView
+                    android:id="@+id/infoImageView2"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="15dp"
+                    android:layout_alignParentEnd="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/info" />
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
@@ -194,10 +214,20 @@
                     android:layout_width="100dp"
                     android:layout_height="80dp"
                     android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
                     android:padding="14dp"
                     android:scaleType="fitCenter"
                     android:src="@mipmap/automobileaudit" />
 
+                <ImageView
+                    android:id="@+id/infoImageView3"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="15dp"
+                    android:layout_alignParentEnd="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/info" />
 
                 <TextView
                     android:id="@+id/automobileText"
@@ -222,12 +252,8 @@
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:textStyle="bold" />
-
-
             </RelativeLayout>
-
         </RelativeLayout>
-
     </ScrollView>
 
     <RelativeLayout

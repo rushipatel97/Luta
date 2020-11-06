@@ -1,5 +1,6 @@
 package com.luta.fragments;
 
+import android.app.Dialog;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
@@ -7,6 +8,9 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.EditText;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -17,6 +21,7 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 import com.luta.activities.AddCar;
+import com.luta.activities.BottomNavigation;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
 import com.luta.activities.WelcomeScreen;
@@ -47,7 +52,32 @@ public class More extends Fragment {
         TextView faqsText = view.findViewById(R.id.faqsText);
         TextView contactUsText = view.findViewById(R.id.contactUsText);
         TextView logoutText = view.findViewById(R.id.logoutText);
+        TextView changePasswordTextView = view.findViewById(R.id.changePasswordTextView);
         userNameTextView = view.findViewById(R.id.userNameTextView);
+        RelativeLayout view2 = view.findViewById(R.id.view2);
+        RelativeLayout view4 = view.findViewById(R.id.view4);
+        RelativeLayout loginSignUpView = view.findViewById(R.id.loginSignUpView);
+        RelativeLayout userInfoView = view.findViewById(R.id.userInfoView);
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            loginSignUpView.setVisibility(View.VISIBLE);
+            view2.setVisibility(View.GONE);
+            view4.setVisibility(View.GONE);
+            userInfoView.setVisibility(View.GONE);
+        } else {
+            loginSignUpView.setVisibility(View.GONE);
+            view2.setVisibility(View.VISIBLE);
+            view4.setVisibility(View.VISIBLE);
+            userInfoView.setVisibility(View.VISIBLE);
+        }
+
+        loginSignUpView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), WelcomeScreen.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            getActivity().finish();
+        });
 
         updateProfileText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), UpdateProfile.class);
@@ -80,6 +110,10 @@ public class More extends Fragment {
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
             intent.putExtra("webview", 3);
             startActivity(intent);
+        });
+
+        changePasswordTextView.setOnClickListener(view -> {
+            showChangePassword();
         });
 
         contactUsText.setOnClickListener(view -> {
@@ -153,5 +187,59 @@ public class More extends Fragment {
         if (userModel.carModel != null) {
             addCarText.setText("Update My Car");
         }
+    }
+
+    private void showChangePassword() {
+        final Dialog dialog = new Dialog(getActivity());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_change_password);
+
+        TextView cancelTextView = dialog.findViewById(R.id.cancelTextView);
+        TextView changeTextView = dialog.findViewById(R.id.changeTextView);
+        EditText currentPasswordEditText = dialog.findViewById(R.id.currentPasswordEditText);
+        EditText newPasswordEditText = dialog.findViewById(R.id.newPasswordEditText);
+        EditText confirmNewPasswordEditText = dialog.findViewById(R.id.confirmNewPasswordEditText);
+
+        cancelTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+        });
+
+        changeTextView.setOnClickListener(view -> {
+
+            String current = currentPasswordEditText.getText().toString().trim();
+            String newPass = newPasswordEditText.getText().toString().trim();
+            String newConfirm = confirmNewPasswordEditText.getText().toString().trim();
+
+            if (current.equalsIgnoreCase("")) {
+                Toast.makeText(getActivity(), "PLease enter current password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (newPass.equalsIgnoreCase("")) {
+                Toast.makeText(getActivity(), "PLease enter new password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (newConfirm.equalsIgnoreCase("")) {
+                Toast.makeText(getActivity(), "PLease enter confirm password", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!newPass.equalsIgnoreCase(newConfirm)) {
+                Toast.makeText(getActivity(), "New password and confirm password do not match", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            dialog.dismiss();
+
+            if (getActivity() != null && !getActivity().isDestroyed() && getActivity() instanceof BottomNavigation) {
+                ((BottomNavigation) getActivity()).changePassword(current, newConfirm);
+            }
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 }

@@ -103,6 +103,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             inHomeConsultationModel.address_line_2 = addressLineTwoString;
             inHomeConsultationModel.province = provinceString;
             inHomeConsultationModel.postal_code = postalCodeString;
+            inHomeConsultationModel.phone_number = phoneNumString;
 
             addInHomeConsultation(this, inHomeConsultationModel, inhomeConsultation);
         });

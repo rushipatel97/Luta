@@ -15,14 +15,14 @@ public class AirConditionAuditModel implements Parcelable {
     public AcAuditReportModel acAuditReportModel = new AcAuditReportModel();
     public int id;
     public int fk_user_id;
-    public int current_furnace_age;
+    public String current_furnace_age;
     public String state_name;
     public String city_name;
     public String postal_code;
     public String equivalent_trees_planted;
     public String status;
 
-    public AirConditionAuditModel(int id, int fk_user_id, int current_furnace_age, String state_name, String city_name, String postal_code, String equivalent_trees_planted, String status) {
+    public AirConditionAuditModel(int id, int fk_user_id, String current_furnace_age, String state_name, String city_name, String postal_code, String equivalent_trees_planted, String status) {
         this.id = id;
         this.fk_user_id = fk_user_id;
         this.current_furnace_age = current_furnace_age;
@@ -62,7 +62,7 @@ public class AirConditionAuditModel implements Parcelable {
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
-        current_furnace_age = Commons.getJsonInt(jsonObject, "current_furnace_age");
+        current_furnace_age = Commons.getJsonString(jsonObject, "current_furnace_age");
         state_name = Commons.getJsonString(jsonObject, "state_name");
         city_name = Commons.getJsonString(jsonObject, "city_name");
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
@@ -84,7 +84,7 @@ public class AirConditionAuditModel implements Parcelable {
         dest.writeParcelable(this.acAuditReportModel, flags);
         dest.writeInt(this.id);
         dest.writeInt(this.fk_user_id);
-        dest.writeInt(this.current_furnace_age);
+        dest.writeString(this.current_furnace_age);
         dest.writeString(this.state_name);
         dest.writeString(this.city_name);
         dest.writeString(this.postal_code);
@@ -96,7 +96,7 @@ public class AirConditionAuditModel implements Parcelable {
         this.acAuditReportModel = in.readParcelable(AcAuditReportModel.class.getClassLoader());
         this.id = in.readInt();
         this.fk_user_id = in.readInt();
-        this.current_furnace_age = in.readInt();
+        this.current_furnace_age = in.readString();
         this.state_name = in.readString();
         this.city_name = in.readString();
         this.postal_code = in.readString();

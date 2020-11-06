@@ -178,9 +178,7 @@
                 android:text="Rewards"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
-
         </RelativeLayout>
-
 
         <RelativeLayout
             android:id="@+id/resourcesView"
@@ -196,8 +194,9 @@
                 android:layout_centerHorizontal="true"
                 android:layout_weight="1"
                 android:contentDescription="@string/app_name"
-                android:padding="2dp"
-                android:src="@drawable/news_inactive" />
+                android:padding="4.5dp"
+                android:rotation="270"
+                android:src="@drawable/deals" />
 
             <TextView
                 android:id="@+id/resourceText"
@@ -206,7 +205,7 @@
                 android:layout_below="@id/resourcesTab"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Resources"
+                android:text="Deals"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
 
@@ -225,7 +224,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_weight="1"
                 android:contentDescription="@string/app_name"
-                android:padding="2dp"
+                android:padding="4dp"
                 android:src="@drawable/tabmore" />
 
             <TextView
@@ -238,9 +237,6 @@
                 android:text="More"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
-
         </RelativeLayout>
-
-
     </LinearLayout>
 </RelativeLayout>

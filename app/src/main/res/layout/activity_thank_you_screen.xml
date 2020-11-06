@@ -28,10 +28,11 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="20dp"
+            android:gravity="center"
             android:fontFamily="@font/poppins_medium"
-            android:text="Thank You! Proof of Purchase Uploaded"
+            android:text="Thank You!\nProof of Purchase Uploaded"
             android:textColor="@color/appGreen"
-            android:textSize="16dp"
+            android:textSize="18dp"
             android:textStyle="bold" />
 
         <TextView
@@ -47,7 +48,7 @@
             android:gravity="center"
             android:text="@string/our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points"
             android:textColor="@color/textGreyy"
-            android:textSize="14dp"
+            android:textSize="18dp"
             android:textStyle="bold" />
 
     </RelativeLayout>
@@ -64,6 +65,6 @@
         android:text="Got it!"
         android:textAllCaps="false"
         android:textColor="@color/white"
-        android:textSize="14dp" />
+        android:textSize="16dp" />
 
 </RelativeLayout>

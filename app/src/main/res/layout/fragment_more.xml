@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#F3F1F7">
@@ -43,16 +44,47 @@
                     android:text="UserName"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
-
             </RelativeLayout>
 
+            <RelativeLayout
+                android:id="@+id/loginSignUpView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/userInfoView"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/white_box">
+
+                <TextView
+                    android:id="@+id/loginSignUpTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="Login/Signup"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/leftIconls"
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_alignParentEnd="true"
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor"
+                    android:contentDescription="@string/app_name" />
+            </RelativeLayout>
 
             <RelativeLayout
                 android:id="@+id/view2"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/loginSignUpView"
                 android:layout_marginStart="15dp"
-                android:layout_below="@id/userInfoView"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="25dp"
                 android:background="@drawable/white_box">
@@ -61,50 +93,81 @@
                     android:id="@+id/updateProfileText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
+                    android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
-                    android:text="Update Profile"
                     android:paddingStart="10dp"
+                    android:text="Update Profile"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
+                    android:id="@+id/leftIcon"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor"
-                    android:id="@+id/leftIcon"/>
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
 
                 <View
                     android:id="@+id/line"
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
+                    android:layout_below="@id/updateProfileText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint"
-                    android:layout_below="@id/updateProfileText" />
+                    android:background="@color/hint" />
 
                 <TextView
                     android:id="@+id/addCarText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
-                    android:gravity="center|start"
-                    android:text="Add My Car"
                     android:layout_below="@id/line"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
                     android:paddingStart="10dp"
+                    android:text="Add My Car"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_below="@id/line"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor" />
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor"
+                    android:contentDescription="@string/app_name" />
+
+                <View
+                    android:id="@+id/linecc"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_below="@id/addCarText"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint" />
+
+                <TextView
+                    android:id="@+id/changePasswordTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/linecc"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="Change Password"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/linecc"
+                    android:layout_alignParentEnd="true"
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor"
+                    android:contentDescription="@string/app_name" />
 
             </RelativeLayout>
 
@@ -112,8 +175,8 @@
                 android:id="@+id/view3"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
                 android:layout_below="@id/view2"
+                android:layout_marginStart="15dp"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="25dp"
                 android:background="@drawable/white_box">
@@ -122,132 +185,131 @@
                     android:id="@+id/privacyPolicyText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
+                    android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
-                    android:text="Privacy Policy"
                     android:paddingStart="10dp"
+                    android:text="Privacy Policy"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor" />
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
 
                 <View
                     android:id="@+id/line1"
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
+                    android:layout_below="@id/privacyPolicyText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint"
-                    android:layout_below="@id/privacyPolicyText" />
+                    android:background="@color/hint" />
 
                 <TextView
                     android:id="@+id/termsAndCondiText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
-                    android:gravity="center|start"
-                    android:text="@string/terms_conditions"
                     android:layout_below="@id/line1"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
                     android:paddingStart="10dp"
+                    android:text="@string/terms_conditions"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_below="@id/line1"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor" />
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
 
                 <TextView
                     android:id="@+id/faqsText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
-                    android:gravity="center|start"
-                    android:text="FAQs"
-                    android:paddingStart="10dp"
                     android:layout_below="@id/termsAndCondiText"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="FAQs"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_below="@id/termsAndCondiText"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor" />
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
 
                 <View
                     android:id="@+id/line2"
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
+                    android:layout_below="@id/termsAndCondiText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint"
-                    android:layout_below="@id/termsAndCondiText" />
+                    android:background="@color/hint" />
 
                 <View
                     android:id="@+id/line3"
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
+                    android:layout_below="@id/faqsText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint"
-                    android:layout_below="@id/faqsText" />
+                    android:background="@color/hint" />
 
                 <TextView
                     android:id="@+id/contactUsText"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
-                    android:textSize="13dp"
-                    android:gravity="center|start"
-                    android:text="Contact us"
                     android:layout_below="@id/line3"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
                     android:paddingStart="10dp"
+                    android:text="Contact us"
                     android:textColor="@color/textGrey"
-                    android:fontFamily="@font/poppins_medium"/>
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:src="@drawable/left_right"
-                    android:padding="16.5dp"
                     android:layout_below="@id/line3"
                     android:layout_alignParentEnd="true"
-                    android:tint="@color/iconInactiveColor" />
-
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
             </RelativeLayout>
 
-        <RelativeLayout
-            android:id="@+id/view4"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="15dp"
-            android:layout_below="@id/view3"
-            android:layout_marginEnd="15dp"
-            android:layout_marginBottom="25dp"
-            android:background="@drawable/white_box">
-
-            <TextView
-                android:id="@+id/logoutText"
+            <RelativeLayout
+                android:id="@+id/view4"
                 android:layout_width="match_parent"
-                android:layout_height="45dp"
-                android:textSize="13dp"
-                android:gravity="center|start"
-                android:text="Log Out"
-                android:paddingStart="10dp"
-                android:textColor="@color/textGrey"
-                android:fontFamily="@font/poppins_medium"/>
+                android:layout_height="wrap_content"
+                android:layout_below="@id/view3"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="25dp"
+                android:background="@drawable/white_box">
 
-        </RelativeLayout>
+                <TextView
+                    android:id="@+id/logoutText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="Log Out"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+            </RelativeLayout>
         </RelativeLayout>
 
     </ScrollView>

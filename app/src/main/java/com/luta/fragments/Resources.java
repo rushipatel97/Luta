@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 import com.luta.adapters.AdapterResources;
+import com.luta.models.DealsModel;
 import com.luta.models.NewsLetterModel;
 
 import java.util.ArrayList;
@@ -30,7 +31,7 @@ public class Resources extends Fragment {
         return view;
     }
 
-    public void setAdapter(ArrayList<NewsLetterModel> newsLetterModels) {
+    public void setAdapter(ArrayList<DealsModel> newsLetterModels) {
         AdapterResources adapterResources = new AdapterResources(getActivity(), newsLetterModels);
         recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
         recyclerView.setAdapter(adapterResources);

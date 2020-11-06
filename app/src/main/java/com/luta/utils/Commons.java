@@ -22,6 +22,7 @@ public class Commons {
     // 0=>non, 1=>submitted, 2=>approved,3=>declined
     // 0=>electric, 1=>hybrid, 2=>gasoline
     //0=>My Car,1=>Public Transportation,2=>Car pool,3=>Motorbike,4=>Bike,5=>Walking
+
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
@@ -32,6 +33,8 @@ public class Commons {
     public static final String fullName = "fullName";
     public static final String email = "email";
     public static final String postalCode = "postalCode";
+    public static final String airConditionId = "airConditionId";
+    public static final String furanceId = "furanceId";
 
 
     /*Api Calls*/
@@ -46,7 +49,9 @@ public class Commons {
     public static final String cityApi = "cityApi";
     public static final String furancePostApi = "furancePostApi";
     public static final String airPostApi = "airPostApi";
-    public static final String furanceGetApi = "airPostApi";
+    public static final String furanceGetApi = "furanceGetApi";
+    public static final String furanceGetRewardsApi = "furanceGetRewardsApi";
+    public static final String airGetRewardsApi = "airGetRewardsApi";
     public static final String airGetApi = "airGetApi";
     public static final String automobileGetApi = "automobileGetApi";
     public static final String UsergetApi = "UsergetApi";
@@ -71,6 +76,7 @@ public class Commons {
     public static final String GetDailyChallenge = "GetDailyChallenge";
     public static final String GetDailyChallengeTab = "GetDailyChallengeTab";
     public static final String Get7DaysChallenge = "Get7DaysChallenge";
+    public static final String Get7DaysChallengeTab = "Get7DaysChallengeTab";
     public static final String postDailyChallenge = "postDailyChallenge";
     public static final String deleteDailyChallenge = "deleteDailyChallenge";
     public static final String getCaraSuggestion = "getCaraSuggestion";
@@ -80,6 +86,8 @@ public class Commons {
     public static final String getNrCanAutomobileAPi = "getNrCanAutomobileAPi";
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
+    public static final String nrcanPostApi = "nrcanPostApi";
+    public static final String changePassword = "changePassword";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

@@ -70,7 +70,7 @@
         app:divider="@color/iconInactiveColor"
         app:dividerPadding="5dp"
         app:dividerWidth="1dp"
-        app:position="2"
+        app:position="0"
         app:radius="5dp"
         app:ripple="false"
         app:selectedBackground="@color/appGreen">

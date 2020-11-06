@@ -8,6 +8,8 @@ import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.google.gson.JsonElement;
 import com.luta.R;
@@ -24,6 +26,7 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 import static com.luta.utils.Commons.getGasCosting;
@@ -37,6 +40,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private ArrayList<StatesListModel> statesListModel = new ArrayList<>();
     private NDSpinner provinceSpinner;
     private TextView provinceTextData;
+    private TextView annualGHGEmissionTextDt1;
+    private TextView annualGHGEmissionTextDta2;
     private TextView totalCostTextData1;
     private TextView totalCostTextData2;
     private TextView carOneTextView;
@@ -55,6 +60,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private TextView modelTextData2;
     private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
     private int vc_trimid;
+    private double co2ttw;
+    private double co2wtt;
     private int selectedCar = 0;
     private double cost1 = 0;
     private double cost2 = 0;
@@ -65,6 +72,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    public static DecimalFormat form = new DecimalFormat("0.00");
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +81,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
         isFromEdit = getIntent().getBooleanExtra("isFromEdit", false);
         vc_trimid = getIntent().getIntExtra("vc_trimid", 0);
+        co2wtt = getIntent().getDoubleExtra("co2wtt", 0);
+        co2ttw = getIntent().getDoubleExtra("co2ttw", 0);
 
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
@@ -103,15 +113,27 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         modelTextData2 = findViewById(R.id.modelTextData2);
         trimDataText1 = findViewById(R.id.trimDataText1);
         trimDataText2 = findViewById(R.id.trimDataText2);
-        TextView chooseYourOwnButton1 = findViewById(R.id.chooseYourOwnButton1);
-        TextView chooseYourOwnButton2 = findViewById(R.id.chooseYourOwnButton2);
-        TextView annualGHGEmissionTextAmount1 = findViewById(R.id.annualGHGEmissionTextAmount1);
-        TextView annualGHGEmissionTextDta = findViewById(R.id.annualGHGEmissionTextDta);
+        annualGHGEmissionTextDt1 = findViewById(R.id.annualGHGEmissionTextAmount1);
+        annualGHGEmissionTextDta2 = findViewById(R.id.annualGHGEmissionTextDta);
         totalCostTextData1 = findViewById(R.id.totalCostTextData1);
         totalCostTextData2 = findViewById(R.id.totalCostTextData2);
         carOneTextView = findViewById(R.id.carOneTextView);
         carTwoTextView = findViewById(R.id.carTwoTextView);
         TextView saveButton = findViewById(R.id.saveButton);
+        TextView chooseYourOwnButton1 = findViewById(R.id.chooseYourOwnButton1);
+        TextView chooseYourOwnButton2 = findViewById(R.id.chooseYourOwnButton2);
+
+        chooseYourOwnButton1.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SelectYourCar.class);
+            intent.putExtra("isGas", true);
+            startActivityForResult(intent, 111);
+        });
+
+        chooseYourOwnButton2.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SelectYourCar.class);
+            intent.putExtra("isEVPhev", true);
+            startActivityForResult(intent, 112);
+        });
 
         text10000.setOnClickListener(view -> {
             annualMilleage = "10000";
@@ -146,12 +168,16 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         totalCostTextData1.setOnClickListener(view -> {
             Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
             intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(0));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carOneTextView.getText().toString().trim());
             startActivity(intent);
         });
 
         totalCostTextData2.setOnClickListener(view -> {
             Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
             intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(1));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carTwoTextView.getText().toString().trim());
             startActivity(intent);
         });
 
@@ -168,16 +194,41 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
+                autoMobileAuditModel.selected_car_ghg_emission = getss();
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
+                double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
+                d = d * 1000;
+                autoMobileAuditModel.selected_car_ghg_emission = d;
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
+
+            double dd = co2ttw + co2wtt;
+                dd = dd * 1000;
+
+            autoMobileAuditModel.current_car_ghg_emission = dd;
+            try {
+                autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((dd))) * (Double.parseDouble(annualMilleage) / 10000);
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
             autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
             autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
             autoMobileAuditModel.province = provinceTextData.getText().toString().trim();
             autoMobileAuditModel.yearofownership = period;
             autoMobileAuditModel.status = "1";
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                Intent intent = new Intent(this, SignUpScreen.class);
+                intent.putExtra("isFromReportAdd", true);
+                intent.putExtra("isAutomobileAuditSignup", true);
+                intent.putExtra("isFromEdit", isFromEdit);
+                intent.putExtra("autoMobileAuditModel", autoMobileAuditModel);
+                startActivity(intent);
+                return;
+            }
 
             if (isFromEdit) {
                 int id = getIntent().getIntExtra("automobileId", 0);
@@ -188,7 +239,6 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         });
 
         getUserCarSuggestion(this, vc_trimid, Commons.getCaraSuggestion);
-        getAllStatesOfCanada(this, Commons.stateApi);
     }
 
     private void setRadioButtonClick(int i) {
@@ -211,27 +261,9 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             vincentricCarModels = VincentricCarModel.vincentricCarModels(jsonElement);
 
             if (vincentricCarModels.size() > 1) {
-
-                callCostingApi();
-                carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
-                        + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
-                        " " + vincentricCarModels.get(0).series);
-
-                carTwoTextView.setText(vincentricCarModels.get(1).car_year + " " + vincentricCarModels.get(1).car_make
-                        + " " + vincentricCarModels.get(1).car_model + " " + vincentricCarModels.get(1).body_style_name +
-                        " " + vincentricCarModels.get(1).series);
-
-                yearTextData1.setText(vincentricCarModels.get(0).car_year + "");
-                yearTextData2.setText(vincentricCarModels.get(1).car_year + "");
-
-                modelTextData1.setText(vincentricCarModels.get(0).car_model);
-                modelTextData2.setText(vincentricCarModels.get(1).car_model);
-
-                makeTextData1.setText(vincentricCarModels.get(0).car_make);
-                makeTextData2.setText(vincentricCarModels.get(1).car_make);
-
-                trimDataText1.setText(vincentricCarModels.get(0).body_style_name + " " + vincentricCarModels.get(0).series);
-                trimDataText2.setText(vincentricCarModels.get(1).body_style_name + " " + vincentricCarModels.get(1).series);
+                setCar1();
+                setCar2();
+                getAllStatesOfCanada(this, Commons.stateApi);
             }
         } else if (apiTag.equalsIgnoreCase(stateApi)) {
             statesListModel = StatesListModel.getStates(jsonElement);
@@ -239,8 +271,21 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 provinces.add(statesListModel.get(i).state_name);
             }
             setSpinners();
+            callCostingApi();
         } else if (apiTag.equalsIgnoreCase(getGasCosting)) {
-            vincentricGasEvCostModel = VincentricGasCostResponseModel.getGasCosting(jsonElement);
+            ArrayList<VincentricGasCostResponseModel> vincentricGasEvCostModels = VincentricGasCostResponseModel.getGasCosting(jsonElement);
+
+            if (vincentricGasEvCostModels.size() < 2) {
+                return;
+            }
+
+            vincentricGasEvCostModel = new ArrayList<>();
+            if (vincentricCarModels.get(0).vc_trimid == vincentricGasEvCostModels.get(0).vc_Trimid) {
+                vincentricGasEvCostModel.addAll(vincentricGasEvCostModels);
+            } else {
+                vincentricGasEvCostModel.add(vincentricGasEvCostModels.get(1));
+                vincentricGasEvCostModel.add(vincentricGasEvCostModels.get(0));
+            }
 
             cost1 = 0;
             cost2 = 0;
@@ -254,26 +299,31 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
             }
 
-            totalCostTextData1.setText(Math.round(cost1) + "");
-            totalCostTextData2.setText(Math.round(cost2) + "");
-        } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi)) {
+            if (period.equalsIgnoreCase("36")){
+                cost1 = cost1/3;
+                cost2 = cost2/3;
+            }else if (period.equalsIgnoreCase("60")){
+                cost1 = cost1/5;
+                cost2 = cost2/5;
+            }else{
+                cost1 = cost1/7;
+                cost2 = cost2/7;
+            }
 
+            totalCostTextData1.setText("\u20B9 " + Math.round(cost1));
+            totalCostTextData2.setText("\u20B9 " + Math.round(cost2) + "");
+            double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
+            d = d * 1000;
+            annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");
+            annualGHGEmissionTextDta2.setText(getss() + "Kg");
+        } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi) ||
+                apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
             showSnackbar(this, "Audit Submitted", true);
-            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
-            this.autoMobileAuditModel = autoMobileAuditModel;
+            this.autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
 
             Intent intent = new Intent(this, EnergyReport.class);
             intent = getIntent(intent);
-            startActivity(intent);
-            finish();
-        } else if (apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
-
-            showSnackbar(this, "Audit Submitted", true);
-            AutoMobileAuditModel autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
-            this.autoMobileAuditModel = autoMobileAuditModel;
-
-            Intent intent = new Intent(this, EnergyReport.class);
-            intent = getIntent(intent);
+            intent.putExtra("showAuto", true);
             startActivity(intent);
             finish();
         }
@@ -318,5 +368,81 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
                 annualMilleage, period, provinceTextData.getText().toString().trim());
         getVincentricGasEvCost(this, vincentricGasEvCostModel, getGasCosting);
+    }
+
+    private Double getss() {
+        return Double.parseDouble(vincentricCarModels.get(1).city_energy_consumed)
+                * (Double.parseDouble(annualMilleage) / 100.0) * getDouble(provinceTextData.getText().toString().trim());
+    }
+
+    private double getDouble(String text) {
+        switch (text.toLowerCase()) {
+            case "ontario":
+                return 0.020;
+            case "alberta":
+                return 0.800;
+            case "britishColumbia":
+                return 0.010;
+            case "manitoba":
+                return 0.002;
+            case "newBrunswick":
+                return 0.330;
+            case "newfoundlandandLabrador":
+                return 0.040;
+            case "northwestTerritories":
+                return 0.180;
+            case "novaScotia":
+                return 0.720;
+            case "nunavut":
+                return 0.790;
+            case "princeEdwardIsland":
+                return 0.330;
+            case "quebec":
+                return 0.002;
+            case "saskatchewan":
+                return 0.710;
+            case "yukon":
+                return 0.057;
+            case "labrador":
+                return 0.040;
+            default:
+                return 0.020;
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (data != null) {
+            if (requestCode == 111 && resultCode == RESULT_OK) {
+                vincentricCarModels.set(0, data.getParcelableExtra("vincentricCarModel"));
+                setCar1();
+                callCostingApi();
+            } else if (requestCode == 112 && resultCode == RESULT_OK) {
+                vincentricCarModels.set(1, data.getParcelableExtra("vincentricCarModel"));
+                setCar2();
+                callCostingApi();
+            }
+        }
+    }
+
+    private void setCar1() {
+        carOneTextView.setText(vincentricCarModels.get(0).car_year + " " + vincentricCarModels.get(0).car_make
+                + " " + vincentricCarModels.get(0).car_model + " " + vincentricCarModels.get(0).body_style_name +
+                " " + vincentricCarModels.get(0).series);
+        yearTextData1.setText(vincentricCarModels.get(0).car_year + "");
+        modelTextData1.setText(vincentricCarModels.get(0).car_model);
+        makeTextData1.setText(vincentricCarModels.get(0).car_make);
+        trimDataText1.setText(vincentricCarModels.get(0).body_style_name + " " + vincentricCarModels.get(0).series);
+    }
+
+    private void setCar2() {
+        carTwoTextView.setText(vincentricCarModels.get(1).car_year + " " + vincentricCarModels.get(1).car_make
+                + " " + vincentricCarModels.get(1).car_model + " " + vincentricCarModels.get(1).body_style_name +
+                " " + vincentricCarModels.get(1).series);
+        yearTextData2.setText(vincentricCarModels.get(1).car_year + "");
+        modelTextData2.setText(vincentricCarModels.get(1).car_model);
+        makeTextData2.setText(vincentricCarModels.get(1).car_make);
+        trimDataText2.setText(vincentricCarModels.get(1).body_style_name + " " + vincentricCarModels.get(1).series);
     }
 }

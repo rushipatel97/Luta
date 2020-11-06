@@ -29,17 +29,14 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private ArrayList<Integer> years = new ArrayList<>();
     private ArrayList<String> make = new ArrayList<>();
     private ArrayList<String> models = new ArrayList<>();
-    private ArrayList<String> modelsTrimId = new ArrayList<>();
     private NDSpinner carYearSpinner;
     private NDSpinner carMakeSpinner;
     private NDSpinner carModelSpinner;
     private TextView carYearText;
     private TextView carMakeText;
     private TextView carModelText;
+    private TextView titleTextView;
     private ArrayList<VincentricCarModel> vincentricCarModels = new ArrayList<>();
-    private boolean isYear;
-    private boolean isMake;
-    private boolean isModel;
     private int vc_trimid = 0;
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
@@ -47,6 +44,12 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
+    private boolean isFirst;
+    private boolean isGas;
+    private boolean isEVPhev;
+    private VincentricCarModel vincentricCarModel;
+    private double co2wtt = 0;
+    private double co2ttw = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -62,7 +65,18 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         setIds();
 
-        getVincentricUsedCarYear(this, carYear);
+        isGas = getIntent().getBooleanExtra("isGas", false);
+        isEVPhev = getIntent().getBooleanExtra("isEVPhev", false);
+
+        if (isGas) {
+            titleTextView.setText("Select New Gasoline Car");
+            getVincentricNewCarYear(this, carYear);
+        } else if (isEVPhev) {
+            titleTextView.setText("Select New EV Car");
+            getVincentricEvPhevCarYear(this, carYear);
+        } else {
+            getVincentricUsedCarYear(this, carYear);
+        }
     }
 
     private void setIds() {
@@ -74,16 +88,27 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         carYearText = findViewById(R.id.carYearText);
         carMakeText = findViewById(R.id.carMakeText);
         carModelText = findViewById(R.id.carModelText);
+        titleTextView = findViewById(R.id.titleTextView);
 
         backIcon.setOnClickListener(view -> finish());
 
         nextButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, AutomobileAudit.class);
-            intent = getIntent(intent);
-            intent.putExtra("vc_trimid", vc_trimid);
-            intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
-            intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
-            startActivity(intent);
+
+            if (isGas || isEVPhev) {
+                Intent intent = new Intent();
+                intent.putExtra("vincentricCarModel", vincentricCarModel);
+                setResult(RESULT_OK, intent);
+                finish();
+            } else {
+                Intent intent = new Intent(this, AutomobileAudit.class);
+                intent = getIntent(intent);
+                intent.putExtra("vc_trimid", vc_trimid);
+                intent.putExtra("co2wtt", co2wtt);
+                intent.putExtra("co2ttw", co2ttw);
+                intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
+                intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
+                startActivity(intent);
+            }
         });
 
         carYearText.setOnClickListener(view -> carYearSpinner.performClick());
@@ -131,22 +156,38 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
     private void setSpinner(int which) {
         if (which == 1) {
+            isFirst = true;
             carModelText.setText("");
             carMakeText.setText("");
             ArrayAdapter<Integer> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, years);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
 
+            if (autoMobileAuditModel != null && isFirst) {
+                vc_trimid = autoMobileAuditModel.user_car_vincentric_trimid;
+                co2ttw = autoMobileAuditModel.vincentricCarModel.co2ttw;
+                co2wtt = autoMobileAuditModel.vincentricCarModel.co2wtt;
+
+                carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model);
+                carMakeText.setText(autoMobileAuditModel.vincentricCarModel.car_make);
+                carYearText.setText(autoMobileAuditModel.vincentricCarModel.car_year + "");
+            }
             carYearSpinner.setAdapter(spinnerAdapter);
 
             carYearSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isYear) {
-                        isYear = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     carYearText.setText(years.get(i) + "");
-                    getVincentricUsedCarMake(SelectYourCar.this, years.get(i), carMake);
+                    if (isGas) {
+                        getVincentricNewCarMake(SelectYourCar.this, years.get(i), carMake);
+                    } else if (isEVPhev) {
+                        getVincentricEvPhevCarMake(SelectYourCar.this, years.get(i), carMake);
+                    } else {
+                        getVincentricUsedCarMake(SelectYourCar.this, years.get(i), carMake);
+                    }
                 }
 
                 @Override
@@ -155,6 +196,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
         } else if (which == 2) {
+            isFirst = true;
             carModelText.setText("");
             carMakeText.setText("");
 
@@ -164,15 +206,22 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
             carMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isMake) {
-                        isMake = true;
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
-
                     carMakeText.setText(make.get(i));
 
-                    getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
-                            make.get(i), carModel);
+                    if (isGas) {
+                        getVincentricNewCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    } else if (isEVPhev) {
+                        getVincentricEvPhevCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    } else {
+                        getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                                make.get(i), carModel);
+                    }
                 }
 
                 @Override
@@ -181,18 +230,23 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
         } else if (which == 3) {
+            isFirst = true;
             carModelText.setText("");
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, models);
             carModelSpinner.setAdapter(spinnerAdapter);
             carModelSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (!isModel) {
-                        isModel = true;
+
+                    if (isFirst) {
+                        isFirst = false;
                         return;
                     }
                     carModelText.setText(models.get(i));
+                    vincentricCarModel = vincentricCarModels.get(i);
                     vc_trimid = vincentricCarModels.get(i).vc_trimid;
+                    co2ttw = vincentricCarModels.get(i).co2ttw;
+                    co2wtt = vincentricCarModels.get(i).co2wtt;
                 }
 
                 @Override

@@ -42,8 +42,9 @@ public class WelcomeScreen extends AppCompatActivity {
         footprintText.setText(Html.fromHtml(text));
 
         newUserButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, SignUpScreen.class);
+            Intent intent = new Intent(this, BottomNavigation.class);
             startActivity(intent);
+            finish();
         });
 
         exitingUserButton.setOnClickListener(view -> {

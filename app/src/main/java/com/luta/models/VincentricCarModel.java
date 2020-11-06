@@ -23,6 +23,8 @@ public class VincentricCarModel implements Parcelable {
     public String tco;
     public String city_energy_consumed;
     public String highway_energy_consumed;
+    public double co2wtt;
+    public double co2ttw;
 
     public VincentricCarModel(int id, int vc_trimid, String car_make, String car_model, int car_year, String series, String body_style_name, String ev_indicator, String segment, String tco, String city_energy_consumed, String highway_energy_consumed) {
         this.id = id;
@@ -71,6 +73,8 @@ public class VincentricCarModel implements Parcelable {
         tco = Commons.getJsonString(jsonObject, "tco");
         city_energy_consumed = Commons.getJsonString(jsonObject, "city_energy_consumed");
         highway_energy_consumed = Commons.getJsonString(jsonObject, "highway_energy_consumed");
+        co2wtt = Commons.getJsonDouble(jsonObject, "co2wtt");
+        co2ttw = Commons.getJsonDouble(jsonObject, "co2ttw");
     }
 
     @Override
@@ -92,6 +96,8 @@ public class VincentricCarModel implements Parcelable {
         dest.writeString(this.tco);
         dest.writeString(this.city_energy_consumed);
         dest.writeString(this.highway_energy_consumed);
+        dest.writeDouble(this.co2wtt);
+        dest.writeDouble(this.co2ttw);
     }
 
     protected VincentricCarModel(Parcel in) {
@@ -107,6 +113,8 @@ public class VincentricCarModel implements Parcelable {
         this.tco = in.readString();
         this.city_energy_consumed = in.readString();
         this.highway_energy_consumed = in.readString();
+        this.co2wtt = in.readDouble();
+        this.co2ttw = in.readDouble();
     }
 
     public static final Creator<VincentricCarModel> CREATOR = new Creator<VincentricCarModel>() {

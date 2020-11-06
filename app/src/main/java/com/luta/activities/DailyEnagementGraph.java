@@ -1,14 +1,28 @@
 package com.luta.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
+import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.UserModel;
 
-public class DailyEnagementGraph extends AppCompatActivity {
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.Formatter;
+import java.util.Locale;
+
+public class DailyEnagementGraph extends BaseActivity implements ResponseInterface {
+
+    private TextView threeTextView;
+    private TextView twoTextView;
+    private TextView oneTextView;
+    private TextView benchmarkForDateTextView;
+    private String monthName = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -17,14 +31,36 @@ public class DailyEnagementGraph extends AppCompatActivity {
         setIds();
     }
 
-    private void setIds(){
-        ImageView backIcon =findViewById(R.id.backIcon);
+    private void setIds() {
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
 
-        backIcon.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        benchmarkForDateTextView = findViewById(R.id.benchmarkForDateTextView);
+        oneTextView = findViewById(R.id.oneTextView);
+        twoTextView = findViewById(R.id.twoTextView);
+        threeTextView = findViewById(R.id.threeTextView);
+
+        //Benchmarking for: October 06, 2020
+
+        String date = getCurrentDateApi();
+        benchmarkForDateTextView.setText("Benchmarking for: " + monthName + date);
+        getHighLowGHGEmission(this, "ghg");
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+
+        if (apiTag.equalsIgnoreCase("ghg")) {
+            UserModel userModel = UserModel.getUserModel(jsonElement);
+        }
+    }
+
+    public String getCurrentDateApi() {
+        Formatter f = new Formatter();
+        Date c = Calendar.getInstance().getTime();
+        monthName = f.format("%tB", c).toString();
+
+        SimpleDateFormat df = new SimpleDateFormat("dd, yyyy", Locale.getDefault());
+        return " " + df.format(c);
     }
 }

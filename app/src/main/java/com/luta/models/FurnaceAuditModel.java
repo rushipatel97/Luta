@@ -15,16 +15,16 @@ public class FurnaceAuditModel implements Parcelable {
     public FurnaceAuditReportModel furnaceAuditReportModel = new FurnaceAuditReportModel();
     public int id;
     public int fk_user_id;
-    public int current_furnace_age;
-    public int current_furnace_type;
+    public String current_furnace_age;
+    public String current_furnace_type;
     public String state_name;
     public String city_name;
     public String postal_code;
     public int equivalent_trees_planted;
     public String status;
 
-    public FurnaceAuditModel(int id, int fk_user_id, int current_furnace_age,
-                             int current_furnace_type, String state_name, String city_name,
+    public FurnaceAuditModel(int id, int fk_user_id, String current_furnace_age,
+                             String current_furnace_type, String state_name, String city_name,
                              String postal_code, int equivalent_trees_planted, String status) {
         this.id = id;
         this.fk_user_id = fk_user_id;
@@ -68,8 +68,8 @@ public class FurnaceAuditModel implements Parcelable {
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
-        current_furnace_age = Commons.getJsonInt(jsonObject, "current_furnace_age");
-        current_furnace_type = Commons.getJsonInt(jsonObject, "current_furnace_type");
+        current_furnace_age = Commons.getJsonString(jsonObject, "current_furnace_age");
+        current_furnace_type = Commons.getJsonString(jsonObject, "current_furnace_type");
         state_name = Commons.getJsonString(jsonObject, "state_name");
         city_name = Commons.getJsonString(jsonObject, "city_name");
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
@@ -93,8 +93,8 @@ public class FurnaceAuditModel implements Parcelable {
         dest.writeParcelable(this.furnaceAuditReportModel, flags);
         dest.writeInt(this.id);
         dest.writeInt(this.fk_user_id);
-        dest.writeInt(this.current_furnace_age);
-        dest.writeInt(this.current_furnace_type);
+        dest.writeString(this.current_furnace_age);
+        dest.writeString(this.current_furnace_type);
         dest.writeString(this.state_name);
         dest.writeString(this.city_name);
         dest.writeString(this.postal_code);
@@ -106,8 +106,8 @@ public class FurnaceAuditModel implements Parcelable {
         this.furnaceAuditReportModel = in.readParcelable(FurnaceAuditReportModel.class.getClassLoader());
         this.id = in.readInt();
         this.fk_user_id = in.readInt();
-        this.current_furnace_age = in.readInt();
-        this.current_furnace_type = in.readInt();
+        this.current_furnace_age = in.readString();
+        this.current_furnace_type = in.readString();
         this.state_name = in.readString();
         this.city_name = in.readString();
         this.postal_code = in.readString();

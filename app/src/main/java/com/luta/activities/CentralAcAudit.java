@@ -12,6 +12,7 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import static com.luta.utils.Commons.airPostApi;
@@ -27,6 +28,7 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
     private boolean isFuranceAdded;
     private boolean isAirConditionAdded;
     private boolean isAutoMobileAdded;
+    private boolean directAddImage;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -45,6 +47,7 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
         isFuranceAdded = getIntent().getBooleanExtra("isFuranceAdded", false);
         isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
         isAutoMobileAdded = getIntent().getBooleanExtra("isAutoMobileAdded", false);
+        directAddImage = getIntent().getBooleanExtra("directAddImage", false);
 
         setIds();
     }
@@ -65,24 +68,43 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
 
             if (this.airConditionAuditModel != null) {
                 this.airConditionAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-                this.airConditionAuditModel.current_furnace_age = furanceAge;
+                this.airConditionAuditModel.current_furnace_age = String.valueOf(furanceAge);
                 this.airConditionAuditModel.state_name = stateName;
                 this.airConditionAuditModel.city_name = cityName;
                 this.airConditionAuditModel.postal_code = "";
                 this.airConditionAuditModel.status = "0";
             } else {
                 airConditionAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-                airConditionAuditModel.current_furnace_age = furanceAge;
+                airConditionAuditModel.current_furnace_age = String.valueOf(furanceAge);
                 airConditionAuditModel.state_name = stateName;
                 airConditionAuditModel.city_name = cityName;
                 airConditionAuditModel.postal_code = "";
                 airConditionAuditModel.status = "0";
             }
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
             if (this.airConditionAuditModel != null) {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isAcAuditSignup", true);
+                    intent.putExtra("isFromEdit", true);
+                    intent.putExtra("airConditionAuditModel", this.airConditionAuditModel);
+                    startActivity(intent);
+                    return;
+                }
                 updateAirConditionAuditById(this, this.airConditionAuditModel.id,
                         this.airConditionAuditModel, airconditionPutApi);
             } else {
+                if (userId == 0) {
+                    Intent intent = new Intent(this, SignUpScreen.class);
+                    intent.putExtra("isFromReportAdd", true);
+                    intent.putExtra("isAcAuditSignup", true);
+                    intent.putExtra("isFromEdit", false);
+                    intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+                    startActivity(intent);
+                    return;
+                }
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);
             }
         });
@@ -94,6 +116,10 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        if (airConditionAuditModel != null) {
+            setRadioButtons(Integer.parseInt(airConditionAuditModel.current_furnace_age));
+        }
     }
 
     private void setRadioButtons(int i) {
@@ -120,9 +146,20 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
             this.airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
 
-            Intent intent = new Intent(CentralAcAudit.this, EnergyReport.class);
-            intent = getIntent(intent);
-            startActivity(intent);
+            LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, this.airConditionAuditModel.id).apply();
+
+            if (directAddImage) {
+                Intent intent = new Intent(this, UploadProofOfPurchase.class);
+                intent.putExtra("airConditionId", airConditionAuditModel.id);
+                intent.putExtra("isAC", true);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(CentralAcAudit.this, EnergyReport.class);
+                intent = getIntent(intent);
+                intent.putExtra("acaudit", true);
+                startActivity(intent);
+                finish();
+            }
         }
     }
 

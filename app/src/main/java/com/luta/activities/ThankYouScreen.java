@@ -1,5 +1,6 @@
 package com.luta.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -26,6 +27,14 @@ public class ThankYouScreen extends AppCompatActivity {
             text.setText(s2);
         }
 
-        signUpButtonButton.setOnClickListener(view -> finish());
+        signUpButtonButton.setOnClickListener(view -> onBackPressed());
+    }
+
+    @Override
+    public void onBackPressed() {
+        Intent intent = new Intent(this, BottomNavigation.class);
+        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+        startActivity(intent);
+        finish();
     }
 }
