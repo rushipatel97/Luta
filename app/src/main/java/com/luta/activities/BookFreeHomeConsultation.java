@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -45,6 +46,9 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        backIcon.setOnClickListener(view -> finish());
 
         nameEdtText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
         postalCodeEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.postalCode, ""));
