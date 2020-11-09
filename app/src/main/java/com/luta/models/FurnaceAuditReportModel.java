@@ -21,6 +21,9 @@ public class FurnaceAuditReportModel implements Parcelable {
     public int equivalent_to_number_of_trees;
     public int existing_furance;
     public int new_furance;
+    public int current_emmissions_cost;
+    public int new_furnace_cost;
+    public int savings_cost;
 
     public FurnaceAuditReportModel(int gas_cost, int typical_average_house_gas_consumption, int typical_portion_of_gas_uses_for_space_heating_percentage, int natural_gas_carbon_content, int co2_sequestration_per_tree_per_year, int report_efficiency_percentage, int new_furance_efficiency, int gas_consumtion_reduction, int savings, int ghg_reduction, int equivalent_to_number_of_trees, int existing_furance, int new_furance) {
         this.gas_cost = gas_cost;
@@ -56,6 +59,9 @@ public class FurnaceAuditReportModel implements Parcelable {
         equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
         existing_furance = Commons.getJsonInt(jsonObject, "existing_furance");
         new_furance = Commons.getJsonInt(jsonObject, "new_furance");
+        current_emmissions_cost = Commons.getJsonInt(jsonObject, "current_emmissions_cost");
+        new_furnace_cost = Commons.getJsonInt(jsonObject, "new_furnace_cost");
+        savings_cost = Commons.getJsonInt(jsonObject, "savings_cost");
     }
 
     @Override
@@ -78,6 +84,9 @@ public class FurnaceAuditReportModel implements Parcelable {
         dest.writeInt(this.equivalent_to_number_of_trees);
         dest.writeInt(this.existing_furance);
         dest.writeInt(this.new_furance);
+        dest.writeInt(this.current_emmissions_cost);
+        dest.writeInt(this.new_furnace_cost);
+        dest.writeInt(this.savings_cost);
     }
 
     protected FurnaceAuditReportModel(Parcel in) {
@@ -94,6 +103,9 @@ public class FurnaceAuditReportModel implements Parcelable {
         this.equivalent_to_number_of_trees = in.readInt();
         this.existing_furance = in.readInt();
         this.new_furance = in.readInt();
+        this.current_emmissions_cost = in.readInt();
+        this.new_furnace_cost = in.readInt();
+        this.savings_cost = in.readInt();
     }
 
     public static final Creator<FurnaceAuditReportModel> CREATOR = new Creator<FurnaceAuditReportModel>() {

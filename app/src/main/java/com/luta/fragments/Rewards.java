@@ -233,23 +233,26 @@ public class Rewards extends Fragment {
         });
 
         if (furnaceAuditModel != null) {
-            if (furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees > 0) {
-                strings.add(furnaceAuditModel.furnaceAuditReportModel.equivalent_to_number_of_trees);
-                stringsNames.add("Furance\nAudit");
+            if (furnaceAuditModel.equivalent_trees_planted > 0
+                    && furnaceAuditModel.status.equalsIgnoreCase("2")) {
+                strings.add(furnaceAuditModel.equivalent_trees_planted);
+                stringsNames.add("Furnace");
             }
         }
 
         if (airConditionAuditModel != null) {
-            if (airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees > 0) {
-                strings.add((int) airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees);
-                stringsNames.add("AC\nAudit");
+            if (airConditionAuditModel.equivalent_trees_planted > 0
+                    && airConditionAuditModel.status.equalsIgnoreCase("2")) {
+                strings.add(airConditionAuditModel.equivalent_trees_planted);
+                stringsNames.add("Air Conditioning");
             }
         }
 
         if (nrCanAutoMobileAuditModel != null) {
-            if (nrCanAutoMobileAuditModel.equivalent_trees_planted > 0) {
+            if (nrCanAutoMobileAuditModel.equivalent_trees_planted > 0 &&
+                    nrCanAutoMobileAuditModel.status.equalsIgnoreCase("2")) {
                 strings.add(nrCanAutoMobileAuditModel.equivalent_trees_planted);
-                stringsNames.add("Automobile\nAudit");
+                stringsNames.add("Automobile");
             }
         }
     }

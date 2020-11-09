@@ -2,7 +2,9 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.telephony.PhoneNumberFormattingTextWatcher;
 import android.telephony.PhoneNumberUtils;
+import android.text.InputFilter;
 import android.view.View;
 import android.view.View.OnClickListener;
 import android.widget.EditText;
@@ -19,6 +21,7 @@ import com.luta.models.TestDriveModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
+import static com.luta.activities.BookFreeHomeConsultation.filter;
 import static com.luta.utils.Commons.bookTestDrive;
 
 public class BookTestDrive extends BaseActivity implements ResponseInterface {
@@ -60,7 +63,8 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
         carModelEditText.setText(getIntent().getStringExtra("carModel"));
 
         // PhoneNumberUtils.formatNumber(phNumEditText.getText().toString(), "1");
-
+        phNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
+        phNumEditText.setFilters(new InputFilter[]{filter, new InputFilter.LengthFilter(14)});
 
         submitButton.setOnClickListener(view -> {
             String nameString = nameEditText.getText().toString().trim();

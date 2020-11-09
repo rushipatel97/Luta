@@ -75,7 +75,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="John Doe"
+                android:hint="Enter Name"
                 android:inputType="textCapWords"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"

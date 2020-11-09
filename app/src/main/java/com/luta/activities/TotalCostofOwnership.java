@@ -27,6 +27,7 @@ public class TotalCostofOwnership extends AppCompatActivity {
         TextView repairAmount = findViewById(R.id.repairAmount);
         TextView depreciationAmount = findViewById(R.id.depreciationAmount);
         TextView titleCarName = findViewById(R.id.titleCarName);
+        TextView totalAmount = findViewById(R.id.totalAmount);
 
         backIcon.setOnClickListener(view -> finish());
 
@@ -51,6 +52,13 @@ public class TotalCostofOwnership extends AppCompatActivity {
             maintenanceAmount.setText("$ " + form.format(vincentricGasEvCostModel.Maint / years));
             repairAmount.setText("$ " + form.format(vincentricGasEvCostModel.Rep / years));
             depreciationAmount.setText("$ " + form.format(vincentricGasEvCostModel.Dep / years));
+
+            double total = (vincentricGasEvCostModel.Fees / years) + (vincentricGasEvCostModel.Fin / years)
+                    + (vincentricGasEvCostModel.Fuel / years) + (vincentricGasEvCostModel.Ins / years) +
+                    (vincentricGasEvCostModel.Maint / years) + (vincentricGasEvCostModel.Rep / years)
+                    + (vincentricGasEvCostModel.Dep / years);
+
+            totalAmount.setText("$ " + form.format(total));
         }
     }
 }

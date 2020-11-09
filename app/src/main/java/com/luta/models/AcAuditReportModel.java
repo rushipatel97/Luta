@@ -7,6 +7,7 @@ import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
 public class AcAuditReportModel implements Parcelable {
+
     public int cooling_capacity_tons;
     public int cooling_capacity_btu_hr;
     public int full_load_cooling_hours;
@@ -19,19 +20,16 @@ public class AcAuditReportModel implements Parcelable {
     public int ghg_emission_reduction;
     public double equivalent_to_number_of_trees;
     public double equivalent_to_number_of_trees_old;
+    public int existing_emmission;
+    public int new_emmission;
+    public int savings_emmission;
+    public int current_emmissions_cost;
+    public int new_ac_cost;
+    public int savings_cost;
+    public double co2_emissions;
 
     public AcAuditReportModel() {
-        this.cooling_capacity_tons = cooling_capacity_tons;
-        this.cooling_capacity_btu_hr = cooling_capacity_btu_hr;
-        this.full_load_cooling_hours = full_load_cooling_hours;
-        this.existing_energy_usage = existing_energy_usage;
-        this.new_energy_usage = new_energy_usage;
-        this.energy_reduction = energy_reduction;
-        this.electricity_cost = electricity_cost;
-        this.ghg_emissions_cost = ghg_emissions_cost;
-        this.savings = savings;
-        this.ghg_emission_reduction = ghg_emission_reduction;
-        this.equivalent_to_number_of_trees = equivalent_to_number_of_trees;
+
     }
 
     public void decodeJson(JsonObject jsonObject) {
@@ -47,6 +45,18 @@ public class AcAuditReportModel implements Parcelable {
         ghg_emission_reduction = Commons.getJsonInt(jsonObject, "ghg_emission_reduction");
         equivalent_to_number_of_trees = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees");
         equivalent_to_number_of_trees_old = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees_old");
+        existing_emmission = Commons.getJsonInt(jsonObject, "existing_emmission");
+        new_emmission = Commons.getJsonInt(jsonObject, "new_emmission");
+        savings_emmission = Commons.getJsonInt(jsonObject, "savings_emmission");
+        current_emmissions_cost = Commons.getJsonInt(jsonObject, "current_emmissions_cost");
+        new_ac_cost = Commons.getJsonInt(jsonObject, "new_ac_cost");
+        savings_cost = Commons.getJsonInt(jsonObject, "savings_cost");
+
+        co2_emissions = 0;
+        /*JsonObject ac_calculator = Commons.getJsonObject(jsonObject, "ac_calculator");
+        if (ac_calculator != null){
+            co2_emissions = Commons.getJsonDouble(ac_calculator, "co2_emissions");
+        }*/
     }
 
     @Override
@@ -68,6 +78,13 @@ public class AcAuditReportModel implements Parcelable {
         dest.writeInt(this.ghg_emission_reduction);
         dest.writeDouble(this.equivalent_to_number_of_trees);
         dest.writeDouble(this.equivalent_to_number_of_trees_old);
+        dest.writeInt(this.existing_emmission);
+        dest.writeInt(this.new_emmission);
+        dest.writeInt(this.savings_emmission);
+        dest.writeInt(this.current_emmissions_cost);
+        dest.writeInt(this.new_ac_cost);
+        dest.writeInt(this.savings_cost);
+        dest.writeDouble(this.co2_emissions);
     }
 
     protected AcAuditReportModel(Parcel in) {
@@ -83,6 +100,13 @@ public class AcAuditReportModel implements Parcelable {
         this.ghg_emission_reduction = in.readInt();
         this.equivalent_to_number_of_trees = in.readDouble();
         this.equivalent_to_number_of_trees_old = in.readDouble();
+        this.existing_emmission = in.readInt();
+        this.new_emmission = in.readInt();
+        this.savings_emmission = in.readInt();
+        this.current_emmissions_cost = in.readInt();
+        this.new_ac_cost = in.readInt();
+        this.savings_cost = in.readInt();
+        this.co2_emissions = in.readDouble();
     }
 
     public static final Creator<AcAuditReportModel> CREATOR = new Creator<AcAuditReportModel>() {

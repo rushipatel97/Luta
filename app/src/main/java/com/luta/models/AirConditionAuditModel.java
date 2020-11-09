@@ -19,10 +19,10 @@ public class AirConditionAuditModel implements Parcelable {
     public String state_name;
     public String city_name;
     public String postal_code;
-    public String equivalent_trees_planted;
+    public int equivalent_trees_planted;
     public String status;
 
-    public AirConditionAuditModel(int id, int fk_user_id, String current_furnace_age, String state_name, String city_name, String postal_code, String equivalent_trees_planted, String status) {
+    public AirConditionAuditModel(int id, int fk_user_id, String current_furnace_age, String state_name, String city_name, String postal_code, int equivalent_trees_planted, String status) {
         this.id = id;
         this.fk_user_id = fk_user_id;
         this.current_furnace_age = current_furnace_age;
@@ -66,7 +66,7 @@ public class AirConditionAuditModel implements Parcelable {
         state_name = Commons.getJsonString(jsonObject, "state_name");
         city_name = Commons.getJsonString(jsonObject, "city_name");
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
-        equivalent_trees_planted = Commons.getJsonString(jsonObject, "equivalent_trees_planted");
+        equivalent_trees_planted = Commons.getJsonInt(jsonObject, "equivalent_trees_planted");
         status = Commons.getJsonString(jsonObject, "status");
 
         if (jsonObject.get("acAuditReport") != null && !jsonObject.get("acAuditReport").isJsonNull()) {
@@ -88,7 +88,7 @@ public class AirConditionAuditModel implements Parcelable {
         dest.writeString(this.state_name);
         dest.writeString(this.city_name);
         dest.writeString(this.postal_code);
-        dest.writeString(this.equivalent_trees_planted);
+        dest.writeInt(this.equivalent_trees_planted);
         dest.writeString(this.status);
     }
 
@@ -100,7 +100,7 @@ public class AirConditionAuditModel implements Parcelable {
         this.state_name = in.readString();
         this.city_name = in.readString();
         this.postal_code = in.readString();
-        this.equivalent_trees_planted = in.readString();
+        this.equivalent_trees_planted = in.readInt();
         this.status = in.readString();
     }
 

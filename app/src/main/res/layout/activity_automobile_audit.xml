@@ -819,6 +819,16 @@
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
+                        <ImageView
+                            android:layout_below="@id/annualGHGEmissionTextAmount1"
+                            android:src="@drawable/information"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            app:tint="@color/appGreen"
+                            android:padding="19dp"
+                            android:layout_marginStart="-12dp"
+                            android:layout_toEndOf="@+id/totalCostTextData1"
+                            android:contentDescription="@string/app_name" />
                         <View
                             android:id="@+id/line222"
                             android:layout_width="0.9dp"
@@ -846,7 +856,6 @@
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
-
                         <TextView
                             android:id="@+id/totalCostTextData2"
                             android:layout_width="wrap_content"
@@ -857,6 +866,17 @@
                             android:gravity="center"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
+
+                        <ImageView
+                            android:layout_below="@id/annualGHGEmissionTextDta"
+                            android:src="@drawable/information"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            app:tint="@color/appGreen"
+                            android:padding="19dp"
+                            android:layout_marginStart="-12dp"
+                            android:layout_toEndOf="@+id/totalCostTextData2"
+                            android:contentDescription="@string/app_name" />
                     </RelativeLayout>
                 </LinearLayout>
 

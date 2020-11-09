@@ -10,7 +10,6 @@ import androidx.annotation.NonNull;
 
 import com.luta.R;
 
-
 public class ProgressDialog extends Dialog {
 
     private static ProgressDialog dialog;

@@ -2,11 +2,17 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
+import android.telephony.PhoneNumberFormattingTextWatcher;
+import android.text.InputFilter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.google.android.gms.maps.model.LatLng;
+import com.google.android.libraries.places.api.Places;
+import com.google.android.libraries.places.api.model.Place;
+import com.google.android.libraries.places.widget.Autocomplete;
+import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
@@ -15,6 +21,10 @@ import com.luta.models.InHomeConsultationModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
+
 import static com.luta.utils.Commons.inhomeConsultation;
 
 public class BookFreeHomeConsultation extends BaseActivity implements ResponseInterface {
@@ -22,11 +32,18 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
     private ImageView morningButton, afternoonButton, eveningButton, anytimeButton, phoneButton, emailButton;
     private int bestTime = 0;
     private int contactMethod = 0;
+    public static final InputFilter filter = (source, start, end, dest, dstart, dend) -> source;
+    private int AUTOCOMPLETE_REQUEST_CODE = 1;
+    private EditText addressLineOneEditText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_free_home_consultation);
+
+        Places.initialize(getApplicationContext(), getResources().getString(R.string.google_maps_key));
+        Places.createClient(this);
+
         setIds();
     }
 
@@ -39,7 +56,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         emailButton = findViewById(R.id.emailButton);
         TextView submitButton = findViewById(R.id.submitButton);
         EditText nameEdtText = findViewById(R.id.nameEdtText);
-        EditText addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
+        addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
         EditText addressLineTwoEditText = findViewById(R.id.addressLineTwoEditText);
         EditText cityEditText = findViewById(R.id.cityEditText);
         EditText provinceEditText = findViewById(R.id.provinceEditText);
@@ -47,6 +64,18 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
         ImageView backIcon = findViewById(R.id.backIcon);
+
+        addressLineOneEditText.setOnClickListener(view -> {
+            List<Place.Field> fields = Arrays.asList(Place.Field.ID, Place.Field.NAME, Place.Field.ADDRESS,
+                    Place.Field.LAT_LNG);
+            Intent intent = new Autocomplete.IntentBuilder(AutocompleteActivityMode.FULLSCREEN, fields)
+                    .setCountries(Collections.singletonList("CA"))
+                    .build(BookFreeHomeConsultation.this);
+            startActivityForResult(intent, AUTOCOMPLETE_REQUEST_CODE);
+        });
+
+        phoneNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
+        phoneNumEditText.setFilters(new InputFilter[]{filter, new InputFilter.LengthFilter(14)});
 
         backIcon.setOnClickListener(view -> finish());
 
@@ -160,6 +189,19 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             intent.putExtra("isFromBooking", true);
             startActivity(intent);
             finish();
+        }
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == AUTOCOMPLETE_REQUEST_CODE) {
+            if (resultCode == RESULT_OK) {
+                Place place = Autocomplete.getPlaceFromIntent(data);
+                LatLng latLng = place.getLatLng();
+                addressLineOneEditText.setText(place.getAddress());
+            }
         }
     }
 }

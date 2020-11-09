@@ -105,7 +105,7 @@ public class EnergyReport extends AppCompatActivity {
         TextView youHaveText = findViewById(R.id.youHaveText);
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-        youHaveText.setText("Hello" + userName + ", here is your");
+        youHaveText.setText("Hello " + userName + ", here is your");
 
         if (furnaceAuditModel != null || airConditionAuditModel != null) {
             freeConsultasnButton.setVisibility(View.VISIBLE);
@@ -311,17 +311,13 @@ public class EnergyReport extends AppCompatActivity {
         airCondiText.setText("Air Conditioning");
         if (airConditionAuditModel != null) {
 
-            double equivalentTress = airConditionAuditModel.acAuditReportModel.equivalent_to_number_of_trees_old;
-            if (equivalentTress == 0) {
-                equivalentTress = 1;
-            }
-            valueCurrentGhgAC = (int) (airConditionAuditModel.acAuditReportModel.existing_energy_usage / equivalentTress);
-            valueOptimalGhgAc = (int) (airConditionAuditModel.acAuditReportModel.new_energy_usage / equivalentTress);
-            valueEstimatedGhgAC = (int) (airConditionAuditModel.acAuditReportModel.energy_reduction / equivalentTress);
+            valueCurrentGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
+            valueOptimalGhgAc = airConditionAuditModel.acAuditReportModel.new_emmission;
+            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.savings_emmission;
 
-            valueCurrent$$$AC = valueCurrentGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
-            valueOptimal$$$AC = valueOptimalGhgAc * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
-            valueEstimated$$$AC = valueEstimatedGhgAC * airConditionAuditModel.acAuditReportModel.cooling_capacity_tons;
+            valueCurrent$$$AC = airConditionAuditModel.acAuditReportModel.current_emmissions_cost;
+            valueOptimal$$$AC = airConditionAuditModel.acAuditReportModel.new_ac_cost;
+            valueEstimated$$$AC = airConditionAuditModel.acAuditReportModel.savings_cost;
 
             numOfTreesValueAC = (int) (valueEstimatedGhgAC / 10.2);
 
@@ -361,9 +357,9 @@ public class EnergyReport extends AppCompatActivity {
             valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
             valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
 
-            valueCurrent$$$Furnace = (int) (valueCurrentGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
-            valueOptimal$$$Furnace = (int) (valueOptimalGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
-            valueEstimated$$$Furnace = (int) (valueEstimatedGhgFurnace * furnaceAuditModel.furnaceAuditReportModel.gas_cost);
+            valueCurrent$$$Furnace = furnaceAuditModel.furnaceAuditReportModel.current_emmissions_cost;
+            valueOptimal$$$Furnace = furnaceAuditModel.furnaceAuditReportModel.new_furnace_cost;
+            valueEstimated$$$Furnace = furnaceAuditModel.furnaceAuditReportModel.savings_cost;
 
             numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
 
