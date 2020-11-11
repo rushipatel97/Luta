@@ -13,6 +13,7 @@
     <string name="disclaimer_text">The values presented are estimates, based on average house gas consumption and average gas cost. The actual emissions and costs may differ.
                      An accurate estimate may be obtained through an "in-home consultation"
                      from one of our experts. Please contact our vendor partner for a free consultation. To book an appointment see above.</string>
+    <string name="disclaimer_text_auto">&#169; 2020 Vincentric, LLC. This report compares your existing car to your preferred new car selection. The automotive data is provided by Vincentric and is provided AS IS without warranty or guarantee of any kind, and Vincentric disclaims all warranties or conditions of any kind, expressed or implied, with respect to such data, including the implied warranties of merchantable quality and fitness for a particular purpose.</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
     <string name="redemption_terms_conditions"><![CDATA[Redemption Terms & Conditions]]></string>
     <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points">Our team is going through it. Check back after 3-5 days for the credited reward coins.</string>

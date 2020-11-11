@@ -49,6 +49,7 @@ public class Home extends Fragment {
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);
         RelativeLayout dailyGHGView = view.findViewById(R.id.dailyGHGView);
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
+        RelativeLayout dealsPromotions = view.findViewById(R.id.dealsPromotions);
 
         editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
         centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
@@ -66,7 +67,14 @@ public class Home extends Fragment {
         centralAcText.setText("Start Your");
         centralAcTextReportAuditText.setText("Central AC Audit");
         automobileText.setText("Start Your");
-        automobileAuditReportText.setText("Automobile Report");
+        automobileAuditReportText.setText("Automobile Audit");
+
+        dealsPromotions.setOnClickListener(view -> {
+            if (getActivity() instanceof BottomNavigation) {
+                ((BottomNavigation) getActivity()).setTab(4);
+                ((BottomNavigation) getActivity()).setTitleTextAndIcons(4);
+            }
+        });
 
         editFurnaceIcon.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), FurnaceAddress.class);
@@ -189,7 +197,7 @@ public class Home extends Fragment {
 
         if (isAutoMobileAdded) {
             automobileText.setText("View Your");
-            automobileAuditReportText.setText("Automobile Report");
+            automobileAuditReportText.setText("Automobile Audit");
 
             if (autoMobileEditIcon.getVisibility() != View.VISIBLE) {
                 autoMobileEditIcon.setVisibility(View.VISIBLE);
@@ -197,7 +205,7 @@ public class Home extends Fragment {
 
         } else {
             automobileText.setText("Start Your");
-            automobileAuditReportText.setText("Automobile Report");
+            automobileAuditReportText.setText("Automobile Audit");
 
             if (autoMobileEditIcon.getVisibility() != View.GONE) {
                 autoMobileEditIcon.setVisibility(View.GONE);

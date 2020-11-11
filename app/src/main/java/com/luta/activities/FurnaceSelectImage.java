@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -155,8 +156,12 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
         dialog.setCancelable(true);
         dialog.setContentView(R.layout.activity_popup_info);
 
-        final ImageView cancel = dialog.findViewById(R.id.cancelIcon);
+        TextView textView = dialog.findViewById(R.id.textView);
+        textView.setVisibility(View.GONE);
+
+        ImageView cancel = dialog.findViewById(R.id.cancelIcon);
         ImageView imageView1 = dialog.findViewById(R.id.imageView);
+        imageView1.setVisibility(View.VISIBLE);
 
         cancel.setOnClickListener(view -> dialog.cancel());
 
@@ -187,8 +192,8 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
                 Intent intent = new Intent(this, EnergyReport.class);
                 intent = getIntent(intent);
                 intent.putExtra("furanceshow", true);
+                intent.putExtra("isFromEditOrAdd", true);
                 startActivity(intent);
-                finish();
             }
         }
     }

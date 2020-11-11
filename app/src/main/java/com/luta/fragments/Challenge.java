@@ -262,8 +262,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
 
         daysList = new ArrayList<>();
 
-        daysList.add(dayOfTheWeek);
-        daysList.add(two);
+        daysList.add("T'Day");
+        daysList.add("Y'Day");
         daysList.add(three);
         daysList.add(four);
         daysList.add(five);

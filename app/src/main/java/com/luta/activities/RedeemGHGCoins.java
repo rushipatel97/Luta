@@ -74,14 +74,16 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             getUserDetailsById(this, userId, UsergetApi);
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
             UserModel userModel = UserModel.getUserModel(jsonElement);
-
             if (userModel != null) {
                 userModel.air_mile_collector_number = LutaPreferences.getInstance().getPref().getString(Commons.air_mile_collector_number, "");
-
                 updateUser(this, userModel, UserPutApi);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
             showMessage("Redeemed");
+
+            Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
+            intent.putExtra("isFromRedemption", true);
+            startActivity(intent);
             finish();
         }
     }

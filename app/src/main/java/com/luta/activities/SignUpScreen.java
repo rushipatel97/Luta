@@ -7,6 +7,7 @@ import android.util.Patterns;
 import android.view.View;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -63,12 +64,20 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        ImageView backImageView = findViewById(R.id.backImageView);
 
         String textDontHave = "<font color=#C3C3C3>Already have an account? </font><font color=#61D486>Login Now!</font>";
         dontHaveAnAccount.setText(Html.fromHtml(textDontHave));
 
         String termsAndCondi = "<font color=#C3C3C3>By signing up you agree to our </font><font color=#61D486>Terms & Conditions</font>";
         termsAndConditionsText.setText(Html.fromHtml(termsAndCondi));
+
+        backImageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
 
         isFromReportAdd = getIntent().getBooleanExtra("isFromReportAdd", false);
         isFuranceSignup = getIntent().getBooleanExtra("isFuranceSignup", false);

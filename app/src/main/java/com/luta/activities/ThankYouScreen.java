@@ -20,9 +20,15 @@ public class ThankYouScreen extends AppCompatActivity {
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
 
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
+        boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
         if (isFromBooking) {
             String s = "Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.";
             String s2 = "Don't forget to claim your GHG coins after you complete your purchase from our partner who will be in touch with you.";
+            thanksTextView.setText(s);
+            text.setText(s2);
+        } else if (isFromRedemption){
+            String s = "Thank You!! Redemption Request Placed.";
+            String s2 = "Your Air Miles will be credited to your account within 5-7 days.";
             thanksTextView.setText(s);
             text.setText(s2);
         }

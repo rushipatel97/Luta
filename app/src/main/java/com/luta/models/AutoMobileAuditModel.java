@@ -13,6 +13,8 @@ import java.util.ArrayList;
 public class AutoMobileAuditModel implements Parcelable {
 
     public VincentricCarModel vincentricCarModel = new VincentricCarModel();
+    public VincentricCarModel vincentric_gasoline_car = new VincentricCarModel();
+    public VincentricCarModel vincentric_ev_phev_car = new VincentricCarModel();
     public int id;
     public int fk_user_id;
     public int user_car_vincentric_trimid;
@@ -89,17 +91,14 @@ public class AutoMobileAuditModel implements Parcelable {
 
         if (jsonObject.get("vincentric_used_car") != null && !jsonObject.get("vincentric_used_car").isJsonNull()) {
             vincentricCarModel.decodeJson(jsonObject.get("vincentric_used_car").getAsJsonObject());
-
         }
 
         if (jsonObject.get("vincentric_gasoline_car") != null && !jsonObject.get("vincentric_gasoline_car").isJsonNull()) {
-            vincentricCarModel.decodeJson(jsonObject.get("vincentric_gasoline_car").getAsJsonObject());
-
+            vincentric_gasoline_car.decodeJson(jsonObject.get("vincentric_gasoline_car").getAsJsonObject());
         }
 
         if (jsonObject.get("vincentric_ev_phev_car") != null && !jsonObject.get("vincentric_ev_phev_car").isJsonNull()) {
-            vincentricCarModel.decodeJson(jsonObject.get("vincentric_ev_phev_car").getAsJsonObject());
-
+            vincentric_ev_phev_car.decodeJson(jsonObject.get("vincentric_ev_phev_car").getAsJsonObject());
         }
     }
 
@@ -111,6 +110,8 @@ public class AutoMobileAuditModel implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeParcelable(this.vincentricCarModel, flags);
+        dest.writeParcelable(this.vincentric_gasoline_car, flags);
+        dest.writeParcelable(this.vincentric_ev_phev_car, flags);
         dest.writeInt(this.id);
         dest.writeInt(this.fk_user_id);
         dest.writeInt(this.user_car_vincentric_trimid);
@@ -129,6 +130,8 @@ public class AutoMobileAuditModel implements Parcelable {
 
     protected AutoMobileAuditModel(Parcel in) {
         this.vincentricCarModel = in.readParcelable(VincentricCarModel.class.getClassLoader());
+        this.vincentric_gasoline_car = in.readParcelable(VincentricCarModel.class.getClassLoader());
+        this.vincentric_ev_phev_car = in.readParcelable(VincentricCarModel.class.getClassLoader());
         this.id = in.readInt();
         this.fk_user_id = in.readInt();
         this.user_car_vincentric_trimid = in.readInt();

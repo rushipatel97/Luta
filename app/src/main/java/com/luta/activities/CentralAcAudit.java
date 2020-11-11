@@ -157,8 +157,8 @@ public class CentralAcAudit extends BaseActivity implements ResponseInterface {
                 Intent intent = new Intent(CentralAcAudit.this, EnergyReport.class);
                 intent = getIntent(intent);
                 intent.putExtra("acaudit", true);
+                intent.putExtra("isFromEditOrAdd", true);
                 startActivity(intent);
-                finish();
             }
         }
     }

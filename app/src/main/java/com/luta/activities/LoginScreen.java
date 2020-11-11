@@ -5,9 +5,11 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
+import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -49,12 +51,20 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         RelativeLayout bottomView = findViewById(R.id.bottomView);
+        ImageView backImageView = findViewById(R.id.backImageView);
 
         AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
         DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
 
         viewPager.startAutoScroll();
         viewPager.setInterval(4000);
+
+        backImageView.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                finish();
+            }
+        });
 
         ImagesArray.addAll(Arrays.asList(IMAGES));
 
@@ -132,8 +142,8 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase(loginApi)) {
             parseLoginSignup(jsonElement, true);
         } else if (apiTag.equalsIgnoreCase(forgetApi)) {
-            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
-            Commons.showSnackbar(LoginScreen.this, msg, true);
+            //String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            Commons.showSnackbar(LoginScreen.this, "Password reset settings sent to your email.", true);
         }
     }
 }

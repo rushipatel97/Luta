@@ -1,7 +1,9 @@
 package com.luta.utils;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.view.Gravity;
@@ -9,6 +11,9 @@ import android.view.View;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
 import com.google.gson.JsonArray;
@@ -43,6 +48,7 @@ public class Commons {
     public static final String forgetApi = "forgetApi";
     public static final String getAllActivityApi = "getAllActivityApi";
     public static final String newsLetterApi = "newsLetterApi";
+    public static final String listAlerts = "listAlerts";
     public static final String redeemApi = "redeemApi";
     public static final String redeemPosApi = "redeemPosApi";
     public static final String stateApi = "stateApi";
@@ -270,5 +276,15 @@ public class Commons {
 
             snackbar.show();
         }
+    }
+
+    public static boolean readWritePremissionCheck(Context context) {
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
+                ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static void callReadWritePermission(Context context) {
+        ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
     }
 }

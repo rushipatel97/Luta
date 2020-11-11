@@ -220,7 +220,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Maintenance"
+            android:text="Maintenance &amp; Repair"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -250,6 +250,7 @@
         android:id="@+id/repairView"
         android:layout_width="match_parent"
         android:layout_height="45.4dp"
+        android:visibility="gone"
         android:layout_below="@id/maintenanceView">
 
         <TextView

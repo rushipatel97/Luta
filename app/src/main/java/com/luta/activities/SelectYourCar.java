@@ -167,7 +167,9 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 co2ttw = autoMobileAuditModel.vincentricCarModel.co2ttw;
                 co2wtt = autoMobileAuditModel.vincentricCarModel.co2wtt;
 
-                carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model);
+                carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model
+                + " " + autoMobileAuditModel.vincentricCarModel.body_style_name + " "+
+                        autoMobileAuditModel.vincentricCarModel.series);
                 carMakeText.setText(autoMobileAuditModel.vincentricCarModel.car_make);
                 carYearText.setText(autoMobileAuditModel.vincentricCarModel.car_year + "");
             }

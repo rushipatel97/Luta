@@ -1,8 +1,14 @@
 package com.luta.activities;
 
 import android.content.Intent;
+import android.net.Uri;
+import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.os.StrictMode;
 import android.text.Html;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -12,6 +18,7 @@ import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.FileProvider;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
@@ -22,8 +29,20 @@ import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.ProgressDialog;
 
+import java.io.BufferedInputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.URL;
+import java.net.URLConnection;
 import java.util.ArrayList;
+import java.util.Calendar;
+
+import static com.luta.utils.Commons.callReadWritePermission;
+import static com.luta.utils.Commons.readWritePremissionCheck;
 
 public class EnergyReport extends AppCompatActivity {
 
@@ -35,12 +54,18 @@ public class EnergyReport extends AppCompatActivity {
     public RelativeLayout treeValueTextView;
     private TextView numOfTrees;
     private TextView airCondiText;
+    private TextView dataSourcesText;
+    private TextView text1;
+    private TextView text2;
+    private TextView text3;
+    private TextView naturalTextView;
     private int valueCurrentGhgFurnace, valueOptimalGhgFurnace, valueEstimatedGhgFurnace, valueCurrent$$$Furnace, valueOptimal$$$Furnace, valueEstimated$$$Furnace;
     private int valueCurrentGhgAC, valueOptimalGhgAc, valueEstimatedGhgAC, valueCurrent$$$AC, valueOptimal$$$AC, valueEstimated$$$AC;
     private int valueCurrentGhgAutoMobile, valueOptimalGhgAutoMobile, valueEstimatedGhgAutoMobile;
     private int numOfTreesValueFurnace, numOfTreesValueAC;
     private TextView bookTestDriveButton;
     private TextView currentEstimatedAnnualEnergyCostValue;
+    private TextView disclaimerTextView;
     private TextView optimalAnnualEnegyValue;
     private TextView estimatedAnnualenergyCostReductionValue;
     private AnimateHorizontalProgressBar currentEstimatedAnnualEnergyCostProgress;
@@ -48,13 +73,19 @@ public class EnergyReport extends AppCompatActivity {
     private AnimateHorizontalProgressBar estimatedAnnualenergyCostReduction;
     private SegmentedButtonGroup tabsView;
     private boolean showAuto;
+    private Spinner selectionSpinner;
     private boolean furanceshow;
+    private boolean isFromEditOrAdd;
     private boolean acaudit;
+    private ProgressDialog progress;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_energy_report);
+
+        StrictMode.ThreadPolicy policy = new StrictMode.ThreadPolicy.Builder().permitAll().build();
+        StrictMode.setThreadPolicy(policy);
 
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
@@ -62,6 +93,8 @@ public class EnergyReport extends AppCompatActivity {
         showAuto = getIntent().getBooleanExtra("showAuto", false);
         acaudit = getIntent().getBooleanExtra("acaudit", false);
         furanceshow = getIntent().getBooleanExtra("furanceshow", false);
+
+        isFromEditOrAdd = getIntent().getBooleanExtra("isFromEditOrAdd", false);
 
         if (furnaceAuditModel != null) {
             dropdownOptionStrings.add("Furnace");
@@ -87,7 +120,7 @@ public class EnergyReport extends AppCompatActivity {
         bookTestDriveButton = findViewById(R.id.bookTestDriveButton);
         TextView takeFuranceAuditButton = findViewById(R.id.takeFuranceAuditButton);
         TextView takeAccAuditButton = findViewById(R.id.takeAccAuditButton);
-        TextView disclaimerTextView = findViewById(R.id.disclaimerTextView);
+        disclaimerTextView = findViewById(R.id.disclaimerTextView);
         currentEstimatedAnnualEnergyCostValue = findViewById(R.id.currentEstimatedAnnualEnergyCostValue);
         optimalAnnualEnegyValue = findViewById(R.id.optimalAnnualEnegyValue);
         estimatedAnnualenergyCostReductionValue = findViewById(R.id.estimatedAnnualenergyCostReductionValue);
@@ -95,14 +128,22 @@ public class EnergyReport extends AppCompatActivity {
         optimalAnnualEnegyProgressBar = findViewById(R.id.optimalAnnualEnegyProgressBar);
         estimatedAnnualenergyCostReduction = findViewById(R.id.estimatedAnnualenergyCostReduction);
         ImageView backIcon = findViewById(R.id.backIcon);
+        ImageView crossImageView = findViewById(R.id.crossImageView);
         SegmentedButton ghgButton = findViewById(R.id.ghgButton);
         SegmentedButton $$$Button = findViewById(R.id.buttonTwo);
-        Spinner selectionSpinner = findViewById(R.id.selectionSpinner);
+        selectionSpinner = findViewById(R.id.selectionSpinner);
         treeValueTextView = findViewById(R.id.treeValueTextView);
         numOfTrees = findViewById(R.id.numOfTrees);
         tabsView = findViewById(R.id.tabsView);
         airCondiText = findViewById(R.id.airCondiText);
         TextView youHaveText = findViewById(R.id.youHaveText);
+        naturalTextView = findViewById(R.id.naturalTextView);
+        dataSourcesText = findViewById(R.id.dataSourcesText);
+        text1 = findViewById(R.id.text1);
+        text2 = findViewById(R.id.text2);
+        text3 = findViewById(R.id.text3);
+        ImageView shareImageView = findViewById(R.id.shareImageView);
+        ImageView shareImageView2 = findViewById(R.id.shareImageView2);
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         youHaveText.setText("Hello " + userName + ", here is your");
@@ -125,10 +166,22 @@ public class EnergyReport extends AppCompatActivity {
             takeAccAuditButton.setVisibility(View.VISIBLE);
         }
 
+        shareImageView.setOnClickListener(view -> {
+            performShare();
+        });
+
+        shareImageView2.setOnClickListener(view -> {
+            performShare();
+        });
+
         if (autoMobileAuditModel != null) {
             bookTestDriveButton.setText("Book a Test Drive");
+            bookTestDriveButton.setTextColor(getResources().getColor(R.color.white));
+            bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.selected_button));
         } else {
             bookTestDriveButton.setText("Take Automobile Audit");
+            bookTestDriveButton.setTextColor(getResources().getColor(R.color.appGreen));
+            bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.unselected_button));
         }
 
         tabsView.setOnPositionChangedListener(position -> {
@@ -181,7 +234,21 @@ public class EnergyReport extends AppCompatActivity {
         text = "<b>Disclaimer:</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
 
-        backIcon.setOnClickListener(view -> onBackPressed());
+        if (isFromEditOrAdd) {
+            crossImageView.setVisibility(View.VISIBLE);
+            shareImageView2.setVisibility(View.VISIBLE);
+            shareImageView.setVisibility(View.GONE);
+            backIcon.setOnClickListener(view -> super.onBackPressed());
+            backIcon.setImageDrawable(getResources().getDrawable(R.drawable.left_right));
+        } else {
+            shareImageView2.setVisibility(View.GONE);
+            crossImageView.setVisibility(View.GONE);
+            shareImageView.setVisibility(View.VISIBLE);
+            backIcon.setOnClickListener(view -> onBackPressed());
+            backIcon.setImageDrawable(getResources().getDrawable(R.drawable.cancel));
+        }
+
+        crossImageView.setOnClickListener(view -> onBackPressed());
 
         freeConsultasnButton.setOnClickListener(view -> {
             Intent intent = new Intent(EnergyReport.this, BookFreeHomeConsultation.class);
@@ -235,6 +302,13 @@ public class EnergyReport extends AppCompatActivity {
         setAirCondition();
         setAutomobile();
 
+        String text = getResources().getString(R.string.disclaimer_text);
+        text = "<b>Disclaimer:</b> " + text;
+        disclaimerTextView.setText(Html.fromHtml(text));
+        dataSourcesText.setVisibility(View.VISIBLE);
+        naturalTextView.setVisibility(View.VISIBLE);
+        setTextForToggle();
+
         airCondiText.setText("Total");
 
         int valueCurrentGhgTotal = valueCurrentGhgFurnace + valueCurrentGhgAC + valueCurrentGhgAutoMobile;
@@ -278,6 +352,13 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setAutomobile() {
+        String text = getResources().getString(R.string.disclaimer_text_auto);
+        text = "<b>Data Source:</b> " + text;
+        disclaimerTextView.setText(Html.fromHtml(text));
+        dataSourcesText.setVisibility(View.GONE);
+        naturalTextView.setVisibility(View.GONE);
+        setTextForToggle();
+
         airCondiText.setText("Automobile");
         if (autoMobileAuditModel != null) {
             valueCurrentGhgAutoMobile = (int) (autoMobileAuditModel.current_car_ghg_emission);
@@ -308,6 +389,13 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setAirCondition() {
+        String text = getResources().getString(R.string.disclaimer_text);
+        text = "<b>Disclaimer:</b> " + text;
+        disclaimerTextView.setText(Html.fromHtml(text));
+        dataSourcesText.setVisibility(View.VISIBLE);
+        naturalTextView.setVisibility(View.VISIBLE);
+        setTextForToggle();
+
         airCondiText.setText("Air Conditioning");
         if (airConditionAuditModel != null) {
 
@@ -351,7 +439,14 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setFurance() {
-        airCondiText.setText("Furance");
+        String text = getResources().getString(R.string.disclaimer_text);
+        text = "<b>Disclaimer:</b> " + text;
+        disclaimerTextView.setText(Html.fromHtml(text));
+        dataSourcesText.setVisibility(View.VISIBLE);
+        naturalTextView.setVisibility(View.VISIBLE);
+        setTextForToggle();
+
+        airCondiText.setText("Furnace");
         if (furnaceAuditModel != null) {
             valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
             valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
@@ -398,5 +493,104 @@ public class EnergyReport extends AppCompatActivity {
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(intent);
         finish();
+    }
+
+    private void setTextForToggle() {
+        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+            text1.setText("Current Estimated Annual GHG Footprint");
+            text2.setText("Planned Annual GHG Footprint");
+            text3.setText("Estimated Annual GHG Reduction");
+        } else {
+            if (isGhgButtonSelected) {
+                text1.setText("Current Estimated Annual GHG Footprint");
+                text2.setText("Optimal Annual GHG Footprint");
+                text3.setText("Estimated Annual GHG Reduction");
+            } else {
+                text1.setText("Current Estimated Annual Energy Cost");
+                text2.setText("Optimal Annual Energy Cost");
+                text3.setText("Estimated Annual Energy Cost Reduction");
+            }
+        }
+
+    }
+
+    private class DownloadFileFromURL extends AsyncTask<String, String, String> {
+        private String name;
+        File msg;
+
+        @Override
+        protected void onPreExecute() {
+            super.onPreExecute();
+            progress = ProgressDialog.show(EnergyReport.this);
+        }
+
+        @Override
+        protected String doInBackground(String... f_url) {
+            int count;
+            try {
+                URL url = new URL(f_url[0]);
+                URLConnection connection = url.openConnection();
+                connection.connect();
+
+                name = Environment.getExternalStorageDirectory() + "/Luta/" + Calendar.getInstance().getTimeInMillis() + ".pdf";
+
+                msg = new File(name);
+                if (!msg.exists()) {
+                    msg.getParentFile().mkdirs();
+                }
+
+                InputStream input = new BufferedInputStream(url.openStream(), 8192);
+                OutputStream output = new FileOutputStream(name);
+
+                byte[] data = new byte[1024];
+                while ((count = input.read(data)) != -1) {
+                    output.write(data, 0, count);
+                }
+                // flushing output
+                output.flush();
+                // closing streams
+                output.close();
+                input.close();
+            } catch (Exception e) {
+                Log.d("Error: ", e.getMessage());
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(String file_url) {
+
+            progress.dismiss();
+
+            Uri pdfUri;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+                pdfUri = FileProvider.getUriForFile(EnergyReport.this,
+                        getPackageName() + ".fileprovider", msg);
+            } else {
+                pdfUri = Uri.fromFile(msg);
+            }
+
+            Intent share = new Intent();
+            share.setAction(Intent.ACTION_SEND);
+            share.setType("application/pdf");
+            share.putExtra(Intent.EXTRA_STREAM, pdfUri);
+            startActivityForResult(share, 108);
+        }
+    }
+
+    private void performShare() {
+        if (readWritePremissionCheck(this)) {
+            callReadWritePermission(this);
+            return;
+        }
+
+        String baseUrl = "http://dev.weisetechdev.com/luta/public/api/downloadauditpdf/";
+        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Furnace")) {
+            new DownloadFileFromURL().execute(baseUrl + furnaceAuditModel.id + "/0");
+        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Air Conditioning")) {
+            new DownloadFileFromURL().execute(baseUrl + airConditionAuditModel.id + "/1");
+        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+            new DownloadFileFromURL().execute(baseUrl + autoMobileAuditModel.id + "/2");
+        }
     }
 }

@@ -324,8 +324,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(this, EnergyReport.class);
             intent = getIntent(intent);
             intent.putExtra("showAuto", true);
+            intent.putExtra("isFromEditOrAdd", true);
             startActivity(intent);
-            finish();
         }
     }
 

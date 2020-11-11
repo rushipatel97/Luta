@@ -10,6 +10,7 @@ import android.widget.TextView;
 
 import com.google.android.gms.maps.model.LatLng;
 import com.google.android.libraries.places.api.Places;
+import com.google.android.libraries.places.api.model.AddressComponent;
 import com.google.android.libraries.places.api.model.Place;
 import com.google.android.libraries.places.widget.Autocomplete;
 import com.google.android.libraries.places.widget.model.AutocompleteActivityMode;
@@ -35,6 +36,9 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
     public static final InputFilter filter = (source, start, end, dest, dstart, dend) -> source;
     private int AUTOCOMPLETE_REQUEST_CODE = 1;
     private EditText addressLineOneEditText;
+    private EditText cityEditText;
+    private EditText provinceEditText;
+    private EditText postalCodeEditText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,16 +62,16 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         EditText nameEdtText = findViewById(R.id.nameEdtText);
         addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
         EditText addressLineTwoEditText = findViewById(R.id.addressLineTwoEditText);
-        EditText cityEditText = findViewById(R.id.cityEditText);
-        EditText provinceEditText = findViewById(R.id.provinceEditText);
-        EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        cityEditText = findViewById(R.id.cityEditText);
+        provinceEditText = findViewById(R.id.provinceEditText);
+        postalCodeEditText = findViewById(R.id.postalCodeEditText);
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
         ImageView backIcon = findViewById(R.id.backIcon);
 
         addressLineOneEditText.setOnClickListener(view -> {
             List<Place.Field> fields = Arrays.asList(Place.Field.ID, Place.Field.NAME, Place.Field.ADDRESS,
-                    Place.Field.LAT_LNG);
+                    Place.Field.LAT_LNG, Place.Field.ADDRESS_COMPONENTS);
             Intent intent = new Autocomplete.IntentBuilder(AutocompleteActivityMode.FULLSCREEN, fields)
                     .setCountries(Collections.singletonList("CA"))
                     .build(BookFreeHomeConsultation.this);
@@ -200,7 +204,27 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             if (resultCode == RESULT_OK) {
                 Place place = Autocomplete.getPlaceFromIntent(data);
                 LatLng latLng = place.getLatLng();
-                addressLineOneEditText.setText(place.getAddress());
+                if (place.getAddressComponents() != null) {
+                    List<AddressComponent> addressComponents = place.getAddressComponents().asList();
+                    for (int i = 0; i < addressComponents.size(); i++) {
+                        if (addressComponents.get(i).getTypes().get(0).equalsIgnoreCase("postal_code")) {
+                            postalCodeEditText.setText(addressComponents.get(i).getName());
+                        } else if (addressComponents.get(i).getTypes().get(0).equalsIgnoreCase("locality")) {
+                            cityEditText.setText(addressComponents.get(i).getName());
+                        } else if (addressComponents.get(i).getTypes().get(0).equalsIgnoreCase("administrative_area_level_1")) {
+                            provinceEditText.setText(addressComponents.get(i).getName());
+                        }
+                    }
+
+                    /*String add = place.getAddress();
+                    String[] adds = new String[0];
+                    if (add != null) {
+                        adds = add.split(",");
+                        addressLineOneEditText.setText(adds[0]);
+                    }*/
+
+                    addressLineOneEditText.setText(place.getName());
+                }
             }
         }
     }

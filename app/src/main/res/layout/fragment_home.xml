@@ -184,10 +184,60 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/dailyGHGView"
+                android:id="@+id/dealsPromotions"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_below="@id/automobileView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/im"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
+                    android:padding="17.5dp"
+                    android:rotation="270"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/deals"
+                    app:tint="#767E7C" />
+
+
+                <TextView
+                    android:id="@+id/text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/im"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="View Your"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/text"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/im"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Deals &amp; Promotions"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/dailyGHGView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/dealsPromotions"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginEnd="15dp"

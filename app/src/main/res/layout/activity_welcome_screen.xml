@@ -66,10 +66,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
-            android:text="Your tool for reducing"
+            android:text="Make a difference, every day"
             android:textColor="@color/black"
             android:fontFamily="@font/poppins_medium"
-            android:textSize="15dp" />
+            android:textSize="18dp" />
 
         <TextView
             android:id="@+id/footprintText"
@@ -78,6 +78,7 @@
             android:layout_below="@id/yourToolTextView"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="2dp"
+            android:visibility="gone"
             android:fontFamily="@font/poppins_medium"
             android:text="@string/energy_ghg_footprint"
             android:textColor="@color/darkGreen"
@@ -114,7 +115,7 @@
                     android:layout_marginTop="5dp"
                     android:gravity="center"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Seek Information"
+                    android:text="Assess\nImpact"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
             </RelativeLayout>
@@ -141,7 +142,7 @@
                     android:layout_marginTop="5dp"
                     android:gravity="center"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Take Action"
+                    android:text="Take\nAction"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
             </RelativeLayout>
@@ -168,7 +169,7 @@
                     android:layout_marginTop="5dp"
                     android:gravity="center"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Get Rewards"
+                    android:text="Get\nRewards"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
             </RelativeLayout>
