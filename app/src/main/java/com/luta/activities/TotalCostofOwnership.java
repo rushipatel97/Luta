@@ -11,6 +11,7 @@ import com.luta.models.VincentricGasCostResponseModel;
 
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
+import java.util.Currency;
 
 public class TotalCostofOwnership extends AppCompatActivity {
 
@@ -20,6 +21,8 @@ public class TotalCostofOwnership extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_total_costof_ownership);
+
+        form.setCurrency(Currency.getInstance("USD"));
 
         ImageView backIcon = findViewById(R.id.backIcon);
         TextView feesTaxesAmount = findViewById(R.id.feesTaxesAmount);

@@ -27,7 +27,9 @@ import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
 import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Currency;
 
 import static com.luta.utils.Commons.getGasCosting;
 import static com.luta.utils.Commons.showSnackbar;
@@ -309,9 +311,11 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 cost1 = cost1/7;
                 cost2 = cost2/7;
             }
+            NumberFormat form = NumberFormat.getCurrencyInstance();
+            form.setCurrency(Currency.getInstance("USD"));
 
-            totalCostTextData1.setText("$ " + Math.round(cost1));
-            totalCostTextData2.setText("$ " + Math.round(cost2) + "");
+            totalCostTextData1.setText(form.format(cost1));
+            totalCostTextData2.setText(form.format(cost2));
             double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
             d = d * 1000;
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");

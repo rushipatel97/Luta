@@ -808,27 +808,33 @@
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
 
-                        <TextView
-                            android:id="@+id/totalCostTextData1"
-                            android:layout_width="wrap_content"
+                        <LinearLayout
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
                             android:layout_height="50dp"
-                            android:layout_below="@id/annualGHGEmissionTextAmount1"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:textColor="@color/black"
-                            android:textSize="10.5dp" />
+                            android:layout_below="@id/annualGHGEmissionTextAmount1">
 
-                        <ImageView
-                            android:layout_below="@id/annualGHGEmissionTextAmount1"
-                            android:src="@drawable/information"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
-                            app:tint="@color/appGreen"
-                            android:padding="19dp"
-                            android:layout_marginStart="-12dp"
-                            android:layout_toEndOf="@+id/totalCostTextData1"
-                            android:contentDescription="@string/app_name" />
+                            <TextView
+                                android:id="@+id/totalCostTextData1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="50dp"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="center"
+                                android:textColor="@color/black"
+                                android:textSize="10.5dp" />
+
+                            <ImageView
+                                android:src="@drawable/information"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                app:tint="@color/appGreen"
+                                android:padding="5dp"
+                                android:layout_gravity="center_vertical"
+                                android:contentDescription="@string/app_name" />
+                        </LinearLayout>
+
                         <View
                             android:id="@+id/line222"
                             android:layout_width="0.9dp"
@@ -856,27 +862,31 @@
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
+                        <LinearLayout
+                            android:baselineAligned="false"
+                            android:orientation="horizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="50dp"
+                            android:gravity="center"
+                            android:layout_below="@id/annualGHGEmissionTextDta">
                         <TextView
                             android:id="@+id/totalCostTextData2"
                             android:layout_width="wrap_content"
                             android:layout_height="50dp"
-                            android:layout_below="@id/annualGHGEmissionTextDta"
-                            android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:textColor="@color/black"
                             android:textSize="10.5dp" />
 
                         <ImageView
-                            android:layout_below="@id/annualGHGEmissionTextDta"
                             android:src="@drawable/information"
-                            android:layout_width="50dp"
-                            android:layout_height="50dp"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
                             app:tint="@color/appGreen"
-                            android:padding="19dp"
-                            android:layout_marginStart="-12dp"
-                            android:layout_toEndOf="@+id/totalCostTextData2"
+                            android:padding="5dp"
+                            android:layout_gravity="center_vertical"
                             android:contentDescription="@string/app_name" />
+                        </LinearLayout>
                     </RelativeLayout>
                 </LinearLayout>
 
