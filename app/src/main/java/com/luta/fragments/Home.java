@@ -22,6 +22,8 @@ import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 
+import static com.luta.utils.Commons.showSnackbar;
+
 public class Home extends Fragment {
 
     private View view;

@@ -72,6 +72,7 @@ dependencies {
     implementation 'com.google.firebase:firebase-messaging:21.0.0'
     implementation 'com.google.firebase:firebase-crashlytics:17.2.2'
     implementation platform('com.google.firebase:firebase-bom:26.0.0')
+    implementation 'com.sun.easysnackbar:easysnackbar:1.0.1'
 }
 
 apply plugin: 'com.google.gms.google-services'
