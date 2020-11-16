@@ -22,8 +22,6 @@ public class TotalCostofOwnership extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_total_costof_ownership);
 
-        form.setCurrency(Currency.getInstance("USD"));
-
         ImageView backIcon = findViewById(R.id.backIcon);
         TextView feesTaxesAmount = findViewById(R.id.feesTaxesAmount);
         TextView financeAmount = findViewById(R.id.financeAmount);

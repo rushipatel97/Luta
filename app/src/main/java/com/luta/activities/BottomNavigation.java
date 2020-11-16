@@ -17,14 +17,12 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.viewpager.widget.ViewPager;
 
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterDailyGHGChallenge;
-import com.luta.adapters.AdapterNotifications;
 import com.luta.baseclass.BaseActivity;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
@@ -37,7 +35,6 @@ import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DealsModel;
 import com.luta.models.FurnaceAuditModel;
-import com.luta.models.NewsLetterModel;
 import com.luta.models.NotificationsModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.UserModel;
@@ -81,6 +78,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private More more;
     private Challenge challenge;
     private int apiCounter;
+    private int unread = 0;
     private int totalApiCount = 9;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
@@ -130,6 +128,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         notificationImageView.setOnClickListener(view -> {
+            unread = 0;
             notificationTextView.setVisibility(View.GONE);
             Intent intent = new Intent(this, NotificationScreen.class);
             startActivity(intent);
@@ -204,6 +203,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         if (notificationImageView.getVisibility() != View.GONE) {
             notificationImageView.setVisibility(View.GONE);
         }
+        if (notificationTextView.getVisibility() != View.GONE) {
+            notificationTextView.setVisibility(View.GONE);
+        }
         if (editCarIcon.getVisibility() != View.GONE) {
             editCarIcon.setVisibility(View.GONE);
         }
@@ -212,6 +214,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             titleText.setText("Home");
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
+            }
+
+            if (unread > 0) {
+                notificationTextView.setText(String.valueOf(unread));
+                notificationTextView.setVisibility(View.VISIBLE);
+            } else {
+                notificationTextView.setVisibility(View.GONE);
             }
         } else if (pageNum == 2) {
             titleText.setText("Daily GHG Challenge");
@@ -371,24 +380,26 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
             String message = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
             showSnackbar(this, message, true);
-        }else if (apiTag.equalsIgnoreCase(Commons.listAlerts)) {
+        } else if (apiTag.equalsIgnoreCase(Commons.listAlerts)) {
             ArrayList<NotificationsModel> notificationsModels = NotificationsModel.getNotifications(jsonElement);
             counter();
-            if (notificationsModels.size() > 0){
-                int unread = 0;
+            if (notificationsModels.size() > 0) {
+                unread = 0;
 
-                for (int i = 0; i < notificationsModels.size(); i++){
-                    if (notificationsModels.get(i).message_status.equalsIgnoreCase("0")){
+                for (int i = 0; i < notificationsModels.size(); i++) {
+                    if (notificationsModels.get(i).message_status.equalsIgnoreCase("0")) {
                         unread = unread + 1;
                     }
                 }
 
-                if (unread > 0){
+                if (unread > 0) {
                     notificationTextView.setText(String.valueOf(unread));
                     notificationTextView.setVisibility(View.VISIBLE);
-                }else{
+                } else {
                     notificationTextView.setVisibility(View.GONE);
                 }
+            }else{
+                unread = 0;
             }
         }
     }
@@ -741,7 +752,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getAirConditionAudit(this, Commons.airGetRewardsApi);
     }
 
-    public void changePassword(String current, String newConfirm){
+    public void changePassword(String current, String newConfirm) {
         changePassword(this, current, newConfirm, changePassword);
     }
 }

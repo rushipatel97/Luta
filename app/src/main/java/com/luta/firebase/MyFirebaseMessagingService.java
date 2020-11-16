@@ -29,7 +29,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
         if (remoteMessage.getData().size() > 0) {
-            sendNotification("Luta", "");
+            sendNotification("Luta", remoteMessage.getNotification().getTitle());
         }
     }
 
@@ -74,6 +74,6 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     private int getNotificationIcon(NotificationCompat.Builder notificationBuilder) {
         notificationBuilder.setColor(Color.parseColor("#54D180"));
-        return R.drawable.app_logo;
+        return R.drawable.applogofirebase;
     }
 }

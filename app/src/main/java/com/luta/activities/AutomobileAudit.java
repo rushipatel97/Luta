@@ -29,7 +29,6 @@ import com.luta.utils.NDSpinner;
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
-import java.util.Currency;
 
 import static com.luta.utils.Commons.getGasCosting;
 import static com.luta.utils.Commons.showSnackbar;
@@ -196,19 +195,22 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
-                autoMobileAuditModel.selected_car_ghg_emission = getss();
+                //autoMobileAuditModel.selected_car_ghg_emission = getss();
+                autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(1).EmissionsCO2TTW + vincentricGasEvCostModel.get(1).EmissionsCO2WTT;
+                ;
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
                 double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
-                d = d * 1000;
+                //d = d * 1000;
                 autoMobileAuditModel.selected_car_ghg_emission = d;
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
 
             double dd = co2ttw + co2wtt;
-                dd = dd * 1000;
+            //dd = dd * 1000;
 
+            autoMobileAuditModel.selected_car_ghg_emission = autoMobileAuditModel.selected_car_ghg_emission / ((Double.parseDouble(annualMilleage) / 10000));
             autoMobileAuditModel.current_car_ghg_emission = dd;
             try {
                 autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((dd))) * (Double.parseDouble(annualMilleage) / 10000);
@@ -301,18 +303,17 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
             }
 
-            if (period.equalsIgnoreCase("36")){
-                cost1 = cost1/3;
-                cost2 = cost2/3;
-            }else if (period.equalsIgnoreCase("60")){
-                cost1 = cost1/5;
-                cost2 = cost2/5;
-            }else{
-                cost1 = cost1/7;
-                cost2 = cost2/7;
+            if (period.equalsIgnoreCase("36")) {
+                cost1 = cost1 / 3;
+                cost2 = cost2 / 3;
+            } else if (period.equalsIgnoreCase("60")) {
+                cost1 = cost1 / 5;
+                cost2 = cost2 / 5;
+            } else {
+                cost1 = cost1 / 7;
+                cost2 = cost2 / 7;
             }
             NumberFormat form = NumberFormat.getCurrencyInstance();
-            form.setCurrency(Currency.getInstance("USD"));
 
             totalCostTextData1.setText(form.format(cost1));
             totalCostTextData2.setText(form.format(cost2));

@@ -57,6 +57,7 @@ import static com.luta.utils.Commons.airGetApi;
 import static com.luta.utils.Commons.automobileGetApi;
 import static com.luta.utils.Commons.furanceGetApi;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.listAlerts;
 import static com.luta.utils.Commons.newsLetterApi;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -688,6 +689,7 @@ public class BaseActivity extends AppCompatActivity {
         }
 
         if (!tag.equalsIgnoreCase(newsLetterApi) && !tag.equalsIgnoreCase(airGetApi) &&
+                !tag.equalsIgnoreCase(listAlerts) &&
                 !tag.equalsIgnoreCase(furanceGetApi) &&
                 !tag.equalsIgnoreCase(automobileGetApi) &&
                 !tag.equalsIgnoreCase(UsergetApi) &&
@@ -701,7 +703,8 @@ public class BaseActivity extends AppCompatActivity {
             @Override
             public void onResponse(@NonNull Call<JsonElement> call, @NonNull Response<JsonElement> jsonElement) {
                 if (!((AppCompatActivity) context).isDestroyed()) {
-                    if (!tag.equalsIgnoreCase(newsLetterApi) &&
+                    if (!tag.equalsIgnoreCase(listAlerts) &&
+                            !tag.equalsIgnoreCase(newsLetterApi) &&
                             !tag.equalsIgnoreCase(airGetApi) &&
                             !tag.equalsIgnoreCase(furanceGetApi) &&
                             !tag.equalsIgnoreCase(automobileGetApi) &&

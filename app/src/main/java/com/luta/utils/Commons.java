@@ -272,6 +272,7 @@ public class Commons {
             textView.setWidth(RelativeLayout.LayoutParams.WRAP_CONTENT);
             textView.setGravity(Gravity.CENTER);
             textView.setTextColor(Color.WHITE);
+            textView.setTextSize(12.5f);
 
             snackbar.show();
         }

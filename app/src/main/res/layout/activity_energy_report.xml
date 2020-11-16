@@ -519,7 +519,7 @@
                     android:background="@drawable/unselected_button"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Take Furance Audit"
+                    android:text="Take Furnace Audit"
                     android:textAllCaps="false"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
