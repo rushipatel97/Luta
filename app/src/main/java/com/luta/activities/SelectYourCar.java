@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import static com.luta.utils.Commons.carMake;
 import static com.luta.utils.Commons.carModel;
 import static com.luta.utils.Commons.carYear;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
@@ -94,6 +95,19 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
 
+            if (carYearText.getText().toString().trim().equalsIgnoreCase("")){
+                showSnackbar(this, "Please select year", false);
+                return;
+            }
+            if (carMakeText.getText().toString().trim().equalsIgnoreCase("")){
+                showSnackbar(this, "Please select make", false);
+                return;
+            }
+
+            if (carModelText.getText().toString().trim().equalsIgnoreCase("")){
+                showSnackbar(this, "Please select model", false);
+                return;
+            }
             if (isGas || isEVPhev) {
                 Intent intent = new Intent();
                 intent.putExtra("vincentricCarModel", vincentricCarModel);

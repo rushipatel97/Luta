@@ -195,9 +195,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
-                //autoMobileAuditModel.selected_car_ghg_emission = getss();
-                autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(1).EmissionsCO2TTW + vincentricGasEvCostModel.get(1).EmissionsCO2WTT;
-                ;
+                autoMobileAuditModel.selected_car_ghg_emission = getss()/1000;
+                //autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(1).EmissionsCO2TTW + vincentricGasEvCostModel.get(1).EmissionsCO2WTT;
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
                 double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;

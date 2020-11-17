@@ -224,9 +224,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             }
         } else if (pageNum == 2) {
             titleText.setText("Daily GHG Challenge");
-            if (graphIcon.getVisibility() != View.VISIBLE) {
+            /*if (graphIcon.getVisibility() != View.VISIBLE) {
                 graphIcon.setVisibility(View.VISIBLE);
-            }
+            }*/
             if (addDataIcon.getVisibility() != View.VISIBLE) {
                 addDataIcon.setVisibility(View.VISIBLE);
             }
@@ -625,7 +625,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         }
     }
 
-    private void counter() {
+    public void counter() {
         apiCounter = apiCounter + 1;
         if (apiCounter == totalApiCount) {
 

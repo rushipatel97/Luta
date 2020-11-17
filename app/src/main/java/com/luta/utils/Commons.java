@@ -263,6 +263,7 @@ public class Commons {
         if (context != null && !((Activity) context).isDestroyed()) {
             TSnackbar snackbar = TSnackbar.make(((Activity) context).findViewById(android.R.id.content), message, TSnackbar.LENGTH_LONG);
             View snackbarView = snackbar.getView();
+            snackbarView.setPadding(0,0,0,0);
             if (isSuccess) {
                 snackbarView.setBackgroundColor(context.getResources().getColor(R.color.successToastColorGreen));
             } else {
@@ -272,7 +273,8 @@ public class Commons {
             textView.setWidth(RelativeLayout.LayoutParams.WRAP_CONTENT);
             textView.setGravity(Gravity.CENTER);
             textView.setTextColor(Color.WHITE);
-            textView.setTextSize(12.5f);
+            textView.setTextSize(13f);
+            textView.setMaxLines(3);
 
             snackbar.show();
         }

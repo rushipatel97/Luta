@@ -721,6 +721,9 @@ public class BaseActivity extends AppCompatActivity {
                             responseInterface.success(jsonElement.body(), tag);
                         }
                     } else {
+                        if (context != null && !((Activity) context).isDestroyed() && context instanceof BottomNavigation) {
+                            ((BottomNavigation) context).counter();
+                        }
                         try {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
