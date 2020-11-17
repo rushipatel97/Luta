@@ -18,6 +18,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.TimeZone;
 
 public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotifications.MyViewHolder> {
 
@@ -55,7 +56,9 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
         NotificationsModel model = models.get(position);
 
         try {
+            inputFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
             Date date = inputFormat.parse(model.created);
+
             if (date != null) {
                 CharSequence niceDateStr = DateUtils.getRelativeTimeSpanString(date.getTime(), Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
                 holder.timeStamp.setText(niceDateStr.toString());

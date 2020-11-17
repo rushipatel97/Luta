@@ -18,6 +18,7 @@ public class NotificationsModel {
     public String notification_type;
     public String message_status;
     public String created;
+    public String updated;
 
     public static ArrayList<NotificationsModel> getNotifications(JsonElement jsonElement) {
         ArrayList<NotificationsModel> dealsModels = new ArrayList<>();
@@ -41,5 +42,6 @@ public class NotificationsModel {
         notification_type = Commons.getJsonString(jsonObject, "notification_type");
         message_status = Commons.getJsonString(jsonObject, "message_status");
         created = Commons.getJsonString(jsonObject, "created");
+        updated = Commons.getJsonString(jsonObject, "updated");
     }
 }
