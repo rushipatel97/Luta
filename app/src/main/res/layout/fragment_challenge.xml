@@ -22,13 +22,13 @@
         android:layout_height="220dp"
         android:layout_below="@+id/textView"
         android:orientation="vertical">
-        <!-- We add the chart programmatically here. See BarChartFrag.java -->
     </FrameLayout>
 
     <RelativeLayout
         android:id="@+id/dateLayut"
         android:layout_width="match_parent"
         android:layout_height="50dp"
+        android:layout_marginTop="10dp"
         android:layout_below="@+id/parentLayout"
         android:background="#EDEFEE"
         android:gravity="center">

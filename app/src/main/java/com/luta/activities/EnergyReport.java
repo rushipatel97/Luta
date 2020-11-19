@@ -363,6 +363,7 @@ public class EnergyReport extends AppCompatActivity {
         if (autoMobileAuditModel != null) {
             valueCurrentGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.current_car_ghg_emission* 1000));
             valueOptimalGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.selected_car_ghg_emission * 1000));
+
             if (valueOptimalGhgAutoMobile > valueCurrentGhgAutoMobile && (valueOptimalGhgAutoMobile - valueCurrentGhgAutoMobile < 10)) {
                 valueCurrentGhgAutoMobile = valueOptimalGhgAutoMobile;
             }

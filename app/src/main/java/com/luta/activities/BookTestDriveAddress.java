@@ -22,6 +22,7 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
 
     private String carMake;
     private String carModel;
+    String postalCodeString;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,8 +32,16 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
         AutoMobileAuditModel automobileAudit = getIntent().getParcelableExtra("automobileAudit");
 
         if (automobileAudit != null) {
-            carMake = automobileAudit.vincentricCarModel.car_make;
-            carModel = automobileAudit.vincentricCarModel.car_model;
+
+            if (automobileAudit.vincentric_ev_phev_car != null && automobileAudit.selected_car_id !=
+                    automobileAudit.vincentric_ev_phev_car.id) {
+                carMake = automobileAudit.vincentric_ev_phev_car.car_make;
+                carModel = automobileAudit.vincentric_ev_phev_car.car_model;
+            }else if (automobileAudit.vincentric_gasoline_car != null && automobileAudit.selected_car_id !=
+                    automobileAudit.vincentric_gasoline_car.id){
+                carMake = automobileAudit.vincentric_gasoline_car.car_make;
+                carModel = automobileAudit.vincentric_gasoline_car.car_model;
+            }
         }
 
         setId();
@@ -46,7 +55,7 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
         backIcon.setOnClickListener(view -> finish());
 
         nextButton.setOnClickListener(view -> {
-            String postalCodeString = postalEditText.getText().toString().trim();
+            postalCodeString = postalEditText.getText().toString().trim();
 
             if (postalCodeString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(BookTestDriveAddress.this, "Please Enter Postal Code", false);
@@ -64,9 +73,10 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
 
             if (postalModels.size() > 0) {
                 Intent intent = new Intent(BookTestDriveAddress.this, BookTestDrive.class);
-                intent.putExtra("postalCodeString", postalModels.get(0).postal_code);
+                intent.putExtra("postalCodeString", postalCodeString);
                 intent.putExtra("carMake", carMake);
                 intent.putExtra("carModel", carModel);
+                intent.putExtra("state", postalModels.get(0).state_name);
                 startActivity(intent);
             } else {
                 Commons.showSnackbar(this, "No dealers found near by", false);

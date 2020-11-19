@@ -119,6 +119,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 intent.putExtra("vc_trimid", vc_trimid);
                 intent.putExtra("co2wtt", co2wtt);
                 intent.putExtra("co2ttw", co2ttw);
+                intent.putExtra("vincentricCarModel", vincentricCarModel);
                 intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
                 intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
                 startActivity(intent);
@@ -180,6 +181,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 vc_trimid = autoMobileAuditModel.user_car_vincentric_trimid;
                 co2ttw = autoMobileAuditModel.vincentricCarModel.co2ttw;
                 co2wtt = autoMobileAuditModel.vincentricCarModel.co2wtt;
+                vincentricCarModel = autoMobileAuditModel.vincentricCarModel;
 
                 carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model
                 + " " + autoMobileAuditModel.vincentricCarModel.body_style_name + " "+

@@ -61,6 +61,7 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
         emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));
         carMakeEditText.setText(getIntent().getStringExtra("carMake"));
         carModelEditText.setText(getIntent().getStringExtra("carModel"));
+        provinceEditText.setText(getIntent().getStringExtra("state"));
 
         // PhoneNumberUtils.formatNumber(phNumEditText.getText().toString(), "1");
         phNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));

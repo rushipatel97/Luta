@@ -1,5 +1,6 @@
 package com.luta.fragments;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.text.Html;
 import android.text.format.DateFormat;
@@ -20,7 +21,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.components.XAxis;
-import com.github.mikephil.charting.components.YAxis;
+import com.github.mikephil.charting.data.BarData;
+import com.github.mikephil.charting.data.BarDataSet;
+import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.luta.R;
@@ -99,7 +103,8 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         if (chart != null) {
             chart.fitScreen();
             chart.getBarData().clearValues();
-            chart.getXAxis().setValueFormatter(null);;
+            chart.getXAxis().setValueFormatter(null);
+            chart.getAxisLeft().setValueFormatter(null);
             chart.notifyDataSetChanged();
             chart.invalidate();
         }
@@ -114,15 +119,6 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
 
         chart.setDrawGridBackground(false);
         chart.setDrawBarShadow(false);
-
-        ArrayList<String> xAxisLables = new ArrayList();
-        xAxisLables.add("1");
-        xAxisLables.add("2");
-        xAxisLables.add("3");
-        xAxisLables.add("4");
-        xAxisLables.add("5");
-        xAxisLables.add("6");
-        xAxisLables.add("7");
 
         ArrayList<String> doubles = new ArrayList<>();
 
@@ -152,27 +148,49 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         String s = "Your Average GHG for last 7 days is: <b>" + Math.round(totaGhg / totalKm) + " gm/km</b>";
         textView.setText(Html.fromHtml(s));
 
-        for (int i = 0; i < doubles.size(); i++){
-            if (doubles.get(i) != null && doubles.get(i).equalsIgnoreCase("NaN")){
+        for (int i = 0; i < doubles.size(); i++) {
+            if (doubles.get(i) != null && doubles.get(i).equalsIgnoreCase("NaN")) {
                 doubles.set(i, "0");
             }
         }
 
-        chart.setData(generateBarData(7, xAxisLables, doubles, daysList));
-
-        YAxis leftAxis = chart.getAxisLeft();
-        leftAxis.setAxisMinimum(0f); // this replaces setStartAtZero(true)
-
-        chart.getAxisRight().setEnabled(false);
-        chart.getXAxis().setAxisLineWidth(100f);
-
         XAxis xAxis = chart.getXAxis();
-
-        xAxis.setEnabled(false);
+        BarDataSet barDataSet = new BarDataSet(getData(doubles), "");
+        barDataSet.setColors(COLORFUL_COLORS);
+        BarData barData = new BarData(barDataSet);
+        barData.setBarWidth(0.2f);
+        xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+        String[] months = new String[7];
+        for (int i = 0; i < daysList.size(); i++) {
+            months[i] = daysList.get(i);
+        }
+        chart.getAxisRight().setEnabled(false);
+        IndexAxisValueFormatter formatter1 = new IndexAxisValueFormatter(months);
+        xAxis.setGranularity(1f);
+        xAxis.setValueFormatter(formatter1);
+        xAxis.setDrawGridLines(false);
+        chart.getAxisLeft().setAxisMinimum(0f);
+        chart.setData(barData);
+        chart.setFitBars(true);
+        chart.getLegend().setEnabled(false);
+        chart.invalidate();
 
         // programmatically add the chart
         FrameLayout parent = v.findViewById(R.id.parentLayout);
+        parent.removeAllViews();
         parent.addView(chart);
+    }
+
+    private ArrayList<BarEntry> getData(ArrayList<String> strings) {
+        ArrayList<BarEntry> entries = new ArrayList<>();
+        entries.add(new BarEntry(0f, Float.parseFloat(strings.get(0))));
+        entries.add(new BarEntry(1f, Float.parseFloat(strings.get(1))));
+        entries.add(new BarEntry(2f, Float.parseFloat(strings.get(2))));
+        entries.add(new BarEntry(3f, Float.parseFloat(strings.get(3))));
+        entries.add(new BarEntry(4f, Float.parseFloat(strings.get(4))));
+        entries.add(new BarEntry(5f, Float.parseFloat(strings.get(5))));
+        entries.add(new BarEntry(6f, Float.parseFloat(strings.get(6))));
+        return entries;
     }
 
     @Override
@@ -285,4 +303,14 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         c.add(Calendar.DAY_OF_YEAR, i);
         return c.getTime();
     }
+
+    public static final int[] COLORFUL_COLORS = {
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141),
+            Color.rgb(84, 209, 141)
+    };
 }

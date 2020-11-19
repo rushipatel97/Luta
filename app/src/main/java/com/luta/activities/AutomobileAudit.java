@@ -63,7 +63,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     private int vc_trimid;
     private double co2ttw;
     private double co2wtt;
-    private int selectedCar = 0;
+    private int selectedCar = 1;
     private double cost1 = 0;
     private double cost2 = 0;
     private boolean isFromEdit;
@@ -192,7 +192,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             AutoMobileAuditModel autoMobileAuditModel = new AutoMobileAuditModel();
 
             autoMobileAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).id;
+            autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).vc_trimid;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
                 autoMobileAuditModel.selected_car_ghg_emission = getss()/1000;
@@ -209,18 +209,19 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             double dd = co2ttw + co2wtt;
             //dd = dd * 1000;
 
-            autoMobileAuditModel.selected_car_ghg_emission = autoMobileAuditModel.selected_car_ghg_emission / ((Double.parseDouble(annualMilleage) / 10000));
-            autoMobileAuditModel.current_car_ghg_emission = dd;
+            autoMobileAuditModel.current_car_ghg_emission = dd * (Double.parseDouble(annualMilleage)/10000);
             try {
                 autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((dd))) * (Double.parseDouble(annualMilleage) / 10000);
             } catch (Exception e) {
                 e.printStackTrace();
             }
             autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
+            autoMobileAuditModel.user_car_vincentric_trimid = vincentricCarModels.get(selectedCar).vc_trimid;
             autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
             autoMobileAuditModel.province = provinceTextData.getText().toString().trim();
             autoMobileAuditModel.yearofownership = period;
             autoMobileAuditModel.status = "1";
+            autoMobileAuditModel.vincentricCarModel = getIntent().getParcelableExtra("vincentricCarModel");
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {

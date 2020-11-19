@@ -15,6 +15,7 @@ import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.interfaces.datasets.IBarDataSet;
+import com.luta.R;
 
 import java.util.ArrayList;
 
@@ -41,9 +42,22 @@ public abstract class SimpleFragment extends Fragment {
     }
 
     protected BarData generateBarData(int count, ArrayList<String> xAxisLables,
-                                      ArrayList<String> arrayList,
-                                      ArrayList<String> daysList) {
+                                      ArrayList<String> arrayList, ArrayList<String> daysList) {
 
+       /* ArrayList<IBarDataSet> sets = new ArrayList<>();
+        ArrayList<BarEntry> entries = new ArrayList<>();
+        for (int j = 0; j < count; j++) {
+            entries.add(new BarEntry(j, Float.valueOf(arrayList.get(j)), daysList.get(j)));
+        }
+
+        BarDataSet ds = new BarDataSet(entries, "description");
+        ds.setColor(context.getResources().getColor(R.color.appGreen));
+        sets.add(ds);
+
+        BarData d = new BarData(sets);
+        d.setValueTypeface(tf);
+        d.setBarWidth(0.2f);
+        return d;*/
         ArrayList<IBarDataSet> sets = new ArrayList<>();
 
         int which = 0;
