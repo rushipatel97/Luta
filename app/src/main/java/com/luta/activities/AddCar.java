@@ -141,23 +141,50 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                     intent.putExtra("oldCar", true);
                     startActivity(intent);
                 } else {
-                    CarModel carModel = new CarModel();
-                    carModel.car_make = carMakeText.getText().toString().trim();
-                    carModel.car_model = carModelText.getText().toString().trim();
-                    carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
-                    carModel.vehicle_class = this.carModel.vehicle_class;
-                    carModel.motor_size = this.carModel.motor_size;
-                    carModel.co2_emission = this.carModel.co2_emission;
 
-                    UserCarModel userCarModel = new UserCarModel();
-                    userCarModel.carInfo = carModel;
-                    userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                    userCarModel.car_type = String.valueOf(vehicleType);
-                    userCarModel.fk_car_id = this.carModel.id;
+
+
+                    boolean isOld = false;
                     if (updateCar) {
-                        updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
+                        if (carYearText.getText().toString().trim().equalsIgnoreCase(String.valueOf(userCarModel.carInfo.car_year))) {
+                            if (carMakeText.getText().toString().trim().equalsIgnoreCase(userCarModel.carInfo.car_make)) {
+                                if (carModelText.getText().toString().trim().equalsIgnoreCase(userCarModel.carInfo.car_model)) {
+                                    isOld = true;
+                                }
+                            }
+                        }
+                    }
+
+                    if (isOld) {
+                        UserCarModel userCarModel = new UserCarModel();
+                        userCarModel.carInfo = this.userCarModel.carInfo;
+                        userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                        userCarModel.car_type = this.userCarModel.car_type;
+                        userCarModel.fk_car_id = this.userCarModel.carInfo.id;
+                        if (updateCar) {
+                            updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
+                        } else {
+                            addUserCar(this, userCarModel, addCar);
+                        }
                     } else {
-                        addUserCar(this, userCarModel, addCar);
+                        CarModel carModel = new CarModel();
+                        carModel.car_make = carMakeText.getText().toString().trim();
+                        carModel.car_model = carModelText.getText().toString().trim();
+                        carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
+                        carModel.vehicle_class = this.carModel.vehicle_class;
+                        carModel.motor_size = this.carModel.motor_size;
+                        carModel.co2_emission = this.carModel.co2_emission;
+
+                        UserCarModel userCarModel = new UserCarModel();
+                        userCarModel.carInfo = carModel;
+                        userCarModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                        userCarModel.car_type = String.valueOf(vehicleType);
+                        userCarModel.fk_car_id = this.carModel.id;
+                        if (updateCar) {
+                            updateUserCar(this, this.userCarModel.id, userCarModel, Commons.updateCar);
+                        } else {
+                            addUserCar(this, userCarModel, addCar);
+                        }
                     }
                 }
             }
@@ -392,7 +419,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 }
             });
 
-            if (isFromKey){
+            if (isFromKey) {
                 isFromKey = false;
                 carMakeSpinner.performClick();
             }
@@ -421,7 +448,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 }
             });
 
-            if (isFromKey){
+            if (isFromKey) {
                 isFromKey = false;
                 carModelSpinner.performClick();
             }

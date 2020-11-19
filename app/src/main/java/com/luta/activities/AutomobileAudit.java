@@ -196,18 +196,15 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
                 autoMobileAuditModel.selected_car_ghg_emission = getss()/1000;
-                //autoMobileAuditModel.selected_car_ghg_emission = vincentricGasEvCostModel.get(1).EmissionsCO2TTW + vincentricGasEvCostModel.get(1).EmissionsCO2WTT;
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
                 double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
-                //d = d * 1000;
                 autoMobileAuditModel.selected_car_ghg_emission = d;
             }
             autoMobileAuditModel.user_car_vincentric_trimid = vc_trimid;
             autoMobileAuditModel.gasoline_car_vincentric_trimid = vincentricCarModels.get(0).vc_trimid;
 
             double dd = co2ttw + co2wtt;
-            //dd = dd * 1000;
 
             autoMobileAuditModel.current_car_ghg_emission = dd * (Double.parseDouble(annualMilleage)/10000);
             try {
@@ -216,7 +213,6 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 e.printStackTrace();
             }
             autoMobileAuditModel.ev_car_vincentric_trimid = vincentricCarModels.get(1).vc_trimid;
-            autoMobileAuditModel.user_car_vincentric_trimid = vincentricCarModels.get(selectedCar).vc_trimid;
             autoMobileAuditModel.kilometer_travel_per_year = annualMilleage;
             autoMobileAuditModel.province = provinceTextData.getText().toString().trim();
             autoMobileAuditModel.yearofownership = period;
