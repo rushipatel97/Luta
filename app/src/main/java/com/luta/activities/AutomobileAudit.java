@@ -320,7 +320,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
             d = d * 1000;
             annualGHGEmissionTextDt1.setText(Math.round(d) + "Kg");
-            annualGHGEmissionTextDta2.setText(getss() + "Kg");
+            annualGHGEmissionTextDta2.setText(Math.round(getss()) + "Kg");
         } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi) ||
                 apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
             showSnackbar(this, "Audit Submitted", true);

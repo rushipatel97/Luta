@@ -51,6 +51,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
     private VincentricCarModel vincentricCarModel;
     private double co2wtt = 0;
     private double co2ttw = 0;
+    private boolean isFromKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -126,11 +127,45 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
             }
         });
 
-        carYearText.setOnClickListener(view -> carYearSpinner.performClick());
+        carYearText.setOnClickListener(view -> {
+            carYearSpinner.performClick();
+        });
 
-        carMakeText.setOnClickListener(view -> carMakeSpinner.performClick());
+        carMakeText.setOnClickListener(view -> {
 
-        carModelText.setOnClickListener(view -> carModelSpinner.performClick());
+            if (make == null || make.size()==0) {
+                isFromKey = true;
+                if (isGas) {
+                    getVincentricNewCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                } else if (isEVPhev) {
+                    getVincentricEvPhevCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                } else {
+                    getVincentricUsedCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                }
+                return;
+            }
+
+            carMakeSpinner.performClick();
+        });
+
+        carModelText.setOnClickListener(view -> {
+            if (models == null || models.size()==0) {
+                isFromKey = true;
+
+                if (isGas) {
+                    getVincentricNewCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), carModel);
+                } else if (isEVPhev) {
+                    getVincentricEvPhevCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), carModel);
+                } else {
+                    getVincentricUsedCarModel(SelectYourCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), carModel);
+                }
+                return;
+            }
+            carModelSpinner.performClick();
+        });
     }
 
     @Override
@@ -247,6 +282,12 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
                 }
             });
+
+            if (isFromKey){
+                isFromKey = false;
+                carMakeSpinner.performClick();
+            }
+
         } else if (which == 3) {
             isFirst = true;
             carModelText.setText("");
@@ -272,6 +313,11 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
                 }
             });
+
+            if (isFromKey){
+                isFromKey = false;
+                carModelSpinner.performClick();
+            }
         }
     }
 

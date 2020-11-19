@@ -53,6 +53,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private boolean isAdapterSet;
     private CarModel carModel;
     private ArrayList<CarModel> carModels = new ArrayList<>();
+    private boolean isFromKey;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -164,6 +165,13 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         carYearText.setOnClickListener(view -> {
             if (years == null || years.size() == 0) {
+                if (vehicleType == 0) {
+                    getElectricalCarYear(this, eGetYearApi);
+                } else if (vehicleType == 1) {
+                    getHybridCarYear(this, pGetYearApi);
+                } else {
+                    getGasolineCarYear(this, gasolineGetYearApi);
+                }
                 return;
             }
             carYearSpinner.performClick();
@@ -171,6 +179,14 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         carMakeText.setOnClickListener(view -> {
             if (makes == null || makes.size() == 0) {
+                isFromKey = true;
+                if (vehicleType == 2) {
+                    getGasolineCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), gasolineGetMakeApi);
+                } else if (vehicleType == 1) {
+                    getHybridCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), pGetMakeApi);
+                } else {
+                    getElectricalCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), eGetMakeApi);
+                }
                 return;
             }
             carMakeSpinner.performClick();
@@ -178,6 +194,17 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         carModelText.setOnClickListener(view -> {
             if (models == null || models.size() == 0) {
+                isFromKey = true;
+                if (vehicleType == 2) {
+                    getGasolineCarModel(AddCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), gasolineGetModelApi);
+                } else if (vehicleType == 1) {
+                    getHybridCarModel(AddCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), pGetModelApi);
+                } else {
+                    getElectricalCarModel(AddCar.this, carYearText.getText().toString().trim(),
+                            carMakeText.getText().toString().trim(), eGetModelApi);
+                }
                 return;
             }
             carModelSpinner.performClick();
@@ -364,6 +391,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
                 }
             });
+
+            if (isFromKey){
+                isFromKey = false;
+                carMakeSpinner.performClick();
+            }
         } else if (which == 3) {
             carModelText.setText("");
             isAdapterSet = true;
@@ -388,6 +420,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
                 }
             });
+
+            if (isFromKey){
+                isFromKey = false;
+                carModelSpinner.performClick();
+            }
         }
     }
 
