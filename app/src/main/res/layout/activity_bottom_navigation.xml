@@ -234,7 +234,7 @@
                 android:layout_below="@id/resourcesTab"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Deals"
+                android:text="Store"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
 

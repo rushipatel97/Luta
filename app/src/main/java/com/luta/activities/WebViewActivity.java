@@ -38,7 +38,7 @@ public class WebViewActivity extends AppCompatActivity {
 
         int titleTextValue = intent.getIntExtra("webview", 0);
 
-        if (titleTextValue == 3 || titleTextValue == 5) {
+        if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
         } else {
@@ -78,6 +78,10 @@ public class WebViewActivity extends AppCompatActivity {
             } catch (IOException e) {
                 e.printStackTrace();
             }
+        } else if (titleTextValue == 6) {
+            titleText.setText("Luta Store");
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl(getIntent().getStringExtra("url"));
         }
     }
 }

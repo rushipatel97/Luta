@@ -236,7 +236,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         } else if (pageNum == 3) {
             titleText.setText("GHG Rewards Portal");
         } else if (pageNum == 4) {
-            titleText.setText("Deals & Promotions");
+            titleText.setText("Shop Green");
         } else if (pageNum == 5) {
             titleText.setText("More");
         }
@@ -306,8 +306,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
             //ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
-            ArrayList<DealsModel> newsLetterModels = DealsModel.getDealsModel(jsonElement);
-            resourcesFrag.setAdapter(newsLetterModels);
+            //ArrayList<DealsModel> newsLetterModels = DealsModel.getDealsModel(jsonElement);
+            //resourcesFrag.setAdapter(newsLetterModels);
             counter();
         } else if (apiTag.equalsIgnoreCase(Commons.furanceGetApi)) {
             ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
@@ -727,9 +727,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            totalApiCount = 1;
-            progressDialog = ProgressDialog.show(this);
-            getdeals(this, Commons.newsLetterApi);
+            //totalApiCount = 1;
+            //progressDialog = ProgressDialog.show(this);
+            //getdeals(this, Commons.newsLetterApi);
             return;
         }
         progressDialog = ProgressDialog.show(this);
