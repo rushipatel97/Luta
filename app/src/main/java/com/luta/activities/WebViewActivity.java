@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.StrictMode;
 import android.view.View;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -45,6 +46,12 @@ public class WebViewActivity extends AppCompatActivity {
             myWebView.setVisibility(View.GONE);
             pdfView.setVisibility(View.VISIBLE);
         }
+
+        myWebView.setWebViewClient(new WebViewClient() {
+            public boolean shouldOverrideUrlLoading(WebView view, String url){
+                return false; // then it is not handled by default action
+            }
+        });
 
         if (titleTextValue == 1) {
             titleText.setText(R.string.privacy_policy_title);
