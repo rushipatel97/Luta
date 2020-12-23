@@ -3,6 +3,7 @@ package com.luta.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.StrictMode;
+import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -20,6 +21,8 @@ import java.net.URL;
 
 public class WebViewActivity extends AppCompatActivity {
 
+    private WebView myWebView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -29,7 +32,7 @@ public class WebViewActivity extends AppCompatActivity {
         StrictMode.setThreadPolicy(policy);
 
         ImageView cancelImageView = findViewById(R.id.cancelIcon);
-        WebView myWebView = findViewById(R.id.webView);
+        myWebView = findViewById(R.id.webView);
         TextView titleText = findViewById(R.id.titleText);
         PDFView pdfView = findViewById(R.id.pdfView);
 
@@ -48,7 +51,7 @@ public class WebViewActivity extends AppCompatActivity {
         }
 
         myWebView.setWebViewClient(new WebViewClient() {
-            public boolean shouldOverrideUrlLoading(WebView view, String url){
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
                 return false; // then it is not handled by default action
             }
         });
@@ -73,7 +76,7 @@ public class WebViewActivity extends AppCompatActivity {
             titleText.setText(R.string.faqs_title);
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
-        }  else if (titleTextValue == 5) {
+        } else if (titleTextValue == 5) {
             titleText.setText("Deals & Promotions");
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
@@ -90,5 +93,20 @@ public class WebViewActivity extends AppCompatActivity {
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         }
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (event.getAction() == KeyEvent.ACTION_DOWN) {
+            if (keyCode == KeyEvent.KEYCODE_BACK) {
+                if (myWebView.canGoBack()) {
+                    myWebView.goBack();
+                } else {
+                    finish();
+                }
+                return true;
+            }
+        }
+        return super.onKeyDown(keyCode, event);
     }
 }
