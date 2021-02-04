@@ -169,6 +169,36 @@
                     app:tint="@color/iconInactiveColor"
                     android:contentDescription="@string/app_name" />
 
+                <View
+                    android:id="@+id/lineccc"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_below="@id/changePasswordTextView"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint" />
+
+                <TextView
+                    android:id="@+id/referFriendTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/lineccc"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="Refer a Friend"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/lineccc"
+                    android:layout_alignParentEnd="true"
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor"
+                    android:contentDescription="@string/app_name" />
+
             </RelativeLayout>
 
             <RelativeLayout

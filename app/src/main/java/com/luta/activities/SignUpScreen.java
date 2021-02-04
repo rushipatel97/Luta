@@ -20,6 +20,7 @@ import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
@@ -149,6 +150,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
 
+            int deepLinkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.deepLink, 0);
+
             UserModel userModel = new UserModel();
             userModel.username = userNameStr;
             userModel.full_name = userNameStr;
@@ -158,7 +161,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             userModel.password = passwordStr;
             userModel.city = "Toronto";
             userModel.province = "Canada";
-
+            userModel.refer_user_id = deepLinkUserId;
             signUpApiCall(this, userModel, signupApi);
         });
     }
@@ -166,6 +169,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(signupApi)) {
+            LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, 0).apply();
             if (isFromReportAdd) {
                 boolean success = callWhenNotLoggedin(jsonElement);
                 if (!success) {

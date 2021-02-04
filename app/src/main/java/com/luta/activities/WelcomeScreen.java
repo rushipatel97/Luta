@@ -1,12 +1,18 @@
 package com.luta.activities;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.gms.tasks.OnFailureListener;
+import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.google.firebase.dynamiclinks.PendingDynamicLinkData;
 import com.luta.R;
 import com.luta.adapters.SlidingImage_Adapter;
 import com.luta.utils.Commons;
@@ -22,11 +28,27 @@ public class WelcomeScreen extends AppCompatActivity {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
+    private String deepLinkStr = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_welcome_screen);
+
+        FirebaseDynamicLinks.getInstance()
+                .getDynamicLink(getIntent())
+                .addOnSuccessListener(this, pendingDynamicLinkData -> {
+                    // Get deep link from result (may be null if no link is found)
+                    if (pendingDynamicLinkData != null) {
+                        deepLinkStr = pendingDynamicLinkData.getLink().toString();
+
+                        int userId = Integer.parseInt(deepLinkStr.split("uid=", 2)[1]);
+                        LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, userId).apply();
+                    }
+                })
+                .addOnFailureListener(this, e -> {
+
+                });
 
         setIds();
     }

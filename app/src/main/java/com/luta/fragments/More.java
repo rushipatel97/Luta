@@ -19,6 +19,11 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
+import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.Task;
+import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.google.firebase.dynamiclinks.ShortDynamicLink;
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.BottomNavigation;
@@ -28,6 +33,7 @@ import com.luta.activities.WelcomeScreen;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.ProgressDialog;
 
 public class More extends Fragment {
 
@@ -53,6 +59,7 @@ public class More extends Fragment {
         TextView contactUsText = view.findViewById(R.id.contactUsText);
         TextView logoutText = view.findViewById(R.id.logoutText);
         TextView changePasswordTextView = view.findViewById(R.id.changePasswordTextView);
+        TextView referFriendTextView = view.findViewById(R.id.referFriendTextView);
         userNameTextView = view.findViewById(R.id.userNameTextView);
         RelativeLayout view2 = view.findViewById(R.id.view2);
         RelativeLayout view4 = view.findViewById(R.id.view4);
@@ -71,6 +78,46 @@ public class More extends Fragment {
             view4.setVisibility(View.VISIBLE);
             userInfoView.setVisibility(View.VISIBLE);
         }
+
+        referFriendTextView.setOnClickListener(view -> {
+
+            ProgressDialog progressDialog = ProgressDialog.show(getActivity());
+            FirebaseDynamicLinks.getInstance().createDynamicLink()
+                    .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
+        .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                    .setSocialMetaTagParameters(
+                            new DynamicLink.SocialMetaTagParameters.Builder()
+                                    .setDescription("")
+                                    .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
+                                    .build())
+                    .setAndroidParameters(
+                            new DynamicLink.AndroidParameters.Builder("com.luta")
+                                    .setMinimumVersion(1)
+                                    .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta"))
+                                    .build())
+                    .setIosParameters(
+                            new DynamicLink.IosParameters.Builder("com.luta.ios")
+                                    .setIpadBundleId("com.luta.ios")
+                                    .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
+                                    .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
+                                    .setMinimumVersion("1.0")
+                                    .setCustomScheme("https://lutaapp.myshopify.com")
+                                    .setAppStoreId("1534405188")
+                                    .build())
+                    .buildShortDynamicLink()
+                    .addOnCompleteListener(task -> {
+                        progressDialog.dismiss();
+                        if (task.isSuccessful()) {
+                            String shortLink = task.getResult().getShortLink().toString();
+
+                            Intent shareIntent = new Intent();
+                            shareIntent.setAction(Intent.ACTION_SEND);
+                            shareIntent.setType("text/plain");
+                            shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Luta\n" + shortLink);
+                            startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        }
+                    });
+        });
 
         loginSignUpView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), WelcomeScreen.class);

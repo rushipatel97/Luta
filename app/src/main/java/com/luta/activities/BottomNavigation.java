@@ -637,6 +637,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (userId == 0) {
                 return;
             }
+            LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, 0).apply();
 
             if (home != null) {
                 home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);

@@ -15,6 +15,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "291843157338-9fsjto6k2hr32qq0dh5arjjpeuutme72.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.luta",
+            "certificate_hash": "160999e9437076f4313cc725f693a7023a20d34e"
+          }
+        },
+        {
           "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
           "client_type": 3
         }
@@ -35,7 +43,8 @@
               "client_id": "291843157338-ljruaai90a7k7f1ajr0ue3bcoud335i2.apps.googleusercontent.com",
               "client_type": 2,
               "ios_info": {
-                "bundle_id": "com.luta.ios"
+                "bundle_id": "com.luta.ios",
+                "app_store_id": "1534405188"
               }
             }
           ]

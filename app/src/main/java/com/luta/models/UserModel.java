@@ -24,6 +24,7 @@ public class UserModel implements Parcelable {
     public int number_of_engagement_count;
     public int avg_ghg_emission_per_kilometer;
     public int total_kilometers;
+    public int refer_user_id;
     public UserCarModel carModel;
 
     public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers) {

@@ -39,6 +39,7 @@ public class Commons {
     public static final String postalCode = "postalCode";
     public static final String airConditionId = "airConditionId";
     public static final String furanceId = "furanceId";
+    public static final String deepLink = "deepLinkReferFriend";
 
 
     /*Api Calls*/
