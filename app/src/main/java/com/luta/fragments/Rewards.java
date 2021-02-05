@@ -127,6 +127,11 @@ public class Rewards extends Fragment {
         });
 
         greenShoppingView.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
             intent.putExtra("isOnlyRewards", true);
             startActivity(intent);
