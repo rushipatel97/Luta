@@ -63,6 +63,8 @@ public class Rewards extends Fragment {
         RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);
+        RelativeLayout greenShoppingView = view.findViewById(R.id.greenShoppingView);
+
         TextView treePlantedTrackerButton = view.findViewById(R.id.treePlantedTrackerButton);
         TextView redeemButton = view.findViewById(R.id.redeemButton);
         TextView accountActivityButton = view.findViewById(R.id.accountActivityButton);
@@ -122,6 +124,12 @@ public class Rewards extends Fragment {
                 intent.putExtra("isFromRewards", true);
                 startActivity(intent);
             }
+        });
+
+        greenShoppingView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
+            intent.putExtra("isOnlyRewards", true);
+            startActivity(intent);
         });
 
         treePlantedTrackerButton.setOnClickListener(view -> {

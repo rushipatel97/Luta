@@ -25,6 +25,7 @@ public class UploadProofOfPurchase extends AppCompatActivity {
     private String kilometer_per_year;
     private boolean isFromRewards;
     private boolean isAC;
+    private boolean isOnlyRewards;
     private boolean isFurnace;
     private NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     private int airId;
@@ -38,8 +39,11 @@ public class UploadProofOfPurchase extends AppCompatActivity {
         isFromRewards = getIntent().getBooleanExtra("isFromRewards", false);
         isFurnace = getIntent().getBooleanExtra("isFurnace", false);
         isAC = getIntent().getBooleanExtra("isAC", false);
+        isOnlyRewards = getIntent().getBooleanExtra("isOnlyRewards", false);
 
-        if (isAC) {
+        if (isOnlyRewards){
+
+        }else if (isAC) {
             airId = getIntent().getIntExtra("airConditionId", 0);
         } else if (isFurnace) {
             furanceId = getIntent().getIntExtra("furanceId", 0);
@@ -90,6 +94,7 @@ public class UploadProofOfPurchase extends AppCompatActivity {
                 Uri fileUri = data.getData();
                 Intent intent = new Intent(this, SelectUploadedImages.class);
                 intent.putExtra("fileUri", fileUri);
+                intent.putExtra("isOnlyRewards", isOnlyRewards);
                 intent.putExtra("isFromRewards", isFromRewards);
                 intent.putExtra("isFurnace", isFurnace);
                 intent.putExtra("isAC", isAC);

@@ -29,6 +29,7 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
     private ArrayList<Uri> uris = new ArrayList<>();
     private AdapterUploadImages adapterUploadImages;
     private boolean isFromRewards;
+    private boolean isOnlyRewards;
     private boolean isAC;
     private boolean isFurnace;
     private NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
@@ -44,6 +45,7 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_uploaded_images);
 
+        isOnlyRewards = getIntent().getBooleanExtra("isOnlyRewards", false);
         isFromRewards = getIntent().getBooleanExtra("isFromRewards", false);
         isFurnace = getIntent().getBooleanExtra("isFurnace", false);
         isAC = getIntent().getBooleanExtra("isAC", false);
@@ -76,7 +78,7 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
         uploadButton.setOnClickListener(view -> {
             if (isFromRewards) {
                 addNrCanAutoMobileAudit(this, nrCanAutoMobileAuditModel, Commons.nrcanPostApi);
-            } else if (isFurnace || isAC) {
+            } else if (isFurnace || isAC || isOnlyRewards) {
                 uploadImags();
             }
         });
@@ -134,7 +136,10 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
             ProofPurchaseModel proofPurchaseModel = new ProofPurchaseModel();
             proofPurchaseModel.proof_of_purchase_image_url = stringBuilder.toString();
 
-            if (isAC) {
+            if (isOnlyRewards){
+                proofPurchaseModel.fk_reference_id = 0;
+                proofPurchaseModel.proof_of_purchase_image_type = "3";
+            }else if (isAC) {
                 proofPurchaseModel.fk_reference_id = airId;
                 proofPurchaseModel.proof_of_purchase_image_type = "1";
             } else if (isFurnace) {

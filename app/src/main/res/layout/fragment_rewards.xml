@@ -2,6 +2,7 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/background">
 
     <RelativeLayout
@@ -249,6 +250,66 @@
                     android:layout_toEndOf="@id/automobileImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:text="Automobile Upgrade"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/greenShoppingView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/automobileView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/greenImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
+                    android:padding="17.5dp"
+                    android:rotation="270"
+                    app:tint="#767E7C"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/deals" />
+
+                <ImageView
+                    android:id="@+id/infoImageView4"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="15dp"
+                    android:visibility="gone"
+                    android:layout_alignParentEnd="true"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/info" />
+
+                <TextView
+                    android:id="@+id/automobileText1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/greenImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Claim Rewards"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/automobileText1"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/greenImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Green Shopping"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:textStyle="bold" />
