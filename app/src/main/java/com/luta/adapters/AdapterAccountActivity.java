@@ -63,6 +63,12 @@ public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountA
                 holder.textView.setText("Air Conditioning\nRewards");
             } else if (model.rewards_type.equalsIgnoreCase("2")) {
                 holder.textView.setText("Automobile\nRewards");
+            } else if (model.rewards_type.equalsIgnoreCase("3")) {
+                holder.textView.setText("Air Miles\nRewards");
+            } else if (model.rewards_type.equalsIgnoreCase("4")) {
+                holder.textView.setText("Shop Green\nRewards");
+            } else if (model.rewards_type.equalsIgnoreCase("5")) {
+                holder.textView.setText("Promotional\nRewards");
             }
         }
 

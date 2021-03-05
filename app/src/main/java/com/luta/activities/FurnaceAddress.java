@@ -76,13 +76,13 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
             String provinceString = provinceEditText.getText().toString().trim();
-            String cityString = cityEditText.getText().toString().trim();
+            //String cityString = cityEditText.getText().toString().trim();
 
             if (provinceString.equalsIgnoreCase("")) {
                 showSnackbar(FurnaceAddress.this, "Please Select Province", false);
-            } else if (cityString.equalsIgnoreCase("")) {
+            }/* else if (cityString.equalsIgnoreCase("")) {
                 showSnackbar(FurnaceAddress.this, "Please Select City", false);
-            } else {
+            }*/ else {
                 if (isAcAudit) {
                     Intent intent = new Intent(FurnaceAddress.this, CentralAcAudit.class);
                     intent = getIntent(intent);
@@ -116,14 +116,14 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             }
             cities = new ArrayList<>();
             setSpinners(0);
-        } else if (apiTag.equalsIgnoreCase(Commons.cityApi)) {
+        } /*else if (apiTag.equalsIgnoreCase(Commons.cityApi)) {
             cities = new ArrayList<>();
             ArrayList<CitiesListModel> citiesListModels = CitiesListModel.citiesListModels(jsonElement);
             for (int i = 0; i < citiesListModels.size(); i++) {
                 cities.add(citiesListModels.get(i).city_name);
             }
             setSpinners(1);
-        }
+        }*/
     }
 
     private void setSpinners(int whichSpinner) {
@@ -138,12 +138,12 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             if (isAcAudit) {
                 if (airConditionAuditModel != null && isFirst) {
                     provinceEditText.setText(airConditionAuditModel.state_name);
-                    cityEditText.setText(airConditionAuditModel.city_name);
+                    //cityEditText.setText(airConditionAuditModel.city_name);
                 }
             } else {
                 if (furnaceAuditModel != null && isFirst) {
                     provinceEditText.setText(furnaceAuditModel.state_name);
-                    cityEditText.setText(furnaceAuditModel.city_name);
+                    //cityEditText.setText(furnaceAuditModel.city_name);
                 }
             }
 
@@ -156,7 +156,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
                     }
                     provinceEditText.setText(country.get(i));
 
-                    getAllCitiesByState(FurnaceAddress.this, statesListModel.get(i).id, Commons.cityApi);
+                    //getAllCitiesByState(FurnaceAddress.this, statesListModel.get(i).id, Commons.cityApi);
                 }
 
                 @Override

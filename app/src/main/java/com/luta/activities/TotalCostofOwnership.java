@@ -13,9 +13,11 @@ import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.Currency;
 
+import static com.luta.activities.AutomobileAudit.form;
+
 public class TotalCostofOwnership extends AppCompatActivity {
 
-    NumberFormat form = NumberFormat.getCurrencyInstance();
+    //NumberFormat form = NumberFormat.getCurrencyInstance();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,20 +50,20 @@ public class TotalCostofOwnership extends AppCompatActivity {
         }
 
         if (vincentricGasEvCostModel != null) {
-            feesTaxesAmount.setText(form.format(vincentricGasEvCostModel.Fees / years));
-            financeAmount.setText(form.format(vincentricGasEvCostModel.Fin / years));
-            fuelAmount.setText(form.format(vincentricGasEvCostModel.Fuel / years));
-            insuranceAmount.setText(form.format(vincentricGasEvCostModel.Ins / years));
-            maintenanceAmount.setText(form.format((vincentricGasEvCostModel.Maint / years)
+            feesTaxesAmount.setText("$" + form.format(vincentricGasEvCostModel.Fees / years));
+            financeAmount.setText("$" + form.format(vincentricGasEvCostModel.Fin / years));
+            fuelAmount.setText("$" + form.format(vincentricGasEvCostModel.Fuel / years));
+            insuranceAmount.setText("$" + form.format(vincentricGasEvCostModel.Ins / years));
+            maintenanceAmount.setText("$" + form.format((vincentricGasEvCostModel.Maint / years)
             + (vincentricGasEvCostModel.Rep / years)));
-            depreciationAmount.setText(form.format(vincentricGasEvCostModel.Dep / years));
+            depreciationAmount.setText("$" + form.format(vincentricGasEvCostModel.Dep / years));
 
             double total = (vincentricGasEvCostModel.Fees / years) + (vincentricGasEvCostModel.Fin / years)
                     + (vincentricGasEvCostModel.Fuel / years) + (vincentricGasEvCostModel.Ins / years) +
                     (vincentricGasEvCostModel.Maint / years) + (vincentricGasEvCostModel.Rep / years)
                     + (vincentricGasEvCostModel.Dep / years);
 
-            totalAmount.setText(form.format(total));
+            totalAmount.setText("$" + form.format(total));
         }
     }
 }
