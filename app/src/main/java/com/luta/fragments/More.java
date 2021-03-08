@@ -134,9 +134,11 @@ public class More extends Fragment {
         addCarText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), AddCar.class);
 
-            if (userModel.carModel != null) {
-                intent.putExtra("updateCar", true);
-                intent.putExtra("carModel", userModel.carModel);
+            if (userModel != null) {
+                if (userModel.carModel != null) {
+                    intent.putExtra("updateCar", true);
+                    intent.putExtra("carModel", userModel.carModel);
+                }
             }
             getActivity().startActivityForResult(intent, 111);
         });
@@ -229,10 +231,12 @@ public class More extends Fragment {
     }
 
     public void setView(UserModel userModel) {
-        this.userModel = userModel;
+        if (userModel != null) {
+            this.userModel = userModel;
 
-        if (userModel.carModel != null) {
-            addCarText.setText("Update My Car");
+            if (userModel.carModel != null) {
+                addCarText.setText("Update My Car");
+            }
         }
     }
 

@@ -502,7 +502,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (carPoolExtraLayout.getVisibility() != View.GONE) {
                 carPoolExtraLayout.setVisibility(View.GONE);
             }
-            if (userModel.carModel == null) {
+            if (userModel == null || userModel.carModel == null) {
                 Intent intent = new Intent(BottomNavigation.this, AddCar.class);
                 startActivityForResult(intent, 111);
                 return;
@@ -659,8 +659,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == 111 && resultCode == RESULT_OK) {
             if (data != null) {
-                this.userModel.carModel = data.getParcelableExtra("carInfo");
-                more.setView(userModel);
+                if (this.userModel != null) {
+                    this.userModel.carModel = data.getParcelableExtra("carInfo");
+                    more.setView(userModel);
+                }
             }
         }
     }

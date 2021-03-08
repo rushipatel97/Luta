@@ -96,16 +96,16 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
 
-            if (carYearText.getText().toString().trim().equalsIgnoreCase("")){
+            if (carYearText.getText().toString().trim().equalsIgnoreCase("")) {
                 showSnackbar(this, "Please select year", false);
                 return;
             }
-            if (carMakeText.getText().toString().trim().equalsIgnoreCase("")){
+            if (carMakeText.getText().toString().trim().equalsIgnoreCase("")) {
                 showSnackbar(this, "Please select make", false);
                 return;
             }
 
-            if (carModelText.getText().toString().trim().equalsIgnoreCase("")){
+            if (carModelText.getText().toString().trim().equalsIgnoreCase("")) {
                 showSnackbar(this, "Please select model", false);
                 return;
             }
@@ -133,14 +133,20 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
         carMakeText.setOnClickListener(view -> {
 
-            if (make == null || make.size()==0) {
+            if (make == null || make.size() == 0) {
                 isFromKey = true;
                 if (isGas) {
-                    getVincentricNewCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    if (!carYearText.getText().toString().trim().equalsIgnoreCase("")) {
+                        getVincentricNewCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    }
                 } else if (isEVPhev) {
-                    getVincentricEvPhevCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    if (!carYearText.getText().toString().trim().equalsIgnoreCase("")) {
+                        getVincentricEvPhevCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    }
                 } else {
-                    getVincentricUsedCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    if (!carYearText.getText().toString().trim().equalsIgnoreCase("")) {
+                        getVincentricUsedCarMake(SelectYourCar.this, Integer.parseInt(carYearText.getText().toString().trim()), carMake);
+                    }
                 }
                 return;
             }
@@ -149,7 +155,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         });
 
         carModelText.setOnClickListener(view -> {
-            if (models == null || models.size()==0) {
+            if (models == null || models.size() == 0) {
                 isFromKey = true;
 
                 if (isGas) {
@@ -219,7 +225,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 vincentricCarModel = autoMobileAuditModel.vincentricCarModel;
 
                 carModelText.setText(autoMobileAuditModel.vincentricCarModel.car_model
-                + " " + autoMobileAuditModel.vincentricCarModel.body_style_name + " "+
+                        + " " + autoMobileAuditModel.vincentricCarModel.body_style_name + " " +
                         autoMobileAuditModel.vincentricCarModel.series);
                 carMakeText.setText(autoMobileAuditModel.vincentricCarModel.car_make);
                 carYearText.setText(autoMobileAuditModel.vincentricCarModel.car_year + "");
@@ -283,7 +289,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
 
-            if (isFromKey){
+            if (isFromKey) {
                 isFromKey = false;
                 carMakeSpinner.performClick();
             }
@@ -314,7 +320,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             });
 
-            if (isFromKey){
+            if (isFromKey) {
                 isFromKey = false;
                 carModelSpinner.performClick();
             }
