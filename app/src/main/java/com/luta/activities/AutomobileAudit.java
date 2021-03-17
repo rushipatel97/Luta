@@ -341,6 +341,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (isFirst) {
                     isFirst = false;
+                    provinceTextData.setText(LutaPreferences.getInstance().getPref().getString(Commons.province, ""));
+                    callCostingApi();
                     return;
                 }
                 provinceTextData.setText(provinces.get(i));

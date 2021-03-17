@@ -51,7 +51,7 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         RedemOptionModel redemOptionModel = redemOptionModels.get(position);
 
         holder.twentyFiveText.setText(String.valueOf(redemOptionModel.ghg_coins));
-        holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Air Miles");
+        holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Miles");
 
         holder.itemView.setOnClickListener(view -> {
             RedeemCoins redeemCoins = (RedeemCoins) context;

@@ -83,9 +83,9 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
 
         backIcon.setOnClickListener(view -> finish());
 
-        nameEdtText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
+        /*nameEdtText.setText(LutaPreferences.getInstance().getPref().getString(Commons.fullName, ""));
         postalCodeEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.postalCode, ""));
-        emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));
+        emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));*/
 
         submitButton.setOnClickListener(view -> {
             String nameString = nameEdtText.getText().toString().trim();

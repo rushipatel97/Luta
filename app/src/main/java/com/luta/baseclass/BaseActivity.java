@@ -817,6 +817,7 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
 
         String token = FirebaseInstanceId.getInstance().getToken();
         DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,

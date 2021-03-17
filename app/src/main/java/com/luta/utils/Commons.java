@@ -32,6 +32,7 @@ public class Commons {
     public static final String authToken = "authToken";
     public static final String userId = "userId";
     public static final String air_mile_collector_number = "air_mile_collector_number";
+    public static final String province = "province";
     public static final String coins = "coins";
     public static final String userName = "userName";
     public static final String fullName = "fullName";
