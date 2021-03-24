@@ -189,6 +189,10 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         carChoiceTwoButton.setOnClickListener(view -> setRadioButtonClick(1));
 
         saveButton.setOnClickListener(view -> {
+            if (provinceTextData.getText().toString().equalsIgnoreCase("")){
+                showMessage("Please select a Province");
+                return;
+            }
             AutoMobileAuditModel autoMobileAuditModel = new AutoMobileAuditModel();
 
             autoMobileAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -242,7 +246,10 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     }
 
     private void setRadioButtonClick(int i) {
-
+        if (provinceTextData.getText().toString().equalsIgnoreCase("")){
+            showMessage("Please select a Province");
+            return;
+        }
         selectedCar = i;
 
         carChoiceOneButton.setImageResource(R.drawable.unselected_radio_button);
@@ -271,7 +278,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 provinces.add(statesListModel.get(i).state_name);
             }
             setSpinners();
-            callCostingApi();
+            //callCostingApi();
         } else if (apiTag.equalsIgnoreCase(getGasCosting)) {
             ArrayList<VincentricGasCostResponseModel> vincentricGasEvCostModels = VincentricGasCostResponseModel.getGasCosting(jsonElement);
 
@@ -341,7 +348,12 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (isFirst) {
                     isFirst = false;
-                    provinceTextData.setText(LutaPreferences.getInstance().getPref().getString(Commons.province, ""));
+                    String province = LutaPreferences.getInstance().getPref().getString(Commons.province, "");
+                    if (province.equalsIgnoreCase("") || province.equalsIgnoreCase("0")){
+                        showMessage("Please select a Province");
+                        return;
+                    }
+                    provinceTextData.setText(province);
                     callCostingApi();
                     return;
                 }

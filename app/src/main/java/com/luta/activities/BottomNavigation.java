@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
+import android.view.KeyEvent;
 import android.view.View;
 import android.view.Window;
 import android.widget.EditText;
@@ -33,7 +34,6 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
-import com.luta.models.DealsModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NotificationsModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
@@ -92,6 +92,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     public NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     private RelativeLayout myCarView, publicTransportView, carPoolView, motorBikeView, bikeView, walkView;
     private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
+    public boolean isResourcesTab = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -123,9 +124,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
 
-        addDataIcon.setOnClickListener(view -> {
-            showDialog(this);
-        });
+        addDataIcon.setOnClickListener(view -> showDialog(this));
 
         notificationImageView.setOnClickListener(view -> {
             unread = 0;
@@ -398,7 +397,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 } else {
                     notificationTextView.setVisibility(View.GONE);
                 }
-            }else{
+            } else {
                 unread = 0;
             }
         }
@@ -757,5 +756,22 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
     public void changePassword(String current, String newConfirm) {
         changePassword(this, current, newConfirm, changePassword);
+    }
+
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if (isResourcesTab) {
+            if (event.getAction() == KeyEvent.ACTION_DOWN) {
+                if (keyCode == KeyEvent.KEYCODE_BACK) {
+                    if (resourcesFrag != null && resourcesFrag.myWebView.canGoBack()) {
+                        resourcesFrag.myWebView.goBack();
+                    } else {
+                        finish();
+                    }
+                    return true;
+                }
+            }
+        }
+        return super.onKeyDown(keyCode, event);
     }
 }

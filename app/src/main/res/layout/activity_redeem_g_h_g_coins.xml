@@ -7,7 +7,7 @@
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="180dp"
+        android:layout_height="125dp"
         android:background="@color/appGreen" />
 
     <RelativeLayout
@@ -49,6 +49,7 @@
         android:layout_above="@id/buttonView"
         android:layout_below="@id/topLayout"
         android:background="@color/transperent"
+        android:fillViewport="true"
         android:overScrollMode="never">
 
         <RelativeLayout
@@ -99,9 +100,9 @@
                 android:layout_alignParentEnd="true"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="6dp"
+                android:contentDescription="@string/app_name"
                 android:padding="6dp"
-                android:src="@mipmap/coin"
-                android:contentDescription="@string/app_name" />
+                android:src="@mipmap/coin" />
 
             <TextView
                 android:id="@+id/termsAndCondiText"
@@ -120,422 +121,421 @@
             <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="15dp"
-                android:layout_below="@id/planted">
+                android:layout_centerInParent="true">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerView"
-                    android:overScrollMode="never"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+                    android:overScrollMode="never" />
 
-               <!-- <RelativeLayout
-                    android:id="@+id/view25"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/white_box"
-                    android:elevation="2dp">
+                <!-- <RelativeLayout
+                     android:id="@+id/view25"
+                     android:layout_width="match_parent"
+                     android:layout_height="100dp"
+                     android:layout_marginStart="15dp"
+                     android:layout_marginTop="0dp"
+                     android:layout_marginEnd="15dp"
+                     android:layout_marginBottom="10dp"
+                     android:background="@drawable/white_box"
+                     android:elevation="2dp">
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentStart="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginStart="15dp">
 
-                        <TextView
-                            android:id="@+id/airMilesText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="12dp" />
+                         <TextView
+                             android:id="@+id/airMilesText"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginTop="5dp"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="12dp" />
 
-                        <ImageView
-                            android:id="@+id/airMilesImage"
-                            android:layout_width="70dp"
-                            android:layout_height="70dp"
-                            android:layout_below="@id/airMilesText"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/air_miles_logo" />
+                         <ImageView
+                             android:id="@+id/airMilesImage"
+                             android:layout_width="70dp"
+                             android:layout_height="70dp"
+                             android:layout_below="@id/airMilesText"
+                             android:scaleType="fitCenter"
+                             android:src="@drawable/air_miles_logo" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentEnd="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginEnd="15dp">
 
-                        <RelativeLayout
-                            android:id="@+id/coinsView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true">
+                         <RelativeLayout
+                             android:id="@+id/coinsView"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_centerHorizontal="true">
 
-                            <TextView
-                                android:id="@+id/twentyFiveText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:fontFamily="@font/poppins_medium"
-                                android:gravity="bottom"
-                                android:text="25"
-                                android:textColor="@color/black"
-                                android:textSize="15dp" />
+                             <TextView
+                                 android:id="@+id/twentyFiveText"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="40dp"
+                                 android:fontFamily="@font/poppins_medium"
+                                 android:gravity="bottom"
+                                 android:text="25"
+                                 android:textColor="@color/black"
+                                 android:textSize="15dp" />
 
-                            <ImageView
-                                android:id="@+id/coinImage"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginTop="6dp"
-                                android:layout_toEndOf="@id/twentyFiveText"
-                                android:padding="2dp"
-                                android:src="@mipmap/coin" />
+                             <ImageView
+                                 android:id="@+id/coinImage"
+                                 android:layout_width="40dp"
+                                 android:layout_height="40dp"
+                                 android:layout_marginTop="6dp"
+                                 android:layout_toEndOf="@id/twentyFiveText"
+                                 android:padding="2dp"
+                                 android:src="@mipmap/coin" />
 
-                        </RelativeLayout>
+                         </RelativeLayout>
 
-                        <TextView
-                            android:id="@+id/equivalentText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/coinsView"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_extralight"
-                            android:gravity="top"
-                            android:text="Equivalent to"
-                            android:textColor="@color/black"
-                            android:textSize="10dp" />
+                         <TextView
+                             android:id="@+id/equivalentText"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/coinsView"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_extralight"
+                             android:gravity="top"
+                             android:text="Equivalent to"
+                             android:textColor="@color/black"
+                             android:textSize="10dp" />
 
-                        <TextView
-                            android:id="@+id/airMiles25Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/equivalentText"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="25 Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
+                         <TextView
+                             android:id="@+id/airMiles25Text"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/equivalentText"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="25 Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="15dp" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                </RelativeLayout>
+                 </RelativeLayout>
 
-                <RelativeLayout
-                    android:id="@+id/view50"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_below="@id/view25"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/white_box"
-                    android:elevation="2dp">
+                 <RelativeLayout
+                     android:id="@+id/view50"
+                     android:layout_width="match_parent"
+                     android:layout_height="100dp"
+                     android:layout_below="@id/view25"
+                     android:layout_marginStart="15dp"
+                     android:layout_marginTop="10dp"
+                     android:layout_marginEnd="15dp"
+                     android:layout_marginBottom="10dp"
+                     android:background="@drawable/white_box"
+                     android:elevation="2dp">
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentStart="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginStart="15dp">
 
-                        <TextView
-                            android:id="@+id/airMilesText1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="12dp" />
+                         <TextView
+                             android:id="@+id/airMilesText1"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginTop="5dp"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="12dp" />
 
-                        <ImageView
-                            android:id="@+id/airMilesImage11"
-                            android:layout_width="70dp"
-                            android:layout_height="70dp"
-                            android:layout_below="@id/airMilesText1"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/air_miles_logo" />
+                         <ImageView
+                             android:id="@+id/airMilesImage11"
+                             android:layout_width="70dp"
+                             android:layout_height="70dp"
+                             android:layout_below="@id/airMilesText1"
+                             android:scaleType="fitCenter"
+                             android:src="@drawable/air_miles_logo" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentEnd="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginEnd="15dp">
 
-                        <RelativeLayout
-                            android:id="@+id/coinsView1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true">
+                         <RelativeLayout
+                             android:id="@+id/coinsView1"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_centerHorizontal="true">
 
-                            <TextView
-                                android:id="@+id/fiftyText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:fontFamily="@font/poppins_medium"
-                                android:gravity="bottom"
-                                android:text="50"
-                                android:textColor="@color/black"
-                                android:textSize="15dp" />
+                             <TextView
+                                 android:id="@+id/fiftyText"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="40dp"
+                                 android:fontFamily="@font/poppins_medium"
+                                 android:gravity="bottom"
+                                 android:text="50"
+                                 android:textColor="@color/black"
+                                 android:textSize="15dp" />
 
-                            <ImageView
-                                android:id="@+id/coinImage1"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginTop="6dp"
-                                android:layout_toEndOf="@id/fiftyText"
-                                android:padding="2dp"
-                                android:src="@mipmap/coin" />
+                             <ImageView
+                                 android:id="@+id/coinImage1"
+                                 android:layout_width="40dp"
+                                 android:layout_height="40dp"
+                                 android:layout_marginTop="6dp"
+                                 android:layout_toEndOf="@id/fiftyText"
+                                 android:padding="2dp"
+                                 android:src="@mipmap/coin" />
 
-                        </RelativeLayout>
+                         </RelativeLayout>
 
-                        <TextView
-                            android:id="@+id/equivalentText1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/coinsView1"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_extralight"
-                            android:gravity="top"
-                            android:text="Equivalent to"
-                            android:textColor="@color/black"
-                            android:textSize="10dp" />
+                         <TextView
+                             android:id="@+id/equivalentText1"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/coinsView1"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_extralight"
+                             android:gravity="top"
+                             android:text="Equivalent to"
+                             android:textColor="@color/black"
+                             android:textSize="10dp" />
 
-                        <TextView
-                            android:id="@+id/airMiles50Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/equivalentText1"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="50 Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
+                         <TextView
+                             android:id="@+id/airMiles50Text"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/equivalentText1"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="50 Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="15dp" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                </RelativeLayout>
+                 </RelativeLayout>
 
-                <RelativeLayout
-                    android:id="@+id/view75"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_below="@id/view50"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/white_box"
-                    android:elevation="2dp">
+                 <RelativeLayout
+                     android:id="@+id/view75"
+                     android:layout_width="match_parent"
+                     android:layout_height="100dp"
+                     android:layout_below="@id/view50"
+                     android:layout_marginStart="15dp"
+                     android:layout_marginTop="10dp"
+                     android:layout_marginEnd="15dp"
+                     android:layout_marginBottom="10dp"
+                     android:background="@drawable/white_box"
+                     android:elevation="2dp">
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentStart="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginStart="15dp">
 
-                        <TextView
-                            android:id="@+id/airMilesText2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="12dp" />
+                         <TextView
+                             android:id="@+id/airMilesText2"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginTop="5dp"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="12dp" />
 
-                        <ImageView
-                            android:id="@+id/airMilesImage2"
-                            android:layout_width="70dp"
-                            android:layout_height="70dp"
-                            android:layout_below="@id/airMilesText2"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/air_miles_logo" />
+                         <ImageView
+                             android:id="@+id/airMilesImage2"
+                             android:layout_width="70dp"
+                             android:layout_height="70dp"
+                             android:layout_below="@id/airMilesText2"
+                             android:scaleType="fitCenter"
+                             android:src="@drawable/air_miles_logo" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentEnd="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginEnd="15dp">
 
-                        <RelativeLayout
-                            android:id="@+id/coinsView2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true">
+                         <RelativeLayout
+                             android:id="@+id/coinsView2"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_centerHorizontal="true">
 
-                            <TextView
-                                android:id="@+id/seventyFiveText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:fontFamily="@font/poppins_medium"
-                                android:gravity="bottom"
-                                android:text="75"
-                                android:textColor="@color/black"
-                                android:textSize="15dp" />
+                             <TextView
+                                 android:id="@+id/seventyFiveText"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="40dp"
+                                 android:fontFamily="@font/poppins_medium"
+                                 android:gravity="bottom"
+                                 android:text="75"
+                                 android:textColor="@color/black"
+                                 android:textSize="15dp" />
 
-                            <ImageView
-                                android:id="@+id/coinImage2"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginTop="6dp"
-                                android:layout_toEndOf="@id/seventyFiveText"
-                                android:padding="2dp"
-                                android:src="@mipmap/coin" />
+                             <ImageView
+                                 android:id="@+id/coinImage2"
+                                 android:layout_width="40dp"
+                                 android:layout_height="40dp"
+                                 android:layout_marginTop="6dp"
+                                 android:layout_toEndOf="@id/seventyFiveText"
+                                 android:padding="2dp"
+                                 android:src="@mipmap/coin" />
 
-                        </RelativeLayout>
+                         </RelativeLayout>
 
-                        <TextView
-                            android:id="@+id/equivalentText2"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/coinsView2"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_extralight"
-                            android:gravity="top"
-                            android:text="Equivalent to"
-                            android:textColor="@color/black"
-                            android:textSize="10dp" />
+                         <TextView
+                             android:id="@+id/equivalentText2"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/coinsView2"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_extralight"
+                             android:gravity="top"
+                             android:text="Equivalent to"
+                             android:textColor="@color/black"
+                             android:textSize="10dp" />
 
-                        <TextView
-                            android:id="@+id/airMiles75Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/equivalentText2"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="75 Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
+                         <TextView
+                             android:id="@+id/airMiles75Text"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/equivalentText2"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="75 Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="15dp" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                </RelativeLayout>
+                 </RelativeLayout>
 
-                <RelativeLayout
-                    android:id="@+id/view100"
-                    android:layout_width="match_parent"
-                    android:layout_height="100dp"
-                    android:layout_below="@id/view75"
-                    android:layout_marginStart="15dp"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_marginBottom="10dp"
-                    android:background="@drawable/white_box"
-                    android:elevation="2dp">
+                 <RelativeLayout
+                     android:id="@+id/view100"
+                     android:layout_width="match_parent"
+                     android:layout_height="100dp"
+                     android:layout_below="@id/view75"
+                     android:layout_marginStart="15dp"
+                     android:layout_marginTop="10dp"
+                     android:layout_marginEnd="15dp"
+                     android:layout_marginBottom="10dp"
+                     android:background="@drawable/white_box"
+                     android:elevation="2dp">
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentStart="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginStart="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentStart="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginStart="15dp">
 
-                        <TextView
-                            android:id="@+id/airMilesText3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="5dp"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="12dp" />
+                         <TextView
+                             android:id="@+id/airMilesText3"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_marginTop="5dp"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="12dp" />
 
-                        <ImageView
-                            android:id="@+id/airMilesImage3"
-                            android:layout_width="70dp"
-                            android:layout_height="70dp"
-                            android:layout_below="@id/airMilesText3"
-                            android:scaleType="fitCenter"
-                            android:src="@drawable/air_miles_logo" />
+                         <ImageView
+                             android:id="@+id/airMilesImage3"
+                             android:layout_width="70dp"
+                             android:layout_height="70dp"
+                             android:layout_below="@id/airMilesText3"
+                             android:scaleType="fitCenter"
+                             android:src="@drawable/air_miles_logo" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                    <RelativeLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_alignParentEnd="true"
-                        android:layout_centerVertical="true"
-                        android:layout_marginEnd="15dp">
+                     <RelativeLayout
+                         android:layout_width="wrap_content"
+                         android:layout_height="wrap_content"
+                         android:layout_alignParentEnd="true"
+                         android:layout_centerVertical="true"
+                         android:layout_marginEnd="15dp">
 
-                        <RelativeLayout
-                            android:id="@+id/coinsView3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true">
+                         <RelativeLayout
+                             android:id="@+id/coinsView3"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_centerHorizontal="true">
 
-                            <TextView
-                                android:id="@+id/hundredText"
-                                android:layout_width="wrap_content"
-                                android:layout_height="40dp"
-                                android:fontFamily="@font/poppins_medium"
-                                android:gravity="bottom"
-                                android:text="100"
-                                android:textColor="@color/black"
-                                android:textSize="15dp" />
+                             <TextView
+                                 android:id="@+id/hundredText"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="40dp"
+                                 android:fontFamily="@font/poppins_medium"
+                                 android:gravity="bottom"
+                                 android:text="100"
+                                 android:textColor="@color/black"
+                                 android:textSize="15dp" />
 
-                            <ImageView
-                                android:id="@+id/coinImage3"
-                                android:layout_width="40dp"
-                                android:layout_height="40dp"
-                                android:layout_marginTop="6dp"
-                                android:layout_toEndOf="@id/hundredText"
-                                android:padding="2dp"
-                                android:src="@mipmap/coin" />
+                             <ImageView
+                                 android:id="@+id/coinImage3"
+                                 android:layout_width="40dp"
+                                 android:layout_height="40dp"
+                                 android:layout_marginTop="6dp"
+                                 android:layout_toEndOf="@id/hundredText"
+                                 android:padding="2dp"
+                                 android:src="@mipmap/coin" />
 
-                        </RelativeLayout>
+                         </RelativeLayout>
 
-                        <TextView
-                            android:id="@+id/equivalentText3"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/coinsView3"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_extralight"
-                            android:gravity="top"
-                            android:text="Equivalent to"
-                            android:textColor="@color/black"
-                            android:textSize="10dp" />
+                         <TextView
+                             android:id="@+id/equivalentText3"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/coinsView3"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_extralight"
+                             android:gravity="top"
+                             android:text="Equivalent to"
+                             android:textColor="@color/black"
+                             android:textSize="10dp" />
 
-                        <TextView
-                            android:id="@+id/airMiles100Text"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@id/equivalentText3"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="bottom"
-                            android:text="100 Air Miles"
-                            android:textColor="@color/black"
-                            android:textSize="15dp" />
+                         <TextView
+                             android:id="@+id/airMiles100Text"
+                             android:layout_width="wrap_content"
+                             android:layout_height="wrap_content"
+                             android:layout_below="@id/equivalentText3"
+                             android:layout_centerHorizontal="true"
+                             android:fontFamily="@font/poppins_medium"
+                             android:gravity="bottom"
+                             android:text="100 Air Miles"
+                             android:textColor="@color/black"
+                             android:textSize="15dp" />
 
-                    </RelativeLayout>
+                     </RelativeLayout>
 
-                </RelativeLayout>-->
+                 </RelativeLayout>-->
 
             </RelativeLayout>
 
@@ -546,9 +546,9 @@
         android:id="@+id/buttonView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:visibility="gone"
         android:layout_alignParentBottom="true"
-        android:background="@color/white">
+        android:background="@color/white"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/termsAndConditionText"

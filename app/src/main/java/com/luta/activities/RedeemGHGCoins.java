@@ -5,8 +5,12 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,6 +26,7 @@ import com.luta.models.RedemRequestModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
 
@@ -33,6 +38,9 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
     private RecyclerView recyclerView;
     private TextView rewardsTotalAmount;
+    private int numberOfTrees = 0;
+    private boolean isRedeemTrees = false;
+    private boolean isFirst = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -70,8 +78,17 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            getUserDetailsById(this, userId, UsergetApi);
+            if (isRedeemTrees){
+                Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
+                intent.putExtra("isFromRedemption", true);
+                intent.putExtra("isRedeemTrees", isRedeemTrees);
+                intent.putExtra("numberOfTrees", numberOfTrees);
+                startActivity(intent);
+                finish();
+            }else {
+                int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                getUserDetailsById(this, userId, UsergetApi);
+            }
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
             UserModel userModel = UserModel.getUserModel(jsonElement);
             if (userModel != null) {
@@ -79,10 +96,13 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
                 updateUser(this, userModel, UserPutApi);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
+
             showMessage("Redeemed");
 
             Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
             intent.putExtra("isFromRedemption", true);
+            intent.putExtra("isRedeemTrees", isRedeemTrees);
+            intent.putExtra("numberOfTrees", numberOfTrees);
             startActivity(intent);
             finish();
         }
@@ -90,15 +110,19 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
     @Override
     public void redeem(RedemOptionModel redemOptionModel) {
-        int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
-
+        /*int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
         if (coins < redemOptionModel.third_party_coins) {
             showMessage("You do not have enough coins");
             return;
-        }
-        showRedeemDialog(redemOptionModel);
-    }
+        }*/
 
+        if (redemOptionModel.type.equalsIgnoreCase("0")) {
+            showRedeemDialog(redemOptionModel);
+        } else {
+            isRedeemTrees = true;
+            showOneTreePlantedDialog(redemOptionModel);
+        }
+    }
 
     public void showRedeemDialog(RedemOptionModel redemOptionModel) {
         final Dialog dialog = new Dialog(this);
@@ -109,12 +133,41 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         TextView redeemTextView = dialog.findViewById(R.id.redeemTextView);
         TextView cancelTextView = dialog.findViewById(R.id.cancelTextView);
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
+        ImageView plusImageView = dialog.findViewById(R.id.plusImageView);
+        ImageView minusImageView = dialog.findViewById(R.id.minusImageView);
+        TextView coinsTextView = dialog.findViewById(R.id.coinsTextView);
+
+        int counterValue = redemOptionModel.ghg_coins;
+
+        coinsTextView.setText(String.valueOf(counterValue));
+
+        plusImageView.setOnClickListener(view -> {
+            int value = Integer.parseInt(coinsTextView.getText().toString().trim());
+            value = value + counterValue;
+            coinsTextView.setText(String.valueOf(value));
+        });
+
+        minusImageView.setOnClickListener(view -> {
+            int value = Integer.parseInt(coinsTextView.getText().toString().trim());
+            value = value - counterValue;
+            if (value < counterValue) {
+                return;
+            }
+            coinsTextView.setText(String.valueOf(value));
+        });
 
         cancelTextView.setOnClickListener(view -> dialog.cancel());
 
         kmsEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.air_mile_collector_number, ""));
 
         redeemTextView.setOnClickListener(view -> {
+            int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
+
+            String coinsValue = coinsTextView.getText().toString().trim();
+            if (coins < Integer.parseInt(coinsValue)) {
+                showMessage("You do not have enough coins");
+                return;
+            }
 
             String kmsEditTextStr = kmsEditText.getText().toString().trim();
             if (kmsEditTextStr.equalsIgnoreCase("")) {
@@ -122,9 +175,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
                 return;
             }
 
+            int tpc = (Integer.parseInt(coinsValue) * redemOptionModel.third_party_coins) / redemOptionModel.ghg_coins;
+
             LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, kmsEditTextStr).apply();
 
-            int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
             coins = coins - redemOptionModel.third_party_coins;
             LutaPreferences.getInstance().getEditor().putInt(Commons.coins, coins).apply();
             rewardsTotalAmount.setText(String.valueOf(coins));
@@ -133,8 +187,8 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             redemRequestModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             redemRequestModel.transaction_type = "1";
             redemRequestModel.rewards_type = "1";
-            redemRequestModel.ghg_coins = redemOptionModel.ghg_coins;
-            redemRequestModel.third_party_coins = redemOptionModel.third_party_coins;
+            redemRequestModel.ghg_coins = Integer.parseInt(coinsValue);
+            redemRequestModel.third_party_coins = tpc;
             redemRequestModel.redem_type = "0";
             redemRequestModel.air_mile_collector_number = kmsEditTextStr;
             addRedemRequest(this, redemRequestModel, redeemPosApi);
@@ -142,6 +196,110 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             dialog.cancel();
         });
 
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
+    }
+
+    public void showOneTreePlantedDialog(RedemOptionModel redemOptionModel) {
+
+        ArrayList<String> cities = new ArrayList<>();
+        cities.add("British Columbia");
+        cities.add("Ontario");
+        cities.add("Quebec");
+        cities.add("New Brunswick");
+
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_redeem_plants);
+
+        ImageView plusImageView = dialog.findViewById(R.id.plusImageView);
+        ImageView minusImageView = dialog.findViewById(R.id.minusImageView);
+        TextView coinsTextView = dialog.findViewById(R.id.coinsTextView);
+        TextView redeemTextView = dialog.findViewById(R.id.redeemTextView);
+        TextView cancelTextView = dialog.findViewById(R.id.cancelTextView);
+        EditText provinceEditText = dialog.findViewById(R.id.provinceEditText);
+        NDSpinner citySpinner = dialog.findViewById(R.id.citySpinner);
+
+        ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, cities);
+        cityAdapter.setDropDownViewResource(R.layout.activity_spinner);
+        citySpinner.setAdapter(cityAdapter);
+
+        citySpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                if (isFirst) {
+                    isFirst = false;
+                    return;
+                }
+                provinceEditText.setText(cities.get(i));
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        provinceEditText.setOnClickListener(view -> citySpinner.performClick());
+
+        int counterValue = redemOptionModel.ghg_coins;
+
+        coinsTextView.setText(String.valueOf(counterValue));
+
+        plusImageView.setOnClickListener(view -> {
+            int value = Integer.parseInt(coinsTextView.getText().toString().trim());
+            value = value + counterValue;
+            coinsTextView.setText(String.valueOf(value));
+        });
+
+        minusImageView.setOnClickListener(view -> {
+            int value = Integer.parseInt(coinsTextView.getText().toString().trim());
+            value = value - counterValue;
+            if (value < counterValue) {
+                return;
+            }
+            coinsTextView.setText(String.valueOf(value));
+        });
+
+        cancelTextView.setOnClickListener(view -> dialog.cancel());
+
+        redeemTextView.setOnClickListener(view -> {
+
+            String coinsValue = coinsTextView.getText().toString().trim();
+            String province = provinceEditText.getText().toString().trim();
+
+            int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
+            if (coins < Integer.parseInt(coinsValue)) {
+                showMessage("You do not have enough coins");
+                return;
+            }
+
+            if (province.equalsIgnoreCase("")) {
+                showMessage("Please select province");
+                return;
+            }
+
+            coins = coins - Integer.parseInt(coinsValue);
+            LutaPreferences.getInstance().getEditor().putInt(Commons.coins, coins).apply();
+            rewardsTotalAmount.setText(String.valueOf(coins));
+
+            numberOfTrees = (Integer.parseInt(coinsValue) * redemOptionModel.third_party_coins) / redemOptionModel.ghg_coins;
+
+            RedemRequestModel redemRequestModel = new RedemRequestModel();
+            redemRequestModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            redemRequestModel.transaction_type = "1";
+            redemRequestModel.rewards_type = "1";
+            redemRequestModel.ghg_coins = Integer.parseInt(coinsValue);
+            redemRequestModel.third_party_coins = numberOfTrees;
+            redemRequestModel.redem_type = "1";
+            redemRequestModel.air_mile_collector_number = province;
+            addRedemRequest(this, redemRequestModel, redeemPosApi);
+
+            dialog.cancel();
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
     }
 }

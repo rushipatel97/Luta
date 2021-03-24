@@ -4,10 +4,10 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
@@ -24,11 +24,15 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
 
         private TextView twentyFiveText;
         private TextView airMiles25Text;
+        private TextView airMilesText;
+        private ImageView airMilesImage;
 
         MyViewHolder(View view) {
             super(view);
             twentyFiveText = view.findViewById(R.id.twentyFiveText);
             airMiles25Text = view.findViewById(R.id.airMiles25Text);
+            airMilesText = view.findViewById(R.id.airMilesText);
+            airMilesImage = view.findViewById(R.id.airMilesImage);
         }
     }
 
@@ -51,7 +55,20 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         RedemOptionModel redemOptionModel = redemOptionModels.get(position);
 
         holder.twentyFiveText.setText(String.valueOf(redemOptionModel.ghg_coins));
-        holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Miles");
+
+        if (redemOptionModel.type.equalsIgnoreCase("0")) {
+            holder.airMilesImage.setImageResource(R.drawable.air_miles_logo);
+            holder.airMilesText.setText("AIR MILES® Reward Miles");
+            holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Miles");
+        } else {
+            holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
+            holder.airMilesText.setText("One Tree Planted");
+            if (redemOptionModel.third_party_coins > 1) {
+                holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Trees Planted");
+            } else {
+                holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Tree Planted");
+            }
+        }
 
         holder.itemView.setOnClickListener(view -> {
             RedeemCoins redeemCoins = (RedeemCoins) context;

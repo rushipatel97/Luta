@@ -4,7 +4,7 @@
     android:layout_height="match_parent"
     android:gravity="center">
 
-    <TextView
+    <!--<TextView
         android:id="@id/textView"
         android:fontFamily="@font/poppins_bold"
         android:textSize="14dp"
@@ -104,5 +104,10 @@
             android:textColor="@color/appGreen"
             android:textSize="14dp"
             android:textStyle="bold" />
-    </RelativeLayout>
+    </RelativeLayout>-->
+
+    <WebView
+        android:id="@+id/webView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
 </RelativeLayout>

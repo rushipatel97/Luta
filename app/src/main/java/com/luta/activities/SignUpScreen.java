@@ -159,8 +159,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             userModel.email_address = emailStr;
             userModel.postalcode = postalStr;
             userModel.password = passwordStr;
-            userModel.city = "Toronto";
-            userModel.province = "Canada";
+            userModel.city = "";
+            userModel.province = "";
             userModel.refer_user_id = deepLinkUserId;
             signUpApiCall(this, userModel, signupApi);
         });

@@ -245,7 +245,6 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:paddingStart="10dp"
-                android:text="Ontario"
                 android:textColor="@color/textGrey"
                 android:textSize="12dp" />
 
