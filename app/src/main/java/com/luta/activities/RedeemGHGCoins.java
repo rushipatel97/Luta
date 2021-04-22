@@ -10,7 +10,6 @@ import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -33,6 +32,7 @@ import java.util.ArrayList;
 import static com.luta.utils.Commons.UserPutApi;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.redeemPosApi;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, AdapterRedeem.RedeemCoins {
 
@@ -41,6 +41,8 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     private int numberOfTrees = 0;
     private boolean isRedeemTrees = false;
     private boolean isFirst = false;
+    private RelativeLayout greenRelativeLayout;
+    private RelativeLayout rewardsRelativeLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,8 +55,16 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
+        greenRelativeLayout = findViewById(R.id.greenRelativeLayout);
+        rewardsRelativeLayout = findViewById(R.id.rewardsRelativeLayout);
         recyclerView = findViewById(R.id.recyclerView);
         TextView termsAndCondiText = findViewById(R.id.termsAndCondiText);
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            greenRelativeLayout.setVisibility(View.GONE);
+            rewardsRelativeLayout.setVisibility(View.GONE);
+        }
 
         termsAndCondiText.setOnClickListener(view -> {
             Intent intent = new Intent(this, WebViewActivity.class);
@@ -78,14 +88,14 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
-            if (isRedeemTrees){
+            if (isRedeemTrees) {
                 Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
                 intent.putExtra("isFromRedemption", true);
                 intent.putExtra("isRedeemTrees", isRedeemTrees);
                 intent.putExtra("numberOfTrees", numberOfTrees);
                 startActivity(intent);
                 finish();
-            }else {
+            } else {
                 int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                 getUserDetailsById(this, userId, UsergetApi);
             }
@@ -110,6 +120,11 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
     @Override
     public void redeem(RedemOptionModel redemOptionModel) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            showSnackbar(RedeemGHGCoins.this, "Please login first", false);
+            return;
+        }
         /*int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
         if (coins < redemOptionModel.third_party_coins) {
             showMessage("You do not have enough coins");
