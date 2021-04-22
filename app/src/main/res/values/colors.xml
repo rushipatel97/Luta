@@ -27,4 +27,5 @@
     <color name="view1">#E0DFDF</color>
     <color name="successToastColorGreen">#26AF26</color>
     <color name="errorToastColorRed">#E81219</color>
+    <color name="blue1">#1076F6</color>
 </resources>

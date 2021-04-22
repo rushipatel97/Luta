@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/white_box">
+
+    <TextView
+        android:id="@+id/outsideText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="15dp"
+        android:fontFamily="@font/poppins_medium"
+        android:text="Outside your Interest!"
+        android:textColor="@color/black"
+        android:textSize="13dp" />
+
+    <TextView
+        android:id="@+id/infoText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/outsideText"
+        android:layout_margin="15dp"
+        android:gravity="center"
+        android:fontFamily="@font/poppins_regular"
+        android:text="The category Sustainable Fashion is outside your interest. Do you want to add Sustainable Fashion to your interest?"
+        android:textColor="@color/black"
+        android:textSize="12dp" />
+
+    <View
+        android:id="@+id/line"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_below="@id/infoText"
+        android:layout_marginTop="15dp"
+        android:background="@color/hint" />
+
+    <TextView
+        android:id="@+id/okText"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_centerHorizontal="true"
+        android:fontFamily="@font/poppins_medium"
+        android:text="Ok"
+        android:gravity="center"
+        android:layout_below="@id/line"
+        android:textColor="@color/blue1"
+        android:textSize="13dp" />
+
+    <View
+        android:id="@+id/line1"
+        android:layout_width="match_parent"
+        android:layout_height="0.5dp"
+        android:layout_below="@id/okText"
+        android:background="@color/hint" />
+
+    <TextView
+        android:id="@+id/notAtMoment"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_centerHorizontal="true"
+        android:fontFamily="@font/poppins_bold"
+        android:text="Not at the moment"
+        android:gravity="center"
+        android:layout_below="@id/line1"
+        android:textColor="@color/blue1"
+        android:textSize="13dp" />
+
+</RelativeLayout>
