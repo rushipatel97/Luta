@@ -7,6 +7,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
+import java.util.ArrayList;
+
+import static com.luta.models.UserCategoryInfoModel.userCategoryInfoModels;
+
 public class UserModel implements Parcelable {
 
     public int id;
@@ -26,8 +30,9 @@ public class UserModel implements Parcelable {
     public int total_kilometers;
     public int refer_user_id;
     public UserCarModel carModel;
+    public ArrayList<UserCategoryInfoModel> userCategoryInfoModelArrayList;
 
-    public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers) {
+    public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers, int refer_user_id) {
         this.id = id;
         this.full_name = full_name;
         this.username = username;
@@ -43,6 +48,7 @@ public class UserModel implements Parcelable {
         this.number_of_engagement_count = number_of_engagement_count;
         this.avg_ghg_emission_per_kilometer = avg_ghg_emission_per_kilometer;
         this.total_kilometers = total_kilometers;
+        this.refer_user_id = refer_user_id;
     }
 
     public UserModel() {
@@ -74,12 +80,16 @@ public class UserModel implements Parcelable {
         number_of_engagement_count = Commons.getJsonInt(jsonObject, "number_of_engagement_count");
         avg_ghg_emission_per_kilometer = Commons.getJsonInt(jsonObject, "avg_ghg_emission_per_kilometer");
         total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
+        refer_user_id = Commons.getJsonInt(jsonObject, "refer_user_id");
 
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null){
             carModel = UserCarModel.userCarModel(carInfo);
         }
+
+        userCategoryInfoModelArrayList = new ArrayList<>();
+        userCategoryInfoModelArrayList = userCategoryInfoModels(jsonObject.get("userCategoryInfo").getAsJsonArray());
     }
 
     @Override
@@ -104,6 +114,7 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.number_of_engagement_count);
         dest.writeInt(this.avg_ghg_emission_per_kilometer);
         dest.writeInt(this.total_kilometers);
+        dest.writeInt(this.refer_user_id);
         dest.writeParcelable(this.carModel, flags);
     }
 
@@ -123,6 +134,7 @@ public class UserModel implements Parcelable {
         this.number_of_engagement_count = in.readInt();
         this.avg_ghg_emission_per_kilometer = in.readInt();
         this.total_kilometers = in.readInt();
+        this.refer_user_id = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
     }
 

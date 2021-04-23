@@ -3,13 +3,15 @@ package com.luta.interfaces;
 import com.google.gson.JsonElement;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
-import com.luta.models.CarModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
+import com.luta.models.MuteNotificationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.ProofPurchaseModel;
+import com.luta.models.AnswerModel;
+import com.luta.models.QuestionModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
@@ -101,6 +103,18 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body AnswerModel answerModel);
+
+    @POST
+    Call<JsonElement> postMuteNotification(@Url String url, @Body MuteNotificationModel muteNotificationModel, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putQuestion(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel);
 
     @Multipart
     @POST("user/uploadimage")
