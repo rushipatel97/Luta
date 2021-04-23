@@ -27,5 +27,6 @@
     <string name="fees_taxes"><![CDATA[Fees & Taxes]]></string>
     <string name="google_maps_key">AIzaSyDWDrXaum7JMhO6tnwgDgid6xqP1D3Bbec</string>
     <string name="heating_cooling"><![CDATA[Heating & Cooling]]></string>
+    <string name="q_a"><![CDATA[Q & A]]></string>
 
 </resources>

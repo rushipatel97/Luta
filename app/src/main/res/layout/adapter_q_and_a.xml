@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="#F4F4F4">
+
+    <RelativeLayout
+        android:id="@+id/mainLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/userImageView"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:src="@drawable/default_user"
+            app:civ_border_width="0dp">
+
+        </de.hdodenhof.circleimageview.CircleImageView>
+
+        <TextView
+            android:id="@+id/userNameText"
+            android:layout_width="wrap_content"
+            android:layout_height="25dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_toEndOf="@id/userImageView"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="bottom|start"
+            android:text="Text"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/userNameText1"
+            android:layout_width="wrap_content"
+            android:layout_height="25dp"
+            android:layout_below="@id/userNameText"
+            android:layout_marginStart="10dp"
+            android:layout_toEndOf="@id/userImageView"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="top|start"
+            android:text="Text"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
+
+
+        <TextView
+            android:id="@+id/dateTimeText1"
+            android:layout_width="wrap_content"
+            android:layout_height="25dp"
+            android:layout_below="@id/userImageView"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center|start"
+            android:text="Test Answer"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/totalAnsView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/mainLayout">
+
+        <RelativeLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/white_box_1"
+            android:backgroundTint="@color/white">
+
+            <ImageView
+                android:id="@+id/upicon"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:padding="8dp"
+                android:layout_marginStart="10dp"
+                android:src="@drawable/triangle"
+                app:tint="@color/grey_1" />
+
+            <TextView
+                android:id="@+id/replyCountText"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center|start"
+                android:text="0"
+                android:layout_toEndOf="@+id/upicon"
+                android:textColor="@color/black"
+                android:textSize="14dp" />
+
+
+        </RelativeLayout>
+
+
+        <TextView
+            android:id="@+id/editText"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="15dp"
+            android:layout_toStartOf="@id/notificatnIcon"
+            android:background="@drawable/selected_button"
+            android:backgroundTint="@color/white"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center|start"
+            android:paddingStart="15dp"
+            android:paddingTop="10dp"
+            android:paddingEnd="15dp"
+            android:paddingBottom="10dp"
+            android:text="Edit"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
+
+
+        <ImageView
+            android:id="@+id/shareIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="5dp"
+            android:padding="8dp"
+            android:src="@drawable/share1"
+            app:tint="@color/appGreen">
+
+        </ImageView>
+
+        <ImageView
+            android:id="@+id/notificatnIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginTop="10dp"
+            android:layout_toStartOf="@id/shareIcon"
+            android:padding="8dp"
+            android:src="@drawable/notification"
+            app:tint="@color/appGreen">
+
+        </ImageView>
+
+        <TextView
+            android:id="@+id/viewReplyText"
+            android:layout_width="wrap_content"
+            android:layout_height="25dp"
+            android:layout_below="@id/notificatnIcon"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center|start"
+            android:text="View answer"
+            android:textColor="@color/black"
+            android:textSize="13dp" />
+
+
+    </RelativeLayout>
+
+</RelativeLayout>
