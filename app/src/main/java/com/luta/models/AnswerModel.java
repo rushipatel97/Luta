@@ -1,20 +1,26 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class AnswerModel {
+import java.util.ArrayList;
 
-    private int id;
-    private int fkUserId;
-    private String answer;
-    private int fkParentAnswerId;
-    private int likeCount;
-    private int replyCount;
-    private int fkQuestionId;
-    private int isLikeByYou;
-    private int createdtimestamp;
+public class AnswerModel implements Parcelable {
+
+    public int id;
+    public int fkUserId;
+    public String answer;
+    public int fkParentAnswerId;
+    public int likeCount;
+    public int replyCount;
+    public int fkQuestionId;
+    public int isLikeByYou;
+    public long createdtimestamp;
     public UserModel userModel = new UserModel();
 
     public AnswerModel(int id, int fkUserId, String answer, int fkParentAnswerId, int likeCount, int replyCount, int fkQuestionId, int isLikeByYou, int createdtimestamp) {
@@ -42,6 +48,20 @@ public class AnswerModel {
         return null;
     }
 
+    public static ArrayList<AnswerModel> answerModels(JsonElement jsonElement) {
+        ArrayList<AnswerModel> answerModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            JsonArray jsonArray = jsonElement.getAsJsonArray();
+            for (int i = 0; i < jsonArray.size(); i++) {
+                AnswerModel answerModel = new AnswerModel();
+                answerModel.decodeJson(jsonArray.get(i).getAsJsonObject());
+                answerModels.add(answerModel);
+            }
+            return answerModels;
+        }
+        return answerModels;
+    }
+
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fkUserId = Commons.getJsonInt(jsonObject, "fkUserId");
@@ -51,10 +71,54 @@ public class AnswerModel {
         replyCount = Commons.getJsonInt(jsonObject, "replyCount");
         fkQuestionId = Commons.getJsonInt(jsonObject, "fkQuestionId");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
-        createdtimestamp = Commons.getJsonInt(jsonObject, "createdtimestamp");
+        createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
-        if (jsonObject.get("userinfo") != null && !jsonObject.get("userinfo").isJsonNull()) {
-            userModel.decodeJson(jsonObject.get("userinfo").getAsJsonObject());
+        if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
+            userModel.decodeJson(jsonObject.get("user").getAsJsonObject());
         }
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeInt(this.fkUserId);
+        dest.writeString(this.answer);
+        dest.writeInt(this.fkParentAnswerId);
+        dest.writeInt(this.likeCount);
+        dest.writeInt(this.replyCount);
+        dest.writeInt(this.fkQuestionId);
+        dest.writeInt(this.isLikeByYou);
+        dest.writeLong(this.createdtimestamp);
+        dest.writeParcelable(this.userModel, flags);
+    }
+
+    protected AnswerModel(Parcel in) {
+        this.id = in.readInt();
+        this.fkUserId = in.readInt();
+        this.answer = in.readString();
+        this.fkParentAnswerId = in.readInt();
+        this.likeCount = in.readInt();
+        this.replyCount = in.readInt();
+        this.fkQuestionId = in.readInt();
+        this.isLikeByYou = in.readInt();
+        this.createdtimestamp = in.readLong();
+        this.userModel = in.readParcelable(UserModel.class.getClassLoader());
+    }
+
+    public static final Creator<AnswerModel> CREATOR = new Creator<AnswerModel>() {
+        @Override
+        public AnswerModel createFromParcel(Parcel source) {
+            return new AnswerModel(source);
+        }
+
+        @Override
+        public AnswerModel[] newArray(int size) {
+            return new AnswerModel[size];
+        }
+    };
 }

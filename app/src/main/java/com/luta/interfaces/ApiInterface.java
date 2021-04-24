@@ -7,6 +7,7 @@ import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
+import com.luta.models.LikeModel;
 import com.luta.models.MuteNotificationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.ProofPurchaseModel;
@@ -42,6 +43,9 @@ public interface ApiInterface {
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body DeviceTokenModel deviceTokenModel);
 
     @POST
+    Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel);
+
+    @POST
     Call<JsonElement> signUpApiCall(@Url String url, @Body UserModel userModel);
 
     @GET
@@ -67,6 +71,9 @@ public interface ApiInterface {
 
     @PUT
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AirConditionAuditModel airConditionAuditModel);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body LikeModel likeModel);
 
     @POST
     Call<JsonElement> postAirConditionAudit(@Url String url, @Body AirConditionAuditModel addAirConditionAudit, @Header("Accesstoken") String authToken);

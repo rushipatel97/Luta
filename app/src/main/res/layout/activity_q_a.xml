@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <RelativeLayout
@@ -42,8 +42,8 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="#F4F4F4"
-        android:layout_below="@id/topLayout">
+        android:layout_below="@id/topLayout"
+        android:background="#F4F4F4">
 
         <RelativeLayout
             android:id="@+id/mainLayout"
@@ -52,51 +52,46 @@
             android:background="@color/white">
 
             <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/userImageView"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
-                app:civ_border_width="0dp"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="10dp"
-                android:id="@+id/userImageView"
-                android:src="@drawable/default_user">
-
-            </de.hdodenhof.circleimageview.CircleImageView>
+                android:src="@drawable/default_user"
+                app:civ_border_width="0dp" />
 
             <ImageView
-                android:layout_width="25dp"
-                android:layout_height="25dp"
                 android:id="@+id/shareIcon"
-                android:src="@drawable/share1"
-                android:layout_alignParentEnd="true"
-                android:layout_marginEnd="10dp"
-                android:layout_marginTop="10dp"
-                app:tint="@color/appGreen">
-
-            </ImageView>
-
-            <ImageView
                 android:layout_width="25dp"
                 android:layout_height="25dp"
-                android:id="@+id/notificatnIcon"
-                android:src="@drawable/notification"
-                android:layout_toStartOf="@id/shareIcon"
-                android:layout_marginEnd="10dp"
+                android:layout_alignParentEnd="true"
                 android:layout_marginTop="10dp"
-                app:tint="@color/appGreen">
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/share1"
+                app:tint="@color/appGreen" />
 
-            </ImageView>
-
+            <ImageView
+                android:id="@+id/notificatnIcon"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@id/shareIcon"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/notification"
+                app:tint="@color/appGreen" />
 
             <TextView
                 android:id="@+id/userNameText"
                 android:layout_width="wrap_content"
                 android:layout_height="25dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_toEndOf="@id/userImageView"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="center|start"
-                android:layout_marginTop="10dp"
                 android:text="Text"
-                android:layout_toEndOf="@id/userImageView"
-                android:layout_marginStart="10dp"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -104,12 +99,12 @@
                 android:id="@+id/userNameText1"
                 android:layout_width="wrap_content"
                 android:layout_height="25dp"
+                android:layout_below="@id/userNameText"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/userImageView"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
                 android:text="Text"
-                android:layout_below="@id/userNameText"
-                android:layout_toEndOf="@id/userImageView"
-                android:layout_marginStart="10dp"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -117,12 +112,12 @@
                 android:id="@+id/dateTimeText"
                 android:layout_width="wrap_content"
                 android:layout_height="25dp"
+                android:layout_below="@id/userNameText1"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@id/userImageView"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="14th April,2021"
-                android:layout_below="@id/userNameText1"
-                android:layout_toEndOf="@id/userImageView"
-                android:layout_marginStart="10dp"
                 android:textColor="@color/grey"
                 android:textSize="12dp" />
 
@@ -130,32 +125,32 @@
                 android:id="@+id/dateTimeText1"
                 android:layout_width="wrap_content"
                 android:layout_height="25dp"
+                android:layout_below="@id/dateTimeText"
+                android:layout_marginStart="10dp"
+                android:layout_marginBottom="15dp"
+                android:layout_toEndOf="@id/userImageView"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="Test"
-                android:layout_marginBottom="15dp"
-                android:layout_below="@id/dateTimeText"
-                android:layout_toEndOf="@id/userImageView"
-                android:layout_marginStart="10dp"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
         </RelativeLayout>
 
         <RelativeLayout
+            android:id="@+id/totalAnsView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/totalAnsView"
             android:layout_below="@id/mainLayout">
 
             <TextView
                 android:id="@+id/totalAnsText"
                 android:layout_width="wrap_content"
                 android:layout_height="45dp"
+                android:layout_marginStart="10dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Total 1 Answer"
-                android:layout_marginStart="10dp"
+                android:text="No Answer"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -163,18 +158,18 @@
                 android:id="@+id/replyText"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
+                android:layout_below="@id/totalAnsText"
+                android:layout_marginStart="10dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/selected_button"
+                android:backgroundTint="@color/white"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Reply"
-                android:backgroundTint="@color/white"
                 android:paddingStart="15dp"
                 android:paddingTop="10dp"
-                android:layout_marginBottom="15dp"
-                android:paddingBottom="10dp"
-                android:layout_below="@id/totalAnsText"
                 android:paddingEnd="15dp"
-                android:background="@drawable/selected_button"
-                android:layout_marginStart="10dp"
+                android:paddingBottom="10dp"
+                android:text="Reply"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -182,19 +177,19 @@
                 android:id="@+id/editText"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
+                android:layout_below="@id/totalAnsText"
+                android:layout_marginStart="10dp"
+                android:layout_marginBottom="15dp"
+                android:layout_toEndOf="@id/replyText"
+                android:background="@drawable/selected_button"
+                android:backgroundTint="@color/white"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Edit"
-                android:layout_toEndOf="@id/replyText"
-                android:backgroundTint="@color/white"
                 android:paddingStart="15dp"
                 android:paddingTop="10dp"
-                android:layout_marginBottom="15dp"
-                android:paddingBottom="10dp"
-                android:layout_below="@id/totalAnsText"
                 android:paddingEnd="15dp"
-                android:background="@drawable/selected_button"
-                android:layout_marginStart="10dp"
+                android:paddingBottom="10dp"
+                android:text="Edit"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -202,11 +197,11 @@
         </RelativeLayout>
 
         <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/qAndARecyclerView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:id="@+id/qAndARecyclerView"
             android:layout_below="@id/totalAnsView"
-            android:overScrollMode="never"/>
+            android:overScrollMode="never" />
 
     </RelativeLayout>
 

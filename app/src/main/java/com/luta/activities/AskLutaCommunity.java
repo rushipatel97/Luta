@@ -18,8 +18,8 @@ public class AskLutaCommunity extends AppCompatActivity {
 
         RecyclerView recyclerView = findViewById(R.id.queRecyclerView);
 
-        AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(AskLutaCommunity.this);
+       /* AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(AskLutaCommunity.this);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(adapterAskLutaCommunity);
+        recyclerView.setAdapter(adapterAskLutaCommunity);*/
     }
 }

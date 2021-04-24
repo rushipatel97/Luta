@@ -17,10 +17,12 @@ import com.luta.R;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.EnergyReport;
 import com.luta.activities.FurnaceAddress;
+import com.luta.activities.RewardsScreen;
 import com.luta.activities.SelectYourCar;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.models.NrCanAutoMobileAuditModel;
 
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -31,6 +33,7 @@ public class Home extends Fragment {
     private boolean isAirConditionAdded;
     private boolean isAutoMobileAdded;
     public AutoMobileAuditModel autoMobileAuditModel;
+    public NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
     ImageView editFurnaceIcon, centralAcEditIcon, autoMobileEditIcon;
@@ -138,15 +141,19 @@ public class Home extends Fragment {
         });
 
         viewGHGCoinsView.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
+            /*if (getActivity() instanceof BottomNavigation) {
                 ((BottomNavigation) getActivity()).setTab(3);
                 ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
-            }
+            }*/
+            Intent intent = new Intent(getActivity(), RewardsScreen.class);
+            intent = getIntent(intent);
+            intent.putExtra("nrCanAutoMobileAuditModel", nrCanAutoMobileAuditModel);
+            startActivity(intent);
         });
     }
 
     public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
-                        AutoMobileAuditModel autoMobileAuditModel) {
+                        AutoMobileAuditModel autoMobileAuditModel, NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel) {
 
         if (furnaceAuditModel != null) {
             isFuranceAdded = true;
@@ -161,6 +168,10 @@ public class Home extends Fragment {
         if (autoMobileAuditModel != null) {
             isAutoMobileAdded = true;
             this.autoMobileAuditModel = autoMobileAuditModel;
+        }
+
+        if (nrCanAutoMobileAuditModel != null) {
+            this.nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModel;
         }
 
         if (isFuranceAdded) {

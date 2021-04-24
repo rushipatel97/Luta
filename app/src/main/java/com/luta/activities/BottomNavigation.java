@@ -25,11 +25,11 @@ import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterDailyGHGChallenge;
 import com.luta.baseclass.BaseActivity;
+import com.luta.fragments.Ask;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
 import com.luta.fragments.More;
 import com.luta.fragments.Resources;
-import com.luta.fragments.Rewards;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
@@ -37,6 +37,7 @@ import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NotificationsModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.models.QuestionModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
@@ -58,6 +59,7 @@ import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.changePassword;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -68,24 +70,25 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private int position = 0;
     private ImageView lastItem;
     private ImageView homeTab, challengeTab, rewardsTab, resourceTab, moreTab;
-    private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView;
+    private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon;
     private TextView homeText, challengeText, rewardsText, resourceText, moreText;
     private TextView titleText;
     private TextView notificationTextView;
     private Resources resourcesFrag;
     private Home home;
-    private Rewards rewards;
     private More more;
+    private Ask ask;
     private Challenge challenge;
     private int apiCounter;
     private int unread = 0;
-    private int totalApiCount = 9;
+    private int totalApiCount = 10;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
     public UserModel userModel;
     public ArrayList<DailyEngagementModel> dailyEngagementModels = new ArrayList<>();
     public ArrayList<DailyEngagementModel> last7EngagementModels = new ArrayList<>();
+    private ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private String carType = "";
     private String modeOfTransportation = "";
     public String entryDate = "";
@@ -93,6 +96,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private RelativeLayout myCarView, publicTransportView, carPoolView, motorBikeView, bikeView, walkView;
     private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
     public boolean isResourcesTab = false;
+    public boolean isEditInterests = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -120,6 +124,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         editCarIcon = findViewById(R.id.editCarIcon);
         addDataIcon = findViewById(R.id.addDataIcon);
         notificationImageView = findViewById(R.id.notificationImageView);
+        searchIcon = findViewById(R.id.searchIcon);
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
@@ -133,18 +138,28 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             startActivity(intent);
         });
 
+        searchIcon.setOnClickListener(view -> {
+
+        });
+
         editCarIcon.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
                 showSnackbar(this, "Please login first", false);
                 return;
             }
-            Intent intent = new Intent(this, AddCar.class);
-            if (userModel.carModel != null) {
-                intent.putExtra("updateCar", true);
-                intent.putExtra("carModel", userModel.carModel);
+            if (isEditInterests) {
+                Intent intent = new Intent(this, ChooseYourInterest.class);
+                intent.putExtra("userModel", userModel);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(this, AddCar.class);
+                if (userModel.carModel != null) {
+                    intent.putExtra("updateCar", true);
+                    intent.putExtra("carModel", userModel.carModel);
+                }
+                startActivityForResult(intent, 111);
             }
-            startActivityForResult(intent, 111);
         });
 
         graphIcon.setOnClickListener(view -> {
@@ -208,6 +223,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         if (editCarIcon.getVisibility() != View.GONE) {
             editCarIcon.setVisibility(View.GONE);
         }
+        if (searchIcon.getVisibility() != View.GONE) {
+            searchIcon.setVisibility(View.GONE);
+        }
 
         if (pageNum == 1) {
             titleText.setText("Home");
@@ -229,11 +247,19 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (addDataIcon.getVisibility() != View.VISIBLE) {
                 addDataIcon.setVisibility(View.VISIBLE);
             }
+            isEditInterests = false;
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("GHG Rewards Portal");
+            titleText.setText("Ask Luta Community");
+            isEditInterests = true;
+            if (editCarIcon.getVisibility() != View.VISIBLE) {
+                editCarIcon.setVisibility(View.VISIBLE);
+            }
+            if (searchIcon.getVisibility() != View.VISIBLE) {
+                searchIcon.setVisibility(View.VISIBLE);
+            }
         } else if (pageNum == 4) {
             titleText.setText("Shop Green");
         } else if (pageNum == 5) {
@@ -314,7 +340,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
             }
             counter();
-        } else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
+        } /*else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
             ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
             if (furnaceAuditModels.size() > 0) {
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
@@ -322,13 +348,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (rewards != null) {
                 rewards.setFurance(furnaceAuditModel);
             }
-        } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
+        }*/ else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
             counter();
-        } else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
+        }/* else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
@@ -337,7 +363,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (rewards != null) {
                 rewards.setAcAudit(airConditionAuditModel);
             }
-        } else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
+        }*/ else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
             ArrayList<AutoMobileAuditModel> automobileAudits = AutoMobileAuditModel.autoMobileAuditModels(jsonElement);
             if (automobileAudits.size() > 0) {
                 autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
@@ -374,6 +400,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (nrCanAutoMobileAuditModels.size() > 0) {
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
             }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
+            questionModels = QuestionModel.getQuestionModels(jsonElement);
+
             counter();
         } else if (apiTag.equalsIgnoreCase(changePassword)) {
 
@@ -448,14 +478,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private void setViewPager(ViewPager viewPager) {
         resourcesFrag = new Resources();
         home = new Home();
-        rewards = new Rewards();
+        ask = new Ask();
         more = new More();
         challenge = new Challenge();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
         fragmentAdapter.addFragment(challenge);
-        fragmentAdapter.addFragment(rewards);
+        fragmentAdapter.addFragment(ask);
         fragmentAdapter.addFragment(resourcesFrag);
         fragmentAdapter.addFragment(more);
         viewPager.setAdapter(fragmentAdapter);
@@ -639,13 +669,16 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, 0).apply();
 
             if (home != null) {
-                home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel);
+                home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel, nrCanAutoMobileAuditModel);
             }
-            if (rewards != null) {
+            /*if (rewards != null) {
                 rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel, autoMobileAuditModel);
-            }
+            }*/
             if (more != null) {
                 more.setView(userModel);
+            }
+            if (ask != null) {
+                ask.setAdapter(questionModels, userModel);
             }
             if (challenge != null) {
                 challenge.setView(dailyEngagementModels, last7EngagementModels);
@@ -724,7 +757,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     }
 
     private void callApis() {
-        totalApiCount = 9;
+        totalApiCount = 10;
         apiCounter = 0;
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -744,6 +777,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
         getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
+        getQuestion(this, "1", getQuestionsApi);
     }
 
     public void getFuranceAudit() {

@@ -30,7 +30,7 @@ public class UserModel implements Parcelable {
     public int total_kilometers;
     public int refer_user_id;
     public UserCarModel carModel;
-    public ArrayList<UserCategoryInfoModel> userCategoryInfoModelArrayList;
+    public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
 
     public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers, int refer_user_id) {
         this.id = id;
@@ -88,8 +88,8 @@ public class UserModel implements Parcelable {
             carModel = UserCarModel.userCarModel(carInfo);
         }
 
-        userCategoryInfoModelArrayList = new ArrayList<>();
-        userCategoryInfoModelArrayList = userCategoryInfoModels(jsonObject.get("userCategoryInfo").getAsJsonArray());
+        userCategoryInfo = new ArrayList<>();
+        userCategoryInfo = userCategoryInfoModels(jsonObject.get("userCategoryInfo").getAsJsonArray());
     }
 
     @Override
@@ -116,6 +116,7 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.total_kilometers);
         dest.writeInt(this.refer_user_id);
         dest.writeParcelable(this.carModel, flags);
+        dest.writeList(this.userCategoryInfo);
     }
 
     protected UserModel(Parcel in) {
@@ -136,6 +137,8 @@ public class UserModel implements Parcelable {
         this.total_kilometers = in.readInt();
         this.refer_user_id = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
+        this.userCategoryInfo = new ArrayList<UserCategoryInfoModel>();
+        in.readList(this.userCategoryInfo, UserCategoryInfoModel.class.getClassLoader());
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

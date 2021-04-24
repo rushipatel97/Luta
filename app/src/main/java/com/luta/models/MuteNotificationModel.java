@@ -1,10 +1,13 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class MuteNotificationModel {
+public class MuteNotificationModel implements Parcelable {
     private int id;
     private int fkUserId;
     private String fkReferenceId;
@@ -36,4 +39,36 @@ public class MuteNotificationModel {
         fkReferenceId = Commons.getJsonString(jsonObject, "fkReferenceId");
         ReferenceType = Commons.getJsonString(jsonObject, "ReferenceType");
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeInt(this.fkUserId);
+        dest.writeString(this.fkReferenceId);
+        dest.writeString(this.ReferenceType);
+    }
+
+    protected MuteNotificationModel(Parcel in) {
+        this.id = in.readInt();
+        this.fkUserId = in.readInt();
+        this.fkReferenceId = in.readString();
+        this.ReferenceType = in.readString();
+    }
+
+    public static final Creator<MuteNotificationModel> CREATOR = new Creator<MuteNotificationModel>() {
+        @Override
+        public MuteNotificationModel createFromParcel(Parcel source) {
+            return new MuteNotificationModel(source);
+        }
+
+        @Override
+        public MuteNotificationModel[] newArray(int size) {
+            return new MuteNotificationModel[size];
+        }
+    };
 }

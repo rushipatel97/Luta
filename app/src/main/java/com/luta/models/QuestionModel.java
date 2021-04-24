@@ -1,22 +1,27 @@
 package com.luta.models;
 
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
-public class QuestionModel {
+import java.util.ArrayList;
 
-    private int id;
-    private int fkUserId;
-    private String title;
-    private String description;
-    private String category;
-    private int likeCount;
-    private int replyCount;
-    private int isLikeByYou;
-    private int createdtimestamp;
+public class QuestionModel implements Parcelable {
+
+    public int id;
+    public int fkUserId;
+    public String title;
+    public String description;
+    public String category;
+    public int likeCount;
+    public int replyCount;
+    public int isLikeByYou;
+    public long createdtimestamp;
     public UserModel userModel = new UserModel();
-
 
     public QuestionModel() {
 
@@ -31,6 +36,20 @@ public class QuestionModel {
         return null;
     }
 
+    public static ArrayList<QuestionModel> getQuestionModels(JsonElement jsonElement) {
+        ArrayList<QuestionModel> questionModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            JsonArray jsonArray = jsonElement.getAsJsonArray();
+            for (int i = 0; i < jsonArray.size(); i++) {
+                QuestionModel answerModel = new QuestionModel();
+                answerModel.decodeJson(jsonArray.get(i).getAsJsonObject());
+                questionModels.add(answerModel);
+            }
+            return questionModels;
+        }
+        return questionModels;
+    }
+
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fkUserId = Commons.getJsonInt(jsonObject, "fkUserId");
@@ -40,10 +59,56 @@ public class QuestionModel {
         likeCount = Commons.getJsonInt(jsonObject, "likeCount");
         replyCount = Commons.getJsonInt(jsonObject, "replyCount");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
-        createdtimestamp = Commons.getJsonInt(jsonObject, "createdtimestamp");
+        createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
-        if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
-            userModel.decodeJson(jsonObject.get("user").getAsJsonObject());
+        JsonObject user = Commons.getJsonObject(jsonObject, "user");
+        userModel = new UserModel();
+        if (user != null) {
+            userModel.decodeJson(user);
         }
     }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeInt(this.fkUserId);
+        dest.writeString(this.title);
+        dest.writeString(this.description);
+        dest.writeString(this.category);
+        dest.writeInt(this.likeCount);
+        dest.writeInt(this.replyCount);
+        dest.writeInt(this.isLikeByYou);
+        dest.writeLong(this.createdtimestamp);
+        dest.writeParcelable(this.userModel, flags);
+    }
+
+    protected QuestionModel(Parcel in) {
+        this.id = in.readInt();
+        this.fkUserId = in.readInt();
+        this.title = in.readString();
+        this.description = in.readString();
+        this.category = in.readString();
+        this.likeCount = in.readInt();
+        this.replyCount = in.readInt();
+        this.isLikeByYou = in.readInt();
+        this.createdtimestamp = in.readLong();
+        this.userModel = in.readParcelable(UserModel.class.getClassLoader());
+    }
+
+    public static final Creator<QuestionModel> CREATOR = new Creator<QuestionModel>() {
+        @Override
+        public QuestionModel createFromParcel(Parcel source) {
+            return new QuestionModel(source);
+        }
+
+        @Override
+        public QuestionModel[] newArray(int size) {
+            return new QuestionModel[size];
+        }
+    };
 }

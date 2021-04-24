@@ -22,8 +22,20 @@
             android:padding="8dp"
             android:scaleType="fitCenter"
             android:src="@drawable/edit_icon"
-            android:tint="@color/white"
-            android:visibility="gone" />
+            android:visibility="gone"
+            app:tint="@color/white" />
+
+        <ImageView
+            android:id="@+id/searchIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="10dp"
+            android:visibility="gone"
+            android:layout_marginEnd="10dp"
+            android:layout_alignParentEnd="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/search"
+            app:tint="@color/white" />
 
         <ImageView
             android:id="@+id/addDataIcon"
@@ -186,7 +198,6 @@
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1">
-
 
             <ImageView
                 android:id="@+id/rewardsTab"

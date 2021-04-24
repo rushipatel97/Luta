@@ -19,6 +19,9 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.luta.R;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+
 public class Commons {
 
     // 0=>1-5 years old, 1=>6-10, 2=>11-15, 3=>15+
@@ -91,10 +94,17 @@ public class Commons {
     public static final String postAutomobileAPi = "postAutomobileAPi";
     public static final String updateAutomobileAPi = "updateAutomobileAPi";
     public static final String getNrCanAutomobileAPi = "getNrCanAutomobileAPi";
+    public static final String getQuestionsApi = "getQuestionsApi";
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
     public static final String nrcanPostApi = "nrcanPostApi";
     public static final String changePassword = "changePassword";
+    public static final String addQuestions = "addQuestions";
+    public static final String updateQuestions = "updateQuestions";
+    public static final String getAnswers = "getAnswers";
+    public static final String getAnswersReply = "getAnswersReply";
+    public static final String postAnswers = "postAnswers";
+    public static final String likeQuestionAnswers = "likeQuestionAnswers";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -290,5 +300,10 @@ public class Commons {
     public static void callReadWritePermission(Context context) {
         ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE,
                 Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
+    }
+
+    public static String getDateString(long timeStamp){
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM HH:mm");
+        return formatter.format(new Date((timeStamp)));
     }
 }

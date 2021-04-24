@@ -19,15 +19,16 @@ import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AnswerModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
+import com.luta.models.LikeModel;
 import com.luta.models.MuteNotificationModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.ProofPurchaseModel;
-import com.luta.models.AnswerModel;
 import com.luta.models.QuestionModel;
 import com.luta.models.RedemRequestModel;
 import com.luta.models.TestDriveModel;
@@ -688,7 +689,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("answer?questionid =" + questionid + "&answerid=" + answerid, authToken);
+            Call<JsonElement> call = apiService.getserviceCall("answer?questionid=" + questionid + "&answerid=" + answerid, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -727,34 +728,51 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void getQuestion(Context context, int filter, String tag) {
+    public void likeQuestionAnswer(Context context, LikeModel likeModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("question?filter =" + filter, authToken);
+            Call<JsonElement> call = apiService.putserviceCall("like", authToken, likeModel);
             servicecall(context, call, tag);
         }
     }
 
-    public void searchQuestion(Context context, String searchterm ,String tag) {
+    public void getQuestion(Context context, String filter, String tag) {
         if (context != null && !isDestroyed()) {
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("question/searchquestion?searchterm ="+searchterm , authToken);
+            Call<JsonElement> call = apiService.getStatesServiceCall("question?filter=" + filter);
             servicecall(context, call, tag);
         }
     }
 
-    public void searchQuestionById(Context context, String questionid ,String tag) {
+    public void addQuestion(Context context, QuestionModel questionModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("question/questionbyid?questionid  =" +questionid , authToken);
+            Call<JsonElement> call = apiService.serviceCall("question", authToken, questionModel);
             servicecall(context, call, tag);
         }
     }
 
-    public void updateQuestion(Context context, int questionId , QuestionModel questionModel, String tag) {
+    public void searchQuestion(Context context, String searchterm, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("question/searchquestion?searchterm=" + searchterm, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void searchQuestionById(Context context, String questionid, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("question/questionbyid?questionid  =" + questionid, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void updateQuestion(Context context, int questionId, QuestionModel questionModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.putQuestion("question/" + questionId, authToken, questionModel);
