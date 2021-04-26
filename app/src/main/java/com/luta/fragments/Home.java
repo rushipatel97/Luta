@@ -55,6 +55,7 @@ public class Home extends Fragment {
         RelativeLayout dailyGHGView = view.findViewById(R.id.dailyGHGView);
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
         RelativeLayout dealsPromotions = view.findViewById(R.id.dealsPromotions);
+        RelativeLayout qaView = view.findViewById(R.id.qaView);
 
         editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
         centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
@@ -73,6 +74,13 @@ public class Home extends Fragment {
         centralAcTextReportAuditText.setText("Central AC Audit");
         automobileText.setText("Start Your");
         automobileAuditReportText.setText("Automobile Audit");
+
+        qaView.setOnClickListener(view -> {
+            if (getActivity() instanceof BottomNavigation) {
+                ((BottomNavigation) getActivity()).setTab(3);
+                ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
+            }
+        });
 
         dealsPromotions.setOnClickListener(view -> {
             if (getActivity() instanceof BottomNavigation) {

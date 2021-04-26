@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="15dp"
+    android:layout_marginTop="15dp"
+    android:id="@+id/mainRelative"
+    android:background="@drawable/unselected_button_interests">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text="@string/heating_cooling"
+        android:textAllCaps="false"
+        android:textColor="@color/black"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_toEndOf="@id/textView"
+        android:contentDescription="@string/app_name"
+        android:padding="11dp"
+        android:src="@drawable/add_circle" />
+</RelativeLayout>

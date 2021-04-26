@@ -17,6 +17,7 @@ import static com.luta.utils.Commons.postAnswers;
 public class ReplyScreen extends BaseActivity implements ResponseInterface {
 
     private QuestionModel questionModel = null;
+    private boolean isEdit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,6 +33,11 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         AnswerModel answerModel = getIntent().getParcelableExtra("answerModel");
         if (answerModel == null) {
             questionModel = getIntent().getParcelableExtra("questionModel");
+        }else{
+             isEdit = getIntent().getBooleanExtra("isEdit", false);
+            if (isEdit){
+                emailEditText.setText(answerModel.answer);
+            }
         }
 
         signUpButtonButton.setOnClickListener(view -> {
@@ -50,10 +56,17 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
             } else {
                 int fkParentAnswerId = getIntent().getIntExtra("fkParentAnswerId", 0);
                 answerModel1.fkQuestionId = answerModel.fkQuestionId;
-                answerModel1.fkParentAnswerId = fkParentAnswerId == 0 ? answerModel.id : fkParentAnswerId;
+                answerModel1.fkParentAnswerId = fkParentAnswerId;
             }
 
-            postAnswer(this, answerModel1, postAnswers);
+            if (isEdit){
+                if (answerModel != null) {
+                    updateAnswer(this, answerModel.id, answerModel1, postAnswers);
+                }
+            }else{
+                postAnswer(this, answerModel1, postAnswers);
+            }
+
         });
     }
 

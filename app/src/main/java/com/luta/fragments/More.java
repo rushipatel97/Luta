@@ -19,14 +19,13 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
-import com.google.android.gms.tasks.OnCompleteListener;
-import com.google.android.gms.tasks.Task;
+import com.bumptech.glide.Glide;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.google.firebase.dynamiclinks.ShortDynamicLink;
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.BottomNavigation;
+import com.luta.activities.ProfileImageScreen;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
 import com.luta.activities.WelcomeScreen;
@@ -35,12 +34,15 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
 
+import de.hdodenhof.circleimageview.CircleImageView;
+
 public class More extends Fragment {
 
     private View view;
     private TextView userNameTextView;
     private TextView addCarText;
     private UserModel userModel;
+    private CircleImageView userImageView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -60,11 +62,25 @@ public class More extends Fragment {
         TextView logoutText = view.findViewById(R.id.logoutText);
         TextView changePasswordTextView = view.findViewById(R.id.changePasswordTextView);
         TextView referFriendTextView = view.findViewById(R.id.referFriendTextView);
+        TextView editTextView = view.findViewById(R.id.editTextView);
         userNameTextView = view.findViewById(R.id.userNameTextView);
         RelativeLayout view2 = view.findViewById(R.id.view2);
         RelativeLayout view4 = view.findViewById(R.id.view4);
         RelativeLayout loginSignUpView = view.findViewById(R.id.loginSignUpView);
         RelativeLayout userInfoView = view.findViewById(R.id.userInfoView);
+        userImageView = view.findViewById(R.id.userImageView);
+
+        userImageView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
+            intent.putExtra("userModel", userModel);
+            getActivity().startActivityForResult(intent, 125);
+        });
+
+        editTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
+            intent.putExtra("userModel", userModel);
+            getActivity().startActivityForResult(intent, 125);
+        });
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
@@ -84,7 +100,7 @@ public class More extends Fragment {
             ProgressDialog progressDialog = ProgressDialog.show(getActivity());
             FirebaseDynamicLinks.getInstance().createDynamicLink()
                     .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
-        .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                    .setDomainUriPrefix("https://luta.page.link") // Set parameters
                     .setSocialMetaTagParameters(
                             new DynamicLink.SocialMetaTagParameters.Builder()
                                     .setDescription("")
@@ -218,6 +234,10 @@ public class More extends Fragment {
             if (userNameTextView != null) {
                 userNameTextView.setText(userName);
             }
+            String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
+            if (!getActivity().isDestroyed()) {
+                Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userImageView);
+            }
         }
     }
 
@@ -227,6 +247,10 @@ public class More extends Fragment {
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         if (userNameTextView != null) {
             userNameTextView.setText(userName);
+        }
+        String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
+        if (getActivity() != null && !getActivity().isDestroyed() && userImageView != null) {
+            Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userImageView);
         }
     }
 

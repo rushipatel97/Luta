@@ -30,14 +30,9 @@
 
     </RelativeLayout>
 
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_above="@id/nextButton"
-        android:layout_below="@id/topLayout"
-        android:overScrollMode="never">
-
         <RelativeLayout
+            android:layout_above="@id/nextButton"
+            android:layout_below="@id/topLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -52,7 +47,7 @@
                 android:gravity="start|center"
                 android:text="Choose Your Interests"
                 android:textColor="@color/appGreen"
-                android:textSize="15dp" />
+                android:textSize="18dp" />
 
             <TextView
                 android:id="@+id/plzText"
@@ -67,7 +62,13 @@
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
-            <RelativeLayout
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_below="@+id/plzText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+
+            <!--<RelativeLayout
                 android:id="@+id/heatingCoolingView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -291,10 +292,9 @@
                     android:padding="11dp"
                     android:src="@drawable/add_circle" />
 
-            </RelativeLayout>
+            </RelativeLayout>-->
 
         </RelativeLayout>
-    </ScrollView>
 
     <TextView
         android:id="@+id/nextButton"

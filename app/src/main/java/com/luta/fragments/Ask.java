@@ -1,10 +1,14 @@
 package com.luta.fragments;
 
+import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -15,17 +19,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 import com.luta.activities.AskQuestionScreen;
+import com.luta.activities.BottomNavigation;
 import com.luta.adapters.AdapterAskLutaCommunity;
 import com.luta.models.QuestionModel;
 import com.luta.models.UserModel;
 
 import java.util.ArrayList;
 
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.utils.Commons.getQuestionsRefreshApi;
+
 public class Ask extends Fragment {
 
     private View view;
     private RecyclerView queRecyclerView;
     private UserModel userModel;
+    private TextView askButton;
+    private boolean isFirst = true;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -37,19 +47,80 @@ public class Ask extends Fragment {
 
     private void setids() {
         queRecyclerView = view.findViewById(R.id.queRecyclerView);
-        TextView askButton = view.findViewById(R.id.askButton);
+        askButton = view.findViewById(R.id.askButton);
+        ImageView notificationImageView = view.findViewById(R.id.notificationImageView);
+
+        notificationImageView.setOnClickListener(view -> {
+            showDialog();
+        });
 
         askButton.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), AskQuestionScreen.class);
             intent.putExtra("userModel", userModel);
-            startActivity(intent);
+            getActivity().startActivityForResult(intent, 112);
         });
     }
 
     public void setAdapter(ArrayList<QuestionModel> questionModels, UserModel userModel) {
         this.userModel = userModel;
+        if (userModel == null) {
+            askButton.setVisibility(View.GONE);
+        }
         AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(getActivity(), questionModels);
         queRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
         queRecyclerView.setAdapter(adapterAskLutaCommunity);
+    }
+
+    public void showDialog() {
+        final Dialog dialog = new Dialog(getActivity());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_options);
+        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+
+        TextView option1 = dialog.findViewById(R.id.option1);
+        TextView option2 = dialog.findViewById(R.id.option2);
+        ImageView option1ImageView = dialog.findViewById(R.id.option1ImageView);
+        ImageView option2ImageView = dialog.findViewById(R.id.option2ImageView);
+
+        if (isFirst) {
+            option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.black));
+
+            option1ImageView.setVisibility(View.VISIBLE);
+            option2ImageView.setVisibility(View.GONE);
+        } else {
+            option1.setTextColor(getActivity().getResources().getColor(R.color.black));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+
+            option2ImageView.setVisibility(View.VISIBLE);
+            option1ImageView.setVisibility(View.GONE);
+        }
+
+        option1.setOnClickListener(view -> {
+            option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.black));
+
+            option1ImageView.setVisibility(View.VISIBLE);
+            option2ImageView.setVisibility(View.GONE);
+
+            isFirst = true;
+            ((BottomNavigation) getActivity()).getQuestion(getActivity(), "1", getQuestionsRefreshApi);
+            dialog.dismiss();
+        });
+
+        option2.setOnClickListener(view -> {
+            option1.setTextColor(getActivity().getResources().getColor(R.color.black));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+
+            option2ImageView.setVisibility(View.VISIBLE);
+            option1ImageView.setVisibility(View.GONE);
+
+            isFirst = false;
+            ((BottomNavigation) getActivity()).getQuestion(getActivity(), "2", getQuestionsRefreshApi);
+            dialog.dismiss();
+        });
+
+        dialog.getWindow().setLayout(WRAP_CONTENT, WRAP_CONTENT);
+        dialog.show();
     }
 }

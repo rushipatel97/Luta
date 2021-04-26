@@ -1,10 +1,14 @@
 package com.luta.activities;
 
+import android.app.Dialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -12,15 +16,18 @@ import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.QuestionModel;
+import com.luta.models.UserCategoryInfoModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
+import org.w3c.dom.Text;
+
 import java.util.ArrayList;
 
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.addQuestions;
-import static com.luta.utils.Commons.getInt;
 import static com.luta.utils.Commons.updateQuestions;
 
 public class AskQuestionScreen extends BaseActivity implements ResponseInterface {
@@ -31,7 +38,10 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
     private boolean isFromEdit;
     private QuestionModel editQuestionModel;
     private UserModel userModel;
-    private int selectedCategory;
+    private boolean updateProfile;
+    private int selectedCategory = -1;
+    private String title = "";
+    private String description = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,11 +52,22 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
     }
 
     private void setIds() {
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         TextView submitButton = findViewById(R.id.submitButton);
         TextView selectCategoryEditText = findViewById(R.id.selectCategoryEditText);
         EditText selectTitleEditText = findViewById(R.id.selectTitleEditText);
         EditText descriptionEditText = findViewById(R.id.descriptionEditText);
         categorySpinner = findViewById(R.id.categorySpinner);
+        TextView keepText2 = findViewById(R.id.keepText2);
+
+        keepText2.setOnClickListener(view -> {
+            Intent intent = new Intent();
+            intent.putExtra("isImage", true);
+            setResult(RESULT_OK, intent);
+            finish();
+        });
 
         categories.add("Heating & Cooling");
         categories.add("Dailty Transportation");
@@ -55,6 +76,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         categories.add("Food Emissions");
         categories.add("Travel");
         categories.add("Water");
+        categories.add("Other");
 
         selectCategoryEditText.setOnClickListener(view -> categorySpinner.performClick());
 
@@ -88,12 +110,19 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
 
             selectTitleEditText.setText(editQuestionModel.title);
             descriptionEditText.setText(editQuestionModel.description);
+            isFirst = false;
             categorySpinner.setSelection(Integer.parseInt(editQuestionModel.category));
         }
 
         submitButton.setOnClickListener(view -> {
-            String title = selectTitleEditText.getText().toString().trim();
-            String description = descriptionEditText.getText().toString().trim();
+            title = selectTitleEditText.getText().toString().trim();
+            description = descriptionEditText.getText().toString().trim();
+
+            if (selectedCategory == -1) {
+                showMessage("Please select Category");
+                return;
+            }
+
             if (title.equalsIgnoreCase("")) {
                 showMessage("Please enter title");
                 return;
@@ -104,30 +133,89 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
                 return;
             }
 
-            if (isFromEdit) {
-                editQuestionModel.category = String.valueOf(selectedCategory);
-                editQuestionModel.title = title;
-                editQuestionModel.description = description;
-                updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
-            } else {
-                int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userModel.userCategoryInfo != null) {
 
-                QuestionModel questionModel = new QuestionModel();
-                questionModel.category = String.valueOf(selectedCategory);
-                questionModel.title = title;
-                questionModel.description = description;
-                questionModel.fkUserId = userId;
-                addQuestion(this, questionModel, addQuestions);
+                boolean notInList = true;
+                for (int i = 0; i < userModel.userCategoryInfo.size(); i++) {
+                    if (userModel.userCategoryInfo.get(i).category.equalsIgnoreCase(String.valueOf(selectedCategory))) {
+                        notInList = false;
+                        break;
+                    }
+                }
+                if (notInList) {
+                    showInterestsDialog();
+                    return;
+                }
             }
+
+            callApi();
         });
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(addQuestions)) {
-            showMessage("Question added");
+            showMessage("Posted");
+            Intent intent = new Intent();
+            intent.putExtra("updateProfile", true);
+            setResult(RESULT_OK, intent);
+            finish();
         } else if (apiTag.equalsIgnoreCase(updateQuestions)) {
-            showMessage("Question updated");
+            showMessage("Updated");
+
+            Intent intent = new Intent();
+            intent.putExtra("updateProfile", true);
+            setResult(RESULT_OK, intent);
+            finish();
+        } else if (apiTag.equalsIgnoreCase("updateProfile")) {
+            callApi();
+        }
+    }
+
+    private void showInterestsDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_outside_your_intrest);
+
+        TextView okText = dialog.findViewById(R.id.okText);
+        TextView notAtMoment = dialog.findViewById(R.id.notAtMoment);
+
+        notAtMoment.setOnClickListener(view -> {
+            dialog.dismiss();
+            callApi();
+        });
+
+        okText.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            updateProfile = true;
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            UserCategoryInfoModel userCategoryInfoModel = new UserCategoryInfoModel(0, userId, String.valueOf(selectedCategory));
+            userModel.userCategoryInfo.add(userCategoryInfoModel);
+            updateUser(this, userModel, "updateProfile");
+        });
+
+        dialog.getWindow().setLayout(WRAP_CONTENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void callApi() {
+        if (isFromEdit) {
+            editQuestionModel.category = String.valueOf(selectedCategory);
+            editQuestionModel.title = title;
+            editQuestionModel.description = description;
+            updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
+        } else {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            QuestionModel questionModel = new QuestionModel();
+            questionModel.category = String.valueOf(selectedCategory);
+            questionModel.title = title;
+            questionModel.description = description;
+            questionModel.fkUserId = userId;
+            addQuestion(this, questionModel, addQuestions);
         }
     }
 }

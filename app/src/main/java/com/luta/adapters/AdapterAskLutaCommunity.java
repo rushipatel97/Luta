@@ -48,7 +48,7 @@ public class AdapterAskLutaCommunity extends RecyclerView.Adapter<AdapterAskLuta
         QuestionModel questionModel = questionModels.get(position);
         holder.textView.setText(questionModel.title);
 
-        holder.textView.setOnClickListener(view -> {
+        holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context, QAndAListing.class);
             intent.putExtra("questionModel", questionModel);
             context.startActivity(intent);

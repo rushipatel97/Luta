@@ -5,6 +5,12 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
+    <LinearLayout
+        android:focusable="true"
+        android:focusableInTouchMode="true"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"/>
+
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
@@ -19,7 +25,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Ask Question"
+            android:text="Post Question/Thought"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -70,7 +76,7 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_bold"
                     android:gravity="start|center"
-                    android:text="Tips on getting good answers quickly"
+                    android:text="Tips on getting good responses quickly"
                     android:textColor="@color/appGreen"
                     android:textSize="13dp" />
 
@@ -95,7 +101,7 @@
                     android:layout_toEndOf="@id/dotImage"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Keep Your question short and to the point"
+                    android:text="Keep your post short and to the point"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -120,7 +126,7 @@
                     android:layout_toEndOf="@id/dotImage1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Please ensure your question is relevant to the category"
+                    android:text="Please ensure your post is relevant to the category"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -227,6 +233,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:hint="Type"
+                android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
@@ -240,7 +247,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Description"
+                android:text="Question/Thought"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -249,6 +256,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="80dp"
+                android:inputType="textCapSentences"
                 android:layout_below="@id/descriptionText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"

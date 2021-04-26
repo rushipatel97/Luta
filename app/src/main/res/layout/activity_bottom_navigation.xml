@@ -206,7 +206,7 @@
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
                 android:padding="2dp"
-                android:src="@drawable/report_inactive" />
+                android:src="@drawable/qaunselected" />
 
             <TextView
                 android:id="@+id/rewardsText"
@@ -215,7 +215,7 @@
                 android:layout_below="@id/rewardsTab"
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Rewards"
+                android:text="Community"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="9dp" />
         </RelativeLayout>

@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.ConnectivityManager;
+import android.net.Uri;
 import android.os.StrictMode;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -11,10 +12,13 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.activities.BottomNavigation;
+import com.luta.activities.ProfileImageScreen;
 import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
 import com.luta.interfaces.ResponseInterface;
@@ -684,7 +688,6 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     //Q&A Question
-
     public void getAnswer(Context context, int questionid, int answerid, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -745,6 +748,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getQuestionById(Context context, int questionid, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("question/questionbyid?questionid=" + questionid, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void addQuestion(Context context, QuestionModel questionModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -795,7 +807,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(UsergetApi) &&
                 !tag.equalsIgnoreCase(GetDailyChallenge) &&
                 !tag.equalsIgnoreCase(Get7DaysChallenge) &&
-                !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
+                !tag.equalsIgnoreCase(getNrCanAutomobileAPi) &&
+                !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
 
@@ -811,6 +824,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(UsergetApi) &&
                             !tag.equalsIgnoreCase(GetDailyChallenge) &&
                             !tag.equalsIgnoreCase(Get7DaysChallenge) &&
+                            !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
                     }
@@ -917,6 +931,7 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.profilepic, userModel.profile_image).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
 
         String token = FirebaseInstanceId.getInstance().getToken();
@@ -924,10 +939,19 @@ public class BaseActivity extends AppCompatActivity {
                 authToken, "", "0", token, "1");
         updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
-        Intent intent = new Intent(this, BottomNavigation.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        if (!isLogin) {
+            Intent intent = new Intent(this, ProfileImageScreen.class);
+            intent.putExtra("userModel", userModel);
+            intent.putExtra("isSignup", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        } else {
+            Intent intent = new Intent(this, BottomNavigation.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        }
     }
 
     @NonNull
@@ -959,5 +983,45 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
         return true;
+    }
+
+    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String description){
+        int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        ProgressDialog progressDialog = ProgressDialog.show(this);
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://lutaapp.myshopify.com?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
+                .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                .setSocialMetaTagParameters(
+                        new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setDescription(description)
+                                .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
+                                .build())
+                .setAndroidParameters(
+                        new DynamicLink.AndroidParameters.Builder("com.luta")
+                                .setMinimumVersion(1)
+                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta"))
+                                .build())
+                .setIosParameters(
+                        new DynamicLink.IosParameters.Builder("com.luta.ios")
+                                .setIpadBundleId("com.luta.ios")
+                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
+                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
+                                .setMinimumVersion("1.0")
+                                .setCustomScheme("https://lutaapp.myshopify.com")
+                                .setAppStoreId("1534405188")
+                                .build())
+                .buildShortDynamicLink()
+                .addOnCompleteListener(task -> {
+                    progressDialog.dismiss();
+                    if (task.isSuccessful()) {
+                        String shortLink = task.getResult().getShortLink().toString();
+
+                        Intent shareIntent = new Intent();
+                        shareIntent.setAction(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Check this out! Interesting sustainable living discussions on the Luta app\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                    }
+                });
     }
 }

@@ -52,7 +52,7 @@
         android:gravity="top|start"
         android:hint="Type"
         android:importantForAutofill="no"
-        android:inputType="textEmailAddress"
+        android:inputType="textCapSentences"
         android:padding="10dp"
         android:textColor="@color/black"
         android:textColorHint="@color/hint"

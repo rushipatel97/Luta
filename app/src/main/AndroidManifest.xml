@@ -23,10 +23,17 @@
         android:usesCleartextTraffic="true"
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup">
+        <activity android:name=".activities.ProfileImageScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar"/>
+        <activity
+            android:name=".activities.SearchQuestionScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar1" />
         <activity
             android:name=".activities.ReplyScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar"/>
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.AskQuestionScreen"
             android:screenOrientation="portrait"
@@ -167,10 +174,6 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.QAndAListing"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity
-            android:name=".activities.AskLutaCommunity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
 

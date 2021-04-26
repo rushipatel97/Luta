@@ -1,12 +1,17 @@
 package com.luta.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.adapters.AdapterChooseInterests;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.UserCategoryInfoModel;
@@ -16,14 +21,16 @@ import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
-public class ChooseYourInterest extends BaseActivity implements ResponseInterface {
-    private ImageView imageView1, imageView2, imageView3, imageView4, imageView5, imageView6, imageView7;
-    private TextView textView, textView1, textView2, textView3, textView4, textView5, textView6;
-    private RelativeLayout heatingCoolingView, dailyTransView, sustainableFashionView, singleUsePlasticView, foodEmissionsView, travelView, waterView;
-    private boolean isHeatingSelected, isDailyTransSelected, isSustainableFashionSelected, isSingleUsePlasticSelected,
-            isFoodEmissionSelected, isTravelSelected, isWaterSelected;
+public class ChooseYourInterest extends BaseActivity implements ResponseInterface, AdapterChooseInterests.SendIds {
+    /*  private ImageView imageView1, imageView2, imageView3, imageView4, imageView5, imageView6, imageView7;
+      private TextView textView, textView1, textView2, textView3, textView4, textView5, textView6;
+      private RelativeLayout heatingCoolingView, dailyTransView, sustainableFashionView, singleUsePlasticView, foodEmissionsView, travelView, waterView;
+      private boolean isHeatingSelected, isDailyTransSelected, isSustainableFashionSelected, isSingleUsePlasticSelected,
+              isFoodEmissionSelected, isTravelSelected, isWaterSelected;*/
     private UserModel userModel;
     private ArrayList<Integer> integers = new ArrayList<>();
+    private AdapterChooseInterests adapterChooseInterests;
+    private boolean isSignup;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,16 +38,64 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         setContentView(R.layout.activity_choose_interest);
 
         userModel = getIntent().getParcelableExtra("userModel");
+        isSignup = getIntent().getBooleanExtra("isSignup", false);
 
-        heatingCoolingView = findViewById(R.id.heatingCoolingView);
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+        TextView nextButton = findViewById(R.id.nextButton);
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
+
+        if (isSignup){
+            backIcon.setVisibility(View.GONE);
+        }
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        ArrayList<UserCategoryInfoModel> model = new ArrayList<>();
+        model.add(new UserCategoryInfoModel(0, userId, "Heating & Cooling"));
+        model.add(new UserCategoryInfoModel(1, userId, "Daily Transportation"));
+        model.add(new UserCategoryInfoModel(2, userId, "Sustainable Fashion"));
+        model.add(new UserCategoryInfoModel(3, userId, "Single-Use Items"));
+        model.add(new UserCategoryInfoModel(4, userId, "Food Emissions"));
+        model.add(new UserCategoryInfoModel(5, userId, "Travel"));
+        model.add(new UserCategoryInfoModel(6, userId, "Water"));
+        model.add(new UserCategoryInfoModel(7, userId, "Other"));
+
+        nextButton.setOnClickListener(view -> {
+            if (integers.size() == 0) {
+                showMessage("Please select atleast one interest");
+                return;
+            }
+            ArrayList<UserCategoryInfoModel> userCategoryInfoModels = new ArrayList<>();
+            for (int i = 0; i < integers.size(); i++) {
+                UserCategoryInfoModel userCategoryInfoModel = new UserCategoryInfoModel(0, userId, String.valueOf(integers.get(i)));
+                userCategoryInfoModels.add(userCategoryInfoModel);
+            }
+            userModel.userCategoryInfo = userCategoryInfoModels;
+
+            updateUser(this, userModel, "");
+        });
+
+        if (userModel.userCategoryInfo != null) {
+            for (int i = 0; i < userModel.userCategoryInfo.size(); i++) {
+                integers.add(Integer.valueOf(userModel.userCategoryInfo.get(i).category));
+            }
+        }
+
+        adapterChooseInterests = new AdapterChooseInterests(this, model, integers);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapterChooseInterests);
+
+                /*heatingCoolingView = findViewById(R.id.heatingCoolingView);
         dailyTransView = findViewById(R.id.dailyTransView);
         sustainableFashionView = findViewById(R.id.sustainableFashionView);
         singleUsePlasticView = findViewById(R.id.singleUsePlasticView);
         foodEmissionsView = findViewById(R.id.foodEmissionsView);
         travelView = findViewById(R.id.travelView);
-        waterView = findViewById(R.id.waterView);
+        waterView = findViewById(R.id.waterView);*/
 
-        imageView1 = findViewById(R.id.imageView1);
+
+        /*imageView1 = findViewById(R.id.imageView1);
         imageView2 = findViewById(R.id.imageView2);
         imageView3 = findViewById(R.id.imageView3);
         imageView4 = findViewById(R.id.imageView4);
@@ -54,11 +109,11 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         textView3 = findViewById(R.id.textView3);
         textView4 = findViewById(R.id.textView4);
         textView5 = findViewById(R.id.textView5);
-        textView6 = findViewById(R.id.textView6);
+        textView6 = findViewById(R.id.textView6);*/
 
-        TextView nextButton = findViewById(R.id.nextButton);
 
-        isHeatingSelected = false;
+
+       /* isHeatingSelected = false;
         isDailyTransSelected = false;
         isFoodEmissionSelected = false;
         isWaterSelected = false;
@@ -162,22 +217,10 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
                     sustainableFashionView.performClick();
                 }
             }
-        }
-
-        nextButton.setOnClickListener(view -> {
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            ArrayList<UserCategoryInfoModel> userCategoryInfoModels = new ArrayList<>();
-            for (int i = 0; i < integers.size(); i++) {
-                UserCategoryInfoModel userCategoryInfoModel = new UserCategoryInfoModel(0, userId, String.valueOf(integers.get(i)));
-                userCategoryInfoModels.add(userCategoryInfoModel);
-            }
-            userModel.userCategoryInfo = userCategoryInfoModels;
-
-            updateUser(this, userModel, "");
-        });
+        }*/
     }
 
-    private void setClicks(RelativeLayout relativeLayout, boolean isSelected,
+    /*private void setClicks(RelativeLayout relativeLayout, boolean isSelected,
                            ImageView imageView, TextView textView) {
         if (!isSelected) {
             imageView.setImageResource(R.drawable.check);
@@ -188,11 +231,42 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             relativeLayout.setBackground(getDrawable(R.drawable.grey_box));
             textView.setTextColor(getResources().getColor(R.color.black));
         }
-    }
+    }*/
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        showMessage("Interests Updated");
-        finish();
+        if (isSignup) {
+            showMessage("Interests Added");
+            Intent intent = new Intent(this, BottomNavigation.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        } else {
+            showMessage("Interests Updated");
+            setResult(RESULT_OK);
+            finish();
+        }
+
+    }
+
+    @Override
+    public void sendid(int id) {
+        if (integers.contains(id)) {
+            integers.remove(Integer.valueOf(id));
+        } else {
+            integers.add(id);
+        }
+
+        if (adapterChooseInterests != null) {
+            adapterChooseInterests.integers = integers;
+            adapterChooseInterests.notifyDataSetChanged();
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!isSignup) {
+            super.onBackPressed();
+        }
     }
 }

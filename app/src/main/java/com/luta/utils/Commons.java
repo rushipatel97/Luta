@@ -36,6 +36,7 @@ public class Commons {
     public static final String userId = "userId";
     public static final String air_mile_collector_number = "air_mile_collector_number";
     public static final String province = "province";
+    public static final String profilepic = "profilepic";
     public static final String coins = "coins";
     public static final String userName = "userName";
     public static final String fullName = "fullName";
@@ -95,6 +96,8 @@ public class Commons {
     public static final String updateAutomobileAPi = "updateAutomobileAPi";
     public static final String getNrCanAutomobileAPi = "getNrCanAutomobileAPi";
     public static final String getQuestionsApi = "getQuestionsApi";
+    public static final String getQuestionsRefreshApi = "getQuestionsRefreshApi";
+    public static final String getQuestionsBYidApi = "getQuestionsBYidApi";
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
     public static final String nrcanPostApi = "nrcanPostApi";
@@ -304,6 +307,6 @@ public class Commons {
 
     public static String getDateString(long timeStamp){
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM HH:mm");
-        return formatter.format(new Date((timeStamp)));
+        return formatter.format(new Date((timeStamp * 1000)));
     }
 }

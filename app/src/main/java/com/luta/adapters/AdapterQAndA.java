@@ -1,5 +1,6 @@
 package com.luta.adapters;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -17,18 +18,23 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.QAndAListing;
 import com.luta.activities.ReplyScreen;
 import com.luta.models.AnswerModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 import static com.luta.utils.Commons.getDateString;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder> {
 
     private Context context;
+    private String title;
     private ArrayList<AnswerModel> answerModels;
     private int fkAnswerId = 0;
     private int questionId = 0;
@@ -37,12 +43,14 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private CircleImageView userImageView;
+        private ImageView shareIcon;
         private ImageView upicon;
         private TextView userNameText;
         private TextView dateTextView;
         private TextView viewReplyText;
         private TextView answerText;
         private TextView likeCountText;
+        private TextView editText;
         private ImageView replyText;
         private RelativeLayout upvoteRelative;
         private RecyclerView replyRecyclerView;
@@ -55,24 +63,28 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             answerText = view.findViewById(R.id.dateTimeText1);
             likeCountText = view.findViewById(R.id.replyCountText);
             upicon = view.findViewById(R.id.upicon);
+            shareIcon = view.findViewById(R.id.shareIcon);
             replyText = view.findViewById(R.id.notificatnIcon);
             upvoteRelative = view.findViewById(R.id.upvoteRelative);
             viewReplyText = view.findViewById(R.id.viewReplyText);
             replyRecyclerView = view.findViewById(R.id.replyRecyclerView);
+            editText = view.findViewById(R.id.editText);
         }
     }
 
-    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels) {
+    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels, String title) {
         this.context = context;
         this.answerModels = answerModels;
+        this.title = title;
     }
 
-    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId) {
+    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, String title) {
         this.context = context;
         this.answerModels = answerModels;
         this.questionId = questionId;
         this.isReply = isReply;
         this.fkAnswerId = fkAnswerId;
+        this.title = title;
     }
 
     @NonNull
@@ -86,6 +98,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         AnswerModel answerModel = answerModels.get(position);
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
         Glide.with(context).load(answerModel.userModel.profile_image)
                 .placeholder(R.drawable.default_user).into(holder.userImageView);
@@ -100,11 +113,28 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             holder.upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#9E9E9E")));
         }
 
+        holder.shareIcon.setOnClickListener(view -> {
+            if (isReply) {
+                ((QAndAListing) context).createDynamicLink(answerModel.fkQuestionId, answerModel.fkParentAnswerId, answerModel.id, title + " has this helpful answer.");
+            } else {
+                ((QAndAListing) context).createDynamicLink(answerModel.fkQuestionId, answerModel.id, 0, title + " has this helpful reply.");
+            }
+        });
+
         holder.replyText.setOnClickListener(view -> {
+            if (userId == 0) {
+                showSnackbar(context, "Please login first", false);
+                return;
+            }
             Intent intent = new Intent(context, ReplyScreen.class);
             intent.putExtra("answerModel", answerModel);
-            intent.putExtra("fkParentAnswerId", fkAnswerId);
-            context.startActivity(intent);
+            if (isReply) {
+                intent.putExtra("fkParentAnswerId", fkAnswerId);
+            } else {
+                intent.putExtra("fkParentAnswerId", answerModel.id);
+            }
+
+            ((Activity) context).startActivityForResult(intent, 123);
         });
 
         holder.upvoteRelative.setOnClickListener(view -> {
@@ -130,6 +160,28 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             holder.viewReplyText.setVisibility(View.GONE);
         }
 
+        if (userId == answerModel.userModel.id) {
+            holder.editText.setVisibility(View.VISIBLE);
+        } else {
+            holder.editText.setVisibility(View.GONE);
+        }
+
+        holder.editText.setOnClickListener(view -> {
+            if (userId == 0) {
+                showSnackbar(context, "Please login first", false);
+                return;
+            }
+            Intent intent = new Intent(context, ReplyScreen.class);
+            intent.putExtra("isEdit", true);
+            intent.putExtra("answerModel", answerModel);
+            if (isReply) {
+                intent.putExtra("fkParentAnswerId", fkAnswerId);
+            } else {
+                intent.putExtra("fkParentAnswerId", answerModel.id);
+            }
+            ((Activity) context).startActivityForResult(intent, 123);
+        });
+
         holder.viewReplyText.setOnClickListener(view -> {
             GetAnswers getAnswers = (GetAnswers) context;
             getAnswers.sendId(answerModel.id, true, answerModel.fkQuestionId, holder);
@@ -149,11 +201,11 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         void sendId(int answerId, boolean isReply, int questionId, MyViewHolder holder);
     }
 
-    public void setAdapter(ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, MyViewHolder holder) {
+    public void setAdapter(ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, MyViewHolder holder, String title) {
 
         holder.replyRecyclerView.setVisibility(View.VISIBLE);
 
-        AdapterQAndA adapterQAndA = new AdapterQAndA(context, answerModels);
+        AdapterQAndA adapterQAndA = new AdapterQAndA(context, answerModels, isReply, fkAnswerId, questionId, title);
         holder.replyRecyclerView.setLayoutManager(new LinearLayoutManager(context));
         holder.replyRecyclerView.setAdapter(adapterQAndA);
         holder.replyRecyclerView.setAdapter(adapterQAndA);

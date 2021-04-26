@@ -12,6 +12,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -21,6 +22,7 @@ import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterDailyGHGChallenge;
@@ -60,6 +62,7 @@ import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.changePassword;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.getQuestionsApi;
+import static com.luta.utils.Commons.getQuestionsRefreshApi;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -139,7 +142,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         searchIcon.setOnClickListener(view -> {
-
+            Intent intent = new Intent(this, SearchQuestionScreen.class);
+            startActivity(intent);
         });
 
         editCarIcon.setOnClickListener(view -> {
@@ -151,7 +155,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (isEditInterests) {
                 Intent intent = new Intent(this, ChooseYourInterest.class);
                 intent.putExtra("userModel", userModel);
-                startActivity(intent);
+                startActivityForResult(intent, 125);
             } else {
                 Intent intent = new Intent(this, AddCar.class);
                 if (userModel.carModel != null) {
@@ -252,7 +256,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 editCarIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("Ask Luta Community");
+            titleText.setText("Luta Community Hub");
             isEditInterests = true;
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
@@ -405,6 +409,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             questionModels = QuestionModel.getQuestionModels(jsonElement);
 
             counter();
+        } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
+            questionModels = QuestionModel.getQuestionModels(jsonElement);
+            if (ask != null) {
+                ask.setAdapter(questionModels, userModel);
+            }
         } else if (apiTag.equalsIgnoreCase(changePassword)) {
 
             String message = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
@@ -664,6 +673,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
+                if (ask != null) {
+                    ask.setAdapter(questionModels, userModel);
+                }
                 return;
             }
             LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, 0).apply();
@@ -696,6 +708,20 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     more.setView(userModel);
                 }
             }
+        } else if (requestCode == 112 && resultCode == RESULT_OK) {
+            if (data != null && data.getBooleanExtra("isImage", false)) {
+                setTab(5);
+                setTitleTextAndIcons(5);
+            } else {
+                if (data != null && data.getBooleanExtra("updateProfile", false)){
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                    getUserDetailsById(this, userId, UsergetApi);
+                }
+                getQuestion(this, "1", getQuestionsRefreshApi);
+            }
+        } else if (requestCode == 125 && resultCode == RESULT_OK) {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(this, userId, UsergetApi);
         }
     }
 
@@ -765,9 +791,13 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             //totalApiCount = 1;
             //progressDialog = ProgressDialog.show(this);
             //getdeals(this, Commons.newsLetterApi);
+            totalApiCount = 1;
+            progressDialog = ProgressDialog.show(this);
+            getQuestion(this, "1", getQuestionsApi);
             return;
         }
         progressDialog = ProgressDialog.show(this);
+        getQuestion(this, "1", getQuestionsApi);
         listAlert(this, Commons.listAlerts);
         getdeals(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);
@@ -777,7 +807,25 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
         getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
-        getQuestion(this, "1", getQuestionsApi);
+
+        FirebaseDynamicLinks.getInstance()
+                .getDynamicLink(getIntent())
+                .addOnSuccessListener(this, pendingDynamicLinkData -> {
+                    // Get deep link from result (may be null if no link is found)
+                    if (pendingDynamicLinkData != null) {
+                        String deepLinkStr = pendingDynamicLinkData.getLink().toString();
+
+                        String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=",2)[0];
+
+                        Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
+                        intent.putExtra("isDynamicLink", true);
+                        intent.putExtra("questionId", Integer.parseInt(questionId));
+                        startActivity(intent);
+                    }
+                })
+                .addOnFailureListener(this, e -> {
+
+                });
     }
 
     public void getFuranceAudit() {

@@ -15,6 +15,54 @@
             android:layout_height="wrap_content">
 
             <RelativeLayout
+                android:id="@+id/qaView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/qaImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/qaunselected"
+                    android:contentDescription="@string/app_name" />
+
+                <TextView
+                    android:id="@+id/qaText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/qaImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="Luta"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:text="Community Hub"
+                    android:id="@+id/qaReportAuditText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/qaText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/qaImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+
+            <RelativeLayout
                 android:id="@+id/furnaceView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
@@ -22,6 +70,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="15dp"
+                android:layout_below="@+id/qaView"
                 android:background="@drawable/white_box"
                 android:elevation="2dp">
 
