@@ -22,8 +22,6 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
-import org.w3c.dom.Text;
-
 import java.util.ArrayList;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
@@ -70,9 +68,9 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         });
 
         categories.add("Heating & Cooling");
-        categories.add("Dailty Transportation");
+        categories.add("Daily Transportation");
         categories.add("Sustainable Fashion");
-        categories.add("Single-Use Plastic");
+        categories.add("Single-Use Items");
         categories.add("Food Emissions");
         categories.add("Travel");
         categories.add("Water");
@@ -157,14 +155,14 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         if (apiTag.equalsIgnoreCase(addQuestions)) {
             showMessage("Posted");
             Intent intent = new Intent();
-            intent.putExtra("updateProfile", true);
+            intent.putExtra("updateProfile", updateProfile);
             setResult(RESULT_OK, intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(updateQuestions)) {
             showMessage("Updated");
 
             Intent intent = new Intent();
-            intent.putExtra("updateProfile", true);
+            intent.putExtra("updateProfile", updateProfile);
             setResult(RESULT_OK, intent);
             finish();
         } else if (apiTag.equalsIgnoreCase("updateProfile")) {
@@ -177,8 +175,11 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
         dialog.setContentView(R.layout.popup_outside_your_intrest);
 
+        TextView infoText = dialog.findViewById(R.id.infoText);
         TextView okText = dialog.findViewById(R.id.okText);
         TextView notAtMoment = dialog.findViewById(R.id.notAtMoment);
+
+        infoText.setText("The category " + categories.get(selectedCategory) + " is outside your interest. Do you want to add " + categories.get(selectedCategory) + " to your interest?");
 
         notAtMoment.setOnClickListener(view -> {
             dialog.dismiss();

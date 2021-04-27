@@ -65,6 +65,7 @@ import static com.luta.utils.Commons.airGetApi;
 import static com.luta.utils.Commons.automobileGetApi;
 import static com.luta.utils.Commons.furanceGetApi;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.listAlerts;
 import static com.luta.utils.Commons.newsLetterApi;
 import static com.luta.utils.Commons.showSnackbar;
@@ -742,8 +743,15 @@ public class BaseActivity extends AppCompatActivity {
 
     public void getQuestion(Context context, String filter, String tag) {
         if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getStatesServiceCall("question?filter=" + filter);
+            Call<JsonElement> call;
+            if (authToken == null || authToken.equalsIgnoreCase("")) {
+                call = apiService.getStatesServiceCall("question?filter=" + filter);
+            } else {
+                call = apiService.getserviceCall("question?filter=" + filter, authToken);
+            }
+
             servicecall(context, call, tag);
         }
     }
@@ -808,6 +816,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(GetDailyChallenge) &&
                 !tag.equalsIgnoreCase(Get7DaysChallenge) &&
                 !tag.equalsIgnoreCase(getNrCanAutomobileAPi) &&
+                !tag.equalsIgnoreCase(getQuestionsApi) &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -824,6 +833,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(UsergetApi) &&
                             !tag.equalsIgnoreCase(GetDailyChallenge) &&
                             !tag.equalsIgnoreCase(Get7DaysChallenge) &&
+                            !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
@@ -985,7 +995,7 @@ public class BaseActivity extends AppCompatActivity {
         return true;
     }
 
-    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String description){
+    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String description) {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()

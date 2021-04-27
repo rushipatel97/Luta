@@ -12,7 +12,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -100,6 +99,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
     public boolean isResourcesTab = false;
     public boolean isEditInterests = false;
+    public boolean isInterestUpdated = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -295,7 +295,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     public void setTab(int whichTab) {
         if (whichTab == 1) {
             setBottomView(position, lastItem);
-            viewPager.setCurrentItem(0);
+            viewPager.setCurrentItem(0, false);
             position = 0;
             lastItem = homeTab;
             homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
@@ -304,28 +304,36 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             setBottomView(position, lastItem);
             position = 1;
             lastItem = challengeTab;
-            viewPager.setCurrentItem(1);
+            viewPager.setCurrentItem(1, false);
             challengeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             challengeText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 3) {
+            if (userModel == null) {
+                return;
+            } else if (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0) {
+                Intent intent = new Intent(this, ChooseYourInterest.class);
+                intent.putExtra("userModel", userModel);
+                intent.putExtra("isSignup", true);
+                startActivityForResult(intent, 125);
+            }
             setBottomView(position, lastItem);
             position = 2;
             lastItem = rewardsTab;
-            viewPager.setCurrentItem(2);
+            viewPager.setCurrentItem(2, false);
             rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 4) {
             setBottomView(position, lastItem);
             position = 3;
             lastItem = resourceTab;
-            viewPager.setCurrentItem(3);
+            viewPager.setCurrentItem(3, false);
             resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             resourceText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 5) {
             setBottomView(position, lastItem);
             position = 4;
             lastItem = moreTab;
-            viewPager.setCurrentItem(4);
+            viewPager.setCurrentItem(4, false);
             moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             moreText.setTextColor(getResources().getColor(R.color.appGreen));
         }
@@ -383,6 +391,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+            }
+
+            if (isInterestUpdated) {
+                isInterestUpdated = false;
+                getQuestion(this, "1", getQuestionsRefreshApi);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(GetDailyChallenge)) {
@@ -713,13 +726,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 setTab(5);
                 setTitleTextAndIcons(5);
             } else {
-                if (data != null && data.getBooleanExtra("updateProfile", false)){
+                if (data != null && data.getBooleanExtra("updateProfile", false)) {
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     getUserDetailsById(this, userId, UsergetApi);
                 }
                 getQuestion(this, "1", getQuestionsRefreshApi);
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
+            isInterestUpdated = true;
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             getUserDetailsById(this, userId, UsergetApi);
         }
@@ -815,7 +829,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     if (pendingDynamicLinkData != null) {
                         String deepLinkStr = pendingDynamicLinkData.getLink().toString();
 
-                        String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=",2)[0];
+                        String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
                         Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
                         intent.putExtra("isDynamicLink", true);

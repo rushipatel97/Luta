@@ -1,14 +1,21 @@
 package com.luta.fragments;
 
+import android.app.Activity;
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -25,6 +32,7 @@ import com.luta.models.QuestionModel;
 import com.luta.models.UserModel;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
@@ -51,7 +59,8 @@ public class Ask extends Fragment {
         ImageView notificationImageView = view.findViewById(R.id.notificationImageView);
 
         notificationImageView.setOnClickListener(view -> {
-            showDialog();
+            shopPopup(getActivity());
+//            showDialog();
         });
 
         askButton.setOnClickListener(view -> {
@@ -69,6 +78,82 @@ public class Ask extends Fragment {
         AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(getActivity(), questionModels);
         queRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
         queRecyclerView.setAdapter(adapterAskLutaCommunity);
+    }
+
+    private void shopPopup(final Activity context) {
+        LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        if (layoutInflater != null) {
+            View layout = layoutInflater.inflate(R.layout.popup_options, null);
+            if (layout != null) {
+                PopupWindow popup = new PopupWindow(context);
+                popup.setContentView(layout);
+                popup.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+
+                TextView option1 = layout.findViewById(R.id.option1);
+                TextView option2 = layout.findViewById(R.id.option2);
+                ImageView option1ImageView = layout.findViewById(R.id.option1ImageView);
+                ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
+
+                if (isFirst) {
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.black));
+
+                    option1ImageView.setVisibility(View.VISIBLE);
+                    option2ImageView.setVisibility(View.GONE);
+                } else {
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.black));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+
+                    option2ImageView.setVisibility(View.VISIBLE);
+                    option1ImageView.setVisibility(View.GONE);
+                }
+
+                option1.setOnClickListener(view -> {
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.black));
+
+                    option1ImageView.setVisibility(View.VISIBLE);
+                    option2ImageView.setVisibility(View.GONE);
+
+                    isFirst = true;
+                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), "1", getQuestionsRefreshApi);
+                    popup.dismiss();
+                });
+
+                option2.setOnClickListener(view -> {
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.black));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+
+                    option2ImageView.setVisibility(View.VISIBLE);
+                    option1ImageView.setVisibility(View.GONE);
+
+                    isFirst = false;
+                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), "2", getQuestionsRefreshApi);
+                    popup.dismiss();
+                });
+
+                popup.setWidth(dpToPx(160, getActivity()));
+                popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
+                popup.setFocusable(true);
+                //popup.setBackgroundDrawable(null);
+
+                if (popup != null && !popup.isShowing()) {
+                    popup.showAtLocation(layout, Gravity.END, 35, getHeight());
+                }
+            }
+        }
+    }
+
+    public static int dpToPx(int dp, Context context) {
+        //   return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
+    }
+
+    public int getHeight() {
+        DisplayMetrics displayMetrics = new DisplayMetrics();
+        getActivity().getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
+        int height = displayMetrics.heightPixels;
+        return -(height / 2) + 100;
     }
 
     public void showDialog() {

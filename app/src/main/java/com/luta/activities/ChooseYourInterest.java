@@ -235,17 +235,17 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (isSignup) {
+        /*if (isSignup) {
             showMessage("Interests Added");
             Intent intent = new Intent(this, BottomNavigation.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
-        } else {
+        } else {*/
             showMessage("Interests Updated");
             setResult(RESULT_OK);
             finish();
-        }
+        //}
 
     }
 

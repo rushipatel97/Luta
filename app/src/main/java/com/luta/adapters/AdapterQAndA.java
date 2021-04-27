@@ -174,6 +174,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             Intent intent = new Intent(context, ReplyScreen.class);
             intent.putExtra("isEdit", true);
             intent.putExtra("answerModel", answerModel);
+            intent.putExtra("isReply", isReply);
             if (isReply) {
                 intent.putExtra("fkParentAnswerId", fkAnswerId);
             } else {

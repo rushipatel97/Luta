@@ -42,8 +42,18 @@ public class WelcomeScreen extends AppCompatActivity {
                     if (pendingDynamicLinkData != null) {
                         deepLinkStr = pendingDynamicLinkData.getLink().toString();
 
-                        int userId = Integer.parseInt(deepLinkStr.split("uid=", 2)[1]);
-                        LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, userId).apply();
+                        if (deepLinkStr.contains("uid=")){
+                            int userId = Integer.parseInt(deepLinkStr.split("uid=", 2)[1]);
+                            LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, userId).apply();
+                        }else if (deepLinkStr.contains("questionId=")){
+                            String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
+
+                            Intent intent = new Intent(WelcomeScreen.this, QAndAListing.class);
+                            intent.putExtra("isDynamicLink", true);
+                            intent.putExtra("questionId", Integer.parseInt(questionId));
+                            startActivity(intent);
+                        }
+
                     }
                 })
                 .addOnFailureListener(this, e -> {

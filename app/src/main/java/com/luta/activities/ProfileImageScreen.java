@@ -47,12 +47,17 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, ChooseYourInterest.class);
+            Intent intent = new Intent(this, BottomNavigation.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+
+            /*Intent intent = new Intent(this, ChooseYourInterest.class);
             intent.putExtra("userModel", userModel);
             intent.putExtra("isSignup", true);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
-            finish();
+            finish();*/
         });
 
         CircleImageView userProfilePic = findViewById(R.id.userProfilePic);
@@ -73,12 +78,16 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             updateUser(this, userModel, "userProfileUpdate");
         } else if (apiTag.equalsIgnoreCase("userProfileUpdate")) {
             if (isSignup) {
-                Intent intent = new Intent(this, ChooseYourInterest.class);
+                Intent intent = new Intent(this, BottomNavigation.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+/*                Intent intent = new Intent(this, ChooseYourInterest.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
-                finish();
+                finish();*/
             } else {
                 setResult(RESULT_OK);
                 finish();
