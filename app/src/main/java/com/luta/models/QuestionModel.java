@@ -20,6 +20,7 @@ public class QuestionModel implements Parcelable {
     public int likeCount;
     public int replyCount;
     public int isLikeByYou;
+    public int isQuestionMuteByYou;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
 
@@ -59,6 +60,7 @@ public class QuestionModel implements Parcelable {
         likeCount = Commons.getJsonInt(jsonObject, "likeCount");
         replyCount = Commons.getJsonInt(jsonObject, "replyCount");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
+        isQuestionMuteByYou = Commons.getJsonInt(jsonObject, "isQuestionMuteByYou");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
         JsonObject user = Commons.getJsonObject(jsonObject, "user");
@@ -66,6 +68,20 @@ public class QuestionModel implements Parcelable {
         if (user != null) {
             userModel.decodeJson(user);
         }
+    }
+
+    public QuestionModel(int id, int fkUserId, String title, String description, String category, int likeCount, int replyCount, int isLikeByYou, int isQuestionMuteByYou, long createdtimestamp, UserModel userModel) {
+        this.id = id;
+        this.fkUserId = fkUserId;
+        this.title = title;
+        this.description = description;
+        this.category = category;
+        this.likeCount = likeCount;
+        this.replyCount = replyCount;
+        this.isLikeByYou = isLikeByYou;
+        this.isQuestionMuteByYou = isQuestionMuteByYou;
+        this.createdtimestamp = createdtimestamp;
+        this.userModel = userModel;
     }
 
     @Override
@@ -83,6 +99,7 @@ public class QuestionModel implements Parcelable {
         dest.writeInt(this.likeCount);
         dest.writeInt(this.replyCount);
         dest.writeInt(this.isLikeByYou);
+        dest.writeInt(this.isQuestionMuteByYou);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
     }
@@ -96,6 +113,7 @@ public class QuestionModel implements Parcelable {
         this.likeCount = in.readInt();
         this.replyCount = in.readInt();
         this.isLikeByYou = in.readInt();
+        this.isQuestionMuteByYou = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
     }

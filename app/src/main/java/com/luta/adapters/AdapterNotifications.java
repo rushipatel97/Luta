@@ -1,6 +1,7 @@
 package com.luta.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -11,6 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
+import com.luta.activities.QAndAListing;
 import com.luta.models.NotificationsModel;
 
 import java.text.ParseException;
@@ -54,6 +56,18 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         NotificationsModel model = models.get(position);
+
+        holder.itemView.setOnClickListener(view -> {
+            if (model.notification_type.equalsIgnoreCase("9") ||
+                    model.notification_type.equalsIgnoreCase("10") ||
+                    model.notification_type.equalsIgnoreCase("11") ||
+                    model.notification_type.equalsIgnoreCase("12")) {
+                Intent intent = new Intent(context, QAndAListing.class);
+                intent.putExtra("isDynamicLink", true);
+                intent.putExtra("questionId", model.fk_reference_id);
+                context.startActivity(intent);
+            }
+        });
 
         try {
             inputFormat.setTimeZone(TimeZone.getTimeZone("UTC"));

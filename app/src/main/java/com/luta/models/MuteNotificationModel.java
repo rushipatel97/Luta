@@ -12,12 +12,14 @@ public class MuteNotificationModel implements Parcelable {
     private int fkUserId;
     private String fkReferenceId;
     private String ReferenceType;
+    private String mute;
 
-    public MuteNotificationModel(int id, int fkUserId, String fkReferenceId, String referenceType) {
+    public MuteNotificationModel(int id, int fkUserId, String fkReferenceId, String referenceType, String mute) {
         this.id = id;
         this.fkUserId = fkUserId;
         this.fkReferenceId = fkReferenceId;
         this.ReferenceType = referenceType;
+        this.mute = mute;
     }
 
     public MuteNotificationModel() {

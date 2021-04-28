@@ -33,9 +33,9 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         AnswerModel answerModel = getIntent().getParcelableExtra("answerModel");
         if (answerModel == null) {
             questionModel = getIntent().getParcelableExtra("questionModel");
-        }else{
-             isEdit = getIntent().getBooleanExtra("isEdit", false);
-            if (isEdit){
+        } else {
+            isEdit = getIntent().getBooleanExtra("isEdit", false);
+            if (isEdit) {
                 emailEditText.setText(answerModel.answer);
             }
         }
@@ -59,11 +59,11 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
                 answerModel1.fkParentAnswerId = fkParentAnswerId;
             }
 
-            if (isEdit){
+            if (isEdit) {
                 if (answerModel != null) {
                     updateAnswer(this, answerModel.id, answerModel1, postAnswers);
                 }
-            }else{
+            } else {
                 postAnswer(this, answerModel1, postAnswers);
             }
 

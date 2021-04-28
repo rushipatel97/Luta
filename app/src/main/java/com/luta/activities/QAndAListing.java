@@ -1,7 +1,6 @@
 package com.luta.activities;
 
 import android.app.Activity;
-import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
@@ -11,7 +10,6 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -34,11 +32,12 @@ import com.luta.models.QuestionModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
+import org.w3c.dom.Text;
+
 import java.util.ArrayList;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.getDateString;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -51,6 +50,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     private int answerId = 0;
     private int fkQuestionId;
     private AdapterQAndA.MyViewHolder holder;
+    private boolean onlyOpen;
     private QuestionModel questionModel;
     private TextView userNameText;
     private TextView dateTimeText;
@@ -101,7 +101,14 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             startActivityForResult(intent, 111);
         });
 
-        notificatnIcon.setOnClickListener(view -> shopPopup(this));
+        notificatnIcon.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(this, "Please login first", false);
+                return;
+            }
+            shopPopup(this);
+        });
 
         isDynamicLink = getIntent().getBooleanExtra("isDynamicLink", false);
         if (isDynamicLink) {
@@ -144,11 +151,16 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             }
         } else if (apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)) {
             ArrayList<QuestionModel> questionModels = QuestionModel.getQuestionModels(jsonElement);
-            questionModel = questionModels.get(0);
-            updateData();
+            if (questionModels.size() > 0) {
+                questionModel = questionModels.get(0);
+                updateData();
 
-            if (isDynamicLink) {
-                getAnswer(this, questionModel.id, 0, Commons.getAnswers);
+                if (isDynamicLink) {
+                    getAnswer(this, questionModel.id, 0, Commons.getAnswers);
+                }
+            } else {
+                showMessage("Question is deleted");
+                finish();
             }
         }
     }
@@ -162,11 +174,14 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     }
 
     @Override
-    public void sendId(int answerId, boolean isReply, int questionId, AdapterQAndA.MyViewHolder holder) {
+    public void sendId(int answerId, boolean isReply, int questionId, AdapterQAndA.MyViewHolder holder, boolean onlyOpen) {
         this.fkQuestionId = questionId;
         this.answerId = answerId;
         this.holder = holder;
-        getAnswer(this, questionId, answerId, Commons.getAnswersReply);
+        this.onlyOpen = onlyOpen;
+        if (!onlyOpen) {
+            getAnswer(this, questionId, answerId, Commons.getAnswersReply);
+        }
     }
 
     @Override
@@ -178,7 +193,12 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         } else if (requestCode == 112 && resultCode == RESULT_OK) {
             getQuestionById(this, questionModel.id, Commons.getQuestionsBYidApi);
         } else if (requestCode == 123 && resultCode == RESULT_OK) {
-            getAnswer(this, questionModel.id, 0, Commons.getAnswers);
+            if (onlyOpen) {
+                onlyOpen = false;
+                getAnswer(this, fkQuestionId, answerId, Commons.getAnswersReply);
+            } else {
+                getAnswer(this, questionModel.id, 0, Commons.getAnswers);
+            }
         }
     }
 
@@ -192,49 +212,6 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             Glide.with(this).load(questionModel.userModel.profile_image)
                     .placeholder(R.drawable.default_user).into(userImageView);
         }
-    }
-
-    public void showDialog() {
-        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-        if (userId == 0) {
-            showSnackbar(this, "Please login first", false);
-            return;
-        }
-
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.popup_options);
-        dialog.getWindow().setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
-
-        TextView option1 = dialog.findViewById(R.id.option1);
-        TextView option2 = dialog.findViewById(R.id.option2);
-        ImageView option1ImageView = dialog.findViewById(R.id.option1ImageView);
-        ImageView option2ImageView = dialog.findViewById(R.id.option2ImageView);
-
-        option1ImageView.setVisibility(View.GONE);
-        option2ImageView.setVisibility(View.GONE);
-        option1.setTextColor(getResources().getColor(R.color.black));
-        option2.setTextColor(getResources().getColor(R.color.black));
-
-        option1.setText("Mute Question");
-        option1.setText("Mute Thread");
-
-        option1.setOnClickListener(view -> {
-            MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(questionModel.id),
-                    "1");
-            postUserMuteNotification(this, muteNotificationModel, "searchQuestion");
-            dialog.dismiss();
-        });
-
-        option2.setOnClickListener(view -> {
-            MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(questionModel.id),
-                    "0");
-            postUserMuteNotification(this, muteNotificationModel, "searchQuestion");
-            dialog.dismiss();
-        });
-
-        dialog.getWindow().setLayout(WRAP_CONTENT, WRAP_CONTENT);
-        dialog.show();
     }
 
     private void shopPopup(final Activity context) {
@@ -258,20 +235,35 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
                 option1.setTextColor(getResources().getColor(R.color.black));
                 option2.setTextColor(getResources().getColor(R.color.black));
 
-                option1.setText("Mute Question");
-                option1.setText("Mute Thread");
+                setText(option1, option2);
 
                 option1.setOnClickListener(view -> {
-                    MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(questionModel.id),
-                            "1");
-                    postUserMuteNotification(this, muteNotificationModel, "searchQuestion");
+                    String muteUnmute = "0";
+                    if (questionModel.userModel.isUserMuteByYou == 0) {
+                        muteUnmute = "1";
+                    }
+                    questionModel.userModel.isUserMuteByYou = Integer.parseInt(muteUnmute);
+                    setText(option1, option2);
+
+                    setResult(RESULT_OK);
+                    MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(questionModel.userModel.id),
+                            "0", muteUnmute);
+                    postUserMuteNotification(this, muteNotificationModel, "muteUser");
                     popup.dismiss();
                 });
 
                 option2.setOnClickListener(view -> {
+                    String muteUnmute = "0";
+                    if (questionModel.isQuestionMuteByYou == 0) {
+                        muteUnmute = "1";
+                    }
+                    questionModel.isQuestionMuteByYou = Integer.parseInt(muteUnmute);
+                    setText(option1, option2);
+
+                    setResult(RESULT_OK);
                     MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(questionModel.id),
-                            "0");
-                    postUserMuteNotification(this, muteNotificationModel, "searchQuestion");
+                            "1", muteUnmute);
+                    postUserMuteNotification(this, muteNotificationModel, "muteThread");
                     popup.dismiss();
                 });
 
@@ -298,5 +290,19 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         getWindowManager().getDefaultDisplay().getMetrics(displayMetrics);
         int height = displayMetrics.heightPixels;
         return -(height / 2) + 100;
+    }
+
+    private void setText(TextView option1, TextView option2){
+        if (questionModel.isQuestionMuteByYou == 0) {
+            option2.setText("Mute Thread");
+        } else {
+            option2.setText("Unmute Thread");
+        }
+
+        if (questionModel.userModel.isUserMuteByYou == 0) {
+            option1.setText("Mute User");
+        } else {
+            option1.setText("Unmute User");
+        }
     }
 }

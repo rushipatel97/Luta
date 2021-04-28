@@ -35,6 +35,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
     private Context context;
     private String title;
+    private MyViewHolder holder;
     private ArrayList<AnswerModel> answerModels;
     private int fkAnswerId = 0;
     private int questionId = 0;
@@ -78,13 +79,15 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         this.title = title;
     }
 
-    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, String title) {
+    public AdapterQAndA(Context context, ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, String title,
+                        MyViewHolder holder) {
         this.context = context;
         this.answerModels = answerModels;
         this.questionId = questionId;
         this.isReply = isReply;
         this.fkAnswerId = fkAnswerId;
         this.title = title;
+        this.holder = holder;
     }
 
     @NonNull
@@ -126,6 +129,12 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
                 showSnackbar(context, "Please login first", false);
                 return;
             }
+
+            if (isReply) {
+                GetAnswers getAnswers = (GetAnswers) context;
+                getAnswers.sendId(answerModel.fkParentAnswerId, true, answerModel.fkQuestionId, this.holder, true);
+            }
+
             Intent intent = new Intent(context, ReplyScreen.class);
             intent.putExtra("answerModel", answerModel);
             if (isReply) {
@@ -171,6 +180,11 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
                 showSnackbar(context, "Please login first", false);
                 return;
             }
+            if (isReply) {
+                GetAnswers getAnswers = (GetAnswers) context;
+                getAnswers.sendId(answerModel.fkParentAnswerId, true, answerModel.fkQuestionId, this.holder, true);
+            }
+
             Intent intent = new Intent(context, ReplyScreen.class);
             intent.putExtra("isEdit", true);
             intent.putExtra("answerModel", answerModel);
@@ -178,14 +192,14 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             if (isReply) {
                 intent.putExtra("fkParentAnswerId", fkAnswerId);
             } else {
-                intent.putExtra("fkParentAnswerId", answerModel.id);
+                intent.putExtra("fkParentAnswerId", 0);
             }
             ((Activity) context).startActivityForResult(intent, 123);
         });
 
         holder.viewReplyText.setOnClickListener(view -> {
             GetAnswers getAnswers = (GetAnswers) context;
-            getAnswers.sendId(answerModel.id, true, answerModel.fkQuestionId, holder);
+            getAnswers.sendId(answerModel.id, true, answerModel.fkQuestionId, holder, false);
         });
     }
 
@@ -199,16 +213,15 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     }
 
     public interface GetAnswers {
-        void sendId(int answerId, boolean isReply, int questionId, MyViewHolder holder);
+        void sendId(int answerId, boolean isReply, int questionId, MyViewHolder holder, boolean onlyOpen);
     }
 
     public void setAdapter(ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, MyViewHolder holder, String title) {
 
         holder.replyRecyclerView.setVisibility(View.VISIBLE);
 
-        AdapterQAndA adapterQAndA = new AdapterQAndA(context, answerModels, isReply, fkAnswerId, questionId, title);
+        AdapterQAndA adapterQAndA = new AdapterQAndA(context, answerModels, isReply, fkAnswerId, questionId, title, holder);
         holder.replyRecyclerView.setLayoutManager(new LinearLayoutManager(context));
-        holder.replyRecyclerView.setAdapter(adapterQAndA);
         holder.replyRecyclerView.setAdapter(adapterQAndA);
     }
 }

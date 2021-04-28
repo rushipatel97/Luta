@@ -11,6 +11,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
+import com.luta.activities.BottomNavigation;
 import com.luta.activities.QAndAListing;
 import com.luta.models.QuestionModel;
 
@@ -51,7 +52,7 @@ public class AdapterAskLutaCommunity extends RecyclerView.Adapter<AdapterAskLuta
         holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context, QAndAListing.class);
             intent.putExtra("questionModel", questionModel);
-            context.startActivity(intent);
+            ((BottomNavigation)context).startActivityForResult(intent, 112);
         });
     }
 

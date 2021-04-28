@@ -29,6 +29,7 @@ public class UserModel implements Parcelable {
     public int avg_ghg_emission_per_kilometer;
     public int total_kilometers;
     public int refer_user_id;
+    public int isUserMuteByYou;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
 
@@ -81,6 +82,7 @@ public class UserModel implements Parcelable {
         avg_ghg_emission_per_kilometer = Commons.getJsonInt(jsonObject, "avg_ghg_emission_per_kilometer");
         total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
         refer_user_id = Commons.getJsonInt(jsonObject, "refer_user_id");
+        isUserMuteByYou = Commons.getJsonInt(jsonObject, "isUserMuteByYou");
 
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
@@ -115,8 +117,9 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.avg_ghg_emission_per_kilometer);
         dest.writeInt(this.total_kilometers);
         dest.writeInt(this.refer_user_id);
+        dest.writeInt(this.isUserMuteByYou);
         dest.writeParcelable(this.carModel, flags);
-        dest.writeList(this.userCategoryInfo);
+        dest.writeTypedList(this.userCategoryInfo);
     }
 
     protected UserModel(Parcel in) {
@@ -136,9 +139,9 @@ public class UserModel implements Parcelable {
         this.avg_ghg_emission_per_kilometer = in.readInt();
         this.total_kilometers = in.readInt();
         this.refer_user_id = in.readInt();
+        this.isUserMuteByYou = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
-        this.userCategoryInfo = new ArrayList<UserCategoryInfoModel>();
-        in.readList(this.userCategoryInfo, UserCategoryInfoModel.class.getClassLoader());
+        this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

@@ -70,6 +70,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
     private int position = 0;
+    private int prevPosition = 0;
     private ImageView lastItem;
     private ImageView homeTab, challengeTab, rewardsTab, resourceTab, moreTab;
     private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon;
@@ -308,9 +309,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             challengeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             challengeText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 3) {
-            if (userModel == null) {
-                return;
-            } else if (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0) {
+            if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
+                prevPosition = position;
                 Intent intent = new Intent(this, ChooseYourInterest.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
@@ -733,9 +733,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 getQuestion(this, "1", getQuestionsRefreshApi);
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
-            isInterestUpdated = true;
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            getUserDetailsById(this, userId, UsergetApi);
+            if (data != null && data.getBooleanExtra("notSelected", false)) {
+                setTab(prevPosition + 1);
+                setTitleTextAndIcons(prevPosition + 1);
+            } else {
+                isInterestUpdated = true;
+                int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                getUserDetailsById(this, userId, UsergetApi);
+            }
         }
     }
 
