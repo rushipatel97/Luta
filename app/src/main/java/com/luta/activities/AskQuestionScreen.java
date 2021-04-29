@@ -75,6 +75,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         categories.add("Travel");
         categories.add("Water");
         categories.add("Other");
+        categories.add("Renewable Energy");
 
         selectCategoryEditText.setOnClickListener(view -> categorySpinner.performClick());
 
@@ -126,10 +127,10 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
                 return;
             }
 
-            if (description.equalsIgnoreCase("")) {
+            /*if (description.equalsIgnoreCase("")) {
                 showMessage("Please enter description");
                 return;
-            }
+            }*/
 
             if (userModel.userCategoryInfo != null) {
 

@@ -30,6 +30,7 @@ public class UserModel implements Parcelable {
     public int total_kilometers;
     public int refer_user_id;
     public int isUserMuteByYou;
+    public int isFollowingByYou;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
 
@@ -83,6 +84,7 @@ public class UserModel implements Parcelable {
         total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
         refer_user_id = Commons.getJsonInt(jsonObject, "refer_user_id");
         isUserMuteByYou = Commons.getJsonInt(jsonObject, "isUserMuteByYou");
+        isFollowingByYou = Commons.getJsonInt(jsonObject, "isFollowingByYou");
 
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
@@ -118,6 +120,7 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.total_kilometers);
         dest.writeInt(this.refer_user_id);
         dest.writeInt(this.isUserMuteByYou);
+        dest.writeInt(this.isFollowingByYou);
         dest.writeParcelable(this.carModel, flags);
         dest.writeTypedList(this.userCategoryInfo);
     }
@@ -140,6 +143,7 @@ public class UserModel implements Parcelable {
         this.total_kilometers = in.readInt();
         this.refer_user_id = in.readInt();
         this.isUserMuteByYou = in.readInt();
+        this.isFollowingByYou = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }

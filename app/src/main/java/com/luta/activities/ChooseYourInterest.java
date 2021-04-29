@@ -62,6 +62,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         model.add(new UserCategoryInfoModel(5, userId, "Travel"));
         model.add(new UserCategoryInfoModel(6, userId, "Water"));
         model.add(new UserCategoryInfoModel(7, userId, "Other"));
+        model.add(new UserCategoryInfoModel(8, userId, "Renewable Energy"));
 
         nextButton.setOnClickListener(view -> {
             if (integers.size() == 0) {

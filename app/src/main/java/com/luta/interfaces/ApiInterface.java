@@ -39,6 +39,9 @@ public interface ApiInterface {
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken);
 
+    @DELETE
+    Call<JsonElement> deleteServiceCall(@Url String url, @Header("Accesstoken") String authToken);
+
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body DeviceTokenModel deviceTokenModel);
 
@@ -72,7 +75,7 @@ public interface ApiInterface {
     @PUT
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AirConditionAuditModel airConditionAuditModel);
 
-    @PUT
+    @POST
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body LikeModel likeModel);
 
     @POST

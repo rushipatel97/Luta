@@ -42,7 +42,7 @@ import static com.luta.utils.Commons.getDateString;
 import static com.luta.utils.Commons.showSnackbar;
 
 public class QAndAListing extends BaseActivity implements ResponseInterface, AdapterQAndA.LikeAnswer,
-        AdapterQAndA.GetAnswers {
+        AdapterQAndA.GetAnswers, AdapterQAndA.FollowUnfollow {
 
     private TextView totalAnsText;
     private RecyclerView recyclerView;
@@ -168,7 +168,13 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     @Override
     public void sendId(int likeBool, int postId) {
         // 0 question 1 answer
+        setResult(RESULT_OK);
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (likeBool == 1){
+            likeBool = 0;
+        }else{
+            likeBool = 1;
+        }
         LikeModel likeModel = new LikeModel(0, userId, "1", postId, likeBool);
         likeQuestionAnswer(this, likeModel, Commons.likeQuestionAnswers);
     }
@@ -303,6 +309,16 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             option1.setText("Mute User");
         } else {
             option1.setText("Unmute User");
+        }
+    }
+
+    @Override
+    public void sendFollow(int userId, boolean isFollow) {
+        setResult(RESULT_OK);
+        if (isFollow){
+            followUser(this, userId, "searchQuestion");
+        }else {
+            deleteFollowing(this, userId, "searchQuestion");
         }
     }
 }

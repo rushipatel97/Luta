@@ -52,6 +52,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         private TextView answerText;
         private TextView likeCountText;
         private TextView editText;
+        private TextView followUnfollow;
         private ImageView replyText;
         private RelativeLayout upvoteRelative;
         private RecyclerView replyRecyclerView;
@@ -70,6 +71,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             viewReplyText = view.findViewById(R.id.viewReplyText);
             replyRecyclerView = view.findViewById(R.id.replyRecyclerView);
             editText = view.findViewById(R.id.editText);
+            followUnfollow = view.findViewById(R.id.followUnfollow);
         }
     }
 
@@ -116,6 +118,32 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             holder.upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#9E9E9E")));
         }
 
+        if (userId == answerModel.userModel.id) {
+            holder.followUnfollow.setVisibility(View.GONE);
+        } else {
+            holder.followUnfollow.setVisibility(View.VISIBLE);
+        }
+
+        setFollowUnfollow(holder, answerModel);
+
+        holder.followUnfollow.setOnClickListener(view -> {
+            if (userId == 0) {
+                showSnackbar(context, "Please login first", false);
+                return;
+            }
+            boolean followUnfollow = false;
+            if (answerModel.userModel.isFollowingByYou == 0) {
+                answerModel.userModel.isFollowingByYou = 1;
+                followUnfollow = true;
+            } else {
+                answerModel.userModel.isFollowingByYou = 0;
+            }
+            setFollowUnfollow(holder, answerModel);
+
+            FollowUnfollow followUnfollowInt = (FollowUnfollow) context;
+            followUnfollowInt.sendFollow(answerModel.userModel.id, followUnfollow);
+        });
+
         holder.shareIcon.setOnClickListener(view -> {
             if (isReply) {
                 ((QAndAListing) context).createDynamicLink(answerModel.fkQuestionId, answerModel.fkParentAnswerId, answerModel.id, title + " has this helpful answer.");
@@ -147,6 +175,10 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         });
 
         holder.upvoteRelative.setOnClickListener(view -> {
+            if (userId == 0) {
+                showSnackbar(context, "Please login first", false);
+                return;
+            }
             if (answerModel.isLikeByYou == 1) {
                 answerModel.isLikeByYou = 0;
                 answerModel.likeCount = answerModel.likeCount - 1;
@@ -216,6 +248,10 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         void sendId(int answerId, boolean isReply, int questionId, MyViewHolder holder, boolean onlyOpen);
     }
 
+    public interface FollowUnfollow {
+        void sendFollow(int userId, boolean isFollow);
+    }
+
     public void setAdapter(ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, MyViewHolder holder, String title) {
 
         holder.replyRecyclerView.setVisibility(View.VISIBLE);
@@ -223,5 +259,15 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         AdapterQAndA adapterQAndA = new AdapterQAndA(context, answerModels, isReply, fkAnswerId, questionId, title, holder);
         holder.replyRecyclerView.setLayoutManager(new LinearLayoutManager(context));
         holder.replyRecyclerView.setAdapter(adapterQAndA);
+    }
+
+    private void setFollowUnfollow(MyViewHolder holder, AnswerModel answerModel) {
+        if (answerModel.userModel.isFollowingByYou == 1) {
+            holder.followUnfollow.setBackground(context.getResources().getDrawable(R.drawable.edittext_background_selected));
+            holder.followUnfollow.setTextColor(context.getResources().getColor(R.color.white));
+        } else {
+            holder.followUnfollow.setBackground(context.getResources().getDrawable(R.drawable.edittext_background));
+            holder.followUnfollow.setTextColor(context.getResources().getColor(R.color.black));
+        }
     }
 }

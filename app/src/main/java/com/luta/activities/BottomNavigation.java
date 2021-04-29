@@ -708,6 +708,15 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (challenge != null) {
                 challenge.setView(dailyEngagementModels, last7EngagementModels);
             }
+
+            if (getIntent().getBooleanExtra("fromNotification", false)){
+                String notification_id = getIntent().getStringExtra("notification_id");
+
+                Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
+                intent.putExtra("isDynamicLink", true);
+                intent.putExtra("questionId", Integer.parseInt(notification_id));
+                startActivity(intent);
+            }
         }
     }
 

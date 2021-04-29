@@ -256,7 +256,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:minHeight="80dp"
-                android:inputType="textCapSentences"
+                android:inputType="textCapSentences|textMultiLine"
                 android:layout_below="@id/descriptionText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"

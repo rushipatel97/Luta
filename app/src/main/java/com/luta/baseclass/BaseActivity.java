@@ -698,6 +698,24 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void followUser(Context context, int followUserId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/follower/addfollow?followUserId=" + followUserId, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void deleteFollowing(Context context, int followingId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.deleteServiceCall("user/follower/unfollow/" + followingId, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void postAnswer(Context context, AnswerModel answerModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
