@@ -709,7 +709,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 challenge.setView(dailyEngagementModels, last7EngagementModels);
             }
 
-            if (getIntent().getBooleanExtra("fromNotification", false)){
+            if (getIntent().getBooleanExtra("fromNotification", false) &&
+                    getIntent().getBooleanExtra("notifyType", false)) {
                 String notification_id = getIntent().getStringExtra("notification_id");
 
                 Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
