@@ -74,6 +74,7 @@ public class BaseActivity extends AppCompatActivity {
 
     private ProgressDialog progressDialog;
     public static final String MULTIPART_FORM_DATA = "multipart/form-data";
+    public int filter = 1;
     //AirConditionAudit
 
     public void getAirConditionAudit(Context context, String tag) {
@@ -759,7 +760,7 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void getQuestion(Context context, String filter, String tag) {
+    public void getQuestion(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);

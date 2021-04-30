@@ -72,10 +72,10 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         categories.add("Sustainable Fashion");
         categories.add("Single-Use Items");
         categories.add("Food Emissions");
+        categories.add("Renewable Energy");
         categories.add("Travel");
         categories.add("Water");
         categories.add("Other");
-        categories.add("Renewable Energy");
 
         selectCategoryEditText.setOnClickListener(view -> categorySpinner.performClick());
 
@@ -90,7 +90,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
                     isFirst = false;
                     return;
                 }
-                selectedCategory = i;
+                selectedCategory = Commons.categoryIndex(i);
                 selectCategoryEditText.setText(categories.get(i));
             }
 
@@ -110,7 +110,8 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             selectTitleEditText.setText(editQuestionModel.title);
             descriptionEditText.setText(editQuestionModel.description);
             isFirst = false;
-            categorySpinner.setSelection(Integer.parseInt(editQuestionModel.category));
+
+            categorySpinner.setSelection(Commons.categoryIndexRevert(Integer.parseInt(editQuestionModel.category)));
         }
 
         submitButton.setOnClickListener(view -> {

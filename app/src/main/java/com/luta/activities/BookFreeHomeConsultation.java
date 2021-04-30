@@ -33,7 +33,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
     private ImageView morningButton, afternoonButton, eveningButton, anytimeButton, phoneButton, emailButton;
     private int bestTime = 0;
     private int contactMethod = 0;
-    public static final InputFilter filter = (source, start, end, dest, dstart, dend) -> source;
+    public static final InputFilter filters = (source, start, end, dest, dstart, dend) -> source;
     private int AUTOCOMPLETE_REQUEST_CODE = 1;
     private EditText addressLineOneEditText;
     private EditText cityEditText;
@@ -79,7 +79,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         });
 
         phoneNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
-        phoneNumEditText.setFilters(new InputFilter[]{filter, new InputFilter.LengthFilter(14)});
+        phoneNumEditText.setFilters(new InputFilter[]{filters, new InputFilter.LengthFilter(14)});
 
         backIcon.setOnClickListener(view -> finish());
 

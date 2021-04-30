@@ -116,7 +116,8 @@ public class Ask extends Fragment {
                     option2ImageView.setVisibility(View.GONE);
 
                     isFirst = true;
-                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), "1", getQuestionsRefreshApi);
+                    ((BottomNavigation) getActivity()).filter = 1;
+                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
                     popup.dismiss();
                 });
 
@@ -128,7 +129,8 @@ public class Ask extends Fragment {
                     option1ImageView.setVisibility(View.GONE);
 
                     isFirst = false;
-                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), "2", getQuestionsRefreshApi);
+                    ((BottomNavigation) getActivity()).filter = 2;
+                    ((BottomNavigation) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
                     popup.dismiss();
                 });
 
@@ -189,7 +191,8 @@ public class Ask extends Fragment {
             option2ImageView.setVisibility(View.GONE);
 
             isFirst = true;
-            ((BottomNavigation) getActivity()).getQuestion(getActivity(), "1", getQuestionsRefreshApi);
+            ((BottomNavigation) getActivity()).filter = 1;
+            ((BottomNavigation) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
             dialog.dismiss();
         });
 
@@ -201,7 +204,8 @@ public class Ask extends Fragment {
             option1ImageView.setVisibility(View.GONE);
 
             isFirst = false;
-            ((BottomNavigation) getActivity()).getQuestion(getActivity(), "2", getQuestionsRefreshApi);
+            ((BottomNavigation) getActivity()).filter = 2;
+            ((BottomNavigation) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
             dialog.dismiss();
         });
 

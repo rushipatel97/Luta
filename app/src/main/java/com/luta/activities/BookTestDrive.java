@@ -21,7 +21,7 @@ import com.luta.models.TestDriveModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
-import static com.luta.activities.BookFreeHomeConsultation.filter;
+import static com.luta.activities.BookFreeHomeConsultation.filters;
 import static com.luta.utils.Commons.bookTestDrive;
 
 public class BookTestDrive extends BaseActivity implements ResponseInterface {
@@ -65,7 +65,7 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
 
         // PhoneNumberUtils.formatNumber(phNumEditText.getText().toString(), "1");
         phNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
-        phNumEditText.setFilters(new InputFilter[]{filter, new InputFilter.LengthFilter(14)});
+        phNumEditText.setFilters(new InputFilter[]{filters, new InputFilter.LengthFilter(14)});
 
         submitButton.setOnClickListener(view -> {
             String nameString = nameEditText.getText().toString().trim();

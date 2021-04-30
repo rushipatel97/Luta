@@ -281,7 +281,7 @@ public class Commons {
         if (context != null && !((Activity) context).isDestroyed()) {
             TSnackbar snackbar = TSnackbar.make(((Activity) context).findViewById(android.R.id.content), message, TSnackbar.LENGTH_LONG);
             View snackbarView = snackbar.getView();
-            snackbarView.setPadding(0,0,0,0);
+            snackbarView.setPadding(0, 0, 0, 0);
             if (isSuccess) {
                 snackbarView.setBackgroundColor(context.getResources().getColor(R.color.successToastColorGreen));
             } else {
@@ -308,7 +308,7 @@ public class Commons {
                 Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
     }
 
-    public static String getDateString(long timeStamp){
+    public static String getDateString(long timeStamp) {
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM HH:mm");
         return formatter.format(new Date((timeStamp * 1000)));
     }
@@ -316,7 +316,7 @@ public class Commons {
     public static void dimBehind(PopupWindow popupWindow) {
         View container;
         if (popupWindow.getBackground() == null) {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
                 container = (View) popupWindow.getContentView().getParent();
             } else {
                 container = popupWindow.getContentView();
@@ -334,5 +334,51 @@ public class Commons {
         p.flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
         p.dimAmount = 0.3f;
         wm.updateViewLayout(container, p);
+    }
+
+    public static int categoryIndex(int i) {
+        if (i == 0) {
+            return 0;
+        } else if (i == 1) {
+            return 1;
+        } else if (i == 2) {
+            return 2;
+        } else if (i == 3) {
+            return 3;
+        } else if (i == 4) {
+            return 4;
+        } else if (i == 5) {
+            return 8;
+        } else if (i == 6) {
+            return 5;
+        } else if (i == 7) {
+            return 6;
+        } else if (i == 8) {
+            return 7;
+        }
+        return 0;
+    }
+
+    public static int categoryIndexRevert(int i) {
+        if (i == 0) {
+            return 0;
+        } else if (i == 1) {
+            return 1;
+        } else if (i == 2) {
+            return 2;
+        } else if (i == 3) {
+            return 3;
+        } else if (i == 4) {
+            return 4;
+        } else if (i == 5) {
+            return 6;
+        } else if (i == 6) {
+            return 7;
+        } else if (i == 7) {
+            return 8;
+        } else if (i == 8) {
+            return 5;
+        }
+        return 0;
     }
 }

@@ -395,7 +395,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
             if (isInterestUpdated) {
                 isInterestUpdated = false;
-                getQuestion(this, "1", getQuestionsRefreshApi);
+                getQuestion(this, getQuestionsRefreshApi);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(GetDailyChallenge)) {
@@ -740,7 +740,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     getUserDetailsById(this, userId, UsergetApi);
                 }
-                getQuestion(this, "1", getQuestionsRefreshApi);
+                getQuestion(this, getQuestionsRefreshApi);
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("notSelected", false)) {
@@ -822,11 +822,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            getQuestion(this, "1", getQuestionsApi);
+            getQuestion(this, getQuestionsApi);
             return;
         }
         progressDialog = ProgressDialog.show(this);
-        getQuestion(this, "1", getQuestionsApi);
+        getQuestion(this, getQuestionsApi);
         listAlert(this, Commons.listAlerts);
         getdeals(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);

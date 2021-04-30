@@ -20,6 +20,7 @@ public class Splash extends AppCompatActivity {
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
+
             if (authToken != null && !authToken.equalsIgnoreCase("")) {
                 Intent intent = new Intent(this, BottomNavigation.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
