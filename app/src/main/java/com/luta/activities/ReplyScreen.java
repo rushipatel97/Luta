@@ -1,9 +1,12 @@
 package com.luta.activities;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
@@ -11,6 +14,7 @@ import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AnswerModel;
 import com.luta.models.QuestionModel;
+import com.luta.utils.Commons;
 
 import static com.luta.utils.Commons.postAnswers;
 
@@ -25,6 +29,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         setContentView(R.layout.activity_reply);
 
         ImageView backIcon = findViewById(R.id.backIcon);
+        ImageView deleteIcon = findViewById(R.id.deleteIcon);
         backIcon.setOnClickListener(view -> finish());
 
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
@@ -36,7 +41,12 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         } else {
             isEdit = getIntent().getBooleanExtra("isEdit", false);
             if (isEdit) {
+                deleteIcon.setVisibility(View.VISIBLE);
                 emailEditText.setText(answerModel.answer);
+
+                deleteIcon.setOnClickListener(view -> {
+                    showAlert(answerModel.id);
+                });
             }
         }
 
@@ -77,6 +87,25 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
             showMessage("Answer Posted");
             setResult(RESULT_OK);
             finish();
+        } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
+            setResult(RESULT_OK);
+            showMessage("Reply deleted");
+            finish();
         }
+    }
+
+    private void showAlert(int deleteId) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Are you sure you want to delete this reply? It is not reversible.")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    setResult(RESULT_OK);
+
+                    deleteAnswer(this, deleteId, Commons.deleteAnswers);
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

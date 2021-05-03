@@ -29,15 +29,21 @@
         android:scaleType="fitCenter"
         android:src="@drawable/filter" />
 
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/queRecyclerView"
+    <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+        android:id="@+id/swipeRefreshLayout"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@id/askButton"
         android:layout_below="@id/notificationImageView"
-        android:layout_marginTop="10dp"
-        android:nestedScrollingEnabled="false"
-        android:overScrollMode="never" />
+        android:layout_marginTop="10dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/queRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+    </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
     <TextView
         android:id="@+id/askButton"

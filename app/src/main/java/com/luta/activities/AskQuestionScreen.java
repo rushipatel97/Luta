@@ -11,6 +11,8 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
+
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
@@ -59,12 +61,17 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         EditText descriptionEditText = findViewById(R.id.descriptionEditText);
         categorySpinner = findViewById(R.id.categorySpinner);
         TextView keepText2 = findViewById(R.id.keepText2);
+        ImageView deleteIcon = findViewById(R.id.deleteIcon);
 
         keepText2.setOnClickListener(view -> {
             Intent intent = new Intent();
             intent.putExtra("isImage", true);
             setResult(RESULT_OK, intent);
             finish();
+        });
+
+        deleteIcon.setOnClickListener(view -> {
+            showAlert(editQuestionModel.id);
         });
 
         categories.add("Heating & Cooling");
@@ -106,6 +113,8 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
 
         if (isFromEdit) {
             editQuestionModel = getIntent().getParcelableExtra("questionModel");
+
+            deleteIcon.setVisibility(View.VISIBLE);
 
             selectTitleEditText.setText(editQuestionModel.title);
             descriptionEditText.setText(editQuestionModel.description);
@@ -169,6 +178,12 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             finish();
         } else if (apiTag.equalsIgnoreCase("updateProfile")) {
             callApi();
+        }else if (apiTag.equalsIgnoreCase(Commons.deleteQuestions)) {
+            Intent intent = new Intent();
+            intent.putExtra("isDeleted", true);
+            setResult(RESULT_OK, intent);
+            showMessage("Question deleted");
+            finish();
         }
     }
 
@@ -220,5 +235,20 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             questionModel.fkUserId = userId;
             addQuestion(this, questionModel, addQuestions);
         }
+    }
+
+    private void showAlert(int deleteId) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Are you sure you want to delete this question? It is not reversible.")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    setResult(RESULT_OK);
+
+                        deleteQuestion(this, deleteId, Commons.deleteQuestions);
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

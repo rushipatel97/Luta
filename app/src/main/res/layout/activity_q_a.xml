@@ -83,6 +83,21 @@
                 app:tint="@color/appGreen" />
 
             <TextView
+                android:id="@+id/followUnfollow"
+                android:layout_width="80dp"
+                android:layout_height="30dp"
+                android:background="@drawable/edittext_background"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="10dp"
+                android:layout_below="@+id/notificatnIcon"
+                android:layout_alignParentEnd="true"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="Follow"
+                android:textColor="@color/black"
+                android:textSize="13dp" />
+
+            <TextView
                 android:id="@+id/userNameText"
                 android:layout_width="wrap_content"
                 android:layout_height="25dp"
@@ -100,6 +115,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:minHeight="25dp"
+                android:layout_toStartOf="@+id/followUnfollow"
                 android:autoLink="web"
                 android:textIsSelectable="true"
                 android:layout_marginEnd="10dp"

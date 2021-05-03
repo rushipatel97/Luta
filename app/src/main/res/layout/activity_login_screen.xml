@@ -43,7 +43,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Welcome Back,"
+                android:text="Welcome Back"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 

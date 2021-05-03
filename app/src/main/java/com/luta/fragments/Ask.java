@@ -23,6 +23,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.luta.R;
 import com.luta.activities.AskQuestionScreen;
@@ -32,7 +33,6 @@ import com.luta.models.QuestionModel;
 import com.luta.models.UserModel;
 
 import java.util.ArrayList;
-import java.util.List;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
@@ -57,6 +57,14 @@ public class Ask extends Fragment {
         queRecyclerView = view.findViewById(R.id.queRecyclerView);
         askButton = view.findViewById(R.id.askButton);
         ImageView notificationImageView = view.findViewById(R.id.notificationImageView);
+        SwipeRefreshLayout swipeRefreshLayout = view.findViewById(R.id.swipeRefreshLayout);
+
+        swipeRefreshLayout.setOnRefreshListener(() -> {
+            if (swipeRefreshLayout.isRefreshing()) {
+                swipeRefreshLayout.setRefreshing(false);
+            }
+            ((BottomNavigation) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+        });
 
         notificationImageView.setOnClickListener(view -> {
             shopPopup(getActivity());
@@ -75,6 +83,7 @@ public class Ask extends Fragment {
         if (userModel == null) {
             askButton.setVisibility(View.GONE);
         }
+
         AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(getActivity(), questionModels);
         queRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
         queRecyclerView.setAdapter(adapterAskLutaCommunity);

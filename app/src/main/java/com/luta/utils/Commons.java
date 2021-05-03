@@ -111,6 +111,8 @@ public class Commons {
     public static final String getAnswersReply = "getAnswersReply";
     public static final String postAnswers = "postAnswers";
     public static final String likeQuestionAnswers = "likeQuestionAnswers";
+    public static final String deleteQuestions = "deleteQuestions";
+    public static final String deleteAnswers = "deleteAnswers";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

@@ -802,19 +802,24 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void searchQuestionById(Context context, String questionid, String tag) {
-        if (context != null && !isDestroyed()) {
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("question/questionbyid?questionid  =" + questionid, authToken);
-            servicecall(context, call, tag);
-        }
-    }
-
     public void updateQuestion(Context context, int questionId, QuestionModel questionModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.putQuestion("question/" + questionId, authToken, questionModel);
+        servicecall(context, call, tag);
+    }
+
+    public void deleteQuestion(Context context, int questionId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.deleteServiceCall("question/" + questionId, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void deleteAnswer(Context context, int answerId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.deleteServiceCall("answer/" + answerId, authToken);
         servicecall(context, call, tag);
     }
 
@@ -1052,5 +1057,23 @@ public class BaseActivity extends AppCompatActivity {
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });
+    }
+
+    public enum CategoryType {
+        Heating(0),
+        Daily(1),
+        Sustainable(2),
+        Single(3),
+        Food(4),
+        Travel(5),
+        Water(6),
+        Other(7),
+        Renewable(8);
+
+        public int value;
+
+        CategoryType(int value) {
+            this.value = value;
+        }
     }
 }
