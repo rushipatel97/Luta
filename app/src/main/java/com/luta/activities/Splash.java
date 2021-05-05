@@ -46,7 +46,7 @@ public class Splash extends AppCompatActivity {
     }
 
     private boolean isQuestion() {
-        if (getIntent().getExtras() != null && getIntent().hasExtra("notification_type")) {
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
                 return nType.equalsIgnoreCase("9") ||
@@ -54,6 +54,8 @@ public class Splash extends AppCompatActivity {
                         nType.equalsIgnoreCase("11") ||
                         nType.equalsIgnoreCase("12");
             }
+        } else if (getIntent().getExtras().containsKey("notifyType")) {
+            return getIntent().getBooleanExtra("notifyType", false);
         }
         return false;
     }

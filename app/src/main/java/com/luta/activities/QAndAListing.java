@@ -56,6 +56,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     private TextView dateTimeText;
     private TextView titleTextView;
     private TextView descriptionTextView;
+    private TextView editText;
     private CircleImageView userImageView;
     private boolean isDynamicLink;
 
@@ -69,7 +70,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         titleTextView = findViewById(R.id.userNameText1);
         dateTimeText = findViewById(R.id.dateTimeText);
         descriptionTextView = findViewById(R.id.dateTimeText1);
-        TextView editText = findViewById(R.id.editText);
+        editText = findViewById(R.id.editText);
         TextView replyText = findViewById(R.id.replyText);
         followUnfollow = findViewById(R.id.followUnfollow);
         userImageView = findViewById(R.id.userImageView);
@@ -109,6 +110,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             setResult(RESULT_OK);
 
             setFollowUnfollow();
+            updateAllUsers(isFollow, questionModel.userModel.id);
             if (isFollow) {
                 followUser(this, questionModel.userModel.id, "searchQuestion");
             } else {
@@ -142,12 +144,6 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         } else {
             questionModel = getIntent().getParcelableExtra("questionModel");
             updateData();
-            setFollowUnfollow();
-            if (questionModel.userModel.id == userId) {
-                editText.setVisibility(View.VISIBLE);
-            } else {
-                editText.setVisibility(View.GONE);
-            }
             getAnswer(this, questionModel.id, 0, Commons.getAnswers);
         }
     }
@@ -259,11 +255,20 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         }
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        if (questionModel.userModel.id == userId) {
+            editText.setVisibility(View.VISIBLE);
+        } else {
+            editText.setVisibility(View.GONE);
+        }
+
         if (userId == questionModel.userModel.id) {
             followUnfollow.setVisibility(View.GONE);
         } else {
             followUnfollow.setVisibility(View.VISIBLE);
         }
+
+        setFollowUnfollow();
     }
 
     private void shopPopup(final Activity context) {
@@ -288,6 +293,11 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
                 option2.setTextColor(getResources().getColor(R.color.black));
 
                 setText(option1, option2);
+
+                if (userId == questionModel.userModel.id) {
+                    option1.setVisibility(View.GONE);
+                    option1ImageView.setVisibility(View.GONE);
+                }
 
                 option1.setOnClickListener(view -> {
                     String muteUnmute = "0";
@@ -359,12 +369,23 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     }
 
     @Override
-    public void sendFollow(int userId, boolean isFollow) {
+    public void sendFollow(int userId, boolean isFollow, boolean isReply, AdapterQAndA adapterQAndA) {
         setResult(RESULT_OK);
         if (isFollow) {
             followUser(this, userId, "searchQuestion");
         } else {
             deleteFollowing(this, userId, "searchQuestion");
+        }
+
+        updateAllUsers(isFollow, userId);
+
+        if (userId == questionModel.userModel.id) {
+            if (questionModel.userModel.isFollowingByYou == 0) {
+                questionModel.userModel.isFollowingByYou = 1;
+            } else {
+                questionModel.userModel.isFollowingByYou = 0;
+            }
+            setFollowUnfollow();
         }
     }
 
@@ -396,6 +417,24 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
             followUnfollow.setBackground(getResources().getDrawable(R.drawable.edittext_background));
             followUnfollow.setTextColor(getResources().getColor(R.color.black));
             followUnfollow.setText("Follow");
+        }
+    }
+
+    private void updateAllUsers(boolean isFollow, int userId){
+        if (adapterQAndA != null) {
+            for (int i = 0; i < adapterQAndA.answerModels.size(); i++) {
+                if (adapterQAndA.answerModels.get(i).userModel.id == userId) {
+                    if (isFollow) {
+                        adapterQAndA.answerModels.get(i).userModel.isFollowingByYou = 1;
+                    } else {
+                        adapterQAndA.answerModels.get(i).userModel.isFollowingByYou = 0;
+                    }
+                }
+            }
+
+            adapterQAndA.followingUserId = userId;
+            adapterQAndA.isFollow = isFollow;
+            adapterQAndA.notifyDataSetChanged();
         }
     }
 }

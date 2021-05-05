@@ -39,6 +39,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         if (answerModel == null) {
             questionModel = getIntent().getParcelableExtra("questionModel");
         } else {
+            boolean isReply = getIntent().getBooleanExtra("isReply", false);
             isEdit = getIntent().getBooleanExtra("isEdit", false);
             if (isEdit) {
                 deleteIcon.setVisibility(View.VISIBLE);
@@ -47,6 +48,11 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
                 deleteIcon.setOnClickListener(view -> {
                     showAlert(answerModel.id);
                 });
+            } else {
+                if (isReply) {
+                    emailEditText.setText("@" + answerModel.userModel.username + " ");
+                    emailEditText.setSelection(emailEditText.getText().toString().length());
+                }
             }
         }
 

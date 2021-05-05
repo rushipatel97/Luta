@@ -1,5 +1,6 @@
 package com.luta.firebase;
 
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
@@ -8,7 +9,6 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.media.RingtoneManager;
 import android.net.Uri;
-import android.util.Log;
 
 import androidx.annotation.NonNull;
 import androidx.core.app.NotificationCompat;
@@ -17,6 +17,9 @@ import com.google.firebase.messaging.FirebaseMessagingService;
 import com.google.firebase.messaging.RemoteMessage;
 import com.luta.R;
 import com.luta.activities.Splash;
+
+import static androidx.core.app.NotificationCompat.DEFAULT_SOUND;
+import static androidx.core.app.NotificationCompat.DEFAULT_VIBRATE;
 
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
@@ -29,12 +32,16 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
         if (remoteMessage.getData().size() > 0) {
-            sendNotification("Luta", remoteMessage.getNotification().getTitle());
+            sendNotification("Luta", remoteMessage.getNotification().getTitle(),
+                    remoteMessage.getData().get("notification_type"), remoteMessage.getData().get("notification_id"));
         }
     }
 
-    private void sendNotification(String title, String messageBody) {
+    private void sendNotification(String title, String messageBody, String notificationType, String notification_id) {
         Intent intent = new Intent(this, Splash.class);
+        intent.putExtra("fromNotification", true);
+        intent.putExtra("notifyType", isQuestion(notificationType));
+        intent.putExtra("notification_id", notification_id);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this,
                 0 /* Request code */, intent, PendingIntent.FLAG_UPDATE_CURRENT);
@@ -48,8 +55,8 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
                 .setNumber(1)
                 .setBadgeIconType(NotificationCompat.BADGE_ICON_SMALL)
                 .setSound(defaultSoundUri)
-                //.setVibrate(new long[]{100, 200, 300, 400, 500, 400, 300, 200, 400})
-                .setLights(Color.RED, 1000, 1000)
+                .setDefaults(DEFAULT_SOUND | DEFAULT_VIBRATE)
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
                 .setContentIntent(pendingIntent);
 
         if (title != null && title.contains("New message from")) {
@@ -75,5 +82,15 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     private int getNotificationIcon(NotificationCompat.Builder notificationBuilder) {
         notificationBuilder.setColor(Color.parseColor("#54D180"));
         return R.drawable.applogofirebase;
+    }
+
+    private boolean isQuestion(String nType) {
+        if (nType != null) {
+            return nType.equalsIgnoreCase("9") ||
+                    nType.equalsIgnoreCase("10") ||
+                    nType.equalsIgnoreCase("11") ||
+                    nType.equalsIgnoreCase("12");
+        }
+        return false;
     }
 }

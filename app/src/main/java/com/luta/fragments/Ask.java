@@ -31,11 +31,14 @@ import com.luta.activities.BottomNavigation;
 import com.luta.adapters.AdapterAskLutaCommunity;
 import com.luta.models.QuestionModel;
 import com.luta.models.UserModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
+import static com.luta.utils.Commons.showSnackbar;
 
 public class Ask extends Fragment {
 
@@ -72,6 +75,12 @@ public class Ask extends Fragment {
         });
 
         askButton.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                showSnackbar(getActivity(), "Please login first", false);
+                return;
+            }
+
             Intent intent = new Intent(getActivity(), AskQuestionScreen.class);
             intent.putExtra("userModel", userModel);
             getActivity().startActivityForResult(intent, 112);
@@ -80,9 +89,9 @@ public class Ask extends Fragment {
 
     public void setAdapter(ArrayList<QuestionModel> questionModels, UserModel userModel) {
         this.userModel = userModel;
-        if (userModel == null) {
+        /*if (userModel == null) {
             askButton.setVisibility(View.GONE);
-        }
+        }*/
 
         AdapterAskLutaCommunity adapterAskLutaCommunity = new AdapterAskLutaCommunity(getActivity(), questionModels);
         queRecyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));

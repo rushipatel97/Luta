@@ -737,8 +737,10 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 setTitleTextAndIcons(5);
             } else {
                 if (data != null && data.getBooleanExtra("updateProfile", false)) {
+                    isInterestUpdated = true;
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     getUserDetailsById(this, userId, UsergetApi);
+                    return;
                 }
                 getQuestion(this, getQuestionsRefreshApi);
             }

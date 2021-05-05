@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.luta.R;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.QAndAListing;
+import com.luta.activities.SearchQuestionScreen;
 import com.luta.models.QuestionModel;
 
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class AdapterAskLutaCommunity extends RecyclerView.Adapter<AdapterAskLuta
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView textView;
+
         MyViewHolder(View view) {
             super(view);
             textView = view.findViewById(R.id.textView);
@@ -52,7 +54,11 @@ public class AdapterAskLutaCommunity extends RecyclerView.Adapter<AdapterAskLuta
         holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context, QAndAListing.class);
             intent.putExtra("questionModel", questionModel);
-            ((BottomNavigation)context).startActivityForResult(intent, 112);
+            if (context instanceof BottomNavigation) {
+                ((BottomNavigation) context).startActivityForResult(intent, 112);
+            } else {
+                ((SearchQuestionScreen) context).startActivityForResult(intent, 112);
+            }
         });
     }
 

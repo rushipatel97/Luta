@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +37,9 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     private Context context;
     private String title;
     private MyViewHolder holder;
-    private ArrayList<AnswerModel> answerModels;
+    public ArrayList<AnswerModel> answerModels;
+    public int followingUserId = 0;
+    public boolean isFollow;
     private int fkAnswerId = 0;
     private int questionId = 0;
     private boolean isReply;
@@ -44,7 +47,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private CircleImageView userImageView;
-        private ImageView shareIcon;
+        //private ImageView shareIcon;
         private ImageView upicon;
         private TextView userNameText;
         private TextView dateTextView;
@@ -65,7 +68,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             answerText = view.findViewById(R.id.dateTimeText1);
             likeCountText = view.findViewById(R.id.replyCountText);
             upicon = view.findViewById(R.id.upicon);
-            shareIcon = view.findViewById(R.id.shareIcon);
+            //shareIcon = view.findViewById(R.id.shareIcon);
             replyText = view.findViewById(R.id.notificatnIcon);
             upvoteRelative = view.findViewById(R.id.upvoteRelative);
             viewReplyText = view.findViewById(R.id.viewReplyText);
@@ -125,6 +128,12 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         }
 
         setFollowUnfollow(holder, answerModel);
+        AdapterQAndA addReceiptsAdapter = (AdapterQAndA) holder.replyRecyclerView.getAdapter();
+        if (addReceiptsAdapter != null) {
+            setAdapterFollow(addReceiptsAdapter, followingUserId, isFollow);
+        }else{
+            Log.d("Perform", "Nothing");
+        }
 
         holder.followUnfollow.setOnClickListener(view -> {
             if (userId == 0) {
@@ -141,16 +150,16 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             setFollowUnfollow(holder, answerModel);
 
             FollowUnfollow followUnfollowInt = (FollowUnfollow) context;
-            followUnfollowInt.sendFollow(answerModel.userModel.id, followUnfollow);
+            followUnfollowInt.sendFollow(answerModel.userModel.id, followUnfollow, isReply, this);
         });
 
-        holder.shareIcon.setOnClickListener(view -> {
+        /*holder.shareIcon.setOnClickListener(view -> {
             if (isReply) {
                 ((QAndAListing) context).createDynamicLink(answerModel.fkQuestionId, answerModel.fkParentAnswerId, answerModel.id, title + " has this helpful answer.");
             } else {
                 ((QAndAListing) context).createDynamicLink(answerModel.fkQuestionId, answerModel.id, 0, title + " has this helpful reply.");
             }
-        });
+        });*/
 
         holder.replyText.setOnClickListener(view -> {
             if (userId == 0) {
@@ -165,6 +174,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
             Intent intent = new Intent(context, ReplyScreen.class);
             intent.putExtra("answerModel", answerModel);
+            intent.putExtra("isReply", isReply);
             if (isReply) {
                 intent.putExtra("fkParentAnswerId", fkAnswerId);
             } else {
@@ -249,7 +259,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     }
 
     public interface FollowUnfollow {
-        void sendFollow(int userId, boolean isFollow);
+        void sendFollow(int userId, boolean isFollow, boolean isReply, AdapterQAndA adapterQAndA);
     }
 
     public void setAdapter(ArrayList<AnswerModel> answerModels, boolean isReply, int fkAnswerId, int questionId, MyViewHolder holder, String title) {
@@ -270,6 +280,24 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             holder.followUnfollow.setBackground(context.getResources().getDrawable(R.drawable.edittext_background));
             holder.followUnfollow.setTextColor(context.getResources().getColor(R.color.black));
             holder.followUnfollow.setText("Follow");
+        }
+    }
+
+    private void setAdapterFollow(AdapterQAndA adapterQAndA, int userId, boolean isFollow){
+        if (adapterQAndA != null && followingUserId != 0) {
+            for (int i = 0; i < adapterQAndA.answerModels.size(); i++) {
+                if (adapterQAndA.answerModels.get(i).userModel.id == userId) {
+                    if (isFollow) {
+                        adapterQAndA.answerModels.get(i).userModel.isFollowingByYou = 1;
+                    } else {
+                        adapterQAndA.answerModels.get(i).userModel.isFollowingByYou = 0;
+                    }
+                }
+            }
+
+            adapterQAndA.isFollow = isFollow;
+            adapterQAndA.followingUserId = userId;
+            adapterQAndA.notifyDataSetChanged();
         }
     }
 }
