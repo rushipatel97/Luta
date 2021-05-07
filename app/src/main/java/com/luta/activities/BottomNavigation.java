@@ -713,10 +713,15 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     getIntent().getBooleanExtra("notifyType", false)) {
                 String notification_id = getIntent().getStringExtra("notification_id");
 
+                String alert_id = getIntent().getStringExtra("alert_id");
+                if (alert_id != null) {
+                    readOneMessage(this, alert_id, "accesstoken");
+                }
+
                 Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("questionId", Integer.parseInt(notification_id));
-                startActivity(intent);
+                startActivityForResult(intent, 333);
             }
         }
     }
@@ -724,7 +729,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 111 && resultCode == RESULT_OK) {
+        if (requestCode == 333) {
+            listAlert(this, Commons.listAlerts);
+        } else if (requestCode == 111 && resultCode == RESULT_OK) {
             if (data != null) {
                 if (this.userModel != null) {
                     this.userModel.carModel = data.getParcelableExtra("carInfo");

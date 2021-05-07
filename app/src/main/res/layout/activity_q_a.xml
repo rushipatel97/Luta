@@ -122,10 +122,10 @@
                 android:layout_below="@id/userNameText"
                 android:layout_marginStart="10dp"
                 android:layout_toEndOf="@id/userImageView"
-                android:fontFamily="@font/poppins_medium"
+                android:fontFamily="@font/poppins_bold"
                 android:gravity="center|start"
                 android:textColor="@color/black"
-                android:textSize="13dp" />
+                android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/dateTimeText"

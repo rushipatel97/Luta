@@ -1,5 +1,7 @@
 package com.luta.activities;
 
+import android.app.NotificationManager;
+import android.content.Context;
 import android.os.Bundle;
 import android.widget.ImageView;
 
@@ -41,6 +43,16 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             AdapterNotifications adapterNotifications = new AdapterNotifications(this, notificationsModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterNotifications);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        NotificationManager nMgr = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
+        if (nMgr != null) {
+            nMgr.cancelAll();
         }
     }
 }

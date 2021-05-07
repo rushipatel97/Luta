@@ -15,6 +15,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.activities.BottomNavigation;
@@ -235,6 +236,15 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.serviceCall("user/readallmessages", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void readOneMessage(Context context,String notificationId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/readmessage/" + notificationId, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -969,6 +979,7 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
 
         String token = FirebaseInstanceId.getInstance().getToken();
+
         DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
                 authToken, "", "0", token, "1");
         updateDeviceToken(this, deviceTokenModel, "accesstoken");

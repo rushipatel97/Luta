@@ -33,15 +33,18 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         super.onMessageReceived(remoteMessage);
         if (remoteMessage.getData().size() > 0) {
             sendNotification("Luta", remoteMessage.getNotification().getTitle(),
-                    remoteMessage.getData().get("notification_type"), remoteMessage.getData().get("notification_id"));
+                    remoteMessage.getData().get("notification_type"), remoteMessage.getData().get("notification_id"),
+                    remoteMessage.getData().get("alert_id"));
         }
     }
 
-    private void sendNotification(String title, String messageBody, String notificationType, String notification_id) {
+    private void sendNotification(String title, String messageBody, String notificationType, String notification_id,
+                                  String alert_id) {
         Intent intent = new Intent(this, Splash.class);
         intent.putExtra("fromNotification", true);
         intent.putExtra("notifyType", isQuestion(notificationType));
         intent.putExtra("notification_id", notification_id);
+        intent.putExtra("alert_id", alert_id);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this,
                 0 /* Request code */, intent, PendingIntent.FLAG_UPDATE_CURRENT);
