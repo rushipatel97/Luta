@@ -6,13 +6,17 @@ import android.content.Intent;
 import android.net.ConnectivityManager;
 import android.net.Uri;
 import android.os.StrictMode;
+import android.text.Html;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.facebook.share.model.ShareLinkContent;
+import com.facebook.share.widget.ShareDialog;
 import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.DynamicLink.NavigationInfoParameters;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.iid.FirebaseInstanceId;
 import com.google.firebase.messaging.FirebaseMessaging;
@@ -1030,17 +1034,20 @@ public class BaseActivity extends AppCompatActivity {
         return true;
     }
 
-    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String description) {
+    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String title, String description) {
+
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://lutaapp.myshopify.com?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
+                .setLink(Uri.parse("https://www.lutaapp.com?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
                 .setDomainUriPrefix("https://luta.page.link") // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setTitle(title)
                                 .setDescription(description)
                                 .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
                                 .build())
+                .setNavigationInfoParameters( new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
                         new DynamicLink.AndroidParameters.Builder("com.luta")
                                 .setMinimumVersion(1)
@@ -1052,19 +1059,18 @@ public class BaseActivity extends AppCompatActivity {
                                 .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
                                 .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1534405188"))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://lutaapp.myshopify.com")
+                                .setCustomScheme("https://www.lutaapp.com")
                                 .setAppStoreId("1534405188")
                                 .build())
                 .buildShortDynamicLink()
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
-                        String shortLink = task.getResult().getShortLink().toString();
-
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Check this out! Interesting sustainable living discussions on the Luta app\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Luta app update");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });

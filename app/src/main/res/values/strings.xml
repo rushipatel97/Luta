@@ -29,4 +29,7 @@
     <string name="heating_cooling"><![CDATA[Heating & Cooling]]></string>
     <string name="q_a"><![CDATA[Q & A]]></string>
 
+    <string name="facebook_app_id">508125416890737</string>
+    <string name="fb_login_protocol_scheme">fb508125416890737</string>
+
 </resources>
