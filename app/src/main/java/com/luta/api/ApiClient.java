@@ -8,9 +8,9 @@ import retrofit2.converter.gson.GsonConverterFactory;
 
 public class ApiClient {
 
-    private static final String BASE_URL = "http://dev.weisetechdev.com/luta/public/api/";
-    //private static final String BASE_URL = "http://18.222.130.174/api/";
-    //private static final String BASE_URL = "https://api.lutaapp.com/api/";
+    //private static final String BASE_URL = "http://dev.weisetechdev.com/luta/public/api/";
+    //old private static final String BASE_URL = "http://18.222.130.174/api/";
+    private static final String BASE_URL = "https://api.lutaapp.com/api/";
     private static Retrofit retrofit = null;
 
     public static Retrofit getClient() {
