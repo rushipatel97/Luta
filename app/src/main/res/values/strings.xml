@@ -31,5 +31,6 @@
 
     <string name="facebook_app_id">508125416890737</string>
     <string name="fb_login_protocol_scheme">fb508125416890737</string>
+    <string name="this_feature_is_only_available_for_canadian_residents">This feature is only available for Canadian residents.</string>
 
 </resources>

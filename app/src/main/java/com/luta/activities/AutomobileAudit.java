@@ -348,12 +348,12 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
                 if (isFirst) {
                     isFirst = false;
-                    String province = LutaPreferences.getInstance().getPref().getString(Commons.province, "");
+                    /*String province = LutaPreferences.getInstance().getPref().getString(Commons.province, "");
                     if (province.equalsIgnoreCase("") || province.equalsIgnoreCase("0")){
                         showMessage("Please select a Province");
                         return;
-                    }
-                    provinceTextData.setText(province);
+                    }*/
+                    provinceTextData.setText("Ontario");
                     callCostingApi();
                     return;
                 }

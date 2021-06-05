@@ -64,7 +64,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         EditText userNameEditText = findViewById(R.id.userNameEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);
-        EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
 
         String textDontHave = "<font color=#C3C3C3>Already have an account? </font><font color=#61D486>Login Now!</font>";
@@ -123,7 +123,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             String userNameStr = userNameEditText.getText().toString().trim();
             String emailStr = emailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
-            String postalStr = postalCodeEditText.getText().toString().trim();
+            //String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, "Please enter username", false);
@@ -145,10 +145,10 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
 
-            if (postalStr.equalsIgnoreCase("")) {
+            /*if (postalStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, "Please enter postal code", false);
                 return;
-            }
+            }*/
 
             int deepLinkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.deepLink, 0);
 
@@ -157,7 +157,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
             userModel.email_address = emailStr;
-            userModel.postalcode = postalStr;
+            //userModel.postalcode = postalStr;
             userModel.password = passwordStr;
             userModel.city = "";
             userModel.province = "";
