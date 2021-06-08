@@ -3,6 +3,8 @@ package com.luta.activities;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
@@ -13,6 +15,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
@@ -34,6 +37,7 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
+import java.util.Collections;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -46,6 +50,8 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     private TextView totalAnsText;
     private TextView followUnfollow;
     private RecyclerView recyclerView;
+    private ImageView upicon;
+    private TextView replyCountText;
     private AdapterQAndA adapterQAndA;
     private int answerId = 0;
     private int fkQuestionId;
@@ -78,6 +84,9 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         ImageView shareIcon = findViewById(R.id.shareIcon);
         recyclerView = findViewById(R.id.qAndARecyclerView);
         ImageView backIcon = findViewById(R.id.backIcon);
+        upicon = findViewById(R.id.upicon);
+        replyCountText = findViewById(R.id.replyCountText);
+        RelativeLayout upvoteRelative = findViewById(R.id.upvoteRelative);
 
         backIcon.setOnClickListener(view -> finish());
 
@@ -92,6 +101,25 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         });
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        upvoteRelative.setOnClickListener(view -> {
+            if (userId == 0) {
+                showSnackbar(this, "Please login first", false);
+                return;
+            }
+            if (questionModel.isLikeByYou == 1) {
+                questionModel.isLikeByYou = 0;
+                questionModel.likeCount = questionModel.likeCount - 1;
+                upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#9E9E9E")));
+            } else {
+                questionModel.isLikeByYou = 1;
+                questionModel.likeCount = questionModel.likeCount + 1;
+                upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
+            }
+
+            replyCountText.setText(String.valueOf(questionModel.likeCount));
+            sendId(questionModel.isLikeByYou, questionModel.id, "0");
+        });
 
         followUnfollow.setOnClickListener(view -> {
 
@@ -167,6 +195,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         } else if (apiTag.equalsIgnoreCase(Commons.getAnswersReply)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
 
+            Collections.reverse(answerModels);
             if (adapterQAndA != null) {
                 adapterQAndA.setAdapter(answerModels, true, answerId, fkQuestionId, holder, questionModel.title);
             }
@@ -196,7 +225,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     }
 
     @Override
-    public void sendId(int likeBool, int postId) {
+    public void sendId(int likeBool, int postId, String like_type) {
         // 0 question 1 answer
         setResult(RESULT_OK);
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -205,7 +234,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         } else {
             likeBool = 1;
         }
-        LikeModel likeModel = new LikeModel(0, userId, "1", postId, likeBool);
+        LikeModel likeModel = new LikeModel(0, userId, like_type, postId, likeBool);
         likeQuestionAnswer(this, likeModel, Commons.likeQuestionAnswers);
     }
 
@@ -248,6 +277,14 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         titleTextView.setText(questionModel.title);
         descriptionTextView.setText(questionModel.description);
         dateTimeText.setText(getDateString(questionModel.createdtimestamp));
+
+        replyCountText.setText(String.valueOf(questionModel.likeCount));
+
+        if (questionModel.isLikeByYou == 1) {
+            upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
+        } else {
+            upicon.setImageTintList(ColorStateList.valueOf(Color.parseColor("#9E9E9E")));
+        }
 
         if (!isDestroyed()) {
             Glide.with(this).load(questionModel.userModel.profile_image)

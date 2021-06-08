@@ -202,7 +202,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
             holder.likeCountText.setText(String.valueOf(answerModel.likeCount));
 
             LikeAnswer likeAnswer = (LikeAnswer) context;
-            likeAnswer.sendId(answerModel.isLikeByYou, answerModel.id);
+            likeAnswer.sendId(answerModel.isLikeByYou, answerModel.id, "1");
         });
 
         if (!isReply && answerModel.replyCount > 0) {
@@ -251,7 +251,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
     }
 
     public interface LikeAnswer {
-        void sendId(int likeBool, int postId);
+        void sendId(int likeBool, int postId, String like_type);
     }
 
     public interface GetAnswers {

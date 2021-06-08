@@ -56,7 +56,8 @@
     <EditText
         android:id="@+id/emailEditText"
         android:layout_width="match_parent"
-        android:layout_height="100dp"
+        android:layout_height="wrap_content"
+        android:minHeight="100dp"
         android:layout_below="@id/topLayout"
         android:layout_margin="20dp"
         android:background="@drawable/edittext_background"
@@ -64,7 +65,7 @@
         android:gravity="top|start"
         android:hint="Type"
         android:importantForAutofill="no"
-        android:inputType="textCapSentences"
+        android:inputType="textCapSentences|textImeMultiLine|textMultiLine"
         android:padding="10dp"
         android:textColor="@color/black"
         android:textColorHint="@color/hint"
