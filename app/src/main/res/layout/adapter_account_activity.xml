@@ -18,7 +18,7 @@
         android:layout_marginStart="15dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
-        android:text="Automobile Rewards"
+        android:text="@string/automobile_rewards"
         android:textColor="@color/black"
         android:textSize="13dp" />
 

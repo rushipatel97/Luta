@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Central AC Audit"
+            android:text="@string/central_ac_audit"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -50,7 +50,7 @@
         android:layout_margin="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="What is the approximate age of the central AC?"
+        android:text="@string/what_is_the_approximate_age_of_the_central_ac"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -72,7 +72,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="1-5 Years"
+        android:text="@string/_1_5_years"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -95,7 +95,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="6-10 Years"
+        android:text="@string/_6_10_years"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -118,7 +118,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="11-15 Years"
+        android:text="@string/_11_15_years"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -141,7 +141,7 @@
         android:layout_toEndOf="@id/fifteenPlusText"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="15+ Years"
+        android:text="@string/_15_years"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -155,7 +155,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Next"
+        android:text="@string/next"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

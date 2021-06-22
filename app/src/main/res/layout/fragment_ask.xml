@@ -13,7 +13,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="start|center"
-        android:text="Posts"
+        android:text="@string/posts"
         android:textColor="@color/black"
         android:textSize="18dp" />
 
@@ -54,7 +54,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Post Question/Thought"
+        android:text="@string/post_question_thought"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16dp" />

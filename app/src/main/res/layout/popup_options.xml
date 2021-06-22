@@ -14,7 +14,7 @@
         android:paddingStart="15dp"
         android:paddingEnd="15dp"
         android:gravity="center"
-        android:text="Most Recent"
+        android:text="@string/most_recent"
         android:textColor="@color/appGreen"
         android:textSize="13dp" />
 
@@ -39,7 +39,7 @@
         android:gravity="center"
         android:layout_marginBottom="5dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Most Popular"
+        android:text="@string/most_popular"
         android:textColor="@color/black"
         android:textSize="13dp" />
 

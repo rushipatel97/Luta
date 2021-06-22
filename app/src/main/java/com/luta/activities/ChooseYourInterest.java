@@ -66,7 +66,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
 
         nextButton.setOnClickListener(view -> {
             if (integers.size() == 0) {
-                showMessage("Please select atleast one interest");
+                showMessage(getString(R.string.select_one_intrest));
                 return;
             }
             ArrayList<UserCategoryInfoModel> userCategoryInfoModels = new ArrayList<>();
@@ -99,7 +99,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             startActivity(intent);
             finish();
         } else {*/
-        showMessage("Interests Updated");
+        showMessage(getString(R.string.interests_update_text));
         setResult(RESULT_OK);
         finish();
         //}

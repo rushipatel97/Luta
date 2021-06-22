@@ -122,7 +122,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     public void redeem(RedemOptionModel redemOptionModel) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            showSnackbar(RedeemGHGCoins.this, "Please login first", false);
+            showSnackbar(RedeemGHGCoins.this, getString(R.string.login_first_te), false);
             return;
         }
         /*int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
@@ -180,13 +180,13 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
             String coinsValue = coinsTextView.getText().toString().trim();
             if (coins < Integer.parseInt(coinsValue)) {
-                showMessage("You do not have enough coins");
+                showMessage(getString(R.string.no_enough_text));
                 return;
             }
 
             String kmsEditTextStr = kmsEditText.getText().toString().trim();
             if (kmsEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter your airmiles collector number");
+                showMessage(getString(R.string.enter_email_tex));
                 return;
             }
 
@@ -286,12 +286,12 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
             int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
             if (coins < Integer.parseInt(coinsValue)) {
-                showMessage("You do not have enough coins");
+                showMessage(getString(R.string.have_no_t));
                 return;
             }
 
             if (province.equalsIgnoreCase("")) {
-                showMessage("Please select province");
+                showMessage(getString(R.string.select_pro_text));
                 return;
             }
 

@@ -150,7 +150,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         editCarIcon.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_f_t), false);
                 return;
             }
             if (isEditInterests) {
@@ -170,7 +170,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         graphIcon.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_t), false);
                 return;
             }
             Intent intent = new Intent(this, DailyEnagementGraph.class);
@@ -233,7 +233,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         }
 
         if (pageNum == 1) {
-            titleText.setText("Home");
+            titleText.setText(R.string.home_t);
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
             }
@@ -245,7 +245,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 notificationTextView.setVisibility(View.GONE);
             }
         } else if (pageNum == 2) {
-            titleText.setText("Daily GHG Challenge");
+            titleText.setText(R.string.daily_ghg_t);
             /*if (graphIcon.getVisibility() != View.VISIBLE) {
                 graphIcon.setVisibility(View.VISIBLE);
             }*/
@@ -257,7 +257,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 editCarIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("Luta Community Hub");
+            titleText.setText(R.string.luta_comm_t);
             isEditInterests = true;
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
@@ -266,9 +266,9 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 searchIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 4) {
-            titleText.setText("Shop Green");
+            titleText.setText(R.string.shop_g_text);
         } else if (pageNum == 5) {
-            titleText.setText("More");
+            titleText.setText(R.string.more_t);
         }
     }
 
@@ -611,7 +611,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         addButton.setOnClickListener(view -> {
             String kms = kmsEditText.getText().toString().trim();
             if (kms.equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select how many kilometers did you travel today", false);
+                showSnackbar(this, getString(R.string.select_how_km), false);
                 return;
             }
 

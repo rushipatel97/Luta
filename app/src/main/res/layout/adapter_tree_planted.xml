@@ -19,7 +19,7 @@
         android:layout_marginStart="15dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
-        android:text="Automobile"
+        android:text="@string/automobile"
         android:textColor="@color/black"
         android:textSize="13dp" />
 
@@ -36,7 +36,7 @@
             android:layout_height="40dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="bottom"
-            android:text="10 Trees Planted"
+            android:text="@string/_10_trees_planted"
             android:textColor="@color/black"
             android:textSize="15dp" />
 

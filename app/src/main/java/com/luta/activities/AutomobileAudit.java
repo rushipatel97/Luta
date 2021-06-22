@@ -190,7 +190,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
         saveButton.setOnClickListener(view -> {
             if (provinceTextData.getText().toString().equalsIgnoreCase("")){
-                showMessage("Please select a Province");
+                showMessage(getString(R.string.select_province_text));
                 return;
             }
             AutoMobileAuditModel autoMobileAuditModel = new AutoMobileAuditModel();
@@ -247,7 +247,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
     private void setRadioButtonClick(int i) {
         if (provinceTextData.getText().toString().equalsIgnoreCase("")){
-            showMessage("Please select a Province");
+            showMessage(getString(R.string.pro_text));
             return;
         }
         selectedCar = i;

@@ -20,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Automobile Audit"
+            android:text="@string/automobile_audit"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -60,7 +60,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Annual Travels (km)"
+                android:text="@string/annual_travels_km"
                 android:textColor="@color/black"
                 android:textSize="12dp" />
 
@@ -138,7 +138,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_below="@id/tabsView"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Years of Ownership"
+                android:text="@string/years_of_ownership"
                 android:textColor="@color/black"
                 android:textSize="12dp" />
 
@@ -217,7 +217,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Province"
+                android:text="@string/province"
                 android:textColor="@color/black"
                 android:textSize="12dp"
                 />
@@ -265,7 +265,7 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Your New Car - Suggested by Luta"
+                android:text="@string/your_new_car_suggested_by_luta"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -292,7 +292,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:text="Gasoline"
+                        android:text="@string/gasoline"
                         android:textColor="@color/grey_1"
                         android:textSize="13dp" />
 
@@ -307,7 +307,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Year"
+                        android:text="@string/year"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -323,7 +323,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -346,7 +346,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Make"
+                        android:text="@string/make"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -362,7 +362,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="Audi"
+                        android:text="@string/audi"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -385,7 +385,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Model"
+                        android:text="@string/model"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -401,7 +401,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -424,7 +424,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Trim"
+                        android:text="@string/trim"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -440,7 +440,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -463,7 +463,7 @@
                         android:background="@drawable/selected_button"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
-                        android:text="Choose Your Own"
+                        android:text="@string/choose_your_own"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
                         android:textSize="11.5dp" />
@@ -485,7 +485,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
                         android:maxLines="1"
-                        android:text="EV/PHEV"
+                        android:text="@string/ev_phev"
                         android:textColor="@color/grey_1"
                         android:textSize="13dp" />
 
@@ -501,7 +501,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Year"
+                        android:text="@string/year"
                         android:textColor="@color/grey_1"
                         android:textSize="11dp" />
 
@@ -517,7 +517,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -540,7 +540,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Make"
+                        android:text="@string/make"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -556,7 +556,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="Audi"
+                        android:text="@string/audi"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -579,7 +579,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Model"
+                        android:text="@string/model"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -595,7 +595,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -618,7 +618,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|bottom"
                         android:maxLines="1"
-                        android:text="Trim"
+                        android:text="@string/trim"
                         android:textColor="@color/grey_1"
                         android:textSize="10dp" />
 
@@ -634,7 +634,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="2020"
+                        android:text="@string/_2020"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -657,7 +657,7 @@
                         android:background="@drawable/selected_button"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
-                        android:text="Choose Your Own"
+                        android:text="@string/choose_your_own"
                         android:textAllCaps="false"
                         android:textColor="@color/white"
                         android:textSize="11.5dp" />
@@ -726,7 +726,7 @@
                     android:background="@drawable/grey_box_filled"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Comparison"
+                    android:text="@string/comparison"
                     android:textColor="@color/black"
                     android:textSize="11.5dp" />
 
@@ -749,7 +749,7 @@
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
                             android:padding="5dp"
-                            android:text="Annual GHG Emissions"
+                            android:text="@string/annual_ghg_emissions"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 
@@ -768,7 +768,7 @@
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
                             android:padding="5dp"
-                            android:text="Total Cost of Ownership per year"
+                            android:text="@string/total_cost_of_ownership_per_year"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 
@@ -914,7 +914,7 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Plan Your Choice"
+                android:text="@string/plan_your_choice"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -937,7 +937,7 @@
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="carOne"
+                android:text="@string/carone"
                 android:layout_marginTop="5dp"
                 android:textColor="@color/textGrey"
                 android:textSize="11dp" />
@@ -962,7 +962,7 @@
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="CarTwo"
+                android:text="@string/cartwo"
                 android:textColor="@color/textGrey"
                 android:textSize="11dp" />
 

@@ -116,7 +116,7 @@ public class Rewards extends Fragment {
         automobileView.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(getActivity(), "Please login first", false);
+                showSnackbar(getActivity(), getString(R.string.login_fir), false);
                 return;
             }
             if (nrCanAutoMobileAuditModel == null) {
@@ -129,7 +129,7 @@ public class Rewards extends Fragment {
         greenShoppingView.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(getActivity(), "Please login first", false);
+                showSnackbar(getActivity(),  getString(R.string.login_fir), false);
                 return;
             }
             Intent intent = new Intent(getActivity(), UploadProofOfPurchase.class);
@@ -140,7 +140,7 @@ public class Rewards extends Fragment {
         treePlantedTrackerButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(getActivity(), "Please login first", false);
+                showSnackbar(getActivity(),  getString(R.string.login_fir), false);
                 return;
             }
             Intent intent = new Intent(getActivity(), EquivalentTreesPlanted.class);
@@ -157,7 +157,7 @@ public class Rewards extends Fragment {
         accountActivityButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(getActivity(), "Please login first", false);
+                showSnackbar(getActivity(),  getString(R.string.login_fir), false);
                 return;
             }
             Intent intent = new Intent(getActivity(), AccountActivityRewards.class);
@@ -309,12 +309,12 @@ public class Rewards extends Fragment {
 
         TextView textView = dialog.findViewById(R.id.textView);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
-        String show = "Thanks for uploading the Proof of Purchase, it is under review.";
+        String show = getString(R.string.thanx_for_upload_t);
 
         if (i == 2) {
-            show = "Thanks for uploading the Proof of Purchase. Congratulations!! Your rewards for the new purchase have been credited to your account";
+            show = getString(R.string.upload_proof);
         } else if (i == 3) {
-            show = "Thanks for uploading the Proof of Purchase. Unfortunately, it could not qualify for rewards. Please check your email/notifications to learn more.";
+            show = getString(R.string.qulify_for_rewards);
         }
         textView.setText(show);
 

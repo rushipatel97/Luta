@@ -73,7 +73,7 @@ public class UploadProofOfPurchase extends AppCompatActivity {
         RelativeLayout uploadImageView = findViewById(R.id.uploadImageView);
 
         uploadButton.setOnClickListener(view -> {
-            Commons.showSnackbar(this, "Please select atleast one receipt image first", false);
+            Commons.showSnackbar(this, getString(R.string.image_first_t), false);
         });
 
         uploadImageView.setOnClickListener(view -> {

@@ -20,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Update Profile"
+            android:text="@string/update_profile"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -50,7 +50,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
         android:gravity="start"
-        android:text="Name"
+        android:text="@string/name"
         android:textColor="@color/black"
         android:textSize="12.5dp" />
 
@@ -65,7 +65,7 @@
         android:layout_marginEnd="10dp"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
-        android:hint="Enter Your Username"
+        android:hint="@string/enter_your_username"
         android:importantForAutofill="no"
         android:inputType="text"
         android:paddingStart="45dp"
@@ -94,7 +94,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
         android:gravity="start"
-        android:text="Postal Code"
+        android:text="@string/postal_code"
         android:textColor="@color/black"
         android:textSize="12.5dp" />
 
@@ -108,7 +108,7 @@
         android:layout_marginEnd="10dp"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
-        android:hint="Postal Code"
+        android:hint="@string/postal_code"
         android:importantForAutofill="no"
         android:inputType="textPostalAddress"
         android:paddingStart="45dp"
@@ -136,7 +136,7 @@
         android:layout_marginStart="10dp"
         android:layout_marginEnd="10dp"
         android:background="@drawable/selected_button"
-        android:text="Update"
+        android:text="@string/update"
         android:gravity="center"
         android:textSize="14dp"
         android:fontFamily="@font/poppins_medium"

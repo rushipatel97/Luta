@@ -13,7 +13,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="start|center"
-        android:text="Top Questions"
+        android:text="@string/top_questions"
         android:textColor="@color/black"
         android:textSize="14dp" />
 
@@ -48,7 +48,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Ask Question"
+        android:text="@string/ask_question"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

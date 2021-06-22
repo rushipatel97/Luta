@@ -43,12 +43,12 @@
                     android:layout_toEndOf="@id/qaImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="Luta"
+                    android:text="@string/luta"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
                 <TextView
-                    android:text="Community Hub"
+                    android:text="@string/community_hub"
                     android:id="@+id/qaReportAuditText"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
@@ -266,7 +266,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
                     android:visibility="gone"
-                    android:text="View Your"
+                    android:text="@string/view_your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
@@ -277,7 +277,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/im"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Shop Green"
+                    android:text="@string/shop_green"
                     android:gravity="center"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
@@ -316,7 +316,7 @@
                     android:layout_toEndOf="@id/dailyGhgImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="Take Your"
+                    android:text="@string/take_your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
@@ -327,7 +327,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/dailyGhgImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Daily GHG Challenge"
+                    android:text="@string/daily_ghg_challenge"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:textStyle="bold" />
@@ -365,7 +365,7 @@
                     android:layout_toEndOf="@id/viewGHGCoinsImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="View Your"
+                    android:text="@string/view_your"
                     android:textColor="@color/black"
                     android:textSize="14dp" />
 
@@ -376,7 +376,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/viewGHGCoinsImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="GHG Rewards"
+                    android:text="@string/ghg_rewards"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:textStyle="bold" />

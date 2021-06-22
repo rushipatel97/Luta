@@ -128,12 +128,12 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             description = descriptionEditText.getText().toString().trim();
 
             if (selectedCategory == -1) {
-                showMessage("Please select Category");
+                showMessage(getString(R.string.select_cat_string));
                 return;
             }
 
             if (title.equalsIgnoreCase("")) {
-                showMessage("Please enter title");
+                showMessage(getString(R.string.enter_title_text));
                 return;
             }
 
@@ -164,13 +164,13 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(addQuestions)) {
-            showMessage("Posted");
+            showMessage(getString(R.string.posted_text));
             Intent intent = new Intent();
             intent.putExtra("updateProfile", updateProfile);
             setResult(RESULT_OK, intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(updateQuestions)) {
-            showMessage("Updated");
+            showMessage(getString(R.string.updaated_text));
 
             Intent intent = new Intent();
             intent.putExtra("updateProfile", updateProfile);
@@ -182,7 +182,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             Intent intent = new Intent();
             intent.putExtra("isDeleted", true);
             setResult(RESULT_OK, intent);
-            showMessage("Question deleted");
+            showMessage(getString(R.string.que_deleted_text));
             finish();
         }
     }

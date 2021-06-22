@@ -77,7 +77,7 @@ public class Ask extends Fragment {
         askButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(getActivity(), "Please login first", false);
+                showSnackbar(getActivity(), getString(R.string.login_first_t), false);
                 return;
             }
 

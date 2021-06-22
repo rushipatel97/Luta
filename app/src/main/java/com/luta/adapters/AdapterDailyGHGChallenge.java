@@ -72,22 +72,22 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         }
 
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
-            holder.typeOfTransportText.setText("My Car");
+            holder.typeOfTransportText.setText(R.string.my_car_text);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.car));
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("1")) {
-            holder.typeOfTransportText.setText("Public Transport");
+            holder.typeOfTransportText.setText(R.string.public_tran_text);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.publictransport));
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("2")) {
-            holder.typeOfTransportText.setText("Car Pool");
+            holder.typeOfTransportText.setText(R.string.car_pool_t);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.carpool));
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("3")) {
-            holder.typeOfTransportText.setText("Motor Bike");
+            holder.typeOfTransportText.setText(R.string.motor_bike_t);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.motorbike));
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("4")) {
-            holder.typeOfTransportText.setText("Bike");
+            holder.typeOfTransportText.setText(R.string.bike_text);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.bike));
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("5")) {
-            holder.typeOfTransportText.setText("Walking");
+            holder.typeOfTransportText.setText(R.string.walking_text);
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.walk));
         }
 
@@ -110,7 +110,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
     private void showAlert(DailyEngagementModel redemOptionModel) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setMessage("Are you sure you want to delete this entry?")
+        builder.setMessage(R.string.delete_entry_text)
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

@@ -126,22 +126,22 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             //String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this, "Please enter username", false);
+                showSnackbar(SignUpScreen.this, getString(R.string.enter_user_name), false);
                 return;
             }
 
             if (emailStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this, "Please enter email address", false);
+                showSnackbar(SignUpScreen.this, getString(R.string.enter_email_txt), false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showSnackbar(SignUpScreen.this, "Please enter valid email address", false);
+                showSnackbar(SignUpScreen.this, getString(R.string.email_te), false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this, "Please enter password", false);
+                showSnackbar(SignUpScreen.this, getString(R.string.enter_pw_t), false);
                 return;
             }
 

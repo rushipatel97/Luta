@@ -58,7 +58,7 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
             postalCodeString = postalEditText.getText().toString().trim();
 
             if (postalCodeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDriveAddress.this, "Please Enter Postal Code", false);
+                Commons.showSnackbar(BookTestDriveAddress.this, getString(R.string.postal_code_t), false);
                 return;
             }
             checkPostalCode(this, postalCodeString, "postalCode");
@@ -79,7 +79,7 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
                 intent.putExtra("state", postalModels.get(0).state_name);
                 startActivity(intent);
             } else {
-                Commons.showSnackbar(this, "No dealers found near by", false);
+                Commons.showSnackbar(this, getString(R.string.no_dealer), false);
             }
         }
     }

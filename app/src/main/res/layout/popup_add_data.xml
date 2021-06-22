@@ -17,7 +17,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="15dp"
             android:fontFamily="@font/poppins_medium"
-            android:text="Add Data"
+            android:text="@string/add_data"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -40,7 +40,7 @@
             android:layout_marginEnd="10dp"
             android:background="@drawable/edittext_background"
             android:fontFamily="@font/poppins_regular"
-            android:hint="How many kms did you travel today?"
+            android:hint="@string/how_many_kms_did_you_travel_today"
             android:importantForAutofill="no"
             android:inputType="number"
             android:paddingStart="10dp"
@@ -59,7 +59,7 @@
             android:layout_marginTop="15dp"
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
-            android:text="Select mode of transport"
+            android:text="@string/select_mode_of_transport"
             android:textColor="@color/black"
             android:textSize="12.5dp" />
 
@@ -101,7 +101,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="My Car"
+                    android:text="@string/my_car"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -135,7 +135,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Public Transport"
+                    android:text="@string/public_transport"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -172,7 +172,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Car Pool"
+                    android:text="@string/car_pool"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -219,7 +219,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Motor Bike"
+                    android:text="@string/motor_bike"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -255,7 +255,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Bike"
+                    android:text="@string/bike"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -292,7 +292,7 @@
                     android:layout_marginBottom="5dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Walk"
+                    android:text="@string/walk"
                     android:textColor="@color/black"
                     android:textSize="10dp" />
 
@@ -317,7 +317,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Select your vehicle type"
+                android:text="@string/select_your_vehicle_type"
                 android:textColor="@color/appGreen"
                 android:textSize="12.5dp" />
 
@@ -396,7 +396,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Select number of people"
+                android:text="@string/select_number_of_people"
                 android:textColor="@color/appGreen"
                 android:textSize="12.5dp" />
 
@@ -481,7 +481,7 @@
             android:gravity="center"
             android:paddingStart="25dp"
             android:paddingEnd="25dp"
-            android:text="Add"
+            android:text="@string/add"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="14dp" />

@@ -78,35 +78,35 @@ public class BookTestDrive extends BaseActivity implements ResponseInterface {
             String carMakeString = carMakeEditText.getText().toString().trim();
 
             if (nameString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Name", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.enter_name_text), false);
                 return;
             }
             if (emailString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Email Address", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.email_t), false);
                 return;
             }
             if (phNumString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Phone Number", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.phone_t), false);
                 return;
             }
             if (cityString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter City", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.city_t), false);
                 return;
             }
             if (provinceString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Province", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.province_t), false);
                 return;
             }
             if (postalCodeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Postal Code", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.postal_t), false);
                 return;
             }
             if (carMakeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Make ", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.car_t), false);
                 return;
             }
             if (carModelString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(BookTestDrive.this, "Please Enter Car Model", false);
+                Commons.showSnackbar(BookTestDrive.this, getString(R.string.car_model_t), false);
                 return;
             }
 

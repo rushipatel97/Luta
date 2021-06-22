@@ -58,11 +58,11 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
 
         if (redemOptionModel.type.equalsIgnoreCase("0")) {
             holder.airMilesImage.setImageResource(R.drawable.air_miles_logo);
-            holder.airMilesText.setText("AIR MILES® Reward Miles");
+            holder.airMilesText.setText(R.string.air_miles_t);
             holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Miles");
         } else {
             holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
-            holder.airMilesText.setText("One Tree Planted");
+            holder.airMilesText.setText(R.string.one_tree_plan_t);
             if (redemOptionModel.third_party_coins > 1) {
                 holder.airMiles25Text.setText(redemOptionModel.third_party_coins + " Trees Planted");
             } else {

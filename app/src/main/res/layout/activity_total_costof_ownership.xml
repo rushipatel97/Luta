@@ -73,7 +73,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -100,7 +100,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Finance"
+            android:text="@string/finance"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -113,7 +113,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -140,7 +140,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Fuel"
+            android:text="@string/fuel"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -153,7 +153,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -180,7 +180,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Insurance"
+            android:text="@string/insurance"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -193,7 +193,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -220,7 +220,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Maintenance &amp; Repair"
+            android:text="@string/maintenance_amp_repair"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -233,7 +233,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -261,7 +261,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Repair"
+            android:text="@string/repair"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -274,7 +274,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -301,7 +301,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Depreciation"
+            android:text="@string/depreciation"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -314,7 +314,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -341,7 +341,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Total"
+            android:text="@string/total"
             android:textColor="@color/black"
             android:textSize="13dp" />
 
@@ -354,7 +354,7 @@
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="$ 2,605.76"
+            android:text="@string/_2_605_76"
             android:textColor="@color/black"
             android:textSize="13dp" />
 

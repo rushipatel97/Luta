@@ -13,7 +13,7 @@
         android:layout_marginTop="15dp"
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Outside your Interest!"
+        android:text="@string/outside_your_interest"
         android:textColor="@color/black"
         android:textSize="13dp" />
 
@@ -27,7 +27,7 @@
         android:layout_marginBottom="15dp"
         android:gravity="center"
         android:fontFamily="@font/poppins_regular"
-        android:text="The category Sustainable Fashion is outside your interest. Do you want to add Sustainable Fashion to your interest?"
+        android:text="@string/the_category_sustainable_fashion_is_outside_your_interest_do_you_want_to_add_sustainable_fashion_to_your_interest"
         android:textColor="@color/black"
         android:textSize="12dp" />
 
@@ -45,7 +45,7 @@
         android:layout_height="50dp"
         android:layout_centerHorizontal="true"
         android:fontFamily="@font/poppins_medium"
-        android:text="Ok"
+        android:text="@string/ok"
         android:gravity="center"
         android:layout_below="@id/line"
         android:textColor="@color/blue1"
@@ -64,7 +64,7 @@
         android:layout_height="50dp"
         android:layout_centerHorizontal="true"
         android:fontFamily="@font/poppins_bold"
-        android:text="Not at the moment"
+        android:text="@string/not_at_the_moment"
         android:gravity="center"
         android:layout_below="@id/line1"
         android:textColor="@color/blue1"

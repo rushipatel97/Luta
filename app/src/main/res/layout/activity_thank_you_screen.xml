@@ -30,7 +30,7 @@
             android:layout_marginEnd="20dp"
             android:gravity="center"
             android:fontFamily="@font/poppins_medium"
-            android:text="Thank You!\nProof of Purchase Uploaded"
+            android:text="@string/thank_you_nproof_of_purchase_uploaded"
             android:textColor="@color/appGreen"
             android:textSize="18dp"
             android:textStyle="bold" />
@@ -62,7 +62,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Got it!"
+        android:text="@string/got_it"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="16dp" />

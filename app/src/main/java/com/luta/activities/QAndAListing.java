@@ -104,7 +104,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
         upvoteRelative.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             if (questionModel.isLikeByYou == 1) {
@@ -124,7 +124,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         followUnfollow.setOnClickListener(view -> {
 
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
 
@@ -148,7 +148,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
         replyText.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
 
@@ -159,7 +159,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
         notificatnIcon.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             shopPopup(this);
@@ -182,7 +182,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
             if (answerModels.size() == 0) {
-                totalAnsText.setText("No Answer");
+                totalAnsText.setText(R.string.no_ans_text);
             } else if (answerModels.size() == 1) {
                 totalAnsText.setText("Total " + answerModels.size() + " Answer");
             } else {
@@ -209,7 +209,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
                     getAnswer(this, questionModel.id, 0, Commons.getAnswers);
                 }
             } else {
-                showMessage("Question is deleted");
+                showMessage(getString(R.string.que_deleted_t));
                 finish();
             }
         } else if (apiTag.equalsIgnoreCase(Commons.deleteQuestions)) {

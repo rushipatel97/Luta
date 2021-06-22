@@ -6,10 +6,10 @@
     android:background="@color/white">
 
     <LinearLayout
-        android:focusable="true"
-        android:focusableInTouchMode="true"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -25,7 +25,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Post Question/Thought"
+            android:text="@string/post_question_thought"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -43,12 +43,12 @@
             android:id="@+id/deleteIcon"
             android:layout_width="35dp"
             android:layout_height="30dp"
-            android:visibility="gone"
+            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:layout_marginEnd="5dp"
-            android:layout_alignParentEnd="true"
             android:contentDescription="@string/app_name"
             android:src="@drawable/ic_baseline_delete_outline_24"
+            android:visibility="gone"
             app:tint="@color/white" />
 
         <View
@@ -62,8 +62,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/topLayout"
         android:layout_above="@+id/submitButton"
+        android:layout_below="@id/topLayout"
         android:overScrollMode="never">
 
         <RelativeLayout
@@ -88,7 +88,7 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_bold"
                     android:gravity="start|center"
-                    android:text="Tips on getting good responses quickly"
+                    android:text="@string/tips_on_getting_good_responses_quickly"
                     android:textColor="@color/appGreen"
                     android:textSize="13dp" />
 
@@ -113,7 +113,7 @@
                     android:layout_toEndOf="@id/dotImage"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Keep your post short and to the point"
+                    android:text="@string/keep_your_post_short_and_to_the_point"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -138,7 +138,7 @@
                     android:layout_toEndOf="@id/dotImage1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Please ensure your post is relevant to the category"
+                    android:text="@string/please_ensure_your_post_is_relevant_to_the_category"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -164,7 +164,7 @@
                     android:layout_toEndOf="@id/dotImage"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Add a photo to your profile"
+                    android:text="@string/add_a_photo_to_your_profile"
                     android:textColor="@color/blue1"
                     android:textSize="13dp" />
 
@@ -178,7 +178,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Category"
+                android:text="@string/category"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -186,12 +186,12 @@
                 android:id="@+id/categorySpinner"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                android:layout_marginTop="15dp"
-                android:dropDownWidth="match_parent"
+                android:layout_below="@id/welcomeText"
                 android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:background="@drawable/grey_box"
-                android:layout_below="@id/welcomeText" />
+                android:dropDownWidth="match_parent" />
 
             <TextView
                 android:id="@+id/selectCategoryEditText"
@@ -204,7 +204,7 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:hint="Select"
+                android:hint="@string/select"
                 android:paddingStart="10dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
@@ -217,9 +217,9 @@
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
+                android:contentDescription="@string/app_name"
                 android:padding="14dp"
-                android:src="@drawable/drop_down"
-                android:contentDescription="@string/app_name" />
+                android:src="@drawable/drop_down" />
 
             <TextView
                 android:id="@+id/titleText"
@@ -229,7 +229,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Title"
+                android:text="@string/title"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -244,7 +244,7 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:hint="Type"
+                android:hint="@string/type"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:textColor="@color/black"
@@ -259,7 +259,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Question/Thought"
+                android:text="@string/question_thought"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -267,8 +267,6 @@
                 android:id="@+id/descriptionEditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="80dp"
-                android:inputType="textCapSentences|textMultiLine"
                 android:layout_below="@id/descriptionText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
@@ -276,7 +274,9 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start|top"
-                android:hint="Type"
+                android:hint="@string/type"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minHeight="80dp"
                 android:padding="10dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
@@ -293,9 +293,9 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Submit"
+        android:text="@string/submit"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />
 
-        </RelativeLayout>
+</RelativeLayout>

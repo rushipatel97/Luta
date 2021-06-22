@@ -98,31 +98,31 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             String emailString = emailEditText.getText().toString().trim();
 
             if (nameString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Name", false);
+                Commons.showSnackbar(this, getString(R.string.enter_name_string), false);
                 return;
             }
             if (addressLineOneString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Address", false);
+                Commons.showSnackbar(this, getString(R.string.enter_add_text), false);
                 return;
             }
             if (cityString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter City", false);
+                Commons.showSnackbar(this, getString(R.string.enter_city_text), false);
                 return;
             }
             if (provinceString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Province", false);
+                Commons.showSnackbar(this, getString(R.string.enter_province_text), false);
                 return;
             }
             if (postalCodeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Postal Code", false);
+                Commons.showSnackbar(this, getString(R.string.enter_code_text), false);
                 return;
             }
             if (phoneNumString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Phone Number", false);
+                Commons.showSnackbar(this, getString(R.string.enter_ph_num), false);
                 return;
             }
             if (emailString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please Enter Email", false);
+                Commons.showSnackbar(this, getString(R.string.enter_email), false);
                 return;
             }
 

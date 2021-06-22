@@ -43,7 +43,7 @@
                     android:layout_marginEnd="20dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Edit"
+                    android:text="@string/edit"
                     android:textColor="@color/appGreen"
                     android:textSize="11dp" />
 
@@ -54,7 +54,7 @@
                     android:layout_toEndOf="@id/userImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
-                    android:text="UserName"
+                    android:text="@string/username"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
             </RelativeLayout>
@@ -77,7 +77,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Login/Signup"
+                    android:text="@string/login_signup"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -109,7 +109,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Update Profile"
+                    android:text="@string/update_profile"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -138,7 +138,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Add My Car"
+                    android:text="@string/add_my_car"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -168,7 +168,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Change Password"
+                    android:text="@string/change_password"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -198,7 +198,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Refer a Friend"
+                    android:text="@string/refer_a_friend"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -231,7 +231,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Privacy Policy"
+                    android:text="@string/privacy_policy"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -280,7 +280,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="FAQs"
+                    android:text="@string/faqs"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -317,7 +317,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Contact us"
+                    android:text="@string/contact_us"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -348,7 +348,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Log Out"
+                    android:text="@string/log_out"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 

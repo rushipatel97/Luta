@@ -43,7 +43,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Welcome Back"
+                android:text="@string/welcome_back"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -54,7 +54,7 @@
                 android:layout_below="@id/welcomeText"
                 android:layout_marginStart="10dp"
                 android:fontFamily="@font/poppins_bold"
-                android:text="Login"
+                android:text="@string/login"
                 android:textColor="@color/appGreen"
                 android:textSize="20dp" />
 
@@ -68,7 +68,7 @@
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Email"
+                android:hint="@string/email"
                 android:importantForAutofill="no"
                 android:inputType="textEmailAddress"
                 android:paddingStart="45dp"
@@ -98,7 +98,7 @@
                 android:layout_marginEnd="10dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Password"
+                android:hint="@string/password"
                 android:importantForAutofill="no"
                 android:inputType="textPassword"
                 android:paddingStart="45dp"
@@ -127,7 +127,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_mediumitalic"
-                android:text="Forgot Password?"
+                android:text="@string/forgot_password"
                 android:textColor="@color/appGreen"
                 android:textSize="14dp" />
 
@@ -148,7 +148,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Login"
+        android:text="@string/login"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />
@@ -167,7 +167,7 @@
             android:layout_height="30dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Don't have an account?"
+            android:text="@string/don_t_have_an_account"
             android:textColor="#C3C3C3"
             android:textSize="10.5dp" />
 
@@ -179,7 +179,7 @@
             android:layout_toEndOf="@id/dontHaveAnAccount"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Register Now!"
+            android:text="@string/register_now"
             android:textColor="@color/appGreen"
             android:textSize="10.5dp" />
     </RelativeLayout>

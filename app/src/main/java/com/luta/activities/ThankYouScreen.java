@@ -23,13 +23,13 @@ public class ThankYouScreen extends AppCompatActivity {
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
         boolean isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
         if (isFromBooking) {
-            String s = "Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.";
-            String s2 = "Don't forget to claim your GHG coins after you complete your purchase from our partner who will be in touch with you.";
+            String s = getString(R.string.your_req_text);
+            String s2 = getString(R.string.dont_forget_text);
             thanksTextView.setText(s);
             text.setText(s2);
         } else if (isFromRedemption) {
-            String s = "Thank You!! Redemption Request Placed.";
-            String s2 = "Your Air Miles will be credited to your account within 5-7 days.";
+            String s = getString(R.string.req_palced);
+            String s2 = getString(R.string.air_miles_text);
 
             if (isRedeemTrees) {
                 int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);

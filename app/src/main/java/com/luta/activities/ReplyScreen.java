@@ -60,7 +60,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
 
             String emailEditTextStr = emailEditText.getText().toString().trim();
             if (emailEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter answer");
+                showMessage(getString(R.string.enter_ans_t));
                 return;
             }
 
@@ -90,7 +90,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
     public void success(JsonElement jsonElement, String apiTag) {
 
         if (apiTag.equalsIgnoreCase(postAnswers)) {
-            showMessage("Answer Posted");
+            showMessage(getString(R.string.ans_posted_text));
             setResult(RESULT_OK);
             finish();
         } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
@@ -102,7 +102,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
 
     private void showAlert(int deleteId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this reply? It is not reversible.")
+        builder.setMessage(R.string.sure_text)
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

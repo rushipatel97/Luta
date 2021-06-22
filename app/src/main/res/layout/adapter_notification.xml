@@ -28,7 +28,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
-        android:text="17 Hours"
+        android:text="@string/_17_hours"
         android:textColor="@color/grey"
         android:textSize="13dp" />
 

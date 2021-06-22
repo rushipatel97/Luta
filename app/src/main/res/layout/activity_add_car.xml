@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Add Car"
+            android:text="@string/add_car"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -50,7 +50,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Select your vehicle type"
+        android:text="@string/select_your_vehicle_type"
         android:textColor="@color/appGreen"
         android:textSize="14dp"
         android:textStyle="bold" />
@@ -129,7 +129,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Select your vehicle"
+        android:text="@string/select_your_vehicle"
         android:textColor="@color/appGreen"
         android:textSize="14dp"
         android:textStyle="bold" />
@@ -157,7 +157,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
         android:paddingStart="10dp"
-        android:hint="Select car year"
+        android:hint="@string/select_car_year"
         android:textColorHint="@color/hint"
         android:textColor="@color/black"
         android:textSize="12dp" />
@@ -195,7 +195,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
         android:paddingStart="10dp"
-        android:hint="Select car make"
+        android:hint="@string/select_car_make"
         android:textColorHint="@color/hint"
         android:textColor="@color/black"
         android:textSize="12dp" />
@@ -233,7 +233,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
         android:paddingStart="10dp"
-        android:hint="Select car model"
+        android:hint="@string/select_car_model"
         android:textColorHint="@color/hint"
         android:textColor="@color/black"
         android:textSize="12dp" />
@@ -260,7 +260,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Update"
+        android:text="@string/update"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

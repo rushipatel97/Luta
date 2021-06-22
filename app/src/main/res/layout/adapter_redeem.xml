@@ -23,7 +23,7 @@
             android:layout_marginTop="5dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="bottom"
-            android:text="AIR MILES® Reward Miles"
+            android:text="@string/air_miles_reward_miles"
             android:textColor="@color/black"
             android:textSize="12dp" />
 

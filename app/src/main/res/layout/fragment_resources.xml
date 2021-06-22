@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Deals &amp; Promotions"
+            android:text="@string/deals_amp_promotions"
             android:textColor="@color/white"
             android:textSize="15dp" />
 

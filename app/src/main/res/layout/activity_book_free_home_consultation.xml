@@ -20,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Book Free In-Home Consultation"
+            android:text="@string/book_free_in_home_consultation"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -61,7 +61,7 @@
                 android:layout_margin="15dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="When would be the best time to contact you?"
+                android:text="@string/when_would_be_the_best_time_to_contact_you"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -82,7 +82,7 @@
                 android:layout_toEndOf="@id/morningButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Morning"
+                android:text="@string/morning"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -105,7 +105,7 @@
                 android:layout_toEndOf="@id/afternoonButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Afternoon"
+                android:text="@string/afternoon"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -128,7 +128,7 @@
                 android:layout_toEndOf="@id/afternoonButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Evening"
+                android:text="@string/evening"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -151,7 +151,7 @@
                 android:layout_toEndOf="@id/eveningButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Anytime"
+                android:text="@string/anytime"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -164,7 +164,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Name"
+                android:text="@string/name"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -180,7 +180,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Name"
+                android:hint="@string/enter_name"
                 android:inputType="textCapWords"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -196,7 +196,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Address Line 1"
+                android:text="@string/address_line_1"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -212,7 +212,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Address Line 1"
+                android:hint="@string/enter_address_line_1"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:focusable="false"
@@ -230,7 +230,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Address Line 2"
+                android:text="@string/address_line_2"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -246,7 +246,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Address Line 2"
+                android:hint="@string/enter_address_line_2"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -262,7 +262,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="City"
+                android:text="@string/city"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -278,7 +278,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter City"
+                android:hint="@string/enter_city"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -294,7 +294,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Province"
+                android:text="@string/province"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -310,7 +310,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Province"
+                android:hint="@string/enter_province"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -326,7 +326,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Postal Code"
+                android:text="@string/postal_code"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -343,7 +343,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="L6X 4M9"
+                android:hint="@string/l6x_4m9"
                 android:inputType="textCapCharacters"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -359,7 +359,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Phone Number"
+                android:text="@string/phone_number"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -375,7 +375,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Phone Number"
+                android:hint="@string/enter_phone_number"
                 android:inputType="phone"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -391,7 +391,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Email Address"
+                android:text="@string/email_address"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -407,7 +407,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="test@testmail.com"
+                android:hint="@string/test_testmail_com"
                 android:inputType="textEmailAddress"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -424,7 +424,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="How would you like to be contacted?"
+                android:text="@string/how_would_you_like_to_be_contacted"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -452,7 +452,7 @@
                 android:layout_toEndOf="@id/phoneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="Phone"
+                android:text="@string/phone"
                 android:textColor="@color/textGrey"
                 android:textSize="12dp" />
 
@@ -478,7 +478,7 @@
                 android:layout_toEndOf="@id/emailButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="Email"
+                android:text="@string/email"
                 android:textColor="@color/textGrey"
                 android:textSize="12dp" />
 
@@ -491,7 +491,7 @@
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Submit"
+                android:text="@string/submit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp" />

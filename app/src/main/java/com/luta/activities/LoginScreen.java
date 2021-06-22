@@ -81,17 +81,17 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             String passwordStr = passwordEditText.getText().toString().trim();
 
             if (emailStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this, "Please enter email address", false);
+                showSnackbar(LoginScreen.this, getString(R.string.ent_email_t), false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
-                showSnackbar(LoginScreen.this, "Please enter valid email address", false);
+                showSnackbar(LoginScreen.this, getString(R.string.valid_email_t), false);
                 return;
             }
 
             if (passwordStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this, "Please enter password", false);
+                showSnackbar(LoginScreen.this, getString(R.string.enter_pass_text), false);
                 return;
             }
 
@@ -121,12 +121,14 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             String emailEditTextStr = emailEditText.getText().toString().trim();
 
             if (emailEditTextStr.equalsIgnoreCase("")) {
-                showSnackbar(LoginScreen.this, "Please enter email address", false);
+                showSnackbar(LoginScreen.this,
+                        getString(R.string.enter_email_te),
+                        false);
                 return;
             }
 
             if (!Patterns.EMAIL_ADDRESS.matcher(emailEditTextStr).matches()) {
-                showSnackbar(LoginScreen.this, "Please enter valid email address", false);
+                showSnackbar(LoginScreen.this, getString(R.string.enter_valid_email), false);
                 return;
             }
 
@@ -143,7 +145,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             parseLoginSignup(jsonElement, true);
         } else if (apiTag.equalsIgnoreCase(forgetApi)) {
             //String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
-            Commons.showSnackbar(LoginScreen.this, "Password reset settings sent to your email.", true);
+            Commons.showSnackbar(LoginScreen.this, getString(R.string.password_reset), true);
         }
     }
 }

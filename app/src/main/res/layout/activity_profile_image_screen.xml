@@ -24,7 +24,7 @@
             android:layout_marginEnd="10dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center"
-            android:text="Cancel"
+            android:text="@string/cancel"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -37,7 +37,7 @@
             android:layout_marginEnd="10dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center"
-            android:text="Skip"
+            android:text="@string/skip"
             android:textColor="@color/white"
             android:textSize="15dp"
             android:visibility="gone" />
@@ -65,7 +65,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="15dp"
             android:fontFamily="@font/poppins_regular"
-            android:text="Upload Profile Picture"
+            android:text="@string/upload_profile_picture"
             android:textColor="@color/black"
             android:textSize="16dp" />
 

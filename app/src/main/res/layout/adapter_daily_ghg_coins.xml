@@ -23,7 +23,7 @@
             android:background="@color/errorToastColorRed"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Delete"
+            android:text="@string/delete"
             android:textColor="@color/white"
             android:textSize="12dp" />
 
@@ -80,7 +80,7 @@
                         android:layout_height="30dp"
                         android:layout_below="@id/typeOfTransportText"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="Transport"
+                        android:text="@string/transport"
                         android:textColor="@color/textGrey"
                         android:textSize="12dp" />
                 </RelativeLayout>
@@ -96,7 +96,7 @@
                         android:layout_height="30dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
-                        android:text="25kms"
+                        android:text="@string/_25kms"
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:textColor="@color/black"
@@ -107,7 +107,7 @@
                         android:layout_height="30dp"
                         android:layout_below="@id/travelledKmText"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="Travelled"
+                        android:text="@string/travelled"
                         android:textColor="@color/textGrey"
                         android:textSize="12dp" />
                 </RelativeLayout>
@@ -123,7 +123,7 @@
                         android:layout_height="30dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
-                        android:text="0.00kg"
+                        android:text="@string/_0_00kg"
                         android:maxLines="1"
                         android:ellipsize="end"
                         android:textColor="@color/black"
@@ -134,7 +134,7 @@
                         android:layout_height="30dp"
                         android:layout_below="@id/gHGAmountTextView"
                         android:fontFamily="@font/poppins_regular"
-                        android:text="GHG"
+                        android:text="@string/ghg"
                         android:textColor="@color/textGrey"
                         android:textSize="14dp" />
                 </RelativeLayout>

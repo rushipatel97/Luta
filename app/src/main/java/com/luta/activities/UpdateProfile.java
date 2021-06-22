@@ -46,11 +46,11 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
             String postalCodeString = postalCodeEditText.getText().toString().trim();
 
             if (userNameString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(UpdateProfile.this, "Please Enter User Name", false);
+                Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_un_t), false);
                 return;
             }
             if (postalCodeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(UpdateProfile.this, "Please Enter Postal Code", false);
+                Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_pc_t), false);
                 return;
             }
 
@@ -76,7 +76,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
                 updateUser(this, userModel, UserPutApi);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
-            showMessage("Updated");
+            showMessage(getString(R.string.updated_txt));
             finish();
         }
     }

@@ -15,7 +15,7 @@
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Air Miles Collector Number"
+        android:text="@string/air_miles_collector_number"
         android:textColor="@color/black"
         android:textSize="16dp" />
 
@@ -23,7 +23,7 @@
         android:id="@+id/labelTextView"
         android:layout_width="wrap_content"
         android:layout_height="40dp"
-        android:text="Coins to redeem"
+        android:text="@string/coins_to_redeem"
         android:gravity="center"
         android:fontFamily="@font/poppins_regular"
         android:layout_below="@id/forgtText"
@@ -81,7 +81,7 @@
         android:layout_marginTop="15dp"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
-        android:hint="Enter Air Miles Collector Number"
+        android:hint="@string/enter_air_miles_collector_number"
         android:importantForAutofill="no"
         android:inputType="text"
         android:paddingStart="10dp"
@@ -111,7 +111,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Redeem"
+            android:text="@string/redeem"
             android:textColor="@color/appGreen"
             android:textSize="13dp" />
 
@@ -122,7 +122,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Cancel"
+            android:text="@string/cancel"
             android:textColor="@color/appGreen"
             android:textSize="13dp" />
     </LinearLayout>

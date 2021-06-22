@@ -108,7 +108,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         automobileView.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             if (nrCanAutoMobileAuditModel == null) {
@@ -121,7 +121,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         greenShoppingView.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             Intent intent = new Intent(this, UploadProofOfPurchase.class);
@@ -132,7 +132,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         treePlantedTrackerButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             Intent intent = new Intent(this, EquivalentTreesPlanted.class);
@@ -149,7 +149,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         accountActivityButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == 0) {
-                showSnackbar(this, "Please login first", false);
+                showSnackbar(this, getString(R.string.login_first_te), false);
                 return;
             }
             Intent intent = new Intent(this, AccountActivityRewards.class);
@@ -298,12 +298,12 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
 
         TextView textView = dialog.findViewById(R.id.textView);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
-        String show = "Thanks for uploading the Proof of Purchase, it is under review.";
+        String show = getString(R.string.thanks_text);
 
         if (i == 2) {
-            show = "Thanks for uploading the Proof of Purchase. Congratulations!! Your rewards for the new purchase have been credited to your account";
+            show = getString(R.string.proof_text);
         } else if (i == 3) {
-            show = "Thanks for uploading the Proof of Purchase. Unfortunately, it could not qualify for rewards. Please check your email/notifications to learn more.";
+            show = getString(R.string.thanx_tex);
         }
         textView.setText(show);
 

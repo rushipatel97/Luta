@@ -175,11 +175,11 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         if (autoMobileAuditModel != null) {
-            bookTestDriveButton.setText("Book a Test Drive");
+            bookTestDriveButton.setText(R.string.book_test_text);
             bookTestDriveButton.setTextColor(getResources().getColor(R.color.white));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.selected_button));
         } else {
-            bookTestDriveButton.setText("Take Automobile Audit");
+            bookTestDriveButton.setText(R.string.automobile_audit_text);
             bookTestDriveButton.setTextColor(getResources().getColor(R.color.appGreen));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.unselected_button));
         }
@@ -498,18 +498,18 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setTextForToggle() {
         if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
-            text1.setText("Current Estimated Annual GHG Footprint");
-            text2.setText("Planned Annual GHG Footprint");
-            text3.setText("Estimated Annual GHG Reduction");
+            text1.setText(R.string.ghg_foot_text);
+            text2.setText(R.string.planned_text);
+            text3.setText(R.string.estimated_annual_text);
         } else {
             if (isGhgButtonSelected) {
-                text1.setText("Current Estimated Annual GHG Footprint");
-                text2.setText("Optimal Annual GHG Footprint");
-                text3.setText("Estimated Annual GHG Reduction");
+                text1.setText(R.string.current_text);
+                text2.setText(R.string.optimal_text);
+                text3.setText(R.string.estimated_annu_text);
             } else {
-                text1.setText("Current Estimated Annual Energy Cost");
-                text2.setText("Optimal Annual Energy Cost");
-                text3.setText("Estimated Annual Energy Cost Reduction");
+                text1.setText(R.string.current_esti_text);
+                text2.setText(R.string.optimal_annu_text);
+                text3.setText(R.string.estimated_ene_text);
             }
         }
 

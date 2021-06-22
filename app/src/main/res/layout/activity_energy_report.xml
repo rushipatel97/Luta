@@ -23,7 +23,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Energy Report"
+            android:text="@string/energy_report"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -100,7 +100,7 @@
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="bottom"
-                android:text="Hello, here is your"
+                android:text="@string/hello_here_is_your"
                 android:textColor="@color/white"
                 android:textSize="15dp" />
 
@@ -187,7 +187,7 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Detailed Stats"
+                    android:text="@string/detailed_stats"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -258,7 +258,7 @@
                         android:layout_marginEnd="10dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="27kg"
+                        android:text="@string/_27kg"
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
@@ -344,7 +344,7 @@
                             android:layout_toEndOf="@id/treeImage"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center|start"
-                            android:text="Equivalent to"
+                            android:text="@string/equivalent_to"
                             android:textColor="@color/black"
                             android:textSize="13dp" />
 
@@ -369,7 +369,7 @@
                             android:layout_toEndOf="@id/numOfTrees"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center|start"
-                            android:text="trees Planted"
+                            android:text="@string/trees_planted"
                             android:textColor="@color/black"
                             android:textSize="13dp" />
 
@@ -386,7 +386,7 @@
                     android:layout_marginStart="15dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Air Conditioning"
+                    android:text="@string/air_conditioning"
                     android:textColor="@color/black"
                     android:textSize="12dp" />
 
@@ -410,7 +410,7 @@
                     android:layout_toEndOf="@id/image1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Current Estimated Annual Energy Cost"
+                    android:text="@string/current_estimated_annual_energy_cost"
                     android:textColor="@color/textGrey"
                     android:textSize="12dp" />
 
@@ -435,7 +435,7 @@
                     android:layout_toEndOf="@id/image2"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Optimal Annual Energy Cost"
+                    android:text="@string/optimal_annual_energy_cost"
                     android:textColor="@color/textGrey"
                     android:textSize="12dp" />
 
@@ -461,7 +461,7 @@
                     android:layout_toEndOf="@id/image2"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Estimated Annual Energy Cost Reduction"
+                    android:text="@string/estimated_annual_energy_cost_reduction"
                     android:textColor="@color/textGrey"
                     android:textSize="12dp" />
 
@@ -484,7 +484,7 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Book Now"
+                    android:text="@string/book_now"
                     android:textColor="@color/black"
                     android:textSize="13dp" />
 
@@ -501,7 +501,7 @@
                     android:background="@drawable/selected_button"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Free Heating/Cooling Consultation"
+                    android:text="@string/free_heating_cooling_consultation"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
                     android:textSize="14dp" />
@@ -519,7 +519,7 @@
                     android:background="@drawable/unselected_button"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Take Furnace Audit"
+                    android:text="@string/take_furnace_audit"
                     android:textAllCaps="false"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
@@ -537,7 +537,7 @@
                     android:background="@drawable/unselected_button"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Take AC Audit"
+                    android:text="@string/take_ac_audit"
                     android:textAllCaps="false"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
@@ -555,7 +555,7 @@
                     android:background="@drawable/unselected_button"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Book a Test Drive"
+                    android:text="@string/book_a_test_drive"
                     android:textAllCaps="false"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
@@ -575,7 +575,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Data Sources:"
+                    android:text="@string/data_sources"
                     android:textColor="@color/black"
                     android:textSize="8dp" />
 
@@ -588,7 +588,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_toEndOf="@id/dataSourcesText"
                     android:fontFamily="@font/poppins_regular"
-                    android:text="Natural Resources Canada, Enbridge Gas"
+                    android:text="@string/natural_resources_canada_enbridge_gas"
                     android:textColor="@color/black"
                     android:textSize="8dp" />
 

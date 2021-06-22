@@ -71,10 +71,10 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         isEVPhev = getIntent().getBooleanExtra("isEVPhev", false);
 
         if (isGas) {
-            titleTextView.setText("Select New Gasoline Car");
+            titleTextView.setText(R.string.select_new_gas);
             getVincentricNewCarYear(this, carYear);
         } else if (isEVPhev) {
-            titleTextView.setText("Select New EV Car");
+            titleTextView.setText(R.string.new_ev);
             getVincentricEvPhevCarYear(this, carYear);
         } else {
             getVincentricUsedCarYear(this, carYear);
@@ -97,16 +97,16 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         nextButton.setOnClickListener(view -> {
 
             if (carYearText.getText().toString().trim().equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select year", false);
+                showSnackbar(this, getString(R.string.selecy_y_text), false);
                 return;
             }
             if (carMakeText.getText().toString().trim().equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select make", false);
+                showSnackbar(this, getString(R.string.select_make_text), false);
                 return;
             }
 
             if (carModelText.getText().toString().trim().equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select model", false);
+                showSnackbar(this, getString(R.string.select_model_text), false);
                 return;
             }
             if (isGas || isEVPhev) {

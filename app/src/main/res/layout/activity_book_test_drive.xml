@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -19,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Book a Test Drive"
+            android:text="@string/book_a_test_drive"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -30,7 +31,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            android:tint="@color/white" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -59,7 +60,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Name"
+                android:text="@string/name"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -75,7 +76,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Name"
+                android:hint="@string/enter_name"
                 android:inputType="textCapWords"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -91,7 +92,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Email Address"
+                android:text="@string/email_address"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -107,7 +108,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Email Address"
+                android:hint="@string/enter_email_address"
                 android:inputType="textEmailAddress"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -123,7 +124,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Phone Number"
+                android:text="@string/phone_number"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -139,7 +140,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Phone Number"
+                android:hint="@string/enter_phone_number"
                 android:inputType="phone"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -155,7 +156,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="City"
+                android:text="@string/city"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -171,7 +172,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter City"
+                android:hint="@string/enter_city"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -187,7 +188,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Province"
+                android:text="@string/province"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -203,7 +204,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Province"
+                android:hint="@string/enter_province"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -219,7 +220,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Postal Code"
+                android:text="@string/postal_code"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -236,7 +237,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Postal Code"
+                android:hint="@string/enter_postal_code"
                 android:inputType="textCapWords"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -252,7 +253,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Car Make"
+                android:text="@string/car_make"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -268,7 +269,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Car Make"
+                android:hint="@string/enter_car_make"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -284,7 +285,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Car Model"
+                android:text="@string/car_model"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -300,7 +301,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="Enter Car Model"
+                android:hint="@string/enter_car_model"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -317,7 +318,7 @@
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Submit"
+                android:text="@string/submit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
@@ -333,7 +334,7 @@
                 android:layout_margin="15dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="When would be the best time to contact you?"
+                android:text="@string/when_would_be_the_best_time_to_contact_you"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -354,7 +355,7 @@
                 android:layout_toEndOf="@id/morningButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Morning"
+                android:text="@string/morning"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -377,7 +378,7 @@
                 android:layout_toEndOf="@id/afternoonButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Afternoon"
+                android:text="@string/afternoon"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -400,7 +401,7 @@
                 android:layout_toEndOf="@id/afternoonButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Evening"
+                android:text="@string/evening"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 
@@ -423,7 +424,7 @@
                 android:layout_toEndOf="@id/eveningButton"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center|start"
-                android:text="Anytime"
+                android:text="@string/anytime"
                 android:textColor="@color/textGrey"
                 android:textSize="13dp" />
 

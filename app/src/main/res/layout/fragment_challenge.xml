@@ -70,7 +70,7 @@
                 android:layout_toEndOf="@id/calenderIcon"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="28-09-2020"
+                android:text="@string/_28_09_2020"
                 android:textColor="@color/appGreen"
                 android:textSize="13dp" />
 
@@ -129,7 +129,7 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Sorry, you don't have any records yet!"
+                android:text="@string/sorry_you_don_t_have_any_records_yet"
                 android:textColor="@color/grey"
                 android:textSize="11dp" />
 
@@ -142,7 +142,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginBottom="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Take your daily GHG challenge"
+                android:text="@string/take_your_daily_ghg_challenge"
                 android:textColor="@color/black"
                 android:textSize="13dp"
                 android:textStyle="bold" />
@@ -161,7 +161,7 @@
                 android:gravity="center"
                 android:paddingStart="15dp"
                 android:paddingEnd="15dp"
-                android:text="Add Data"
+                android:text="@string/add_data"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
@@ -192,7 +192,7 @@
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
-                android:text="0.00kg"
+                android:text="@string/_0_00kg"
                 android:textColor="@color/white"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -204,7 +204,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginBottom="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Total Emissions"
+                android:text="@string/total_emissions"
                 android:textColor="@color/white"
                 android:textSize="11dp" />
 
@@ -223,7 +223,7 @@
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="bottom"
-                android:text="0kms"
+                android:text="@string/_0kms"
                 android:textColor="@color/white"
                 android:textSize="15dp"
                 android:textStyle="bold" />
@@ -235,7 +235,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginBottom="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Total Kms Travelled"
+                android:text="@string/total_kms_travelled"
                 android:textColor="@color/white"
                 android:textSize="11dp" />
 

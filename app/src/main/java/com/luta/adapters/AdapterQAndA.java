@@ -137,7 +137,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
         holder.followUnfollow.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(context, "Please login first", false);
+                showSnackbar(context, context.getString(R.string.login_first_t), false);
                 return;
             }
             boolean followUnfollow = false;

@@ -45,7 +45,7 @@
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="start|center"
-                android:text="Choose Your Interests"
+                android:text="@string/choose_your_interests"
                 android:textColor="@color/appGreen"
                 android:textSize="18dp" />
 
@@ -59,7 +59,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="start|center"
                 android:visibility="gone"
-                android:text="Please select your interests"
+                android:text="@string/please_select_your_interests"
                 android:textColor="@color/black"
                 android:textSize="14dp" />
 
@@ -307,7 +307,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Next"
+        android:text="@string/next"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

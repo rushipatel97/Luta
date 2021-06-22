@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Luta Community Hub"
+            android:text="@string/luta_community_hub"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -93,7 +93,7 @@
                 android:layout_alignParentEnd="true"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Follow"
+                android:text="@string/follow"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -246,7 +246,7 @@
                 android:paddingTop="10dp"
                 android:paddingEnd="15dp"
                 android:paddingBottom="10dp"
-                android:text="Edit"
+                android:text="@string/edit"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 

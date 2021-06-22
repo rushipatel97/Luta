@@ -25,7 +25,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Equivalent Trees Planted"
+            android:text="@string/equivalent_trees_planted"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -66,7 +66,7 @@
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="bottom"
-                android:text="You have"
+                android:text="@string/you_have"
                 android:textColor="@color/white"
                 android:textSize="15dp" />
 
@@ -79,7 +79,7 @@
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="top"
-                android:text="Planted"
+                android:text="@string/planted"
                 android:textColor="@color/yellow"
                 android:textSize="18dp" />
 
@@ -91,7 +91,7 @@
                 android:layout_toStartOf="@id/treeImage"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="0 Trees"
+                android:text="@string/_0_trees"
                 android:textColor="@color/white"
                 android:textSize="15dp" />
 

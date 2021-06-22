@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Reply"
+            android:text="@string/reply"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -63,7 +63,7 @@
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
         android:gravity="top|start"
-        android:hint="Type"
+        android:hint="@string/type"
         android:importantForAutofill="no"
         android:inputType="textCapSentences|textImeMultiLine|textMultiLine"
         android:padding="10dp"
@@ -80,7 +80,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Submit"
+        android:text="@string/submit"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />
