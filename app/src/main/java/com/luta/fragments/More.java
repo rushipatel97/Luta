@@ -40,12 +40,6 @@ import java.io.IOException;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-import static com.luta.R.string.conf_textyy;
-import static com.luta.R.string.current_pw_text;
-import static com.luta.R.string.enter_pw_text;
-import static com.luta.R.string.new_pw_text;
-import static com.luta.R.string.no_email_text;
-
 public class More extends Fragment {
 
     private View view;
@@ -201,7 +195,7 @@ public class More extends Fragment {
             try {
                 startActivity(Intent.createChooser(emailIntent, "Send mail"));
             } catch (android.content.ActivityNotFoundException ex) {
-                Toast.makeText(getActivity(), no_email_text, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -275,7 +269,7 @@ public class More extends Fragment {
             this.userModel = userModel;
 
             if (userModel.carModel != null) {
-                addCarText.setText(R.string.update_my_car_text);
+                addCarText.setText(getString(R.string.update_my_car_text));
             }
         }
     }
@@ -303,22 +297,22 @@ public class More extends Fragment {
             String newConfirm = confirmNewPasswordEditText.getText().toString().trim();
 
             if (current.equalsIgnoreCase("")) {
-                Toast.makeText(getActivity(), current_pw_text, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.current_pw_text), Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (newPass.equalsIgnoreCase("")) {
-                Toast.makeText(getActivity(), enter_pw_text, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.enter_pw_text), Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (newConfirm.equalsIgnoreCase("")) {
-                Toast.makeText(getActivity(), conf_textyy, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.conf_textyy), Toast.LENGTH_SHORT).show();
                 return;
             }
 
             if (!newPass.equalsIgnoreCase(newConfirm)) {
-                Toast.makeText(getActivity(), new_pw_text, Toast.LENGTH_SHORT).show();
+                Toast.makeText(getActivity(), getString(R.string.new_pw_text), Toast.LENGTH_SHORT).show();
                 return;
             }
 

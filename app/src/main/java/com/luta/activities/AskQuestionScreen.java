@@ -196,7 +196,9 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         TextView okText = dialog.findViewById(R.id.okText);
         TextView notAtMoment = dialog.findViewById(R.id.notAtMoment);
 
-        infoText.setText("The category " + categories.get(selectedCategory) + " is outside your interest. Do you want to add " + categories.get(selectedCategory) + " to your interest?");
+        infoText.setText(getString(R.string.the_cate) + categories.get(selectedCategory)
+                + getString(R.string.is_outside) + categories.get(selectedCategory)
+                + getString(R.string.to_your_interest));
 
         notAtMoment.setOnClickListener(view -> {
             dialog.dismiss();

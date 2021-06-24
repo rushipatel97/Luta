@@ -67,18 +67,15 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
 
-        String textDontHave = "<font color=#C3C3C3>Already have an account? </font><font color=#61D486>Login Now!</font>";
+        String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
+                + "</font><font color=#61D486>" + getString(R.string.login_now) + "</font>";
         dontHaveAnAccount.setText(Html.fromHtml(textDontHave));
 
-        String termsAndCondi = "<font color=#C3C3C3>By signing up you agree to our </font><font color=#61D486>Terms & Conditions</font>";
+        String termsAndCondi = "<font color=#C3C3C3>" + getString(R.string.agree_to_our)
+                + "</font><font color=#61D486>" + getString(R.string.t_c) + "</font>";
         termsAndConditionsText.setText(Html.fromHtml(termsAndCondi));
 
-        backImageView.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View view) {
-                finish();
-            }
-        });
+        backImageView.setOnClickListener(view -> onBackPressed());
 
         isFromReportAdd = getIntent().getBooleanExtra("isFromReportAdd", false);
         isFuranceSignup = getIntent().getBooleanExtra("isFuranceSignup", false);

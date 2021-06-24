@@ -146,7 +146,7 @@ public class EnergyReport extends AppCompatActivity {
         ImageView shareImageView2 = findViewById(R.id.shareImageView2);
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-        youHaveText.setText("Hello " + userName + ", here is your");
+        youHaveText.setText(getString(R.string.hello) + userName + getString(R.string.here_is_your));
 
         if (furnaceAuditModel != null || airConditionAuditModel != null) {
             freeConsultasnButton.setVisibility(View.VISIBLE);
@@ -175,11 +175,11 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         if (autoMobileAuditModel != null) {
-            bookTestDriveButton.setText(R.string.book_test_text);
+            bookTestDriveButton.setText(getString(R.string.book_test_text));
             bookTestDriveButton.setTextColor(getResources().getColor(R.color.white));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.selected_button));
         } else {
-            bookTestDriveButton.setText(R.string.automobile_audit_text);
+            bookTestDriveButton.setText(getString(R.string.automobile_audit_text));
             bookTestDriveButton.setTextColor(getResources().getColor(R.color.appGreen));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.unselected_button));
         }
@@ -230,8 +230,8 @@ public class EnergyReport extends AppCompatActivity {
             }
         });
 
-        String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>Disclaimer:</b> " + text;
+        String text = getString(R.string.disclaimer_text);
+        text = "<b>"+ getString(R.string.disclaimer)+"</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
 
         if (isFromEditOrAdd) {
@@ -303,13 +303,13 @@ public class EnergyReport extends AppCompatActivity {
         setAutomobile();
 
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>Disclaimer:</b> " + text;
+        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
         setTextForToggle();
 
-        airCondiText.setText("Total");
+        airCondiText.setText(getString(R.string.total));
 
         int valueCurrentGhgTotal = valueCurrentGhgFurnace + valueCurrentGhgAC + valueCurrentGhgAutoMobile;
         int valueOptimalGhgTotal = valueOptimalGhgFurnace + valueOptimalGhgAc + valueOptimalGhgAutoMobile;
@@ -322,9 +322,9 @@ public class EnergyReport extends AppCompatActivity {
         int numOfTreesValue = (int) (numOfTreesValueFurnace + numOfTreesValueAC + valueEstimatedGhgAutoMobile / 10.2);
 
         if (isGhgButtonSelected) {
-            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal + "kg");
-            optimalAnnualEnegyValue.setText(valueOptimalGhgTotal + "kg");
-            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgTotal + "kg");
+            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal + getString(R.string.kg));
+            optimalAnnualEnegyValue.setText(valueOptimalGhgTotal + getString(R.string.kg));
+            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgTotal + getString(R.string.kg));
 
             currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgTotal * 100) / valueCurrentGhgTotal);
             optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgTotal * 100) / valueCurrentGhgTotal);
@@ -353,13 +353,13 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setAutomobile() {
         String text = getResources().getString(R.string.disclaimer_text_auto);
-        text = "<b>Data Source:</b> " + text;
+        text = "<b>"+ getString(R.string.data_source)+"</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.GONE);
         naturalTextView.setVisibility(View.GONE);
         setTextForToggle();
 
-        airCondiText.setText("Automobile");
+        airCondiText.setText(getString(R.string.automobile));
         if (autoMobileAuditModel != null) {
             valueCurrentGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.current_car_ghg_emission* 1000));
             valueOptimalGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.selected_car_ghg_emission * 1000));
@@ -376,9 +376,9 @@ public class EnergyReport extends AppCompatActivity {
             int numTress = (int) (valueEstimatedGhgAutoMobile / 10.2);
             numOfTrees.setText(numTress + "");
 
-            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + "kg");
-            optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + "kg");
-            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAutoMobile + "kg");
+            currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + getString(R.string.kg));
+            optimalAnnualEnegyValue.setText(valueOptimalGhgAutoMobile + getString(R.string.kg));
+            estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAutoMobile + getString(R.string.kg));
 
             if (valueCurrentGhgAutoMobile == 0) {
                 valueCurrentGhgAutoMobile = 1;
@@ -391,13 +391,13 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setAirCondition() {
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>Disclaimer:</b> " + text;
+        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
         setTextForToggle();
 
-        airCondiText.setText("Air Conditioning");
+        airCondiText.setText(getString(R.string.air_conditioning));
         if (airConditionAuditModel != null) {
 
             valueCurrentGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
@@ -411,9 +411,9 @@ public class EnergyReport extends AppCompatActivity {
             numOfTreesValueAC = (int) (valueEstimatedGhgAC / 10.2);
 
             if (isGhgButtonSelected) {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAC + "kg");
-                optimalAnnualEnegyValue.setText(valueOptimalGhgAc + "kg");
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAC + "kg");
+                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAC + getString(R.string.kg));
+                optimalAnnualEnegyValue.setText(valueOptimalGhgAc + getString(R.string.kg));
+                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgAC + getString(R.string.kg));
 
                 currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgAC * 100) / valueCurrentGhgAC);
                 optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgAc * 100) / valueCurrentGhgAC);
@@ -441,13 +441,13 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setFurance() {
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>Disclaimer:</b> " + text;
+        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
         setTextForToggle();
 
-        airCondiText.setText("Furnace");
+        airCondiText.setText(getString(R.string.furnace));
         if (furnaceAuditModel != null) {
             valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
             valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
@@ -460,9 +460,9 @@ public class EnergyReport extends AppCompatActivity {
             numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
 
             if (isGhgButtonSelected) {
-                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgFurnace + "kg");
-                optimalAnnualEnegyValue.setText(valueOptimalGhgFurnace + "kg");
-                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgFurnace + "kg");
+                currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgFurnace + getString(R.string.kg));
+                optimalAnnualEnegyValue.setText(valueOptimalGhgFurnace + getString(R.string.kg));
+                estimatedAnnualenergyCostReductionValue.setText(valueEstimatedGhgFurnace + getString(R.string.kg));
 
                 currentEstimatedAnnualEnergyCostProgress.setProgress((valueCurrentGhgFurnace * 100) / valueCurrentGhgFurnace);
                 optimalAnnualEnegyProgressBar.setProgress((valueOptimalGhgFurnace * 100) / valueCurrentGhgFurnace);
@@ -498,18 +498,18 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setTextForToggle() {
         if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
-            text1.setText(R.string.ghg_foot_text);
-            text2.setText(R.string.planned_text);
-            text3.setText(R.string.estimated_annual_text);
+            text1.setText(getString(R.string.ghg_foot_text));
+            text2.setText(getString(R.string.planned_text));
+            text3.setText(getString(R.string.estimated_annual_text));
         } else {
             if (isGhgButtonSelected) {
-                text1.setText(R.string.current_text);
-                text2.setText(R.string.optimal_text);
-                text3.setText(R.string.estimated_annu_text);
+                text1.setText(getString(R.string.current_text));
+                text2.setText(getString(R.string.optimal_text));
+                text3.setText(getString(R.string.estimated_annu_text));
             } else {
-                text1.setText(R.string.current_esti_text);
-                text2.setText(R.string.optimal_annu_text);
-                text3.setText(R.string.estimated_ene_text);
+                text1.setText(getString(R.string.current_esti_text));
+                text2.setText(getString(R.string.optimal_annu_text));
+                text3.setText(getString(R.string.estimated_ene_text));
             }
         }
 

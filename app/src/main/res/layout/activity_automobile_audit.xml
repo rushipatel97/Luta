@@ -172,7 +172,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="3 Years"
+                    app:text="@string/three_years"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -186,7 +186,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="5 Years"
+                    app:text="@string/five_years"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -201,7 +201,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="7 Years"
+                    app:text="@string/seven_years"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -986,7 +986,7 @@
             android:background="@drawable/selected_button"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Generate Report"
+            android:text="@string/generate_report"
             android:textAllCaps="false"
             android:textColor="@color/white"
             android:textSize="14dp" />

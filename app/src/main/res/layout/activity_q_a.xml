@@ -226,7 +226,7 @@
                 android:paddingTop="10dp"
                 android:paddingEnd="15dp"
                 android:paddingBottom="10dp"
-                android:text="Reply"
+                android:text="@string/reply"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 

@@ -148,7 +148,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/appGreen"
-                    app:text="GHG"
+                    app:text="@string/ghg"
                     app:textColor="@color/lightYellow"
                     app:textSize="11dp" />
 

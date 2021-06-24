@@ -12,11 +12,11 @@
     <string name="hello_first_fragment">Bonjour premier fragment</string>
     <string name="disclaimer_text">Les valeurs présentées sont des estimations, basées sur la consommation moyenne de gaz domestique et le coût moyen du gaz. Les émissions et les coûts réels peuvent différer.
                      Une estimation précise peut être obtenue grâce à une "consultation à domicile"
-                     d'un de nos experts. Veuillez contacter notre fournisseur partenaire pour une consultation gratuite. Pour prendre rendez-vous voir ci-dessus.</string>
-    <string name="disclaimer_text_auto">&#169; 2020 Vincentric, LLC. Ce rapport compare votre voiture existante à votre nouvelle sélection de voiture préférée. Les données automobiles sont fournies par Vincentric et sont fournies EN L\'ÉTAT sans garantie ni garantie d\'aucune sorte, et Vincentric décline toute garantie ou condition de quelque nature que ce soit, expresse ou implicite, concernant ces données, y compris les garanties implicites de qualité marchande et d'adéquation. dans un but particulier.</string>
+                     d\'un de nos experts. Veuillez contacter notre fournisseur partenaire pour une consultation gratuite. Pour prendre rendez-vous voir ci-dessus.</string>
+    <string name="disclaimer_text_auto">&#169; 2020 Vincentric, LLC. Ce rapport compare votre voiture existante à votre nouvelle sélection de voiture préférée. Les données automobiles sont fournies par Vincentric et sont fournies EN L\'ÉTAT sans garantie ni garantie d\'aucune sorte, et Vincentric décline toute garantie ou condition de quelque nature que ce soit, expresse ou implicite, concernant ces données, y compris les garanties implicites de qualité marchande et d\'adéquation. dans un but particulier.</string>
     <string name="hello_second_fragment">Bonjour deuxième fragment. Arg : %1$s</string>
     <string name="redemption_terms_conditions"><![CDATA[Conditions d\'utilisation]]></string>
-    <string name="disclaimer_upload_text">Achats éligibles : pour être admissible aux pièces de GES, l\'achat doit être effectué auprès de notre fournisseur partenaire, qui vous a contacté depuis l'application luta.</string>
+    <string name="disclaimer_upload_text">Achats éligibles : pour être admissible aux pièces de GES, l\'achat doit être effectué auprès de notre fournisseur partenaire, qui vous a contacté depuis l\'application luta.</string>
     <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points">Notre équipe le traverse. Revenez après 3 à 5 jours pour les pièces de récompense créditées.</string>
     <string name="terms_conditions"><![CDATA[Termes & Conditions]]></string>
     <string name="energy_ghg_reports"><![CDATA[Rapports Énergie & GES]]></string>
@@ -115,7 +115,7 @@
     <string name="store">Magasin</string>
     <string name="more">Suite</string>
     <string name="central_ac_audit">Audit central de climatisation</string>
-    <string name="what_is_the_approximate_age_of_the_central_ac">Quel est l\'âge approximatif de l'AC central?</string>
+    <string name="what_is_the_approximate_age_of_the_central_ac">Quel est l\'âge approximatif de l\'AC central?</string>
     <string name="_1_5_years">1-5 ans</string>
     <string name="_6_10_years">6-10 ans</string>
     <string name="_11_15_years">11-15 ans</string>
@@ -173,7 +173,6 @@
     <string name="skip">Sauter</string>
     <string name="upload_profile_picture">Télécharger une photo de profil</string>
     <string name="luta_community_hub">Centre communautaire de Luta</string>
-    <string name="follow">Poursuivre</string>
     <string name="edit">Éditer</string>
     <string name="redeem_ghg_coins">Échangez des pièces de GES</string>
     <string name="your">Votre</string>
@@ -202,7 +201,7 @@
     <string name="select_images">Sélectionnez des images</string>
     <string name="welcome_to">Bienvenue à</string>
     <string name="make_a_difference_every_day">Faites la différence, chaque jour</string>
-    <string name="assess_nimpact">Évaluer\nl'impact</string>
+    <string name="assess_nimpact">Évaluer\nl\'impact</string>
     <string name="take_naction">Passer à l\'action</string>
     <string name="get_nrewards">Obtenez\ndes récompenses</string>
     <string name="let_s_start">Commençons</string>
@@ -399,6 +398,53 @@
     <string name="thanx_for_upload_t">Merci d\'avoir téléchargé la preuve d\'achat, elle est en cours de révision.</string>
     <string name="upload_proof">Merci d\'avoir téléchargé la preuve d\'achat. Toutes nos félicitations!! Vos récompenses pour le nouvel achat ont été créditées sur votre compte</string>
     <string name="qulify_for_rewards">Merci d\'avoir téléchargé la preuve d\'achat. Malheureusement, il n\'a pas pu se qualifier pour les récompenses. Veuillez vérifier vos e-mails/notifications pour en savoir plus.</string>
+    <string name="hybrid">Hybride</string>
+    <string name="electric">Électrique</string>
+    <string name="phev">PHEV</string>
+    <string name="generate_report">Générer un rapport</string>
+    <string name="three_years">3 années</string>
+    <string name="five_years">5 années</string>
+    <string name="seven_years">7 années</string>
 
-
+    <string name="the_cate">La catégorie&#160;</string>
+    <string name="is_outside">&#160;est en dehors de votre intérêt. Voulez-vous ajouter&#160;</string>
+    <string name="to_your_interest">&#160;à votre intérêt ?</string>
+    <string name="benchmarking_for">Benchmarking pour :&#160;</string>
+    <string name="kg">Kg</string>
+    <string name="disclaimer">Avertissement:</string>
+    <string name="hello">Bonjour&#160;</string>
+    <string name="here_is_your">, Voici votre</string>
+    <string name="data_source">La source de données:</string>
+    <string name="furnace">fourneau</string>
+    <string name="trees">&#160;Des arbres</string>
+    <string name="total_space">Le total&#160;</string>
+    <string name="answer_space">&#160;Répondre</string>
+    <string name="answers_space">&#160;Réponses</string>
+    <string name="mute">Fil muet</string>
+    <string name="unmute">Rétablir le son</string>
+    <string name="mute_user">Ignorer l\'utilisateur</string>
+    <string name="unmute_user">Rétablir le son de l\'utilisateur</string>
+    <string name="following">Suivant</string>
+    <string name="follow">Poursuivre</string>
+    <string name="energy">Énergie</string>
+    <string name="ghg_footprint">GHG empreinte</string>
+    <string name="your_request">Votre demande de plantation&#160;</string>
+    <string name="submitted_successfully">&#160;arbres a été soumis avec succès. Vous serez informé dans les 72 heures de votre demande par email.</string>
+    <string name="already_account">Vous avez déjà un compte?&#160;</string>
+    <string name="login_now">Connecte-toi maintenant!</string>
+    <string name="agree_to_our">En vous inscrivant, vous acceptez notre&#160;</string>
+    <string name="t_c">Termes et conditions</string>
+    <string name="furnace_rew">fourneau\nRécompenses</string>
+    <string name="ac_rew">Climatisation\nRécompenses</string>
+    <string name="auto_rew">Voiture\nRécompenses</string>
+    <string name="air_miles_r">Miles aériens\nRécompenses</string>
+    <string name="shop_green_r">Boutique verte\nRécompenses</string>
+    <string name="promo">Promotionnel\nRécompenses</string>
+    <string name="kms">kms</string>
+    <string name="gm">gm</string>
+    <string name="trees_planted_space">&#160;Arbres plantés</string>
+    <string name="tree_planted">&#160;Arbre planté</string>
+    <string name="miles">&#160;Milles</string>
+    <string name="your_average">Votre moyenne de GES pour les 7 derniers jours est :&#160;</string>
+    <string name="gm_km">gm/km</string>
 </resources>

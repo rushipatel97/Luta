@@ -55,23 +55,22 @@ public class AdapterAccountActivity extends RecyclerView.Adapter<AdapterAccountA
         }
 
         if (model.transaction_type.equalsIgnoreCase("1")) {
-            holder.textView.setText(R.string.redeemed_text);
+            holder.textView.setText(context.getString(R.string.redeemed_text));
         } else {
             if (model.rewards_type.equalsIgnoreCase("0")) {
-                holder.textView.setText("Furnace\nRewards");
+                holder.textView.setText(context.getString(R.string.furnace_rew));
             } else if (model.rewards_type.equalsIgnoreCase("1")) {
-                holder.textView.setText("Air Conditioning\nRewards");
+                holder.textView.setText(context.getString(R.string.ac_rew));
             } else if (model.rewards_type.equalsIgnoreCase("2")) {
-                holder.textView.setText("Automobile\nRewards");
+                holder.textView.setText(context.getString(R.string.auto_rew));
             } else if (model.rewards_type.equalsIgnoreCase("3")) {
-                holder.textView.setText("Air Miles\nRewards");
+                holder.textView.setText(context.getString(R.string.air_miles_r));
             } else if (model.rewards_type.equalsIgnoreCase("4")) {
-                holder.textView.setText("Shop Green\nRewards");
+                holder.textView.setText(context.getString(R.string.shop_green_r));
             } else if (model.rewards_type.equalsIgnoreCase("5")) {
-                holder.textView.setText("Promotional\nRewards");
+                holder.textView.setText(context.getString(R.string.promo));
             }
         }
-
     }
 
     @Override

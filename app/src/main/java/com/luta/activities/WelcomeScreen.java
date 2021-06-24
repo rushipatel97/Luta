@@ -1,18 +1,13 @@
 package com.luta.activities;
 
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.Html;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.google.firebase.dynamiclinks.PendingDynamicLinkData;
 import com.luta.R;
 import com.luta.adapters.SlidingImage_Adapter;
 import com.luta.utils.Commons;
@@ -42,10 +37,10 @@ public class WelcomeScreen extends AppCompatActivity {
                     if (pendingDynamicLinkData != null) {
                         deepLinkStr = pendingDynamicLinkData.getLink().toString();
 
-                        if (deepLinkStr.contains("uid=")){
+                        if (deepLinkStr.contains("uid=")) {
                             int userId = Integer.parseInt(deepLinkStr.split("uid=", 2)[1]);
                             LutaPreferences.getInstance().getEditor().putInt(Commons.deepLink, userId).apply();
-                        }else if (deepLinkStr.contains("questionId=")){
+                        } else if (deepLinkStr.contains("questionId=")) {
                             String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
                             Intent intent = new Intent(WelcomeScreen.this, QAndAListing.class);
@@ -70,13 +65,12 @@ public class WelcomeScreen extends AppCompatActivity {
         TextView footprintText = findViewById(R.id.footprintText);
         AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
-        String text = "<font color=#61D486>Energy</font> <font color=#000000>&</font> <font color=#61D486>GHG footprint</font>";
+        String text = "<font color=#61D486>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#61D486>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
 
         newUserButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, BottomNavigation.class);
+            Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);
-            finish();
         });
 
         exitingUserButton.setOnClickListener(view -> {

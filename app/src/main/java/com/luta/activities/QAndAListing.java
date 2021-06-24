@@ -182,11 +182,11 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
             if (answerModels.size() == 0) {
-                totalAnsText.setText(R.string.no_ans_text);
+                totalAnsText.setText(getString(R.string.no_ans_text));
             } else if (answerModels.size() == 1) {
-                totalAnsText.setText("Total " + answerModels.size() + " Answer");
+                totalAnsText.setText(getString(R.string.total_space) + answerModels.size() + getString(R.string.answer_space));
             } else {
-                totalAnsText.setText("Total " + answerModels.size() + " Answers");
+                totalAnsText.setText(getString(R.string.total_space) + answerModels.size() + getString(R.string.answers_space));
             }
 
             adapterQAndA = new AdapterQAndA(this, answerModels, questionModel.title);
@@ -393,15 +393,15 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
     private void setText(TextView option1, TextView option2) {
         if (questionModel.isQuestionMuteByYou == 0) {
-            option2.setText("Mute Thread");
+            option2.setText(getString(R.string.mute));
         } else {
-            option2.setText("Unmute Thread");
+            option2.setText(getString(R.string.unmute));
         }
 
         if (questionModel.userModel.isUserMuteByYou == 0) {
-            option1.setText("Mute User");
+            option1.setText(getString(R.string.mute_user));
         } else {
-            option1.setText("Unmute User");
+            option1.setText(getString(R.string.unmute_user));
         }
     }
 
@@ -449,11 +449,11 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         if (questionModel.userModel.isFollowingByYou == 1) {
             followUnfollow.setBackground(getResources().getDrawable(R.drawable.edittext_background_selected));
             followUnfollow.setTextColor(getResources().getColor(R.color.white));
-            followUnfollow.setText("Following");
+            followUnfollow.setText(getString(R.string.following));
         } else {
             followUnfollow.setBackground(getResources().getDrawable(R.drawable.edittext_background));
             followUnfollow.setTextColor(getResources().getColor(R.color.black));
-            followUnfollow.setText("Follow");
+            followUnfollow.setText(getString(R.string.follow));
         }
     }
 

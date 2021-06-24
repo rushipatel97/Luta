@@ -145,7 +145,7 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
             doubles.add(String.valueOf(ghg / kms));
         }
 
-        String s = "Your Average GHG for last 7 days is: <b>" + Math.round(totaGhg / totalKm) + " gm/km</b>";
+        String s = getString(R.string.your_average) + "<b>" + Math.round(totaGhg / totalKm) + " " + getString(R.string.gm_km) + "</b>";
         textView.setText(Html.fromHtml(s));
 
         for (int i = 0; i < doubles.size(); i++) {

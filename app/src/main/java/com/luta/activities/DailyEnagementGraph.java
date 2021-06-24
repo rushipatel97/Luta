@@ -43,7 +43,7 @@ public class DailyEnagementGraph extends BaseActivity implements ResponseInterfa
         //Benchmarking for: October 06, 2020
 
         String date = getCurrentDateApi();
-        benchmarkForDateTextView.setText("Benchmarking for: " + monthName + date);
+        benchmarkForDateTextView.setText(getString(R.string.benchmarking_for) + monthName + date);
         getHighLowGHGEmission(this, "ghg");
     }
 

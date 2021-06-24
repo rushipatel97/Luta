@@ -68,12 +68,12 @@ public class Home extends Fragment {
         automobileText = view.findViewById(R.id.automobileText);
         automobileAuditReportText = view.findViewById(R.id.automobileAuditReportText);
 
-        furnaceText.setText(R.string.start_your_text);
-        furnaceReportAuditText.setText(R.string.furnace_audit_text);
-        centralAcText.setText(R.string.start_your_text);
-        centralAcTextReportAuditText.setText(R.string.central_ac_audit_text);
-        automobileText.setText(R.string.start_your_text);
-        automobileAuditReportText.setText(R.string.automobile_audit_textt);
+        furnaceText.setText(getString(R.string.start_your_text));
+        furnaceReportAuditText.setText(getString(R.string.furnace_audit_text));
+        centralAcText.setText(getString(R.string.start_your_text));
+        centralAcTextReportAuditText.setText(getString(R.string.central_ac_audit_text));
+        automobileText.setText(getString(R.string.start_your_text));
+        automobileAuditReportText.setText(getString(R.string.automobile_audit_textt));
 
         qaView.setOnClickListener(view -> {
             if (getActivity() instanceof BottomNavigation) {
@@ -183,16 +183,16 @@ public class Home extends Fragment {
         }
 
         if (isFuranceAdded) {
-            furnaceText.setText(R.string.view_y_t);
-            furnaceReportAuditText.setText(R.string.furnace_report_tetx);
+            furnaceText.setText(getResources().getString(R.string.view_y_t));
+            furnaceReportAuditText.setText(getString(R.string.furnace_report_tetx));
 
             if (editFurnaceIcon.getVisibility() != View.VISIBLE) {
                 editFurnaceIcon.setVisibility(View.VISIBLE);
             }
 
         } else {
-            furnaceText.setText(R.string.start_your_text);
-            furnaceReportAuditText.setText(R.string.furnace_audit_text);
+            furnaceText.setText(getString(R.string.start_your_text));
+            furnaceReportAuditText.setText(getString(R.string.furnace_audit_text));
 
             if (editFurnaceIcon.getVisibility() != View.GONE) {
                 editFurnaceIcon.setVisibility(View.GONE);
@@ -200,16 +200,16 @@ public class Home extends Fragment {
         }
 
         if (isAirConditionAdded) {
-            centralAcText.setText(R.string.view_your_text);
-            centralAcTextReportAuditText.setText(R.string.central_ac_report_text);
+            centralAcText.setText(getString(R.string.view_your_text));
+            centralAcTextReportAuditText.setText(getString(R.string.central_ac_report_text));
 
             if (centralAcEditIcon.getVisibility() != View.VISIBLE) {
                 centralAcEditIcon.setVisibility(View.VISIBLE);
             }
 
         } else {
-            centralAcText.setText(R.string.start_your_text);
-            centralAcTextReportAuditText.setText(R.string.central_ac_audit);
+            centralAcText.setText(getString(R.string.start_your_text));
+            centralAcTextReportAuditText.setText(getString(R.string.central_ac_audit));
 
             if (centralAcEditIcon.getVisibility() != View.GONE) {
                 centralAcEditIcon.setVisibility(View.GONE);
@@ -217,16 +217,16 @@ public class Home extends Fragment {
         }
 
         if (isAutoMobileAdded) {
-            automobileText.setText(R.string.view_your_text);
-            automobileAuditReportText.setText(R.string.automobile_audit_texttt);
+            automobileText.setText(getString(R.string.view_your_text));
+            automobileAuditReportText.setText(getString(R.string.automobile_audit_texttt));
 
             if (autoMobileEditIcon.getVisibility() != View.VISIBLE) {
                 autoMobileEditIcon.setVisibility(View.VISIBLE);
             }
 
         } else {
-            automobileText.setText(R.string.start_your_text);
-            automobileAuditReportText.setText(R.string.automobile_text);
+            automobileText.setText(getString(R.string.start_your_text));
+            automobileAuditReportText.setText(getString(R.string.automobile_text));
 
             if (autoMobileEditIcon.getVisibility() != View.GONE) {
                 autoMobileEditIcon.setVisibility(View.GONE);

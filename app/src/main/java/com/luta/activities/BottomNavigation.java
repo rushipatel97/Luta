@@ -233,7 +233,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         }
 
         if (pageNum == 1) {
-            titleText.setText(R.string.home_t);
+            titleText.setText(getString(R.string.home_t));
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
             }
@@ -245,7 +245,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 notificationTextView.setVisibility(View.GONE);
             }
         } else if (pageNum == 2) {
-            titleText.setText(R.string.daily_ghg_t);
+            titleText.setText(getString(R.string.daily_ghg_t));
             /*if (graphIcon.getVisibility() != View.VISIBLE) {
                 graphIcon.setVisibility(View.VISIBLE);
             }*/

@@ -275,11 +275,11 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         if (answerModel.userModel.isFollowingByYou == 1) {
             holder.followUnfollow.setBackground(context.getResources().getDrawable(R.drawable.edittext_background_selected));
             holder.followUnfollow.setTextColor(context.getResources().getColor(R.color.white));
-            holder.followUnfollow.setText("Following");
+            holder.followUnfollow.setText(context.getString(R.string.following));
         } else {
             holder.followUnfollow.setBackground(context.getResources().getDrawable(R.drawable.edittext_background));
             holder.followUnfollow.setTextColor(context.getResources().getColor(R.color.black));
-            holder.followUnfollow.setText("Follow");
+            holder.followUnfollow.setText(context.getString(R.string.follow));
         }
     }
 

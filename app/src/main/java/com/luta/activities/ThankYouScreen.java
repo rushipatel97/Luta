@@ -33,7 +33,7 @@ public class ThankYouScreen extends AppCompatActivity {
 
             if (isRedeemTrees) {
                 int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
-                s2 = "Your request to plant " + numberOfTrees + " trees has been submitted successfully. You will hear within 72 hours on your request by email.";
+                s2 = getString(R.string.your_request) + numberOfTrees + getString(R.string.submitted_successfully);
             }
             thanksTextView.setText(s);
             text.setText(s2);

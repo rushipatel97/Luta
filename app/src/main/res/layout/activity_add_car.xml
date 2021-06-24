@@ -85,7 +85,7 @@
             app:drawable="@drawable/selected_button"
             app:drawableGravity="bottom"
             app:selectedTextColor="@color/white"
-            app:text="Gasoline"
+            app:text="@string/gasoline"
             app:textColor="@color/black"
             app:textSize="11dp" />
 
@@ -99,7 +99,7 @@
             app:drawable="@drawable/selected_button"
             app:drawableGravity="top"
             app:selectedTextColor="@color/white"
-            app:text="PHEV"
+            app:text="@string/phev"
             app:textColor="@color/black"
             app:textSize="11dp" />
 
@@ -114,7 +114,7 @@
             app:drawable="@drawable/selected_button"
             app:drawableGravity="top"
             app:selectedTextColor="@color/white"
-            app:text="Electric"
+            app:text="@string/electric"
             app:textColor="@color/black"
             app:textSize="11dp" />
 

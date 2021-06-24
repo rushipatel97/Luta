@@ -71,10 +71,10 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
         isEVPhev = getIntent().getBooleanExtra("isEVPhev", false);
 
         if (isGas) {
-            titleTextView.setText(R.string.select_new_gas);
+            titleTextView.setText(getString(R.string.select_new_gas));
             getVincentricNewCarYear(this, carYear);
         } else if (isEVPhev) {
-            titleTextView.setText(R.string.new_ev);
+            titleTextView.setText(getString(R.string.new_ev));
             getVincentricEvPhevCarYear(this, carYear);
         } else {
             getVincentricUsedCarYear(this, carYear);
