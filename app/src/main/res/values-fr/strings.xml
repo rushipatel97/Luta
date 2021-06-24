@@ -447,4 +447,8 @@
     <string name="miles">&#160;Milles</string>
     <string name="your_average">Votre moyenne de GES pour les 7 derniers jours est :&#160;</string>
     <string name="gm_km">gm/km</string>
+    <string name="please_enter_car_year">Veuillez entrer l\'année de la voiture</string>
+    <string name="please_enter_car_make">Veuillez entrer la marque de la voiture</string>
+    <string name="please_enter_car_model">Veuillez entrer le modèle de voiture</string>
+    <string name="please_enter_kms_drive">Veuillez saisir les kilomètres parcourus par an</string>
 </resources>

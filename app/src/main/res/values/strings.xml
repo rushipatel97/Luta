@@ -446,4 +446,8 @@
     <string name="miles">&#160;Miles</string>
     <string name="your_average">Your Average GHG for last 7 days is:&#160;</string>
     <string name="gm_km">gm/km</string>
+    <string name="please_enter_car_year">Please Enter Car Year</string>
+    <string name="please_enter_car_make">Please Enter Car Make</string>
+    <string name="please_enter_car_model">Please Enter Car Model</string>
+    <string name="please_enter_kms_drive">Please enter kms you drive per year</string>
 </resources>

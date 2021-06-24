@@ -123,11 +123,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
             if (carYearText.getText().toString().equalsIgnoreCase("")) {
-                Commons.showSnackbar(AddCar.this, "Please Enter Car Year", false);
+                Commons.showSnackbar(AddCar.this, getString(R.string.please_enter_car_year), false);
             } else if (carMakeText.getText().toString().equalsIgnoreCase("")) {
-                Commons.showSnackbar(AddCar.this, "Please Enter Car Make", false);
+                Commons.showSnackbar(AddCar.this, getString(R.string.please_enter_car_make), false);
             } else if (carModelText.getText().toString().equalsIgnoreCase("")) {
-                Commons.showSnackbar(AddCar.this, "Please Enter Car Model", false);
+                Commons.showSnackbar(AddCar.this, getString(R.string.please_enter_car_model), false);
             } else {
                 if (isFromRewards) {
                     if (oldCar) {
@@ -471,7 +471,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
             String kmsEditTextStr = kmsEditText.getText().toString().trim();
             if (kmsEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter kms you drive per year");
+                showMessage(getString(R.string.please_enter_kms_drive));
                 return;
             }
 
