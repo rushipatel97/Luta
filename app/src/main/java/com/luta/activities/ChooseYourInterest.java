@@ -54,15 +54,15 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
         ArrayList<UserCategoryInfoModel> model = new ArrayList<>();
-        model.add(new UserCategoryInfoModel(0, userId, "Heating & Cooling"));
-        model.add(new UserCategoryInfoModel(1, userId, "Daily Transportation"));
-        model.add(new UserCategoryInfoModel(2, userId, "Sustainable Fashion"));
-        model.add(new UserCategoryInfoModel(3, userId, "Single-Use Items"));
-        model.add(new UserCategoryInfoModel(4, userId, "Food Emissions"));
-        model.add(new UserCategoryInfoModel(8, userId, "Renewable Energy"));
-        model.add(new UserCategoryInfoModel(5, userId, "Travel"));
-        model.add(new UserCategoryInfoModel(6, userId, "Water"));
-        model.add(new UserCategoryInfoModel(7, userId, "Other"));
+        model.add(new UserCategoryInfoModel(0, userId, getString(R.string.heating_cooling_add)));
+        model.add(new UserCategoryInfoModel(1, userId, getString(R.string.daily_transportation)));
+        model.add(new UserCategoryInfoModel(2, userId, getString(R.string.sustainable_fashion)));
+        model.add(new UserCategoryInfoModel(3, userId, getString(R.string.single_use_items)));
+        model.add(new UserCategoryInfoModel(4, userId, getString(R.string.food_emissions)));
+        model.add(new UserCategoryInfoModel(8, userId, getString(R.string.renewable_energy)));
+        model.add(new UserCategoryInfoModel(5, userId, getString(R.string.travel)));
+        model.add(new UserCategoryInfoModel(6, userId, getString(R.string.water)));
+        model.add(new UserCategoryInfoModel(7, userId, getString(R.string.other)));
 
         nextButton.setOnClickListener(view -> {
             if (integers.size() == 0) {

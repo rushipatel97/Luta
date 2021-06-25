@@ -3,7 +3,9 @@ package com.luta.activities;
 import android.app.NotificationManager;
 import android.content.Context;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -21,6 +23,7 @@ import java.util.ArrayList;
 public class NotificationScreen extends BaseActivity implements ResponseInterface {
 
     private RecyclerView recyclerView;
+    private TextView text;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,6 +34,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         backIcon.setOnClickListener(view -> finish());
 
         recyclerView = findViewById(R.id.recyclerView);
+        text = findViewById(R.id.text);
 
         listAlert(this, Commons.listAlerts);
         readallmessages(this, "");
@@ -43,6 +47,10 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             AdapterNotifications adapterNotifications = new AdapterNotifications(this, notificationsModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterNotifications);
+
+            if (notificationsModels.size() == 0) {
+                text.setVisibility(View.VISIBLE);
+            }
         }
     }
 

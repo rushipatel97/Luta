@@ -74,15 +74,15 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
             showAlert(editQuestionModel.id);
         });
 
-        categories.add("Heating & Cooling");
-        categories.add("Daily Transportation");
-        categories.add("Sustainable Fashion");
-        categories.add("Single-Use Items");
-        categories.add("Food Emissions");
-        categories.add("Renewable Energy");
-        categories.add("Travel");
-        categories.add("Water");
-        categories.add("Other");
+        categories.add(getString(R.string.heating_cooling_add));
+        categories.add(getString(R.string.daily_transportation));
+        categories.add(getString(R.string.sustainable_fashion));
+        categories.add(getString(R.string.single_use_items));
+        categories.add(getString(R.string.food_emissions));
+        categories.add(getString(R.string.renewable_energy));
+        categories.add(getString(R.string.travel));
+        categories.add(getString(R.string.water));
+        categories.add(getString(R.string.other));
 
         selectCategoryEditText.setOnClickListener(view -> categorySpinner.performClick());
 

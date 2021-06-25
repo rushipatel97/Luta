@@ -244,7 +244,7 @@ public class Rewards extends Fragment {
             if (furnaceAuditModel.equivalent_trees_planted > 0
                     && furnaceAuditModel.status.equalsIgnoreCase("2")) {
                 strings.add(furnaceAuditModel.equivalent_trees_planted);
-                stringsNames.add("Furnace");
+                stringsNames.add(getString(R.string.furnace));
             }
         }
 
@@ -252,7 +252,7 @@ public class Rewards extends Fragment {
             if (airConditionAuditModel.equivalent_trees_planted > 0
                     && airConditionAuditModel.status.equalsIgnoreCase("2")) {
                 strings.add(airConditionAuditModel.equivalent_trees_planted);
-                stringsNames.add("Air Conditioning");
+                stringsNames.add(getString(R.string.air_conditioning));
             }
         }
 
@@ -260,7 +260,7 @@ public class Rewards extends Fragment {
             if (nrCanAutoMobileAuditModel.equivalent_trees_planted > 0 &&
                     nrCanAutoMobileAuditModel.status.equalsIgnoreCase("2")) {
                 strings.add(nrCanAutoMobileAuditModel.equivalent_trees_planted);
-                stringsNames.add("Automobile");
+                stringsNames.add(getString(R.string.automobile));
             }
         }
     }

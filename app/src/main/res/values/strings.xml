@@ -450,4 +450,15 @@
     <string name="please_enter_car_make">Please Enter Car Make</string>
     <string name="please_enter_car_model">Please Enter Car Model</string>
     <string name="please_enter_kms_drive">Please enter kms you drive per year</string>
+    <string name="no_notifications">No notification at this time. Check back later.</string>
+    <string name="heating_cooling_add">Heating &amp; Cooling</string>
+    <string name="daily_transportation">Daily Transportation</string>
+    <string name="sustainable_fashion">Sustainable Fashion</string>
+    <string name="single_use_items">Single-Use Items</string>
+    <string name="food_emissions">Food Emissions</string>
+    <string name="renewable_energy">Renewable Energy</string>
+    <string name="travel">Travel</string>
+    <string name="water">Water</string>
+    <string name="other">Other</string>
+    <string name="provide_valid_postal">Please provide a valid postal code.</string>
 </resources>

@@ -24,6 +24,7 @@ import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.daasuu.ahp.AnimateHorizontalProgressBar;
 import com.luta.R;
+import com.luta.api.ApiClient;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
@@ -78,6 +79,7 @@ public class EnergyReport extends AppCompatActivity {
     private boolean isFromEditOrAdd;
     private boolean acaudit;
     private ProgressDialog progress;
+    private long timeStamp;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -97,19 +99,19 @@ public class EnergyReport extends AppCompatActivity {
         isFromEditOrAdd = getIntent().getBooleanExtra("isFromEditOrAdd", false);
 
         if (furnaceAuditModel != null) {
-            dropdownOptionStrings.add("Furnace");
+            dropdownOptionStrings.add(getString(R.string.furnace));
         }
 
         if (airConditionAuditModel != null) {
-            dropdownOptionStrings.add("Air Conditioning");
+            dropdownOptionStrings.add(getString(R.string.air_conditioning));
         }
 
         if (autoMobileAuditModel != null) {
-            dropdownOptionStrings.add("Automobile");
+            dropdownOptionStrings.add(getString(R.string.automobile));
         }
 
         if (dropdownOptionStrings.size() > 1) {
-            dropdownOptionStrings.add("Total");
+            dropdownOptionStrings.add(getString(R.string.total));
         }
 
         setId();
@@ -187,13 +189,13 @@ public class EnergyReport extends AppCompatActivity {
         tabsView.setOnPositionChangedListener(position -> {
             isGhgButtonSelected = position == 0;
 
-            if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Furnace")) {
+            if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.furnace))) {
                 setFurance();
                 tabsView.setVisibility(View.VISIBLE);
-            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Air Conditioning")) {
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.air_conditioning))) {
                 setAirCondition();
                 tabsView.setVisibility(View.VISIBLE);
-            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
                 setAutomobile();
                 tabsView.setVisibility(View.INVISIBLE);
             } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Total")) {
@@ -209,16 +211,23 @@ public class EnergyReport extends AppCompatActivity {
         selectionSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                if (dropdownOptionStrings.get(i).equalsIgnoreCase("Furnace")) {
+
+                if (timeStamp + 500 < Calendar.getInstance().getTimeInMillis()) {
+                    timeStamp = Calendar.getInstance().getTimeInMillis();
+                } else {
+                    return;
+                }
+
+                if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.furnace))) {
                     setFurance();
                     tabsView.setVisibility(View.VISIBLE);
-                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Air Conditioning")) {
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.air_conditioning))) {
                     setAirCondition();
                     tabsView.setVisibility(View.VISIBLE);
-                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Automobile")) {
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.automobile))) {
                     setAutomobile();
                     tabsView.setVisibility(View.INVISIBLE);
-                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase("Total")) {
+                } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.total))) {
                     setTotal();
                     tabsView.setVisibility(View.VISIBLE);
                 }
@@ -231,7 +240,7 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         String text = getString(R.string.disclaimer_text);
-        text = "<b>"+ getString(R.string.disclaimer)+"</b> " + text;
+        text = "<b>" + getString(R.string.disclaimer) + "</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
 
         if (isFromEditOrAdd) {
@@ -282,11 +291,11 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         if (furanceshow) {
-            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Furnace"));
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.furnace)));
         } else if (acaudit) {
-            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Air Conditioning"));
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.air_conditioning)));
         } else {
-            selectionSpinner.setSelection(dropdownOptionStrings.indexOf("Automobile"));
+            selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.automobile)));
         }
     }
 
@@ -303,7 +312,7 @@ public class EnergyReport extends AppCompatActivity {
         setAutomobile();
 
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
+        text = "<b>" + getString(R.string.disclaimer) + "</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
@@ -353,7 +362,7 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setAutomobile() {
         String text = getResources().getString(R.string.disclaimer_text_auto);
-        text = "<b>"+ getString(R.string.data_source)+"</b> " + text;
+        text = "<b>" + getString(R.string.data_source) + "</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.GONE);
         naturalTextView.setVisibility(View.GONE);
@@ -361,7 +370,7 @@ public class EnergyReport extends AppCompatActivity {
 
         airCondiText.setText(getString(R.string.automobile));
         if (autoMobileAuditModel != null) {
-            valueCurrentGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.current_car_ghg_emission* 1000));
+            valueCurrentGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.current_car_ghg_emission * 1000));
             valueOptimalGhgAutoMobile = (int) (Math.ceil(autoMobileAuditModel.selected_car_ghg_emission * 1000));
 
             if (valueOptimalGhgAutoMobile > valueCurrentGhgAutoMobile && (valueOptimalGhgAutoMobile - valueCurrentGhgAutoMobile < 10)) {
@@ -391,7 +400,7 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setAirCondition() {
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
+        text = "<b>" + getString(R.string.disclaimer) + "</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
@@ -441,7 +450,7 @@ public class EnergyReport extends AppCompatActivity {
 
     private void setFurance() {
         String text = getResources().getString(R.string.disclaimer_text);
-        text = "<b>"+getString(R.string.disclaimer)+"</b> " + text;
+        text = "<b>" + getString(R.string.disclaimer) + "</b> " + text;
         disclaimerTextView.setText(Html.fromHtml(text));
         dataSourcesText.setVisibility(View.VISIBLE);
         naturalTextView.setVisibility(View.VISIBLE);
@@ -497,7 +506,7 @@ public class EnergyReport extends AppCompatActivity {
     }
 
     private void setTextForToggle() {
-        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
             text1.setText(getString(R.string.ghg_foot_text));
             text2.setText(getString(R.string.planned_text));
             text3.setText(getString(R.string.estimated_annual_text));
@@ -585,12 +594,12 @@ public class EnergyReport extends AppCompatActivity {
             return;
         }
 
-        String baseUrl = "http://dev.weisetechdev.com/luta/public/api/downloadauditpdf/";
-        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Furnace")) {
+        String baseUrl = ApiClient.BASE_URL + "downloadauditpdf/";
+        if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.furnace))) {
             new DownloadFileFromURL().execute(baseUrl + furnaceAuditModel.id + "/0");
-        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Air Conditioning")) {
+        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.air_conditioning))) {
             new DownloadFileFromURL().execute(baseUrl + airConditionAuditModel.id + "/1");
-        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Automobile")) {
+        } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
             new DownloadFileFromURL().execute(baseUrl + autoMobileAuditModel.id + "/2");
         }
     }

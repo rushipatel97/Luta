@@ -13,15 +13,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.facebook.share.model.ShareLinkContent;
-import com.facebook.share.widget.ShareDialog;
 import com.google.firebase.dynamiclinks.DynamicLink;
-import com.google.firebase.dynamiclinks.DynamicLink.NavigationInfoParameters;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.iid.FirebaseInstanceId;
-import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.luta.R;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.ProfileImageScreen;
 import com.luta.api.ApiClient;
@@ -244,7 +241,7 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void readOneMessage(Context context,String notificationId, String tag) {
+    public void readOneMessage(Context context, String notificationId, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -892,7 +889,11 @@ public class BaseActivity extends AppCompatActivity {
                                 if (jObjError != null) {
                                     String message = jObjError.getString("msg");
                                     if (message != null) {
-                                        showSnackbar(context, message, false);
+                                        if (message.startsWith("Sorry! no dealer")) {
+                                            showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
+                                        } else {
+                                            showSnackbar(context, message, false);
+                                        }
                                     }
                                 }
                             }
@@ -1047,7 +1048,7 @@ public class BaseActivity extends AppCompatActivity {
                                 .setDescription(description)
                                 .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
                                 .build())
-                .setNavigationInfoParameters( new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
+                .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
                         new DynamicLink.AndroidParameters.Builder("com.luta")
                                 .setMinimumVersion(1)

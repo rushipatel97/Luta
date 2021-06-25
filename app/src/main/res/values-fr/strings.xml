@@ -451,4 +451,15 @@
     <string name="please_enter_car_make">Veuillez entrer la marque de la voiture</string>
     <string name="please_enter_car_model">Veuillez entrer le modèle de voiture</string>
     <string name="please_enter_kms_drive">Veuillez saisir les kilomètres parcourus par an</string>
+    <string name="no_notifications">Aucune notification pour le moment. Revenez plus tard.</string>
+    <string name="heating_cooling_add">Chauffage et refroidissement</string>
+    <string name="daily_transportation">Transport quotidien</string>
+    <string name="sustainable_fashion">Mode durable</string>
+    <string name="single_use_items">Articles à usage unique</string>
+    <string name="food_emissions">Émissions alimentaires</string>
+    <string name="renewable_energy">Énergie renouvelable</string>
+    <string name="travel">Voyage</string>
+    <string name="water">L\'eau</string>
+    <string name="other">Autre</string>
+    <string name="provide_valid_postal">Veuillez fournir un code postal valide.</string>
 </resources>
