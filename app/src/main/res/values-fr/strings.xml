@@ -116,10 +116,10 @@
     <string name="more">Suite</string>
     <string name="central_ac_audit">Audit central de climatisation</string>
     <string name="what_is_the_approximate_age_of_the_central_ac">Quel est l\'âge approximatif de l\'AC central?</string>
-    <string name="_1_5_years">1-5 ans</string>
-    <string name="_6_10_years">6-10 ans</string>
-    <string name="_11_15_years">11-15 ans</string>
-    <string name="_15_years">15+ ans</string>
+    <string name="_1_5_years">1–5 année</string>
+    <string name="_6_10_years">6–10 année</string>
+    <string name="_11_15_years">11–15 année</string>
+    <string name="_15_years">15+ année</string>
     <string name="choose_your_interests">Choisissez vos intérêts</string>
     <string name="please_select_your_interests">Veuillez sélectionner vos intérêts</string>
     <string name="benchmarking">Analyse comparative</string>
@@ -220,7 +220,7 @@
     <string name="automobile">Voiture</string>
     <string name="_10_trees_planted">10 arbres plantés</string>
     <string name="posts">Des postes</string>
-    <string name="_28_09_2020">28-09-2020</string>
+    <string name="_28_09_2020">28–09–2020</string>
     <string name="sorry_you_don_t_have_any_records_yet">Désolé, vous n\'avez pas encore d\'enregistrements !</string>
     <string name="take_your_daily_ghg_challenge">Relevez votre défi GES quotidien</string>
     <string name="add_data">Ajouter des données</string>

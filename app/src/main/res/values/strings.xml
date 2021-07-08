@@ -461,4 +461,7 @@
     <string name="water">Water</string>
     <string name="other">Other</string>
     <string name="provide_valid_postal">Please provide a valid postal code.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="logout">Are you sure you want to logout?</string>
 </resources>
