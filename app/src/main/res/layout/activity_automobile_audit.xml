@@ -824,6 +824,7 @@
                                 android:textSize="10.5dp" />
 
                             <ImageView
+                                android:id="@+id/information1"
                                 android:src="@drawable/information"
                                 android:layout_width="20dp"
                                 android:layout_height="20dp"
@@ -877,6 +878,7 @@
                             android:textSize="10.5dp" />
 
                         <ImageView
+                            android:id="@+id/information2"
                             android:src="@drawable/information"
                             android:layout_width="20dp"
                             android:layout_height="20dp"

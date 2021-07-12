@@ -198,7 +198,7 @@ public class EnergyReport extends AppCompatActivity {
             } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
                 setAutomobile();
                 tabsView.setVisibility(View.INVISIBLE);
-            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase("Total")) {
+            } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.total))) {
                 setTotal();
                 tabsView.setVisibility(View.VISIBLE);
             }
@@ -278,7 +278,7 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         bookTestDriveButton.setOnClickListener(view -> {
-            if (bookTestDriveButton.getText().toString().trim().equalsIgnoreCase("Book a Test Drive")) {
+            if (bookTestDriveButton.getText().toString().trim().equalsIgnoreCase(getString(R.string.book_a_test_drive))) {
                 Intent intent = new Intent(EnergyReport.this, BookTestDriveAddress.class);
                 intent.putExtra("automobileAudit", autoMobileAuditModel);
                 startActivity(intent);

@@ -27,10 +27,12 @@ import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
 import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import static com.luta.utils.Commons.getGasCosting;
+import static com.luta.utils.Commons.getStateEnglishString;
+import static com.luta.utils.Commons.getStateString;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.stateApi;
 
@@ -123,6 +125,8 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         TextView saveButton = findViewById(R.id.saveButton);
         TextView chooseYourOwnButton1 = findViewById(R.id.chooseYourOwnButton1);
         TextView chooseYourOwnButton2 = findViewById(R.id.chooseYourOwnButton2);
+        ImageView information1 = findViewById(R.id.information1);
+        ImageView information2 = findViewById(R.id.information2);
 
         chooseYourOwnButton1.setOnClickListener(view -> {
             Intent intent = new Intent(this, SelectYourCar.class);
@@ -174,7 +178,23 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             startActivity(intent);
         });
 
+        information1.setOnClickListener(view -> {
+            Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
+            intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(0));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carOneTextView.getText().toString().trim());
+            startActivity(intent);
+        });
+
         totalCostTextData2.setOnClickListener(view -> {
+            Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
+            intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(1));
+            intent.putExtra("period", period);
+            intent.putExtra("carName", carTwoTextView.getText().toString().trim());
+            startActivity(intent);
+        });
+
+        information2.setOnClickListener(view -> {
             Intent intent = new Intent(AutomobileAudit.this, TotalCostofOwnership.class);
             intent.putExtra("vincentricGasEvCostModel", vincentricGasEvCostModel.get(1));
             intent.putExtra("period", period);
@@ -189,7 +209,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
         carChoiceTwoButton.setOnClickListener(view -> setRadioButtonClick(1));
 
         saveButton.setOnClickListener(view -> {
-            if (provinceTextData.getText().toString().equalsIgnoreCase("")){
+            if (provinceTextData.getText().toString().equalsIgnoreCase("")) {
                 showMessage(getString(R.string.select_province_text));
                 return;
             }
@@ -199,7 +219,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             autoMobileAuditModel.selected_car_id = vincentricCarModels.get(selectedCar).vc_trimid;
             if (selectedCar == 1) {
                 autoMobileAuditModel.selected_car_cost = cost2;
-                autoMobileAuditModel.selected_car_ghg_emission = getss()/1000;
+                autoMobileAuditModel.selected_car_ghg_emission = getss() / 1000;
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
                 double d = vincentricGasEvCostModel.get(0).EmissionsCO2TTW + vincentricGasEvCostModel.get(0).EmissionsCO2WTT;
@@ -210,7 +230,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
 
             double dd = co2ttw + co2wtt;
 
-            autoMobileAuditModel.current_car_ghg_emission = dd * (Double.parseDouble(annualMilleage)/10000);
+            autoMobileAuditModel.current_car_ghg_emission = dd * (Double.parseDouble(annualMilleage) / 10000);
             try {
                 autoMobileAuditModel.current_car_cost = Double.parseDouble(form.format((dd))) * (Double.parseDouble(annualMilleage) / 10000);
             } catch (Exception e) {
@@ -246,7 +266,7 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     }
 
     private void setRadioButtonClick(int i) {
-        if (provinceTextData.getText().toString().equalsIgnoreCase("")){
+        if (provinceTextData.getText().toString().equalsIgnoreCase("")) {
             showMessage(getString(R.string.pro_text));
             return;
         }
@@ -274,8 +294,15 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
             }
         } else if (apiTag.equalsIgnoreCase(stateApi)) {
             statesListModel = StatesListModel.getStates(jsonElement);
+            String language = Locale.getDefault().getDisplayLanguage();
             for (int i = 0; i < statesListModel.size(); i++) {
-                provinces.add(statesListModel.get(i).state_name);
+
+                if (language.equalsIgnoreCase("français")) {
+                    String state = getStateString(statesListModel.get(i).state_name);
+                    provinces.add(state);
+                } else {
+                    provinces.add(statesListModel.get(i).state_name);
+                }
             }
             setSpinners();
             //callCostingApi();
@@ -379,9 +406,17 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     }
 
     private void callCostingApi() {
-        VincentricGasEvCostModel vincentricGasEvCostModel = new VincentricGasEvCostModel(
-                vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
-                annualMilleage, period, provinceTextData.getText().toString().trim());
+        String language = Locale.getDefault().getDisplayLanguage();
+        VincentricGasEvCostModel vincentricGasEvCostModel;
+        if (language.equalsIgnoreCase("français")) {
+            vincentricGasEvCostModel = new VincentricGasEvCostModel(
+                    vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
+                    annualMilleage, period, getStateEnglishString(provinceTextData.getText().toString().trim()));
+        } else {
+            vincentricGasEvCostModel = new VincentricGasEvCostModel(
+                    vincentricCarModels.get(0).vc_trimid, vincentricCarModels.get(1).vc_trimid,
+                    annualMilleage, period, (provinceTextData.getText().toString().trim()));
+        }
         getVincentricGasEvCost(this, vincentricGasEvCostModel, getGasCosting);
     }
 
@@ -391,34 +426,40 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
     }
 
     private double getDouble(String text) {
-        switch (text.toLowerCase()) {
-            case "ontario":
+        switch (text) {
+            case "Ontario":
                 return 0.020;
-            case "alberta":
+            case "Alberta":
                 return 0.800;
-            case "britishColumbia":
+            case "British Columbia":
                 return 0.010;
-            case "manitoba":
+            case "Manitoba":
                 return 0.002;
-            case "newBrunswick":
+            case "New Brunswick":
+            case "Nouveau-Brunswick":
                 return 0.330;
-            case "newfoundlandandLabrador":
+            case "Newfoundland and Labrador":
+            case "Terre-Neuve-et-Labrador":
                 return 0.040;
-            case "northwestTerritories":
+            case "Northwest Territories":
+            case "Territoires du nord-ouest":
                 return 0.180;
-            case "novaScotia":
+            case "Nova Scotia":
+            case "Nouvelle-Écosse":
                 return 0.720;
-            case "nunavut":
+            case "Nunavut":
                 return 0.790;
-            case "princeEdwardIsland":
+            case "Prince Edward Island":
+            case "Île-du-Prince-Édouard":
                 return 0.330;
-            case "quebec":
+            case "Quebec":
+            case "Québec":
                 return 0.002;
-            case "saskatchewan":
+            case "Saskatchewan":
                 return 0.710;
-            case "yukon":
+            case "Yukon":
                 return 0.057;
-            case "labrador":
+            case "Labrador":
                 return 0.040;
             default:
                 return 0.020;

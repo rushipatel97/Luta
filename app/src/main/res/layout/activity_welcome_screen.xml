@@ -162,7 +162,7 @@
 
                 <TextView
                     android:id="@+id/getRewardsText"
-                    android:layout_width="60dp"
+                    android:layout_width="70dp"
                     android:layout_height="wrap_content"
                     android:layout_below="@id/getRewardsImageView"
                     android:layout_centerHorizontal="true"

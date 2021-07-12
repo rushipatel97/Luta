@@ -383,4 +383,66 @@ public class Commons {
         }
         return 0;
     }
+
+    public static String getStateString(String state) {
+
+        if (state.equalsIgnoreCase("Alberta")) {
+            return "Alberta";
+        } else if (state.equalsIgnoreCase("Manitoba")) {
+            return "Manitoba";
+        } else if (state.equalsIgnoreCase("New Brunswick")) {
+            return "Nouveau-Brunswick";
+        } else if (state.equalsIgnoreCase("Newfoundland and Labrador")) {
+            return "Terre-Neuve-et-Labrador";
+        } else if (state.equalsIgnoreCase("Northwest Territories")) {
+            return "Territoires du nord-ouest";
+        } else if (state.equalsIgnoreCase("Nova Scotia")) {
+            return "Nouvelle-Écosse";
+        } else if (state.equalsIgnoreCase("Nunavut")) {
+            return "Nunavut";
+        } else if (state.equalsIgnoreCase("Prince Edward Island")) {
+            return "Île-du-Prince-Édouard";
+        } else if (state.equalsIgnoreCase("Quebec")) {
+            return "Québec";
+        } else if (state.equalsIgnoreCase("Saskatchewan")) {
+            return "Saskatchewan";
+        } else if (state.equalsIgnoreCase("Yukon")) {
+            return "Yukon";
+        } else if (state.equalsIgnoreCase("Labrador")) {
+            return "Labrador";
+        }
+
+        return state;
+    }
+
+    public static String getStateEnglishString(String state) {
+
+        if (state.equalsIgnoreCase("Alberta")) {
+            return "Alberta";
+        } else if (state.equalsIgnoreCase("Manitoba")) {
+            return "Manitoba";
+        } else if (state.equalsIgnoreCase("Nouveau-Brunswick")) {
+            return "New Brunswick";
+        } else if (state.equalsIgnoreCase("Terre-Neuve-et-Labrador")) {
+            return "Newfoundland and Labrador";
+        } else if (state.equalsIgnoreCase("Territoires du nord-ouest")) {
+            return "Northwest Territories";
+        } else if (state.equalsIgnoreCase("Nouvelle-Écosse")) {
+            return "Nova Scotia";
+        } else if (state.equalsIgnoreCase("Nunavut")) {
+            return "Nunavut";
+        } else if (state.equalsIgnoreCase("Île-du-Prince-Édouard")) {
+            return "Prince Edward Island";
+        } else if (state.equalsIgnoreCase("Québec")) {
+            return "Quebec";
+        } else if (state.equalsIgnoreCase("Saskatchewan")) {
+            return "Saskatchewan";
+        } else if (state.equalsIgnoreCase("Yukon")) {
+            return "Yukon";
+        } else if (state.equalsIgnoreCase("Labrador")) {
+            return "Labrador";
+        }
+
+        return state;
+    }
 }

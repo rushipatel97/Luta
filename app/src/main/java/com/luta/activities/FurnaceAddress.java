@@ -15,14 +15,15 @@ import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
-import com.luta.models.CitiesListModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.StatesListModel;
-import com.luta.utils.Commons;
 import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
+import static com.luta.utils.Commons.getStateEnglishString;
+import static com.luta.utils.Commons.getStateString;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.stateApi;
 
@@ -78,6 +79,11 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             String provinceString = provinceEditText.getText().toString().trim();
             //String cityString = cityEditText.getText().toString().trim();
 
+            String language = Locale.getDefault().getDisplayLanguage();
+            if (language.equalsIgnoreCase("français")) {
+                provinceString = getStateEnglishString(provinceString);
+            }
+
             if (provinceString.equalsIgnoreCase("")) {
                 showSnackbar(FurnaceAddress.this, "Please Select Province", false);
             }/* else if (cityString.equalsIgnoreCase("")) {
@@ -111,8 +117,14 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(stateApi)) {
             statesListModel = StatesListModel.getStates(jsonElement);
+            String language = Locale.getDefault().getDisplayLanguage();
             for (int i = 0; i < statesListModel.size(); i++) {
-                country.add(statesListModel.get(i).state_name);
+                if (language.equalsIgnoreCase("français")) {
+                    String state = getStateString(statesListModel.get(i).state_name);
+                    country.add(state);
+                } else {
+                    country.add(statesListModel.get(i).state_name);
+                }
             }
             cities = new ArrayList<>();
             setSpinners(0);

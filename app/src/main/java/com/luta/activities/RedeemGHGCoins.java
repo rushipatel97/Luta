@@ -218,10 +218,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     public void showOneTreePlantedDialog(RedemOptionModel redemOptionModel) {
 
         ArrayList<String> cities = new ArrayList<>();
-        cities.add("British Columbia");
-        cities.add("Ontario");
-        cities.add("Quebec");
-        cities.add("New Brunswick");
+        cities.add(getString(R.string.britishcolumbia));
+        cities.add(getString(R.string.ontario));
+        cities.add(getString(R.string.quebec));
+        cities.add(getString(R.string.newbrunswick));
 
         final Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
