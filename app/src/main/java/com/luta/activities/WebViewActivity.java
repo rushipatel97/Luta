@@ -59,7 +59,7 @@ public class WebViewActivity extends AppCompatActivity {
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
             try {
-                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/privacy_policy_luta.pdf").openStream();
+                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -67,7 +67,7 @@ public class WebViewActivity extends AppCompatActivity {
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
             try {
-                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/Terms_and_conditions.pdf").openStream();
+                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -83,7 +83,7 @@ public class WebViewActivity extends AppCompatActivity {
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
             try {
-                InputStream input = new URL("http://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions.pdf").openStream();
+                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();

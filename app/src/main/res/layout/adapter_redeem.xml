@@ -78,6 +78,7 @@
             android:layout_below="@id/coinsView"
             android:fontFamily="@font/poppins_extralight"
             android:gravity="top"
+            android:text="@string/equivalent_to"
             android:textColor="@color/black"
             android:textSize="10dp" />
 

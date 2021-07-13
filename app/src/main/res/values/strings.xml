@@ -316,7 +316,7 @@
     <string name="home_t">Home</string>
     <string name="daily_ghg_t">Daily GHG Challenge</string>
     <string name="luta_comm_t">Luta Community Hub</string>
-    <string name="shop_g_text">Shop Green</string>
+    <string name="shop_g_text">Luta Store</string>
     <string name="more_t">More</string>
     <string name="select_how_km">Please select how many kilometers did you travel today</string>
     <string name="select_one_intrest">Please select atleast one interest</string>
@@ -342,6 +342,7 @@
     <string name="no_ans_text">No Answer</string>
     <string name="que_deleted_t">Question is deleted</string>
     <string name="no_enough_text">You do not have enough coins</string>
+    <string name="no_enough_text_min">A minimum of 25 coins can be redeemed.</string>
     <string name="enter_email_tex">Please enter your airmiles collector number</string>
     <string name="have_no_t">You do not have enough coins</string>
     <string name="select_pro_text">Please select province</string>
@@ -363,7 +364,7 @@
     <string name="your_req_text">Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.</string>
     <string name="dont_forget_text">Don\'t forget to claim your GHG coins after you complete your purchase from our partner who will be in touch with you.</string>
     <string name="req_palced">Thank You!! Redemption Request Placed.</string>
-    <string name="air_miles_text">Your Air Miles will be credited to your account within 5-7 days.</string>
+    <string name="air_miles_text">Your Air Miles will be credited to your account within 5–7 days.</string>
     <string name="enter_un_t">Please Enter User Name</string>
     <string name="enter_pc_t">Please Enter Postal Code</string>
     <string name="updated_txt">Updated</string>
@@ -376,7 +377,7 @@
     <string name="bike_text">Bike</string>
     <string name="walking_text">Walking</string>
     <string name="delete_entry_text">Are you sure you want to delete this entry?</string>
-    <string name="air_miles_t">milles AIR MILES&#x1F16B;</string>
+    <string name="air_miles_t">AIR MILES® Reward Miles</string>
     <string name="one_tree_plan_t">One Tree Planted</string>
     <string name="start_your_text">Start Your</string>
     <string name="furnace_audit_text">Furnace Audit</string>
@@ -437,7 +438,7 @@
     <string name="ac_rew">Air Conditioning\nRewards</string>
     <string name="auto_rew">Automobile\nRewards</string>
     <string name="air_miles_r">Air Miles\nRewards</string>
-    <string name="shop_green_r">Shop Green\nRewards</string>
+    <string name="shop_green_r">Luta Store\nRewards</string>
     <string name="promo">Promotional\nRewards</string>
     <string name="kms">kms</string>
     <string name="gm">gm</string>

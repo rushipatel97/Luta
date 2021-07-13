@@ -388,6 +388,8 @@ public class Commons {
 
         if (state.equalsIgnoreCase("Alberta")) {
             return "Alberta";
+        } else if (state.equalsIgnoreCase("British Columbia")) {
+            return "Colombie britannique";
         } else if (state.equalsIgnoreCase("Manitoba")) {
             return "Manitoba";
         } else if (state.equalsIgnoreCase("New Brunswick")) {
@@ -419,6 +421,8 @@ public class Commons {
 
         if (state.equalsIgnoreCase("Alberta")) {
             return "Alberta";
+        } else if (state.equalsIgnoreCase("Colombie britannique")) {
+            return "British Columbia";
         } else if (state.equalsIgnoreCase("Manitoba")) {
             return "Manitoba";
         } else if (state.equalsIgnoreCase("Nouveau-Brunswick")) {

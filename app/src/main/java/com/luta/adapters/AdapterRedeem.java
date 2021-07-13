@@ -59,14 +59,14 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         if (redemOptionModel.type.equalsIgnoreCase("0")) {
             holder.airMilesImage.setImageResource(R.drawable.air_miles_logo);
             holder.airMilesText.setText(context.getString(R.string.air_miles_t));
-            holder.airMiles25Text.setText(context.getString(R.string.equivalent_to) + " " + redemOptionModel.third_party_coins + context.getString(R.string.miles));
+            holder.airMiles25Text.setText(redemOptionModel.third_party_coins + context.getString(R.string.miles));
         } else {
             holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
             holder.airMilesText.setText(context.getString(R.string.one_tree_plan_t));
             if (redemOptionModel.third_party_coins > 1) {
-                holder.airMiles25Text.setText(context.getString(R.string.equivalent_to) + " " +redemOptionModel.third_party_coins + context.getString(R.string.trees_planted_space));
+                holder.airMiles25Text.setText(redemOptionModel.third_party_coins + context.getString(R.string.trees_planted_space));
             } else {
-                holder.airMiles25Text.setText(context.getString(R.string.equivalent_to) + " " +redemOptionModel.third_party_coins + context.getString(R.string.tree_planted));
+                holder.airMiles25Text.setText(redemOptionModel.third_party_coins + context.getString(R.string.tree_planted));
             }
         }
 
