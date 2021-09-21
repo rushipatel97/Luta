@@ -234,7 +234,7 @@
     <string name="shop_green">Luta Store</string>
     <string name="take_your">Take Your</string>
     <string name="daily_ghg_challenge">Daily GHG Challenge</string>
-    <string name="ghg_rewards">GHG Rewards</string>
+    <string name="ghg_rewards">GHG Rewards &amp; Trees Planted</string>
     <string name="username">UserName</string>
     <string name="login_signup">Login/Signup</string>
     <string name="add_my_car">Add My Car</string>
@@ -470,4 +470,7 @@
     <string name="ontario">Ontario</string>
     <string name="quebec">Quebec</string>
     <string name="newbrunswick">New Brunswick</string>
+    <string name="trees_planted_luta">Trees planted with Luta</string>
+    <string name="plant_trees">Plant Trees</string>
+    <string name="with_luta">With Luta</string>
 </resources>

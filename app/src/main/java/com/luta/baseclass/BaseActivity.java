@@ -410,6 +410,13 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void getTreesList(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/trees/list", authToken);
+        servicecall(context, call, tag);
+    }
+
     public void updateFurnaceAuditById(Context context, int furanceAuditId, FurnaceAuditModel furnaceAuditModel,
                                        String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");

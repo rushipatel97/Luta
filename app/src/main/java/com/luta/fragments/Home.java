@@ -19,6 +19,7 @@ import com.luta.activities.EnergyReport;
 import com.luta.activities.FurnaceAddress;
 import com.luta.activities.RewardsScreen;
 import com.luta.activities.SelectYourCar;
+import com.luta.activities.WebViewActivity;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
@@ -56,6 +57,7 @@ public class Home extends Fragment {
         RelativeLayout viewGHGCoinsView = view.findViewById(R.id.viewGHGCoinsView);
         RelativeLayout dealsPromotions = view.findViewById(R.id.dealsPromotions);
         RelativeLayout qaView = view.findViewById(R.id.qaView);
+        RelativeLayout plantLutaTrees = view.findViewById(R.id.plantLutaTrees);
 
         editFurnaceIcon = view.findViewById(R.id.editFurnaceIcon);
         centralAcEditIcon = view.findViewById(R.id.centralAcEditIcon);
@@ -74,6 +76,12 @@ public class Home extends Fragment {
         centralAcTextReportAuditText.setText(getString(R.string.central_ac_audit_text));
         automobileText.setText(getString(R.string.start_your_text));
         automobileAuditReportText.setText(getString(R.string.automobile_audit_textt));
+
+        plantLutaTrees.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), WebViewActivity.class);
+            intent.putExtra("webview", 21);
+            startActivity(intent);
+        });
 
         qaView.setOnClickListener(view -> {
             if (getActivity() instanceof BottomNavigation) {

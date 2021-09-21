@@ -233,7 +233,7 @@
     <string name="shop_green">Boutique Luta</string>
     <string name="take_your"> Prenez votre </string>
     <string name="daily_ghg_challenge"> Défi GES quotidien </string>
-    <string name="ghg_rewards"> Récompenses GES</string>
+    <string name="ghg_rewards"> Récompenses GES &amp; Arbres plantés</string>
     <string name="username"> Nom d\'utilisateur</string>
     <string name="login_signup"> Se connecter S\'inscrire </string>
     <string name="add_my_car"> Ajouter ma voiture</string>
@@ -470,4 +470,7 @@
     <string name="ontario"> Ontario</string>
     <string name="quebec"> Québec</string>
     <string name="newbrunswick"> Nouveau-Brunswick</string>
+    <string name="trees_planted_luta">Arbres plantés de Luta</string>
+    <string name="plant_trees">Planter des arbres</string>
+    <string name="with_luta">Avec Luta</string>
 </resources>

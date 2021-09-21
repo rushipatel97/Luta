@@ -43,7 +43,7 @@ public class WebViewActivity extends AppCompatActivity {
 
         int titleTextValue = intent.getIntExtra("webview", 0);
 
-        if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6) {
+        if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
@@ -109,6 +109,10 @@ public class WebViewActivity extends AppCompatActivity {
             titleText.setText("Luta Store");
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
+        } else if (titleTextValue == 21) {
+            titleText.setText("Plant Trees");
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
         }
     }
 

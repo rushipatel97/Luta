@@ -233,10 +233,59 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/dealsPromotions"
+                android:id="@+id/plantLutaTrees"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
                 android:layout_below="@id/automobileView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/plantTreesImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
+                    android:padding="14dp"
+                    app:tint="#767E7C"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/planttree" />
+
+                <TextView
+                    android:id="@+id/planttreesText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/plantTreesImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="@string/plant_trees"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/withLutaText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:text="@string/with_luta"
+                    android:layout_below="@id/planttreesText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/plantTreesImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/dealsPromotions"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/plantLutaTrees"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="5dp"
                 android:layout_marginEnd="15dp"
