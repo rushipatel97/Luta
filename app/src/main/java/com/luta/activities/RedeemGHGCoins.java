@@ -290,10 +290,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             String coinsValue = coinsTextView.getText().toString().trim();
             String province = provinceEditText.getText().toString().trim();
 
-            if (Integer.parseInt(coinsValue) < 25) {
+            /*if (Integer.parseInt(coinsValue) < 25) {
                 showMessage(getString(R.string.no_enough_text_min));
                 return;
-            }
+            }*/
 
             int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
             if (coins < Integer.parseInt(coinsValue)) {

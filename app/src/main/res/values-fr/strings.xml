@@ -230,7 +230,7 @@
     <string name="luta">Luta</string>
     <string name="community_hub"> Carrefour communautaire </string>
     <string name="view_your"> Visualisez votre </string>
-    <string name="shop_green"> Achetez vert </string>
+    <string name="shop_green">Boutique Luta</string>
     <string name="take_your"> Prenez votre </string>
     <string name="daily_ghg_challenge"> Défi GES quotidien </string>
     <string name="ghg_rewards"> Récompenses GES</string>
@@ -315,7 +315,8 @@
     <string name="home_t"> Demeure </string>
     <string name="daily_ghg_t"> Défi GES quotidien</string>
     <string name="luta_comm_t"> Centre communautaire de Luta</string>
-    <string name="shop_g_text"> Achetez vert </string>
+    <string name="shop_g_text">Boutique Luta</string>
+    <string name="shop_green_text">Boutique verte</string>
     <string name="more_t"> En Plus </string>
     <string name="select_how_km"> Veuillez sélectionner combien de kilomètres avez-vous parcouru aujourd\'hui</string>
     <string name="select_one_intrest"> Veuillez sélectionner au moins un centre d\'intérêt </string>
@@ -437,7 +438,7 @@
     <string name="ac_rew"> Climatisation\nRécompenses</string>
     <string name="auto_rew"> Automobile\nRécompenses</string>
     <string name="air_miles_r"> Airmile\nRécompenses </string>
-    <string name="shop_green_r"> Achetez des récompenses\nvertes </string>
+    <string name="shop_green_r">Boutique Luta\nvertes </string>
     <string name="promo"> Récompenses\npromotionnelles </string>
     <string name="kms">kms</string>
     <string name="gm">gm</string>

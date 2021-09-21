@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.os.StrictMode;
 import android.view.KeyEvent;
 import android.view.View;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
@@ -45,33 +46,48 @@ public class WebViewActivity extends AppCompatActivity {
         if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
-        } else {
-            myWebView.setVisibility(View.GONE);
-            pdfView.setVisibility(View.VISIBLE);
-        }
 
-        myWebView.setWebViewClient(new WebViewClient() {
-            public boolean shouldOverrideUrlLoading(WebView view, String url) {
-                return false; // then it is not handled by default action
-            }
-        });
+            myWebView.setWebViewClient(new WebViewClient() {
+                public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                    return false; // then it is not handled by default action
+                }
+            });
+        } else {
+            /*myWebView.setVisibility(View.GONE);
+            pdfView.setVisibility(View.VISIBLE);*/
+
+            pdfView.setVisibility(View.GONE);
+            myWebView.setVisibility(View.VISIBLE);
+
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.setWebViewClient(new WebViewClient() {
+                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    myWebView .loadUrl("javascript:(function() {document.querySelector('[class=\"ndfHFb-c4YZDc-Wrql6b\"]').remove();})()");
+                }
+            });
+        }
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
-            try {
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf");
+            /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
-            }
+            }*/
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
-            try {
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf");
+            /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
-            }
+            }*/
         } else if (titleTextValue == 3) {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
@@ -82,12 +98,13 @@ public class WebViewActivity extends AppCompatActivity {
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
-            try {
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf");
+/*            try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
-            }
+            }*/
         } else if (titleTextValue == 6) {
             titleText.setText("Luta Store");
             myWebView.getSettings().setJavaScriptEnabled(true);

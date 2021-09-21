@@ -10,7 +10,7 @@ public class ApiClient {
 
     public static final String BASE_URL = "http://dev.weisetechdev.com/luta/public/api/";
     //old private static final String BASE_URL = "http://18.222.130.174/api/";
-    //private static final String BASE_URL = "https://api.lutaapp.com/api/";
+    //public static final String BASE_URL = "https://api.lutaapp.com/api/";
     private static Retrofit retrofit = null;
 
     public static Retrofit getClient() {

@@ -266,7 +266,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 searchIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 4) {
-            titleText.setText(R.string.shop_g_text);
+            titleText.setText(R.string.shop_green_text);
         } else if (pageNum == 5) {
             titleText.setText(R.string.more_t);
         }
