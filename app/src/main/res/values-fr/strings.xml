@@ -470,7 +470,7 @@
     <string name="ontario"> Ontario</string>
     <string name="quebec"> Québec</string>
     <string name="newbrunswick"> Nouveau-Brunswick</string>
-    <string name="trees_planted_luta">Arbres plantés de Luta</string>
+    <string name="trees_planted_luta">Arbres plantés avec Luta</string>
     <string name="plant_trees">Planter des arbres</string>
     <string name="with_luta">Avec Luta</string>
 </resources>

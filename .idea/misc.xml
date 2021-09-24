@@ -3,6 +3,7 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="app/src/main/res/layout/activity_redeem_g_h_g_coins.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_web_view.xml" value="0.1" />
         <entry key="app/src/main/res/layout/adapter_tree_planted.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.19308943089430894" />
