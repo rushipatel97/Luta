@@ -49,12 +49,10 @@ public class EquivalentTreesPlanted extends BaseActivity implements ResponseInte
             ArrayList<Integer> strings = getIntent().getIntegerArrayListExtra("strings");
             ArrayList<String> stringsNames = getIntent().getStringArrayListExtra("stringsNames");
 
-
             for (int i = 0; i < treesModels.size(); i++) {
                 strings.add(treesModels.get(i).no_of_trees);
                 stringsNames.add(getString(R.string.trees_planted_luta));
             }
-
 
             AdapterEquivalentTreesPlanted adapterEquivalentTreesPlanted = new AdapterEquivalentTreesPlanted(this, strings, stringsNames);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));

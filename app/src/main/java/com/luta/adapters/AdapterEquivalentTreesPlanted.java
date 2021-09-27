@@ -48,7 +48,11 @@ public class AdapterEquivalentTreesPlanted extends RecyclerView.Adapter<AdapterE
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        holder.twentyFiveText.setText(strings.get(position) + context.getString(R.string.trees) + " ");
+        if (strings.get(position) > 1) {
+            holder.twentyFiveText.setText(strings.get(position) + context.getString(R.string.trees) + " ");
+        } else {
+            holder.twentyFiveText.setText(strings.get(position) + context.getString(R.string.tree) + " ");
+        }
         holder.textView.setText(stringsNames.get(position));
     }
 

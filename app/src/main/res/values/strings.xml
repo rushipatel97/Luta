@@ -419,6 +419,7 @@
     <string name="data_source">Data Source:</string>
     <string name="furnace">Furnace</string>
     <string name="trees">&#160;Trees</string>
+    <string name="tree">&#160;Tree</string>
     <string name="total_space">Total&#160;</string>
     <string name="answer_space">&#160;Answer</string>
     <string name="answers_space">&#160;Answers</string>

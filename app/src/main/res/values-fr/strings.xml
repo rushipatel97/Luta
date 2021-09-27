@@ -418,6 +418,7 @@
     <string name="data_source"> La source de données:</string>
     <string name="furnace"> Fournaise </string>
     <string name="trees">&#160; Des arbres </string>
+    <string name="tree">&#160; Arbre </string>
     <string name="total_space"> Le total &#160;</string>
     <string name="answer_space">&#160; Répondre </string>
     <string name="answers_space">&#160; Réponses </string>
