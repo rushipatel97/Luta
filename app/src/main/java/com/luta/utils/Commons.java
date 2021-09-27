@@ -352,10 +352,12 @@ public class Commons {
         } else if (i == 5) {
             return 8;
         } else if (i == 6) {
-            return 5;
+            return 9;
         } else if (i == 7) {
-            return 6;
+            return 5;
         } else if (i == 8) {
+            return 6;
+        } else if (i == 9) {
             return 7;
         }
         return 0;
@@ -373,13 +375,15 @@ public class Commons {
         } else if (i == 4) {
             return 4;
         } else if (i == 5) {
-            return 6;
-        } else if (i == 6) {
             return 7;
-        } else if (i == 7) {
+        } else if (i == 6) {
             return 8;
+        } else if (i == 7) {
+            return 9;
         } else if (i == 8) {
             return 5;
+        } else if (i == 9) {
+            return 6;
         }
         return 0;
     }

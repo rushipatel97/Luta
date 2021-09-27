@@ -60,6 +60,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         model.add(new UserCategoryInfoModel(3, userId, getString(R.string.single_use_items)));
         model.add(new UserCategoryInfoModel(4, userId, getString(R.string.food_emissions)));
         model.add(new UserCategoryInfoModel(8, userId, getString(R.string.renewable_energy)));
+        model.add(new UserCategoryInfoModel(9, userId, getString(R.string.edi_sustainability)));
         model.add(new UserCategoryInfoModel(5, userId, getString(R.string.travel)));
         model.add(new UserCategoryInfoModel(6, userId, getString(R.string.water)));
         model.add(new UserCategoryInfoModel(7, userId, getString(R.string.other)));

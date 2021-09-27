@@ -80,6 +80,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         categories.add(getString(R.string.single_use_items));
         categories.add(getString(R.string.food_emissions));
         categories.add(getString(R.string.renewable_energy));
+        categories.add(getString(R.string.edi_sustainability));
         categories.add(getString(R.string.travel));
         categories.add(getString(R.string.water));
         categories.add(getString(R.string.other));
