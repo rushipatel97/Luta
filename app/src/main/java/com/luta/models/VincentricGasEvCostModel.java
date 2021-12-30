@@ -11,12 +11,12 @@ public class VincentricGasEvCostModel implements Parcelable {
     public String LifeCyclePeriod;
     public String State;
 
-    public VincentricGasEvCostModel(int trimID1, int trimId2, String annualMileage,
-                                    String lifeCyclePeriod, String state) {
+    public VincentricGasEvCostModel(int trimID1, int trimId2, String annualMileage/*,
+                                    String lifeCyclePeriod*/, String state) {
         TrimID1 = trimID1;
         TrimId2 = trimId2;
         AnnualMileage = annualMileage;
-        LifeCyclePeriod = lifeCyclePeriod;
+        /*LifeCyclePeriod = lifeCyclePeriod;*/
         State = state;
     }
 

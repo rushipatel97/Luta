@@ -10,7 +10,8 @@
     <string name="previous">Précédent</string>
     <string name="hello_first_fragment">Bonjour premier fragment</string>
     <string name="disclaimer_text"> Les valeurs présentées sont des estimations, basées sur la consommation moyenne de gaz domestique et le coût moyen du gaz. Les émissions et les coûts réels peuvent différer. Une estimation précise peut être obtenue grâce à une "consultation à domicile" de l\'un de nos experts. Veuillez contacter notre partenaire fournisseur pour une consultation gratuite. Pour prendre rendez-vous voir ci-dessus.</string>
-    <string name="disclaimer_text_auto">2020 Vincentric, LLC. Ce rapport compare votre voiture existante à votre nouvelle sélection de voiture préférée. Les données automobiles sont fournies par Vincentric et sont fournies EN L\'ÉTAT sans garantie ni garantie d\'aucune sorte, et Vincentric décline toute garantie ou condition de quelque nature que ce soit, expresse ou implicite, concernant ces données, y compris les garanties implicites de qualité marchande et d\'adéquation. dans un but particulier.</string>
+    <!--<string name="disclaimer_text_auto">2020 Vincentric, LLC. Ce rapport compare votre voiture existante à votre nouvelle sélection de voiture préférée. Les données automobiles sont fournies par Vincentric et sont fournies EN L\'ÉTAT sans garantie ni garantie d\'aucune sorte, et Vincentric décline toute garantie ou condition de quelque nature que ce soit, expresse ou implicite, concernant ces données, y compris les garanties implicites de qualité marchande et d\'adéquation. dans un but particulier.</string>-->
+    <string name="disclaimer_text_auto">Cotes de consommation de carburant de Ressources naturelles Canada.</string>
     <string name="hello_second_fragment">Bonjour deuxième fragment. Arg: %1$s</string>
     <string name="redemption_terms_conditions"><![CDATA[Modalités et conditions de récompenses ]]></string>
     <string name="disclaimer_upload_text"> Achats éligibles : pour être éligible aux GES Coins, l\'achat doit être effectué via l\'application Luta. </string>
@@ -475,4 +476,7 @@
     <string name="trees_planted_luta">Arbres plantés avec Luta</string>
     <string name="plant_trees">Planter des arbres</string>
     <string name="with_luta">Avec Luta</string>
+    <string name="share_friends">Partager</string>
+    <string name="selectcar1">Veuillez sélectionner une voiture à essence</string>
+    <string name="selectcar2">Veuillez sélectionner une voiture EV / PHEV</string>
 </resources>

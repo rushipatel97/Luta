@@ -2,25 +2,26 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.os.StrictMode;
 import android.view.KeyEvent;
 import android.view.View;
-import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AppCompatActivity;
-
+import com.bumptech.glide.Glide;
 import com.github.barteksc.pdfviewer.PDFView;
 import com.luta.R;
+import com.luta.baseclass.BaseActivity;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
 
-public class WebViewActivity extends AppCompatActivity {
+public class WebViewActivity extends BaseActivity {
 
     private WebView myWebView;
 
@@ -36,11 +37,16 @@ public class WebViewActivity extends AppCompatActivity {
         myWebView = findViewById(R.id.webView);
         TextView titleText = findViewById(R.id.titleText);
         PDFView pdfView = findViewById(R.id.pdfView);
+        TextView shareTextView = findViewById(R.id.shareTextView);
+        ImageView imageView = findViewById(R.id.imageView);
 
         cancelImageView.setOnClickListener(view -> finish());
 
-        Intent intent = getIntent();
+        shareTextView.setOnClickListener(view -> {
+            createDynamicLinkCertificates(getIntent().getStringExtra("url"));
+        });
 
+        Intent intent = getIntent();
         int titleTextValue = intent.getIntExtra("webview", 0);
 
         if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 21) {
@@ -65,7 +71,7 @@ public class WebViewActivity extends AppCompatActivity {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
-                    myWebView .loadUrl("javascript:(function() {document.querySelector('[class=\"ndfHFb-c4YZDc-Wrql6b\"]').remove();})()");
+                    myWebView.loadUrl("javascript:(function() {document.querySelector('[class=\"ndfHFb-c4YZDc-Wrql6b\"]').remove();})()");
                 }
             });
         }
@@ -100,12 +106,6 @@ public class WebViewActivity extends AppCompatActivity {
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
             myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf");
-/*            try {
-                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf").openStream();
-                pdfView.fromStream(input).load();
-            } catch (IOException e) {
-                e.printStackTrace();
-            }*/
         } else if (titleTextValue == 6) {
             titleText.setText("Luta Store");
             myWebView.getSettings().setJavaScriptEnabled(true);
@@ -114,6 +114,27 @@ public class WebViewActivity extends AppCompatActivity {
             titleText.setText("Plant Trees");
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
+        } else if (titleTextValue == 22) {
+            titleText.setText("Certificate");
+            String url = getIntent().getStringExtra("url");
+            myWebView.setVisibility(View.GONE);
+            pdfView.setVisibility(View.GONE);
+            imageView.setVisibility(View.VISIBLE);
+
+            if (!getIntent().getBooleanExtra("isDynamicLink", false)) {
+                shareTextView.setVisibility(View.VISIBLE);
+            }
+
+            Glide.with(this).load(url).into(imageView);
+
+            /*new Handler(Looper.getMainLooper()).postDelayed((Runnable) () -> {
+                try {
+                    InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
+            }, 100);*/
         }
     }
 

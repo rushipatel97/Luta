@@ -45,16 +45,26 @@ public class EquivalentTreesPlanted extends BaseActivity implements ResponseInte
         if (apiTag.equalsIgnoreCase("getTreesList")) {
 
             ArrayList<TreesModel> treesModels = getTreesModel(jsonElement);
+            ArrayList<String> certificateUrls = new ArrayList<>();
 
             ArrayList<Integer> strings = getIntent().getIntegerArrayListExtra("strings");
             ArrayList<String> stringsNames = getIntent().getStringArrayListExtra("stringsNames");
 
+            if (strings != null) {
+                for (int i = 0; i < strings.size(); i++) {
+                    certificateUrls.add("");
+                }
+            }else{
+                strings = new ArrayList<>();
+            }
+
             for (int i = 0; i < treesModels.size(); i++) {
                 strings.add(treesModels.get(i).no_of_trees);
+                certificateUrls.add(treesModels.get(i).certificate_url);
                 stringsNames.add(getString(R.string.trees_planted_luta));
             }
 
-            AdapterEquivalentTreesPlanted adapterEquivalentTreesPlanted = new AdapterEquivalentTreesPlanted(this, strings, stringsNames);
+            AdapterEquivalentTreesPlanted adapterEquivalentTreesPlanted = new AdapterEquivalentTreesPlanted(this, strings, stringsNames, certificateUrls);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterEquivalentTreesPlanted);
 

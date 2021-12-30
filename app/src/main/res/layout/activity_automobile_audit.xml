@@ -134,6 +134,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_alignParentStart="true"
+                android:visibility="gone"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:layout_below="@id/tabsView"
@@ -152,6 +153,7 @@
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
                 android:background="#EEEEEE"
+                android:visibility="gone"
                 app:borderColor="#EEEEEE"
                 app:borderWidth="2dp"
                 app:divider="@color/iconInactiveColor"
@@ -265,7 +267,7 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="@string/your_new_car_suggested_by_luta"
+                android:text="@string/select_new_car_text"
                 android:textColor="@color/black"
                 android:textSize="13dp" />
 
@@ -275,7 +277,8 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@id/suggestByLutaText"
                 android:layout_marginTop="10dp"
-                android:weightSum="2">
+                android:weightSum="2"
+                android:baselineAligned="false">
 
                 <RelativeLayout
                     android:layout_width="0dp"
@@ -323,7 +326,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -362,7 +365,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/audi"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -401,7 +404,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -413,7 +416,7 @@
                         android:layout_marginStart="15dp"
                         android:background="@color/view1" />
 
-                    <TextView
+                    <!--<TextView
                         android:id="@+id/trimText1"
                         android:layout_width="wrap_content"
                         android:layout_height="25dp"
@@ -440,7 +443,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -450,16 +453,17 @@
                         android:layout_height="0.7dp"
                         android:layout_below="@id/trimDataText1"
                         android:layout_marginStart="15dp"
-                        android:background="@color/view1" />
+                        android:background="@color/view1" />-->
 
                     <TextView
                         android:id="@+id/chooseYourOwnButton1"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
-                        android:layout_below="@id/trimLine1"
-                        android:layout_margin="15dp"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="10dp"
+                        android:layout_below="@id/modelLine1"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_marginBottom="15dp"
                         android:background="@drawable/selected_button"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
@@ -517,7 +521,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -556,7 +560,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/audi"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -595,7 +599,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -607,7 +611,7 @@
                         android:layout_marginEnd="15dp"
                         android:background="@color/view1" />
 
-                    <TextView
+                    <!--<TextView
                         android:id="@+id/trimText2"
                         android:layout_width="wrap_content"
                         android:layout_height="25dp"
@@ -634,7 +638,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|top"
                         android:maxLines="1"
-                        android:text="@string/_2020"
+                        android:text="-"
                         android:textColor="@color/black"
                         android:textSize="13dp" />
 
@@ -644,13 +648,13 @@
                         android:layout_height="0.7dp"
                         android:layout_below="@id/trimDataText2"
                         android:layout_marginEnd="15dp"
-                        android:background="@color/view1" />
+                        android:background="@color/view1" />-->
 
                     <TextView
                         android:id="@+id/chooseYourOwnButton2"
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
-                        android:layout_below="@id/trimLine2"
+                        android:layout_below="@id/modelLine2"
                         android:layout_margin="15dp"
                         android:layout_marginStart="10dp"
                         android:layout_marginEnd="10dp"
@@ -695,6 +699,7 @@
                 android:id="@+id/lineVerticle3"
                 android:layout_width="0.8dp"
                 android:layout_height="40dp"
+                android:visibility="invisible"
                 android:layout_below="@id/lineVerticle2"
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="11dp"
@@ -722,34 +727,203 @@
                     android:id="@+id/comparisnText"
                     android:layout_width="match_parent"
                     android:layout_height="40dp"
-                    android:layout_margin="1dp"
+                    android:layout_marginStart="1dp"
+                    android:layout_marginTop="1dp"
+                    android:layout_marginEnd="1dp"
+                    android:layout_marginBottom="1dp"
                     android:background="@drawable/grey_box_filled"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="@string/comparison"
+                    android:text="@string/annual_ghg_emissions"
                     android:textColor="@color/black"
                     android:textSize="11.5dp" />
+
+               <LinearLayout
+                   android:weightSum="2"
+                   android:visibility="gone"
+                   android:id="@+id/linear1"
+                   android:layout_below="@+id/comparisnText"
+                   android:layout_width="match_parent"
+                   android:layout_height="25dp">
+
+                   <TextView
+                       android:layout_weight="1"
+                       android:layout_width="0dp"
+                       android:layout_height="match_parent"
+                       android:fontFamily="@font/poppins_medium"
+                       android:textColor="@color/black"
+                       android:textSize="9dp" />
+
+                   <View
+                       android:id="@+id/line1123"
+                       android:layout_width="1dp"
+                       android:layout_height="50dp"
+                       android:background="@color/view1" />
+
+                   <TextView
+                       android:layout_weight="1"
+                       android:layout_width="0dp"
+                       android:layout_height="match_parent"
+                       android:gravity="center"
+                       android:fontFamily="@font/poppins_medium"
+                       android:text="Annual GHG Emissions"
+                       android:textColor="@color/black"
+                       android:textSize="9dp" />
+               </LinearLayout>
+
+                <!--<LinearLayout
+                    android:layout_below="@+id/comparisnText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:weightSum="4"
+                        android:layout_width="match_parent"
+                        android:layout_height="30dp">
+                        <TextView
+                            android:layout_weight="1.55"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center|start"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+                        <TextView
+                            android:layout_weight="0.8"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:text="Your Car"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+                        <TextView
+                            android:layout_weight="0.8"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:text="New Gasoline"
+                            android:gravity="center"
+                            android:fontFamily="@font/poppins_regular"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+                        <TextView
+                            android:layout_weight="0.8"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:text="New EV/PHEV"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+
+                    </LinearLayout>
+
+                    <View
+                        android:background="@color/view1"
+                        android:layout_width="match_parent"
+                        android:layout_height="0.5dp"/>
+
+                    <LinearLayout
+                        android:weightSum="4"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/gasCostText"
+                            android:layout_width="0dp"
+                            android:layout_weight="1.55"
+                            android:layout_height="50dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center|start"
+                            android:padding="5dp"
+                            android:text="Annual GHG Emissions"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount1"
+                            android:layout_width="0dp"
+                            android:layout_weight="0.8"
+                            android:layout_height="50dp"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount2"
+                            android:layout_width="0dp"
+                            android:layout_weight="0.8"
+                            android:layout_height="50dp"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+                        <View
+                            android:background="@color/view1"
+                            android:layout_width="0.5dp"
+                            android:layout_height="match_parent"/>
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount3"
+                            android:layout_width="0dp"
+                            android:layout_weight="0.8"
+                            android:layout_height="50dp"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+                    </LinearLayout>
+
+                </LinearLayout>-->
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/comparisnText"
-                    android:weightSum="3">
+                    android:layout_below="@id/linear1"
+                    android:weightSum="2"
+                    android:baselineAligned="false">
 
                     <RelativeLayout
                         android:id="@+id/layont1"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1.2">
+                        android:layout_weight="1">
 
                         <TextView
-                            android:id="@+id/annualGHGEmissionText"
+                            android:id="@+id/gasCostText"
                             android:layout_width="wrap_content"
                             android:layout_height="50dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
                             android:padding="5dp"
-                            android:text="@string/annual_ghg_emissions"
+                            android:layout_marginStart="2.5dp"
+                            android:text="Your Current Car"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 
@@ -760,26 +934,47 @@
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
 
-                        <TextView
-                            android:id="@+id/totalCostText"
-                            android:layout_width="wrap_content"
-                            android:layout_height="50dp"
-                            android:layout_below="@id/annualGHGEmissionText"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center|start"
-                            android:padding="5dp"
-                            android:text="@string/total_cost_of_ownership_per_year"
-                            android:textColor="@color/black"
-                            android:textSize="10dp" />
-
                         <View
                             android:id="@+id/line1111"
                             android:layout_width="0.9dp"
                             android:layout_height="50dp"
-                            android:layout_below="@+id/annualGHGEmissionText"
+                            android:layout_below="@+id/gasCostText"
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
 
+                        <TextView
+                            android:id="@+id/evCostText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@id/gasCostText"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center|start"
+                            android:padding="5dp"
+                            android:layout_marginStart="2.5dp"
+                            android:text="New Gasoline Car"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
+
+                        <View
+                            android:id="@+id/line1112"
+                            android:layout_width="0.9dp"
+                            android:layout_height="48dp"
+                            android:layout_below="@+id/evCostText"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionText"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/evCostText"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center|start"
+                            android:padding="5dp"
+                            android:layout_marginStart="2.5dp"
+                            android:text="New EV/PHEV Car"
+                            android:textColor="@color/black"
+                            android:textSize="10dp" />
 
                     </RelativeLayout>
 
@@ -787,7 +982,7 @@
                         android:id="@+id/layont2"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_weight="0.9">
+                        android:layout_weight="1">
 
                         <TextView
                             android:id="@+id/annualGHGEmissionTextAmount1"
@@ -806,7 +1001,45 @@
                             android:layout_alignParentEnd="true"
                             android:background="@color/view1" />
 
-                        <LinearLayout
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/line22"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line222"
+                            android:layout_width="0.9dp"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/line22"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+                        <TextView
+                            android:id="@+id/annualGHGEmissionTextAmount3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="50dp"
+                            android:layout_below="@+id/line222"
+                            android:layout_centerHorizontal="true"
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="center"
+                            android:textColor="@color/black"
+                            android:textSize="10.5dp" />
+
+                        <View
+                            android:id="@+id/line223"
+                            android:layout_width="0.9dp"
+                            android:layout_height="48dp"
+                            android:layout_below="@+id/line222"
+                            android:layout_alignParentEnd="true"
+                            android:background="@color/view1" />
+
+                        <!--<LinearLayout
                             android:baselineAligned="false"
                             android:orientation="horizontal"
                             android:layout_width="match_parent"
@@ -840,12 +1073,12 @@
                             android:layout_height="50dp"
                             android:layout_below="@+id/line22"
                             android:layout_alignParentEnd="true"
-                            android:background="@color/view1" />
+                            android:background="@color/view1" />-->
 
 
                     </RelativeLayout>
 
-                    <RelativeLayout
+                    <!--<RelativeLayout
                         android:id="@+id/layont3"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -887,8 +1120,16 @@
                             android:layout_gravity="center_vertical"
                             android:contentDescription="@string/app_name" />
                         </LinearLayout>
-                    </RelativeLayout>
+                    </RelativeLayout>-->
                 </LinearLayout>
+
+                <View
+                    android:id="@+id/line11133"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.9dp"
+                    android:visibility="gone"
+                    android:layout_marginTop="68dp"
+                    android:background="@color/view1" />
 
                 <View
                     android:id="@+id/line111"
@@ -897,13 +1138,43 @@
                     android:layout_marginTop="90dp"
                     android:background="@color/view1" />
 
+                <View
+                    android:id="@+id/line112"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.9dp"
+                    android:layout_marginTop="140dp"
+                    android:background="@color/view1" />
+
+                <View
+                    android:id="@+id/line113"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="2dp"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.9dp"
+                    android:layout_marginTop="190dp"
+                    android:background="@color/view1" />
+
             </RelativeLayout>
+
+
+            <TextView
+                android:id="@+id/newText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/relativeLayout"
+                android:layout_marginStart="10dp"
+                android:padding="5dp"
+                android:visibility="gone"
+                android:fontFamily="@font/poppins_medium"
+                android:text="All Values Are Of Annual GHG Emissions"
+                android:textColor="@color/black"
+                android:textSize="9dp" />
 
             <View
                 android:id="@+id/lin11"
                 android:layout_width="match_parent"
                 android:layout_height="4dp"
-                android:layout_below="@id/relativeLayout"
+                android:layout_below="@id/newText"
                 android:layout_marginTop="15dp"
                 android:layout_marginBottom="15dp"
                 android:background="#F3F3F3" />
@@ -939,7 +1210,7 @@
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="@string/carone"
+                android:text="-"
                 android:layout_marginTop="5dp"
                 android:textColor="@color/textGrey"
                 android:textSize="11dp" />
@@ -964,7 +1235,7 @@
                 android:layout_toEndOf="@id/carChoiceOneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:text="@string/cartwo"
+                android:text="-"
                 android:textColor="@color/textGrey"
                 android:textSize="11dp" />
 

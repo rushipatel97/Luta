@@ -19,7 +19,7 @@ public class CarModel implements Parcelable {
     public String vehicle_class;
     public int motor_size;
     public double engine_size;
-    public int co2_emission;
+    public double co2_emission;
 
     public CarModel(int id, String car_make, String car_model, int car_year, String vehicle_class, int motor_size, int co2_emission) {
         this.id = id;
@@ -64,7 +64,7 @@ public class CarModel implements Parcelable {
         car_year = Commons.getJsonInt(jsonObject, "car_year");
         vehicle_class = Commons.getJsonString(jsonObject, "vehicle_class");
         motor_size = Commons.getJsonInt(jsonObject, "motor_size");
-        co2_emission = Commons.getJsonInt(jsonObject, "co2_emission");
+        co2_emission = Commons.getJsonDouble(jsonObject, "co2_emission");
         engine_size = Commons.getJsonDouble(jsonObject, "engine_size");
     }
 
@@ -83,7 +83,19 @@ public class CarModel implements Parcelable {
         dest.writeString(this.vehicle_class);
         dest.writeInt(this.motor_size);
         dest.writeDouble(this.engine_size);
-        dest.writeInt(this.co2_emission);
+        dest.writeDouble(this.co2_emission);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.id = source.readInt();
+        this.car_make = source.readString();
+        this.car_model = source.readString();
+        this.transmission = source.readString();
+        this.car_year = source.readInt();
+        this.vehicle_class = source.readString();
+        this.motor_size = source.readInt();
+        this.engine_size = source.readDouble();
+        this.co2_emission = source.readDouble();
     }
 
     protected CarModel(Parcel in) {
@@ -95,7 +107,7 @@ public class CarModel implements Parcelable {
         this.vehicle_class = in.readString();
         this.motor_size = in.readInt();
         this.engine_size = in.readDouble();
-        this.co2_emission = in.readInt();
+        this.co2_emission = in.readDouble();
     }
 
     public static final Creator<CarModel> CREATOR = new Creator<CarModel>() {

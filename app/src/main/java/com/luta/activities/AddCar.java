@@ -1,5 +1,16 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.addCar;
+import static com.luta.utils.Commons.eGetMakeApi;
+import static com.luta.utils.Commons.eGetModelApi;
+import static com.luta.utils.Commons.eGetYearApi;
+import static com.luta.utils.Commons.gasolineGetMakeApi;
+import static com.luta.utils.Commons.gasolineGetModelApi;
+import static com.luta.utils.Commons.gasolineGetYearApi;
+import static com.luta.utils.Commons.pGetMakeApi;
+import static com.luta.utils.Commons.pGetModelApi;
+import static com.luta.utils.Commons.pGetYearApi;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
@@ -25,17 +36,6 @@ import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
-
-import static com.luta.utils.Commons.addCar;
-import static com.luta.utils.Commons.eGetMakeApi;
-import static com.luta.utils.Commons.eGetModelApi;
-import static com.luta.utils.Commons.eGetYearApi;
-import static com.luta.utils.Commons.gasolineGetMakeApi;
-import static com.luta.utils.Commons.gasolineGetModelApi;
-import static com.luta.utils.Commons.gasolineGetYearApi;
-import static com.luta.utils.Commons.pGetMakeApi;
-import static com.luta.utils.Commons.pGetModelApi;
-import static com.luta.utils.Commons.pGetYearApi;
 
 public class AddCar extends BaseActivity implements ResponseInterface {
 
@@ -141,7 +141,6 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                     intent.putExtra("oldCar", true);
                     startActivity(intent);
                 } else {
-
 
 
                     boolean isOld = false;

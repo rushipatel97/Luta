@@ -853,12 +853,22 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     if (pendingDynamicLinkData != null) {
                         String deepLinkStr = pendingDynamicLinkData.getLink().toString();
 
-                        String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
+                        if (deepLinkStr.contains("certificate_url=")) {
+                            String questionId = deepLinkStr.split("certificate_url=", 2)[1];
 
-                        Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
-                        intent.putExtra("isDynamicLink", true);
-                        intent.putExtra("questionId", Integer.parseInt(questionId));
-                        startActivity(intent);
+                            Intent intent = new Intent(BottomNavigation.this, WebViewActivity.class);
+                            intent.putExtra("webview", 22);
+                            intent.putExtra("url", questionId);
+                            intent.putExtra("isDynamicLink", true);
+                            startActivity(intent);
+                        } else if (deepLinkStr.contains("uid=")) {
+                            String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
+
+                            Intent intent = new Intent(BottomNavigation.this, QAndAListing.class);
+                            intent.putExtra("isDynamicLink", true);
+                            intent.putExtra("questionId", Integer.parseInt(questionId));
+                            startActivity(intent);
+                        }
                     }
                 })
                 .addOnFailureListener(this, e -> {

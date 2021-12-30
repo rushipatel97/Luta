@@ -47,6 +47,14 @@ public class WelcomeScreen extends AppCompatActivity {
                             intent.putExtra("isDynamicLink", true);
                             intent.putExtra("questionId", Integer.parseInt(questionId));
                             startActivity(intent);
+                        } else if (deepLinkStr.contains("certificate_url=")) {
+                            String questionId = deepLinkStr.split("certificate_url=", 2)[1];
+
+                            Intent intent = new Intent(WelcomeScreen.this, WebViewActivity.class);
+                            intent.putExtra("webview", 22);
+                            intent.putExtra("url", questionId);
+                            intent.putExtra("isDynamicLink", true);
+                            startActivity(intent);
                         }
 
                     }
