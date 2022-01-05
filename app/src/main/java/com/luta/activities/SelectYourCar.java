@@ -119,7 +119,10 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                     getHybridCarYear(this, carYear);
                 }
             } else {
-                if (position == 1){
+                if (position == 0){
+                    vehicleType = 1;
+                    getGasolineCarYear(this, carYear);
+                }else if (position == 1){
                     vehicleType = 2;
                     getElectricalCarYear(this, carYear);
                 }else{
