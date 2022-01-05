@@ -12,6 +12,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.Nullable;
 
@@ -28,6 +29,7 @@ import com.luta.models.FurnaceAuditModel;
 import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 
 public class SelectYourCar extends BaseActivity implements ResponseInterface {
 
@@ -188,10 +190,18 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 if (vehicleType == 2){
                     intent.putExtra("isElectric", true);
                 }
-                intent.putExtra("vincentricCarModel", carModelM);
+
+                CarModel carModel = new CarModel();
+                carModel.car_year = Integer.parseInt(carYearText.getText().toString().trim());
+                carModel.car_make = carMakeText.getText().toString().trim();
+                carModel.car_model = carModelText.getText().toString().trim();
+
+                intent.putExtra("carModelCurrent2", carModel);
+                intent.putExtra("carModelCurrent", carModelM);
                 intent.putExtra("isElectricEvPhev", isElectricEvPhev);
                 intent.putExtra("carModel2", carModel2);
                 intent.putExtra("carModel1", carModel1);
+                intent.putExtra("vehicleType", vehicleType);
                 intent.putExtra("automobileId", getIntent().getIntExtra("automobileId", 0));
                 intent.putExtra("isFromEdit", getIntent().getBooleanExtra("isFromEdit", false));
                 startActivityForResult(intent, 111);
@@ -272,7 +282,7 @@ public class SelectYourCar extends BaseActivity implements ResponseInterface {
                 }
             }else {
                 if (carModels.size() > 0){
-                    if (carModels.get(0).car_year == 2022){
+                    if (carModels.get(0).car_year == Calendar.getInstance().get(Calendar.YEAR)){
                         years.add((carModels.get(0).car_year));
                         if (carModels.size() > 1){
                             years.add((carModels.get(1).car_year));

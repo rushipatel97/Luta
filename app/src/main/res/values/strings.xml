@@ -479,4 +479,10 @@
     <string name="share_friends">Share</string>
     <string name="selectcar1">Please Select Gasoline Car</string>
     <string name="selectcar2">Please Select EV/PHEV Car</string>
+    <string name="view_share_certificate"><![CDATA[View & Share Certificate]]></string>
+    <string name="certificate">Certificate</string>
+    <string name="dynamic_link_planted_trees">I just planted trees with Luta App’s help. It was quick, easy, affordable and will make a difference. Check it out!</string>
+    <string name="your_current_car">Your Current Car</string>
+    <string name="new_gasoline_car">New Gasoline Car</string>
+    <string name="new_ev_phev_car">New EV/PHEV Car</string>
 </resources>

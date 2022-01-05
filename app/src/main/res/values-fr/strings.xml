@@ -479,4 +479,10 @@
     <string name="share_friends">Partager</string>
     <string name="selectcar1">Veuillez sélectionner une voiture à essence</string>
     <string name="selectcar2">Veuillez sélectionner une voiture EV / PHEV</string>
+    <string name="view_share_certificate">Afficher et partager le certificat</string>
+    <string name="certificate">Certificat</string>
+    <string name="dynamic_link_planted_trees">Je viens de planter des arbres avec l\'aide de Luta App. C\'était rapide, facile, abordable et fera une différence. Vérifiez-le!</string>
+    <string name="your_current_car">Votre voiture actuelle</string>
+    <string name="new_gasoline_car">Nouvelle voiture à essence</string>
+    <string name="new_ev_phev_car">Nouvelle voiture EV / PHEV</string>
 </resources>

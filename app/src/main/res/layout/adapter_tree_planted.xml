@@ -68,7 +68,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|end"
             android:minHeight="30dp"
-            android:text="View &amp; Share Certificate"
+            android:text="@string/view_share_certificate"
             android:textColor="@color/appGreen"
             android:textSize="12.5dp"
             android:visibility="gone" />

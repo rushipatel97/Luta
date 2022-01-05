@@ -923,7 +923,7 @@
                             android:gravity="center|start"
                             android:padding="5dp"
                             android:layout_marginStart="2.5dp"
-                            android:text="Your Current Car"
+                            android:text="@string/your_current_car"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 
@@ -951,7 +951,7 @@
                             android:gravity="center|start"
                             android:padding="5dp"
                             android:layout_marginStart="2.5dp"
-                            android:text="New Gasoline Car"
+                            android:text="@string/new_gasoline_car"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 
@@ -972,7 +972,7 @@
                             android:gravity="center|start"
                             android:padding="5dp"
                             android:layout_marginStart="2.5dp"
-                            android:text="New EV/PHEV Car"
+                            android:text="@string/new_ev_phev_car"
                             android:textColor="@color/black"
                             android:textSize="10dp" />
 

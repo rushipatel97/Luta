@@ -115,7 +115,7 @@ public class WebViewActivity extends BaseActivity {
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
         } else if (titleTextValue == 22) {
-            titleText.setText("Certificate");
+            titleText.setText(getString(R.string.certificate));
             String url = getIntent().getStringExtra("url");
             myWebView.setVisibility(View.GONE);
             pdfView.setVisibility(View.GONE);

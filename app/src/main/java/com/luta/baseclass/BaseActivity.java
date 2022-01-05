@@ -1086,7 +1086,7 @@ public class BaseActivity extends AppCompatActivity {
 
     public void createDynamicLinkCertificates(String pdfUrl) {
 
-        String title = "I just planted trees with Luta App’s help. It was quick, easy, affordable and will make a difference. Check it out!";
+        String title = getString(R.string.dynamic_link_planted_trees);
         //String description = "";
 
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
