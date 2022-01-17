@@ -15,7 +15,7 @@
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="@string/one_tree_planted"
+        android:text="@string/tree_canada"
         android:textColor="@color/black"
         android:textSize="16dp" />
 
@@ -57,7 +57,7 @@
             android:layout_height="wrap_content"
             android:gravity="center"
             android:minWidth="40dp"
-            android:text="@string/_5"
+            android:text="@string/_20"
             android:textSize="14dp" />
 
         <ImageView
@@ -79,6 +79,7 @@
         android:layout_marginStart="15dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
+        android:visibility="gone"
         android:layout_marginTop="15dp"
         android:text="@string/choose_province_for_the_tree_s_plantation"
         android:textColor="@color/black"
@@ -92,6 +93,7 @@
         android:layout_below="@id/labelTextView2"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
+        android:visibility="gone"
         android:background="@drawable/edittext_background"
         android:focusable="false"
         android:focusableInTouchMode="false"
@@ -111,6 +113,7 @@
         android:layout_below="@id/labelTextView2"
         android:layout_alignParentEnd="true"
         android:layout_marginEnd="15dp"
+        android:visibility="gone"
         android:contentDescription="@string/app_name"
         android:padding="14dp"
         android:src="@drawable/drop_down" />

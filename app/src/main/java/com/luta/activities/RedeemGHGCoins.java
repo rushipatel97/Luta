@@ -239,7 +239,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         TextView coinsTextView = dialog.findViewById(R.id.coinsTextView);
         TextView redeemTextView = dialog.findViewById(R.id.redeemTextView);
         TextView cancelTextView = dialog.findViewById(R.id.cancelTextView);
-        EditText provinceEditText = dialog.findViewById(R.id.provinceEditText);
+        /*EditText provinceEditText = dialog.findViewById(R.id.provinceEditText);
         NDSpinner citySpinner = dialog.findViewById(R.id.citySpinner);
 
         ArrayAdapter<String> cityAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, cities);
@@ -262,7 +262,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             }
         });
 
-        provinceEditText.setOnClickListener(view -> citySpinner.performClick());
+        provinceEditText.setOnClickListener(view -> citySpinner.performClick());*/
 
         int counterValue = redemOptionModel.ghg_coins;
 
@@ -288,7 +288,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         redeemTextView.setOnClickListener(view -> {
 
             String coinsValue = coinsTextView.getText().toString().trim();
-            String province = provinceEditText.getText().toString().trim();
+            //String province = provinceEditText.getText().toString().trim();
 
             /*if (Integer.parseInt(coinsValue) < 25) {
                 showMessage(getString(R.string.no_enough_text_min));
@@ -301,10 +301,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
                 return;
             }
 
-            if (province.equalsIgnoreCase("")) {
+            /*if (province.equalsIgnoreCase("")) {
                 showMessage(getString(R.string.select_pro_text));
                 return;
-            }
+            }*/
 
             coins = coins - Integer.parseInt(coinsValue);
             LutaPreferences.getInstance().getEditor().putInt(Commons.coins, coins).apply();
@@ -319,7 +319,8 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             redemRequestModel.ghg_coins = Integer.parseInt(coinsValue);
             redemRequestModel.third_party_coins = numberOfTrees;
             redemRequestModel.redem_type = "1";
-            redemRequestModel.air_mile_collector_number = province;
+            //redemRequestModel.air_mile_collector_number = province;
+            redemRequestModel.air_mile_collector_number = "";
             addRedemRequest(this, redemRequestModel, redeemPosApi);
 
             dialog.cancel();

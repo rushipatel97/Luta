@@ -279,6 +279,7 @@
     <string name="enter_air_miles_collector_number"> Entrez le numéro d\'adhérent Air Miles</string>
     <string name="one_tree_planted">One Tree Planted</string>
     <string name="_5">5</string>
+    <string name="_20">20</string>
     <string name="choose_province_for_the_tree_s_plantation"> Choisissez la province où planter l\'arbre (les arbres) </string>
     <string name="select_province"> Choisir une province</string>
     <string name="update_car_text"> Mettre à jour la voiture </string>
@@ -380,6 +381,7 @@
     <string name="delete_entry_text"> Voulez-vous vraiment supprimer cette entrée? </string>
     <string name="air_miles_t">milles AIR MILES&#x1F16B;</string>
     <string name="one_tree_plan_t">One Tree Planted</string>
+    <string name="tree_canada">Tree Canada</string>
     <string name="start_your_text"> Commencez votre </string>
     <string name="furnace_audit_text"> Audit de fournaise </string>
     <string name="central_ac_audit_text"> Audit de climatisation centrale </string>

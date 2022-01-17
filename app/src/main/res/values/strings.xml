@@ -280,6 +280,7 @@
     <string name="enter_air_miles_collector_number">Enter Air Miles Collector Number</string>
     <string name="one_tree_planted">One Tree Planted</string>
     <string name="_5">5</string>
+    <string name="_20">20</string>
     <string name="choose_province_for_the_tree_s_plantation">Choose Province for the tree(s) plantation</string>
     <string name="select_province">Select Province</string>
     <string name="update_car_text">Update Car</string>
@@ -381,6 +382,7 @@
     <string name="delete_entry_text">Are you sure you want to delete this entry?</string>
     <string name="air_miles_t">AIR MILES® Reward Miles</string>
     <string name="one_tree_plan_t">One Tree Planted</string>
+    <string name="tree_canada">Tree Canada</string>
     <string name="start_your_text">Start Your</string>
     <string name="furnace_audit_text">Furnace Audit</string>
     <string name="central_ac_audit_text">Central AC Audit</string>
