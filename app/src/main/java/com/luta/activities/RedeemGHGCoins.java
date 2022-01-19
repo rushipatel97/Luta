@@ -320,7 +320,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             redemRequestModel.third_party_coins = numberOfTrees;
             redemRequestModel.redem_type = "1";
             //redemRequestModel.air_mile_collector_number = province;
-            redemRequestModel.air_mile_collector_number = "";
+            redemRequestModel.air_mile_collector_number = "0";
             addRedemRequest(this, redemRequestModel, redeemPosApi);
 
             dialog.cancel();
