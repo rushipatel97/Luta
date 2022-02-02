@@ -1,5 +1,7 @@
 package com.luta.activities;
 
+import static com.luta.R.layout.activity_book_test_drive_address;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.EditText;
@@ -16,8 +18,6 @@ import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
-import static com.luta.R.layout.activity_book_test_drive_address;
-
 public class BookTestDriveAddress extends BaseActivity implements ResponseInterface {
 
     private String carMake;
@@ -33,7 +33,7 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
 
         if (automobileAudit != null) {
 
-            if (automobileAudit.vincentric_ev_phev_car != null && automobileAudit.selected_car_id !=
+            /*if (automobileAudit.vincentric_ev_phev_car != null && automobileAudit.selected_car_id !=
                     automobileAudit.vincentric_ev_phev_car.id) {
                 carMake = automobileAudit.vincentric_ev_phev_car.car_make;
                 carModel = automobileAudit.vincentric_ev_phev_car.car_model;
@@ -41,6 +41,17 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
                     automobileAudit.vincentric_gasoline_car.id){
                 carMake = automobileAudit.vincentric_gasoline_car.car_make;
                 carModel = automobileAudit.vincentric_gasoline_car.car_model;
+            }*/
+
+            carMake = automobileAudit.nr_can_car_make;
+            carModel = automobileAudit.nr_can_car_model;
+
+            if (carMake == null) {
+                carMake = "";
+            }
+
+            if (carModel == null) {
+                carModel = "";
             }
         }
 
