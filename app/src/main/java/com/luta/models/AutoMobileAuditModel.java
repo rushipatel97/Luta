@@ -34,6 +34,9 @@ public class AutoMobileAuditModel implements Parcelable {
     public String nr_can_car_model;
     public double nr_can_car_co2_emission;
     public String nr_can_car_type;
+    public int selected_car_year;
+    public String selected_car_make;
+    public String selected_car_model;
 
     public AutoMobileAuditModel(){
 
@@ -98,6 +101,9 @@ public class AutoMobileAuditModel implements Parcelable {
         nr_can_car_model = Commons.getJsonString(jsonObject, "nr_can_car_model");
         nr_can_car_co2_emission = Commons.getJsonDouble(jsonObject, "nr_can_car_co2_emission");
         nr_can_car_type = Commons.getJsonString(jsonObject, "nr_can_car_type");
+        selected_car_year = Commons.getJsonInt(jsonObject, "selected_car_year");
+        selected_car_make = Commons.getJsonString(jsonObject, "selected_car_make");
+        selected_car_model = Commons.getJsonString(jsonObject, "selected_car_model");
 
         if (jsonObject.get("vincentric_used_car") != null && !jsonObject.get("vincentric_used_car").isJsonNull()) {
             vincentricCarModel.decodeJson(jsonObject.get("vincentric_used_car").getAsJsonObject());
@@ -141,6 +147,9 @@ public class AutoMobileAuditModel implements Parcelable {
         dest.writeString(this.nr_can_car_model);
         dest.writeDouble(this.nr_can_car_co2_emission);
         dest.writeString(this.nr_can_car_type);
+        dest.writeInt(this.selected_car_year);
+        dest.writeString(this.selected_car_make);
+        dest.writeString(this.selected_car_model);
     }
 
     public void readFromParcel(Parcel source) {
@@ -166,6 +175,9 @@ public class AutoMobileAuditModel implements Parcelable {
         this.nr_can_car_model = source.readString();
         this.nr_can_car_co2_emission = source.readDouble();
         this.nr_can_car_type = source.readString();
+        this.selected_car_year = source.readInt();
+        this.selected_car_make = source.readString();
+        this.selected_car_model = source.readString();
     }
 
     protected AutoMobileAuditModel(Parcel in) {
@@ -191,6 +203,9 @@ public class AutoMobileAuditModel implements Parcelable {
         this.nr_can_car_model = in.readString();
         this.nr_can_car_co2_emission = in.readDouble();
         this.nr_can_car_type = in.readString();
+        this.selected_car_year = in.readInt();
+        this.selected_car_make = in.readString();
+        this.selected_car_model = in.readString();
     }
 
     public static final Creator<AutoMobileAuditModel> CREATOR = new Creator<AutoMobileAuditModel>() {

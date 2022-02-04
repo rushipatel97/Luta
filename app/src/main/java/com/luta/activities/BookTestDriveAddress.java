@@ -43,8 +43,8 @@ public class BookTestDriveAddress extends BaseActivity implements ResponseInterf
                 carModel = automobileAudit.vincentric_gasoline_car.car_model;
             }*/
 
-            carMake = automobileAudit.nr_can_car_make;
-            carModel = automobileAudit.nr_can_car_model;
+            carMake = automobileAudit.selected_car_make;
+            carModel = automobileAudit.selected_car_model;
 
             if (carMake == null) {
                 carMake = "";

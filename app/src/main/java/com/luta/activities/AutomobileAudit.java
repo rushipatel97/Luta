@@ -187,18 +187,18 @@ public class AutomobileAudit extends BaseActivity implements ResponseInterface {
                 }
                 autoMobileAuditModel.selected_car_ghg_emission = value / 10;
 
-                /*autoMobileAuditModel.nr_can_car_year = vincentricCarModels.get(1).car_year;
-                autoMobileAuditModel.nr_can_car_make = vincentricCarModels.get(1).car_make;
-                autoMobileAuditModel.nr_can_car_model = vincentricCarModels.get(1).car_model;
-                autoMobileAuditModel.nr_can_car_type = isElectricEvPhev ? "2" : "3";*/
+                autoMobileAuditModel.selected_car_year = vincentricCarModels.get(1).car_year;
+                autoMobileAuditModel.selected_car_make = vincentricCarModels.get(1).car_make;
+                autoMobileAuditModel.selected_car_model = vincentricCarModels.get(1).car_model;
+                //autoMobileAuditModel.nr_can_car_type = isElectricEvPhev ? "2" : "3";
             } else {
                 autoMobileAuditModel.selected_car_cost = cost1;
                 autoMobileAuditModel.selected_car_ghg_emission = vincentricCarModels.get(0).co2_emission * (Double.parseDouble(annualMilleage) / 10000);
 
-                /*autoMobileAuditModel.nr_can_car_year = vincentricCarModels.get(0).car_year;
-                autoMobileAuditModel.nr_can_car_make = vincentricCarModels.get(0).car_make;
-                autoMobileAuditModel.nr_can_car_model = vincentricCarModels.get(0).car_model;
-                autoMobileAuditModel.nr_can_car_type = "1";*/
+                autoMobileAuditModel.selected_car_year = vincentricCarModels.get(0).car_year;
+                autoMobileAuditModel.selected_car_make = vincentricCarModels.get(0).car_make;
+                autoMobileAuditModel.selected_car_model = vincentricCarModels.get(0).car_model;
+                //autoMobileAuditModel.nr_can_car_type = "1";
             }
 
             autoMobileAuditModel.user_car_vincentric_trimid = 0;
