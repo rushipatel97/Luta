@@ -39,12 +39,140 @@
             android:background="@color/grey" />
     </RelativeLayout>
 
-    <RelativeLayout
+<!--    <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="180dp"
         android:layout_below="@+id/topLayout"
+        android:background="@color/appGreen" />-->
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="80dp"
+        android:layout_below="@+id/topLayout"
         android:background="@color/appGreen" />
 
+    <TextView
+        android:id="@+id/youHaveText"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="@string/your"
+        android:textColor="@color/white"
+        android:textSize="15dp" />
+
+    <TextView
+        android:id="@+id/planted"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/youHaveText"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="top"
+        android:text="@string/rewards"
+        android:textColor="@color/yellow"
+        android:textSize="18dp" />
+
+    <TextView
+        android:id="@+id/rewardsTotalAmount"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_marginStart="15dp"
+        android:layout_toStartOf="@id/treeImage"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="bottom"
+        android:text="@string/_0"
+        android:textColor="@color/white"
+        android:textSize="15dp" />
+
+    <ImageView
+        android:id="@+id/treeImage"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="6dp"
+        android:padding="6dp"
+        android:src="@mipmap/coin" />
+
+    <TextView
+        android:id="@+id/termsAndCondiText"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/treeImage"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_extralight"
+        android:gravity="top"
+        android:text="@string/terms_conditions"
+        android:textColor="@color/white"
+        android:textSize="10dp" />
+
+    <RelativeLayout
+        android:id="@+id/greenShoppingView"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_centerInParent="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/white_box"
+        android:elevation="2dp">
+
+        <ImageView
+            android:id="@+id/greenImageView"
+            android:layout_width="100dp"
+            android:layout_height="80dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="17.5dp"
+            android:rotation="270"
+            android:scaleType="fitCenter"
+            android:src="@drawable/deals"
+            app:tint="#767E7C" />
+
+        <ImageView
+            android:id="@+id/infoImageView4"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:contentDescription="@string/app_name"
+            android:padding="15dp"
+            android:visibility="gone"
+            android:layout_alignParentEnd="true"
+            android:scaleType="fitCenter"
+            android:src="@drawable/info" />
+
+        <TextView
+            android:id="@+id/automobileText1"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginEnd="50dp"
+            android:layout_toEndOf="@id/greenImageView"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="bottom"
+            android:text="@string/claim_rewards"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_below="@id/automobileText1"
+            android:layout_marginEnd="50dp"
+            android:layout_toEndOf="@id/greenImageView"
+            android:fontFamily="@font/poppins_medium"
+            android:text="@string/green_shopping"
+            android:textColor="@color/appGreen"
+            android:textSize="14dp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+    <!--
     <ScrollView
         android:layout_below="@+id/topLayout"
         android:layout_width="match_parent"
@@ -127,6 +255,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="15dp"
+                android:visibility="gone"
                 android:background="@drawable/white_box"
                 android:elevation="2dp">
 
@@ -176,6 +305,7 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:visibility="gone"
                 android:id="@+id/centralAcView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
@@ -235,6 +365,7 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:visibility="gone"
                 android:id="@+id/automobileView"
                 android:layout_width="match_parent"
                 android:layout_height="100dp"
@@ -297,7 +428,7 @@
                 android:layout_height="100dp"
                 android:layout_below="@id/automobileView"
                 android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
+                android:layout_marginTop="20dp"
                 android:layout_marginEnd="15dp"
                 android:layout_marginBottom="15dp"
                 android:background="@drawable/white_box"
@@ -311,9 +442,9 @@
                     android:contentDescription="@string/app_name"
                     android:padding="17.5dp"
                     android:rotation="270"
-                    app:tint="#767E7C"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/deals" />
+                    android:src="@drawable/deals"
+                    app:tint="#767E7C" />
 
                 <ImageView
                     android:id="@+id/infoImageView4"
@@ -351,7 +482,7 @@
                     android:textStyle="bold" />
             </RelativeLayout>
         </RelativeLayout>
-    </ScrollView>
+    </ScrollView>-->
 
     <RelativeLayout
         android:id="@+id/bottomLayout"

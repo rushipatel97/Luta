@@ -34,9 +34,9 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
     private NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     private AirConditionAuditModel airConditionAuditModel;
     private AutoMobileAuditModel autoMobileAuditModel;
-    private ImageView infoImageView1;
+    /*private ImageView infoImageView1;
     private ImageView infoImageView2;
-    private ImageView infoImageView3;
+    private ImageView infoImageView3;*/
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -53,9 +53,9 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
     }
 
     private void setIds() {
-        RelativeLayout furnaceView = findViewById(R.id.furnaceView);
+        /*RelativeLayout furnaceView = findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = findViewById(R.id.centralAcView);
-        RelativeLayout automobileView = findViewById(R.id.automobileView);
+        RelativeLayout automobileView = findViewById(R.id.automobileView);*/
         RelativeLayout greenShoppingView = findViewById(R.id.greenShoppingView);
         ImageView backIcon = findViewById(R.id.backIcon);
 
@@ -64,13 +64,13 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         TextView accountActivityButton = findViewById(R.id.accountActivityButton);
         TextView termsAndCondiText = findViewById(R.id.termsAndCondiText);
         rewardsTotalAmount = findViewById(R.id.rewardsTotalAmount);
-        infoImageView1 = findViewById(R.id.infoImageView1);
+        /*infoImageView1 = findViewById(R.id.infoImageView1);
         infoImageView2 = findViewById(R.id.infoImageView2);
-        infoImageView3 = findViewById(R.id.infoImageView3);
+        infoImageView3 = findViewById(R.id.infoImageView3);*/
 
         backIcon.setOnClickListener(view -> finish());
 
-        furnaceView.setOnClickListener(view -> {
+      /*  furnaceView.setOnClickListener(view -> {
             int furanceId = LutaPreferences.getInstance().getPref().getInt(Commons.furanceId, 0);
             if (furanceId != 0 && this.furnaceAuditModel == null) {
                 getFurnaceAudit(this, Commons.furanceGetRewardsApi);
@@ -116,7 +116,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
                 intent.putExtra("isFromRewards", true);
                 startActivity(intent);
             }
-        });
+        });*/
 
         greenShoppingView.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -172,7 +172,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
         this.nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModel;
         this.autoMobileAuditModel = autoMobileAuditModel;
 
-        if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("1")) {
+        /*if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("1")) {
             infoImageView1.setImageTintList(ColorStateList.valueOf(Color.parseColor("#F5A641")));
         } else if (furnaceAuditModel != null && furnaceAuditModel.status.equalsIgnoreCase("2")) {
             infoImageView1.setImageTintList(ColorStateList.valueOf(Color.parseColor("#54D180")));
@@ -230,7 +230,7 @@ public class RewardsScreen extends BaseActivity implements ResponseInterface {
                     showDialogs(3);
                 }
             }
-        });
+        });*/
 
         if (furnaceAuditModel != null) {
             if (furnaceAuditModel.equivalent_trees_planted > 0

@@ -55,11 +55,11 @@ public class Rewards extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_rewards, container, false);
 
-        setIds();
+        //setIds();
         return view;
     }
 
-    private void setIds() {
+    /*private void setIds() {
         RelativeLayout furnaceView = view.findViewById(R.id.furnaceView);
         RelativeLayout centralAcView = view.findViewById(R.id.centralAcView);
         RelativeLayout automobileView = view.findViewById(R.id.automobileView);
@@ -169,7 +169,7 @@ public class Rewards extends Fragment {
             intent.putExtra("webview", 4);
             startActivity(intent);
         });
-    }
+    }*/
 
     public void setView(FurnaceAuditModel furnaceAuditModel, AirConditionAuditModel airConditionAuditModel,
                         NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel,

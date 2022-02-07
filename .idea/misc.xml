@@ -3,16 +3,23 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="app/src/main/res/drawable/selected_button.xml" value="0.20625" />
         <entry key="app/src/main/res/layout/activity_add_car.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_automobile_audit.xml" value="0.22" />
-        <entry key="app/src/main/res/layout/activity_book_test_drive.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_central_ac_audit.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_energy_report.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/activity_login_screen.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_q_a.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_redeem_g_h_g_coins.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_select_your_car.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/activity_splash.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_web_view.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/activity_welcome_screen.xml" value="0.67" />
         <entry key="app/src/main/res/layout/adapter_redeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_resource.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_tree_planted.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.19308943089430894" />
+        <entry key="app/src/main/res/layout/fragment_rewards.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_redeem_plants.xml" value="0.191015625" />
       </map>
     </option>
