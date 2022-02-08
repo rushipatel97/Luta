@@ -77,6 +77,8 @@ dependencies {
     implementation 'com.github.AnyChart:AnyChart-Android:1.1.2'
     implementation 'com.google.firebase:firebase-dynamic-links'
     implementation 'com.facebook.android:facebook-share:5.11.0'
+    implementation 'de.hdodenhof:circleimageview:3.1.0'
+    implementation 'com.github.chahine:pageindicator:0.2.6'
 }
 
 apply plugin: 'com.google.gms.google-services'
