@@ -4,16 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="20dp"
-    android:background="@color/background">
+    android:background="@color/white">
 
-    <LinearLayout
-        android:id="@+id/focusLinearLayout"
-        android:layout_width="0px"
-        android:layout_height="0px"
-        android:clickable="true"
-        android:focusable="true"
-        android:focusableInTouchMode="true"
-        android:orientation="horizontal" />
 
     <de.hdodenhof.circleimageview.CircleImageView
         android:id="@+id/userImageview"
@@ -26,9 +18,9 @@
         app:civ_circle_background_color="@color/grey2" />
 
     <TextView
-        android:id="@+id/titleTextView"
+        android:id="@+id/userNameTextView"
         android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
+        android:layout_height="24dp"
         android:layout_marginStart="5dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="10dp"
@@ -37,174 +29,269 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:minHeight="40dp"
-        android:text="Nihar added a question"
-        android:textColor="@color/black"
-        android:textSize="13dp" />
+        android:text="Nihar Patel"
+        android:textColor="@color/blackShade1"
+        android:textFontWeight="600"
+        android:textSize="16dp" />
+
+    <TextView
+        android:id="@+id/designationTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="18dp"
+        android:layout_below="@+id/userNameTextView"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toStartOf="@+id/timeTextView"
+        android:layout_toEndOf="@id/userImageview"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="start|center"
+        android:minHeight="40dp"
+        android:text="Founder, CEO at Google"
+        android:textColor="#5B5B5B"
+        android:textFontWeight="400"
+        android:textSize="12dp" />
 
     <TextView
         android:id="@+id/timeTextView"
         android:layout_width="wrap_content"
-        android:layout_height="40dp"
+        android:layout_height="18dp"
+        android:layout_below="@+id/userNameTextView"
         android:layout_alignParentEnd="true"
         android:layout_marginStart="5dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="2dp"
         android:layout_marginEnd="10dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:text="2m ago"
-        android:textColor="#AFAFAF"
-        android:textSize="13dp" />
-
-    <RelativeLayout
-        android:id="@+id/topLayout"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/timeTextView">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:id="@+id/frameLayout"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp">
-
-            <FrameLayout
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_marginStart="0dp"
-                android:layout_marginTop="0dp"
-                android:layout_marginEnd="0dp"
-                android:background="@color/grey3"
-                app:layout_constraintDimensionRatio="H,3:2"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent">
-
-                <ImageView
-                    android:id="@+id/viewPager"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:background="@color/background"
-                    android:contentDescription="@string/app_name"
-                    android:overScrollMode="never"
-                    android:src="@drawable/applogofirebase" />
-            </FrameLayout>
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </RelativeLayout>
-
-    <com.chahinem.pageindicator.PageIndicator
-        android:id="@+id/dotsIndicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@+id/topLayout"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="20dp"
-        android:layout_marginBottom="20dp"
-        app:piv_animationType="none"
-        app:piv_dynamicCount="true"
-        app:piv_interactiveAnimation="false"
-        app:piv_padding="8dp"
-        app:piv_radius="3.5dp"
-        app:piv_selectedColor="@color/appGreen"
-        app:piv_strokeWidth="2dp"
-        app:piv_unselectedColor="@color/grey" />
+        android:textColor="#979797"
+        android:textFontWeight="400"
+        android:textSize="12dp" />
 
     <TextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@id/dotsIndicator"
+        android:layout_below="@id/timeTextView"
         android:layout_marginStart="10dp"
-        android:layout_marginTop="-10dp"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="10dp"
         android:ellipsize="end"
-        android:fontFamily="@font/poppins_regular"
+        android:fontFamily="@font/cera_pro_light"
         android:gravity="bottom"
-        android:lineSpacingExtra="-5dp"
-        android:maxLines="2"
-        android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution of letters, as opposed to using 'Content here, content here', making it look like readable English. Many desktop publishing packages and web page editors now use Lorem Ipsum as their default model text, and a search for 'lorem ipsum' will uncover many web sites still in their infancy. Various versions have evolved over the years, sometimes by accident, sometimes on purpose (injected humour and the like)."
-        android:textColor="@color/black"
+        android:lineSpacingExtra="2dp"
+        android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking.It is a long established fact that a reader will be distracted by the readable content of a page when looking.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking."
+        android:textColor="#353635"
+        android:textFontWeight="700"
         android:textSize="14dp" />
 
-
-    <View
-        android:id="@+id/viewLine"
-        android:layout_width="wrap_content"
-        android:layout_height="1dp"
-        android:layout_below="@id/descriptionTextView"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="10dp"
-        android:background="#EFEFEF" />
-
-    <TextView
-        android:id="@+id/likesCountTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/viewLine"
-        android:layout_alignParentStart="true"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
-        android:gravity="start|center"
-        android:text="No Likes"
-        android:textColor="#AFAFAF"
-        android:textSize="13dp" />
-
-    <TextView
-        android:id="@+id/commentsCountTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/viewLine"
-        android:layout_alignParentEnd="true"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="10dp"
-        android:layout_marginEnd="10dp"
-        android:fontFamily="@font/poppins_regular"
-        android:gravity="start|center"
-        android:text="No Comments"
-        android:textColor="#AFAFAF"
-        android:textSize="12.5dp" />
-
     <LinearLayout
-        android:id="@+id/buttonsLayouts"
+        android:id="@+id/imagesLinear"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/commentsCountTextView"
+        android:layout_height="140dp"
+        android:layout_below="@+id/descriptionTextView"
         android:layout_marginStart="10dp"
         android:layout_marginTop="18dp"
         android:layout_marginEnd="10dp"
+        android:orientation="horizontal"
         android:weightSum="2">
+
+        <ImageView
+            android:id="@+id/imageView1"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:background="@color/background"
+            android:contentDescription="@string/app_name"
+            android:overScrollMode="never"
+            android:src="@drawable/applogofirebase" />
 
         <RelativeLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
             android:layout_weight="1">
 
             <ImageView
-                android:id="@+id/likeImageView"
+                android:id="@+id/imageView2"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:layout_gravity="center"
+                android:layout_height="match_parent"
+                android:background="@color/background"
                 android:contentDescription="@string/app_name"
-                android:padding="5dp"
-                android:src="@drawable/like" />
+                android:overScrollMode="never"
+                android:src="@drawable/applogofirebase" />
+
+            <TextView
+                android:id="@+id/imagesCountTextView"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="+2"
+                android:textColor="#80000000"
+                android:textSize="30dp"
+                android:visibility="gone" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:alpha="0.1"
+                android:background="@color/black"
+                android:visibility="gone" />
         </RelativeLayout>
 
-        <ImageView
-            android:id="@+id/commentImageView"
-            android:layout_width="0dp"
-            android:layout_height="50dp"
-            android:layout_gravity="center"
-            android:layout_weight="1"
-            android:contentDescription="@string/app_name"
-            android:padding="5dp"
-            android:src="@drawable/comment" />
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/viewTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/imagesLinear"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="17dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="348 views"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="12dp" />
+
+    <View
+        android:id="@+id/viewLine2"
+        android:layout_width="wrap_content"
+        android:layout_height="1dp"
+        android:layout_below="@id/viewTextView"
+        android:layout_marginTop="15dp"
+        android:layout_marginBottom="8dp"
+        android:background="#EFEFEF"
+        android:visibility="gone" />
+
+    <ImageView
+        android:id="@+id/likeImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_gravity="center"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/like_new" />
+
+    <TextView
+        android:id="@+id/likeCountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/likeImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/dislikeImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_gravity="center"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/likeCountTextView"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/dislike_new" />
+
+    <TextView
+        android:id="@+id/dislikeCountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/dislikeImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+
+    <ImageView
+        android:id="@+id/commentImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_toStartOf="@+id/commentTextView"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/comment_new" />
+
+    <TextView
+        android:id="@+id/commentTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:layout_toStartOf="@+id/shareImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/shareImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/viewLine2"
+        android:layout_alignParentEnd="true"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/share_new" />
 
     <View
         android:id="@+id/viewLine1"
         android:layout_width="wrap_content"
-        android:layout_height="6dp"
-        android:layout_below="@id/buttonsLayouts"
-        android:layout_marginTop="27.5dp"
-        android:background="#E7E8E7" />
+        android:layout_height="5dp"
+        android:layout_below="@id/likeImageView"
+        android:layout_marginTop="20dp"
+        android:background="#EFEFEF" />
+
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/viewLine1"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/connectionsTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Connections you may know"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="18dp" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/connectionsTextView"
+            android:overScrollMode="never" />
+    </RelativeLayout>
+
 </RelativeLayout>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:focusableInTouchMode="true" />
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="170dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:id="@+id/titleText1"
+            android:layout_width="wrap_content"
+            android:layout_height="45dp"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Question &amp; Answer"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/white" />
+
+        <TextView
+            android:id="@+id/titleText2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/titleText1"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="7dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Please Ask\nyour Question"
+            android:textColor="@color/white"
+            android:textSize="26dp" />
+
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/submitButton"
+        android:layout_marginTop="155dp"
+        android:background="@drawable/background"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/topLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/selected_button"
+                android:backgroundTint="#ECFEFA">
+
+                <TextView
+                    android:id="@+id/tipsText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="start|center"
+                    android:text="@string/tips_on_getting_good_responses_quickly"
+                    android:textColor="#00D385"
+                    android:textSize="16dp" />
+
+                <ImageView
+                    android:id="@+id/dotImage"
+                    android:layout_width="5dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/tipsText"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/circle_drawable"
+                    app:tint="@color/black" />
+
+                <TextView
+                    android:id="@+id/keepText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/tipsText"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/dotImage"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="Make sure your question has not been asked already"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
+
+                <ImageView
+                    android:id="@+id/dotImage1"
+                    android:layout_width="5dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/keepText"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/circle_drawable"
+                    app:tint="@color/black" />
+
+                <TextView
+                    android:id="@+id/keepText1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/keepText"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_toEndOf="@id/dotImage1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text=" Keep your question short and to the point"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
+
+                <ImageView
+                    android:id="@+id/dotImage2"
+                    android:layout_width="5dp"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/keepText1"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/circle_drawable"
+                    app:tint="@color/black" />
+
+                <TextView
+                    android:id="@+id/keepText2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:layout_below="@id/keepText1"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginBottom="15dp"
+                    android:layout_toEndOf="@id/dotImage"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="Double check grammer and spelling"
+                    android:textColor="@color/black"
+                    android:textSize="15dp" />
+
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/titleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/topLayout1"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="20dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Title of Question"
+                android:textColor="@color/black"
+                android:textFontWeight="400"
+                android:textSize="14dp" />
+
+            <EditText
+                android:id="@+id/selectTitleEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/titleText"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="9dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/edittext_background_border"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:hint="Start your question with “What”, “How”, “Why”, etc."
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:paddingStart="10dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/hint"
+                android:textSize="13dp" />
+
+            <TextView
+                android:id="@+id/descriptionText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/selectTitleEditText"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="Description"
+                android:textColor="@color/black"
+                android:textFontWeight="400"
+                android:textSize="14dp" />
+
+            <EditText
+                android:id="@+id/descriptionEditText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/descriptionText"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="9dp"
+                android:layout_marginEnd="15dp"
+                android:background="@drawable/edittext_background_border"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start|top"
+                android:hint="Enter Description"
+                android:inputType="textCapSentences|textMultiLine"
+                android:minHeight="130dp"
+                android:padding="10dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/hint"
+                android:textSize="13dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mediaRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/descriptionEditText" />
+        </RelativeLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/submitButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="30dp"
+        android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/add"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+
+</RelativeLayout>

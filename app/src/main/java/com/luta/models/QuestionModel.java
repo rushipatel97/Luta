@@ -23,6 +23,7 @@ public class QuestionModel implements Parcelable {
     public int isQuestionMuteByYou;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
+    public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
 
     public QuestionModel() {
 
@@ -63,6 +64,13 @@ public class QuestionModel implements Parcelable {
         isQuestionMuteByYou = Commons.getJsonInt(jsonObject, "isQuestionMuteByYou");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
+        MediaPostInfo = new ArrayList<>();
+
+        JsonArray MediaPostInfoJs = Commons.getJsonArray(jsonObject, "MediaPostInfo");
+        if (MediaPostInfoJs != null) {
+            MediaPostInfo = MediaPostModel.getMediaPosts(MediaPostInfoJs);
+        }
+
         JsonObject user = Commons.getJsonObject(jsonObject, "user");
         userModel = new UserModel();
         if (user != null) {
@@ -102,6 +110,22 @@ public class QuestionModel implements Parcelable {
         dest.writeInt(this.isQuestionMuteByYou);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
+        dest.writeTypedList(this.MediaPostInfo);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.id = source.readInt();
+        this.fkUserId = source.readInt();
+        this.title = source.readString();
+        this.description = source.readString();
+        this.category = source.readString();
+        this.likeCount = source.readInt();
+        this.replyCount = source.readInt();
+        this.isLikeByYou = source.readInt();
+        this.isQuestionMuteByYou = source.readInt();
+        this.createdtimestamp = source.readLong();
+        this.userModel = source.readParcelable(UserModel.class.getClassLoader());
+        this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
     }
 
     protected QuestionModel(Parcel in) {
@@ -116,6 +140,7 @@ public class QuestionModel implements Parcelable {
         this.isQuestionMuteByYou = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
+        this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);
     }
 
     public static final Creator<QuestionModel> CREATOR = new Creator<QuestionModel>() {

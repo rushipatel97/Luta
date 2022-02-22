@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="40.7dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/appGreen">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/furnace_type"
+            android:textColor="@color/white"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/white" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/queTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:layout_alignParentStart="true"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center|start"
+        android:text="@string/please_select_the_image_which_represents_your_current_furnace"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp" />
+
+    <TextView
+        android:id="@+id/selectOneText"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:layout_below="@id/queTextView"
+        android:layout_alignParentStart="true"
+        android:layout_marginStart="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:text="@string/please_select_one"
+        android:textColor="@color/grey"
+        android:textSize="12dp" />
+
+    <ScrollView
+        android:id="@+id/scroolView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/getReportButton"
+        android:layout_below="@id/selectOneText"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:id="@+id/relativeLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content">
+
+            <RelativeLayout
+                android:id="@+id/standardEffeciencyView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/unselected_button">
+
+                <ImageView
+                    android:id="@+id/highEfficiencyImageView"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/standard_efficiency" />
+
+                <ImageView
+                    android:id="@+id/furnaceInfoIconStandard"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:padding="12dp"
+                    android:src="@drawable/info"
+                    app:tint="@color/appGreen" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="50dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_toEndOf="@id/highEfficiencyImageView"
+                    android:text="@string/standard_efficiency_furnace"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/midEfficiencyView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/standardEffeciencyView"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/grey_box">
+
+                <ImageView
+                    android:id="@+id/midEfficiencyImageView"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/mid_efficiency" />
+
+                <ImageView
+                    android:id="@+id/furnaceInfoIconMid"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:padding="12dp"
+                    android:src="@drawable/info"
+                    app:tint="@color/appGreen" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="50dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_toEndOf="@id/midEfficiencyImageView"
+                    android:text="@string/mid_efficiency_gas_furnce"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/hignEfficiencyView"
+                android:layout_width="match_parent"
+                android:layout_height="100dp"
+                android:layout_below="@id/midEfficiencyView"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/grey_box">
+
+                <ImageView
+                    android:id="@+id/standardEfficiencyImageView"
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/high_efficiency" />
+
+                <ImageView
+                    android:id="@+id/furnaceInfoIconHigh"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_alignParentEnd="true"
+                    android:padding="12dp"
+                    android:src="@drawable/info"
+                    app:tint="@color/appGreen" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="50dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:layout_toEndOf="@id/standardEfficiencyImageView"
+                    android:text="@string/high_efficiency_condensing_furnace"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+
+            </RelativeLayout>
+
+
+
+        </RelativeLayout>
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/getReportButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="15dp"
+        android:background="@drawable/selected_button"
+        android:text="@string/get_your_report"
+        android:gravity="center"
+        android:fontFamily="@font/poppins_medium"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+
+
+</RelativeLayout>

@@ -9,6 +9,7 @@
     <color name="edittext_background">#F7F9FB</color>
     <color name="hint">#A0AFA8</color>
     <color name="black">#000000</color>
+    <color name="blackShade1">#2F3130</color>
     <color name="forgotPassword">#000100</color>
     <color name="grey">#7A7B7B</color>
     <color name="transperent">#00000000</color>

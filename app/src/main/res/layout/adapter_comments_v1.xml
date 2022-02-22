@@ -1,0 +1,172 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:background="@color/white">
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/userImageview"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:src="@drawable/default_profile"
+        app:civ_border_width="0dp"
+        app:civ_circle_background_color="@color/grey2" />
+
+    <TextView
+        android:id="@+id/userNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toStartOf="@+id/moreImageView"
+        android:layout_toEndOf="@id/userImageview"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="start|center"
+        android:minHeight="40dp"
+        android:text="Nihar Patel"
+        android:textColor="@color/blackShade1"
+        android:textFontWeight="600"
+        android:textSize="16dp" />
+
+    <TextView
+        android:id="@+id/designationTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="18dp"
+        android:layout_below="@+id/userNameTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@id/userImageview"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="start|center"
+        android:minHeight="40dp"
+        android:text="1d"
+        android:textColor="#979797"
+        android:textFontWeight="400"
+        android:textSize="12dp" />
+
+    <ImageView
+        android:id="@+id/moreImageView"
+        android:layout_width="18dp"
+        android:layout_height="18dp"
+        android:layout_below="@+id/userNameTextView"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="10dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/more" />
+
+    <TextView
+        android:id="@+id/descriptionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/designationTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="5dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:ellipsize="end"
+        android:fontFamily="@font/cera_pro_light"
+        android:gravity="bottom"
+        android:lineSpacingExtra="2dp"
+        android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking.It is a long established fact."
+        android:textColor="#353635"
+        android:textFontWeight="700"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/likeImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_gravity="center"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/like_new" />
+
+    <TextView
+        android:id="@+id/likeCountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/likeImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/dislikeImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_gravity="center"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/likeCountTextView"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/dislike_new" />
+
+    <TextView
+        android:id="@+id/dislikeCountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/dislikeImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+
+    <ImageView
+        android:id="@+id/commentImageView"
+        android:layout_width="22.8dp"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_gravity="center"
+        android:layout_marginTop="8dp"
+        android:layout_toStartOf="@+id/commentTextView"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/comment_new" />
+
+    <TextView
+        android:id="@+id/commentTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="24dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_alignParentEnd="true"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="bottom"
+        android:text="2"
+        android:textColor="#353635"
+        android:textFontWeight="400"
+        android:textSize="14dp" />
+
+    <View
+        android:id="@+id/viewLine1"
+        android:layout_width="wrap_content"
+        android:layout_height="5dp"
+        android:layout_below="@id/likeImageView"
+        android:layout_marginTop="20dp"
+        android:background="#EFEFEF" />
+
+</RelativeLayout>

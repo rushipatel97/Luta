@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="20dp"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/userImageview"
+        android:layout_width="203dp"
+        android:layout_height="180dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:background="@drawable/nobottom_background_border"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/default_user" />
+
+    <RelativeLayout
+        android:layout_width="203dp"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/userImageview"
+        android:layout_marginStart="10dp"
+        android:background="@drawable/notop_background_border"
+        android:paddingTop="16dp">
+
+        <TextView
+            android:id="@+id/userNameTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/poppins_medium"
+            android:text="Paul Woods"
+            android:textColor="#353635"
+            android:textFontWeight="600"
+            android:textSize="18dp" />
+
+        <TextView
+            android:layout_width="130dp"
+            android:layout_height="34dp"
+            android:layout_below="@+id/userNameTextView"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="16dp"
+            android:background="@drawable/edittext_background"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Follow"
+            android:textColor="#00D385"
+            android:textSize="16dp" />
+    </RelativeLayout>
+</RelativeLayout>

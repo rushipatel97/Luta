@@ -1,5 +1,18 @@
 package com.luta.baseclass;
 
+import static com.luta.utils.Commons.Get7DaysChallenge;
+import static com.luta.utils.Commons.GetDailyChallenge;
+import static com.luta.utils.Commons.NoInternetConnection;
+import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.airGetApi;
+import static com.luta.utils.Commons.automobileGetApi;
+import static com.luta.utils.Commons.furanceGetApi;
+import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.getQuestionsApi;
+import static com.luta.utils.Commons.listAlerts;
+import static com.luta.utils.Commons.newsLetterApi;
+import static com.luta.utils.Commons.showSnackbar;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -58,19 +71,6 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
-import static com.luta.utils.Commons.Get7DaysChallenge;
-import static com.luta.utils.Commons.GetDailyChallenge;
-import static com.luta.utils.Commons.NoInternetConnection;
-import static com.luta.utils.Commons.UsergetApi;
-import static com.luta.utils.Commons.airGetApi;
-import static com.luta.utils.Commons.automobileGetApi;
-import static com.luta.utils.Commons.furanceGetApi;
-import static com.luta.utils.Commons.getNrCanAutomobileAPi;
-import static com.luta.utils.Commons.getQuestionsApi;
-import static com.luta.utils.Commons.listAlerts;
-import static com.luta.utils.Commons.newsLetterApi;
-import static com.luta.utils.Commons.showSnackbar;
 
 public class BaseActivity extends AppCompatActivity {
 
@@ -717,6 +717,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getAnswerV1(Context context, int questionid, int answerid, int filter, String tag) {
+        if (context != null && !isDestroyed()) {
+            //0 to 3 (0 for most latest,1 for more like,2 for most discussed
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("v1/answer?questionid=" + questionid + "&answerid=" + answerid + "&filter=" + filter, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void followUser(Context context, int followUserId, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -740,6 +750,15 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.postAnswer("answer", answerModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void postAnswerV1(Context context, AnswerModel answerModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postAnswer("v1/answer", answerModel, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -793,6 +812,21 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getQuestionV1(Context context, int page, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call;
+            if (authToken == null || authToken.equalsIgnoreCase("")) {
+                call = apiService.getStatesServiceCall("questionv1?filter=" + filter+"&page=" + page);
+            } else {
+                call = apiService.getserviceCall("questionv1?filter=" + filter +"&page=" + page, authToken);
+            }
+
+            servicecall(context, call, tag);
+        }
+    }
+
     public void getQuestionById(Context context, int questionid, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -811,11 +845,29 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void addQuestionV1(Context context, QuestionModel questionModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("v1/question", authToken, questionModel);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void searchQuestion(Context context, String searchterm, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("question/searchquestion?searchterm=" + searchterm, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void searchQuestionV1(Context context, String searchterm, int page, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("question/searchquestionv1?searchterm=" + searchterm + "&page=" + page, authToken);
             servicecall(context, call, tag);
         }
     }

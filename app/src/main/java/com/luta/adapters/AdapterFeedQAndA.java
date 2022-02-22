@@ -39,8 +39,6 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             titleTextView = view.findViewById(R.id.titleTextView);
             timeTextView = view.findViewById(R.id.timeTextView);
             descriptionTextView = view.findViewById(R.id.descriptionTextView);
-            likesCountTextView = view.findViewById(R.id.likesCountTextView);
-            commentsCountTextView = view.findViewById(R.id.commentsCountTextView);
             likeImageView = view.findViewById(R.id.likeImageView);
             commentImageView = view.findViewById(R.id.commentImageView);
         }

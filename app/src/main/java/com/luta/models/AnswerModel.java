@@ -22,6 +22,7 @@ public class AnswerModel implements Parcelable {
     public int isLikeByYou;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
+    public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
 
     public AnswerModel(int id, int fkUserId, String answer, int fkParentAnswerId, int likeCount, int replyCount, int fkQuestionId, int isLikeByYou, int createdtimestamp) {
         this.id = id;
@@ -95,6 +96,21 @@ public class AnswerModel implements Parcelable {
         dest.writeInt(this.isLikeByYou);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
+        dest.writeTypedList(this.MediaPostInfo);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.id = source.readInt();
+        this.fkUserId = source.readInt();
+        this.answer = source.readString();
+        this.fkParentAnswerId = source.readInt();
+        this.likeCount = source.readInt();
+        this.replyCount = source.readInt();
+        this.fkQuestionId = source.readInt();
+        this.isLikeByYou = source.readInt();
+        this.createdtimestamp = source.readLong();
+        this.userModel = source.readParcelable(UserModel.class.getClassLoader());
+        this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
     }
 
     protected AnswerModel(Parcel in) {
@@ -108,6 +124,7 @@ public class AnswerModel implements Parcelable {
         this.isLikeByYou = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
+        this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);
     }
 
     public static final Creator<AnswerModel> CREATOR = new Creator<AnswerModel>() {
