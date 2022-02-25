@@ -234,7 +234,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         } else {
             likeBool = 1;
         }
-        LikeModel likeModel = new LikeModel(0, userId, like_type, postId, likeBool);
+        LikeModel likeModel = new LikeModel(0, userId, like_type, postId, String.valueOf(likeBool));
         likeQuestionAnswer(this, likeModel, Commons.likeQuestionAnswers);
     }
 

@@ -793,6 +793,7 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.putserviceCall("like", authToken, likeModel);
+            tag = "likeunlike";
             servicecall(context, call, tag);
         }
     }
@@ -812,15 +813,62 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getQuestionByUser(Context context, int userId, int filter, int page, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("v1/questionsbyuser?userid=" + userId + "&filter=" + filter + "&page=" + page +
+                    "&recordsperpage=" + Commons.pageRecordSize, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getOtherUser(Context context, int userId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/profile/" + userId, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getpostsbyhashtag(Context context, String hashtag, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/getpostsbyhashtag?hashtag=" + hashtag);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void gettrendinghashtag(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/trendinghashtag");
+            servicecall(context, call, tag);
+        }
+    }
+
+
+    public void usersuggestion(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/usersuggestion", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void getQuestionV1(Context context, int page, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call;
             if (authToken == null || authToken.equalsIgnoreCase("")) {
-                call = apiService.getStatesServiceCall("questionv1?filter=" + filter+"&page=" + page);
+                call = apiService.getStatesServiceCall("v1/questions?filter=" + filter + "&page=" + page);
             } else {
-                call = apiService.getserviceCall("questionv1?filter=" + filter +"&page=" + page, authToken);
+                call = apiService.getserviceCall("v1/questions?filter=" + filter + "&page=" + page, authToken);
             }
 
             servicecall(context, call, tag);
@@ -867,7 +915,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("question/searchquestionv1?searchterm=" + searchterm + "&page=" + page, authToken);
+            Call<JsonElement> call = apiService.getserviceCall("v1/questions/searchquestion?searchterm=" + searchterm + "&page=" + page, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -911,6 +959,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(Get7DaysChallenge) &&
                 !tag.equalsIgnoreCase(getNrCanAutomobileAPi) &&
                 !tag.equalsIgnoreCase(getQuestionsApi) &&
+                !tag.equalsIgnoreCase("likeunlike") &&
+                !tag.equalsIgnoreCase("imageuploadNew") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -928,6 +978,8 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(GetDailyChallenge) &&
                             !tag.equalsIgnoreCase(Get7DaysChallenge) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
+                            !tag.equalsIgnoreCase("likeunlike") &&
+                            !tag.equalsIgnoreCase("imageuploadNew") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);

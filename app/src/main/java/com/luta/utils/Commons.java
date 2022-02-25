@@ -23,7 +23,9 @@ import com.google.gson.JsonObject;
 import com.luta.R;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class Commons {
 
@@ -113,6 +115,10 @@ public class Commons {
     public static final String likeQuestionAnswers = "likeQuestionAnswers";
     public static final String deleteQuestions = "deleteQuestions";
     public static final String deleteAnswers = "deleteAnswers";
+    public static final String getQuestionsByUser = "getQuestionsByUser";
+    public static final String getOtherUser = "getOtherUser";
+
+    public static final int pageRecordSize = 50;
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -452,5 +458,80 @@ public class Commons {
         }
 
         return state;
+    }
+
+    public static String getLevel(int score) {
+        if (score < 100) {
+            return "Engager";
+        } else if (score < 250) {
+            return "Influencer";
+        } else {
+            return "Super influencer";
+        }
+    }
+
+    public static List<String> getMultipleUsername(String text) {
+
+        List<String> strings = new ArrayList<>();
+        String findStr = "<u username=";
+        int lastIndex = 0;
+
+        while (lastIndex != -1) {
+
+            lastIndex = text.indexOf(findStr, lastIndex);
+
+            if (lastIndex != -1) {
+                String formatText = text.substring(lastIndex);
+                formatText = formatText.replace("<u username=\"", "");
+                String[] arr = formatText.split("\">", 2);
+                formatText = arr[0];
+                strings.add(formatText);
+                lastIndex += findStr.length();
+            }
+        }
+
+        return strings;
+    }
+
+    public static String getMultipleTags(String text, String mainText) {
+
+        String findStr = "<u username=\"" + text + "\">";
+        String[] first = mainText.split(findStr, 2);
+        String[] arr = first[1].split("</u>", 2);
+
+        return arr[0];
+    }
+
+    public static String getUsername(String text) {
+
+        if (text.contains("<u username=")) {
+            String formatText = text;
+            formatText = formatText.replace("<u username=", "");
+            String[] arr = formatText.split(">", 2);
+            formatText = arr[0];
+            return formatText;
+        } else {
+            return "";
+        }
+    }
+
+    public static List<Integer> filter(String category, List<String> tags) {
+        ArrayList<Integer> indexes = new ArrayList<>();
+
+        for (int i = 0; i < tags.size(); i++) {
+            //Log.v("filter", filterTerm);
+            if (tags.get(i).equalsIgnoreCase(category)) {
+                indexes.add(i);
+            }// end of if
+        }// end of for
+
+        return indexes;
+    }
+
+    public static void showKeyboard(Activity activity) {
+        View view = activity.getCurrentFocus();
+        InputMethodManager methodManager = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
+        assert methodManager != null && view != null;
+        methodManager.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
     }
 }

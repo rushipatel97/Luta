@@ -14,6 +14,7 @@ import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.luta.R;
 import com.luta.models.MediaPostModel;
+import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
 
@@ -24,7 +25,7 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
-        private ImageView imageView;
+        private RoundedImageView imageView;
         private RelativeLayout relativeLayout;
 
         MyViewHolder(View view) {

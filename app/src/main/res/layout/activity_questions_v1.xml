@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
-    <RelativeLayout
+    <!--<RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
         android:layout_height="40.4dp"
@@ -37,12 +37,13 @@
             android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
             android:background="@color/grey" />
-    </RelativeLayout>
+    </RelativeLayout>-->
 
     <ScrollView
+        android:layout_alignParentTop="true"
+        android:layout_above="@+id/askButton"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/topLayout">
+        android:layout_height="wrap_content">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -66,11 +67,11 @@
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/trendingTextView"
                 android:layout_marginStart="10dp"
-                android:layout_marginTop="3dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginEnd="10dp"
                 app:chipSpacing="10dp">
 
-                <TextView
+                <!--<TextView
                     android:layout_width="wrap_content"
                     android:layout_height="32dp"
                     android:layout_marginTop="10dp"
@@ -81,25 +82,40 @@
                     android:paddingEnd="10dp"
                     android:text="#flyingsoon"
                     android:textColor="#00D385"
-                    android:textSize="14dp" />
+                    android:textSize="14dp" />-->
             </com.google.android.material.chip.ChipGroup>
 
             <View
                 android:id="@+id/viewLine"
-                android:background="#EFEFEF"
-                android:layout_marginTop="15dp"
-                android:layout_below="@+id/chipGroup"
                 android:layout_width="match_parent"
-                android:layout_height="5dp"/>
+                android:layout_height="5dp"
+                android:layout_below="@+id/chipGroup"
+                android:layout_marginTop="15dp"
+                android:background="#EFEFEF" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/viewLine" />
-
+                android:layout_below="@+id/viewLine"
+                android:nestedScrollingEnabled="false" />
         </RelativeLayout>
     </ScrollView>
 
-
+    <TextView
+        android:id="@+id/askButton"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="50dp"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/post_question_thought"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
 </RelativeLayout>

@@ -1,15 +1,16 @@
 package com.luta.models;
 
+import static com.luta.models.UserCategoryInfoModel.userCategoryInfoModels;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.utils.Commons;
 
 import java.util.ArrayList;
-
-import static com.luta.models.UserCategoryInfoModel.userCategoryInfoModels;
 
 public class UserModel implements Parcelable {
 
@@ -31,6 +32,10 @@ public class UserModel implements Parcelable {
     public int refer_user_id;
     public int isUserMuteByYou;
     public int isFollowingByYou;
+    public int UserFollowersInfo;
+    public int UserFollowingsInfo;
+    public int emulative_score;
+    public int TreePlantedInfo;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
 
@@ -66,6 +71,18 @@ public class UserModel implements Parcelable {
         return null;
     }
 
+    public static ArrayList<UserModel> getUserModelList(JsonElement jsonElement) {
+        ArrayList<UserModel> userModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            for (int i = 0; i < jsonElement.getAsJsonArray().size(); i++) {
+                UserModel userModel = new UserModel();
+                userModel.decodeJson(jsonElement.getAsJsonArray().get(i).getAsJsonObject());
+                userModels.add(userModel);
+            }
+        }
+        return userModels;
+    }
+
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         full_name = Commons.getJsonString(jsonObject, "full_name");
@@ -85,10 +102,14 @@ public class UserModel implements Parcelable {
         refer_user_id = Commons.getJsonInt(jsonObject, "refer_user_id");
         isUserMuteByYou = Commons.getJsonInt(jsonObject, "isUserMuteByYou");
         isFollowingByYou = Commons.getJsonInt(jsonObject, "isFollowingByYou");
+        UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
+        UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
+        emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
 
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
-        if (carInfo != null){
+        if (carInfo != null) {
             carModel = UserCarModel.userCarModel(carInfo);
         }
 
@@ -121,8 +142,39 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.refer_user_id);
         dest.writeInt(this.isUserMuteByYou);
         dest.writeInt(this.isFollowingByYou);
+        dest.writeInt(this.UserFollowersInfo);
+        dest.writeInt(this.UserFollowingsInfo);
+        dest.writeInt(this.emulative_score);
+        dest.writeInt(this.TreePlantedInfo);
         dest.writeParcelable(this.carModel, flags);
         dest.writeTypedList(this.userCategoryInfo);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.id = source.readInt();
+        this.full_name = source.readString();
+        this.username = source.readString();
+        this.email_address = source.readString();
+        this.password = source.readString();
+        this.profile_image = source.readString();
+        this.city = source.readString();
+        this.province = source.readString();
+        this.postalcode = source.readString();
+        this.rewards_points = source.readInt();
+        this.air_mile_collector_number = source.readString();
+        this.daily_avarage_ghg = source.readInt();
+        this.number_of_engagement_count = source.readInt();
+        this.avg_ghg_emission_per_kilometer = source.readInt();
+        this.total_kilometers = source.readInt();
+        this.refer_user_id = source.readInt();
+        this.isUserMuteByYou = source.readInt();
+        this.isFollowingByYou = source.readInt();
+        this.UserFollowersInfo = source.readInt();
+        this.UserFollowingsInfo = source.readInt();
+        this.emulative_score = source.readInt();
+        this.TreePlantedInfo = source.readInt();
+        this.carModel = source.readParcelable(UserCarModel.class.getClassLoader());
+        this.userCategoryInfo = source.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }
 
     protected UserModel(Parcel in) {
@@ -144,6 +196,10 @@ public class UserModel implements Parcelable {
         this.refer_user_id = in.readInt();
         this.isUserMuteByYou = in.readInt();
         this.isFollowingByYou = in.readInt();
+        this.UserFollowersInfo = in.readInt();
+        this.UserFollowingsInfo = in.readInt();
+        this.emulative_score = in.readInt();
+        this.TreePlantedInfo = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }

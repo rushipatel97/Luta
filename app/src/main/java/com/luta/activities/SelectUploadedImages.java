@@ -89,7 +89,6 @@ public class SelectUploadedImages extends BaseActivity implements ResponseInterf
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == ImagePicker.REQUEST_CODE && resultCode == RESULT_OK) {
-
             if (data != null) {
                 Uri fileUri = data.getData();
                 uris.add(fileUri);

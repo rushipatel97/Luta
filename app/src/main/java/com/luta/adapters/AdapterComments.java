@@ -1,0 +1,250 @@
+package com.luta.adapters;
+
+import static com.luta.utils.Commons.filter;
+import static com.luta.utils.Commons.getMultipleTags;
+import static com.luta.utils.Commons.getMultipleUsername;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.text.SpannableString;
+import android.text.Spanned;
+import android.text.TextPaint;
+import android.text.format.DateUtils;
+import android.text.method.LinkMovementMethod;
+import android.text.style.ClickableSpan;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.luta.R;
+import com.luta.activities.OtherUserProfileScreen;
+import com.luta.models.AnswerModel;
+import com.luta.models.UserModel;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.List;
+
+import de.hdodenhof.circleimageview.CircleImageView;
+
+public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyViewHolder> {
+
+    private final Context context;
+    private final ArrayList<AnswerModel> models;
+
+    static class MyViewHolder extends RecyclerView.ViewHolder {
+
+        private final TextView userNameTextView;
+        private final TextView designationTextView;
+        private final TextView descriptionTextView;
+        private final TextView likeCountTextView;
+        private final TextView dislikeCountTextView;
+        private final TextView commentTextView;
+        private final CircleImageView userImageview;
+        private final ImageView dislikeImageView;
+        private final ImageView likeImageView;
+        private final ImageView commentImageView;
+
+        MyViewHolder(View view) {
+            super(view);
+            userNameTextView = view.findViewById(R.id.userNameTextView);
+            userImageview = view.findViewById(R.id.userImageview);
+            designationTextView = view.findViewById(R.id.designationTextView);
+            descriptionTextView = view.findViewById(R.id.descriptionTextView);
+            likeCountTextView = view.findViewById(R.id.likeCountTextView);
+            dislikeCountTextView = view.findViewById(R.id.dislikeCountTextView);
+            commentTextView = view.findViewById(R.id.commentTextView);
+            dislikeImageView = view.findViewById(R.id.dislikeImageView);
+            likeImageView = view.findViewById(R.id.likeImageView);
+            commentImageView = view.findViewById(R.id.commentImageView);
+        }
+    }
+
+    public AdapterComments(Context context, ArrayList<AnswerModel> models) {
+        this.context = context;
+        this.models = models;
+    }
+
+    @NonNull
+    @Override
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View itemView = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.adapter_comments_v1, parent, false);
+        return new MyViewHolder(itemView);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+        AnswerModel model = models.get(position);
+
+        Glide.with(context).load(model.userModel.profile_image).into(holder.userImageview);
+        holder.userNameTextView.setText(model.userModel.full_name);
+
+        CharSequence dateStr = DateUtils.getRelativeTimeSpanString(model.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+        holder.designationTextView.setText(dateStr);
+
+
+
+        if (model.answer.contains("@")) {
+
+            List<String> ss = getMultipleUsername(model.answer);
+            List<String> ss1 = new ArrayList<>();
+            for (int i = 0; i < ss.size(); i++) {
+                ss1.add(getMultipleTags(ss.get(i), model.answer));
+            }
+
+            String comment = model.answer;
+
+            for (int i = 0; i < ss1.size(); i++) {
+                comment = comment.replace("<u username=\"" + ss.get(i) + "\">" + ss1.get(i) + "</u>", ss1.get(i));
+            }
+            setTextView(holder.descriptionTextView, comment, ss1, ss);
+        } else {
+            holder.descriptionTextView.setText(model.answer);
+        }
+
+        holder.likeCountTextView.setText(model.likeCount + "");
+        holder.dislikeCountTextView.setText(model.dislikeCount + "");
+        holder.commentTextView.setText(model.replyCount + "");
+
+        if (model.isLikeByYou == 1) {
+            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+        } else {
+            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+        }
+
+        if (model.isDisLikeByYou == 1) {
+            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+        }else{
+            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+        }
+
+        holder.likeImageView.setOnClickListener(view -> {
+
+            int status = 0;
+            if (model.isLikeByYou == 1) {
+                status = 1;
+                models.get(position).isLikeByYou = 0;
+                models.get(position).likeCount = models.get(position).likeCount - 1;
+            }else{
+                models.get(position).isLikeByYou = 1;
+                models.get(position).likeCount = models.get(position).likeCount + 1;
+            }
+
+            if (model.isDisLikeByYou == 1) {
+                models.get(position).dislikeCount = models.get(position).dislikeCount - 1;
+                models.get(position).isDisLikeByYou = 0;
+            }
+
+            LikeApiAnswer likeApi = (LikeApiAnswer) context;
+            likeApi.likeApi(status, model.id, 1);
+
+            notifyDataSetChanged();
+        });
+
+        holder.dislikeImageView.setOnClickListener(view -> {
+
+            int status = 2;
+            if (model.isDisLikeByYou == 1) {
+                status = 1;
+                models.get(position).isDisLikeByYou = 0;
+                models.get(position).dislikeCount = models.get(position).dislikeCount - 1;
+            }else{
+                models.get(position).isDisLikeByYou = 1;
+                models.get(position).dislikeCount = models.get(position).dislikeCount + 1;
+            }
+
+            if (model.isLikeByYou == 1) {
+                models.get(position).likeCount = models.get(position).likeCount - 1;
+                models.get(position).isLikeByYou = 0;
+            }
+
+            LikeApiAnswer likeApi = (LikeApiAnswer) context;
+            likeApi.likeApi(status, model.id, 1);
+
+            notifyDataSetChanged();
+        });
+
+        holder.commentImageView.setOnClickListener(view -> {
+            ReplyComment replyComment = (ReplyComment) context;
+            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView);
+        });
+
+        holder.commentTextView.setOnClickListener(view -> {
+            ReplyComment replyComment = (ReplyComment) context;
+            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView);
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return models.size();
+    }
+
+    public interface LikeApiAnswer {
+        void likeApi(int status, int post_id, int likeType);
+    }
+
+    public interface ReplyComment {
+        void commentReply(int id, String username, int position, UserModel user, TextView textView);
+    }
+
+    private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {
+        SpannableString ss = new SpannableString(s);
+        for (int j = 0; j < tag.size(); j++) {
+            final int finalJ = j;
+            ClickableSpan clickableSpan = new ClickableSpan() {
+                @Override
+                public void onClick(@NonNull View textView) {
+                    /*Intent newintent = new Intent(context, OtherUserProfileScreen.class);
+                    newintent.putExtra("userId", username.get(finalJ));
+                    context.startActivity(newintent);*/
+                }
+
+                @Override
+                public void updateDrawState(@NonNull TextPaint ds) {
+                    super.updateDrawState(ds);
+                    ds.setUnderlineText(false);
+                }
+            };
+
+            if (j != 0) {
+                int counter2 = 0;
+                for (int idx = 0; (idx = s.indexOf(tag.get(j), idx)) >= 0; idx++) {
+                    counter2++;
+                }
+                List<Integer> integers = filter(tag.get(j), tag);
+                if (counter2 > 1 && integers.size() > 1 && integers.get(0) != j) {
+                    int start = s.indexOf(tag.get(j), s.lastIndexOf(tag.get(j)));
+                    int end = start + tag.get(j).length();
+
+                    if (end > start) {
+                        ss.setSpan(clickableSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    }
+                } else {
+                    int start = s.indexOf(tag.get(j));
+                    int end = start + tag.get(j).length();
+                    if (end > start) {
+                        ss.setSpan(clickableSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                    }
+                }
+            } else {
+                int start = s.indexOf(tag.get(j));
+                int end = start + tag.get(j).length();
+                if (end > start) {
+                    ss.setSpan(clickableSpan, start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                }
+            }
+        }
+        textView.setText(ss);
+        textView.setMovementMethod(LinkMovementMethod.getInstance());
+        textView.setHighlightColor(context.getResources().getColor(R.color.appGreen));
+    }
+}

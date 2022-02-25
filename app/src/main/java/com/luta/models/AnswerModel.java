@@ -15,11 +15,14 @@ public class AnswerModel implements Parcelable {
     public int id;
     public int fkUserId;
     public String answer;
+    public String listuserid;
     public int fkParentAnswerId;
     public int likeCount;
+    public int dislikeCount;
     public int replyCount;
     public int fkQuestionId;
     public int isLikeByYou;
+    public int isDisLikeByYou;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
     public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
@@ -69,9 +72,11 @@ public class AnswerModel implements Parcelable {
         answer = Commons.getJsonString(jsonObject, "answer");
         fkParentAnswerId = Commons.getJsonInt(jsonObject, "fkParentAnswerId");
         likeCount = Commons.getJsonInt(jsonObject, "likeCount");
+        dislikeCount = Commons.getJsonInt(jsonObject, "dislikeCount");
         replyCount = Commons.getJsonInt(jsonObject, "replyCount");
         fkQuestionId = Commons.getJsonInt(jsonObject, "fkQuestionId");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
+        isDisLikeByYou = Commons.getJsonInt(jsonObject, "isDisLikeByYou");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
         if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
@@ -89,11 +94,14 @@ public class AnswerModel implements Parcelable {
         dest.writeInt(this.id);
         dest.writeInt(this.fkUserId);
         dest.writeString(this.answer);
+        dest.writeString(this.listuserid);
         dest.writeInt(this.fkParentAnswerId);
         dest.writeInt(this.likeCount);
+        dest.writeInt(this.dislikeCount);
         dest.writeInt(this.replyCount);
         dest.writeInt(this.fkQuestionId);
         dest.writeInt(this.isLikeByYou);
+        dest.writeInt(this.isDisLikeByYou);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
         dest.writeTypedList(this.MediaPostInfo);
@@ -103,11 +111,14 @@ public class AnswerModel implements Parcelable {
         this.id = source.readInt();
         this.fkUserId = source.readInt();
         this.answer = source.readString();
+        this.listuserid = source.readString();
         this.fkParentAnswerId = source.readInt();
         this.likeCount = source.readInt();
+        this.dislikeCount = source.readInt();
         this.replyCount = source.readInt();
         this.fkQuestionId = source.readInt();
         this.isLikeByYou = source.readInt();
+        this.isDisLikeByYou = source.readInt();
         this.createdtimestamp = source.readLong();
         this.userModel = source.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
@@ -117,11 +128,14 @@ public class AnswerModel implements Parcelable {
         this.id = in.readInt();
         this.fkUserId = in.readInt();
         this.answer = in.readString();
+        this.listuserid = in.readString();
         this.fkParentAnswerId = in.readInt();
         this.likeCount = in.readInt();
+        this.dislikeCount = in.readInt();
         this.replyCount = in.readInt();
         this.fkQuestionId = in.readInt();
         this.isLikeByYou = in.readInt();
+        this.isDisLikeByYou = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);

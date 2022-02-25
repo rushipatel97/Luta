@@ -6,13 +6,11 @@ import static com.luta.utils.Commons.updateQuestions;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -26,8 +24,11 @@ import com.luta.models.MediaPostModel;
 import com.luta.models.QuestionModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.ProgressDialog;
 
 import java.util.ArrayList;
+
+import okhttp3.MultipartBody;
 
 public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterface, AdapterMedia.StartImagePicker {
 
@@ -38,6 +39,10 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
     private ArrayList<Uri> uris = new ArrayList<>();
     private ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
     private AdapterMedia adapterMedia;
+    private int apiCounter = 0;
+    private int total = 0;
+    private ArrayList<String> urls = new ArrayList<>();
+    private ProgressDialog progressDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,27 +59,12 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
         TextView submitButton = findViewById(R.id.submitButton);
         EditText selectTitleEditText = findViewById(R.id.selectTitleEditText);
         EditText descriptionEditText = findViewById(R.id.descriptionEditText);
-        TextView keepText2 = findViewById(R.id.keepText2);
-        ImageView deleteIcon = findViewById(R.id.deleteIcon);
         RecyclerView mediaRecyclerView = findViewById(R.id.mediaRecyclerView);
-
-        keepText2.setOnClickListener(view -> {
-            Intent intent = new Intent();
-            intent.putExtra("isImage", true);
-            setResult(RESULT_OK, intent);
-            finish();
-        });
-
-        deleteIcon.setOnClickListener(view -> {
-            showAlert(editQuestionModel.id);
-        });
 
         isFromEdit = getIntent().getBooleanExtra("isFromEdit", false);
 
         if (isFromEdit) {
             editQuestionModel = getIntent().getParcelableExtra("questionModel");
-
-            deleteIcon.setVisibility(View.VISIBLE);
 
             selectTitleEditText.setText(editQuestionModel.title);
             descriptionEditText.setText(editQuestionModel.description);
@@ -126,6 +116,10 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
             setResult(RESULT_OK, intent);
             showMessage(getString(R.string.que_deleted_text));
             finish();
+        } else if (apiTag.equalsIgnoreCase("imageuploadNew")) {
+            String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
+            urls.add(fullImageUrl);
+            setCounter();
         }
     }
 
@@ -138,28 +132,17 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
         } else {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
-            QuestionModel questionModel = new QuestionModel();
-            questionModel.category = "";
-            questionModel.title = title;
-            questionModel.description = description;
-            questionModel.fkUserId = userId;
-            addQuestionV1(this, questionModel, addQuestions);
+            if (uris.size() > 0) {
+                uploadImags();
+            } else {
+                QuestionModel questionModel = new QuestionModel();
+                questionModel.category = "1";
+                questionModel.title = title;
+                questionModel.description = description;
+                questionModel.fkUserId = userId;
+                addQuestionV1(this, questionModel, addQuestions);
+            }
         }
-    }
-
-    private void showAlert(int deleteId) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this question? It is not reversible.")
-                .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
-                    dialog.dismiss();
-                    setResult(RESULT_OK);
-
-                    deleteQuestion(this, deleteId, Commons.deleteQuestions);
-                })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
-        AlertDialog alert = builder.create();
-        alert.show();
     }
 
     @Override
@@ -179,12 +162,57 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
 
                 MediaPostModel mediaPostModel = new MediaPostModel();
                 mediaPostModel.media_thumb_url = fileUri.getPath();
-                mediaPostModels.add(mediaPostModel);
+                mediaPostModels.add(0, mediaPostModel);
 
                 if (adapterMedia != null) {
                     adapterMedia.notifyDataSetChanged();
                 }
             }
+        }
+    }
+
+    private void uploadImags() {
+        total = uris.size();
+        progressDialog = ProgressDialog.show(this);
+
+        for (int i = 0; i < uris.size(); i++) {
+            MultipartBody.Part part = prepareFilePart(uris.get(i).getPath());
+            uploadImage(this, "imageuploadNew", part);
+        }
+    }
+
+    private void setCounter() {
+        apiCounter = apiCounter + 1;
+        if (apiCounter == total) {
+
+            if (!isDestroyed() && progressDialog.isShowing()) {
+                progressDialog.dismiss();
+            }
+
+            StringBuilder stringBuilder = new StringBuilder();
+            for (int i = 0; i < urls.size(); i++) {
+                if (urls.size() == (i + 1)) {
+                    stringBuilder.append(urls.get(i));
+                } else {
+                    stringBuilder.append(urls.get(i)).append(",");
+                }
+            }
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
+
+            for (int i = 0; i < urls.size(); i++) {
+                mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "0"));
+            }
+
+            QuestionModel questionModel = new QuestionModel();
+            questionModel.category = "1";
+            questionModel.title = title;
+            questionModel.description = description;
+            questionModel.fkUserId = userId;
+            questionModel.MediaPostInfo = mediaPostModels;
+            addQuestionV1(this, questionModel, addQuestions);
         }
     }
 }

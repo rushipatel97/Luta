@@ -18,8 +18,10 @@ public class QuestionModel implements Parcelable {
     public String description;
     public String category;
     public int likeCount;
+    public int dislikeCount;
     public int replyCount;
     public int isLikeByYou;
+    public int isDisLikeByYou;
     public int isQuestionMuteByYou;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
@@ -59,8 +61,10 @@ public class QuestionModel implements Parcelable {
         description = Commons.getJsonString(jsonObject, "description");
         category = Commons.getJsonString(jsonObject, "category");
         likeCount = Commons.getJsonInt(jsonObject, "likeCount");
+        dislikeCount = Commons.getJsonInt(jsonObject, "dislikeCount");
         replyCount = Commons.getJsonInt(jsonObject, "replyCount");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
+        isDisLikeByYou = Commons.getJsonInt(jsonObject, "isDisLikeByYou");
         isQuestionMuteByYou = Commons.getJsonInt(jsonObject, "isQuestionMuteByYou");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
@@ -105,8 +109,10 @@ public class QuestionModel implements Parcelable {
         dest.writeString(this.description);
         dest.writeString(this.category);
         dest.writeInt(this.likeCount);
+        dest.writeInt(this.dislikeCount);
         dest.writeInt(this.replyCount);
         dest.writeInt(this.isLikeByYou);
+        dest.writeInt(this.isDisLikeByYou);
         dest.writeInt(this.isQuestionMuteByYou);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
@@ -120,8 +126,10 @@ public class QuestionModel implements Parcelable {
         this.description = source.readString();
         this.category = source.readString();
         this.likeCount = source.readInt();
+        this.dislikeCount = source.readInt();
         this.replyCount = source.readInt();
         this.isLikeByYou = source.readInt();
+        this.isDisLikeByYou = source.readInt();
         this.isQuestionMuteByYou = source.readInt();
         this.createdtimestamp = source.readLong();
         this.userModel = source.readParcelable(UserModel.class.getClassLoader());
@@ -135,8 +143,10 @@ public class QuestionModel implements Parcelable {
         this.description = in.readString();
         this.category = in.readString();
         this.likeCount = in.readInt();
+        this.dislikeCount = in.readInt();
         this.replyCount = in.readInt();
         this.isLikeByYou = in.readInt();
+        this.isDisLikeByYou = in.readInt();
         this.isQuestionMuteByYou = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());

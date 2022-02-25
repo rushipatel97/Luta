@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="180dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:background="@drawable/white_box">
+
+    <TextView
+        android:id="@+id/option1"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginTop="5dp"
+        android:fontFamily="@font/poppins_medium"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:layout_toEndOf="@+id/option1ImageView"
+        android:gravity="start|center"
+        android:text="@string/most_recent"
+        android:textColor="@color/appGreen"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/option1ImageView"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginBottom="15dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/check" />
+
+    <TextView
+        android:id="@+id/option2"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@+id/option1"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:layout_toEndOf="@+id/option2ImageView"
+        android:gravity="start|center"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/poppins_medium"
+        android:text="Most Liked"
+        android:textColor="@color/black"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/option2ImageView"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_below="@+id/option1"
+        android:layout_marginTop="7.5dp"
+        android:visibility="gone"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="5dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/check" />
+
+    <TextView
+        android:id="@+id/option3"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@+id/option2"
+        android:layout_marginBottom="5dp"
+        android:layout_toEndOf="@+id/option3ImageView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="start|center"
+        android:paddingStart="15dp"
+        android:paddingEnd="15dp"
+        android:text="Most Discussed"
+        android:textColor="@color/black"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/option3ImageView"
+        android:layout_width="25dp"
+        android:layout_height="25dp"
+        android:layout_below="@+id/option2"
+        android:layout_marginTop="7.5dp"
+        android:visibility="gone"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="5dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/check" />
+</RelativeLayout>

@@ -1,5 +1,17 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.Get7DaysChallenge;
+import static com.luta.utils.Commons.Get7DaysChallengeTab;
+import static com.luta.utils.Commons.GetDailyChallenge;
+import static com.luta.utils.Commons.GetDailyChallengeTab;
+import static com.luta.utils.Commons.UsergetApi;
+import static com.luta.utils.Commons.changePassword;
+import static com.luta.utils.Commons.getNrCanAutomobileAPi;
+import static com.luta.utils.Commons.getQuestionsApi;
+import static com.luta.utils.Commons.getQuestionsRefreshApi;
+import static com.luta.utils.Commons.postDailyChallenge;
+import static com.luta.utils.Commons.showSnackbar;
+
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -24,9 +36,11 @@ import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.adapters.AdapterConnections;
 import com.luta.adapters.AdapterDailyGHGChallenge;
+import com.luta.adapters.AdapterFeedQAndA;
 import com.luta.baseclass.BaseActivity;
-import com.luta.fragments.Ask;
+import com.luta.fragments.AskV1;
 import com.luta.fragments.Challenge;
 import com.luta.fragments.Home;
 import com.luta.fragments.More;
@@ -36,15 +50,18 @@ import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.models.LikeModel;
 import com.luta.models.NotificationsModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.QuestionModel;
+import com.luta.models.TrendingHashTagModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
 import com.luta.utils.ProgressDialog;
 
+import java.lang.reflect.Array;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -53,19 +70,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-import static com.luta.utils.Commons.Get7DaysChallenge;
-import static com.luta.utils.Commons.Get7DaysChallengeTab;
-import static com.luta.utils.Commons.GetDailyChallenge;
-import static com.luta.utils.Commons.GetDailyChallengeTab;
-import static com.luta.utils.Commons.UsergetApi;
-import static com.luta.utils.Commons.changePassword;
-import static com.luta.utils.Commons.getNrCanAutomobileAPi;
-import static com.luta.utils.Commons.getQuestionsApi;
-import static com.luta.utils.Commons.getQuestionsRefreshApi;
-import static com.luta.utils.Commons.postDailyChallenge;
-import static com.luta.utils.Commons.showSnackbar;
-
-public class BottomNavigation extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry {
+public class BottomNavigation extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry,
+        AdapterConnections.FollowUser, AdapterFeedQAndA.LikeApi {
 
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
@@ -80,7 +86,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private Resources resourcesFrag;
     private Home home;
     private More more;
-    private Ask ask;
+    private AskV1 ask;
     private Challenge challenge;
     private int apiCounter;
     private int unread = 0;
@@ -257,14 +263,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 editCarIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText(R.string.luta_comm_t);
+            titleText.setText("Questions");
             isEditInterests = true;
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
-            if (searchIcon.getVisibility() != View.VISIBLE) {
+           /* if (searchIcon.getVisibility() != View.VISIBLE) {
                 searchIcon.setVisibility(View.VISIBLE);
-            }
+            }*/
         } else if (pageNum == 4) {
             titleText.setText(R.string.shop_green_text);
         } else if (pageNum == 5) {
@@ -341,7 +347,12 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
+        if (apiTag.equalsIgnoreCase("hashTagsList")) {
+            ArrayList<TrendingHashTagModel> trendingHashTagModels = TrendingHashTagModel.getTrendingHashTags(jsonElement);
+            if (ask != null) {
+                ask.setTrending(trendingHashTagModels);
+            }
+        } else if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
             //ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
             //ArrayList<DealsModel> newsLetterModels = DealsModel.getDealsModel(jsonElement);
             //resourcesFrag.setAdapter(newsLetterModels);
@@ -395,7 +406,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
 
             if (isInterestUpdated) {
                 isInterestUpdated = false;
-                getQuestion(this, getQuestionsRefreshApi);
+                getQuestionV1(this, 1, getQuestionsRefreshApi);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(GetDailyChallenge)) {
@@ -426,6 +437,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             questionModels = QuestionModel.getQuestionModels(jsonElement);
             if (ask != null) {
                 ask.setAdapter(questionModels, userModel);
+            }
+        }  else if (apiTag.equalsIgnoreCase("usersuggestion")) {
+            ArrayList<UserModel> usersList = UserModel.getUserModelList(jsonElement);
+            if (ask != null) {
+                ask.setConnections(usersList);
             }
         } else if (apiTag.equalsIgnoreCase(changePassword)) {
 
@@ -469,6 +485,18 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         challenge.setView(dailyEngagementModels, last7EngagementModels);
     }
 
+    @Override
+    public void follow(int userid) {
+        followUser(this, userid, "followUser");
+    }
+
+    @Override
+    public void likeApi(int status, int post_id, int likeType) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        LikeModel likeModel = new LikeModel(0, userId, String.valueOf(likeType), post_id, String.valueOf(status));
+        likeQuestionAnswer(this, likeModel, "");
+    }
+
     private static class ViewPagerAdapter extends FragmentPagerAdapter {
         private final List<Fragment> mFragmentList = new ArrayList<>();
 
@@ -500,7 +528,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private void setViewPager(ViewPager viewPager) {
         resourcesFrag = new Resources();
         home = new Home();
-        ask = new Ask();
+        ask = new AskV1();
         more = new More();
         challenge = new Challenge();
 
@@ -749,7 +777,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                     getUserDetailsById(this, userId, UsergetApi);
                     return;
                 }
-                getQuestion(this, getQuestionsRefreshApi);
+                getQuestionV1(this, 1, getQuestionsRefreshApi);
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("notSelected", false)) {
@@ -831,11 +859,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            getQuestion(this, getQuestionsApi);
+            getQuestionV1(this, 1, getQuestionsApi);
             return;
         }
         progressDialog = ProgressDialog.show(this);
-        getQuestion(this, getQuestionsApi);
+        getQuestionV1(this, 1, getQuestionsApi);
         listAlert(this, Commons.listAlerts);
         getdeals(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);

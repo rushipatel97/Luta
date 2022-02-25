@@ -1,0 +1,202 @@
+package com.luta.activities;
+
+import static com.luta.activities.QAndAListing.dpToPx;
+import static com.luta.utils.Commons.getLevel;
+import static com.luta.utils.Commons.getOtherUser;
+import static com.luta.utils.Commons.getQuestionsByUser;
+
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.PopupWindow;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.google.gson.JsonElement;
+import com.luta.R;
+import com.luta.adapters.AdapterFeedQAndA;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.LikeModel;
+import com.luta.models.QuestionModel;
+import com.luta.models.UserModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+
+import java.util.ArrayList;
+
+import de.hdodenhof.circleimageview.CircleImageView;
+
+public class OtherUserProfileScreen extends BaseActivity implements ResponseInterface, AdapterFeedQAndA.LikeApi {
+
+    private RecyclerView recyclerView;
+    private TextView userNameTextView;
+    private TextView designationTextView;
+    private TextView count;
+    private TextView count1;
+    private TextView count2;
+    private TextView count3;
+    private CircleImageView profileImageView;
+    private TextView followTextView;
+    private RelativeLayout followingRelativeLayout;
+    private int whichSelected = 0;
+    private int userId = 0;
+    private TextView sortedTextView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_profile_new);
+
+        recyclerView = findViewById(R.id.recyclerView);
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
+        profileImageView = findViewById(R.id.profileImageView);
+        userNameTextView = findViewById(R.id.userNameTextView);
+        designationTextView = findViewById(R.id.designationTextView);
+        sortedTextView = findViewById(R.id.sortedTextView);
+        count = findViewById(R.id.count);
+        count1 = findViewById(R.id.count1);
+        count2 = findViewById(R.id.count2);
+        count3 = findViewById(R.id.count3);
+        followTextView = findViewById(R.id.followTextView);
+        followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
+
+        userId = getIntent().getIntExtra("userId", 0);
+
+        followTextView.setOnClickListener(view -> {
+            setFollowView(1);
+            followUser(this, userId, "followUser");
+        });
+
+        followingRelativeLayout.setOnClickListener(view -> {
+            setFollowView(0);
+            deleteFollowing(this, userId, "followUser");
+        });
+
+        sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
+
+        getOtherUser(this, userId, getOtherUser);
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(getQuestionsByUser)) {
+            ArrayList<QuestionModel> questionModels = QuestionModel.getQuestionModels(jsonElement);
+            AdapterFeedQAndA adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            recyclerView.setAdapter(adapterAskLutaCommunity);
+        } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
+            UserModel userModel = UserModel.getUserModel(jsonElement);
+
+            count.setText(String.valueOf(userModel.UserFollowersInfo));
+            count1.setText(String.valueOf(userModel.UserFollowingsInfo));
+            count2.setText(String.valueOf(userModel.emulative_score));
+            count3.setText(String.valueOf(userModel.TreePlantedInfo));
+
+            designationTextView.setText(getLevel(userModel.emulative_score));
+            userNameTextView.setText(userModel.full_name);
+            Glide.with(this).load(userModel.profile_image).into(profileImageView);
+
+            setFollowView(userModel.isFollowingByYou);
+
+            getQuestionByUser(this, userModel.id, whichSelected, 1, getQuestionsByUser);
+        }
+    }
+
+    private void setFollowView(int isFollowingByYou) {
+        if (isFollowingByYou == 1) {
+            followTextView.setVisibility(View.GONE);
+            followingRelativeLayout.setVisibility(View.VISIBLE);
+        } else {
+            followTextView.setVisibility(View.VISIBLE);
+            followingRelativeLayout.setVisibility(View.GONE);
+        }
+    }
+
+    @Override
+    public void likeApi(int status, int post_id, int likeType) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        LikeModel likeModel = new LikeModel(0, userId, String.valueOf(likeType), post_id, String.valueOf(status));
+        likeQuestionAnswer(this, likeModel, "");
+    }
+
+    private void shopPopup(final Activity context, TextView sortedTextView) {
+        LayoutInflater layoutInflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        if (layoutInflater != null) {
+            View layout = layoutInflater.inflate(R.layout.popup_options_answers_v1, null);
+            if (layout != null) {
+                PopupWindow popup = new PopupWindow(context);
+                popup.setContentView(layout);
+                popup.setBackgroundDrawable(new ColorDrawable(android.graphics.Color.TRANSPARENT));
+
+                TextView option1 = layout.findViewById(R.id.option1);
+                TextView option2 = layout.findViewById(R.id.option2);
+                TextView option3 = layout.findViewById(R.id.option3);
+                ImageView option1ImageView = layout.findViewById(R.id.option1ImageView);
+                ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
+                ImageView option3ImageView = layout.findViewById(R.id.option3ImageView);
+
+                option1ImageView.setVisibility(View.GONE);
+                option2ImageView.setVisibility(View.GONE);
+                option3ImageView.setVisibility(View.GONE);
+                option1.setTextColor(getResources().getColor(R.color.black));
+                option2.setTextColor(getResources().getColor(R.color.black));
+                option3.setTextColor(getResources().getColor(R.color.black));
+
+                if (whichSelected == 0) {
+                    option1ImageView.setVisibility(View.VISIBLE);
+                    option1.setTextColor(getResources().getColor(R.color.appGreen));
+                } else if (whichSelected == 1) {
+                    option2ImageView.setVisibility(View.VISIBLE);
+                    option2.setTextColor(getResources().getColor(R.color.appGreen));
+                } else if (whichSelected == 2) {
+                    option3ImageView.setVisibility(View.VISIBLE);
+                    option3.setTextColor(getResources().getColor(R.color.appGreen));
+                }
+
+                option1.setOnClickListener(view -> {
+                    whichSelected = 0;
+                    sortedTextView.setText(option1.getText().toString().trim());
+                    getQuestionByUser(this, userId, whichSelected, 1, getQuestionsByUser);
+                    popup.dismiss();
+                });
+
+                option2.setOnClickListener(view -> {
+                    whichSelected = 1;
+                    sortedTextView.setText(option2.getText().toString().trim());
+                    getQuestionByUser(this, userId, whichSelected, 1, getQuestionsByUser);
+                    popup.dismiss();
+                });
+
+                option3.setOnClickListener(view -> {
+                    whichSelected = 2;
+                    sortedTextView.setText(option3.getText().toString().trim());
+                    getQuestionByUser(this, userId, whichSelected, 1, getQuestionsByUser);
+                    popup.dismiss();
+                });
+
+                popup.setWidth(dpToPx(160, this));
+                popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
+                popup.setFocusable(true);
+                //popup.setBackgroundDrawable(null);
+
+                if (!popup.isShowing()) {
+                    //dimBehind(popup);
+                    popup.showAtLocation(sortedTextView, Gravity.END, 35, sortedTextView.getHeight());
+                }
+            }
+        }
+    }
+}
