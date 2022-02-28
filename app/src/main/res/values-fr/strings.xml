@@ -172,7 +172,7 @@
     <string name="cancel">Annulez </string>
     <string name="skip">Sauter</string>
     <string name="upload_profile_picture">Télécharger la photo de profil </string>
-    <string name="luta_community_hub">Centre communautaire de Luta </string>
+    <string name="luta_community_hub">Centre communautaire de RBC </string>
     <string name="follow">Suivez</string>
     <string name="edit">Modifiez</string>
     <string name="redeem_ghg_coins"> Échangez des pièces de GES </string>
@@ -228,7 +228,7 @@
     <string name="total_emissions"> Émissions totales</string>
     <string name="_0kms">0kms</string>
     <string name="total_kms_travelled">Kms totaux parcourus</string>
-    <string name="luta">Luta</string>
+    <string name="luta">RBC</string>
     <string name="community_hub"> Carrefour communautaire </string>
     <string name="view_your"> Visualisez votre </string>
     <string name="shop_green">Boutique Luta</string>
@@ -316,7 +316,7 @@
     <string name="login_first_t"> S\'il vous plait Connectez-vous d\'abord </string>
     <string name="home_t"> Demeure </string>
     <string name="daily_ghg_t"> Défi GES quotidien</string>
-    <string name="luta_comm_t"> Centre communautaire de Luta</string>
+    <string name="luta_comm_t"> Centre communautaire de RBC</string>
     <string name="shop_g_text">Boutique Luta</string>
     <string name="shop_green_text">Boutique verte</string>
     <string name="more_t"> En Plus </string>

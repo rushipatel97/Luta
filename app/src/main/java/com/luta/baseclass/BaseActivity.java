@@ -50,6 +50,7 @@ import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.ProofPurchaseModel;
 import com.luta.models.QuestionModel;
 import com.luta.models.RedemRequestModel;
+import com.luta.models.ReportUserModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
 import com.luta.models.UserModel;
@@ -763,6 +764,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void reportpost(Context context, ReportUserModel answerModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postAnswer("user/reportpost", answerModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void updateAnswer(Context context, int answerId, AnswerModel answerModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1181,7 +1191,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Luta app update");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC app update");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
@@ -1226,7 +1236,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Luta app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC app");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }

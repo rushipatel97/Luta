@@ -28,7 +28,6 @@
         android:fontFamily="@font/poppins_light"
         android:gravity="start|center"
         android:minHeight="40dp"
-        android:text="Nihar Patel"
         android:textColor="@color/blackShade1"
         android:textFontWeight="700"
         android:textSize="15dp" />
@@ -72,16 +71,31 @@
         android:ellipsize="end"
         android:fontFamily="@font/poppins_light"
         android:gravity="bottom"
-        android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking.It is a long established fact."
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/mediaImageView"
+        android:layout_width="110dp"
+        android:layout_height="110dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="7.5dp"
+        android:layout_marginEnd="10dp"
+        android:scaleType="centerCrop"
+        app:riv_oval="false"
+        app:riv_corner_radius="10dp"
+        app:riv_mutate_background="true"
+        android:visibility="gone"
+        android:contentDescription="@string/app_name" />
 
     <ImageView
         android:id="@+id/likeImageView"
         android:layout_width="22.8dp"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_gravity="center"
         android:layout_marginStart="5dp"
         android:layout_marginTop="8dp"
@@ -95,13 +109,12 @@
         android:id="@+id/likeCountTextView"
         android:layout_width="wrap_content"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_marginStart="5dp"
         android:layout_marginTop="8dp"
         android:layout_toEndOf="@+id/likeImageView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />
@@ -110,7 +123,7 @@
         android:id="@+id/dislikeImageView"
         android:layout_width="22.8dp"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_gravity="center"
         android:layout_marginStart="15dp"
         android:layout_marginTop="8dp"
@@ -123,13 +136,12 @@
         android:id="@+id/dislikeCountTextView"
         android:layout_width="wrap_content"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_marginStart="5dp"
         android:layout_marginTop="8dp"
         android:layout_toEndOf="@+id/dislikeImageView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />
@@ -139,7 +151,7 @@
         android:id="@+id/commentImageView"
         android:layout_width="22.8dp"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_gravity="center"
         android:layout_marginTop="8dp"
         android:layout_toStartOf="@+id/commentTextView"
@@ -151,14 +163,13 @@
         android:id="@+id/commentTextView"
         android:layout_width="wrap_content"
         android:layout_height="24dp"
-        android:layout_below="@id/descriptionTextView"
+        android:layout_below="@id/mediaImageView"
         android:layout_alignParentEnd="true"
         android:layout_marginStart="3dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="10dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />
@@ -171,4 +182,12 @@
         android:layout_marginTop="15dp"
         android:visibility="gone"
         android:background="#EFEFEF" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/replyRecyclerView"
+        android:layout_below="@+id/viewLine1"
+        android:nestedScrollingEnabled="false"
+        android:layout_toEndOf="@id/userImageview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 </RelativeLayout>

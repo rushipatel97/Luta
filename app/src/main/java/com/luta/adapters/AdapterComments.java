@@ -5,7 +5,6 @@ import static com.luta.utils.Commons.getMultipleTags;
 import static com.luta.utils.Commons.getMultipleUsername;
 
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -20,13 +19,15 @@ import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.PopupMenu;
+import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
-import com.luta.activities.OtherUserProfileScreen;
 import com.luta.models.AnswerModel;
 import com.luta.models.UserModel;
+import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -38,8 +39,10 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
     private final Context context;
     private final ArrayList<AnswerModel> models;
+    private int fk_answer_id = 0;
+    private int fk_question_id = 0;
 
-    static class MyViewHolder extends RecyclerView.ViewHolder {
+    public class MyViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView userNameTextView;
         private final TextView designationTextView;
@@ -51,6 +54,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         private final ImageView dislikeImageView;
         private final ImageView likeImageView;
         private final ImageView commentImageView;
+        private final ImageView moreImageView;
+        private final RoundedImageView mediaImageView;
+        private final RecyclerView replyRecyclerView;
 
         MyViewHolder(View view) {
             super(view);
@@ -64,12 +70,22 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             dislikeImageView = view.findViewById(R.id.dislikeImageView);
             likeImageView = view.findViewById(R.id.likeImageView);
             commentImageView = view.findViewById(R.id.commentImageView);
+            moreImageView = view.findViewById(R.id.moreImageView);
+            replyRecyclerView = view.findViewById(R.id.replyRecyclerView);
+            mediaImageView = view.findViewById(R.id.mediaImageView);
         }
     }
 
     public AdapterComments(Context context, ArrayList<AnswerModel> models) {
         this.context = context;
         this.models = models;
+    }
+
+    public AdapterComments(Context context, ArrayList<AnswerModel> models, int fk_answer_id, int fk_question_id) {
+        this.context = context;
+        this.models = models;
+        this.fk_answer_id = fk_answer_id;
+        this.fk_question_id = fk_question_id;
     }
 
     @NonNull
@@ -90,10 +106,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         CharSequence dateStr = DateUtils.getRelativeTimeSpanString(model.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
         holder.designationTextView.setText(dateStr);
 
-
-
         if (model.answer.contains("@")) {
-
             List<String> ss = getMultipleUsername(model.answer);
             List<String> ss1 = new ArrayList<>();
             for (int i = 0; i < ss.size(); i++) {
@@ -122,8 +135,15 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         if (model.isDisLikeByYou == 1) {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
-        }else{
+        } else {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+        }
+
+        if (model.MediaPostInfo.size() > 0) {
+            holder.mediaImageView.setVisibility(View.VISIBLE);
+            Glide.with(context).load(model.MediaPostInfo.get(0).media_url).into(holder.mediaImageView);
+        } else {
+            holder.mediaImageView.setVisibility(View.GONE);
         }
 
         holder.likeImageView.setOnClickListener(view -> {
@@ -133,7 +153,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                 status = 1;
                 models.get(position).isLikeByYou = 0;
                 models.get(position).likeCount = models.get(position).likeCount - 1;
-            }else{
+            } else {
                 models.get(position).isLikeByYou = 1;
                 models.get(position).likeCount = models.get(position).likeCount + 1;
             }
@@ -156,7 +176,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                 status = 1;
                 models.get(position).isDisLikeByYou = 0;
                 models.get(position).dislikeCount = models.get(position).dislikeCount - 1;
-            }else{
+            } else {
                 models.get(position).isDisLikeByYou = 1;
                 models.get(position).dislikeCount = models.get(position).dislikeCount + 1;
             }
@@ -174,12 +194,24 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         holder.commentImageView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView);
+            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, fk_answer_id > 0);
         });
 
         holder.commentTextView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView);
+            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, fk_answer_id > 0);
+        });
+
+        holder.moreImageView.setOnClickListener(view -> {
+            PopupMenu popup = new PopupMenu(context, holder.moreImageView);
+            popup.getMenuInflater().inflate(R.menu.popup_report, popup.getMenu());
+
+            popup.setOnMenuItemClickListener(item -> {
+                ReportUser reportUser = (ReportUser) context;
+                reportUser.report(model.userModel.id, model.id);
+                return true;
+            });
+            popup.show();
         });
     }
 
@@ -193,7 +225,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
     }
 
     public interface ReplyComment {
-        void commentReply(int id, String username, int position, UserModel user, TextView textView);
+        void commentReply(int id, String username, int position, UserModel user, TextView textView, MyViewHolder holder, boolean isReply);
     }
 
     private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {
@@ -246,5 +278,18 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         textView.setText(ss);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
         textView.setHighlightColor(context.getResources().getColor(R.color.appGreen));
+    }
+
+    public interface ReportUser {
+        void report(int userId, int post_id);
+    }
+
+    public void setAdapter(ArrayList<AnswerModel> answerModels, int fkAnswerId, int questionId, MyViewHolder holder) {
+
+        holder.replyRecyclerView.setVisibility(View.VISIBLE);
+
+        AdapterComments adapterQAndA = new AdapterComments(context, answerModels, fkAnswerId, questionId);
+        holder.replyRecyclerView.setLayoutManager(new LinearLayoutManager(context));
+        holder.replyRecyclerView.setAdapter(adapterQAndA);
     }
 }

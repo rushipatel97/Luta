@@ -54,7 +54,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Follow"
-            android:textColor="#00D385"
+            android:textColor="@color/appGreen"
             android:textSize="16dp" />
     </RelativeLayout>
 </RelativeLayout>

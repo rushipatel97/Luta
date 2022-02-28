@@ -82,6 +82,12 @@ public class AnswerModel implements Parcelable {
         if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
             userModel.decodeJson(jsonObject.get("user").getAsJsonObject());
         }
+
+        MediaPostInfo = new ArrayList<>();
+        JsonArray jsonArray = Commons.getJsonArray(jsonObject, "MediaPostInfo");
+        if (jsonArray != null) {
+            MediaPostInfo = MediaPostModel.getMediaPosts(jsonArray);
+        }
     }
 
     @Override

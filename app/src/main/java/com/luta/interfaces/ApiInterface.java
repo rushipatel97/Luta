@@ -14,6 +14,7 @@ import com.luta.models.ProofPurchaseModel;
 import com.luta.models.AnswerModel;
 import com.luta.models.QuestionModel;
 import com.luta.models.RedemRequestModel;
+import com.luta.models.ReportUserModel;
 import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
 import com.luta.models.UserModel;
@@ -116,6 +117,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body ReportUserModel answerModel, @Header("Accesstoken") String authToken);
 
     @PUT
     Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body AnswerModel answerModel);

@@ -17,12 +17,13 @@
         android:textSize="14dp" />
 
     <ImageView
-        android:layout_width="60dp"
+        android:layout_width="wrap_content"
         android:layout_height="50dp"
-        android:src="@drawable/banner_logo"
+        android:src="@drawable/app_logo"
         android:layout_centerHorizontal="true"
         android:layout_below="@id/welcomeText"
-        android:id="@+id/lutaText"/>
+        android:id="@+id/lutaText"
+        android:contentDescription="@string/app_name" />
 
     <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
         android:id="@+id/topImageView"

@@ -16,6 +16,7 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -52,6 +53,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private int whichSelected = 0;
     private int userId = 0;
     private TextView sortedTextView;
+    private ScrollView scrollView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,6 +74,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         count3 = findViewById(R.id.count3);
         followTextView = findViewById(R.id.followTextView);
         followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
+        scrollView = findViewById(R.id.scrollView);
 
         userId = getIntent().getIntExtra("userId", 0);
 
@@ -97,6 +100,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             AdapterFeedQAndA adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterAskLutaCommunity);
+
+            if (scrollView.getVisibility() == View.GONE) {
+                scrollView.setVisibility(View.VISIBLE);
+            }
         } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
             UserModel userModel = UserModel.getUserModel(jsonElement);
 

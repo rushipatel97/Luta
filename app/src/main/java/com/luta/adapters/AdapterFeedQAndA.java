@@ -140,7 +140,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
             holder.descriptionTextView.setText(questionModel.description);
 
-            holder.viewTextView.setText("0 views");
+            holder.viewTextView.setText(questionModel.viewCount + " views");
             holder.likeCountTextView.setText(String.valueOf(questionModel.likeCount));
             holder.dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
             holder.commentTextView.setText(String.valueOf(questionModel.replyCount));
@@ -179,7 +179,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
         if (questionModel.isDisLikeByYou == 1) {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
-        }else{
+        } else {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }
 

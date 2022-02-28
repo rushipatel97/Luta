@@ -42,6 +42,8 @@
     </RelativeLayout>
 
     <ScrollView
+        android:id="@+id/scrollView"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout">
@@ -281,7 +283,7 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="25dp"
                     android:background="@drawable/edittext_background"
-                    android:backgroundTint="#00D385"
+                    android:backgroundTint="@color/appGreen"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
                     android:text="Follow"

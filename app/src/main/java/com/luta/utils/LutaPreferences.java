@@ -6,7 +6,7 @@ import com.luta.application.LutaApplication;
 
 public class LutaPreferences {
 
-    private static final String PREFERENCE_NAME = "luta";
+    private static final String PREFERENCE_NAME = "rbc_luta";
     private SharedPreferences pref;
     private SharedPreferences.Editor editor;
     private static final String IS_FIRST_TIME = "isFirstTime";

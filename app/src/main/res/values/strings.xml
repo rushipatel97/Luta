@@ -173,7 +173,7 @@
     <string name="cancel">Cancel</string>
     <string name="skip">Skip</string>
     <string name="upload_profile_picture">Upload Profile Picture</string>
-    <string name="luta_community_hub">Luta Community Hub</string>
+    <string name="luta_community_hub">RBC Community Hub</string>
     <string name="follow">Follow</string>
     <string name="edit">Edit</string>
     <string name="redeem_ghg_coins">Redeem GHG Coins</string>
@@ -229,7 +229,7 @@
     <string name="total_emissions">Total Emissions</string>
     <string name="_0kms">0kms</string>
     <string name="total_kms_travelled">Total Kms Travelled</string>
-    <string name="luta">Luta</string>
+    <string name="luta">RBC</string>
     <string name="community_hub">Community Hub</string>
     <string name="view_your">View Your</string>
     <string name="shop_green">Luta Store</string>
@@ -317,7 +317,7 @@
     <string name="login_first_t">Please login first</string>
     <string name="home_t">Home</string>
     <string name="daily_ghg_t">Daily GHG Challenge</string>
-    <string name="luta_comm_t">Luta Community Hub</string>
+    <string name="luta_comm_t">RBC Community Hub</string>
     <string name="shop_g_text">Luta Store</string>
     <string name="shop_green_text">Shop Green</string>
     <string name="more_t">More</string>

@@ -141,7 +141,7 @@
         android:id="@+id/replyRelativeLayout"
         android:layout_width="match_parent"
         android:layout_height="30dp"
-        android:layout_above="@+id/commentView"
+        android:layout_above="@+id/imagesRecyclerView"
         android:visibility="gone">
 
         <View
@@ -179,6 +179,14 @@
             android:background="@color/newgrayColor" />
 
     </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/imagesRecyclerView"
+        android:overScrollMode="never"
+        android:visibility="gone"
+        android:layout_above="@+id/commentView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
 
     <RelativeLayout
         android:id="@+id/commentView"

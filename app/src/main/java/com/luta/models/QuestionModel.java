@@ -23,6 +23,7 @@ public class QuestionModel implements Parcelable {
     public int isLikeByYou;
     public int isDisLikeByYou;
     public int isQuestionMuteByYou;
+    public int viewCount;
     public long createdtimestamp;
     public UserModel userModel = new UserModel();
     public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
@@ -66,6 +67,7 @@ public class QuestionModel implements Parcelable {
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
         isDisLikeByYou = Commons.getJsonInt(jsonObject, "isDisLikeByYou");
         isQuestionMuteByYou = Commons.getJsonInt(jsonObject, "isQuestionMuteByYou");
+        viewCount = Commons.getJsonInt(jsonObject, "viewCount");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
 
         MediaPostInfo = new ArrayList<>();
@@ -114,6 +116,7 @@ public class QuestionModel implements Parcelable {
         dest.writeInt(this.isLikeByYou);
         dest.writeInt(this.isDisLikeByYou);
         dest.writeInt(this.isQuestionMuteByYou);
+        dest.writeInt(this.viewCount);
         dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(this.userModel, flags);
         dest.writeTypedList(this.MediaPostInfo);
@@ -131,6 +134,7 @@ public class QuestionModel implements Parcelable {
         this.isLikeByYou = source.readInt();
         this.isDisLikeByYou = source.readInt();
         this.isQuestionMuteByYou = source.readInt();
+        this.viewCount = source.readInt();
         this.createdtimestamp = source.readLong();
         this.userModel = source.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
@@ -148,6 +152,7 @@ public class QuestionModel implements Parcelable {
         this.isLikeByYou = in.readInt();
         this.isDisLikeByYou = in.readInt();
         this.isQuestionMuteByYou = in.readInt();
+        this.viewCount = in.readInt();
         this.createdtimestamp = in.readLong();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);

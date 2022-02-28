@@ -4,12 +4,14 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.AnswersScreen;
 import com.luta.models.MediaPostModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
@@ -19,18 +21,30 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
 
     private final Context context;
     private final ArrayList<MediaPostModel> models;
+    private boolean isAddMedia;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
+        private final RoundedImageView imageView2;
         private final RoundedImageView imageView;
+        private final ImageView removeImageView;
+
         MyViewHolder(View view) {
             super(view);
             imageView = view.findViewById(R.id.imageView);
+            imageView2 = view.findViewById(R.id.imageView2);
+            removeImageView = view.findViewById(R.id.removeImageView);
         }
     }
 
     public AdapterImages(Context context, ArrayList<MediaPostModel> models) {
         this.context = context;
         this.models = models;
+    }
+
+    public AdapterImages(Context context, ArrayList<MediaPostModel> models, boolean isAddMedia) {
+        this.context = context;
+        this.models = models;
+        this.isAddMedia = isAddMedia;
     }
 
     @NonNull
@@ -43,7 +57,21 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         MediaPostModel model = models.get(position);
-        Glide.with(context).load(model.media_url).into(holder.imageView);
+        if (isAddMedia) {
+            holder.removeImageView.setVisibility(View.VISIBLE);
+            holder.imageView2.setVisibility(View.VISIBLE);
+            holder.imageView.setVisibility(View.GONE);
+            Glide.with(context).load(model.media_url).into(holder.imageView2);
+        } else {
+            holder.removeImageView.setVisibility(View.GONE);
+            holder.imageView2.setVisibility(View.GONE);
+            holder.imageView.setVisibility(View.VISIBLE);
+            Glide.with(context).load(model.media_url).into(holder.imageView);
+        }
+
+        holder.removeImageView.setOnClickListener(view -> {
+            ((AnswersScreen) context).removeImage();
+        });
     }
 
     @Override

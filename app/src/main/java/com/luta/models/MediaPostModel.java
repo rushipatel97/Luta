@@ -26,6 +26,10 @@ public class MediaPostModel implements Parcelable {
         this.media_type = media_type;
     }
 
+    public MediaPostModel(String media_url) {
+        this.media_url = media_url;
+    }
+
     public static ArrayList<MediaPostModel> getMediaPosts(JsonElement jsonElement) {
         ArrayList<MediaPostModel> dealsModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {
