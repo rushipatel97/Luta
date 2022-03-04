@@ -58,7 +58,7 @@ import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.MultipartBody;
 
 public class AnswersScreen extends BaseActivity implements ResponseInterface, AdapterComments.LikeApiAnswer, AdapterComments.ReplyComment,
-        AdapterComments.ReportUser {
+        AdapterComments.ReportUser, AdapterComments.DeleteAnswer {
 
     private RecyclerView recyclerView;
     private TextView sortedTextView;
@@ -114,6 +114,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         TextView commentTextView = findViewById(R.id.commentTextView);
         RoundedImageView imageView1 = findViewById(R.id.imageView1);
         RoundedImageView imageView2 = findViewById(R.id.imageView2);
+        ImageView playImageView1 = findViewById(R.id.playImageView1);
+        ImageView playImageView2 = findViewById(R.id.playImageView2);
         LinearLayout imagesLinear = findViewById(R.id.imagesLinear);
         RoundedImageView textCountView = findViewById(R.id.textCountView);
         TextView imagesCountTextView = findViewById(R.id.imagesCountTextView);
@@ -123,7 +125,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
 
-        Glide.with(this).load(questionModel.userModel.profile_image).into(userImageview);
+        Glide.with(this).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(userImageview);
+        userImageview.setOnClickListener(view -> Commons.displayImage(this, userImageview));
         questionTextView.setText(questionModel.title);
         userNameTextView.setText(questionModel.userModel.full_name);
         designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
@@ -226,8 +229,29 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             imagesLinear.setVisibility(View.VISIBLE);
             Glide.with(this).load(questionModel.MediaPostInfo.get(0).media_url).into(imageView1);
 
+            if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")){
+                playImageView1.setVisibility(View.VISIBLE);
+            }else{
+                playImageView1.setVisibility(View.GONE);
+            }
+            imageView1.setOnClickListener(view -> {
+                if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")){
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("url", questionModel.MediaPostInfo.get(0).media_url);
+                    startActivity(intent);
+                }else {
+                    Commons.displayImage(this, imageView1);
+                }
+            });
+
             if (questionModel.MediaPostInfo.size() > 1) {
                 Glide.with(this).load(questionModel.MediaPostInfo.get(1).media_url).into(imageView2);
+
+                if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")){
+                    playImageView2.setVisibility(View.VISIBLE);
+                }else{
+                    playImageView2.setVisibility(View.GONE);
+                }
             } else {
                 imagesLinear.setWeightSum(1);
                 imagesLinear.invalidate();
@@ -241,6 +265,15 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             } else {
                 textCountView.setVisibility(View.GONE);
                 imagesCountTextView.setVisibility(View.GONE);
+                imageView2.setOnClickListener(view -> {
+                    if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")){
+                        Intent intent = new Intent(this, VideoScreen.class);
+                        intent.putExtra("url", questionModel.MediaPostInfo.get(1).media_url);
+                        startActivity(intent);
+                    }else {
+                        Commons.displayImage(this, imageView2);
+                    }
+                });
             }
         } else {
             imagesLinear.setVisibility(View.GONE);
@@ -366,6 +399,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
             urls.add(fullImageUrl);
             setCounter();
+        } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
+            getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
         }
     }
 
@@ -565,5 +600,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
             postAnswerV1(this, answerModel, "postanswer");
         }
+    }
+
+    @Override
+    public void deleteAnswe(int id) {
+        deleteAnswer(this, id, Commons.deleteAnswers);
     }
 }

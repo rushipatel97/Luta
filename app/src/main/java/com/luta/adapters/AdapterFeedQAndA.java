@@ -61,6 +61,8 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final RelativeLayout relativeLayout;
         private final RecyclerView recyclerView;
         private final ImageView shareImageView;
+        private final ImageView playImageView1;
+        private final ImageView playImageView2;
         private final RoundedImageView textCountView;
         private final TextView imagesCountTextView;
 
@@ -86,6 +88,8 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             shareImageView = view.findViewById(R.id.shareImageView);
             textCountView = view.findViewById(R.id.textCountView);
             imagesCountTextView = view.findViewById(R.id.imagesCountTextView);
+            playImageView1 = view.findViewById(R.id.playImageView1);
+            playImageView2 = view.findViewById(R.id.playImageView2);
         }
     }
 
@@ -122,7 +126,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.connectionView.setVisibility(View.GONE);
             holder.relativeLayout.setVisibility(View.VISIBLE);
 
-            Glide.with(context).load(questionModel.userModel.profile_image).into(holder.userImageview);
+            Glide.with(context).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
 
             holder.userNameTextView.setText(questionModel.userModel.full_name);
             holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
@@ -140,6 +144,13 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
             holder.descriptionTextView.setText(questionModel.description);
 
+            holder.descriptionTextView.setOnClickListener(view -> {
+                Intent intent = new Intent(context, AnswersScreen.class);
+                intent.putExtra("questionModel", questionModel);
+                context.startActivity(intent);
+            });
+
+
             holder.viewTextView.setText(questionModel.viewCount + " views");
             holder.likeCountTextView.setText(String.valueOf(questionModel.likeCount));
             holder.dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
@@ -148,10 +159,22 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             if (questionModel.MediaPostInfo.size() > 0) {
                 holder.imagesLinear.setVisibility(View.VISIBLE);
                 Glide.with(context).load(questionModel.MediaPostInfo.get(0).media_url).into(holder.imageView1);
+
+                if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
+                    holder.playImageView1.setVisibility(View.VISIBLE);
+                } else {
+                    holder.playImageView1.setVisibility(View.GONE);
+                }
+
                 holder.imageView2.setVisibility(View.VISIBLE);
 
                 if (questionModel.MediaPostInfo.size() > 1) {
                     Glide.with(context).load(questionModel.MediaPostInfo.get(1).media_url).into(holder.imageView2);
+                    if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")) {
+                        holder.playImageView2.setVisibility(View.VISIBLE);
+                    } else {
+                        holder.playImageView2.setVisibility(View.GONE);
+                    }
                 } else {
                     holder.imagesLinear.setWeightSum(1);
                     holder.imagesLinear.invalidate();

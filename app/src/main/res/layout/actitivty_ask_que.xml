@@ -14,7 +14,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="40.4dp"
+        android:layout_height="50dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -36,6 +36,7 @@
             android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:rotation="180"
+            android:layout_centerVertical="true"
             android:src="@drawable/left_right"
             app:tint="@color/white" />
 
@@ -205,7 +206,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:hint="@string/select"
-                android:paddingStart="10dp"
+                android:paddingStart="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
@@ -246,7 +247,7 @@
                 android:gravity="center|start"
                 android:hint="@string/type"
                 android:inputType="textCapSentences"
-                android:paddingStart="10dp"
+                android:paddingStart="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
@@ -277,10 +278,19 @@
                 android:hint="@string/type"
                 android:inputType="textCapSentences|textMultiLine"
                 android:minHeight="80dp"
-                android:padding="10dp"
+                android:paddingTop="10dp"
+                android:paddingBottom="10dp"
+                android:paddingEnd="15dp"
+                android:paddingStart="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/mediaRecyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/descriptionEditText" />
         </RelativeLayout>
     </ScrollView>
 
@@ -289,11 +299,14 @@
         android:layout_width="match_parent"
         android:layout_height="45dp"
         android:layout_alignParentBottom="true"
-        android:layout_margin="30dp"
+        android:layout_marginStart="30dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="30dp"
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="@string/submit"
+        android:text="Post"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

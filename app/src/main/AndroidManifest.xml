@@ -31,6 +31,10 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar1" />
         <activity
+            android:name=".activities.SearchQuestionScreenV1"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar1" />
+        <activity
             android:name=".activities.ReplyScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
@@ -40,6 +44,10 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.AskQuestionScreenV1"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.AskQuestionScreenV2"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
@@ -204,6 +212,10 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.AnswersScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name=".activities.VideoScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
 

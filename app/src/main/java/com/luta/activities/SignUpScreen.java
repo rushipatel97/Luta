@@ -1,11 +1,18 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.airPostApi;
+import static com.luta.utils.Commons.furancePostApi;
+import static com.luta.utils.Commons.showSnackbar;
+import static com.luta.utils.Commons.signupApi;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
 import android.util.Patterns;
 import android.view.View;
 import android.view.WindowManager;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -17,21 +24,18 @@ import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.BranchModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.NDSpinner;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
-
-import static com.luta.utils.Commons.airPostApi;
-import static com.luta.utils.Commons.furancePostApi;
-import static com.luta.utils.Commons.showSnackbar;
-import static com.luta.utils.Commons.signupApi;
 
 public class SignUpScreen extends BaseActivity implements ResponseInterface {
 
@@ -44,6 +48,10 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     private boolean isFuranceSignup;
     private boolean isAcAuditSignup;
     private boolean isAutomobileAuditSignup;
+    private EditText provinceEditText;
+    private NDSpinner provinceSpinner;
+    private boolean isFirst;
+    private ArrayList<BranchModel> branchModels = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,6 +74,10 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
+        provinceEditText = findViewById(R.id.provinceEditText);
+        provinceSpinner = findViewById(R.id.provinceSpinner);
+
+        provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
                 + "</font><font color=#61D486>" + getString(R.string.login_now) + "</font>";
@@ -120,10 +132,16 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             String userNameStr = userNameEditText.getText().toString().trim();
             String emailStr = emailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
+            String provinceEditTextStr = provinceEditText.getText().toString().trim();
             //String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, getString(R.string.enter_user_name), false);
+                return;
+            }
+
+            if (provinceEditTextStr.equalsIgnoreCase("")) {
+                showSnackbar(SignUpScreen.this, getString(R.string.select_branch_name), false);
                 return;
             }
 
@@ -149,11 +167,21 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
 
             int deepLinkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.deepLink, 0);
 
+            String branchCode = "";
+            for (int i = 0; i < branchModels.size(); i++) {
+                String concated = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
+                if (concated.equalsIgnoreCase(provinceEditTextStr)) {
+                    branchCode = branchModels.get(i).code;
+                    break;
+                }
+            }
+
             UserModel userModel = new UserModel();
             userModel.username = userNameStr;
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
             userModel.email_address = emailStr;
+            userModel.brand_code = branchCode;
             //userModel.postalcode = postalStr;
             userModel.password = passwordStr;
             userModel.city = "";
@@ -161,6 +189,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             userModel.refer_user_id = deepLinkUserId;
             signUpApiCall(this, userModel, signupApi);
         });
+
+        getBranches(this, "branches");
     }
 
     @Override
@@ -211,6 +241,34 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             intent.putExtra("acaudit", true);
             startActivity(intent);
             finish();
+        } else if (apiTag.equalsIgnoreCase("branches")) {
+            branchModels = BranchModel.getBranches(jsonElement);
+
+            ArrayList<String> branchNames = new ArrayList<>();
+            for (int i = 0; i < branchModels.size(); i++) {
+                branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
+            }
+
+            isFirst = true;
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, branchNames);
+            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+            provinceSpinner.setAdapter(spinnerAdapter);
+
+            provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (isFirst) {
+                        isFirst = false;
+                        return;
+                    }
+                    provinceEditText.setText(branchNames.get(i));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
         }
     }
 }

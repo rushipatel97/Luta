@@ -3,8 +3,10 @@ package com.luta.adapters;
 import static com.luta.utils.Commons.filter;
 import static com.luta.utils.Commons.getMultipleTags;
 import static com.luta.utils.Commons.getMultipleUsername;
+import static com.luta.utils.Commons.userId;
 
 import android.content.Context;
+import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -25,8 +27,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.ReplyScreen;
 import com.luta.models.AnswerModel;
 import com.luta.models.UserModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -100,7 +105,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         AnswerModel model = models.get(position);
 
-        Glide.with(context).load(model.userModel.profile_image).into(holder.userImageview);
+        Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
+        holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, holder.userImageview));
+
         holder.userNameTextView.setText(model.userModel.full_name);
 
         CharSequence dateStr = DateUtils.getRelativeTimeSpanString(model.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
@@ -123,9 +130,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             holder.descriptionTextView.setText(model.answer);
         }
 
-        holder.likeCountTextView.setText(model.likeCount + "");
-        holder.dislikeCountTextView.setText(model.dislikeCount + "");
-        holder.commentTextView.setText(model.replyCount + "");
+        holder.likeCountTextView.setText(String.valueOf(model.likeCount));
+        holder.dislikeCountTextView.setText(String.valueOf(model.dislikeCount));
+        holder.commentTextView.setText(String.valueOf(model.replyCount));
 
         if (model.isLikeByYou == 1) {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
@@ -142,6 +149,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         if (model.MediaPostInfo.size() > 0) {
             holder.mediaImageView.setVisibility(View.VISIBLE);
             Glide.with(context).load(model.MediaPostInfo.get(0).media_url).into(holder.mediaImageView);
+            holder.mediaImageView.setOnClickListener(view -> Commons.displayImage(context, holder.mediaImageView));
         } else {
             holder.mediaImageView.setVisibility(View.GONE);
         }
@@ -203,12 +211,37 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         });
 
         holder.moreImageView.setOnClickListener(view -> {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
             PopupMenu popup = new PopupMenu(context, holder.moreImageView);
-            popup.getMenuInflater().inflate(R.menu.popup_report, popup.getMenu());
+            if (model.fkUserId == userId) {
+                popup.getMenuInflater().inflate(R.menu.popup_report_mine, popup.getMenu());
+            }else{
+                popup.getMenuInflater().inflate(R.menu.popup_report, popup.getMenu());
+            }
 
             popup.setOnMenuItemClickListener(item -> {
-                ReportUser reportUser = (ReportUser) context;
-                reportUser.report(model.userModel.id, model.id);
+
+                if (item.getItemId() == R.id.edit){
+
+                    Intent intent = new Intent(context, ReplyScreen.class);
+                    intent.putExtra("answerModel", model);
+                    intent.putExtra("isEdit", true);
+                    intent.putExtra("isReply", fk_answer_id > 0);
+                    if (fk_answer_id > 0) {
+                        intent.putExtra("fkParentAnswerId", fk_answer_id);
+                    } else {
+                        intent.putExtra("fkParentAnswerId", 0);
+                    }
+                    context.startActivity(intent);
+
+                }else if (item.getItemId() == R.id.delete){
+                    DeleteAnswer deleteAnswer = (DeleteAnswer) context;
+                    deleteAnswer.deleteAnswe(model.id);
+                }else {
+                    ReportUser reportUser = (ReportUser) context;
+                    reportUser.report(model.userModel.id, model.id);
+                }
                 return true;
             });
             popup.show();
@@ -226,6 +259,10 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
     public interface ReplyComment {
         void commentReply(int id, String username, int position, UserModel user, TextView textView, MyViewHolder holder, boolean isReply);
+    }
+
+    public interface DeleteAnswer {
+        void deleteAnswe(int id);
     }
 
     private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {

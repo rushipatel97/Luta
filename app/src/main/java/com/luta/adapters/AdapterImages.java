@@ -1,6 +1,7 @@
 package com.luta.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,7 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.R;
 import com.luta.activities.AnswersScreen;
+import com.luta.activities.VideoScreen;
 import com.luta.models.MediaPostModel;
+import com.luta.utils.Commons;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -27,12 +30,14 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
         private final RoundedImageView imageView2;
         private final RoundedImageView imageView;
         private final ImageView removeImageView;
+        private final ImageView playImageView;
 
         MyViewHolder(View view) {
             super(view);
             imageView = view.findViewById(R.id.imageView);
             imageView2 = view.findViewById(R.id.imageView2);
             removeImageView = view.findViewById(R.id.removeImageView);
+            playImageView = view.findViewById(R.id.playImageView);
         }
     }
 
@@ -69,8 +74,24 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             Glide.with(context).load(model.media_url).into(holder.imageView);
         }
 
+        if (model.media_type.equalsIgnoreCase("1")){
+            holder.playImageView.setVisibility(View.VISIBLE);
+        }else{
+            holder.playImageView.setVisibility(View.GONE);
+        }
+
         holder.removeImageView.setOnClickListener(view -> {
             ((AnswersScreen) context).removeImage();
+        });
+
+        holder.imageView.setOnClickListener(view -> {
+            if (model.media_type.equalsIgnoreCase("1")) {
+                Intent intent = new Intent(context, VideoScreen.class);
+                intent.putExtra("url", model.media_url);
+                context.startActivity(intent);
+            } else {
+                Commons.displayImage(context, holder.imageView);
+            }
         });
     }
 

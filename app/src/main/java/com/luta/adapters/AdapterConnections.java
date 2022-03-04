@@ -13,9 +13,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.OtherUserProfileScreen;
 import com.luta.activities.QAndAListing;
 import com.luta.models.NotificationsModel;
 import com.luta.models.UserModel;
+import com.luta.utils.Commons;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.text.ParseException;
@@ -64,6 +66,7 @@ public class AdapterConnections extends RecyclerView.Adapter<AdapterConnections.
         UserModel model = models.get(position);
 
         Glide.with(context).load(model.profile_image).placeholder(context.getResources().getDrawable(R.drawable.default_profile)).into(holder.userImageview);
+
         holder.userNameTextView.setText(model.full_name);
 
         holder.followingTextView.setOnClickListener(view -> {
@@ -73,6 +76,12 @@ public class AdapterConnections extends RecyclerView.Adapter<AdapterConnections.
 
             models.remove(position);
             notifyItemRemoved(position);
+        });
+
+        holder.itemView.setOnClickListener(view -> {
+            Intent intent = new Intent(context, OtherUserProfileScreen.class);
+            intent.putExtra("userId", model.id);
+            context.startActivity(intent);
         });
     }
 

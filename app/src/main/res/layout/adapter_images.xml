@@ -17,6 +17,18 @@
         app:riv_mutate_background="true"
         app:riv_oval="false" />
 
+    <ImageView
+        android:id="@+id/playImageView"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignStart="@+id/imageView"
+        android:layout_alignEnd="@+id/imageView"
+        android:layout_centerVertical="true"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/playbutton"
+        android:visibility="gone"
+        app:tint="@color/appGreen" />
+
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/imageView2"
         android:layout_width="80dp"
@@ -42,4 +54,6 @@
         android:src="@drawable/cancel"
         android:visibility="gone"
         app:tint="@color/white" />
+
+
 </RelativeLayout>

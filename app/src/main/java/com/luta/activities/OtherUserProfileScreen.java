@@ -1,17 +1,21 @@
 package com.luta.activities;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.activities.QAndAListing.dpToPx;
 import static com.luta.utils.Commons.getLevel;
 import static com.luta.utils.Commons.getOtherUser;
 import static com.luta.utils.Commons.getQuestionsByUser;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -88,6 +92,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             deleteFollowing(this, userId, "followUser");
         });
 
+        count2.setOnClickListener(view -> showEngagerDialog());
+
+        designationTextView.setOnClickListener(view -> showEngagerDialog());
+
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
         getOtherUser(this, userId, getOtherUser);
@@ -114,7 +122,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             designationTextView.setText(getLevel(userModel.emulative_score));
             userNameTextView.setText(userModel.full_name);
-            Glide.with(this).load(userModel.profile_image).into(profileImageView);
+            Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(profileImageView);
+
+            profileImageView.setOnClickListener(view -> {
+                Commons.displayImage(this, profileImageView);
+            });
 
             setFollowView(userModel.isFollowingByYou);
 
@@ -205,5 +217,18 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 }
             }
         }
+    }
+
+    private void showEngagerDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_engager);
+
+        TextView okText = dialog.findViewById(R.id.okText);
+
+        okText.setOnClickListener(view -> dialog.dismiss());
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
     }
 }

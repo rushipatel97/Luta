@@ -1,7 +1,8 @@
 package com.luta.fragments;
 
+import static com.luta.utils.Commons.displayImage;
+
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -23,10 +24,10 @@ import com.bumptech.glide.Glide;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.iid.FirebaseInstanceId;
-import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.BottomNavigation;
+import com.luta.activities.OtherUserProfileScreen;
 import com.luta.activities.ProfileImageScreen;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
@@ -75,15 +76,23 @@ public class More extends Fragment {
         userImageView = view.findViewById(R.id.userImageView);
 
         userImageView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
+            /*Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
             intent.putExtra("userModel", userModel);
-            getActivity().startActivityForResult(intent, 125);
+            getActivity().startActivityForResult(intent, 125);*/
+
+            displayImage(getActivity(), userImageView);
         });
 
         editTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
             intent.putExtra("userModel", userModel);
-            getActivity().startActivityForResult(intent, 125);
+            requireActivity().startActivityForResult(intent, 125);
+        });
+
+        userNameTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+            intent.putExtra("userId", userModel.id);
+            requireActivity().startActivityForResult(intent, 125);
         });
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -104,11 +113,11 @@ public class More extends Fragment {
             ProgressDialog progressDialog = ProgressDialog.show(getActivity());
             FirebaseDynamicLinks.getInstance().createDynamicLink()
                     .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
-                    .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                    .setDomainUriPrefix("https://rbcapp.page.link") // Set parameters
                     .setSocialMetaTagParameters(
                             new DynamicLink.SocialMetaTagParameters.Builder()
                                     .setDescription("")
-                                    .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
+                                    .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/1646126747rbc_logo.png"))
                                     .build())
                     .setAndroidParameters(
                             new DynamicLink.AndroidParameters.Builder("com.luta")

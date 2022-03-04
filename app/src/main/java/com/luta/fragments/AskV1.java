@@ -19,7 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.chip.ChipGroup;
 import com.luta.R;
-import com.luta.activities.AskQuestionScreenV1;
+import com.luta.activities.AskQuestionScreenV2;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.TrendingHashTagQuestions;
 import com.luta.adapters.AdapterFeedQAndA;
@@ -60,7 +60,7 @@ public class AskV1 extends Fragment {
                 return;
             }
 
-            Intent intent = new Intent(getActivity(), AskQuestionScreenV1.class);
+            Intent intent = new Intent(getActivity(), AskQuestionScreenV2.class);
             intent.putExtra("userModel", userModel);
             requireActivity().startActivityForResult(intent, 112);
         });

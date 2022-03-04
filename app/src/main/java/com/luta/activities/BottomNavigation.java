@@ -149,7 +149,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         });
 
         searchIcon.setOnClickListener(view -> {
-            Intent intent = new Intent(this, SearchQuestionScreen.class);
+            Intent intent = new Intent(this, SearchQuestionScreenV1.class);
             startActivity(intent);
         });
 
@@ -263,14 +263,14 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 editCarIcon.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("Questions");
+            titleText.setText("RBC Community Hub");
             isEditInterests = true;
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
-           /* if (searchIcon.getVisibility() != View.VISIBLE) {
+            if (searchIcon.getVisibility() != View.VISIBLE) {
                 searchIcon.setVisibility(View.VISIBLE);
-            }*/
+            }
         } else if (pageNum == 4) {
             titleText.setText(R.string.shop_green_text);
         } else if (pageNum == 5) {

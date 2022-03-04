@@ -368,6 +368,12 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void getBranches(Context context, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getStatesServiceCall("branch/metabranch");
+        servicecall(context, call, tag);
+    }
+
     //cityState
     public void getAllStatesOfCanada(Context context, String tag) {
         if (context != null && !isDestroyed()) {
@@ -925,7 +931,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getserviceCall("v1/questions/searchquestion?searchterm=" + searchterm + "&page=" + page, authToken);
+            Call<JsonElement> call = apiService.getserviceCall("v1/questions/searchquestion?searchterm=" + searchterm + "&page=" + page + "&recordsperpage=" + Commons.pageRecordSize, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -1162,12 +1168,12 @@ public class BaseActivity extends AppCompatActivity {
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://www.lutaapp.com?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
-                .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                .setDomainUriPrefix("https://rbcapp.page.link") // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setTitle(title)
                                 .setDescription(description)
-                                .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/16121750211024.png"))
+                                .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/1646126747rbc_logo.png"))
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
@@ -1207,7 +1213,7 @@ public class BaseActivity extends AppCompatActivity {
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://www.lutaapp.com?&certificate_url=" + pdfUrl))
-                .setDomainUriPrefix("https://luta.page.link") // Set parameters
+                .setDomainUriPrefix("https://rbcapp.page.link") // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setTitle(title)

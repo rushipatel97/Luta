@@ -1,15 +1,22 @@
 package com.luta.utils;
 
+import static androidx.core.content.ContextCompat.checkSelfPermission;
+
+import static com.luta.application.LutaApplication.getAppContext;
+
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.pm.PackageManager;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Build;
+import android.os.Environment;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
+import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -18,10 +25,13 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
+import com.ceylonlabs.imageviewpopup.ImagePopup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import com.luta.R;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
@@ -35,6 +45,7 @@ public class Commons {
     // 0=>electric, 1=>hybrid, 2=>gasoline
     //0=>My Car,1=>Public Transportation,2=>Car pool,3=>Motorbike,4=>Bike,5=>Walking
 
+    public static final int MY_PERMISSIONS_REQUEST_GALLERY = 333;
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
@@ -347,23 +358,25 @@ public class Commons {
     public static int categoryIndex(int i) {
         if (i == 0) {
             return 0;
-        } else if (i == 1) {
+        }/* else if (i == 1) {
             return 1;
-        } else if (i == 2) {
+        } */else if (i == 1) {
             return 2;
-        } else if (i == 3) {
+        } else if (i == 2) {
             return 3;
-        } else if (i == 4) {
+        } else if (i == 3) {
             return 4;
-        } else if (i == 5) {
+        } else if (i == 4) {
             return 8;
-        } else if (i == 6) {
+        }/* else if (i == 5) {
             return 9;
-        } else if (i == 7) {
+        }*/ else if (i == 5) {
             return 5;
-        } else if (i == 8) {
+        } else if (i == 6) {
             return 6;
-        } else if (i == 9) {
+        } else if (i == 7) {
+            return 10;
+        } else if (i == 8) {
             return 7;
         }
         return 0;
@@ -390,6 +403,8 @@ public class Commons {
             return 5;
         } else if (i == 9) {
             return 6;
+        } else if (i == 10) {
+            return 7;
         }
         return 0;
     }
@@ -533,5 +548,73 @@ public class Commons {
         InputMethodManager methodManager = (InputMethodManager) activity.getSystemService(Context.INPUT_METHOD_SERVICE);
         assert methodManager != null && view != null;
         methodManager.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
+    }
+
+    public static void displayImage(Context context, ImageView imageView) {
+        ImagePopup imagePopup = new ImagePopup(context);
+        imagePopup.setWindowHeight(800); // Optional
+        imagePopup.setWindowWidth(800); // Optional
+        imagePopup.setBackgroundColor(Color.BLACK);  // Optional
+        imagePopup.setFullScreen(true); // Optional
+        imagePopup.setHideCloseIcon(true);  // Optional
+        imagePopup.setImageOnClickClose(true);  // Optional
+
+        imagePopup.initiatePopup(imageView.getDrawable()); // Load Image from Drawable
+        imagePopup.viewPopup();
+    }
+
+    public static File createImageFile(Context context) {
+        File dir;
+        String dirPath;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            dirPath = context.getExternalFilesDir(null).getAbsolutePath();
+            dir = new File(dirPath);
+        } else {
+            dirPath = Environment.getExternalStorageDirectory().getAbsolutePath();
+            dir = new File(dirPath);
+        }
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File file = new File(dirPath);
+        return file;
+    }
+
+    public static boolean galleryPermissionCheck(Context context) {
+        return checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
+                checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static void callGalleryPermission(Context context) {
+        ActivityCompat.requestPermissions((Activity) context,
+                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE,
+                        Manifest.permission.WRITE_EXTERNAL_STORAGE},
+                MY_PERMISSIONS_REQUEST_GALLERY);
+    }
+
+    public static String store(Bitmap bm, String fileName) {
+        fileName = "." + fileName;
+        File dir;
+        String dirPath;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            dirPath = getAppContext().getExternalFilesDir(null).getAbsolutePath() + "/Screenshots";
+            dir = new File(dirPath);
+        } else {
+            dirPath = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Screenshots";
+            dir = new File(dirPath);
+        }
+        if (!dir.exists()) {
+            dir.mkdirs();
+        }
+        File file = new File(dirPath, fileName);
+        try {
+            FileOutputStream fOut = new FileOutputStream(file);
+            bm.compress(Bitmap.CompressFormat.PNG, 85, fOut);
+            fOut.flush();
+            fOut.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return file.getAbsolutePath();
     }
 }

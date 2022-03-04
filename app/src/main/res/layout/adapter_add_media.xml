@@ -10,11 +10,35 @@
         android:layout_width="110dp"
         android:layout_height="110dp"
         app:riv_oval="false"
+        android:scaleType="centerCrop"
         app:riv_corner_radius="10dp"
         app:riv_mutate_background="true"
         android:layout_marginStart="10dp"
         android:layout_marginTop="16dp"
         android:contentDescription="@string/app_name" />
+
+    <ImageView
+        android:id="@+id/playImageView"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:visibility="gone"
+        android:layout_marginStart="50dp"
+        android:src="@drawable/playbutton"
+        android:layout_marginTop="56dp"
+        android:contentDescription="@string/app_name" />
+
+    <ImageView
+        android:id="@+id/removeImageView"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:visibility="gone"
+        android:layout_marginTop="18.5dp"
+        android:layout_alignEnd="@+id/imageView"
+        android:layout_marginEnd="2.5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="9dp"
+        android:src="@drawable/cancel"
+        app:tint="@color/black" />
 
     <RelativeLayout
         android:id="@+id/relativeLayout"

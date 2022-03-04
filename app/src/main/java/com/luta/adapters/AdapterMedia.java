@@ -13,6 +13,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.luta.R;
+import com.luta.activities.AnswersScreen;
+import com.luta.activities.AskQuestionScreenV2;
 import com.luta.models.MediaPostModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
@@ -26,12 +28,16 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private RoundedImageView imageView;
+        private ImageView playImageView;
+        private ImageView removeImageView;
         private RelativeLayout relativeLayout;
 
         MyViewHolder(View view) {
             super(view);
+            playImageView = view.findViewById(R.id.playImageView);
             imageView = view.findViewById(R.id.imageView);
             relativeLayout = view.findViewById(R.id.relativeLayout);
+            removeImageView = view.findViewById(R.id.removeImageView);
         }
     }
 
@@ -53,6 +59,7 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
         if (position == mediaPostModels.size() - 1) {
             holder.relativeLayout.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);
+            holder.removeImageView.setVisibility(View.GONE);
 
             holder.relativeLayout.setOnClickListener(view -> {
                 StartImagePicker startImagePicker = (StartImagePicker) context;
@@ -61,9 +68,20 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
         } else {
             holder.relativeLayout.setVisibility(View.GONE);
             holder.imageView.setVisibility(View.VISIBLE);
+            holder.removeImageView.setVisibility(View.VISIBLE);
 
             Glide.with(context).load(mediaPostModels.get(position).media_thumb_url).into(holder.imageView);
+
+            if (mediaPostModels.get(position).media_type.equalsIgnoreCase("1")){
+                holder.playImageView.setVisibility(View.VISIBLE);
+            }else{
+                holder.playImageView.setVisibility(View.GONE);
+            }
         }
+
+        holder.removeImageView.setOnClickListener(view -> {
+            ((AskQuestionScreenV2) context).removeImage(position);
+        });
     }
 
     @Override

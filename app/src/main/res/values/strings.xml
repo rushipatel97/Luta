@@ -153,6 +153,7 @@
     <string name="address">Address</string>
     <string name="where_do_you_live">Where Do you live?</string>
     <string name="enter_your_province">Enter your Province</string>
+    <string name="select_your_branch">Select your Branch</string>
     <string name="select_your_city">Select Your City</string>
     <string name="furnace_age">Furnace Age</string>
     <string name="what_is_the_approximate_age_of_your_current_furnace">What is the approximate age of your current furnace?</string>
@@ -361,6 +362,7 @@
     <string name="select_make_text">Please select make</string>
     <string name="select_model_text">Please select model</string>
     <string name="enter_user_name">Please enter username</string>
+    <string name="select_branch_name">Select branch name</string>
     <string name="enter_email_txt">Please enter email address</string>
     <string name="email_te">Please enter valid email address</string>
     <string name="enter_pw_t">Please enter password</string>
@@ -466,6 +468,7 @@
     <string name="renewable_energy">Renewable Energy</string>
     <string name="travel">Travel</string>
     <string name="water">Water</string>
+    <string name="greenTips">Green Tips</string>
     <string name="other">Other</string>
     <string name="provide_valid_postal">Please provide a valid postal code.</string>
     <string name="yes">Yes</string>
@@ -487,4 +490,5 @@
     <string name="your_current_car">Your Current Car</string>
     <string name="new_gasoline_car">New Gasoline Car</string>
     <string name="new_ev_phev_car">New EV/PHEV Car</string>
+    <string name="okay">Okay</string>
 </resources>
