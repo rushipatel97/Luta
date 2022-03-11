@@ -5,6 +5,8 @@ import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
 import com.luta.models.LikeModel;
@@ -96,6 +98,12 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postFurnaceAudit(@Url String url, @Body FurnaceAuditModel furnaceAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postFoodAudit(@Url String url, @Body FoodModel furnaceAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postFlightAudit(@Url String url, @Body FlightModel furnaceAuditModel, @Header("Accesstoken") String authToken);
 
     @POST
     Call<JsonElement> postInHomeConsultation(@Url String url, @Body InHomeConsultationModel inHomeConsultationModel, @Header("Accesstoken") String authToken);

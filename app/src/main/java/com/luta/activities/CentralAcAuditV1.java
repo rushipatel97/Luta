@@ -1,0 +1,102 @@
+package com.luta.activities;
+
+import static com.luta.utils.Commons.airPostApi;
+import static com.luta.utils.Commons.airconditionPutApi;
+import static com.luta.utils.Commons.userId;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.gson.JsonElement;
+import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+
+public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface {
+
+    private ImageView oneTo5TextView, sixTo10TextView, elevenTo15TextView, fifteenPlusText;
+    private int furanceAge = 0;
+    private String stateName;
+    private String cityName;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ac_audit_age_v1);
+
+        stateName = getIntent().getStringExtra("stateName");
+        cityName = getIntent().getStringExtra("cityName");
+
+        setIds();
+    }
+
+    private void setIds() {
+        oneTo5TextView = findViewById(R.id.oneTo5TextView);
+        sixTo10TextView = findViewById(R.id.sixTo10TextView);
+        elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
+        fifteenPlusText = findViewById(R.id.fifteenPlusText);
+        TextView nextButton = findViewById(R.id.nextButton);
+
+        nextButton.setOnClickListener(view -> {
+
+            AirConditionAuditModel airConditionAuditModel = new AirConditionAuditModel();
+
+            airConditionAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+            airConditionAuditModel.current_furnace_age = String.valueOf(furanceAge);
+            airConditionAuditModel.state_name = stateName;
+            airConditionAuditModel.city_name = cityName;
+            airConditionAuditModel.postal_code = "";
+            airConditionAuditModel.status = "0";
+            airConditionAuditModel.user_control_ac = "1";
+            airConditionAuditModel.user_building_livein = "";
+
+            addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+        });
+
+        oneTo5TextView.setOnClickListener(view -> setRadioButtons(0));
+
+        sixTo10TextView.setOnClickListener(view -> setRadioButtons(1));
+
+        elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
+
+        fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+    }
+
+    private void setRadioButtons(int i) {
+        furanceAge = i;
+
+        oneTo5TextView.setImageResource(R.drawable.unselected_radio_button);
+        sixTo10TextView.setImageResource(R.drawable.unselected_radio_button);
+        elevenTo15TextView.setImageResource(R.drawable.unselected_radio_button);
+        fifteenPlusText.setImageResource(R.drawable.unselected_radio_button);
+
+        if (i == 0) {
+            oneTo5TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 1) {
+            sixTo10TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 2) {
+            elevenTo15TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 3) {
+            fifteenPlusText.setImageResource(R.drawable.selected_radio_button);
+        }
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
+            AirConditionAuditModel airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
+
+            LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            startActivity(intent);
+            finish();
+        }
+    }
+}

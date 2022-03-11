@@ -1,5 +1,6 @@
 package com.luta.fragments;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -16,6 +17,8 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.EnergyReport;
+import com.luta.activities.FlightWeekV1;
+import com.luta.activities.FoodEatV1;
 import com.luta.activities.FurnaceAddress;
 import com.luta.activities.RewardsScreen;
 import com.luta.activities.SelectYourCar;
@@ -24,8 +27,10 @@ import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.NrCanAutoMobileAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
-import static com.luta.utils.Commons.showSnackbar;
+import java.util.Calendar;
 
 public class Home extends Fragment {
 
@@ -39,6 +44,8 @@ public class Home extends Fragment {
     public FurnaceAuditModel furnaceAuditModel;
     ImageView editFurnaceIcon, centralAcEditIcon, autoMobileEditIcon;
     public TextView furnaceText, furnaceReportAuditText, centralAcText, centralAcTextReportAuditText, automobileText, automobileAuditReportText;
+    public TextView addYourFoodTextView;
+    public TextView addYourFlightTextView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -69,6 +76,8 @@ public class Home extends Fragment {
         centralAcTextReportAuditText = view.findViewById(R.id.centralAcTextReportAuditText);
         automobileText = view.findViewById(R.id.automobileText);
         automobileAuditReportText = view.findViewById(R.id.automobileAuditReportText);
+        addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
+        addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
 
         furnaceText.setText(getString(R.string.start_your_text));
         furnaceReportAuditText.setText(getString(R.string.furnace_audit_text));
@@ -76,6 +85,16 @@ public class Home extends Fragment {
         centralAcTextReportAuditText.setText(getString(R.string.central_ac_audit_text));
         automobileText.setText(getString(R.string.start_your_text));
         automobileAuditReportText.setText(getString(R.string.automobile_audit_textt));
+
+        addYourFoodTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FoodEatV1.class);
+            startActivityForResult(intent, 121);
+        });
+
+        addYourFlightTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FlightWeekV1.class);
+            startActivityForResult(intent, 122);
+        });
 
         plantLutaTrees.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), WebViewActivity.class);
@@ -242,6 +261,40 @@ public class Home extends Fragment {
         }
     }
 
+    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp) {
+        if (isFood) {
+            if (createTimeStamp == 0) {
+                int days = getDays(isFood);
+                if (days > 7) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                }
+            } else {
+                if (getDaysApi(createTimeStamp) > 7) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            if (createTimeStamp == 0) {
+                int days = getDays(isFood);
+                if (days > 7) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                }
+            } else {
+                if (getDaysApi(createTimeStamp) > 7) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                }
+            }
+        }
+    }
+
     private Intent setIntent(int i) {
         Intent intent = new Intent(getActivity(), EnergyReport.class);
         intent.putExtra("isFuranceAdded", isFuranceAdded);
@@ -269,5 +322,42 @@ public class Home extends Fragment {
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
         return intent;
+    }
+
+    private int getDays(boolean isFood) {
+        Calendar cal = Calendar.getInstance();
+
+        long timestamp;
+        if (isFood) {
+            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.foodDate, 0);
+        } else {
+            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.flighDate, 0);
+        }
+        long diff = timestamp - cal.getTimeInMillis();
+        long seconds = diff / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        return (int) (hours / 24);
+    }
+
+    private int getDaysApi(long timestamp) {
+        Calendar cal = Calendar.getInstance();
+
+        long diff = timestamp - cal.getTimeInMillis();
+        long seconds = diff / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        return (int) (hours / 24);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+            ((BottomNavigation) getActivity()).getFood(getActivity(), Commons.getFood);
+        } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
+            ((BottomNavigation) getActivity()).getFlightAudit(getActivity(), Commons.getFlight);
+        }
     }
 }

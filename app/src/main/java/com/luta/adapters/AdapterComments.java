@@ -3,7 +3,6 @@ package com.luta.adapters;
 import static com.luta.utils.Commons.filter;
 import static com.luta.utils.Commons.getMultipleTags;
 import static com.luta.utils.Commons.getMultipleUsername;
-import static com.luta.utils.Commons.userId;
 
 import android.content.Context;
 import android.content.Intent;
@@ -27,7 +26,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.OtherUserProfileScreen;
 import com.luta.activities.ReplyScreen;
+import com.luta.activities.VideoScreen;
 import com.luta.models.AnswerModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
@@ -47,7 +48,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
     private int fk_answer_id = 0;
     private int fk_question_id = 0;
 
-    public class MyViewHolder extends RecyclerView.ViewHolder {
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView userNameTextView;
         private final TextView designationTextView;
@@ -55,6 +56,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         private final TextView likeCountTextView;
         private final TextView dislikeCountTextView;
         private final TextView commentTextView;
+        private final TextView repliesCountTextView;
         private final CircleImageView userImageview;
         private final ImageView dislikeImageView;
         private final ImageView likeImageView;
@@ -62,6 +64,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         private final ImageView moreImageView;
         private final RoundedImageView mediaImageView;
         private final RecyclerView replyRecyclerView;
+        private final ImageView playImageView1;
 
         MyViewHolder(View view) {
             super(view);
@@ -78,6 +81,8 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             moreImageView = view.findViewById(R.id.moreImageView);
             replyRecyclerView = view.findViewById(R.id.replyRecyclerView);
             mediaImageView = view.findViewById(R.id.mediaImageView);
+            repliesCountTextView = view.findViewById(R.id.repliesCountTextView);
+            playImageView1 = view.findViewById(R.id.playImageView1);
         }
     }
 
@@ -146,13 +151,54 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }
 
+        if (fk_question_id > 0) {
+            holder.repliesCountTextView.setVisibility(View.GONE);
+        } else {
+            if (model.replyCount > 0) {
+                holder.repliesCountTextView.setVisibility(View.VISIBLE);
+            } else {
+                holder.repliesCountTextView.setVisibility(View.GONE);
+            }
+        }
+
         if (model.MediaPostInfo.size() > 0) {
             holder.mediaImageView.setVisibility(View.VISIBLE);
             Glide.with(context).load(model.MediaPostInfo.get(0).media_url).into(holder.mediaImageView);
-            holder.mediaImageView.setOnClickListener(view -> Commons.displayImage(context, holder.mediaImageView));
+            if (model.MediaPostInfo.get(0).media_type != null && model.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
+                holder.playImageView1.setVisibility(View.VISIBLE);
+            } else {
+                holder.playImageView1.setVisibility(View.GONE);
+            }
+            holder.mediaImageView.setOnClickListener(view -> {
+
+                if (holder.playImageView1.getVisibility() == View.VISIBLE) {
+                    Intent intent = new Intent(context, VideoScreen.class);
+                    intent.putExtra("url", model.MediaPostInfo.get(0).media_url);
+                    context.startActivity(intent);
+                } else {
+                    Commons.displayImage(context, holder.mediaImageView);
+                }
+            });
         } else {
             holder.mediaImageView.setVisibility(View.GONE);
         }
+
+        holder.userImageview.setOnClickListener(view -> {
+            Intent intent = new Intent(context, OtherUserProfileScreen.class);
+            intent.putExtra("userId", model.userModel.id);
+            context.startActivity(intent);
+        });
+
+        holder.userNameTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(context, OtherUserProfileScreen.class);
+            intent.putExtra("userId", model.userModel.id);
+            context.startActivity(intent);
+        });
+
+        holder.repliesCountTextView.setOnClickListener(view -> {
+            ReplyComment replyComment = (ReplyComment) context;
+            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, false);
+        });
 
         holder.likeImageView.setOnClickListener(view -> {
 
@@ -202,12 +248,12 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         holder.commentImageView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, fk_answer_id > 0);
+            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, true);
         });
 
         holder.commentTextView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, fk_answer_id > 0);
+            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, true);
         });
 
         holder.moreImageView.setOnClickListener(view -> {
@@ -216,13 +262,13 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             PopupMenu popup = new PopupMenu(context, holder.moreImageView);
             if (model.fkUserId == userId) {
                 popup.getMenuInflater().inflate(R.menu.popup_report_mine, popup.getMenu());
-            }else{
+            } else {
                 popup.getMenuInflater().inflate(R.menu.popup_report, popup.getMenu());
             }
 
             popup.setOnMenuItemClickListener(item -> {
 
-                if (item.getItemId() == R.id.edit){
+                if (item.getItemId() == R.id.edit) {
 
                     Intent intent = new Intent(context, ReplyScreen.class);
                     intent.putExtra("answerModel", model);
@@ -235,10 +281,10 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                     }
                     context.startActivity(intent);
 
-                }else if (item.getItemId() == R.id.delete){
+                } else if (item.getItemId() == R.id.delete) {
                     DeleteAnswer deleteAnswer = (DeleteAnswer) context;
                     deleteAnswer.deleteAnswe(model.id);
-                }else {
+                } else {
                     ReportUser reportUser = (ReportUser) context;
                     reportUser.report(model.userModel.id, model.id);
                 }
@@ -268,7 +314,6 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
     private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {
         SpannableString ss = new SpannableString(s);
         for (int j = 0; j < tag.size(); j++) {
-            final int finalJ = j;
             ClickableSpan clickableSpan = new ClickableSpan() {
                 @Override
                 public void onClick(@NonNull View textView) {

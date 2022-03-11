@@ -38,8 +38,8 @@
         android:layout_height="18dp"
         android:layout_below="@+id/userNameTextView"
         android:layout_marginStart="8dp"
-        android:layout_marginEnd="10dp"
         android:layout_marginTop="-2dp"
+        android:layout_marginEnd="10dp"
         android:layout_toEndOf="@id/userImageview"
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
@@ -79,17 +79,35 @@
         android:id="@+id/mediaImageView"
         android:layout_width="110dp"
         android:layout_height="110dp"
-        android:layout_toEndOf="@+id/userImageview"
         android:layout_below="@id/descriptionTextView"
         android:layout_marginStart="8dp"
         android:layout_marginTop="7.5dp"
         android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:contentDescription="@string/app_name"
         android:scaleType="centerCrop"
-        app:riv_oval="false"
+        android:visibility="gone"
         app:riv_corner_radius="10dp"
         app:riv_mutate_background="true"
+        app:riv_oval="false" />
+
+    <ImageView
+        android:id="@+id/playImageView1"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_below="@id/descriptionTextView"
+        android:layout_alignStart="@+id/mediaImageView"
+        android:layout_alignTop="@+id/mediaImageView"
+        android:layout_alignEnd="@+id/mediaImageView"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="30dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/playbutton"
         android:visibility="gone"
-        android:contentDescription="@string/app_name" />
+        app:tint="@color/appGreen" />
 
     <ImageView
         android:id="@+id/likeImageView"
@@ -126,18 +144,17 @@
         android:layout_below="@id/mediaImageView"
         android:layout_gravity="center"
         android:layout_marginStart="15dp"
-        android:visibility="gone"
         android:layout_marginTop="8dp"
         android:layout_toEndOf="@+id/likeCountTextView"
         android:contentDescription="@string/app_name"
         android:padding="3dp"
-        android:src="@drawable/dislike_new" />
+        android:src="@drawable/dislike_new"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/dislikeCountTextView"
         android:layout_width="wrap_content"
         android:layout_height="24dp"
-        android:visibility="gone"
         android:layout_below="@id/mediaImageView"
         android:layout_marginStart="5dp"
         android:layout_marginTop="8dp"
@@ -146,7 +163,8 @@
         android:gravity="bottom"
         android:textColor="#353635"
         android:textFontWeight="400"
-        android:textSize="14dp" />
+        android:textSize="14dp"
+        android:visibility="gone" />
 
 
     <ImageView
@@ -176,20 +194,41 @@
         android:textFontWeight="400"
         android:textSize="14dp" />
 
+    <TextView
+        android:id="@+id/repliesCountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/likeImageView"
+        android:layout_marginStart="-5dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@+id/userImageview"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:paddingStart="10dp"
+        android:paddingTop="5dp"
+        android:paddingEnd="10dp"
+        android:paddingBottom="6dp"
+        android:text="View Reply"
+        android:textColor="@color/appGreen"
+        android:textSize="11.5dp"
+        android:visibility="gone" />
+
     <View
         android:id="@+id/viewLine1"
         android:layout_width="wrap_content"
         android:layout_height="5dp"
-        android:layout_below="@id/likeImageView"
+        android:layout_below="@id/repliesCountTextView"
         android:layout_marginTop="15dp"
-        android:visibility="gone"
-        android:background="#EFEFEF" />
+        android:background="#EFEFEF"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/replyRecyclerView"
-        android:layout_below="@+id/viewLine1"
-        android:nestedScrollingEnabled="false"
-        android:layout_toEndOf="@id/userImageview"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/viewLine1"
+        android:layout_toEndOf="@id/userImageview"
+        android:nestedScrollingEnabled="false" />
 </RelativeLayout>

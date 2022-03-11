@@ -6,6 +6,8 @@ import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.changePassword;
+import static com.luta.utils.Commons.getFlight;
+import static com.luta.utils.Commons.getFood;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
@@ -49,6 +51,8 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.LikeModel;
 import com.luta.models.NotificationsModel;
@@ -90,7 +94,7 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
     private Challenge challenge;
     private int apiCounter;
     private int unread = 0;
-    private int totalApiCount = 10;
+    private int totalApiCount = 12;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -427,6 +431,22 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
             if (nrCanAutoMobileAuditModels.size() > 0) {
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
+            }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(getFood)) {
+            ArrayList<FoodModel> foodModels = FoodModel.getFood(jsonElement);
+            if (foodModels.size() > 0) {
+                home.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp);
+            }else{
+                home.setVisibilityForFoodFLight(true, 0);
+            }
+            counter();
+        } else if (apiTag.equalsIgnoreCase(getFlight)) {
+            ArrayList<FlightModel> flightModels = FlightModel.getFlight(jsonElement);
+            if (flightModels.size() > 0) {
+                home.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp);
+            }else{
+                home.setVisibilityForFoodFLight(false, 0);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
@@ -873,6 +893,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
         getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
         getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
+        getFood(this, getFood);
+        getFlightAudit(this, getFlight);
 
         FirebaseDynamicLinks.getInstance()
                 .getDynamicLink(getIntent())

@@ -36,7 +36,9 @@ public class UserModel implements Parcelable {
     public int UserFollowingsInfo;
     public int emulative_score;
     public int TreePlantedInfo;
-    public String brand_code;
+    public String branch_code;
+    public String eat_meat;
+    public String air_travel_every_year;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
 
@@ -107,8 +109,9 @@ public class UserModel implements Parcelable {
         UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
         emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
-        brand_code = Commons.getJsonString(jsonObject, "brand_code");
-
+        branch_code = Commons.getJsonString(jsonObject, "branch_code");
+        eat_meat = Commons.getJsonString(jsonObject, "eat_meat");
+        air_travel_every_year = Commons.getJsonString(jsonObject, "air_travel_every_year");
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null) {
@@ -148,7 +151,9 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.UserFollowingsInfo);
         dest.writeInt(this.emulative_score);
         dest.writeInt(this.TreePlantedInfo);
-        dest.writeString(this.brand_code);
+        dest.writeString(this.branch_code);
+        dest.writeString(this.eat_meat);
+        dest.writeString(this.air_travel_every_year);
         dest.writeParcelable(this.carModel, flags);
         dest.writeTypedList(this.userCategoryInfo);
     }
@@ -176,7 +181,9 @@ public class UserModel implements Parcelable {
         this.UserFollowingsInfo = source.readInt();
         this.emulative_score = source.readInt();
         this.TreePlantedInfo = source.readInt();
-        this.brand_code = source.readString();
+        this.branch_code = source.readString();
+        this.eat_meat = source.readString();
+        this.air_travel_every_year = source.readString();
         this.carModel = source.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = source.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }
@@ -204,7 +211,9 @@ public class UserModel implements Parcelable {
         this.UserFollowingsInfo = in.readInt();
         this.emulative_score = in.readInt();
         this.TreePlantedInfo = in.readInt();
-        this.brand_code = in.readString();
+        this.branch_code = in.readString();
+        this.eat_meat = in.readString();
+        this.air_travel_every_year = in.readString();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }

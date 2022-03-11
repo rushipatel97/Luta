@@ -430,6 +430,131 @@
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/flighCalculatorView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="100dp"
+                android:layout_below="@id/viewGHGCoinsView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/flighImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/flight" />
+
+                <TextView
+                    android:id="@+id/fightText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/flighImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="@string/flight"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/viewFlightReport"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/fightText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/flighImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/viewReport"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/addYourFlightTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/viewFlightReport"
+                    android:layout_marginEnd="50dp"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:layout_toEndOf="@id/flighImageView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/addReportFlight"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/foodCalculatorView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="100dp"
+                android:layout_below="@id/flighCalculatorView"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="15dp"
+                android:layout_marginBottom="15dp"
+                android:background="@drawable/white_box"
+                android:elevation="2dp">
+
+                <ImageView
+                    android:id="@+id/foodImageView"
+                    android:layout_width="100dp"
+                    android:layout_height="80dp"
+                    android:layout_centerVertical="true"
+                    android:padding="14dp"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/food"
+                    android:contentDescription="@string/app_name" />
+
+                <TextView
+                    android:id="@+id/foodText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="50dp"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/foodImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="bottom"
+                    android:text="@string/food"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:id="@+id/viewTextView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/foodText"
+                    android:layout_marginEnd="50dp"
+                    android:layout_toEndOf="@id/foodImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/viewReport"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/addYourFoodTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/viewTextView2"
+                    android:layout_marginEnd="50dp"
+                    android:visibility="gone"
+                    android:gravity="center"
+                    android:layout_toEndOf="@id/foodImageView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="@string/addReport"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp"/>
+            </RelativeLayout>
         </RelativeLayout>
     </ScrollView>
 </RelativeLayout>

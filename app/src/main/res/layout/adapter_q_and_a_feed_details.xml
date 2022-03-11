@@ -28,7 +28,6 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:minHeight="40dp"
-        android:text="Nihar Patel"
         android:textColor="@color/blackShade1"
         android:textFontWeight="600"
         android:textSize="15dp" />
@@ -46,7 +45,6 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:minHeight="40dp"
-        android:text="Founder, CEO at Google"
         android:textColor="#5B5B5B"
         android:textFontWeight="400"
         android:textSize="12dp" />
@@ -62,7 +60,6 @@
         android:layout_marginEnd="10dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
-        android:text="2m ago"
         android:textColor="#979797"
         android:textFontWeight="400"
         android:textSize="12dp" />
@@ -76,7 +73,8 @@
         android:layout_marginTop="18dp"
         android:layout_marginEnd="10dp"
         android:orientation="horizontal"
-        android:weightSum="2">
+        android:weightSum="2"
+        android:baselineAligned="false">
 
         <RelativeLayout
             android:layout_width="0dp"
@@ -88,15 +86,14 @@
                 android:id="@+id/imageView1"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:scaleType="centerCrop"
                 android:background="@color/background"
-                app:riv_oval="false"
-                app:riv_corner_radius="10dp"
-                app:riv_border_color="#000000"
-                app:riv_mutate_background="true"
                 android:contentDescription="@string/app_name"
                 android:overScrollMode="never"
-                android:src="@drawable/applogofirebase" />
+                android:scaleType="centerCrop"
+                app:riv_border_color="#000000"
+                app:riv_corner_radius="10dp"
+                app:riv_mutate_background="true"
+                app:riv_oval="false" />
 
             <ImageView
                 android:id="@+id/playImageView1"
@@ -125,7 +122,6 @@
                 android:contentDescription="@string/app_name"
                 android:overScrollMode="never"
                 android:scaleType="centerCrop"
-                android:src="@drawable/applogofirebase"
                 app:riv_border_color="#000000"
                 app:riv_corner_radius="10dp"
                 app:riv_mutate_background="true"
@@ -181,7 +177,6 @@
         android:ellipsize="end"
         android:fontFamily="@font/poppins_light"
         android:gravity="bottom"
-        android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking.It is a long established fact that a reader will be distracted by the readable content of a page when looking.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking."
         android:textColor="#353635"
         android:textFontWeight="700"
         android:textSize="14dp" />
@@ -232,7 +227,6 @@
         android:layout_toEndOf="@+id/likeImageView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />
@@ -291,7 +285,6 @@
         android:layout_toStartOf="@+id/shareImageView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />

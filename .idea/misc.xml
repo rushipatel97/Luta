@@ -5,6 +5,9 @@
       <map>
         <entry key="app/src/main/res/drawable/edittext_background.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/selected_button.xml" value="0.20625" />
+        <entry key="app/src/main/res/layout/ac_address_que_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/ac_audit_age_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/ac_building_type_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/actitivty_ask_que.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/actitivty_ask_que_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_add_car.xml" value="0.191015625" />
@@ -33,8 +36,17 @@
         <entry key="app/src/main/res/layout/adapter_redeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_resource.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_tree_planted.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.19308943089430894" />
+        <entry key="app/src/main/res/layout/daily_ghg_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/flight_control_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/flight_details_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/flight_week_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/food_control_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/food_weekly_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/fragment_home.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_more.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/furnace_age_earn_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/furnace_building_type_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.22" />
         <entry key="app/src/main/res/layout/furnace_select_image_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />

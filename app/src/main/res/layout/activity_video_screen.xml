@@ -41,11 +41,18 @@
 
     </RelativeLayout>
 
-    <VideoView
+   <!-- <VideoView
         android:layout_below="@+id/topLayout"
         android:id="@+id/videoView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"/>-->
+
+    <com.devbrackets.android.exomedia.ui.widget.EMVideoView
+        android:layout_below="@+id/topLayout"
+        android:id="@+id/videoView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:useDefaultControls="true"/>
 
 
 </RelativeLayout>

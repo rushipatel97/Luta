@@ -10,6 +10,7 @@ import static com.luta.utils.Commons.getQuestionsByUser;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.view.Gravity;
@@ -124,11 +125,25 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             userNameTextView.setText(userModel.full_name);
             Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(profileImageView);
 
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
             profileImageView.setOnClickListener(view -> {
-                Commons.displayImage(this, profileImageView);
+                if (userId == userModel.id) {
+                    Intent intent = new Intent(this, ProfileImageScreen.class);
+                    intent.putExtra("userModel", userModel);
+                    startActivityForResult(intent, 125);
+                } else {
+                    Commons.displayImage(this, profileImageView);
+                }
             });
 
-            setFollowView(userModel.isFollowingByYou);
+            if (userId == userModel.id) {
+                followTextView.setVisibility(View.GONE);
+                followingRelativeLayout.setVisibility(View.GONE);
+            } else {
+                setFollowView(userModel.isFollowingByYou);
+            }
+
 
             getQuestionByUser(this, userModel.id, whichSelected, 1, getQuestionsByUser);
         }

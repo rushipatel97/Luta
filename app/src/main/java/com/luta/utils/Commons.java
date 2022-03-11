@@ -90,6 +90,7 @@ public class Commons {
     public static final String carMake = "carMake";
     public static final String carModel = "carModel";
     public static final String updateCar = "updateCar";
+    public static final String updateUser = "updateUser";
     public static final String addCar = "addCar";
     public static final String gasolineGetYearApi = "gasolineGetYearApi";
     public static final String gasolineGetMakeApi = "gasolineGetMakeApi";
@@ -121,6 +122,7 @@ public class Commons {
     public static final String addQuestions = "addQuestions";
     public static final String updateQuestions = "updateQuestions";
     public static final String getAnswers = "getAnswers";
+    public static final String getAnswersChild = "getAnswersChildgetAnswersChild";
     public static final String getAnswersReply = "getAnswersReply";
     public static final String postAnswers = "postAnswers";
     public static final String likeQuestionAnswers = "likeQuestionAnswers";
@@ -128,6 +130,19 @@ public class Commons {
     public static final String deleteAnswers = "deleteAnswers";
     public static final String getQuestionsByUser = "getQuestionsByUser";
     public static final String getOtherUser = "getOtherUser";
+    public static final String addFood = "addFood";
+    public static final String addFlight = "addFlight";
+    public static final String getFlight = "getFlight";
+    public static final String getFood = "getFood";
+
+    /*Preferences*/
+    public static final String furnaceAdded = "furnaceAdded";
+    public static final String acAdded = "acAdded";
+    public static final String dailyGhgAdded = "dailyGhgAdded";
+    public static final String flightAdded = "flightAdded";
+    public static final String foodAdded = "foodAdded";
+    public static final String flighDate = "flighDate";
+    public static final String foodDate = "foodDate";
 
     public static final int pageRecordSize = 50;
 

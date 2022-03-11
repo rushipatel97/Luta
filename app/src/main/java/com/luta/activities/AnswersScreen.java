@@ -1,10 +1,16 @@
 package com.luta.activities;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
 import static com.luta.activities.QAndAListing.dpToPx;
+import static com.luta.utils.Commons.callGalleryPermission;
+import static com.luta.utils.Commons.galleryPermissionCheck;
 import static com.luta.utils.Commons.getLevel;
 import static com.luta.utils.Commons.showKeyboard;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -20,13 +26,16 @@ import android.text.style.ForegroundColorSpan;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -34,6 +43,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.JsonElement;
+import com.iceteck.silicompressorr.FileUtils;
+import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.R;
 import com.luta.adapters.AdapterComments;
 import com.luta.adapters.AdapterImages;
@@ -76,6 +87,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private ArrayList<UserModel> sendUsersToComment = new ArrayList<>();
     private AdapterComments adapterComments;
     private RecyclerView imagesRecyclerView;
+    private ScrollView scrollView;
     private ImageView imageUploadImageView;
     private AdapterComments.MyViewHolder holder;
     private ArrayList<MediaPostModel> imageModels = new ArrayList<>();
@@ -85,6 +97,21 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private int total = 0;
     private ArrayList<String> urls = new ArrayList<>();
     private ProgressDialog progressDialog;
+    private Uri uri = null;
+    private TextView userNameTextView;
+    private TextView questionTextView;
+    private TextView designationTextView;
+    private TextView timeTextView;
+    private TextView descriptionTextView;
+    private TextView commentTextView;
+    private RoundedImageView imageView1;
+    private RoundedImageView imageView2;
+    private ImageView playImageView1;
+    private ImageView playImageView2;
+    private LinearLayout imagesLinear;
+    private TextView imagesCountTextView;
+    private CircleImageView userImageview;
+    private RoundedImageView textCountView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -96,59 +123,35 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         questionModel = getIntent().getParcelableExtra("questionModel");
 
+        scrollView = findViewById(R.id.scrollView);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
         answerEditText = findViewById(R.id.answerEditText);
         ImageView sendImageView = findViewById(R.id.sendImageView);
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         ImageView shareImageView = findViewById(R.id.shareImageView);
         recyclerView = findViewById(R.id.recyclerView);
-        CircleImageView userImageview = findViewById(R.id.userImageview);
+        userImageview = findViewById(R.id.userImageview);
         sortedTextView = findViewById(R.id.sortedTextView);
-        TextView questionTextView = findViewById(R.id.questionTextView);
-        TextView userNameTextView = findViewById(R.id.userNameTextView);
-        TextView designationTextView = findViewById(R.id.designationTextView);
-        TextView timeTextView = findViewById(R.id.timeTextView);
-        TextView descriptionTextView = findViewById(R.id.descriptionTextView);
+        userNameTextView = findViewById(R.id.userNameTextView);
+        questionTextView = findViewById(R.id.questionTextView);
+        designationTextView = findViewById(R.id.designationTextView);
+        timeTextView = findViewById(R.id.timeTextView);
+        descriptionTextView = findViewById(R.id.descriptionTextView);
+        commentTextView = findViewById(R.id.commentTextView);
+        imageView1 = findViewById(R.id.imageView1);
+        imageView2 = findViewById(R.id.imageView2);
+        playImageView1 = findViewById(R.id.playImageView1);
+        playImageView2 = findViewById(R.id.playImageView2);
+        imagesLinear = findViewById(R.id.imagesLinear);
+        imagesCountTextView = findViewById(R.id.imagesCountTextView);
         likeCountTextView = findViewById(R.id.likeCountTextView);
         dislikeCountTextView = findViewById(R.id.dislikeCountTextView);
-        TextView commentTextView = findViewById(R.id.commentTextView);
-        RoundedImageView imageView1 = findViewById(R.id.imageView1);
-        RoundedImageView imageView2 = findViewById(R.id.imageView2);
-        ImageView playImageView1 = findViewById(R.id.playImageView1);
-        ImageView playImageView2 = findViewById(R.id.playImageView2);
-        LinearLayout imagesLinear = findViewById(R.id.imagesLinear);
-        RoundedImageView textCountView = findViewById(R.id.textCountView);
-        TextView imagesCountTextView = findViewById(R.id.imagesCountTextView);
+        textCountView = findViewById(R.id.textCountView);
         dislikeImageView = findViewById(R.id.dislikeImageView);
         likeImageView = findViewById(R.id.likeImageView);
         crossImageView = findViewById(R.id.crossImageView);
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
-
-        Glide.with(this).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(userImageview);
-        userImageview.setOnClickListener(view -> Commons.displayImage(this, userImageview));
-        questionTextView.setText(questionModel.title);
-        userNameTextView.setText(questionModel.userModel.full_name);
-        designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
-
-        CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
-        timeTextView.setText(dateStr);
-
-        HashTagHelper mTextHashTagHelper = HashTagHelper.Creator.create(getResources().getColor(R.color.appGreen), hashTag -> {
-            Intent intent = new Intent(this, TrendingHashTagQuestions.class);
-            intent.putExtra("hashtag", "#" + hashTag);
-            startActivity(intent);
-        });
-
-        mTextHashTagHelper.handle(descriptionTextView);
-
-        descriptionTextView.setText(questionModel.description);
-
-        likeCountTextView.setText(String.valueOf(questionModel.likeCount));
-        dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
-        commentTextView.setText(String.valueOf(questionModel.replyCount));
-
-        setLikeDislike();
 
         crossImageView.setOnClickListener(v -> {
             fk_answer_id = 0;
@@ -224,60 +227,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             intent.putExtra("userId", questionModel.userModel.id);
             startActivity(intent);
         });
-
-        if (questionModel.MediaPostInfo.size() > 0) {
-            imagesLinear.setVisibility(View.VISIBLE);
-            Glide.with(this).load(questionModel.MediaPostInfo.get(0).media_url).into(imageView1);
-
-            if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")){
-                playImageView1.setVisibility(View.VISIBLE);
-            }else{
-                playImageView1.setVisibility(View.GONE);
-            }
-            imageView1.setOnClickListener(view -> {
-                if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")){
-                    Intent intent = new Intent(this, VideoScreen.class);
-                    intent.putExtra("url", questionModel.MediaPostInfo.get(0).media_url);
-                    startActivity(intent);
-                }else {
-                    Commons.displayImage(this, imageView1);
-                }
-            });
-
-            if (questionModel.MediaPostInfo.size() > 1) {
-                Glide.with(this).load(questionModel.MediaPostInfo.get(1).media_url).into(imageView2);
-
-                if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")){
-                    playImageView2.setVisibility(View.VISIBLE);
-                }else{
-                    playImageView2.setVisibility(View.GONE);
-                }
-            } else {
-                imagesLinear.setWeightSum(1);
-                imagesLinear.invalidate();
-                imageView2.setVisibility(View.GONE);
-            }
-
-            if (questionModel.MediaPostInfo.size() > 2) {
-                textCountView.setVisibility(View.VISIBLE);
-                imagesCountTextView.setVisibility(View.VISIBLE);
-                imagesCountTextView.setText("+" + (questionModel.MediaPostInfo.size() - 2));
-            } else {
-                textCountView.setVisibility(View.GONE);
-                imagesCountTextView.setVisibility(View.GONE);
-                imageView2.setOnClickListener(view -> {
-                    if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")){
-                        Intent intent = new Intent(this, VideoScreen.class);
-                        intent.putExtra("url", questionModel.MediaPostInfo.get(1).media_url);
-                        startActivity(intent);
-                    }else {
-                        Commons.displayImage(this, imageView2);
-                    }
-                });
-            }
-        } else {
-            imagesLinear.setVisibility(View.GONE);
-        }
 
         answerEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -369,31 +318,122 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         });
 
         imageUploadImageView.setOnClickListener(view -> {
-            ImagePicker.Companion.with(this).crop().compress(1024)
-                    .maxResultSize(1080, 1080).start();
+            showMediaDialog();
         });
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
-        getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
+        getQuestionById(this, questionModel.id, Commons.getQuestionsBYidApi);
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
+        if(apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)){
+
+            Glide.with(this).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(userImageview);
+            userImageview.setOnClickListener(view -> Commons.displayImage(this, userImageview));
+            questionTextView.setText(questionModel.title);
+            userNameTextView.setText(questionModel.userModel.full_name);
+            designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
+
+            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            timeTextView.setText(dateStr);
+
+            HashTagHelper mTextHashTagHelper = HashTagHelper.Creator.create(getResources().getColor(R.color.appGreen), hashTag -> {
+                Intent intent = new Intent(this, TrendingHashTagQuestions.class);
+                intent.putExtra("hashtag", "#" + hashTag);
+                startActivity(intent);
+            });
+
+            mTextHashTagHelper.handle(descriptionTextView);
+
+            descriptionTextView.setText(questionModel.description);
+
+            likeCountTextView.setText(String.valueOf(questionModel.likeCount));
+            dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
+            commentTextView.setText(String.valueOf(questionModel.replyCount));
+
+            setLikeDislike();
+
+            if (questionModel.MediaPostInfo.size() > 0) {
+                imagesLinear.setVisibility(View.VISIBLE);
+                Glide.with(this).load(questionModel.MediaPostInfo.get(0).media_url).into(imageView1);
+
+                if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
+                    playImageView1.setVisibility(View.VISIBLE);
+                } else {
+                    playImageView1.setVisibility(View.GONE);
+                }
+                imageView1.setOnClickListener(view -> {
+                    if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
+                        Intent intent = new Intent(this, VideoScreen.class);
+                        intent.putExtra("url", questionModel.MediaPostInfo.get(0).media_url);
+                        startActivity(intent);
+                    } else {
+                        Commons.displayImage(this, imageView1);
+                    }
+                });
+
+                if (questionModel.MediaPostInfo.size() > 1) {
+                    Glide.with(this).load(questionModel.MediaPostInfo.get(1).media_url).into(imageView2);
+
+                    if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")) {
+                        playImageView2.setVisibility(View.VISIBLE);
+                    } else {
+                        playImageView2.setVisibility(View.GONE);
+                    }
+                } else {
+                    imagesLinear.setWeightSum(1);
+                    imagesLinear.invalidate();
+                    imageView2.setVisibility(View.GONE);
+                }
+
+                if (questionModel.MediaPostInfo.size() > 2) {
+                    textCountView.setVisibility(View.VISIBLE);
+                    imagesCountTextView.setVisibility(View.VISIBLE);
+                    imagesCountTextView.setText("+" + (questionModel.MediaPostInfo.size() - 2));
+                } else {
+                    textCountView.setVisibility(View.GONE);
+                    imagesCountTextView.setVisibility(View.GONE);
+                    imageView2.setOnClickListener(view -> {
+                        if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")) {
+                            Intent intent = new Intent(this, VideoScreen.class);
+                            intent.putExtra("url", questionModel.MediaPostInfo.get(1).media_url);
+                            startActivity(intent);
+                        } else {
+                            Commons.displayImage(this, imageView2);
+                        }
+                    });
+                }
+            } else {
+                imagesLinear.setVisibility(View.GONE);
+            }
+
+            if (scrollView.getVisibility() == View.GONE) {
+                scrollView.setVisibility(View.VISIBLE);
+            }
+
+            getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
+        }else if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
 
+            if (fk_answer_id != 0) {
+                crossImageView.performClick();
+            }
+
+            adapterComments = new AdapterComments(this, answerModels);
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            recyclerView.setAdapter(adapterComments);
+        } else if (apiTag.equalsIgnoreCase(Commons.getAnswersChild)) {
+            ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
             if (fk_answer_id != 0) {
                 if (adapterComments != null) {
                     adapterComments.setAdapter(answerModels, fk_answer_id, questionModel.id, holder);
                 }
                 crossImageView.performClick();
-            } else {
-                adapterComments = new AdapterComments(this, answerModels);
-                recyclerView.setLayoutManager(new LinearLayoutManager(this));
-                recyclerView.setAdapter(adapterComments);
             }
         } else if (apiTag.equalsIgnoreCase("postanswer")) {
+            removeImage();
             getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
         } else if (apiTag.equalsIgnoreCase("imageuploadNew")) {
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
@@ -515,9 +555,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
             showKeyboard(this);
         } else {
-            answerEditText.requestFocus();
-            showKeyboard(this);
-            getAnswerV1(this, questionModel.id, fk_answer_id, whichSelected, Commons.getAnswers);
+            getAnswerV1(this, questionModel.id, fk_answer_id, whichSelected, Commons.getAnswersChild);
         }
     }
 
@@ -531,13 +569,24 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == ImagePicker.REQUEST_CODE && resultCode == RESULT_OK) {
+        if (requestCode == REQUEST_VIDEO_TRIMMER && resultCode == RESULT_OK) {
+            final Uri selectedUri = data.getData();
+            if (selectedUri != null) {
+                startTrimActivity(selectedUri);
+            } else {
+                if (!isDestroyed()) {
+                    showMessage("Cannot retrieve selected video");
+                }
+            }
+        } else if (requestCode == ImagePicker.REQUEST_CODE && resultCode == RESULT_OK) {
             if (data != null) {
                 Uri fileUri = data.getData();
                 uris.add(fileUri);
 
                 imageModels = new ArrayList<>();
-                imageModels.add(new MediaPostModel(fileUri.getPath()));
+                MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                mediaPostModel.media_type = "0";
+                imageModels.add(mediaPostModel);
 
                 AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
                 LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
@@ -553,6 +602,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     public void removeImage() {
         imageModels = new ArrayList<>();
         uris = new ArrayList<>();
+        urls = new ArrayList<>();
 
         imagesRecyclerView.setVisibility(View.GONE);
         imageUploadImageView.setVisibility(View.VISIBLE);
@@ -563,8 +613,14 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         progressDialog = ProgressDialog.show(this);
 
         for (int i = 0; i < uris.size(); i++) {
-            MultipartBody.Part part = prepareFilePart(uris.get(i).getPath());
-            uploadImage(this, "imageuploadNew", part);
+            if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
+                MultipartBody.Part part = prepareFilePart(uris.get(i).getPath());
+                uploadImage(this, "imageuploadNew", part);
+            } else {
+                String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
+                MultipartBody.Part part = prepareFilePart(filePath);
+                uploadImage(this, "imageuploadNew", part);
+            }
         }
     }
 
@@ -575,8 +631,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             if (!isDestroyed() && progressDialog.isShowing()) {
                 progressDialog.dismiss();
             }
-
-            removeImage();
 
             StringBuilder stringBuilder = new StringBuilder();
             for (int i = 0; i < urls.size(); i++) {
@@ -590,7 +644,11 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
 
             for (int i = 0; i < urls.size(); i++) {
-                mediaPostModels.add(new MediaPostModel("1", urls.get(i), urls.get(i), "0"));
+                if (urls.get(i).contains(".mp4") || urls.get(i).contains(".MOV") || urls.get(i).contains(".mov") || urls.get(i).contains(".mkv")) {
+                    mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "1"));
+                } else {
+                    mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "0"));
+                }
             }
 
             answerModel.MediaPostInfo = mediaPostModels;
@@ -605,5 +663,72 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     @Override
     public void deleteAnswe(int id) {
         deleteAnswer(this, id, Commons.deleteAnswers);
+    }
+
+    private void pickFromGallery() {
+        if (galleryPermissionCheck(this)) {
+            callGalleryPermission(this);
+        } else {
+            Intent intent = new Intent();
+            intent.setType("video/*");
+            intent.setAction(Intent.ACTION_GET_CONTENT);
+            intent.addCategory(Intent.CATEGORY_OPENABLE);
+            startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+        }
+    }
+
+    private void startTrimActivity(@NonNull Uri uri) {
+        this.uri = uri;
+        progressDialog = ProgressDialog.show(this);
+        finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri), AnswersScreen.this);
+    }
+
+    private void showMediaDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            pickFromGallery();
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    public void dismissProgressDialog() {
+        if (!isDestroyed() && progressDialog.isShowing()) {
+            progressDialog.dismiss();
+        }
+    }
+
+    public void videoSet(String videoImage, String videoPath) {
+        uris.add(Uri.parse(videoPath));
+
+        dismissProgressDialog();
+
+        uris.add(Uri.parse(videoPath));
+
+        imageModels = new ArrayList<>();
+        MediaPostModel mediaPostModel = new MediaPostModel(videoPath);
+        mediaPostModel.media_type = "1";
+        imageModels.add(mediaPostModel);
+
+        AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+        LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+        imagesRecyclerView.setLayoutManager(linearLayout);
+        imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+        imagesRecyclerView.setVisibility(View.VISIBLE);
+        imageUploadImageView.setVisibility(View.GONE);
     }
 }

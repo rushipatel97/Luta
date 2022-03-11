@@ -47,7 +47,7 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, BottomNavigation.class);
+            Intent intent = new Intent(this, FurnaceControlV1.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
@@ -78,7 +78,7 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             updateUser(this, userModel, "userProfileUpdate");
         } else if (apiTag.equalsIgnoreCase("userProfileUpdate")) {
             if (isSignup) {
-                Intent intent = new Intent(this, BottomNavigation.class);
+                Intent intent = new Intent(this, FurnaceControlV1.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();

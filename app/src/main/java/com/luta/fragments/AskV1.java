@@ -93,6 +93,9 @@ public class AskV1 extends Fragment {
             typeface = requireActivity().getResources().getFont(R.font.poppins_medium);
         }
 
+        chipGroup.removeAllViews();
+        chipGroup.removeAllViewsInLayout();
+
         for (int i = 0; i < trendingHashTagModels.size(); i++) {
             TextView textView = new TextView(getActivity());
             textView.setText(trendingHashTagModels.get(i).hashtag);

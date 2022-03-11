@@ -2,14 +2,17 @@ package com.luta.activities;
 
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.Handler;
 import android.widget.ImageView;
-import android.widget.VideoView;
 
+import com.devbrackets.android.exomedia.listener.OnPreparedListener;
+import com.devbrackets.android.exomedia.ui.widget.EMVideoView;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 
-public class VideoScreen extends BaseActivity {
+public class VideoScreen extends BaseActivity implements OnPreparedListener {
+
+    private EMVideoView videoView;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -18,10 +21,19 @@ public class VideoScreen extends BaseActivity {
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
-        VideoView videoView = findViewById(R.id.videoView);
+        videoView = findViewById(R.id.videoView);
 
+        setupVideoView();
+    }
+
+    private void setupVideoView() {
+        videoView.setOnPreparedListener(this);
         String url = getIntent().getStringExtra("url");
         videoView.setVideoURI(Uri.parse(url));
-        new Handler().postDelayed(videoView::start, 200);
+    }
+
+    @Override
+    public void onPrepared() {
+        videoView.start();
     }
 }

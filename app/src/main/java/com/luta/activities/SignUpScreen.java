@@ -181,7 +181,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
             userModel.email_address = emailStr;
-            userModel.brand_code = branchCode;
+            userModel.branch_code = branchCode;
             //userModel.postalcode = postalStr;
             userModel.password = passwordStr;
             userModel.city = "";

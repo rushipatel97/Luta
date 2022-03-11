@@ -7,31 +7,49 @@ import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.airGetApi;
 import static com.luta.utils.Commons.automobileGetApi;
 import static com.luta.utils.Commons.furanceGetApi;
+import static com.luta.utils.Commons.getFlight;
+import static com.luta.utils.Commons.getFood;
 import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.listAlerts;
 import static com.luta.utils.Commons.newsLetterApi;
 import static com.luta.utils.Commons.showSnackbar;
+import static com.luta.utils.Commons.store;
 
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.media.ThumbnailUtils;
 import android.net.ConnectivityManager;
 import android.net.Uri;
+import android.os.Build;
+import android.os.Environment;
+import android.os.Handler;
 import android.os.StrictMode;
+import android.provider.MediaStore;
 import android.text.Html;
+import android.util.Log;
+import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.github.hiteshsondhi88.libffmpeg.FFmpeg;
+import com.github.hiteshsondhi88.libffmpeg.LoadBinaryResponseHandler;
+import com.github.hiteshsondhi88.libffmpeg.exceptions.FFmpegNotSupportedException;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.guoxiaoxing.phoenix.compress.video.VideoCompressor;
+import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.R;
+import com.luta.activities.AnswersScreen;
+import com.luta.activities.AskQuestionScreenV2;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.ProfileImageScreen;
 import com.luta.api.ApiClient;
@@ -42,6 +60,8 @@ import com.luta.models.AnswerModel;
 import com.luta.models.AutoMobileAuditModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.InHomeConsultationModel;
 import com.luta.models.LikeModel;
@@ -57,6 +77,8 @@ import com.luta.models.UserModel;
 import com.luta.models.VincentricGasEvCostModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.MediaEntity;
+import com.luta.utils.MimeType;
 import com.luta.utils.ProgressDialog;
 
 import org.json.JSONException;
@@ -65,6 +87,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
+import java.util.Calendar;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -370,7 +393,7 @@ public class BaseActivity extends AppCompatActivity {
 
     public void getBranches(Context context, String tag) {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getStatesServiceCall("branch/metabranch");
+        Call<JsonElement> call = apiService.getStatesServiceCall("branch/metabranch");
         servicecall(context, call, tag);
     }
 
@@ -406,6 +429,42 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.postFurnaceAudit("furanceaudit", furnaceAuditModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addFood(Context context, FoodModel furnaceAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postFoodAudit("userfoodcalculator", furnaceAuditModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getFood(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("userfoodcalculator", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void addFlightAudit(Context context, FlightModel furnaceAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postFlightAudit("userflightcalculator", furnaceAuditModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getFlightAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("userflightcalculator", authToken);
             servicecall(context, call, tag);
         }
     }
@@ -861,11 +920,10 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/trendinghashtag");
+            Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/trendinghashtag?days=30");
             servicecall(context, call, tag);
         }
     }
-
 
     public void usersuggestion(Context context, String tag) {
         if (context != null && !isDestroyed()) {
@@ -975,6 +1033,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(Get7DaysChallenge) &&
                 !tag.equalsIgnoreCase(getNrCanAutomobileAPi) &&
                 !tag.equalsIgnoreCase(getQuestionsApi) &&
+                !tag.equalsIgnoreCase(getFlight) &&
+                !tag.equalsIgnoreCase(getFood) &&
                 !tag.equalsIgnoreCase("likeunlike") &&
                 !tag.equalsIgnoreCase("imageuploadNew") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
@@ -993,6 +1053,8 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(UsergetApi) &&
                             !tag.equalsIgnoreCase(GetDailyChallenge) &&
                             !tag.equalsIgnoreCase(Get7DaysChallenge) &&
+                            !tag.equalsIgnoreCase(getFlight) &&
+                            !tag.equalsIgnoreCase(getFood) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("likeunlike") &&
                             !tag.equalsIgnoreCase("imageuploadNew") &&
@@ -1110,25 +1172,32 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.profilepic, userModel.profile_image).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
 
-        String token = FirebaseInstanceId.getInstance().getToken();
 
-        DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
-                authToken, "", "0", token, "1");
-        updateDeviceToken(this, deviceTokenModel, "accesstoken");
+        FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this, token -> {
+            DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
+                    authToken, "", "0", token, "1");
+            updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
-        if (!isLogin) {
-            Intent intent = new Intent(this, ProfileImageScreen.class);
-            intent.putExtra("userModel", userModel);
-            intent.putExtra("isSignup", true);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        } else {
-            Intent intent = new Intent(this, BottomNavigation.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();
-        }
+            if (!isLogin) {
+                Intent intent = new Intent(this, ProfileImageScreen.class);
+                intent.putExtra("userModel", userModel);
+                intent.putExtra("isSignup", true);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            } else {
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
+
+                Intent intent = new Intent(this, BottomNavigation.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            }
+        });
     }
 
     @NonNull
@@ -1264,6 +1333,120 @@ public class BaseActivity extends AppCompatActivity {
 
         CategoryType(int value) {
             this.value = value;
+        }
+    }
+
+
+    public void finalVideoCompression(final String input, final String output, Context context) {
+
+        final File compressFile;
+        try {
+            String fileName = "." + Calendar.getInstance().getTimeInMillis();
+            File dir;
+            String dirPath;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                dirPath = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/Fanmods";
+                dir = new File(dirPath);
+            } else {
+                dirPath = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Fanmods";
+                dir = new File(dirPath);
+            }
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
+
+            File compressCachePath = new File(dirPath, fileName);
+            compressCachePath.mkdir();
+            compressFile = File.createTempFile("compress", ".mp4", compressCachePath);
+        } catch (IOException e) {
+            Toast.makeText(this, "Failed to create temporary file.", Toast.LENGTH_LONG).show();
+            return;
+        }
+        VideoCompressor.Listener listener = new VideoCompressor.Listener() {
+            @Override
+            public void onTranscodeProgress(double progress) {
+                Log.d("Compression progressr", String.valueOf(progress));
+            }
+
+            @Override
+            public void onTranscodeCompleted() {
+                String compressPath = compressFile.getAbsolutePath();
+                uploadVideo(compressPath, context);
+            }
+
+            @Override
+            public void onTranscodeCanceled() {
+
+            }
+
+            @Override
+            public void onTranscodeFailed(Exception exception) {
+                Log.e("Compression error", exception.getMessage());
+                new Handler().postDelayed(() -> uploadVideo(input, context), 3000);
+            }
+        };
+        try {
+
+            MediaEntity mediaEntity = new MediaEntity(input, 0, MimeType.ofVideo(), MimeTypeMap.getFileExtensionFromUrl(input));
+            VideoCompressor.with().asyncTranscodeVideo(mediaEntity.getLocalPath(), compressFile.getAbsolutePath(),
+                    MediaFormatStrategyPresets.createExportPreset960x540Strategy(), listener);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void loadFFmpeg() {
+        FFmpeg ffmpeg = FFmpeg.getInstance(this);
+        try {
+            ffmpeg.loadBinary(new LoadBinaryResponseHandler() {
+
+                @Override
+                public void onStart() {
+                }
+
+                @Override
+                public void onFailure() {
+
+                }
+
+                @Override
+                public void onSuccess() {
+
+                }
+
+                @Override
+                public void onFinish() {
+
+                }
+            });
+        } catch (FFmpegNotSupportedException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void uploadVideo(String videoPath, Context context) {
+        File file = new File(videoPath);
+        long fileSizeInBytes = file.length();
+        long fileSizeInKB = fileSizeInBytes / 1024;
+        long fileSizeInMB = fileSizeInKB / 1024;
+        if (fileSizeInMB > 25) {
+            if (context instanceof AskQuestionScreenV2) {
+                ((AskQuestionScreenV2) context).dismissProgressDialog();
+            } else if (context instanceof AnswersScreen) {
+                ((AnswersScreen) context).dismissProgressDialog();
+            }
+
+            Toast.makeText(this, "File size is larger. Maximum size to. upload a file is 25 MB.", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        Bitmap bitmap = ThumbnailUtils.createVideoThumbnail(videoPath, MediaStore.Video.Thumbnails.MINI_KIND);
+        String videoImage = store(bitmap, "." + Calendar.getInstance().getTimeInMillis() + ".png");
+
+        if (context instanceof AskQuestionScreenV2) {
+            ((AskQuestionScreenV2) context).videoSet(videoImage, videoPath);
+        } else if (context instanceof AnswersScreen) {
+            ((AnswersScreen) context).videoSet(videoImage, videoPath);
         }
     }
 }

@@ -425,116 +425,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private void startTrimActivity(@NonNull Uri uri) {
         this.uri = uri;
         progressDialog = ProgressDialog.show(this);
-        finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri));
-    }
-
-    private void finalVideoCompression(final String input, final String output) {
-
-        // WORKING MODEL DO NOT TOUCH
-        final File compressFile;
-        try {
-            String fileName = "." + Calendar.getInstance().getTimeInMillis();
-            File dir;
-            String dirPath;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                dirPath = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/Fanmods";
-                dir = new File(dirPath);
-            } else {
-                dirPath = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Fanmods";
-                dir = new File(dirPath);
-            }
-            if (!dir.exists()) {
-                dir.mkdirs();
-            }
-
-            File compressCachePath = new File(dirPath, fileName);
-            compressCachePath.mkdir();
-            compressFile = File.createTempFile("compress", ".mp4", compressCachePath);
-        } catch (IOException e) {
-            Toast.makeText(this, "Failed to create temporary file.", Toast.LENGTH_LONG).show();
-            return;
-        }
-        VideoCompressor.Listener listener = new VideoCompressor.Listener() {
-            @Override
-            public void onTranscodeProgress(double progress) {
-                Log.d("Compression progressr", String.valueOf(progress));
-            }
-
-            @Override
-            public void onTranscodeCompleted() {
-                String compressPath = compressFile.getAbsolutePath();
-                uploadVideo(compressPath);
-            }
-
-            @Override
-            public void onTranscodeCanceled() {
-
-            }
-
-            @Override
-            public void onTranscodeFailed(Exception exception) {
-                Log.e("Compression error", exception.getMessage());
-                new Handler().postDelayed(() -> uploadVideo(input), 3000);
-            }
-        };
-        try {
-
-            MediaEntity mediaEntity = new MediaEntity(input, 0, MimeType.ofVideo(), MimeTypeMap.getFileExtensionFromUrl(input));
-            VideoCompressor.with().asyncTranscodeVideo(mediaEntity.getLocalPath(), compressFile.getAbsolutePath(),
-                    MediaFormatStrategyPresets.createExportPreset960x540Strategy(), listener);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void loadFFmpeg() {
-        FFmpeg ffmpeg = FFmpeg.getInstance(this);
-        try {
-            ffmpeg.loadBinary(new LoadBinaryResponseHandler() {
-
-                @Override
-                public void onStart() {
-                }
-
-                @Override
-                public void onFailure() {
-
-                }
-
-                @Override
-                public void onSuccess() {
-
-                }
-
-                @Override
-                public void onFinish() {
-
-                }
-            });
-        } catch (FFmpegNotSupportedException e) {
-            e.printStackTrace();
-        }
-    }
-
-    private void uploadVideo(String videoPath) {
-        Bitmap bitmap = ThumbnailUtils.createVideoThumbnail(videoPath, MediaStore.Video.Thumbnails.MINI_KIND);
-        String videoImage = store(bitmap, "." + Calendar.getInstance().getTimeInMillis() + ".png");
-
-        uris.add(Uri.parse(videoPath));
-
-        if (!isDestroyed() && progressDialog.isShowing()) {
-            progressDialog.dismiss();
-        }
-
-        MediaPostModel mediaPostModel = new MediaPostModel();
-        mediaPostModel.media_thumb_url = videoImage;
-        mediaPostModel.media_url = videoPath;
-        mediaPostModel.media_type = "1";
-        mediaPostModels.add(0, mediaPostModel);
-
-        if (adapterMedia != null) {
-            adapterMedia.notifyDataSetChanged();
-        }
+        finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri), AskQuestionScreenV2.this);
     }
 
     private void showMediaDialog() {
@@ -562,6 +453,28 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     public void removeImage(int position) {
 
         mediaPostModels.remove(position);
+
+        if (adapterMedia != null) {
+            adapterMedia.notifyDataSetChanged();
+        }
+    }
+
+    public void dismissProgressDialog(){
+        if (!isDestroyed() && progressDialog.isShowing()) {
+            progressDialog.dismiss();
+        }
+    }
+
+    public void videoSet(String videoImage, String videoPath){
+        uris.add(Uri.parse(videoPath));
+
+        dismissProgressDialog();
+
+        MediaPostModel mediaPostModel = new MediaPostModel();
+        mediaPostModel.media_thumb_url = videoImage;
+        mediaPostModel.media_url = videoPath;
+        mediaPostModel.media_type = "1";
+        mediaPostModels.add(0, mediaPostModel);
 
         if (adapterMedia != null) {
             adapterMedia.notifyDataSetChanged();

@@ -20,6 +20,8 @@ public class FurnaceAuditModel implements Parcelable {
     public String state_name;
     public String city_name;
     public String postal_code;
+    public String user_control_furnace;
+    public String user_building_livein;
     public int equivalent_trees_planted;
     public String status;
 
@@ -75,6 +77,8 @@ public class FurnaceAuditModel implements Parcelable {
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
         equivalent_trees_planted = Commons.getJsonInt(jsonObject, "equivalent_trees_planted");
         status = Commons.getJsonString(jsonObject, "status");
+        user_building_livein = Commons.getJsonString(jsonObject, "user_building_livein");
+        user_control_furnace = Commons.getJsonString(jsonObject, "user_control_furnace");
 
 
         if (jsonObject.get("furanceAuditReport") != null && !jsonObject.get("furanceAuditReport").isJsonNull()) {
@@ -98,8 +102,25 @@ public class FurnaceAuditModel implements Parcelable {
         dest.writeString(this.state_name);
         dest.writeString(this.city_name);
         dest.writeString(this.postal_code);
+        dest.writeString(this.user_control_furnace);
+        dest.writeString(this.user_building_livein);
         dest.writeInt(this.equivalent_trees_planted);
         dest.writeString(this.status);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.furnaceAuditReportModel = source.readParcelable(FurnaceAuditReportModel.class.getClassLoader());
+        this.id = source.readInt();
+        this.fk_user_id = source.readInt();
+        this.current_furnace_age = source.readString();
+        this.current_furnace_type = source.readString();
+        this.state_name = source.readString();
+        this.city_name = source.readString();
+        this.postal_code = source.readString();
+        this.user_control_furnace = source.readString();
+        this.user_building_livein = source.readString();
+        this.equivalent_trees_planted = source.readInt();
+        this.status = source.readString();
     }
 
     protected FurnaceAuditModel(Parcel in) {
@@ -111,6 +132,8 @@ public class FurnaceAuditModel implements Parcelable {
         this.state_name = in.readString();
         this.city_name = in.readString();
         this.postal_code = in.readString();
+        this.user_control_furnace = in.readString();
+        this.user_building_livein = in.readString();
         this.equivalent_trees_planted = in.readInt();
         this.status = in.readString();
     }

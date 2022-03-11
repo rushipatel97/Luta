@@ -1,0 +1,95 @@
+package com.luta.activities;
+
+import static com.luta.utils.Commons.airPostApi;
+import static com.luta.utils.Commons.userId;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.gson.JsonElement;
+import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+
+public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
+
+    private int whichIndex = 1;
+    private ImageView oneTo5TextView;
+    private ImageView sixTo10TextView;
+    private ImageView elevenTo15TextView;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.ac_building_type_v1);
+
+        oneTo5TextView = findViewById(R.id.oneTo5TextView);
+        sixTo10TextView = findViewById(R.id.sixTo10TextView);
+        elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
+        TextView nextButton = findViewById(R.id.nextButton);
+
+        oneTo5TextView.setOnClickListener(view -> {
+            whichIndex = 0;
+            setView();
+        });
+
+        sixTo10TextView.setOnClickListener(view -> {
+            whichIndex = 1;
+            setView();
+        });
+
+        elevenTo15TextView.setOnClickListener(view -> {
+            whichIndex = 2;
+            setView();
+        });
+
+        nextButton.setOnClickListener(view -> {
+            AirConditionAuditModel airConditionAuditModel = new AirConditionAuditModel();
+
+            airConditionAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+            airConditionAuditModel.current_furnace_age = "";
+            airConditionAuditModel.state_name = "";
+            airConditionAuditModel.city_name = "";
+            airConditionAuditModel.postal_code = "";
+            airConditionAuditModel.status = "0";
+            airConditionAuditModel.user_control_ac = "0";
+            airConditionAuditModel.user_building_livein = String.valueOf(whichIndex);
+
+            addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+        });
+
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+
+        if (apiTag.equalsIgnoreCase(Commons.airPostApi)) {
+            AirConditionAuditModel airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
+            LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            startActivity(intent);
+            finish();
+        }
+    }
+
+    private void setView() {
+        oneTo5TextView.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+        sixTo10TextView.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+        elevenTo15TextView.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+
+        if (whichIndex == 0) {
+            oneTo5TextView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
+        } else if (whichIndex == 1) {
+            sixTo10TextView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
+        } else {
+            elevenTo15TextView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
+        }
+    }
+}

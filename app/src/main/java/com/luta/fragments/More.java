@@ -23,12 +23,11 @@ import androidx.fragment.app.Fragment;
 import com.bumptech.glide.Glide;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.google.firebase.iid.FirebaseInstanceId;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.R;
 import com.luta.activities.AddCar;
 import com.luta.activities.BottomNavigation;
 import com.luta.activities.OtherUserProfileScreen;
-import com.luta.activities.ProfileImageScreen;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
 import com.luta.activities.WelcomeScreen;
@@ -80,12 +79,15 @@ public class More extends Fragment {
             intent.putExtra("userModel", userModel);
             getActivity().startActivityForResult(intent, 125);*/
 
-            displayImage(getActivity(), userImageView);
+            //displayImage(getActivity(), userImageView);
+            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+            intent.putExtra("userId", userModel.id);
+            requireActivity().startActivityForResult(intent, 125);
         });
 
         editTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
-            intent.putExtra("userModel", userModel);
+            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+            intent.putExtra("userId", userModel.id);
             requireActivity().startActivityForResult(intent, 125);
         });
 
@@ -221,8 +223,8 @@ public class More extends Fragment {
                     dialog.dismiss();
 
                     try {
-                        FirebaseInstanceId.getInstance().deleteInstanceId();
-                    } catch (IOException e) {
+                        FirebaseMessaging.getInstance().deleteToken();
+                    } catch (Exception e) {
                         e.printStackTrace();
                     }
 

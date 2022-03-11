@@ -8,7 +8,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="40.7dp"
+        android:layout_height="50dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -28,8 +28,10 @@
             android:layout_height="40dp"
             android:padding="11dp"
             android:rotation="180"
+            android:visibility="gone"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/white"
+            android:contentDescription="@string/app_name" />
 
         <View
             android:layout_width="match_parent"
@@ -112,8 +114,8 @@
                     android:layout_height="wrap_content"
                     android:layout_centerVertical="true"
                     android:layout_marginEnd="50dp"
-                    android:fontFamily="@font/poppins_regular"
                     android:layout_toEndOf="@id/highEfficiencyImageView"
+                    android:fontFamily="@font/poppins_regular"
                     android:text="@string/standard_efficiency_furnace"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
@@ -203,12 +205,7 @@
                     android:text="@string/high_efficiency_condensing_furnace"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
-
-
             </RelativeLayout>
-
-
-
         </RelativeLayout>
     </ScrollView>
 
@@ -217,11 +214,14 @@
         android:layout_width="match_parent"
         android:layout_height="45dp"
         android:layout_alignParentBottom="true"
-        android:layout_margin="15dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/selected_button"
-        android:text="@string/get_your_report"
-        android:gravity="center"
         android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/get_your_report"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

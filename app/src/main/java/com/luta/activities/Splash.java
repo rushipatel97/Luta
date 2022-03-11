@@ -20,8 +20,44 @@ public class Splash extends AppCompatActivity {
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
-
             if (authToken != null && !authToken.equalsIgnoreCase("")) {
+                boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
+                boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
+                boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);
+                boolean flightAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.flightAdded, false);
+                boolean foodAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.foodAdded, false);
+
+                if (!furnaceAdded) {
+                    Intent intent = new Intent(this, FurnaceControlV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+                if (!acAdded) {
+                    Intent intent = new Intent(this, ACControlV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+                if (!dailyGhgAdded) {
+                    Intent intent = new Intent(this, DailyGHGV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+                if (!flightAdded) {
+                    Intent intent = new Intent(this, FlightControlV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+                if (!foodAdded) {
+                    Intent intent = new Intent(this, FoodControlV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+
                 Intent intent = new Intent(this, BottomNavigation.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                     intent = getHomeIntent(intent);

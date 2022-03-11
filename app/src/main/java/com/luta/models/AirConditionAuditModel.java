@@ -21,6 +21,8 @@ public class AirConditionAuditModel implements Parcelable {
     public String postal_code;
     public int equivalent_trees_planted;
     public String status;
+    public String user_control_ac;
+    public String user_building_livein;
 
     public AirConditionAuditModel(int id, int fk_user_id, String current_furnace_age, String state_name, String city_name, String postal_code, int equivalent_trees_planted, String status) {
         this.id = id;
@@ -68,6 +70,8 @@ public class AirConditionAuditModel implements Parcelable {
         postal_code = Commons.getJsonString(jsonObject, "postal_code");
         equivalent_trees_planted = Commons.getJsonInt(jsonObject, "equivalent_trees_planted");
         status = Commons.getJsonString(jsonObject, "status");
+        user_control_ac = Commons.getJsonString(jsonObject, "user_control_ac");
+        user_building_livein = Commons.getJsonString(jsonObject, "user_building_livein");
 
         if (jsonObject.get("acAuditReport") != null && !jsonObject.get("acAuditReport").isJsonNull()) {
             acAuditReportModel.decodeJson(jsonObject.get("acAuditReport").getAsJsonObject());
@@ -90,6 +94,22 @@ public class AirConditionAuditModel implements Parcelable {
         dest.writeString(this.postal_code);
         dest.writeInt(this.equivalent_trees_planted);
         dest.writeString(this.status);
+        dest.writeString(this.user_control_ac);
+        dest.writeString(this.user_building_livein);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.acAuditReportModel = source.readParcelable(AcAuditReportModel.class.getClassLoader());
+        this.id = source.readInt();
+        this.fk_user_id = source.readInt();
+        this.current_furnace_age = source.readString();
+        this.state_name = source.readString();
+        this.city_name = source.readString();
+        this.postal_code = source.readString();
+        this.equivalent_trees_planted = source.readInt();
+        this.status = source.readString();
+        this.user_control_ac = source.readString();
+        this.user_building_livein = source.readString();
     }
 
     protected AirConditionAuditModel(Parcel in) {
@@ -102,6 +122,8 @@ public class AirConditionAuditModel implements Parcelable {
         this.postal_code = in.readString();
         this.equivalent_trees_planted = in.readInt();
         this.status = in.readString();
+        this.user_control_ac = in.readString();
+        this.user_building_livein = in.readString();
     }
 
     public static final Creator<AirConditionAuditModel> CREATOR = new Creator<AirConditionAuditModel>() {

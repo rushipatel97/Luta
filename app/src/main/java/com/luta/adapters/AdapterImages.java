@@ -31,6 +31,7 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
         private final RoundedImageView imageView;
         private final ImageView removeImageView;
         private final ImageView playImageView;
+        private final ImageView playImageView2;
 
         MyViewHolder(View view) {
             super(view);
@@ -38,6 +39,7 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             imageView2 = view.findViewById(R.id.imageView2);
             removeImageView = view.findViewById(R.id.removeImageView);
             playImageView = view.findViewById(R.id.playImageView);
+            playImageView2 = view.findViewById(R.id.playImageView2);
         }
     }
 
@@ -67,22 +69,26 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             holder.imageView2.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);
             Glide.with(context).load(model.media_url).into(holder.imageView2);
+
+            if (model.media_type != null && model.media_type.equalsIgnoreCase("1")) {
+                holder.playImageView2.setVisibility(View.VISIBLE);
+            } else {
+                holder.playImageView2.setVisibility(View.GONE);
+            }
         } else {
             holder.removeImageView.setVisibility(View.GONE);
             holder.imageView2.setVisibility(View.GONE);
             holder.imageView.setVisibility(View.VISIBLE);
             Glide.with(context).load(model.media_url).into(holder.imageView);
+
+            if (model.media_type != null && model.media_type.equalsIgnoreCase("1")) {
+                holder.playImageView.setVisibility(View.VISIBLE);
+            } else {
+                holder.playImageView.setVisibility(View.GONE);
+            }
         }
 
-        if (model.media_type.equalsIgnoreCase("1")){
-            holder.playImageView.setVisibility(View.VISIBLE);
-        }else{
-            holder.playImageView.setVisibility(View.GONE);
-        }
-
-        holder.removeImageView.setOnClickListener(view -> {
-            ((AnswersScreen) context).removeImage();
-        });
+        holder.removeImageView.setOnClickListener(view -> ((AnswersScreen) context).removeImage());
 
         holder.imageView.setOnClickListener(view -> {
             if (model.media_type.equalsIgnoreCase("1")) {

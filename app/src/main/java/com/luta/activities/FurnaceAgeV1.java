@@ -1,0 +1,69 @@
+package com.luta.activities;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.gson.JsonElement;
+import com.luta.R;
+import com.luta.baseclass.BaseActivity;
+import com.luta.interfaces.ResponseInterface;
+
+public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
+
+    private int furanceAge = 0;
+    private ImageView oneTo5TextView, sixTo10TextView, elevenTo15TextView, fifteenPlusText;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.furnace_age_earn_v1);
+
+        oneTo5TextView = findViewById(R.id.oneTo5TextView);
+        sixTo10TextView = findViewById(R.id.sixTo10TextView);
+        elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
+        fifteenPlusText = findViewById(R.id.fifteenPlusText);
+        TextView nextButton = findViewById(R.id.nextButton);
+
+        oneTo5TextView.setOnClickListener(view -> setRadioButtons(0));
+
+        sixTo10TextView.setOnClickListener(view -> setRadioButtons(1));
+
+        elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
+
+        fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        nextButton.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FurnaceSelectImagesV1.class);
+            intent.putExtra("furanceAge", furanceAge);
+            startActivity(intent);
+            finish();
+        });
+
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+
+    }
+
+    private void setRadioButtons(int i) {
+        furanceAge = i;
+
+        oneTo5TextView.setImageResource(R.drawable.unselected_radio_button);
+        sixTo10TextView.setImageResource(R.drawable.unselected_radio_button);
+        elevenTo15TextView.setImageResource(R.drawable.unselected_radio_button);
+        fifteenPlusText.setImageResource(R.drawable.unselected_radio_button);
+
+        if (i == 0) {
+            oneTo5TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 1) {
+            sixTo10TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 2) {
+            elevenTo15TextView.setImageResource(R.drawable.selected_radio_button);
+        } else if (i == 3) {
+            fifteenPlusText.setImageResource(R.drawable.selected_radio_button);
+        }
+    }
+}
