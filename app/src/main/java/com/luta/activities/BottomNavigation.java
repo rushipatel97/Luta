@@ -1,3 +1,4 @@
+/*
 package com.luta.activities;
 
 import static com.luta.utils.Commons.Get7DaysChallenge;
@@ -256,9 +257,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             }
         } else if (pageNum == 2) {
             titleText.setText(getString(R.string.daily_ghg_t));
-            /*if (graphIcon.getVisibility() != View.VISIBLE) {
+            */
+/*if (graphIcon.getVisibility() != View.VISIBLE) {
                 graphIcon.setVisibility(View.VISIBLE);
-            }*/
+            }*//*
+
             if (addDataIcon.getVisibility() != View.VISIBLE) {
                 addDataIcon.setVisibility(View.VISIBLE);
             }
@@ -367,7 +370,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
             }
             counter();
-        } /*else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
+        } */
+/*else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
             ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
             if (furnaceAuditModels.size() > 0) {
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
@@ -375,13 +379,15 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (rewards != null) {
                 rewards.setFurance(furnaceAuditModel);
             }
-        }*/ else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
+        }*//*
+ else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
             counter();
-        }/* else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
+        }*/
+/* else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
@@ -390,7 +396,8 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (rewards != null) {
                 rewards.setAcAudit(airConditionAuditModel);
             }
-        }*/ else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
+        }*//*
+ else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
             ArrayList<AutoMobileAuditModel> automobileAudits = AutoMobileAuditModel.autoMobileAuditModels(jsonElement);
             if (automobileAudits.size() > 0) {
                 autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
@@ -744,9 +751,11 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
             if (home != null) {
                 home.setView(furnaceAuditModel, airConditionAuditModel, autoMobileAuditModel, nrCanAutoMobileAuditModel);
             }
-            /*if (rewards != null) {
+            */
+/*if (rewards != null) {
                 rewards.setView(furnaceAuditModel, airConditionAuditModel, nrCanAutoMobileAuditModel, autoMobileAuditModel);
-            }*/
+            }*//*
+
             if (more != null) {
                 more.setView(userModel);
             }
@@ -954,4 +963,4 @@ public class BottomNavigation extends BaseActivity implements ResponseInterface,
         }
         return super.onKeyDown(keyCode, event);
     }
-}
+}*/

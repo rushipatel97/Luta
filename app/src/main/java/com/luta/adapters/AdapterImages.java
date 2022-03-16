@@ -68,7 +68,7 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             holder.removeImageView.setVisibility(View.VISIBLE);
             holder.imageView2.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);
-            Glide.with(context).load(model.media_url).into(holder.imageView2);
+            Glide.with(context).load(model.media_thumb_url).into(holder.imageView2);
 
             if (model.media_type != null && model.media_type.equalsIgnoreCase("1")) {
                 holder.playImageView2.setVisibility(View.VISIBLE);
@@ -79,7 +79,7 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             holder.removeImageView.setVisibility(View.GONE);
             holder.imageView2.setVisibility(View.GONE);
             holder.imageView.setVisibility(View.VISIBLE);
-            Glide.with(context).load(model.media_url).into(holder.imageView);
+            Glide.with(context).load(model.media_thumb_url).into(holder.imageView);
 
             if (model.media_type != null && model.media_type.equalsIgnoreCase("1")) {
                 holder.playImageView.setVisibility(View.VISIBLE);

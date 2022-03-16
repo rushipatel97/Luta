@@ -5,29 +5,22 @@ import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.utils.Commons.addQuestions;
 import static com.luta.utils.Commons.callGalleryPermission;
 import static com.luta.utils.Commons.galleryPermissionCheck;
-import static com.luta.utils.Commons.store;
 import static com.luta.utils.Commons.updateQuestions;
 
 import android.app.Dialog;
 import android.content.Intent;
-import android.graphics.Bitmap;
-import android.media.ThumbnailUtils;
+import android.database.Cursor;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
-import android.os.Handler;
 import android.provider.MediaStore;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
-import android.webkit.MimeTypeMap;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -36,12 +29,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.github.dhaval2404.imagepicker.ImagePicker;
-import com.github.hiteshsondhi88.libffmpeg.FFmpeg;
-import com.github.hiteshsondhi88.libffmpeg.LoadBinaryResponseHandler;
-import com.github.hiteshsondhi88.libffmpeg.exceptions.FFmpegNotSupportedException;
 import com.google.gson.JsonElement;
-import com.guoxiaoxing.phoenix.compress.video.VideoCompressor;
-import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.R;
@@ -54,15 +42,13 @@ import com.luta.models.UserCategoryInfoModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
-import com.luta.utils.MediaEntity;
-import com.luta.utils.MimeType;
 import com.luta.utils.NDSpinner;
 import com.luta.utils.ProgressDialog;
 
-import java.io.File;
-import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
 import okhttp3.MultipartBody;
 
@@ -79,11 +65,14 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private String title = "";
     private String description = "";
     private ArrayList<Uri> uris = new ArrayList<>();
+    private HashMap<Uri, String> urisVideo = new HashMap<>();
     private ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
     private AdapterMedia adapterMedia;
     private int apiCounter = 0;
     private int total = 0;
     private ArrayList<String> urls = new ArrayList<>();
+    private HashMap<String, String> hashurls = new HashMap<>();
+    private HashMap<String, String> fullurls = new HashMap<>();
     private ProgressDialog progressDialog;
     public static final int REQUEST_VIDEO_TRIMMER = 0x01;
     private Uri uri = null;
@@ -239,9 +228,32 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             setResult(RESULT_OK, intent);
             showMessage(getString(R.string.que_deleted_text));
             finish();
-        } else if (apiTag.equalsIgnoreCase("imageuploadNew")) {
+        } else if (apiTag.startsWith("imageuploadNew")) {
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
             urls.add(fullImageUrl);
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 1) {
+                String uri = apiTags[1];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        fullurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
+            setCounter();
+        } else if (apiTag.startsWith("iimageuploadNew")) {
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 2) {
+                String uri = apiTags[2];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
+                        hashurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
             setCounter();
         }
     }
@@ -326,7 +338,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == REQUEST_VIDEO_TRIMMER && resultCode == RESULT_OK) {
+        if (resultCode == RESULT_OK && requestCode == 222) {
+            if (data != null) {
+                Uri vid  = data.getData();
+                startTrimActivity(vid);
+            }
+
+        } else if (requestCode == REQUEST_VIDEO_TRIMMER && resultCode == RESULT_OK) {
             final Uri selectedUri = data.getData();
             if (selectedUri != null) {
                 startTrimActivity(selectedUri);
@@ -361,13 +379,24 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         for (int i = 0; i < uris.size(); i++) {
             if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
-                MultipartBody.Part part = prepareFilePart(uris.get(i).getPath());
-                uploadImage(this, "imageuploadNew", part);
+                total = total + 1;
+            }
+        }
+
+        for (int i = 0; i < uris.size(); i++) {
+            MultipartBody.Part part;
+            if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
+                part = prepareFilePart(uris.get(i).getPath());
+
+                String path = urisVideo.get(uris.get(i));
+                MultipartBody.Part thumbImage = prepareFilePart(path);
+                uploadImage(this, "iimageuploadNew" + ":" + path + ":" + uris.get(i).getPath(), thumbImage);
             } else {
                 String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
-                MultipartBody.Part part = prepareFilePart(filePath);
-                uploadImage(this, "imageuploadNew", part);
+                part = prepareFilePart(filePath);
+
             }
+            uploadImage(this, "imageuploadNew" + ":" + uris.get(i).getPath(), part);
         }
     }
 
@@ -394,7 +423,16 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
             for (int i = 0; i < urls.size(); i++) {
                 if (urls.get(i).contains(".mp4") || urls.get(i).contains(".MOV") || urls.get(i).contains(".mov") || urls.get(i).contains(".mkv")) {
-                    mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "1"));
+                    for (Map.Entry<String, String> e : fullurls.entrySet()) {
+                        String key = e.getKey();
+                        String value = e.getValue();
+
+                        if (value.equalsIgnoreCase(urls.get(i))) {
+                            String finalThumbUrl = hashurls.get(key);
+                            mediaPostModels.add(new MediaPostModel("0", urls.get(i), finalThumbUrl, "1"));
+                            break;
+                        }
+                    }
                 } else {
                     mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "0"));
                 }
@@ -443,6 +481,36 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         videoTextView.setOnClickListener(view -> {
             dialog.dismiss();
+            showVideoDialog();
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void showVideoDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+
+        infoText.setText("Video");
+        imageTextView.setText("Capture");
+        videoTextView.setText("Gallery");
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "."  + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
+            startActivityForResult(takeVideoIntent, 222);
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
             pickFromGallery();
         });
 
@@ -459,14 +527,15 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         }
     }
 
-    public void dismissProgressDialog(){
+    public void dismissProgressDialog() {
         if (!isDestroyed() && progressDialog.isShowing()) {
             progressDialog.dismiss();
         }
     }
 
-    public void videoSet(String videoImage, String videoPath){
+    public void videoSet(String videoImage, String videoPath) {
         uris.add(Uri.parse(videoPath));
+        urisVideo.put(Uri.parse(videoPath), videoImage);
 
         dismissProgressDialog();
 
@@ -479,5 +548,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         if (adapterMedia != null) {
             adapterMedia.notifyDataSetChanged();
         }
+    }
+
+    public String getRealPathFromURI(Uri contentUri) {
+        String[] proj = {MediaStore.Images.Media.DATA};
+        Cursor cursor = managedQuery(contentUri, proj, null, null, null);
+        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
+        cursor.moveToFirst();
+        return cursor.getString(column_index);
     }
 }

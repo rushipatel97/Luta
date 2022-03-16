@@ -56,7 +56,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
             LutaPreferences.getInstance().getEditor().putLong(Commons.foodDate, Calendar.getInstance().getTimeInMillis()).apply();
 
-            Intent intent = new Intent(this, BottomNavigation.class);
+            Intent intent = new Intent(this, RBCHomeScreen.class);
             startActivity(intent);
             finish();
         }

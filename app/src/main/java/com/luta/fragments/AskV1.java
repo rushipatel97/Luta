@@ -20,7 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.chip.ChipGroup;
 import com.luta.R;
 import com.luta.activities.AskQuestionScreenV2;
-import com.luta.activities.BottomNavigation;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.TrendingHashTagQuestions;
 import com.luta.adapters.AdapterFeedQAndA;
 import com.luta.models.QuestionModel;
@@ -75,7 +75,7 @@ public class AskV1 extends Fragment {
 
         this.questionModels = questionModels;
 
-        ((BottomNavigation) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
+        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
     }
 
     public void setConnections(ArrayList<UserModel> connectionsList) {
@@ -122,7 +122,7 @@ public class AskV1 extends Fragment {
 
         if (menuVisible && isVisible()) {
             if (trendingHashTagModels == null || trendingHashTagModels.size() == 0) {
-                ((BottomNavigation) requireActivity()).gettrendinghashtag(getActivity(), "hashTagsList");
+                ((RBCHomeScreen) requireActivity()).gettrendinghashtag(getActivity(), "hashTagsList");
             }
         }
     }

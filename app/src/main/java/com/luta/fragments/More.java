@@ -26,8 +26,8 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.R;
 import com.luta.activities.AddCar;
-import com.luta.activities.BottomNavigation;
 import com.luta.activities.OtherUserProfileScreen;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.UpdateProfile;
 import com.luta.activities.WebViewActivity;
 import com.luta.activities.WelcomeScreen;
@@ -323,8 +323,8 @@ public class More extends Fragment {
 
             dialog.dismiss();
 
-            if (getActivity() != null && !getActivity().isDestroyed() && getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).changePassword(current, newConfirm);
+            if (getActivity() != null && !getActivity().isDestroyed() && getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).changePassword(current, newConfirm);
             }
         });
 

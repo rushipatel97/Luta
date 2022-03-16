@@ -50,7 +50,7 @@ import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.R;
 import com.luta.activities.AnswersScreen;
 import com.luta.activities.AskQuestionScreenV2;
-import com.luta.activities.BottomNavigation;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.ProfileImageScreen;
 import com.luta.api.ApiClient;
 import com.luta.interfaces.ApiInterface;
@@ -58,6 +58,7 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AnswerModel;
 import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.AverageEngagementModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
 import com.luta.models.FlightModel;
@@ -87,6 +88,7 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
+import java.util.ArrayList;
 import java.util.Calendar;
 
 import okhttp3.MediaType;
@@ -674,6 +676,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void addUserAverageEngagement(Context context, ArrayList<AverageEngagementModel> dailyEngagementModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postDailyEngagement("averagedailytravel", dailyEngagementModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void deleteDailyEngagement(Context context, int userDailyEngagementId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1036,7 +1047,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(getFlight) &&
                 !tag.equalsIgnoreCase(getFood) &&
                 !tag.equalsIgnoreCase("likeunlike") &&
-                !tag.equalsIgnoreCase("imageuploadNew") &&
+                !tag.startsWith("imageuploadNew") &&
+                !tag.startsWith("iimageuploadNew") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -1057,7 +1069,8 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(getFood) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("likeunlike") &&
-                            !tag.equalsIgnoreCase("imageuploadNew") &&
+                            !tag.startsWith("imageuploadNew") &&
+                            !tag.startsWith("iimageuploadNew") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
@@ -1069,8 +1082,8 @@ public class BaseActivity extends AppCompatActivity {
                             responseInterface.success(jsonElement.body(), tag);
                         }
                     } else {
-                        if (context != null && !((Activity) context).isDestroyed() && context instanceof BottomNavigation) {
-                            ((BottomNavigation) context).counter();
+                        if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
+                            ((RBCHomeScreen) context).counter();
                         }
                         try {
                             if (jsonElement.errorBody() != null) {
@@ -1192,7 +1205,7 @@ public class BaseActivity extends AppCompatActivity {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
 
-                Intent intent = new Intent(this, BottomNavigation.class);
+                Intent intent = new Intent(this, RBCHomeScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();

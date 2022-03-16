@@ -28,7 +28,7 @@ import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.luta.R;
-import com.luta.activities.BottomNavigation;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.adapters.AdapterDailyGHGChallenge;
 import com.luta.baseclass.MyMarkerView;
 import com.luta.baseclass.SimpleFragment;
@@ -41,7 +41,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
-import static com.luta.activities.BottomNavigation.getCurrentDate;
+import static com.luta.activities.RBCHomeScreen.getCurrentDate;
 
 public class Challenge extends SimpleFragment implements OnChartGestureListener {
 
@@ -79,20 +79,20 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
         dateText.setText(getCurrentDate());
 
         rightIcon.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setDateForChallege(dateText, true);
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setDateForChallege(dateText, true);
             }
         });
 
         leftIcon.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setDateForChallege(dateText, false);
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setDateForChallege(dateText, false);
             }
         });
 
         addDataButton.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).showDialog(getActivity());
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).showDialog(getActivity());
             }
         });
     }

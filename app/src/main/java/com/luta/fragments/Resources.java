@@ -12,7 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
-import com.luta.activities.BottomNavigation;
+import com.luta.activities.RBCHomeScreen;
 
 public class Resources extends Fragment {
 
@@ -64,8 +64,8 @@ public class Resources extends Fragment {
     @Override
     public void setMenuVisibility(boolean menuVisible) {
         super.setMenuVisibility(menuVisible);
-        if (getActivity() != null && !getActivity().isDestroyed() && ((BottomNavigation) getActivity()) != null) {
-            ((BottomNavigation) getActivity()).isResourcesTab = menuVisible && isVisible();
+        if (getActivity() != null && !getActivity().isDestroyed() && ((RBCHomeScreen) getActivity()) != null) {
+            ((RBCHomeScreen) getActivity()).isResourcesTab = menuVisible && isVisible();
         }
     }
 }

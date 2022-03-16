@@ -20,7 +20,6 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.AccountActivityRewards;
 import com.luta.activities.AddCar;
-import com.luta.activities.BottomNavigation;
 import com.luta.activities.EquivalentTreesPlanted;
 import com.luta.activities.FurnaceAddress;
 import com.luta.activities.RedeemGHGCoins;

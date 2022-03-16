@@ -3,6 +3,7 @@ package com.luta.interfaces;
 import com.google.gson.JsonElement;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
+import com.luta.models.AverageEngagementModel;
 import com.luta.models.DailyEngagementModel;
 import com.luta.models.DeviceTokenModel;
 import com.luta.models.FlightModel;
@@ -21,6 +22,8 @@ import com.luta.models.TestDriveModel;
 import com.luta.models.UserCarModel;
 import com.luta.models.UserModel;
 import com.luta.models.VincentricGasEvCostModel;
+
+import java.util.ArrayList;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -119,6 +122,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postDailyEngagement(@Url String url, @Body ArrayList<AverageEngagementModel> dailyEngagementModel, @Header("Accesstoken") String authToken);
 
     @POST
     Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken);

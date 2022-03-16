@@ -18,6 +18,8 @@ import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.Spanned;
 import android.text.TextWatcher;
@@ -64,6 +66,8 @@ import com.volokh.danylo.hashtaghelper.HashTagHelper;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.MultipartBody;
@@ -97,7 +101,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private int total = 0;
     private ArrayList<String> urls = new ArrayList<>();
     private ProgressDialog progressDialog;
-    private Uri uri = null;
     private TextView userNameTextView;
     private TextView questionTextView;
     private TextView designationTextView;
@@ -112,6 +115,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView imagesCountTextView;
     private CircleImageView userImageview;
     private RoundedImageView textCountView;
+    private HashMap<Uri, String> urisVideo = new HashMap<>();
+    private HashMap<String, String> hashurls = new HashMap<>();
+    private HashMap<String, String> fullurls = new HashMap<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -435,9 +441,32 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         } else if (apiTag.equalsIgnoreCase("postanswer")) {
             removeImage();
             getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
-        } else if (apiTag.equalsIgnoreCase("imageuploadNew")) {
+        } else if (apiTag.startsWith("imageuploadNew")) {
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
             urls.add(fullImageUrl);
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 1) {
+                String uri = apiTags[1];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        fullurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
+            setCounter();
+        } else if (apiTag.startsWith("iimageuploadNew")) {
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 2) {
+                String uri = apiTags[2];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
+                        hashurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
             setCounter();
         } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
             getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
@@ -569,10 +598,18 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == REQUEST_VIDEO_TRIMMER && resultCode == RESULT_OK) {
-            final Uri selectedUri = data.getData();
-            if (selectedUri != null) {
-                startTrimActivity(selectedUri);
+        if (resultCode == RESULT_OK && requestCode == 222) {
+            if (data != null) {
+                Uri vid  = data.getData();
+                startTrimActivity(vid);
+            }
+
+        } else if (requestCode == REQUEST_VIDEO_TRIMMER && resultCode == RESULT_OK) {
+            if (data != null) {
+                final Uri selectedUri = data.getData();
+                if (selectedUri != null) {
+                    startTrimActivity(selectedUri);
+                }
             } else {
                 if (!isDestroyed()) {
                     showMessage("Cannot retrieve selected video");
@@ -614,13 +651,24 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         for (int i = 0; i < uris.size(); i++) {
             if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
-                MultipartBody.Part part = prepareFilePart(uris.get(i).getPath());
-                uploadImage(this, "imageuploadNew", part);
+                total = total + 1;
+            }
+        }
+
+        for (int i = 0; i < uris.size(); i++) {
+            MultipartBody.Part part;
+            if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
+                part = prepareFilePart(uris.get(i).getPath());
+
+                String path = urisVideo.get(uris.get(i));
+                MultipartBody.Part thumbImage = prepareFilePart(path);
+                uploadImage(this, "iimageuploadNew" + ":" + path + ":" + uris.get(i).getPath(), thumbImage);
             } else {
                 String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
-                MultipartBody.Part part = prepareFilePart(filePath);
-                uploadImage(this, "imageuploadNew", part);
+                part = prepareFilePart(filePath);
+
             }
+            uploadImage(this, "imageuploadNew" + ":" + uris.get(i).getPath(), part);
         }
     }
 
@@ -641,11 +689,22 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             }
 
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
             ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
 
             for (int i = 0; i < urls.size(); i++) {
                 if (urls.get(i).contains(".mp4") || urls.get(i).contains(".MOV") || urls.get(i).contains(".mov") || urls.get(i).contains(".mkv")) {
-                    mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "1"));
+                    for (Map.Entry<String, String> e : fullurls.entrySet()) {
+                        String key = e.getKey();
+                        String value = e.getValue();
+
+                        if (value.equalsIgnoreCase(urls.get(i))) {
+                            String finalThumbUrl = hashurls.get(key);
+                            mediaPostModels.add(new MediaPostModel("0", urls.get(i), finalThumbUrl, "1"));
+                            break;
+                        }
+                    }
                 } else {
                     mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "0"));
                 }
@@ -678,7 +737,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     private void startTrimActivity(@NonNull Uri uri) {
-        this.uri = uri;
         progressDialog = ProgressDialog.show(this);
         finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri), AnswersScreen.this);
     }
@@ -698,6 +756,36 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         videoTextView.setOnClickListener(view -> {
             dialog.dismiss();
+            showVideoDialog();
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void showVideoDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+
+        infoText.setText("Video");
+        imageTextView.setText("Capture");
+        videoTextView.setText("Gallery");
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "."  + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
+            startActivityForResult(takeVideoIntent, 222);
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
             pickFromGallery();
         });
 
@@ -713,6 +801,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     public void videoSet(String videoImage, String videoPath) {
         uris.add(Uri.parse(videoPath));
+        urisVideo.put(Uri.parse(videoPath), videoImage);
 
         dismissProgressDialog();
 

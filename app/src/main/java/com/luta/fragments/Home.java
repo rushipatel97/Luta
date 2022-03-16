@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
-import com.luta.activities.BottomNavigation;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.EnergyReport;
 import com.luta.activities.FlightWeekV1;
 import com.luta.activities.FoodEatV1;
@@ -103,16 +103,16 @@ public class Home extends Fragment {
         });
 
         qaView.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setTab(3);
-                ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setTab(3);
+                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(3);
             }
         });
 
         dealsPromotions.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setTab(4);
-                ((BottomNavigation) getActivity()).setTitleTextAndIcons(4);
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setTab(4);
+                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(4);
             }
         });
 
@@ -169,16 +169,16 @@ public class Home extends Fragment {
         });
 
         dailyGHGView.setOnClickListener(view -> {
-            if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setTab(2);
-                ((BottomNavigation) getActivity()).setTitleTextAndIcons(2);
+            if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setTab(2);
+                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(2);
             }
         });
 
         viewGHGCoinsView.setOnClickListener(view -> {
-            /*if (getActivity() instanceof BottomNavigation) {
-                ((BottomNavigation) getActivity()).setTab(3);
-                ((BottomNavigation) getActivity()).setTitleTextAndIcons(3);
+            /*if (getActivity() instanceof RBCHomeScreen) {
+                ((RBCHomeScreen) getActivity()).setTab(3);
+                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(3);
             }*/
             Intent intent = new Intent(getActivity(), RewardsScreen.class);
             intent = getIntent(intent);
@@ -355,9 +355,9 @@ public class Home extends Fragment {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
-            ((BottomNavigation) getActivity()).getFood(getActivity(), Commons.getFood);
+            ((RBCHomeScreen) getActivity()).getFood(getActivity(), Commons.getFood);
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
-            ((BottomNavigation) getActivity()).getFlightAudit(getActivity(), Commons.getFlight);
+            ((RBCHomeScreen) getActivity()).getFlightAudit(getActivity(), Commons.getFlight);
         }
     }
 }

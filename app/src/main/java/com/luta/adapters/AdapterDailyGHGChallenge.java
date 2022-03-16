@@ -24,6 +24,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     private Context context;
     private ArrayList<DailyEngagementModel> dailyEngagementModels;
     private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
+    public boolean isOnBoarding;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private SwipeRevealLayout swipeRevealLayout;
@@ -95,7 +96,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
 
         holder.deleteButton.setOnClickListener(view -> {
-            showAlert(dailyEngagementModel);
+            showAlert(dailyEngagementModel, position);
         });
     }
 
@@ -107,15 +108,23 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     public interface DeleteDailyEntry {
         void delete(DailyEngagementModel dailyEngagementModel);
     }
+    public interface DeleteDailyEntryLocal {
+        void deleteLocal(int position);
+    }
 
-    private void showAlert(DailyEngagementModel redemOptionModel) {
+    private void showAlert(DailyEngagementModel redemOptionModel, int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setMessage(context.getString(R.string.delete_entry_text))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
-                    DeleteDailyEntry redeemCoins = (DeleteDailyEntry) context;
-                    redeemCoins.delete(redemOptionModel);
+                    if (!isOnBoarding){
+                        DeleteDailyEntry redeemCoins = (DeleteDailyEntry) context;
+                        redeemCoins.delete(redemOptionModel);
+                    }else{
+                        DeleteDailyEntryLocal deleteLocal = (DeleteDailyEntryLocal) context;
+                        deleteLocal.deleteLocal(position);
+                    }
                 })
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();

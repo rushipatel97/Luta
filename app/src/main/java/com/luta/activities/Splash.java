@@ -58,7 +58,7 @@ public class Splash extends AppCompatActivity {
                     return;
                 }
 
-                Intent intent = new Intent(this, BottomNavigation.class);
+                Intent intent = new Intent(this, RBCHomeScreen.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                     intent = getHomeIntent(intent);
                 } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {

@@ -8,7 +8,7 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="40.4dp"
+        android:layout_height="50dp"
         android:layout_alignParentTop="true"
         android:background="@color/appGreen">
 
@@ -28,6 +28,7 @@
             android:layout_height="40dp"
             android:contentDescription="@string/app_name"
             android:padding="11dp"
+            android:layout_centerVertical="true"
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/white" />
