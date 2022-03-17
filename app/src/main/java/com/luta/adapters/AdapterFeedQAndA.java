@@ -142,7 +142,8 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
             mTextHashTagHelper.handle(holder.descriptionTextView);
 
-            holder.descriptionTextView.setText(questionModel.description);
+            String text = questionModel.title + "\n" + questionModel.description;
+            holder.descriptionTextView.setText(text.trim());
 
             holder.descriptionTextView.setOnClickListener(view -> {
                 Intent intent = new Intent(context, AnswersScreen.class);

@@ -156,6 +156,8 @@ public class EnergyReport extends AppCompatActivity {
             freeConsultasnButton.setVisibility(View.GONE);
         }
 
+        freeConsultasnButton.setVisibility(View.GONE);
+
         if (furnaceAuditModel != null) {
             takeFuranceAuditButton.setVisibility(View.GONE);
         } else {
@@ -185,22 +187,23 @@ public class EnergyReport extends AppCompatActivity {
             bookTestDriveButton.setTextColor(getResources().getColor(R.color.appGreen));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.unselected_button));
         }
+        bookTestDriveButton.setVisibility(View.GONE);
 
         tabsView.setOnPositionChangedListener(position -> {
             isGhgButtonSelected = position == 0;
 
             if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.furnace))) {
                 setFurance();
-                tabsView.setVisibility(View.VISIBLE);
+                //tabsView.setVisibility(View.VISIBLE);
             } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.air_conditioning))) {
                 setAirCondition();
-                tabsView.setVisibility(View.VISIBLE);
+                //tabsView.setVisibility(View.VISIBLE);
             } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
                 setAutomobile();
-                tabsView.setVisibility(View.INVISIBLE);
+                //tabsView.setVisibility(View.INVISIBLE);
             } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.total))) {
                 setTotal();
-                tabsView.setVisibility(View.VISIBLE);
+                //tabsView.setVisibility(View.VISIBLE);
             }
         });
 
@@ -220,16 +223,16 @@ public class EnergyReport extends AppCompatActivity {
 
                 if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.furnace))) {
                     setFurance();
-                    tabsView.setVisibility(View.VISIBLE);
+                    //tabsView.setVisibility(View.VISIBLE);
                 } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.air_conditioning))) {
                     setAirCondition();
-                    tabsView.setVisibility(View.VISIBLE);
+                    //tabsView.setVisibility(View.VISIBLE);
                 } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.automobile))) {
                     setAutomobile();
-                    tabsView.setVisibility(View.INVISIBLE);
+                    //tabsView.setVisibility(View.INVISIBLE);
                 } else if (dropdownOptionStrings.get(i).equalsIgnoreCase(getString(R.string.total))) {
                     setTotal();
-                    tabsView.setVisibility(View.VISIBLE);
+                    //tabsView.setVisibility(View.VISIBLE);
                 }
             }
 

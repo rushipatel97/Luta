@@ -84,7 +84,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private AskV1 ask;
     private int apiCounter;
     private int unread = 0;
-    private int totalApiCount = 12;
+    private int totalApiCount = 13;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -173,8 +173,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         viewPager = findViewById(R.id.viewPager);
         setViewPager(viewPager);
         resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
-        setTab(1);
-        setTitleTextAndIcons(1);
+        setTab(3);
+        setTitleTextAndIcons(3);
 
         homeView.setOnClickListener(view -> {
             setTab(1);
@@ -238,6 +238,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         } else if (pageNum == 3) {
             titleText.setText("RBC Community Hub");
             isEditInterests = true;
+            notificationTextView.setVisibility(View.GONE);
+            notificationImageView.setVisibility(View.GONE);
+
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
@@ -379,9 +382,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             getUserDailyEngagement(this, entryDate, GetDailyChallengeTab);
-        } else if (apiTag.equalsIgnoreCase(postDailyChallenge)) {
-            getUserEngagementOfLastSevenDays(this, Get7DaysChallengeTab);
-        } else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
+        }else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
             ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
             if (nrCanAutoMobileAuditModels.size() > 0) {
                 nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
@@ -439,6 +440,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 } else {
                     notificationTextView.setVisibility(View.GONE);
                 }
+
+                notificationTextView.setVisibility(View.GONE);
             } else {
                 unread = 0;
             }
@@ -681,6 +684,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
         getFood(this, getFood);
         getFlightAudit(this, getFlight);
+        gettrendinghashtag(this, "hashTagsList");
 
         FirebaseDynamicLinks.getInstance()
                 .getDynamicLink(getIntent())

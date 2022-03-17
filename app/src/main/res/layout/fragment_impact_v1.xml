@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -107,7 +108,7 @@
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
                             android:text="Net Impact\nYTD"
-                            android:textColor="#D67059"
+                            android:textColor="#4C8599"
                             android:textSize="20dp" />
 
                         <TextView
@@ -247,7 +248,7 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Daily Travel"
+                    android:text="Daily Commute"
                     android:textColor="@color/black"
                     android:textSize="18dp" />
 
@@ -384,9 +385,38 @@
 
     <ImageView
         android:id="@+id/myactions"
-        android:src="@drawable/myactions"
+        android:background="@drawable/myactionsback"
         android:layout_width="166dp"
         android:layout_height="85dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:backgroundTint="@color/appGreen"
+        android:contentDescription="@string/app_name"
+        app:tint="@color/appGreen" />
+
+    <ImageView
+        android:id="@+id/myactionsImage"
+        android:layout_width="166dp"
+        android:layout_height="85dp"
+        android:layout_alignParentEnd="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="2.5dp"
+        android:contentDescription="@string/app_name"
+        android:paddingStart="35dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="60dp"
+        android:paddingBottom="20dp"
+        android:src="@drawable/myactionstext" />
+
+    <ImageView
+        android:id="@+id/myactionsImage2"
+        android:src="@drawable/rightarr"
+        android:layout_width="20dp"
+        android:layout_height="25dp"
+        android:layout_marginEnd="30dp"
+        android:layout_marginBottom="5dp"
+        android:layout_alignTop="@+id/myactionsImage"
+        android:layout_centerVertical="true"
         android:layout_alignParentEnd="true"
         android:layout_alignParentBottom="true"
         android:contentDescription="@string/app_name" />

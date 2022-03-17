@@ -93,7 +93,13 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         }
 
         holder.travelledKmText.setText(dailyEngagementModel.travel_kilometers + context.getString(R.string.kms));
-        holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
+
+        if (dailyEngagementModel.ghg_emission == null || dailyEngagementModel.ghg_emission.equalsIgnoreCase("")){
+            holder.gHGAmountTextView.setVisibility(View.INVISIBLE);
+        }else {
+            holder.gHGAmountTextView.setVisibility(View.VISIBLE);
+            holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
+        }
 
         holder.deleteButton.setOnClickListener(view -> {
             showAlert(dailyEngagementModel, position);

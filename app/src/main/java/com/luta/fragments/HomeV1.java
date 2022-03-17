@@ -12,7 +12,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
-import com.luta.activities.RBCHomeScreen;
+import com.luta.activities.DailyGHGAutomated;
+import com.luta.activities.LeaderboardV1;
 import com.luta.activities.WebViewActivity;
 
 public class HomeV1 extends Fragment {
@@ -36,7 +37,8 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
 
         rel1.setOnClickListener(view -> {
-
+            Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+            startActivity(intent);
         });
 
         rel2.setOnClickListener(view -> {
@@ -46,7 +48,8 @@ public class HomeV1 extends Fragment {
         });
 
         rel3.setOnClickListener(view -> {
-
+            Intent intent = new Intent(getActivity(), LeaderboardV1.class);
+            startActivity(intent);
         });
 
     }

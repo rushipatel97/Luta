@@ -135,6 +135,7 @@
                 app:dividerWidth="1dp"
                 app:position="0"
                 app:radius="5dp"
+                android:visibility="gone"
                 app:ripple="false"
                 app:selectedBackground="@color/lightYellow">
 

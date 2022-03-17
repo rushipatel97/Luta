@@ -1047,6 +1047,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(getFlight) &&
                 !tag.equalsIgnoreCase(getFood) &&
                 !tag.equalsIgnoreCase("likeunlike") &&
+                !tag.equalsIgnoreCase("hashTagsList") &&
                 !tag.startsWith("imageuploadNew") &&
                 !tag.startsWith("iimageuploadNew") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
@@ -1069,6 +1070,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(getFood) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("likeunlike") &&
+                            !tag.equalsIgnoreCase("hashTagsList") &&
                             !tag.startsWith("imageuploadNew") &&
                             !tag.startsWith("iimageuploadNew") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&

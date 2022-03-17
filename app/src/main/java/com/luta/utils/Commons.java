@@ -45,6 +45,7 @@ public class Commons {
     // 0=>electric, 1=>hybrid, 2=>gasoline
     //0=>My Car,1=>Public Transportation,2=>Car pool,3=>Motorbike,4=>Bike,5=>Walking
 
+    public static int tripId = 0;
     public static final int MY_PERMISSIONS_REQUEST_GALLERY = 333;
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";

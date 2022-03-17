@@ -115,15 +115,4 @@ public class AskV1 extends Fragment {
             chipGroup.addView(textView);
         }
     }
-
-    @Override
-    public void setMenuVisibility(boolean menuVisible) {
-        super.setMenuVisibility(menuVisible);
-
-        if (menuVisible && isVisible()) {
-            if (trendingHashTagModels == null || trendingHashTagModels.size() == 0) {
-                ((RBCHomeScreen) requireActivity()).gettrendinghashtag(getActivity(), "hashTagsList");
-            }
-        }
-    }
 }
