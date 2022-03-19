@@ -1,7 +1,6 @@
 package com.luta.utils;
 
 import static androidx.core.content.ContextCompat.checkSelfPermission;
-
 import static com.luta.application.LutaApplication.getAppContext;
 
 import android.Manifest;
@@ -10,6 +9,8 @@ import android.content.Context;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.location.Location;
+import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
 import android.view.Gravity;
@@ -27,15 +28,24 @@ import androidx.core.content.ContextCompat;
 import com.androidadvance.topsnackbar.TSnackbar;
 import com.ceylonlabs.imageviewpopup.ImagePopup;
 import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.R;
+import com.luta.api.ApiClient;
+import com.luta.database.AppDatabase;
+import com.luta.entities.TripDetails;
+import com.luta.interfaces.ApiInterface;
+import com.luta.models.DailyEngagementModel;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class Commons {
 
@@ -115,6 +125,7 @@ public class Commons {
     public static final String getNrCanAutomobileAPi = "getNrCanAutomobileAPi";
     public static final String getQuestionsApi = "getQuestionsApi";
     public static final String getQuestionsRefreshApi = "getQuestionsRefreshApi";
+    public static final String getQuestionsLoadApi = "getQuestionsLoadApi";
     public static final String getQuestionsBYidApi = "getQuestionsBYidApi";
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
@@ -145,7 +156,7 @@ public class Commons {
     public static final String flighDate = "flighDate";
     public static final String foodDate = "foodDate";
 
-    public static final int pageRecordSize = 50;
+    public static final int pageRecordSize = 10;
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -376,7 +387,7 @@ public class Commons {
             return 0;
         }/* else if (i == 1) {
             return 1;
-        } */else if (i == 1) {
+        } */ else if (i == 1) {
             return 2;
         } else if (i == 2) {
             return 3;
@@ -632,5 +643,84 @@ public class Commons {
             e.printStackTrace();
         }
         return file.getAbsolutePath();
+    }
+
+    public static void isTripOver() {
+        AsyncTask.execute(() -> {
+            int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
+            List<TripDetails> tripDetails = AppDatabase.getInstance(getAppContext()).tripDetailsDao().getAll(tripId);
+
+            if (tripDetails.size() < 100) {
+                return;
+            }
+
+            double lat1 = tripDetails.get(tripDetails.size() - 1).latitude;
+            double long1 = tripDetails.get(tripDetails.size() - 1).longitude;
+            double time1 = tripDetails.get(tripDetails.size() - 1).timeStamp;
+            double speed1 = tripDetails.get(tripDetails.size() - 1).speed;
+
+            double lat2 = tripDetails.get(tripDetails.size() - 100).latitude;
+            double long2 = tripDetails.get(tripDetails.size() - 100).longitude;
+            long time2 = tripDetails.get(tripDetails.size() - 100).timeStamp;
+            double speed2 = tripDetails.get(tripDetails.size() - 100).speed;
+
+            double d = distance(lat1, long1, lat2, long2) * 1000;
+
+            if (d < 500) {
+                if (time2 - time1 > 600000) {
+                    double speed = 0;
+                    for (int i = 0; i < tripDetails.size(); i++) {
+                        speed = speed + tripDetails.get(i).speed;
+                    }
+
+                    speed = speed / tripDetails.size();
+
+                    String modeOfTransportation = "";
+                    if (speed <= 10) {
+                        modeOfTransportation = "5";
+                    } else if (speed > 10 && speed <= 20) {
+                        modeOfTransportation = "4";
+                    } else if (speed > 20) {
+                        modeOfTransportation = "0";
+                    }
+
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+                    String carType = "0";
+                    DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
+                            userId, getCurrentDateApi(), String.valueOf(d), modeOfTransportation, "",
+                            carType, 1, System.currentTimeMillis());
+
+                    String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+
+                    ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+                    retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
+                    try {
+                        call.execute();
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }
+        });
+    }
+
+    public static double distance(double lat1, double lon1, double lat2, double lon2) {
+        Location locationA = new Location("Point A");
+        locationA.setLatitude(lat1);
+        locationA.setLongitude(lon1);
+
+        Location locationB = new Location("Point B");
+        locationB.setLatitude(lat2);
+        locationB.setLongitude(lon2);
+
+        double distance = locationA.distanceTo(locationB);   // in meters
+        return locationA.distanceTo(locationB) / 1000;
+    }
+
+    public static String getCurrentDateApi() {
+        Date c = Calendar.getInstance().getTime();
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        return df.format(c);
     }
 }

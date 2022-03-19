@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -27,12 +26,12 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:rotation="180"
-            android:layout_centerVertical="true"
             android:src="@drawable/left_right"
-            app:tint="@color/white"
-            android:contentDescription="@string/app_name" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -42,193 +41,469 @@
 
     </RelativeLayout>
 
-  <ScrollView
-      android:layout_below="@id/topLayout"
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout">
 
-      <RelativeLayout
-          android:layout_width="match_parent"
-          android:layout_height="wrap_content">
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
-          <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
-              android:id="@+id/tabsView"
-              android:layout_width="match_parent"
-              android:layout_height="40dp"
-              android:layout_gravity="center_horizontal"
-              android:layout_marginStart="25dp"
-              android:layout_marginTop="15dp"
-              android:layout_marginEnd="25dp"
-              app:borderColor="@color/white"
-              app:borderWidth="1dp"
-              app:divider="@color/transperent"
-              app:dividerPadding="5dp"
-              app:dividerWidth="1dp"
-              app:position="0"
-              app:radius="5dp"
-              app:ripple="false"
-              app:selectedBackground="@drawable/selected_button">
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="25dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="25dp"
+                app:borderColor="@color/white"
+                app:borderWidth="1dp"
+                app:divider="@color/transperent"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@drawable/selected_button">
 
-              <com.addisonelliott.segmentedbutton.SegmentedButton
-                  android:id="@+id/ghgButton"
-                  android:layout_width="60dp"
-                  android:layout_height="match_parent"
-                  android:layout_weight="1"
-                  android:fontFamily="@font/poppins_regular"
-                  android:padding="10dp"
-                  app:drawableGravity="top"
-                  app:selectedTextColor="@color/white"
-                  app:text="This Week"
-                  android:layout_marginEnd="5dp"
-                  app:textColor="#979797"
-                  app:textSize="15dp" />
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/thisWeekSegmented"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="This Week"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
 
-              <com.addisonelliott.segmentedbutton.SegmentedButton
-                  android:id="@+id/buttonTwo"
-                  android:layout_width="60dp"
-                  android:layout_marginStart="5dp"
-                  android:layout_marginEnd="5dp"
-                  android:layout_height="match_parent"
-                  android:layout_weight="1"
-                  android:fontFamily="@font/poppins_regular"
-                  android:padding="10dp"
-                  app:selectedTextColor="@color/white"
-                  app:text="This Month"
-                  app:textColor="#979797"
-                  app:textSize="15dp" />
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/thisMonthSegmented"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="This Month"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
 
-              <com.addisonelliott.segmentedbutton.SegmentedButton
-                  android:id="@+id/buttonThree"
-                  android:layout_width="60dp"
-                  android:layout_marginStart="5dp"
-                  android:layout_height="match_parent"
-                  android:layout_weight="1"
-                  android:fontFamily="@font/poppins_regular"
-                  android:padding="10dp"
-                  app:selectedTextColor="@color/white"
-                  app:text="All Time"
-                  app:textColor="#979797"
-                  app:textSize="15dp" />
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/allTimeSegmented"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="All Time"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
 
-          </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_marginTop="90dp"
+                android:layout_toStartOf="@+id/two">
+
+                <ImageView
+                    android:id="@+id/rank3bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/thirdserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank3bottom" />
+
+                <TextView
+                    android:id="@+id/thirdScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/thirdserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="1230"
+                    android:textColor="#975D30"
+                    android:textSize="16dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/thirdserImageView"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#FFE1CA"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank3bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/thirdrank" />
+
+                <TextView
+                    android:id="@+id/thirdRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank3bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="Ewann Luice"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="20dp">
+
+                <ImageView
+                    android:id="@+id/rank1bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/oneImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank2bottom" />
+
+                <TextView
+                    android:id="@+id/firstScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/oneImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_bold"
+                    android:gravity="center"
+                    android:text="1230"
+                    android:textColor="#613B05"
+                    android:textSize="16dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/oneImageView"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#FFE08D"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank1bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/firstrank" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerHorizontal="true"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/crown" />
+
+                <TextView
+                    android:id="@+id/firstRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank1bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="Kylie Shields"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_marginTop="90dp"
+                android:layout_toEndOf="@+id/two">
+
+                <ImageView
+                    android:id="@+id/rank2bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/secondserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank2bottom" />
+
+                <TextView
+                    android:id="@+id/secondScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/secondserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="1230"
+                    android:textColor="#454A53"
+                    android:textSize="16dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/secondserImageView"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#DEE1E8"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank2bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/secondrank" />
+
+                <TextView
+                    android:id="@+id/secondRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank2bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="Paul Woods"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
 
 
-          <ImageView
-              android:src="@drawable/one"
-              android:layout_width="100dp"
-              android:layout_below="@+id/tabsView"
-              android:layout_marginTop="50dp"
-              android:layout_height="200dp"
-              android:layout_marginEnd="10dp"
-              android:layout_toStartOf="@+id/two"
-              android:contentDescription="@string/app_name" />
+            <RelativeLayout
+                android:id="@+id/relativeUser"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_below="@+id/two"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="50dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/impact_rect"
+                android:backgroundTint="@color/appGreen">
 
-          <ImageView
-              android:id="@+id/two"
-              android:src="@drawable/two"
-              android:layout_below="@+id/tabsView"
-              android:layout_width="120dp"
-              android:layout_height="240dp"
-              android:layout_centerHorizontal="true"
-              android:contentDescription="@string/app_name" />
+                <TextView
+                    android:id="@+id/ranking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="Your Ranking"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
 
-          <ImageView
-              android:layout_toEndOf="@+id/two"
-              android:src="@drawable/three"
-              android:layout_width="100dp"
-              android:layout_below="@+id/tabsView"
-              android:layout_height="200dp"
-              android:layout_marginStart="10dp"
-              android:layout_marginTop="50dp"
-              android:contentDescription="@string/app_name" />
+                <ImageView
+                    android:id="@+id/rankingsView"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:layout_below="@+id/ranking"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="23dp"
+                    android:layout_marginTop="18dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rankingsview" />
 
+                <TextView
+                    android:id="@+id/rankingsTextView"
+                    android:layout_width="26dp"
+                    android:layout_height="30dp"
+                    android:layout_below="@+id/ranking"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="23dp"
+                    android:layout_marginTop="18dp"
+                    android:contentDescription="@string/app_name"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:src="@drawable/rankingsview"
+                    android:text="30"
+                    android:textColor="@color/appGreen"
+                    android:textSize="14dp" />
 
-          <RelativeLayout
-              android:id="@+id/relativeUser"
-              android:layout_width="match_parent"
-              android:layout_height="110dp"
-              android:layout_below="@+id/two"
-              android:layout_marginStart="20dp"
-              android:layout_marginTop="30dp"
-              android:layout_marginEnd="20dp"
-              android:background="@drawable/impact_rect"
-              android:backgroundTint="@color/appGreen">
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/userImageView"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
+                    android:layout_below="@+id/ranking"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginTop="11dp"
+                    android:layout_toEndOf="@+id/rankingsView"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/default_user"
+                    app:civ_border_overlay="true"
+                    app:civ_circle_background_color="@color/grey" />
 
-              <TextView
-                  android:id="@+id/ranking"
-                  android:layout_width="wrap_content"
-                  android:layout_height="wrap_content"
-                  android:layout_marginStart="18dp"
-                  android:layout_marginTop="15dp"
-                  android:fontFamily="@font/poppins_medium"
-                  android:text="Your Ranking"
-                  android:textColor="@color/white"
-                  android:textSize="16dp" />
+                <TextView
+                    android:id="@id/userNameTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/ranking"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="11dp"
+                    android:layout_toEndOf="@+id/userImageView"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="Kristan Stalon"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
 
-              <ImageView
-                  android:layout_width="match_parent"
-                  android:layout_height="match_parent"
-                  android:layout_below="@+id/ranking"
-                  android:contentDescription="@string/app_name"
-                  android:src="@drawable/leaderboarddummy" />
+                <TextView
+                    android:id="@+id/followersTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/userNameTextView"
+                    android:layout_marginStart="11dp"
+                    android:layout_marginTop="-2.5dp"
+                    android:layout_toEndOf="@+id/userImageView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Kristan Stalon"
+                    android:textColor="#EFEFEF"
+                    android:textSize="13dp" />
 
-          </RelativeLayout>
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@id/ranking"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toStartOf="@+id/rankwhite"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/squareranking"
+                    android:text="Kristan Stalon"
+                    android:textColor="#EFEFEF"
+                    android:textSize="13dp" />
 
-          <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
-              android:id="@+id/tabsViewUsers"
-              android:layout_width="match_parent"
-              android:layout_height="40dp"
-              android:layout_below="@id/relativeUser"
-              android:layout_gravity="center_horizontal"
-              android:layout_marginStart="25dp"
-              android:layout_marginTop="25dp"
-              android:layout_marginEnd="25dp"
-              app:borderColor="@color/white"
-              app:borderWidth="1dp"
-              app:divider="@color/transperent"
-              app:dividerPadding="5dp"
-              app:dividerWidth="1dp"
-              app:position="0"
-              app:radius="5dp"
-              app:ripple="false"
-              app:selectedBackground="@drawable/selected_button">
+                <TextView
+                    android:id="@+id/rankChangeTextView"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@id/ranking"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toStartOf="@+id/rankwhite"
+                    android:contentDescription="@string/app_name"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:src="@drawable/squareranking"
+                    android:text="5"
+                    android:textColor="#353635"
+                    android:textSize="14dp" />
 
-              <com.addisonelliott.segmentedbutton.SegmentedButton
-                  android:id="@+id/everyOne"
-                  android:layout_width="60dp"
-                  android:layout_height="match_parent"
-                  android:layout_weight="1"
-                  android:fontFamily="@font/poppins_regular"
-                  android:padding="10dp"
-                  app:drawableGravity="top"
-                  android:layout_marginEnd="5dp"
-                  app:selectedTextColor="@color/white"
-                  app:text="Everyone"
-                  app:textColor="#979797"
-                  app:textSize="15dp" />
+                <ImageView
+                    android:id="@+id/rankwhite"
+                    android:layout_width="16dp"
+                    android:layout_height="16dp"
+                    android:layout_below="@id/ranking"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginTop="21dp"
+                    android:layout_marginEnd="15dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rankwhite"
+                    android:text="Kristan Stalon"
+                    android:textColor="#EFEFEF"
+                    android:textSize="13dp" />
 
-              <com.addisonelliott.segmentedbutton.SegmentedButton
-                  android:id="@+id/myTeam"
-                  android:layout_width="60dp"
-                  android:layout_height="match_parent"
-                  android:layout_weight="1"
-                  android:fontFamily="@font/poppins_regular"
-                  android:padding="10dp"
-                  android:layout_marginStart="5dp"
-                  app:selectedTextColor="@color/white"
-                  app:text="My Team"
-                  app:textColor="#979797"
-                  app:textSize="15dp" />
+            </RelativeLayout>
 
-          </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsViewUsers"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/relativeUser"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="25dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="25dp"
+                app:borderColor="@color/white"
+                app:borderWidth="1dp"
+                app:divider="@color/transperent"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@drawable/selected_button">
 
-          <androidx.recyclerview.widget.RecyclerView
-              android:id="@+id/recyclerView"
-              android:layout_below="@+id/tabsViewUsers"
-              android:layout_width="match_parent"
-              android:nestedScrollingEnabled="false"
-              android:layout_height="wrap_content"/>
-      </RelativeLayout>
-  </ScrollView>
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/everyOne"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="Everyone"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/myTeam"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="My Team"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsViewUsers"
+                android:nestedScrollingEnabled="false" />
+        </RelativeLayout>
+    </ScrollView>
 
 </RelativeLayout>

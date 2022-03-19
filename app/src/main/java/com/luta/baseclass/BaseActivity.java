@@ -685,6 +685,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getAveragedailytravel(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("averagedailytravel", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void deleteDailyEngagement(Context context, int userDailyEngagementId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -951,9 +960,9 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call;
             if (authToken == null || authToken.equalsIgnoreCase("")) {
-                call = apiService.getStatesServiceCall("v1/questions?filter=" + filter + "&page=" + page);
+                call = apiService.getStatesServiceCall("v1/questions?filter=" + filter + "&page=" + page + "&recordsperpage=" + Commons.pageRecordSize);
             } else {
-                call = apiService.getserviceCall("v1/questions?filter=" + filter + "&page=" + page, authToken);
+                call = apiService.getserviceCall("v1/questions?filter=" + filter + "&page=" + page + "&recordsperpage=" + Commons.pageRecordSize, authToken);
             }
 
             servicecall(context, call, tag);
@@ -1023,6 +1032,41 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.deleteServiceCall("answer/" + answerId, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getalltimeleaderboard(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getmonthlyleaderboard(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getweeklyleaderboard(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getsustainbilityledger(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("sustainbilityledger/getsustainbilityledger", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getyeartodateconsumption(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("getyeartodateconsumption", authToken);
         servicecall(context, call, tag);
     }
 

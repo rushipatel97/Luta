@@ -85,6 +85,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView textViewReply;
     private EditText answerEditText;
     private RelativeLayout replyRelativeLayout;
+    private TextView editTextView;
     private QuestionModel questionModel;
     private int whichSelected = 0;
     private int fk_answer_id = 0;
@@ -158,6 +159,14 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         crossImageView = findViewById(R.id.crossImageView);
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
+        editTextView = findViewById(R.id.editTextView);
+
+        editTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, AskQuestionScreenV2.class);
+            intent.putExtra("isFromEdit", true);
+            intent.putExtra("questionModel", questionModel);
+            startActivity(intent);
+        });
 
         crossImageView.setOnClickListener(v -> {
             fk_answer_id = 0;
@@ -358,6 +367,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             likeCountTextView.setText(String.valueOf(questionModel.likeCount));
             dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
             commentTextView.setText(String.valueOf(questionModel.replyCount));
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (questionModel.fkUserId == userId){
+                editTextView.setVisibility(View.VISIBLE);
+            }else{
+                editTextView.setVisibility(View.GONE);
+            }
 
             setLikeDislike();
 

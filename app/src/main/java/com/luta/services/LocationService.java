@@ -1,5 +1,7 @@
 package com.luta.services;
 
+import static com.luta.utils.Commons.isTripOver;
+
 import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
@@ -27,13 +29,13 @@ import com.luta.R;
 import com.luta.application.LutaApplication;
 import com.luta.database.AppDatabase;
 import com.luta.entities.TripDetails;
-import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
 
 import java.util.Calendar;
 
 public class LocationService extends Service {
 
-    private static final long UPDATE_INTERVAL_IN_MILLISECONDS = 1000;
+    private static final long UPDATE_INTERVAL_IN_MILLISECONDS = 5000;
     private FusedLocationProviderClient mFusedLocationClient;
     private LocationRequest locationRequest;
 
@@ -82,14 +84,16 @@ public class LocationService extends Service {
             Location currentLocation = locationResult.getLastLocation();
 
             TripDetails tripDetails = new TripDetails();
-            tripDetails.tripId = Commons.tripId;
+            tripDetails.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
             tripDetails.created = Calendar.getInstance().getTimeInMillis();
             tripDetails.timeStamp = Calendar.getInstance().getTimeInMillis();
             tripDetails.latitude = currentLocation.getLatitude();
             tripDetails.longitude = currentLocation.getLongitude();
             tripDetails.speed = (double) currentLocation.getSpeed();
+
             AsyncTask.execute(() -> AppDatabase.getInstance(getApplicationContext()).tripDetailsDao().insert(tripDetails));
 
+            isTripOver();
             Log.d("Locations", currentLocation.getLatitude() + "," + currentLocation.getLongitude());
         }
     };

@@ -1,5 +1,8 @@
 package com.luta.fragments;
 
+import static com.luta.activities.ImpactMyActionsScreen.round;
+
+import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -7,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -14,12 +18,41 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.R;
 import com.luta.activities.EnergyReport;
+import com.luta.activities.FlightWeekV1;
+import com.luta.activities.FoodEatV1;
 import com.luta.activities.ImpactMyActionsScreen;
 import com.luta.activities.RBCHomeScreen;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AverageEngagementModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.models.YeartodateModel;
+import com.luta.utils.Commons;
+import com.luta.utils.LutaPreferences;
+
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Objects;
 
 public class Impact extends Fragment {
 
     private View view;
+    private YeartodateModel yeartodateModel;
+    private AverageEngagementModel averageEngagementModel;
+    private FurnaceAuditModel furnaceAuditModel;
+    private AirConditionAuditModel airConditionAuditModel;
+    private TextView addYourFlightTextView;
+    private TextView addYourFoodTextView;
+    private TextView totalImpactTextView;
+    private TextView netImpactTextView;
+    private TextView furnaceValueTextView;
+    private TextView acValueTextView;
+    private TextView dailyValueTextView;
+    private TextView foodValueTextView;
+    private TextView flightValueTextView;
+    private FoodModel foodModel;
+    private FlightModel flightModel;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -34,6 +67,15 @@ public class Impact extends Fragment {
         ImageView myactions = view.findViewById(R.id.myactions);
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
+        addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
+        addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
+        totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
+        netImpactTextView = view.findViewById(R.id.netImpactTextView);
+        furnaceValueTextView = view.findViewById(R.id.furnaceValueTextView);
+        acValueTextView = view.findViewById(R.id.acValueTextView);
+        dailyValueTextView = view.findViewById(R.id.dailyValueTextView);
+        foodValueTextView = view.findViewById(R.id.foodValueTextView);
+        flightValueTextView = view.findViewById(R.id.flightValueTextView);
 
         rel2.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
@@ -61,10 +103,194 @@ public class Impact extends Fragment {
             }
         });
 
-
         myactions.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), ImpactMyActionsScreen.class);
+            intent.putExtra("yeartodateModel", yeartodateModel);
+            intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+            intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            intent.putExtra("userModel", ((RBCHomeScreen) Objects.requireNonNull(getActivity())).userModel);
             startActivity(intent);
         });
+
+        addYourFoodTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FoodEatV1.class);
+            startActivityForResult(intent, 121);
+        });
+
+        addYourFlightTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), FlightWeekV1.class);
+            startActivityForResult(intent, 122);
+        });
+    }
+
+    public void setData(ArrayList<YeartodateModel> yeartodateModels) {
+        if (yeartodateModels.size() > 0) {
+            yeartodateModel = yeartodateModels.get(0);
+        }
+        setData();
+    }
+
+    public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
+        this.furnaceAuditModel = furnaceAuditModel;
+        setData();
+    }
+
+    public void setAc(AirConditionAuditModel airConditionAuditModel) {
+        this.airConditionAuditModel = airConditionAuditModel;
+        setData();
+    }
+
+    public void setdaily(AverageEngagementModel averageEngagementModel) {
+        this.averageEngagementModel = averageEngagementModel;
+        setData();
+    }
+
+    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp, FoodModel foodModel, FlightModel flightModel) {
+        if (isFood) {
+            this.foodModel = foodModel;
+            if (createTimeStamp == 0) {
+                int days = getDays(isFood);
+                if (days > 7) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                }
+            } else {
+                if (getDaysApi(createTimeStamp) > 7) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            this.flightModel = flightModel;
+            if (createTimeStamp == 0) {
+                int days = getDays(isFood);
+                if (days > 7) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                }
+            } else {
+                if (getDaysApi(createTimeStamp) > 7) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                }
+            }
+        }
+        setData();
+    }
+
+    private int getDays(boolean isFood) {
+        Calendar cal = Calendar.getInstance();
+
+        long timestamp;
+        if (isFood) {
+            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.foodDate, 0);
+        } else {
+            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.flighDate, 0);
+        }
+        long diff = timestamp - cal.getTimeInMillis();
+        long seconds = diff / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        return (int) (hours / 24);
+    }
+
+    private int getDaysApi(long timestamp) {
+        Calendar cal = Calendar.getInstance();
+
+        long diff = timestamp - cal.getTimeInMillis();
+        long seconds = diff / 1000;
+        long minutes = seconds / 60;
+        long hours = minutes / 60;
+        return (int) (hours / 24);
+    }
+
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+            ((RBCHomeScreen) Objects.requireNonNull(getActivity())).getFood(getActivity(), Commons.getFood);
+        } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
+            ((RBCHomeScreen) Objects.requireNonNull(getActivity())).getFlightAudit(getActivity(), Commons.getFlight);
+        }
+    }
+
+    private void setData() {
+        int valueEstimatedGhgFurnace = 0;
+        if (furnaceAuditModel != null) {
+            int valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
+            int valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
+            valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
+        }
+        int valueEstimatedGhgAC = 0;
+        if (airConditionAuditModel != null) {
+            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.savings_emmission;
+        }
+
+        int averageValue = 0;
+        int foodValue = 0;
+        int flightValue = 0;
+
+        if (averageEngagementModel != null) {
+            averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Integer.parseInt(averageEngagementModel.co2consumption);
+        }
+
+        if (foodModel != null) {
+            foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(foodModel.ghg_emission);
+        }
+
+        if (flightModel != null) {
+            flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(flightModel.ghg_emission);
+        }
+
+        double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
+
+        double netImpact = getNetImpact();
+
+        netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
+        totalImpactTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
+
+        furnaceValueTextView.setText(valueEstimatedGhgFurnace + getActivity().getString(R.string.kg));
+        acValueTextView.setText(valueEstimatedGhgAC + getActivity().getString(R.string.kg));
+        foodValueTextView.setText(foodValue + getActivity().getString(R.string.kg));
+        flightValueTextView.setText(flightValue + getActivity().getString(R.string.kg));
+        dailyValueTextView.setText(averageValue + getActivity().getString(R.string.kg));
+    }
+
+    private Double getNetImpact() {
+        if (yeartodateModel != null) {
+            double acSavings = 0;
+            double furnaceSavings = 0;
+            double treeSavings = 0;
+            double foodSavings = 0;
+            double flightSavings = 0;
+
+            if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
+                acSavings = Double.parseDouble(yeartodateModel.ac_saving);
+            }
+
+            if (!yeartodateModel.furnace_saving.equalsIgnoreCase("")) {
+                furnaceSavings = Double.parseDouble(yeartodateModel.furnace_saving);
+            }
+
+            if (!yeartodateModel.tree_saving.equalsIgnoreCase("")) {
+                treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
+            }
+
+            if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
+                foodSavings = Double.parseDouble(yeartodateModel.food_co2_consumption);
+            }
+
+            if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
+                flightSavings = Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
+            }
+
+            return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;
+        }
+        return 0.0;
     }
 }

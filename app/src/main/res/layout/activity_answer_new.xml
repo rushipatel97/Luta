@@ -22,6 +22,20 @@
             android:textColor="@color/white"
             android:textSize="16dp" />
 
+        <TextView
+            android:id="@+id/editTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:padding="10dp"
+            android:text="Edit"
+            android:textColor="@color/white"
+            android:textSize="16dp"
+            android:visibility="gone" />
+
         <ImageView
             android:id="@+id/backIcon"
             android:layout_width="40dp"
@@ -42,13 +56,14 @@
     </RelativeLayout>
 
     <ScrollView
+        android:visibility="gone"
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginBottom="10dp"
-        android:paddingTop="14dp"
         android:layout_above="@+id/replyRelativeLayout"
-        android:layout_below="@+id/topLayout">
+        android:layout_below="@+id/topLayout"
+        android:layout_marginBottom="10dp"
+        android:paddingTop="14dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -116,10 +131,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="21dp"
                 android:layout_below="@+id/feedView"
-                android:layout_toStartOf="@+id/sortedImageView"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="-5dp"
+                android:layout_toStartOf="@+id/sortedImageView"
                 android:fontFamily="@font/poppins_medium"
                 android:text="Most Recent"
                 android:textColor="#353635"
@@ -130,13 +145,13 @@
                 android:id="@+id/sortedImageView"
                 android:layout_width="wrap_content"
                 android:layout_height="21dp"
-                android:padding="3dp"
                 android:layout_below="@+id/feedView"
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="7dp"
-                android:src="@drawable/sort"
-                android:contentDescription="@string/app_name" />
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/sort" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
@@ -195,11 +210,11 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/imagesRecyclerView"
-        android:overScrollMode="never"
-        android:visibility="gone"
-        android:layout_above="@+id/commentView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/commentView"
+        android:overScrollMode="never"
+        android:visibility="gone" />
 
     <RelativeLayout
         android:id="@+id/commentView"

@@ -1,10 +1,10 @@
 package com.luta.activities;
 
-import static com.luta.activities.RBCHomeScreen.getCurrentDate;
 import static com.luta.utils.Commons.Get7DaysChallenge;
 import static com.luta.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
+import static com.luta.utils.Commons.distance;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -87,7 +87,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener {
+public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
+        AdapterDailyGHGChallenge.DeleteDailyEntry {
 
     private List<TripDetails> tripDetails = new ArrayList<>();
 
@@ -163,10 +164,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             requestPermission();
         }
 
-        //labelTextView = findViewById(R.id.labelTextView);
-
         activityTrackingEnabled = false;
-
         // List of activity transitions to track.
         activityTransitionList = new ArrayList<>();
 
@@ -236,7 +234,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         ActivityCompat.requestPermissions(this, permissions, 1);
     }
 
-
     private void setTripId() {
         AsyncTask.execute(() -> {
 
@@ -245,6 +242,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             AppDatabase.getInstance(this).tripDao().insert(trip);
 
             Commons.tripId = AppDatabase.getInstance(this).tripDao().getLastId();
+            LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
 
             if (isMyServiceRunning(LocationService.class)) {
                 Intent serviceIntent = new Intent(this, LocationService.class);
@@ -324,7 +322,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                         }
 
                         if (!modeOfTransportation.equalsIgnoreCase("")) {
-                            AsyncTask.execute(() -> tripDetails = AppDatabase.getInstance(DailyGHGAutomated.this).tripDetailsDao().getAll(Commons.tripId));
+                            int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
+                            AsyncTask.execute(() -> tripDetails = AppDatabase.getInstance(DailyGHGAutomated.this).tripDetailsDao().getAll(tripId));
 
                             if (tripDetails.size() > 0) {
                                 double lat1 = tripDetails.get(0).latitude;
@@ -444,19 +443,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         });
     }
 
-    private double distance(double lat1, double lon1, double lat2, double lon2) {
-        Location locationA = new Location("Point A");
-        locationA.setLatitude(lat1);
-        locationA.setLongitude(lon1);
-
-        Location locationB = new Location("Point B");
-        locationB.setLatitude(lat2);
-        locationB.setLongitude(lon2);
-
-        double distance = locationA.distanceTo(locationB);   // in meters
-        return locationA.distanceTo(locationB)/1000;
-    }
-
     private void getListFordays() {
         Date date = new Date();
         date.setTime(Calendar.getInstance().getTimeInMillis());
@@ -561,8 +547,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         entryDate = df.format(c);
         return df.format(c);
     }
-
-
 
     public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
                         ArrayList<DailyEngagementModel> last7EngagementModels) {
@@ -903,5 +887,17 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             }
         }
         return false;
+    }
+
+    @Override
+    public void delete(DailyEngagementModel dailyEngagementModel) {
+        deleteDailyEngagement(this, dailyEngagementModel.id, Commons.deleteDailyChallenge);
+
+        for (int i = 0; i < dailyEngagementModels.size(); i++) {
+            if (dailyEngagementModel.id == dailyEngagementModels.get(i).id) {
+                dailyEngagementModels.remove(i);
+                break;
+            }
+        }
     }
 }

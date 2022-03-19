@@ -40,10 +40,11 @@
     </RelativeLayout>-->
 
     <ScrollView
+        android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/askButton"
-        android:layout_alignParentTop="true">
+        android:layout_alignParentTop="true"
+        android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -92,15 +93,16 @@
                 android:layout_below="@+id/chipGroup"
                 android:layout_marginTop="15dp"
                 android:background="#EFEFEF" />
-
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/viewLine"
-                android:nestedScrollingEnabled="false" />
         </RelativeLayout>
     </ScrollView>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/askButton"
+        android:layout_below="@+id/scrollView"
+        android:overScrollMode="never" />
 
     <TextView
         android:id="@+id/askButton"

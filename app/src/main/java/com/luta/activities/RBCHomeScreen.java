@@ -1,20 +1,14 @@
 package com.luta.activities;
 
-import static com.luta.utils.Commons.Get7DaysChallenge;
-import static com.luta.utils.Commons.Get7DaysChallengeTab;
-import static com.luta.utils.Commons.GetDailyChallenge;
-import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.changePassword;
 import static com.luta.utils.Commons.getFlight;
 import static com.luta.utils.Commons.getFood;
-import static com.luta.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.utils.Commons.getQuestionsApi;
+import static com.luta.utils.Commons.getQuestionsLoadApi;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
-import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
-import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -34,7 +28,6 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterConnections;
-import com.luta.adapters.AdapterDailyGHGChallenge;
 import com.luta.adapters.AdapterFeedQAndA;
 import com.luta.baseclass.BaseActivity;
 import com.luta.fragments.AskV1;
@@ -44,29 +37,26 @@ import com.luta.fragments.More;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AutoMobileAuditModel;
-import com.luta.models.DailyEngagementModel;
+import com.luta.models.AverageEngagementModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
 import com.luta.models.LikeModel;
 import com.luta.models.NotificationsModel;
-import com.luta.models.NrCanAutoMobileAuditModel;
 import com.luta.models.QuestionModel;
 import com.luta.models.TrendingHashTagModel;
 import com.luta.models.UserModel;
+import com.luta.models.YeartodateModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
 import com.luta.utils.ProgressDialog;
 
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
 import java.util.List;
-import java.util.Locale;
 
-public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntry,
-        AdapterConnections.FollowUser, AdapterFeedQAndA.LikeApi {
+public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
+        AdapterFeedQAndA.LikeApi {
 
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
@@ -78,22 +68,18 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView homeText, rewardsText, resourceText, moreText;
     private TextView titleText;
     private TextView notificationTextView;
-    private Impact resourcesFrag;
-    private HomeV1 home;
+    private Impact impactFrag;
     private More more;
     private AskV1 ask;
     private int apiCounter;
     private int unread = 0;
-    private int totalApiCount = 13;
+    private int totalApiCount = 10;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
+    public AverageEngagementModel averageEngagementModel;
     public FurnaceAuditModel furnaceAuditModel;
     public UserModel userModel;
-    public ArrayList<DailyEngagementModel> dailyEngagementModels = new ArrayList<>();
-    public ArrayList<DailyEngagementModel> last7EngagementModels = new ArrayList<>();
     private ArrayList<QuestionModel> questionModels = new ArrayList<>();
-    public String entryDate = "";
-    public NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel;
     public boolean isResourcesTab = false;
     public boolean isEditInterests = false;
     public boolean isInterestUpdated = false;
@@ -125,8 +111,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
-
-        addDataIcon.setOnClickListener(view -> showDialog(this));
 
         notificationImageView.setOnClickListener(view -> {
             unread = 0;
@@ -316,44 +300,31 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (ask != null) {
                 ask.setTrending(trendingHashTagModels);
             }
-        } else if (apiTag.equalsIgnoreCase(Commons.newsLetterApi)) {
-            //ArrayList<NewsLetterModel> newsLetterModels = NewsLetterModel.getNewsLetterModels(jsonElement);
-            //ArrayList<DealsModel> newsLetterModels = DealsModel.getDealsModel(jsonElement);
-            //resourcesFrag.setAdapter(newsLetterModels);
-            counter();
         } else if (apiTag.equalsIgnoreCase(Commons.furanceGetApi)) {
             ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
             if (furnaceAuditModels.size() > 0) {
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
             }
+            if (impactFrag != null && impactFrag.isAdded()){
+                impactFrag.setFurnace(furnaceAuditModel);
+            }
             counter();
-        } /*else if (apiTag.equalsIgnoreCase(Commons.furanceGetRewardsApi)) {
-            ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
-            if (furnaceAuditModels.size() > 0) {
-                furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
-            }
-            if (rewards != null) {
-                rewards.setFurance(furnaceAuditModel);
-            }
-        }*/ else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
+        } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
+            if (impactFrag != null && impactFrag.isAdded()){
+                impactFrag.setAc(airConditionAuditModel);
+            }
             counter();
-        }/* else if (apiTag.equalsIgnoreCase(Commons.airGetRewardsApi)) {
-            ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
+        } else if (apiTag.equalsIgnoreCase("getAveragedailytravel")) {
+            ArrayList<AverageEngagementModel> airConditionAuditModels = AverageEngagementModel.getAverageEngagements(jsonElement);
             if (airConditionAuditModels.size() > 0) {
-                airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
+                averageEngagementModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
-
-            if (rewards != null) {
-                rewards.setAcAudit(airConditionAuditModel);
-            }
-        }*/ else if (apiTag.equalsIgnoreCase(Commons.automobileGetApi)) {
-            ArrayList<AutoMobileAuditModel> automobileAudits = AutoMobileAuditModel.autoMobileAuditModels(jsonElement);
-            if (automobileAudits.size() > 0) {
-                autoMobileAuditModel = automobileAudits.get(automobileAudits.size() - 1);
+            if (impactFrag != null && impactFrag.isAdded()){
+                impactFrag.setdaily(averageEngagementModel);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
@@ -370,48 +341,54 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             if (isInterestUpdated) {
                 isInterestUpdated = false;
+                if (ask != null){
+                    ask.pageNumber = 1;
+                    ask.pastVisiblesItems = 0;
+                    ask.visibleItemCount= 0;
+                    ask.totalItemCount = 0;
+                    ask.totalitems = 0;
+                    ask.loading = true;
+                    ask.questionModels.clear();
+                }
                 getQuestionV1(this, 1, getQuestionsRefreshApi);
             }
             counter();
-        } else if (apiTag.equalsIgnoreCase(GetDailyChallenge)) {
-            dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-            counter();
-        } else if (apiTag.equalsIgnoreCase(Get7DaysChallenge)) {
-            last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-            counter();
-        } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
-            last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-            getUserDailyEngagement(this, entryDate, GetDailyChallengeTab);
-        }else if (apiTag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
-            ArrayList<NrCanAutoMobileAuditModel> nrCanAutoMobileAuditModels = NrCanAutoMobileAuditModel.nrCanAutoMobileAuditModels(jsonElement);
-            if (nrCanAutoMobileAuditModels.size() > 0) {
-                nrCanAutoMobileAuditModel = nrCanAutoMobileAuditModels.get(nrCanAutoMobileAuditModels.size() - 1);
-            }
-            counter();
-        }/* else if (apiTag.equalsIgnoreCase(getFood)) {
+        } else if (apiTag.equalsIgnoreCase(getFood)) {
             ArrayList<FoodModel> foodModels = FoodModel.getFood(jsonElement);
             if (foodModels.size() > 0) {
-                home.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp);
+                impactFrag.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp, foodModels.get(0), null);
             } else {
-                home.setVisibilityForFoodFLight(true, 0);
+                impactFrag.setVisibilityForFoodFLight(true, 0, null, null);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
             ArrayList<FlightModel> flightModels = FlightModel.getFlight(jsonElement);
             if (flightModels.size() > 0) {
-                home.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp);
+                impactFrag.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp, null, flightModels.get(0));
             } else {
-                home.setVisibilityForFoodFLight(false, 0);
+                impactFrag.setVisibilityForFoodFLight(false, 0, null, null);
             }
             counter();
-        }*/ else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
+        } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
             questionModels = QuestionModel.getQuestionModels(jsonElement);
-
+            if (ask != null) {
+                ask.setAdapter(questionModels, userModel);
+            }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
             questionModels = QuestionModel.getQuestionModels(jsonElement);
             if (ask != null) {
                 ask.setAdapter(questionModels, userModel);
+            }
+        } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {
+            questionModels = QuestionModel.getQuestionModels(jsonElement);
+            if (ask != null) {
+                ask.setAdapterLoad(questionModels, userModel);
+            }
+        } else if (apiTag.equalsIgnoreCase("yearTodate")) {
+            ArrayList<YeartodateModel> yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
+            if (impactFrag != null) {
+                impactFrag.setData(yeartodateModels);
             }
         } else if (apiTag.equalsIgnoreCase("usersuggestion")) {
             ArrayList<UserModel> usersList = UserModel.getUserModelList(jsonElement);
@@ -444,18 +421,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 notificationTextView.setVisibility(View.GONE);
             } else {
                 unread = 0;
-            }
-        }
-    }
-
-    @Override
-    public void delete(DailyEngagementModel dailyEngagementModel) {
-        deleteDailyEngagement(this, dailyEngagementModel.id, Commons.deleteDailyChallenge);
-
-        for (int i = 0; i < dailyEngagementModels.size(); i++) {
-            if (dailyEngagementModel.id == dailyEngagementModels.get(i).id) {
-                dailyEngagementModels.remove(i);
-                break;
             }
         }
     }
@@ -501,22 +466,18 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     private void setViewPager(ViewPager viewPager) {
-        resourcesFrag = new Impact();
-        home = new HomeV1();
+        impactFrag = new Impact();
+        HomeV1 home = new HomeV1();
         ask = new AskV1();
         more = new More();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
-        fragmentAdapter.addFragment(resourcesFrag);
+        fragmentAdapter.addFragment(impactFrag);
         fragmentAdapter.addFragment(ask);
         fragmentAdapter.addFragment(more);
         viewPager.setAdapter(fragmentAdapter);
         viewPager.setOffscreenPageLimit(4);
-    }
-
-    public void showDialog(Context context) {
-
     }
 
     public void counter() {
@@ -586,6 +547,16 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     getUserDetailsById(this, userId, UsergetApi);
                     return;
                 }
+
+                if (ask != null){
+                    ask.pageNumber = 1;
+                    ask.pastVisiblesItems = 0;
+                    ask.visibleItemCount= 0;
+                    ask.totalItemCount = 0;
+                    ask.totalitems = 0;
+                    ask.loading = true;
+                    ask.questionModels.clear();
+                }
                 getQuestionV1(this, 1, getQuestionsRefreshApi);
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
@@ -598,63 +569,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 getUserDetailsById(this, userId, UsergetApi);
             }
         }
-    }
-
-    public void setDateForChallege(TextView textView, boolean isAdd) {
-        DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
-        DateFormat dateFormatApi = new SimpleDateFormat("yyyy-MM-dd");
-
-        try {
-            Date date = dateFormat.parse(textView.getText().toString());
-            if (isAdd) {
-                date = incrementDateByOne(date);
-                if (date == null) {
-                    showSnackbar(this, "You can not see the future date", false);
-                    return;
-                }
-            } else {
-                date = decrementDateByOne(date);
-            }
-
-            String dateString = dateFormat.format(date);
-            String dateStringApi = dateFormatApi.format(date);
-
-            textView.setText(dateString);
-            entryDate = dateStringApi;
-            getUserDailyEngagement(this, dateStringApi, GetDailyChallengeTab);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    public Date incrementDateByOne(Date date) {
-        Calendar c = Calendar.getInstance();
-        c.setTime(date);
-        if (c.getTimeInMillis() > (System.currentTimeMillis() - 24 * 60 * 60 * 1000)) {
-            return null;
-        }
-        c.add(Calendar.DAY_OF_YEAR, 1);
-        return c.getTime();
-    }
-
-    public Date decrementDateByOne(Date date) {
-        Calendar c = Calendar.getInstance();
-        c.setTime(date);
-        c.add(Calendar.DAY_OF_YEAR, -1);
-        return c.getTime();
-    }
-
-    public static String getCurrentDate() {
-        Date c = Calendar.getInstance().getTime();
-        SimpleDateFormat df = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
-        return df.format(c);
-    }
-
-    public String getCurrentDateApi() {
-        Date c = Calendar.getInstance().getTime();
-        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
-        entryDate = df.format(c);
-        return df.format(c);
     }
 
     private void callApis() {
@@ -674,17 +588,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         progressDialog = ProgressDialog.show(this);
         getQuestionV1(this, 1, getQuestionsApi);
         listAlert(this, Commons.listAlerts);
-        getdeals(this, Commons.newsLetterApi);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);
-        getAutomobileAudit(this, Commons.automobileGetApi);
         getUserDetailsById(this, userId, UsergetApi);
-        getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallenge);
-        getUserEngagementOfLastSevenDays(this, Get7DaysChallenge);
-        getAllNrCanAutoMobileAudit(this, getNrCanAutomobileAPi);
         getFood(this, getFood);
         getFlightAudit(this, getFlight);
         gettrendinghashtag(this, "hashTagsList");
+        getyeartodateconsumption(this, "yearTodate");
+        getAveragedailytravel(this, "getAveragedailytravel");
 
         FirebaseDynamicLinks.getInstance()
                 .getDynamicLink(getIntent())
@@ -714,14 +625,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 .addOnFailureListener(this, e -> {
 
                 });
-    }
-
-    public void getFuranceAudit() {
-        getFurnaceAudit(this, Commons.furanceGetRewardsApi);
-    }
-
-    public void getAcAudit() {
-        getAirConditionAudit(this, Commons.airGetRewardsApi);
     }
 
     public void changePassword(String current, String newConfirm) {

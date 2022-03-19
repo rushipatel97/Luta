@@ -1,49 +1,183 @@
 package com.luta.activities;
 
-import static com.luta.utils.Commons.airPostApi;
-import static com.luta.utils.Commons.userId;
-
-import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
+import com.bumptech.glide.Glide;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterLeaderboardUsers;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
-import com.luta.models.AirConditionAuditModel;
+import com.luta.models.LeaderBoardModel;
+import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
+import de.hdodenhof.circleimageview.CircleImageView;
+
 public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
+
+    private RecyclerView recyclerView;
+    private UserModel userModel1;
+    private UserModel userModel2;
+    private UserModel userModel3;
+    private TextView firstRankUserName;
+    private TextView secondRankUserName;
+    private TextView thirdRankUserName;
+    private TextView secondScoreTextView;
+    private TextView firstScoreTextView;
+    private TextView thirdScoreTextView;
+    private CircleImageView thirdserImageView;
+    private CircleImageView oneImageView;
+    private CircleImageView secondserImageView;
+    private CircleImageView userImageView;
+    private TextView rankChangeTextView;
+    private TextView userNameTextView;
+    private TextView followersTextView;
+    private TextView rankingsTextView;
+    private ImageView rankwhite;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.leaderboard_v1);
 
-
         ImageView backIcon = findViewById(R.id.backIcon);
-        backIcon.setOnClickListener(view -> {
-            finish();
+        backIcon.setOnClickListener(view -> finish());
+
+        firstRankUserName = findViewById(R.id.firstRankUserName);
+        secondRankUserName = findViewById(R.id.secondRankUserName);
+        thirdRankUserName = findViewById(R.id.thirdRankUserName);
+
+        thirdScoreTextView = findViewById(R.id.thirdScoreTextView);
+        firstScoreTextView = findViewById(R.id.firstScoreTextView);
+        secondScoreTextView = findViewById(R.id.secondScoreTextView);
+
+        oneImageView = findViewById(R.id.oneImageView);
+        secondserImageView = findViewById(R.id.secondserImageView);
+        thirdserImageView = findViewById(R.id.thirdserImageView);
+
+        userImageView = findViewById(R.id.userImageView);
+        userNameTextView = findViewById(R.id.userNameTextView);
+        followersTextView = findViewById(R.id.followersTextView);
+        rankingsTextView = findViewById(R.id.rankingsTextView);
+        rankChangeTextView = findViewById(R.id.rankChangeTextView);
+        rankwhite = findViewById(R.id.rankwhite);
+
+        SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
+        recyclerView = findViewById(R.id.recyclerView);
+
+        tabsView.setOnPositionChangedListener(position -> {
+            if (position == 0) {
+                getweeklyleaderboard(this, "weeklyleaderboard");
+            } else if (position == 1) {
+                getmonthlyleaderboard(this, "monthlyleaderboard");
+            } else if (position == 2) {
+                getalltimeleaderboard(this, "alltimeleaderboard");
+            }
         });
 
-        RecyclerView recyclerView = findViewById(R.id.recyclerView);
-        AdapterLeaderboardUsers adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, new ArrayList<>());
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        recyclerView.setAdapter(adapterLeaderboardUsers);
+        getweeklyleaderboard(this, "alltimeleaderboard");
+
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("weeklyleaderboard")) {
+            ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
+
+            rankingLogic(leaderBoardModels, 1);
+            setAdapter(leaderBoardModels, 1);
+        } else if (apiTag.equalsIgnoreCase("monthlyleaderboard")) {
+            ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
+
+            rankingLogic(leaderBoardModels, 2);
+            setAdapter(leaderBoardModels, 2);
+        } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
+            ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
+
+            rankingLogic(leaderBoardModels, 3);
+            setAdapter(leaderBoardModels, 3);
+        }
+    }
+
+    private void setAdapter(ArrayList<LeaderBoardModel> leaderBoardModels, int which) {
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        for (int i = 0; i < leaderBoardModels.size(); i++) {
+            if (leaderBoardModels.get(i).user.id == userId) {
+                userNameTextView.setText(leaderBoardModels.get(i).user.username);
+                Glide.with(this).load(leaderBoardModels.get(i).user.profile_image).placeholder(R.drawable.default_user).into(userImageView);
+                followersTextView.setText(leaderBoardModels.get(i).user.UserFollowersInfo + " followers");
+
+                int rank = 0;
+                rankingsTextView.setText(leaderBoardModels.get(i).current_all_time_rank);
+                if (which == 1) {
+                    rankingsTextView.setText(leaderBoardModels.get(i).current_weekly_rank);
+                    rank = Integer.parseInt(leaderBoardModels.get(i).current_weekly_rank) - Integer.parseInt(leaderBoardModels.get(i).previous_weekly_rank);
+                } else if (which == 2) {
+                    rankingsTextView.setText(leaderBoardModels.get(i).current_monthly_rank);
+                    rank = Integer.parseInt(leaderBoardModels.get(i).current_monthly_rank) - Integer.parseInt(leaderBoardModels.get(i).previous_monthly_rank);
+                } else {
+                    rank = Integer.parseInt(leaderBoardModels.get(i).current_all_time_rank) - Integer.parseInt(leaderBoardModels.get(i).previous_all_time_rank);
+                }
+                rankChangeTextView.setText(rank + "");
+
+                if (rank > 0) {
+                    rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
+                } else if (rank < 0) {
+                    rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankdown));
+                } else {
+                    rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankwhite));
+                }
+                break;
+            }
+        }
+
+        AdapterLeaderboardUsers adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModels, which);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapterLeaderboardUsers);
+    }
+
+    private void rankingLogic(ArrayList<LeaderBoardModel> leaderBoardModels, int which) {
+        boolean first = false, second = false, third = false;
+        for (int i = 0; i < leaderBoardModels.size(); i++) {
+
+            String currentRank = leaderBoardModels.get(i).current_all_time_rank;
+            if (which == 1) {
+                currentRank = leaderBoardModels.get(i).current_weekly_rank;
+            } else if (which == 2) {
+                currentRank = leaderBoardModels.get(i).current_monthly_rank;
+            }
+
+            if (currentRank.equalsIgnoreCase("1")) {
+                first = true;
+                userModel1 = leaderBoardModels.get(i).user;
+            } else if (currentRank.equalsIgnoreCase("2")) {
+                second = true;
+                userModel2 = leaderBoardModels.get(i).user;
+            } else if (currentRank.equalsIgnoreCase("3")) {
+                third = true;
+                userModel3 = leaderBoardModels.get(i).user;
+            }
+
+            if (first && second && third) {
+                setTopUsers();
+                break;
+            }
+        }
+    }
+
+    private void setTopUsers() {
 
     }
 }

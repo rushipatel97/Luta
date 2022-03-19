@@ -542,7 +542,7 @@
                     android:textStyle="bold" />
 
                 <TextView
-                    android:id="@+id/addYourFoodTextView"
+                    android:id="@+id/addYourFlightTextView"
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:layout_below="@id/viewTextView2"

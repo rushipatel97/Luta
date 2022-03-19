@@ -1,4 +1,7 @@
+/*
 package com.luta.fragments;
+
+import static com.luta.activities.RBCHomeScreen.getCurrentDate;
 
 import android.graphics.Color;
 import android.os.Bundle;
@@ -40,8 +43,6 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
-
-import static com.luta.activities.RBCHomeScreen.getCurrentDate;
 
 public class Challenge extends SimpleFragment implements OnChartGestureListener {
 
@@ -313,4 +314,4 @@ public class Challenge extends SimpleFragment implements OnChartGestureListener 
             Color.rgb(84, 209, 141),
             Color.rgb(84, 209, 141)
     };
-}
+}*/

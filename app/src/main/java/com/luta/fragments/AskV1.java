@@ -1,5 +1,6 @@
 package com.luta.fragments;
 
+import static com.luta.utils.Commons.getQuestionsLoadApi;
 import static com.luta.utils.Commons.showSnackbar;
 
 import android.content.Intent;
@@ -36,9 +37,16 @@ public class AskV1 extends Fragment {
     private View view;
     private RecyclerView recyclerView;
     private UserModel userModel;
-    private ArrayList<QuestionModel> questionModels = new ArrayList<>();
+    public ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
     private ChipGroup chipGroup;
+
+    public int pageNumber = 1;
+    private LinearLayoutManager mLayoutManager;
+    public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
+    public boolean loading = true;
+    public int totalitems = 0;
+    private AdapterFeedQAndA adapterAskLutaCommunity;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -52,6 +60,33 @@ public class AskV1 extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerView);
         TextView askButton = view.findViewById(R.id.askButton);
         chipGroup = view.findViewById(R.id.chipGroup);
+
+        adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
+        mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
+        recyclerView.setLayoutManager(mLayoutManager);
+        recyclerView.setAdapter(adapterAskLutaCommunity);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 0) {
+                    visibleItemCount = mLayoutManager.getChildCount();
+                    totalItemCount = mLayoutManager.getItemCount();
+                    pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                    loading = totalitems < totalItemCount;
+                    if (loading) {
+                        if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                            totalitems = totalItemCount;
+                            loading = false;
+                            pageNumber = pageNumber + 1;
+
+                            ((RBCHomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
+
+                        }
+                    }
+                }
+            }
+        });
 
         askButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -73,16 +108,19 @@ public class AskV1 extends Fragment {
             questionModels.add(1, new QuestionModel());
         }
 
-        this.questionModels = questionModels;
+        this.questionModels.addAll(questionModels);
 
         ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
     }
 
+    public void setAdapterLoad(ArrayList<QuestionModel> questionModels, UserModel userModel) {
+        this.questionModels.addAll(questionModels);
+        adapterAskLutaCommunity.notifyDataSetChanged();
+    }
+
     public void setConnections(ArrayList<UserModel> connectionsList) {
-        AdapterFeedQAndA adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
         adapterAskLutaCommunity.connectionsList = connectionsList;
-        recyclerView.setLayoutManager(new LinearLayoutManager(getActivity()));
-        recyclerView.setAdapter(adapterAskLutaCommunity);
+        adapterAskLutaCommunity.notifyDataSetChanged();
     }
 
     public void setTrending(ArrayList<TrendingHashTagModel> trendingHashTagModels) {

@@ -9,7 +9,6 @@ import static com.luta.utils.Commons.updateQuestions;
 
 import android.app.Dialog;
 import android.content.Intent;
-import android.database.Cursor;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
@@ -75,7 +74,6 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private HashMap<String, String> fullurls = new HashMap<>();
     private ProgressDialog progressDialog;
     public static final int REQUEST_VIDEO_TRIMMER = 0x01;
-    private Uri uri = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -148,6 +146,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         userModel = getIntent().getParcelableExtra("userModel");
 
+        MediaPostModel mediaPostModel = new MediaPostModel();
+        mediaPostModels.add(mediaPostModel);
+
+        adapterMedia = new AdapterMedia(this, mediaPostModels);
+        mediaRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+        mediaRecyclerView.setAdapter(adapterMedia);
+
         if (isFromEdit) {
             editQuestionModel = getIntent().getParcelableExtra("questionModel");
 
@@ -158,14 +163,10 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             isFirst = false;
 
             categorySpinner.setSelection(Commons.categoryIndexRevert(Integer.parseInt(editQuestionModel.category)));
+
+            mediaPostModels.addAll(0, editQuestionModel.MediaPostInfo);
+            adapterMedia.notifyDataSetChanged();
         }
-
-        MediaPostModel mediaPostModel = new MediaPostModel();
-        mediaPostModels.add(mediaPostModel);
-
-        adapterMedia = new AdapterMedia(this, mediaPostModels);
-        mediaRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-        mediaRecyclerView.setAdapter(adapterMedia);
 
         submitButton.setOnClickListener(view -> {
             title = selectTitleEditText.getText().toString().trim();
@@ -293,16 +294,17 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     }
 
     private void callApi() {
-        if (isFromEdit) {
-            editQuestionModel.category = String.valueOf(selectedCategory);
-            editQuestionModel.title = title;
-            editQuestionModel.description = description;
-            updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
-        } else {
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
-            if (uris.size() > 0) {
-                uploadImags();
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        if (uris.size() > 0) {
+            uploadImags();
+        } else {
+            if (isFromEdit) {
+                editQuestionModel.category = String.valueOf(selectedCategory);
+                editQuestionModel.title = title;
+                editQuestionModel.description = description;
+                updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
             } else {
                 QuestionModel questionModel = new QuestionModel();
                 questionModel.category = String.valueOf(selectedCategory);
@@ -340,7 +342,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         if (resultCode == RESULT_OK && requestCode == 222) {
             if (data != null) {
-                Uri vid  = data.getData();
+                Uri vid = data.getData();
                 startTrimActivity(vid);
             }
 
@@ -438,13 +440,23 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 }
             }
 
-            QuestionModel questionModel = new QuestionModel();
-            questionModel.category = String.valueOf(selectedCategory);
-            questionModel.title = title;
-            questionModel.description = description;
-            questionModel.fkUserId = userId;
-            questionModel.MediaPostInfo = mediaPostModels;
-            addQuestionV1(this, questionModel, addQuestions);
+            if (isFromEdit) {
+                QuestionModel questionModel = new QuestionModel();
+                questionModel.category = String.valueOf(selectedCategory);
+                questionModel.title = title;
+                questionModel.description = description;
+                questionModel.fkUserId = userId;
+                questionModel.MediaPostInfo = mediaPostModels;
+                addQuestionV1(this, questionModel, addQuestions);
+            } else {
+                editQuestionModel.MediaPostInfo.addAll(mediaPostModels);
+                editQuestionModel.category = String.valueOf(selectedCategory);
+                editQuestionModel.title = title;
+                editQuestionModel.description = description;
+                editQuestionModel.fkUserId = userId;
+
+                updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
+            }
         }
     }
 
@@ -461,7 +473,6 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     }
 
     private void startTrimActivity(@NonNull Uri uri) {
-        this.uri = uri;
         progressDialog = ProgressDialog.show(this);
         finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri), AskQuestionScreenV2.this);
     }
@@ -505,7 +516,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             dialog.dismiss();
 
             Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "."  + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
+            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "." + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
             startActivityForResult(takeVideoIntent, 222);
         });
 
@@ -548,13 +559,5 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         if (adapterMedia != null) {
             adapterMedia.notifyDataSetChanged();
         }
-    }
-
-    public String getRealPathFromURI(Uri contentUri) {
-        String[] proj = {MediaStore.Images.Media.DATA};
-        Cursor cursor = managedQuery(contentUri, proj, null, null, null);
-        int column_index = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DATA);
-        cursor.moveToFirst();
-        return cursor.getString(column_index);
     }
 }
