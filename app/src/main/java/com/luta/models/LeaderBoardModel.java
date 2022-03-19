@@ -46,6 +46,25 @@ public class LeaderBoardModel {
         current_weekly_rank = Commons.getJsonString(jsonObject, "current_weekly_rank");
         previous_weekly_rank = Commons.getJsonString(jsonObject, "previous_weekly_rank");
 
+        if (current_weekly_rank.equalsIgnoreCase("")){
+            current_weekly_rank = "0";
+        }
+        if (current_all_time_rank.equalsIgnoreCase("")){
+            current_all_time_rank = "0";
+        }
+        if (current_monthly_rank.equalsIgnoreCase("")){
+            current_monthly_rank = "0";
+        }
+        if (previous_all_time_rank.equalsIgnoreCase("")){
+            previous_all_time_rank = "0";
+        }
+        if (previous_monthly_rank.equalsIgnoreCase("")){
+            previous_monthly_rank = "0";
+        }
+        if (previous_weekly_rank.equalsIgnoreCase("")){
+            previous_weekly_rank = "0";
+        }
+
         JsonObject userObj = Commons.getJsonObject(jsonObject, "user");
         if (userObj != null) {
             user = UserModel.getUserModel(userObj);

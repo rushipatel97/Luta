@@ -1,7 +1,9 @@
 package com.luta.activities;
 
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -44,6 +46,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private TextView followersTextView;
     private TextView rankingsTextView;
     private ImageView rankwhite;
+    private ScrollView scrollView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +55,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
+
+        scrollView = findViewById(R.id.scrollView);
 
         firstRankUserName = findViewById(R.id.firstRankUserName);
         secondRankUserName = findViewById(R.id.secondRankUserName);
@@ -146,6 +151,10 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         AdapterLeaderboardUsers adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModels, which);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapterLeaderboardUsers);
+
+        if (scrollView.getVisibility() == View.GONE) {
+            scrollView.setVisibility(View.VISIBLE);
+        }
     }
 
     private void rankingLogic(ArrayList<LeaderBoardModel> leaderBoardModels, int which) {
@@ -179,5 +188,16 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
     private void setTopUsers() {
 
+        firstRankUserName.setText(userModel1.username);
+        secondRankUserName.setText(userModel2.username);
+        thirdRankUserName.setText(userModel3.username);
+
+        firstScoreTextView.setText(userModel1.emulative_score + "");
+        secondScoreTextView.setText(userModel2.emulative_score + "");
+        thirdScoreTextView.setText(userModel3.emulative_score + "");
+
+        Glide.with(this).load(userModel1.profile_image).placeholder(R.drawable.default_user).into(oneImageView);
+        Glide.with(this).load(userModel2.profile_image).placeholder(R.drawable.default_user).into(secondserImageView);
+        Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
     }
 }
