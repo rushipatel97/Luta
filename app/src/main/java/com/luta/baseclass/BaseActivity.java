@@ -1035,24 +1035,24 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getalltimeleaderboard(Context context, String tag) {
+    public void getalltimeleaderboard(Context context, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard", authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard?filter="+filter, authToken);
         servicecall(context, call, tag);
     }
 
-    public void getmonthlyleaderboard(Context context, String tag) {
+    public void getmonthlyleaderboard(Context context, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard", authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard?filter="+filter, authToken);
         servicecall(context, call, tag);
     }
 
-    public void getweeklyleaderboard(Context context, String tag) {
+    public void getweeklyleaderboard(Context context, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard", authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard?filter="+filter, authToken);
         servicecall(context, call, tag);
     }
 

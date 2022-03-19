@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
 
@@ -27,12 +27,12 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            android:layout_centerVertical="true"
-            app:tint="@color/white"
-            android:contentDescription="@string/app_name" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -44,85 +44,69 @@
 
 
     <ScrollView
-        android:layout_below="@+id/topLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
         android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <LinearLayout
+            <RelativeLayout
                 android:id="@+id/linearLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="50dp"
-                android:baselineAligned="false"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:weightSum="2">
+                android:gravity="center">
 
                 <RelativeLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
 
-                    <RelativeLayout
-                        android:layout_width="160dp"
-                        android:layout_height="160dp">
+                    <ImageView
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="60dp"
+                        android:layout_marginTop="60dp"
+                        android:layout_marginEnd="60dp"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/impact22" />
 
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="120dp"
-                            android:layout_marginStart="12.5dp"
-                            android:layout_marginTop="40dp"
-                            android:layout_marginEnd="12.5dp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact22" />
+                    <ImageView
+                        android:id="@+id/impact2"
+                        android:layout_width="match_parent"
+                        android:layout_height="120dp"
+                        android:layout_marginStart="25dp"
+                        android:layout_marginEnd="25dp"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/impact2" />
 
-                        <ImageView
-                            android:id="@+id/impact2"
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
-                            android:contentDescription="@string/app_name"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/impact2" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="120dp"
+                        android:layout_centerHorizontal="true"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:text="Impact\nReduced"
+                        android:textColor="#4C8599"
+                        android:textSize="20dp" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="100dp"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="center"
-                            android:text="Impact\nReduced"
-                            android:textColor="#4C8599"
-                            android:textSize="20dp" />
-
-                        <TextView
-                            android:id="@+id/impactReducedTextView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="45dp"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="100dp"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
-                            android:text="430 kg"
-                            android:textColor="@color/white"
-                            android:textSize="20dp" />
-                    </RelativeLayout>
+                    <TextView
+                        android:id="@+id/impactReducedTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="45dp"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="125dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="430 kg"
+                        android:textColor="@color/white"
+                        android:textSize="20dp" />
                 </RelativeLayout>
-
-                <RelativeLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
-
-                </RelativeLayout>
-
-            </LinearLayout>
+            </RelativeLayout>
 
             <RelativeLayout
                 android:id="@+id/rel1"
@@ -144,7 +128,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/treesplantedimpact" />
 
                 <TextView
                     android:id="@+id/furnaceTextView"
@@ -171,6 +155,7 @@
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
+
             <RelativeLayout
                 android:id="@+id/rel2"
                 android:layout_width="match_parent"
@@ -191,7 +176,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/acimpact" />
 
                 <TextView
                     android:id="@+id/acTextView"
@@ -239,7 +224,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/furnaceimpact" />
 
                 <TextView
                     android:id="@+id/dailyTravelTextView"
@@ -271,13 +256,13 @@
                 android:id="@+id/recommended"
                 android:layout_width="215dp"
                 android:layout_height="27dp"
+                android:layout_below="@+id/rel3"
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="20dp"
-                android:layout_below="@+id/rel3"
                 android:layout_marginTop="25dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="top"
-                android:text="Recommended Actions"
+                android:text="Tips to Reduce"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -286,7 +271,9 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@id/recommended"
-                android:layout_marginTop="20dp" />
+                android:layout_marginTop="20dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
         </RelativeLayout>
     </ScrollView>
 

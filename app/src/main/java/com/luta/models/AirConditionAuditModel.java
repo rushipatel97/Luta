@@ -20,6 +20,7 @@ public class AirConditionAuditModel implements Parcelable {
     public String city_name;
     public String postal_code;
     public int equivalent_trees_planted;
+    public String annual_ghg_emmision;
     public String status;
     public String user_control_ac;
     public String user_building_livein;
@@ -38,6 +39,54 @@ public class AirConditionAuditModel implements Parcelable {
     public AirConditionAuditModel() {
 
     }
+
+    protected AirConditionAuditModel(Parcel in) {
+        acAuditReportModel = in.readParcelable(AcAuditReportModel.class.getClassLoader());
+        id = in.readInt();
+        fk_user_id = in.readInt();
+        current_furnace_age = in.readString();
+        state_name = in.readString();
+        city_name = in.readString();
+        postal_code = in.readString();
+        equivalent_trees_planted = in.readInt();
+        annual_ghg_emmision = in.readString();
+        status = in.readString();
+        user_control_ac = in.readString();
+        user_building_livein = in.readString();
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeParcelable(acAuditReportModel, flags);
+        dest.writeInt(id);
+        dest.writeInt(fk_user_id);
+        dest.writeString(current_furnace_age);
+        dest.writeString(state_name);
+        dest.writeString(city_name);
+        dest.writeString(postal_code);
+        dest.writeInt(equivalent_trees_planted);
+        dest.writeString(annual_ghg_emmision);
+        dest.writeString(status);
+        dest.writeString(user_control_ac);
+        dest.writeString(user_building_livein);
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    public static final Creator<AirConditionAuditModel> CREATOR = new Creator<AirConditionAuditModel>() {
+        @Override
+        public AirConditionAuditModel createFromParcel(Parcel in) {
+            return new AirConditionAuditModel(in);
+        }
+
+        @Override
+        public AirConditionAuditModel[] newArray(int size) {
+            return new AirConditionAuditModel[size];
+        }
+    };
 
     public static ArrayList<AirConditionAuditModel> airConditionAuditModels(JsonElement jsonElement) {
         ArrayList<AirConditionAuditModel> airConditionAuditModels = new ArrayList<>();
@@ -72,69 +121,10 @@ public class AirConditionAuditModel implements Parcelable {
         status = Commons.getJsonString(jsonObject, "status");
         user_control_ac = Commons.getJsonString(jsonObject, "user_control_ac");
         user_building_livein = Commons.getJsonString(jsonObject, "user_building_livein");
+        annual_ghg_emmision = Commons.getJsonString(jsonObject, "annual_ghg_emmision");
 
         if (jsonObject.get("acAuditReport") != null && !jsonObject.get("acAuditReport").isJsonNull()) {
             acAuditReportModel.decodeJson(jsonObject.get("acAuditReport").getAsJsonObject());
         }
     }
-
-    @Override
-    public int describeContents() {
-        return 0;
-    }
-
-    @Override
-    public void writeToParcel(Parcel dest, int flags) {
-        dest.writeParcelable(this.acAuditReportModel, flags);
-        dest.writeInt(this.id);
-        dest.writeInt(this.fk_user_id);
-        dest.writeString(this.current_furnace_age);
-        dest.writeString(this.state_name);
-        dest.writeString(this.city_name);
-        dest.writeString(this.postal_code);
-        dest.writeInt(this.equivalent_trees_planted);
-        dest.writeString(this.status);
-        dest.writeString(this.user_control_ac);
-        dest.writeString(this.user_building_livein);
-    }
-
-    public void readFromParcel(Parcel source) {
-        this.acAuditReportModel = source.readParcelable(AcAuditReportModel.class.getClassLoader());
-        this.id = source.readInt();
-        this.fk_user_id = source.readInt();
-        this.current_furnace_age = source.readString();
-        this.state_name = source.readString();
-        this.city_name = source.readString();
-        this.postal_code = source.readString();
-        this.equivalent_trees_planted = source.readInt();
-        this.status = source.readString();
-        this.user_control_ac = source.readString();
-        this.user_building_livein = source.readString();
-    }
-
-    protected AirConditionAuditModel(Parcel in) {
-        this.acAuditReportModel = in.readParcelable(AcAuditReportModel.class.getClassLoader());
-        this.id = in.readInt();
-        this.fk_user_id = in.readInt();
-        this.current_furnace_age = in.readString();
-        this.state_name = in.readString();
-        this.city_name = in.readString();
-        this.postal_code = in.readString();
-        this.equivalent_trees_planted = in.readInt();
-        this.status = in.readString();
-        this.user_control_ac = in.readString();
-        this.user_building_livein = in.readString();
-    }
-
-    public static final Creator<AirConditionAuditModel> CREATOR = new Creator<AirConditionAuditModel>() {
-        @Override
-        public AirConditionAuditModel createFromParcel(Parcel source) {
-            return new AirConditionAuditModel(source);
-        }
-
-        @Override
-        public AirConditionAuditModel[] newArray(int size) {
-            return new AirConditionAuditModel[size];
-        }
-    };
 }

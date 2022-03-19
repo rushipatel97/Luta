@@ -8,6 +8,7 @@
         <entry key="app/src/main/res/drawable/circle_gradeint_2.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/edittext_background.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/selected_button.xml" value="0.20625" />
+        <entry key="app/src/main/res/drawable/white_curve_top_bg.xml" value="0.24322916666666666" />
         <entry key="app/src/main/res/layout/ac_address_que_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/ac_audit_age_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/ac_building_type_v1.xml" value="0.191015625" />
@@ -51,6 +52,7 @@
         <entry key="app/src/main/res/layout/adapter_tree_planted.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_users.xml" value="0.33" />
         <entry key="app/src/main/res/layout/daily_ghg_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/dialog_impact.xml" value="0.22291666666666668" />
         <entry key="app/src/main/res/layout/flight_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/flight_details_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/flight_week_v1.xml" value="0.191015625" />

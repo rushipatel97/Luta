@@ -23,6 +23,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
     private final Context context;
     private final ArrayList<LeaderBoardModel> models;
     private int which;
+    private boolean showRankImage;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -45,10 +46,11 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         }
     }
 
-    public AdapterLeaderboardUsers(Context context, ArrayList<LeaderBoardModel> models, int which) {
+    public AdapterLeaderboardUsers(Context context, ArrayList<LeaderBoardModel> models, int which, boolean showRankImage) {
         this.context = context;
         this.models = models;
         this.which = which;
+        this.showRankImage = showRankImage;
     }
 
     @NonNull
@@ -79,14 +81,19 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         }
 
-        holder.changeTextView.setText(rank + "");
+        holder.changeTextView.setText(leaderBoardModel.co2consumption);
 
-        if (rank > 0) {
-            holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));
-        } else if (rank < 0) {
-            holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankdown));
+        if (showRankImage) {
+            holder.rankwhite.setVisibility(View.VISIBLE);
+            if (rank > 0) {
+                holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));
+            } else if (rank < 0) {
+                holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankdown));
+            } else {
+                holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankwhite));
+            }
         } else {
-            holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankwhite));
+            holder.rankwhite.setVisibility(View.GONE);
         }
     }
 

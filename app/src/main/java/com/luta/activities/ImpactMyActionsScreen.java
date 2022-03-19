@@ -40,6 +40,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         recyclerView = findViewById(R.id.recyclerView);
         ImageView backIcon = findViewById(R.id.backIcon);
 
+        TextView furnaceTextView = findViewById(R.id.furnaceTextView);
         TextView furnaceSavingsTextView = findViewById(R.id.furnaceSavingsTextView);
         TextView acSavingsTextView = findViewById(R.id.acSavingsTextView);
         TextView plantedTreesSavingsTextView = findViewById(R.id.plantedTreesSavingsTextView);
@@ -58,8 +59,6 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         double acSavings = 0;
         double furnaceSavings = 0;
         double treeSavings = 0;
-        double foodSavings = 0;
-        double flightSavings = 0;
 
         if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
             acSavings = Double.parseDouble(yeartodateModel.ac_saving);
@@ -73,20 +72,13 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
         }
 
-        if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
-            foodSavings = Double.parseDouble(yeartodateModel.food_co2_consumption);
-        }
-
-        if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
-            flightSavings = Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
-        }
-
-        double totalImpact = acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;
+        double totalImpact = acSavings + furnaceSavings + treeSavings;
         impactReducedTextView.setText(round(totalImpact, 2) + getString(R.string.kg));
 
 
         if (treeSavings > 0) {
             rel1.setVisibility(View.VISIBLE);
+            furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Trees");
             plantedTreesSavingsTextView.setText(round(treeSavings, 2) + getString(R.string.kg));
         } else {
             rel1.setVisibility(View.GONE);
@@ -132,38 +124,48 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             ArrayList<Boolean> bools = new ArrayList<>();
             if (sustainabilityModels.size() > 0) {
                 if (sustainabilityModels.get(0).isFurnaceUpgradable) {
-                    messages.add(sustainabilityModels.get(0).furnact_hint);
+                    messages.add(processMessage(sustainabilityModels.get(0).furnact_hint));
                     bools.add(true);
                 } else {
                     bools.add(false);
-                    messages.add(sustainabilityModels.get(0).furnact_message);
+                    messages.add(processMessage(sustainabilityModels.get(0).furnact_message));
                 }
 
                 if (sustainabilityModels.get(0).isAcUpgradable) {
                     bools.add(true);
-                    messages.add(sustainabilityModels.get(0).ac_hint);
+                    messages.add(processMessage(sustainabilityModels.get(0).ac_hint));
                 } else {
                     bools.add(false);
-                    messages.add(sustainabilityModels.get(0).ac_message);
+                    messages.add(processMessage(sustainabilityModels.get(0).ac_message));
                 }
-                bools.add(true);
 
-                messages.add("Plant Trees");
+                double netImpact = getIntent().getDoubleExtra("netImpact", 0);
+                int trees = (int) ((netImpact / 10.2) - userModel.TreePlantedInfo);
+
+                bools.add(true);
+                if (trees <= 0) {
+                    messages.add("Plant Trees");
+                } else {
+                    messages.add("Plant " + trees + " Trees");
+                }
+
+                bools.add(false);
+                messages.add(sustainabilityModels.get(0).daily_travel_hint);
 
                 if (userModel.eat_meat.equalsIgnoreCase("0")) {
                     bools.add(false);
-                    messages.add(sustainabilityModels.get(0).food_message);
+                    messages.add((sustainabilityModels.get(0).food_message));
                 } else {
-                    bools.add(true);
-                    messages.add(sustainabilityModels.get(0).food_hint);
+                    bools.add(false);
+                    messages.add((sustainabilityModels.get(0).food_hint));
                 }
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
                     bools.add(false);
-                    messages.add(sustainabilityModels.get(0).air_travel_message);
+                    messages.add((sustainabilityModels.get(0).air_travel_message));
                 } else {
-                    bools.add(true);
-                    messages.add(sustainabilityModels.get(0).air_travel_hint);
+                    bools.add(false);
+                    messages.add((sustainabilityModels.get(0).air_travel_hint));
                 }
             }
 
@@ -194,10 +196,23 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 this.airConditionAuditModel.current_furnace_age = "0";
                 updateAirConditionAuditById(this, this.airConditionAuditModel.id, this.airConditionAuditModel, airconditionPutApi);
             }
-        } else if (pos == 3) {
-
-        } else if (pos == 4) {
-
         }
+    }
+
+    private String processMessage(String process) {
+        if (process.contains("furnace_ghg_emission")) {
+            int valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
+            int valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
+            int valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
+
+            process = process.replace("furnace_ghg_emission", String.valueOf(valueEstimatedGhgFurnace));
+        } else if (process.contains("ac_ghg_emission")) {
+            int valueCurrentGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
+            int valueOptimalGhgAc = airConditionAuditModel.acAuditReportModel.new_emmission;
+            int valueEstimatedGhgAC = valueCurrentGhgAC - valueOptimalGhgAc;
+
+            process = process.replace("ac_ghg_emission", String.valueOf(valueEstimatedGhgAC));
+        }
+        return process;
     }
 }

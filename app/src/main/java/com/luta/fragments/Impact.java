@@ -53,6 +53,7 @@ public class Impact extends Fragment {
     private TextView flightValueTextView;
     private FoodModel foodModel;
     private FlightModel flightModel;
+    private double netImpact = 0.0;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -76,6 +77,17 @@ public class Impact extends Fragment {
         dailyValueTextView = view.findViewById(R.id.dailyValueTextView);
         foodValueTextView = view.findViewById(R.id.foodValueTextView);
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
+
+        RelativeLayout rell1 = view.findViewById(R.id.rell1);
+        RelativeLayout rell2 = view.findViewById(R.id.rell2);
+
+        rell1.setOnClickListener(view -> {
+            ((RBCHomeScreen) getActivity()).showDialogForPopUp();
+        });
+
+        rell2.setOnClickListener(view -> {
+            ((RBCHomeScreen) getActivity()).showDialogForPopUp();
+        });
 
         rel2.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
@@ -108,6 +120,7 @@ public class Impact extends Fragment {
             intent.putExtra("yeartodateModel", yeartodateModel);
             intent.putExtra("furnaceAuditModel", furnaceAuditModel);
             intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            intent.putExtra("netImpact", netImpact);
             intent.putExtra("userModel", ((RBCHomeScreen) Objects.requireNonNull(getActivity())).userModel);
             startActivity(intent);
         });
@@ -222,34 +235,32 @@ public class Impact extends Fragment {
     private void setData() {
         int valueEstimatedGhgFurnace = 0;
         if (furnaceAuditModel != null) {
-            int valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
-            int valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
-            valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
+            valueEstimatedGhgFurnace = furnaceAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceAuditModel.annual_ghg_emmision);
         }
+
         int valueEstimatedGhgAC = 0;
         if (airConditionAuditModel != null) {
-            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.savings_emmission;
+            valueEstimatedGhgAC = airConditionAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(airConditionAuditModel.annual_ghg_emmision);
         }
 
         int averageValue = 0;
-        int foodValue = 0;
-        int flightValue = 0;
-
         if (averageEngagementModel != null) {
             averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Integer.parseInt(averageEngagementModel.co2consumption);
         }
 
+        int foodValue = 0;
         if (foodModel != null) {
             foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(foodModel.ghg_emission);
         }
 
+        int flightValue = 0;
         if (flightModel != null) {
             flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(flightModel.ghg_emission);
         }
 
         double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
 
-        double netImpact = getNetImpact();
+        netImpact = getNetImpact();
 
         netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
         totalImpactTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
@@ -269,16 +280,16 @@ public class Impact extends Fragment {
             double foodSavings = 0;
             double flightSavings = 0;
 
-            if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
-                acSavings = Double.parseDouble(yeartodateModel.ac_saving);
+            if (!yeartodateModel.ac_co2_consumption.equalsIgnoreCase("")) {
+                acSavings = Double.parseDouble(yeartodateModel.ac_co2_consumption);
             }
 
-            if (!yeartodateModel.furnace_saving.equalsIgnoreCase("")) {
-                furnaceSavings = Double.parseDouble(yeartodateModel.furnace_saving);
+            if (!yeartodateModel.furance_co2_consumption.equalsIgnoreCase("")) {
+                furnaceSavings = Double.parseDouble(yeartodateModel.furance_co2_consumption);
             }
 
-            if (!yeartodateModel.tree_saving.equalsIgnoreCase("")) {
-                treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
+            if (!yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("")) {
+                treeSavings = Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption);
             }
 
             if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {

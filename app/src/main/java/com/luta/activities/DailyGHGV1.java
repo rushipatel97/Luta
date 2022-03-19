@@ -290,8 +290,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
                     showDialog(this);
                 })
                 .setNegativeButton("No", (dialog, id) -> {
-                    addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
                     dialog.dismiss();
+                    if (averageEngagementModels.size() == 0){
+                        showSnackbar(this, "Please enter atleast one", false);
+                        return;
+                    }
+                    addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
                 });
         AlertDialog alert = builder.create();
         alert.show();

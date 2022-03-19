@@ -4,28 +4,22 @@ import static com.luta.utils.Commons.Get7DaysChallenge;
 import static com.luta.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
-import static com.luta.utils.Commons.distance;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 
 import android.Manifest;
 import android.app.ActivityManager;
 import android.app.Dialog;
-import android.app.PendingIntent;
-import android.content.BroadcastReceiver;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
-import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.text.Html;
-import android.text.TextUtils;
 import android.text.format.DateFormat;
 import android.util.Log;
 import android.view.MotionEvent;
@@ -36,11 +30,9 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -57,9 +49,7 @@ import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.google.android.gms.location.ActivityRecognition;
 import com.google.android.gms.location.ActivityTransition;
-import com.google.android.gms.location.ActivityTransitionEvent;
 import com.google.android.gms.location.ActivityTransitionRequest;
-import com.google.android.gms.location.ActivityTransitionResult;
 import com.google.android.gms.location.DetectedActivity;
 import com.google.android.gms.tasks.Task;
 import com.google.gson.JsonElement;
@@ -77,7 +67,6 @@ import com.luta.models.UserModel;
 import com.luta.services.LocationService;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
-import com.luta.utils.PermissionRationalActivity;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -105,8 +94,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private final String TRANSITIONS_RECEIVER_ACTION =
             BuildConfig.APPLICATION_ID + "TRANSITIONS_RECEIVER_ACTION";
 
-    private PendingIntent mActivityTransitionsPendingIntent;
-    private TransitionsReceiver mTransitionsReceiver;
+    //private PendingIntent mActivityTransitionsPendingIntent;
+    //private TransitionsReceiver mTransitionsReceiver;
 
     private BarChart chart;
     private RelativeLayout nodataRelativeLayout;
@@ -162,9 +151,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (!checkPermission()) {
             requestPermission();
+        }else{
+            setTripId();
         }
 
-        activityTrackingEnabled = false;
+        /*activityTrackingEnabled = false;
         // List of activity transitions to track.
         activityTransitionList = new ArrayList<>();
 
@@ -187,7 +178,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         mActivityTransitionsPendingIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
         mTransitionsReceiver = new TransitionsReceiver();
 
-        onClickEnableOrDisableActivityRecognition();
+        onClickEnableOrDisableActivityRecognition();*/
 
         setId();
 
@@ -284,7 +275,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         }
     }
 
-    public class TransitionsReceiver extends BroadcastReceiver {
+    /*public class TransitionsReceiver extends BroadcastReceiver {
 
         @Override
         public void onReceive(Context context, Intent intent) {
@@ -345,14 +336,14 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 }
             }
         }
-    }
+    }*/
 
     private void printToScreen(@NonNull String message) {
         Log.d(TAG, message);
      //   Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
-    private void disableActivityTransitions() {
+    /*private void disableActivityTransitions() {
 
         Log.d(TAG, "disableActivityTransitions()");
 
@@ -365,7 +356,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                     printToScreen("Transitions could not be unregistered: " + e);
                     Log.e(TAG, "Transitions could not be unregistered: " + e);
                 });
-    }
+    }*/
 
     private boolean activityRecognitionPermissionApproved() {
         if (runningQOrLater) {
@@ -375,7 +366,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         }
     }
 
-    public void onClickEnableOrDisableActivityRecognition() {
+    /*public void onClickEnableOrDisableActivityRecognition() {
         if (activityRecognitionPermissionApproved()) {
             if (activityTrackingEnabled) {
                 disableActivityTransitions();
@@ -392,7 +383,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     protected void onStart() {
         super.onStart();
         registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
-    }
+    }*/
 
     /*@Override
     protected void onPause() {
@@ -405,7 +396,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     @Override
     protected void onStop() {
-        unregisterReceiver(mTransitionsReceiver);
+        //unregisterReceiver(mTransitionsReceiver);
 
         super.onStop();
     }
@@ -421,13 +412,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 }
             }
         } else if (activityRecognitionPermissionApproved() && !activityTrackingEnabled) {
-            enableActivityTransitions();
+           // enableActivityTransitions();
         }
 
         super.onActivityResult(requestCode, resultCode, data);
     }
 
-    private void enableActivityTransitions() {
+    /*private void enableActivityTransitions() {
         Log.d(TAG, "enableActivityTransitions()");
         ActivityTransitionRequest request = new ActivityTransitionRequest(activityTransitionList);
 
@@ -441,7 +432,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             printToScreen("Transitions Api could NOT be registered: " + e);
             Log.e(TAG, "Transitions Api could NOT be registered: " + e);
         });
-    }
+    }*/
 
     private void getListFordays() {
         Date date = new Date();
@@ -899,5 +890,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 break;
             }
         }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        setTripId();
     }
 }

@@ -47,6 +47,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private TextView rankingsTextView;
     private ImageView rankwhite;
     private ScrollView scrollView;
+    private SegmentedButtonGroup tabsViewUsers;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -78,19 +79,30 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         rankwhite = findViewById(R.id.rankwhite);
 
         SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
+        tabsViewUsers = findViewById(R.id.tabsViewUsers);
         recyclerView = findViewById(R.id.recyclerView);
 
         tabsView.setOnPositionChangedListener(position -> {
             if (position == 0) {
-                getweeklyleaderboard(this, "weeklyleaderboard");
+                getweeklyleaderboard(this, 0, "weeklyleaderboard");
             } else if (position == 1) {
-                getmonthlyleaderboard(this, "monthlyleaderboard");
+                getmonthlyleaderboard(this, 0, "monthlyleaderboard");
             } else if (position == 2) {
-                getalltimeleaderboard(this, "alltimeleaderboard");
+                getalltimeleaderboard(this, 0, "alltimeleaderboard");
             }
         });
 
-        getweeklyleaderboard(this, "alltimeleaderboard");
+        tabsViewUsers.setOnPositionChangedListener(position -> {
+            if (tabsView.getPosition() == 0) {
+                getweeklyleaderboard(this, position, "weeklyleaderboard");
+            } else if (tabsView.getPosition() == 1) {
+                getmonthlyleaderboard(this, position, "monthlyleaderboard");
+            } else {
+                getalltimeleaderboard(this, position, "alltimeleaderboard");
+            }
+        });
+
+        getweeklyleaderboard(this, 0, "alltimeleaderboard");
 
     }
 
@@ -135,7 +147,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 } else {
                     rank = Integer.parseInt(leaderBoardModels.get(i).current_all_time_rank) - Integer.parseInt(leaderBoardModels.get(i).previous_all_time_rank);
                 }
-                rankChangeTextView.setText(rank + "");
+                rankChangeTextView.setText(leaderBoardModels.get(i).co2consumption);
 
                 if (rank > 0) {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
@@ -148,7 +160,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             }
         }
 
-        AdapterLeaderboardUsers adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModels, which);
+        AdapterLeaderboardUsers adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModels, which, tabsViewUsers.getPosition() == 0);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapterLeaderboardUsers);
 
@@ -161,11 +173,13 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         boolean first = false, second = false, third = false;
         for (int i = 0; i < leaderBoardModels.size(); i++) {
 
-            String currentRank = leaderBoardModels.get(i).current_all_time_rank;
+            String currentRank = "0";
             if (which == 1) {
                 currentRank = leaderBoardModels.get(i).current_weekly_rank;
             } else if (which == 2) {
                 currentRank = leaderBoardModels.get(i).current_monthly_rank;
+            } else {
+                currentRank = leaderBoardModels.get(i).current_all_time_rank;
             }
 
             if (currentRank.equalsIgnoreCase("1")) {
