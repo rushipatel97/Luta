@@ -93,7 +93,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankwhite));
             }
         } else {
-            holder.rankwhite.setVisibility(View.GONE);
+            holder.rankwhite.setVisibility(View.INVISIBLE);
         }
     }
 

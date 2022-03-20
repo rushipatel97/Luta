@@ -14,9 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 import com.luta.activities.WebViewActivity;
-import com.luta.models.LeaderBoardModel;
-import com.luta.models.SustainabilityModel;
-import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -69,7 +66,11 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                     intent.putExtra("webview", 21);
                     context.startActivity(intent);
                 } else {
-                    showAlert(position);
+                    if (position == 0) {
+                        showAlert(position, "Are you sure you want to upgrade furnace?");
+                    } else if (position == 1) {
+                        showAlert(position, "Are you sure you want to upgrade air conditioner?");
+                    }
                 }
             }
         });
@@ -80,9 +81,9 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         return models.size();
     }
 
-    private void showAlert(int position) {
+    private void showAlert(int position, String message) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setMessage("Are you sure you want to upgrade?.")
+        builder.setMessage(message)
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
@@ -95,7 +96,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         alert.show();
     }
 
-    public interface UpgradeImpact{
+    public interface UpgradeImpact {
         void upgrade(int pos);
     }
 }

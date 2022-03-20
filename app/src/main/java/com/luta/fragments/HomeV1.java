@@ -1,11 +1,14 @@
 package com.luta.fragments;
 
+import static com.luta.utils.Commons.round;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -15,11 +18,26 @@ import com.luta.R;
 import com.luta.activities.DailyGHGAutomated;
 import com.luta.activities.LeaderboardV1;
 import com.luta.activities.WebViewActivity;
+import com.luta.models.AirConditionAuditModel;
+import com.luta.models.AverageEngagementModel;
+import com.luta.models.FlightModel;
+import com.luta.models.FoodModel;
+import com.luta.models.FurnaceAuditModel;
+import com.luta.models.YeartodateModel;
+
+import java.util.ArrayList;
 
 public class HomeV1 extends Fragment {
 
     private View view;
-
+    private YeartodateModel yeartodateModel;
+    private AverageEngagementModel averageEngagementModel;
+    private FurnaceAuditModel furnaceAuditModel;
+    private AirConditionAuditModel airConditionAuditModel;
+    private FoodModel foodModel;
+    private FlightModel flightModel;
+    private TextView valueTextView;
+    private TextView valueTextView1;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -35,6 +53,8 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
+        valueTextView = view.findViewById(R.id.valueTextView);
+        valueTextView1 = view.findViewById(R.id.valueTextView1);
 
         rel1.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
@@ -52,5 +72,103 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
+    }
+
+    public void setData(ArrayList<YeartodateModel> yeartodateModels) {
+        if (yeartodateModels.size() > 0) {
+            yeartodateModel = yeartodateModels.get(0);
+        }
+        setData();
+    }
+
+    public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
+        this.furnaceAuditModel = furnaceAuditModel;
+        setData();
+    }
+
+    public void setAc(AirConditionAuditModel airConditionAuditModel) {
+        this.airConditionAuditModel = airConditionAuditModel;
+        setData();
+    }
+
+    public void setdaily(AverageEngagementModel averageEngagementModel) {
+        this.averageEngagementModel = averageEngagementModel;
+        setData();
+    }
+
+    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp, FoodModel foodModel, FlightModel flightModel) {
+        if (isFood) {
+            this.foodModel = foodModel;
+        } else {
+            this.flightModel = flightModel;
+        }
+        setData();
+    }
+
+    private void setData() {
+        int valueEstimatedGhgFurnace = 0;
+        if (furnaceAuditModel != null) {
+            valueEstimatedGhgFurnace = furnaceAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceAuditModel.annual_ghg_emmision);
+        }
+
+        int valueEstimatedGhgAC = 0;
+        if (airConditionAuditModel != null) {
+            valueEstimatedGhgAC = airConditionAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(airConditionAuditModel.annual_ghg_emmision);
+        }
+
+        int averageValue = 0;
+        if (averageEngagementModel != null) {
+            averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Integer.parseInt(averageEngagementModel.co2consumption);
+        }
+
+        int foodValue = 0;
+        if (foodModel != null) {
+            foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(foodModel.ghg_emission);
+        }
+
+        int flightValue = 0;
+        if (flightModel != null) {
+            flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(flightModel.ghg_emission);
+        }
+
+        double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
+
+        double netImpact = getNetImpact();
+
+        valueTextView1.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
+        valueTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
+    }
+
+    private Double getNetImpact() {
+        if (yeartodateModel != null) {
+            double acSavings = 0;
+            double furnaceSavings = 0;
+            double treeSavings = 0;
+            double foodSavings = 0;
+            double flightSavings = 0;
+
+            if (!yeartodateModel.ac_co2_consumption.equalsIgnoreCase("")) {
+                acSavings = Double.parseDouble(yeartodateModel.ac_co2_consumption);
+            }
+
+            if (!yeartodateModel.furance_co2_consumption.equalsIgnoreCase("")) {
+                furnaceSavings = Double.parseDouble(yeartodateModel.furance_co2_consumption);
+            }
+
+            if (!yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("")) {
+                treeSavings = Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption);
+            }
+
+            if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
+                foodSavings = Double.parseDouble(yeartodateModel.food_co2_consumption);
+            }
+
+            if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
+                flightSavings = Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
+            }
+
+            return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;
+        }
+        return 0.0;
     }
 }

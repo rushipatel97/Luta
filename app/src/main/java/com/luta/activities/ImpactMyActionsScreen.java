@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.furancePutApi;
+import static com.luta.utils.Commons.round;
 
 import android.os.Bundle;
 import android.view.View;
@@ -74,7 +75,6 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
 
         double totalImpact = acSavings + furnaceSavings + treeSavings;
         impactReducedTextView.setText(round(totalImpact, 2) + getString(R.string.kg));
-
 
         if (treeSavings > 0) {
             rel1.setVisibility(View.VISIBLE);
@@ -173,15 +173,6 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterSustainability);
         }
-    }
-
-    public static double round(double value, int places) {
-        if (places < 0) throw new IllegalArgumentException();
-
-        long factor = (long) Math.pow(10, places);
-        value = value * factor;
-        long tmp = Math.round(value);
-        return (double) tmp / factor;
     }
 
     @Override

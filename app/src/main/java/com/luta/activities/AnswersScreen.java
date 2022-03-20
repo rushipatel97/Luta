@@ -25,10 +25,10 @@ import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.text.style.ForegroundColorSpan;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -512,9 +512,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
                 ImageView option3ImageView = layout.findViewById(R.id.option3ImageView);
 
-                option1ImageView.setVisibility(View.GONE);
-                option2ImageView.setVisibility(View.GONE);
-                option3ImageView.setVisibility(View.GONE);
+                option1ImageView.setVisibility(View.INVISIBLE);
+                option2ImageView.setVisibility(View.INVISIBLE);
+                option3ImageView.setVisibility(View.INVISIBLE);
                 option1.setTextColor(getResources().getColor(R.color.black));
                 option2.setTextColor(getResources().getColor(R.color.black));
                 option3.setTextColor(getResources().getColor(R.color.black));
@@ -551,12 +551,23 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     popup.dismiss();
                 });
 
-                popup.setWidth(dpToPx(160, this));
+                popup.setWidth(dpToPx(180, this));
                 popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
                 popup.setFocusable(true);
 
                 if (!popup.isShowing()) {
-                    popup.showAtLocation(sortedTextView, Gravity.END, 35, sortedTextView.getHeight());
+                    popup.showAsDropDown(sortedTextView);
+                }
+
+                View container = popup.getContentView().getRootView();
+                if(container != null) {
+                    WindowManager wm = (WindowManager)getSystemService(Context.WINDOW_SERVICE);
+                    WindowManager.LayoutParams p = (WindowManager.LayoutParams)container.getLayoutParams();
+                    p.flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+                    p.dimAmount = 0.3f;
+                    if(wm != null) {
+                        wm.updateViewLayout(container, p);
+                    }
                 }
             }
         }
@@ -795,9 +806,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();
 
-            Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "."  + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
-            startActivityForResult(takeVideoIntent, 222);
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+                takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "." + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
+                startActivityForResult(takeVideoIntent, 222);
+            }
         });
 
         videoTextView.setOnClickListener(view -> {

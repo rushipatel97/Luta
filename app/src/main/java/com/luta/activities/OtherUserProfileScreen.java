@@ -13,10 +13,10 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
+import android.view.WindowManager;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
@@ -182,9 +182,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
                 ImageView option3ImageView = layout.findViewById(R.id.option3ImageView);
 
-                option1ImageView.setVisibility(View.GONE);
-                option2ImageView.setVisibility(View.GONE);
-                option3ImageView.setVisibility(View.GONE);
+                option1ImageView.setVisibility(View.INVISIBLE);
+                option2ImageView.setVisibility(View.INVISIBLE);
+                option3ImageView.setVisibility(View.INVISIBLE);
                 option1.setTextColor(getResources().getColor(R.color.black));
                 option2.setTextColor(getResources().getColor(R.color.black));
                 option3.setTextColor(getResources().getColor(R.color.black));
@@ -221,14 +221,25 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     popup.dismiss();
                 });
 
-                popup.setWidth(dpToPx(160, this));
+                popup.setWidth(dpToPx(180, this));
                 popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
                 popup.setFocusable(true);
                 //popup.setBackgroundDrawable(null);
 
                 if (!popup.isShowing()) {
                     //dimBehind(popup);
-                    popup.showAtLocation(sortedTextView, Gravity.END, 35, sortedTextView.getHeight());
+                    popup.showAsDropDown(sortedTextView);
+                }
+
+                View container = popup.getContentView().getRootView();
+                if (container != null) {
+                    WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+                    WindowManager.LayoutParams p = (WindowManager.LayoutParams) container.getLayoutParams();
+                    p.flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
+                    p.dimAmount = 0.3f;
+                    if (wm != null) {
+                        wm.updateViewLayout(container, p);
+                    }
                 }
             }
         }

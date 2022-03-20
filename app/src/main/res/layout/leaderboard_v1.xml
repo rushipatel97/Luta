@@ -43,10 +43,11 @@
 
     <ScrollView
         android:id="@+id/scrollView"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/topLayout">
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never"
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -140,7 +141,6 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="1230"
                     android:textColor="#975D30"
                     android:textSize="16dp" />
 
@@ -173,7 +173,6 @@
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Ewann Luice"
                     android:textColor="#353635"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -206,7 +205,6 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_bold"
                     android:gravity="center"
-                    android:text="1230"
                     android:textColor="#613B05"
                     android:textSize="16dp" />
 
@@ -247,7 +245,6 @@
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Kylie Shields"
                     android:textColor="#353635"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -279,7 +276,6 @@
                     android:layout_marginTop="10dp"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="1230"
                     android:textColor="#454A53"
                     android:textSize="16dp" />
 
@@ -312,7 +308,6 @@
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Paul Woods"
                     android:textColor="#353635"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -347,7 +342,7 @@
                     android:layout_below="@+id/ranking"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="23dp"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="13dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/rankingsview" />
 
@@ -358,12 +353,11 @@
                     android:layout_below="@+id/ranking"
                     android:layout_centerVertical="true"
                     android:layout_marginStart="23dp"
-                    android:layout_marginTop="18dp"
+                    android:layout_marginTop="13dp"
                     android:contentDescription="@string/app_name"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
                     android:src="@drawable/rankingsview"
-                    android:text="30"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp" />
 
@@ -373,7 +367,7 @@
                     android:layout_height="44dp"
                     android:layout_below="@+id/ranking"
                     android:layout_marginStart="18dp"
-                    android:layout_marginTop="11dp"
+                    android:layout_marginTop="6dp"
                     android:layout_toEndOf="@+id/rankingsView"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/default_user"
@@ -386,10 +380,9 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/ranking"
                     android:layout_marginStart="11dp"
-                    android:layout_marginTop="11dp"
+                    android:layout_marginTop="6dp"
                     android:layout_toEndOf="@+id/userImageView"
                     android:fontFamily="@font/poppins_semibold"
-                    android:text="Kristan Stalon"
                     android:textColor="@color/white"
                     android:textSize="16dp" />
 
@@ -399,23 +392,21 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@id/userNameTextView"
                     android:layout_marginStart="11dp"
-                    android:layout_marginTop="-2.5dp"
+                    android:layout_marginTop="-5dp"
                     android:layout_toEndOf="@+id/userImageView"
                     android:fontFamily="@font/poppins_regular"
-                    android:text="Kristan Stalon"
-                    android:textColor="#EFEFEF"
+                    android:textColor="#979797"
                     android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_below="@id/ranking"
-                    android:layout_marginTop="15dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"
                     android:layout_toStartOf="@+id/rankwhite"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/squareranking"
-                    android:text="Kristan Stalon"
                     android:textColor="#EFEFEF"
                     android:textSize="13dp" />
 
@@ -424,14 +415,13 @@
                     android:layout_width="32dp"
                     android:layout_height="32dp"
                     android:layout_below="@id/ranking"
-                    android:layout_marginTop="15dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginEnd="15dp"
                     android:layout_toStartOf="@+id/rankwhite"
                     android:contentDescription="@string/app_name"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
                     android:src="@drawable/squareranking"
-                    android:text="5"
                     android:textColor="#353635"
                     android:textSize="14dp" />
 
@@ -441,13 +431,10 @@
                     android:layout_height="16dp"
                     android:layout_below="@id/ranking"
                     android:layout_alignParentEnd="true"
-                    android:layout_marginTop="21dp"
+                    android:layout_marginTop="16dp"
                     android:layout_marginEnd="15dp"
                     android:contentDescription="@string/app_name"
-                    android:src="@drawable/rankwhite"
-                    android:text="Kristan Stalon"
-                    android:textColor="#EFEFEF"
-                    android:textSize="13dp" />
+                    android:src="@drawable/rankwhite" />
 
             </RelativeLayout>
 
@@ -504,7 +491,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/tabsViewUsers"
-                android:nestedScrollingEnabled="false" />
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
         </RelativeLayout>
     </ScrollView>
 

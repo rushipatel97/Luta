@@ -102,7 +102,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             }
         });
 
-        getweeklyleaderboard(this, 0, "alltimeleaderboard");
+        getweeklyleaderboard(this, 0, "weeklyleaderboard");
 
     }
 

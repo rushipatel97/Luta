@@ -1,6 +1,6 @@
 package com.luta.fragments;
 
-import static com.luta.activities.ImpactMyActionsScreen.round;
+import static com.luta.utils.Commons.round;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -82,11 +82,11 @@ public class Impact extends Fragment {
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
 
         rell1.setOnClickListener(view -> {
-            ((RBCHomeScreen) getActivity()).showDialogForPopUp();
+            ((RBCHomeScreen) Objects.requireNonNull(getActivity())).showDialogForPopUp();
         });
 
         rell2.setOnClickListener(view -> {
-            ((RBCHomeScreen) getActivity()).showDialogForPopUp();
+            ((RBCHomeScreen) Objects.requireNonNull(getActivity())).showDialogForPopUp();
         });
 
         rel2.setOnClickListener(view -> {

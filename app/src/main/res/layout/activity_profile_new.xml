@@ -26,9 +26,9 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_centerVertical="true"
             android:contentDescription="@string/app_name"
             android:padding="11dp"
-            android:layout_centerVertical="true"
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/white" />
@@ -43,10 +43,10 @@
 
     <ScrollView
         android:id="@+id/scrollView"
-        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/topLayout">
+        android:layout_below="@+id/topLayout"
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -124,9 +124,9 @@
                         android:textSize="12dp" />
 
                     <RelativeLayout
-                        android:visibility="gone"
                         android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:visibility="gone">
 
                         <ImageView
                             android:layout_width="20dp"
@@ -295,13 +295,13 @@
                     android:id="@+id/followingRelativeLayout"
                     android:layout_width="230dp"
                     android:layout_height="44dp"
-                    android:visibility="gone"
                     android:layout_below="@+id/countsLinearLayout"
                     android:layout_centerHorizontal="true"
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="25dp"
                     android:background="@drawable/edittext_background_border"
-                    android:gravity="center">
+                    android:gravity="center"
+                    android:visibility="gone">
 
                     <TextView
                         android:id="@+id/followingTextView"
@@ -341,11 +341,11 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="13dp"
                 android:layout_marginEnd="10dp"
-                android:fontFamily="@font/poppins_medium"
+                android:fontFamily="@font/poppins_regular"
                 android:text="Posts"
                 android:textColor="#353635"
-                android:textFontWeight="600"
-                android:textSize="18dp" />
+                android:textFontWeight="700"
+                android:textSize="16.5dp" />
 
             <TextView
                 android:id="@+id/sortTextView"
@@ -356,8 +356,8 @@
                 android:layout_marginTop="12dp"
                 android:layout_toStartOf="@+id/sortedTextView"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Sort:"
                 android:gravity="center"
+                android:text="Sort:"
                 android:textColor="#979797"
                 android:textFontWeight="400"
                 android:textSize="12dp" />
@@ -367,16 +367,26 @@
                 android:layout_width="wrap_content"
                 android:layout_height="30dp"
                 android:layout_below="@+id/viewLine"
-                android:layout_alignParentEnd="true"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="12dp"
-                android:layout_marginEnd="16dp"
-                android:gravity="center"
+                android:layout_toStartOf="@+id/sortedImageView"
                 android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
                 android:text="Most Recent"
                 android:textColor="#353635"
                 android:textFontWeight="400"
                 android:textSize="14dp" />
+
+            <ImageView
+                android:id="@+id/sortedImageView"
+                android:layout_width="wrap_content"
+                android:layout_height="21dp"
+                android:layout_below="@+id/viewLine"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="16dp"
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/sort" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"

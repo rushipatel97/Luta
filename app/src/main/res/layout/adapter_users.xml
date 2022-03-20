@@ -8,7 +8,7 @@
 
     <ImageView
         android:id="@+id/rankingsView"
-        android:layout_width="26dp"
+        android:layout_width="30dp"
         android:layout_height="30dp"
         android:layout_centerVertical="true"
         android:layout_marginStart="23dp"
@@ -19,16 +19,15 @@
 
     <TextView
         android:id="@+id/rankingsTextView"
-        android:layout_width="26dp"
-        android:layout_height="30dp"
+        android:layout_width="30dp"
+        android:layout_height="34dp"
         android:layout_centerVertical="true"
         android:layout_marginStart="23dp"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="25dp"
         android:contentDescription="@string/app_name"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:src="@drawable/rankingsview"
-        android:text="30"
         android:textColor="@color/white"
         android:textSize="14dp" />
 
@@ -52,7 +51,6 @@
         android:layout_marginTop="11dp"
         android:layout_toEndOf="@+id/userImageView"
         android:fontFamily="@font/poppins_semibold"
-        android:text="Kristan Stalon"
         android:textColor="#353635"
         android:textSize="16dp" />
 
@@ -62,10 +60,9 @@
         android:layout_height="wrap_content"
         android:layout_below="@id/userNameTextView"
         android:layout_marginStart="11dp"
-        android:layout_marginTop="-2.5dp"
+        android:layout_marginTop="-5dp"
         android:layout_toEndOf="@+id/userImageView"
         android:fontFamily="@font/poppins_regular"
-        android:text="Kristan Stalon"
         android:textColor="#979797"
         android:textSize="13dp" />
 
@@ -91,7 +88,6 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:src="@drawable/squareranking"
-        android:text="5"
         android:textColor="#353635"
         android:textSize="14dp" />
 
@@ -100,7 +96,7 @@
         android:layout_width="16dp"
         android:layout_height="16dp"
         android:layout_alignParentEnd="true"
-        android:layout_marginTop="21dp"
+        android:layout_marginTop="23.5dp"
         android:layout_marginEnd="15dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/rankwhite" />

@@ -71,6 +71,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView titleText;
     private TextView notificationTextView;
     private Impact impactFrag;
+    private HomeV1 home;
     private More more;
     private AskV1 ask;
     private int apiCounter;
@@ -310,6 +311,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (impactFrag != null && impactFrag.isAdded()){
                 impactFrag.setFurnace(furnaceAuditModel);
             }
+            if (home != null && home.isAdded()){
+                home.setFurnace(furnaceAuditModel);
+            }
             counter();
         } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
@@ -319,6 +323,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (impactFrag != null && impactFrag.isAdded()){
                 impactFrag.setAc(airConditionAuditModel);
             }
+            if (home != null && home.isAdded()){
+                home.setAc(airConditionAuditModel);
+            }
             counter();
         } else if (apiTag.equalsIgnoreCase("getAveragedailytravel")) {
             ArrayList<AverageEngagementModel> airConditionAuditModels = AverageEngagementModel.getAverageEngagements(jsonElement);
@@ -327,6 +334,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
             if (impactFrag != null && impactFrag.isAdded()){
                 impactFrag.setdaily(averageEngagementModel);
+            }
+            if (home != null && home.isAdded()){
+                home.setdaily(averageEngagementModel);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
@@ -359,16 +369,20 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             ArrayList<FoodModel> foodModels = FoodModel.getFood(jsonElement);
             if (foodModels.size() > 0) {
                 impactFrag.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp, foodModels.get(0), null);
+                home.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp, foodModels.get(0), null);
             } else {
                 impactFrag.setVisibilityForFoodFLight(true, 0, null, null);
+                home.setVisibilityForFoodFLight(true, 0, null, null);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
             ArrayList<FlightModel> flightModels = FlightModel.getFlight(jsonElement);
             if (flightModels.size() > 0) {
                 impactFrag.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp, null, flightModels.get(0));
+                home.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp, null, flightModels.get(0));
             } else {
                 impactFrag.setVisibilityForFoodFLight(false, 0, null, null);
+                home.setVisibilityForFoodFLight(false, 0, null, null);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
@@ -391,6 +405,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             ArrayList<YeartodateModel> yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
             if (impactFrag != null) {
                 impactFrag.setData(yeartodateModels);
+            }
+            if (home != null) {
+                home.setData(yeartodateModels);
             }
         } else if (apiTag.equalsIgnoreCase("usersuggestion")) {
             ArrayList<UserModel> usersList = UserModel.getUserModelList(jsonElement);
@@ -469,7 +486,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void setViewPager(ViewPager viewPager) {
         impactFrag = new Impact();
-        HomeV1 home = new HomeV1();
+        home = new HomeV1();
         ask = new AskV1();
         more = new More();
 

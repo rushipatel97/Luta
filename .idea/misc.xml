@@ -29,7 +29,7 @@
         <entry key="app/src/main/res/layout/activity_notification.xml" value="0.31758165392633775" />
         <entry key="app/src/main/res/layout/activity_permission_rational.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_popup_info.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/activity_profile_new.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_profile_new.xml" value="0.4782122905027933" />
         <entry key="app/src/main/res/layout/activity_questions_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_redeem_g_h_g_coins.xml" value="0.1" />
         <entry key="app/src/main/res/layout/activity_select_your_car.xml" value="0.22" />
@@ -72,6 +72,7 @@
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_engager.xml" value="0.5252873563218391" />
         <entry key="app/src/main/res/layout/popup_media.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/popup_options_answers_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_outside_your_intrest.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_rdeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_redeem_plants.xml" value="0.191015625" />

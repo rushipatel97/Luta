@@ -515,9 +515,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();
 
-            Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
-            takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "." + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
-            startActivityForResult(takeVideoIntent, 222);
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                Intent takeVideoIntent = new Intent(MediaStore.ACTION_VIDEO_CAPTURE);
+                takeVideoIntent.putExtra(MediaStore.EXTRA_OUTPUT, Environment.getExternalStorageDirectory().getPath() + "." + Calendar.getInstance().getTimeInMillis() + "captured.mp4");
+                startActivityForResult(takeVideoIntent, 222);
+            }
         });
 
         videoTextView.setOnClickListener(view -> {
