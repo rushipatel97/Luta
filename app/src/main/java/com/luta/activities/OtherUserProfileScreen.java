@@ -21,9 +21,10 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -45,7 +46,6 @@ import de.hdodenhof.circleimageview.CircleImageView;
 
 public class OtherUserProfileScreen extends BaseActivity implements ResponseInterface, AdapterFeedQAndA.LikeApi {
 
-    private RecyclerView recyclerView;
     private TextView userNameTextView;
     private TextView designationTextView;
     private TextView count;
@@ -58,14 +58,22 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private int whichSelected = 0;
     private int userId = 0;
     private TextView sortedTextView;
-    private ScrollView scrollView;
+    private NestedScrollView scrollView;
+
+    public int pageNumber = 1;
+    private LinearLayoutManager mLayoutManager;
+    public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
+    public boolean loading = true;
+    public int totalitems = 0;
+    private AdapterFeedQAndA adapterAskLutaCommunity;
+    public ArrayList<QuestionModel> questionModels = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_profile_new);
 
-        recyclerView = findViewById(R.id.recyclerView);
+        RecyclerView recyclerView = findViewById(R.id.recyclerView);
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
@@ -100,15 +108,42 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
         getOtherUser(this, userId, getOtherUser);
+
+        adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
+        mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+        recyclerView.setLayoutManager(mLayoutManager);
+        recyclerView.setAdapter(adapterAskLutaCommunity);
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 0) {
+                    visibleItemCount = mLayoutManager.getChildCount();
+                    totalItemCount = mLayoutManager.getItemCount();
+                    pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                    loading = totalitems < totalItemCount;
+                    if (loading) {
+                        if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                            totalitems = totalItemCount;
+                            loading = false;
+                            pageNumber = pageNumber + 1;
+
+                            getQuestionByUser(OtherUserProfileScreen.this, userId, whichSelected, pageNumber, getQuestionsByUser);
+
+                        }
+                    }
+                }
+            }
+        });
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(getQuestionsByUser)) {
-            ArrayList<QuestionModel> questionModels = QuestionModel.getQuestionModels(jsonElement);
-            AdapterFeedQAndA adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
-            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            recyclerView.setAdapter(adapterAskLutaCommunity);
+            ArrayList<QuestionModel> questionModelsArr = QuestionModel.getQuestionModels(jsonElement);
+
+            this.questionModels.addAll(questionModelsArr);
+            adapterAskLutaCommunity.notifyDataSetChanged();
 
             if (scrollView.getVisibility() == View.GONE) {
                 scrollView.setVisibility(View.VISIBLE);
@@ -145,7 +180,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             }
 
 
-            getQuestionByUser(this, userModel.id, whichSelected, 1, getQuestionsByUser);
+            getQuestionByUser(this, userModel.id, whichSelected, pageNumber, getQuestionsByUser);
         }
     }
 

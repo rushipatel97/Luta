@@ -6,6 +6,7 @@ import android.text.TextWatcher;
 import android.widget.EditText;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -20,7 +21,14 @@ import java.util.ArrayList;
 
 public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInterface {
 
-    private RecyclerView queRecyclerView;
+    public int pageNumber = 1;
+    private LinearLayoutManager mLayoutManager;
+    public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
+    public boolean loading = true;
+    public int totalitems = 0;
+    private AdapterFeedQAndA adapterAskLutaCommunity;
+    public ArrayList<QuestionModel> questionModels = new ArrayList<>();
+    private String searchText = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,7 +36,7 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
         setContentView(R.layout.activity_search_question_screen);
 
         EditText searchEditText = findViewById(R.id.searchEditText);
-        queRecyclerView = findViewById(R.id.queRecyclerView);
+        RecyclerView queRecyclerView = findViewById(R.id.queRecyclerView);
         TextView cancelTextView = findViewById(R.id.cancelTextView);
         cancelTextView.setOnClickListener(view -> finish());
 
@@ -41,7 +49,9 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
             @Override
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 if (charSequence.length() > 1) {
-                    searchQuestionV1(SearchQuestionScreenV1.this, charSequence.toString(), 1, "searchQuestion");
+                    reset();
+                    searchText = charSequence.toString().trim();
+                    searchQuestionV1(SearchQuestionScreenV1.this, searchText, pageNumber, "searchQuestion");
                 }
             }
 
@@ -51,14 +61,48 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
             }
         });
 
+        adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
+        mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+        queRecyclerView.setLayoutManager(mLayoutManager);
+        queRecyclerView.setAdapter(adapterAskLutaCommunity);
+        queRecyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                if (dy > 0) {
+                    visibleItemCount = mLayoutManager.getChildCount();
+                    totalItemCount = mLayoutManager.getItemCount();
+                    pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                    loading = totalitems < totalItemCount;
+                    if (loading) {
+                        if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                            totalitems = totalItemCount;
+                            loading = false;
+                            pageNumber = pageNumber + 1;
+
+                            searchQuestionV1(SearchQuestionScreenV1.this, searchText, pageNumber, "searchQuestion");
+                        }
+                    }
+                }
+            }
+        });
+
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        ArrayList<QuestionModel> questionModels = QuestionModel.getQuestionModels(jsonElement);
+        ArrayList<QuestionModel> questionModelsArr = QuestionModel.getQuestionModels(jsonElement);
+        this.questionModels.addAll(questionModelsArr);
+        adapterAskLutaCommunity.notifyDataSetChanged();
+    }
 
-        AdapterFeedQAndA adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
-        queRecyclerView.setLayoutManager(new LinearLayoutManager(this));
-        queRecyclerView.setAdapter(adapterAskLutaCommunity);
+    private void reset() {
+        pageNumber = 1;
+        pastVisiblesItems = 0;
+        visibleItemCount = 0;
+        totalItemCount = 0;
+        totalitems = 0;
+        loading = true;
+        questionModels.clear();
     }
 }

@@ -10,7 +10,6 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import com.facebook.common.Common;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
@@ -20,7 +19,6 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NDSpinner;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
@@ -42,9 +40,9 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
         NDSpinner citySpinner = findViewById(R.id.citySpinner);
 
         ArrayList<String> trips = new ArrayList<>();
-        trips.add("Business");
-        trips.add("First-class");
-        trips.add("Economy");
+        trips.add(getResources().getString(R.string.business));
+        trips.add(getResources().getString(R.string.firstclass));
+        trips.add(getResources().getString(R.string.economy));
 
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, trips);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
@@ -86,11 +84,11 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             String kms = kmsEditText.getText().toString().trim();
             String province = provinceEditText.getText().toString().trim();
 
-            if (kms.equalsIgnoreCase("")){
+            if (kms.equalsIgnoreCase("")) {
                 showMessage("Please enter air distance");
                 return;
             }
-            if (province.equalsIgnoreCase("")){
+            if (province.equalsIgnoreCase("")) {
                 showMessage("Please select flight option");
                 return;
             }
@@ -109,13 +107,13 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(addFlight)){
+        if (apiTag.equalsIgnoreCase(addFlight)) {
             setResult(RESULT_OK);
             finish();
         }
     }
 
-    private void setView(ImageView imageView, ImageView unselected){
+    private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }

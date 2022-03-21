@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.FurnaceAgeEarn">
+    android:background="@color/white">
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -19,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Food"
+            android:text="@string/food"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -55,7 +54,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="Do you eat meat?"
+        android:text="@string/do_you_eat_meat"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -79,7 +78,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Yes"
+        android:text="@string/yes"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -104,7 +103,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="No"
+        android:text="@string/no"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

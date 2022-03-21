@@ -81,7 +81,7 @@
                     android:padding="10dp"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="This Week"
+                    app:text="@string/this_week"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 
@@ -95,7 +95,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
-                    app:text="This Month"
+                    app:text="@string/this_month"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 
@@ -108,7 +108,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
-                    app:text="All Time"
+                    app:text="@string/all_time"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 
@@ -331,7 +331,7 @@
                     android:layout_marginStart="18dp"
                     android:layout_marginTop="16dp"
                     android:fontFamily="@font/poppins_medium"
-                    android:text="Your Ranking"
+                    android:text="@string/your_ranking"
                     android:textColor="@color/white"
                     android:textSize="16dp" />
 
@@ -467,7 +467,7 @@
                     android:padding="10dp"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="Everyone"
+                    app:text="@string/everyone"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 
@@ -480,7 +480,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
-                    app:text="My Team"
+                    app:text="@string/my_team"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 

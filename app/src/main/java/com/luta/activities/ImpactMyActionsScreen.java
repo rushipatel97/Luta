@@ -4,6 +4,7 @@ import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.furancePutApi;
 import static com.luta.utils.Commons.round;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -23,6 +24,7 @@ import com.luta.models.FurnaceAuditModel;
 import com.luta.models.SustainabilityModel;
 import com.luta.models.UserModel;
 import com.luta.models.YeartodateModel;
+import com.luta.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -32,6 +34,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     private AirConditionAuditModel airConditionAuditModel;
     private FurnaceAuditModel furnaceAuditModel;
     private UserModel userModel;
+    private boolean isFurnaceUpdated;
+    private boolean isAcUpdated;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,7 +54,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         RelativeLayout rel2 = findViewById(R.id.rel2);
         RelativeLayout rel3 = findViewById(R.id.rel3);
 
-        backIcon.setOnClickListener(view -> finish());
+        backIcon.setOnClickListener(view -> onBackPressed());
 
         YeartodateModel yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
@@ -124,11 +128,11 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             ArrayList<Boolean> bools = new ArrayList<>();
             if (sustainabilityModels.size() > 0) {
                 if (sustainabilityModels.get(0).isFurnaceUpgradable) {
-                    messages.add(processMessage(sustainabilityModels.get(0).furnact_hint));
+                    messages.add(processMessage(sustainabilityModels.get(0).furance_hint));
                     bools.add(true);
                 } else {
                     bools.add(false);
-                    messages.add(processMessage(sustainabilityModels.get(0).furnact_message));
+                    messages.add(processMessage(sustainabilityModels.get(0).furance_message));
                 }
 
                 if (sustainabilityModels.get(0).isAcUpgradable) {
@@ -172,6 +176,26 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             AdapterSustainability adapterSustainability = new AdapterSustainability(this, messages, bools);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterSustainability);
+        } else if (apiTag.equalsIgnoreCase(airconditionPutApi)) {
+            isAcUpdated = true;
+            getAirConditionAudit(this, Commons.airGetApiUpdate);
+        } else if (apiTag.equalsIgnoreCase(Commons.airGetApiUpdate)) {
+            ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
+            if (airConditionAuditModels.size() > 0) {
+                airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
+            }
+
+            getsustainbilityledger(this, "sustainability");
+        } else if (apiTag.equalsIgnoreCase(furancePutApi)) {
+            isFurnaceUpdated = true;
+            getFurnaceAudit(this, Commons.furanceGetApiUpdate);
+        } else if (apiTag.equalsIgnoreCase(Commons.furanceGetApiUpdate)) {
+            ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
+            if (furnaceAuditModels.size() > 0) {
+                furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
+            }
+
+            getsustainbilityledger(this, "sustainability");
         }
     }
 
@@ -205,5 +229,18 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             process = process.replace("ac_ghg_emission", String.valueOf(valueEstimatedGhgAC));
         }
         return process;
+    }
+
+    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+
+        Intent intent = new Intent();
+        intent.putExtra("isFurnace", isFurnaceUpdated);
+        intent.putExtra("isAc", isAcUpdated);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        setResult(RESULT_OK, intent);
+        finish();
     }
 }

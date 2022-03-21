@@ -208,7 +208,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         }
 
         if (pageNum == 1) {
-            titleText.setText(getString(R.string.home_t));
+            titleText.setText(getString(R.string.daily));
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
             }

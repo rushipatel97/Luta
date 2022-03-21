@@ -44,7 +44,6 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:minHeight="40dp"
-        android:text="1d"
         android:textColor="#979797"
         android:textFontWeight="400"
         android:textSize="12dp" />
@@ -210,7 +209,7 @@
         android:paddingTop="5dp"
         android:paddingEnd="10dp"
         android:paddingBottom="6dp"
-        android:text="View Reply"
+        android:text="@string/view_reply"
         android:textColor="@color/appGreen"
         android:textSize="11.5dp"
         android:visibility="gone" />

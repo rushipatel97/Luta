@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="My Actions"
+            android:text="@string/my_actions"
             android:textColor="@color/white"
             android:textSize="16.5dp" />
 
@@ -90,7 +90,7 @@
                         android:layout_centerHorizontal="true"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="Impact\nReduced"
+                        android:text="@string/impact_nreduced"
                         android:textColor="#4C8599"
                         android:textSize="20dp" />
 
@@ -102,7 +102,6 @@
                         android:layout_marginTop="125dp"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
-                        android:text="430 kg"
                         android:textColor="@color/white"
                         android:textSize="20dp" />
                 </RelativeLayout>
@@ -138,7 +137,6 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Planted xxx Trees"
                     android:textColor="@color/black"
                     android:textSize="18dp" />
 
@@ -151,7 +149,6 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="430kg"
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -186,7 +183,7 @@
                     android:layout_toEndOf="@+id/imageView2"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Air Conditioner Upgraded"
+                    android:text="@string/air_conditioner_upgraded"
                     android:textColor="@color/black"
                     android:textSize="18dp" />
 
@@ -199,7 +196,6 @@
                     android:layout_toEndOf="@+id/imageView2"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="430kg"
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -234,7 +230,7 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Furnace Upgraded"
+                    android:text="@string/furnace_upgraded"
                     android:textColor="@color/black"
                     android:textSize="18dp" />
 
@@ -247,7 +243,6 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="430kg"
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
@@ -262,7 +257,7 @@
                 android:layout_marginTop="25dp"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="top"
-                android:text="Tips to Reduce"
+                android:text="@string/tips_to_reduce"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 

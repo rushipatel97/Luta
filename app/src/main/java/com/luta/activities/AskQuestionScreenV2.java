@@ -318,7 +318,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
     private void showAlert(int deleteId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this question? It is not reversible.")
+        builder.setMessage(getResources().getString(R.string.alert_delete))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
@@ -441,6 +441,14 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             }
 
             if (isFromEdit) {
+                editQuestionModel.MediaPostInfo.addAll(mediaPostModels);
+                editQuestionModel.category = String.valueOf(selectedCategory);
+                editQuestionModel.title = title;
+                editQuestionModel.description = description;
+                editQuestionModel.fkUserId = userId;
+                updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
+
+            } else {
                 QuestionModel questionModel = new QuestionModel();
                 questionModel.category = String.valueOf(selectedCategory);
                 questionModel.title = title;
@@ -448,14 +456,6 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 questionModel.fkUserId = userId;
                 questionModel.MediaPostInfo = mediaPostModels;
                 addQuestionV1(this, questionModel, addQuestions);
-            } else {
-                editQuestionModel.MediaPostInfo.addAll(mediaPostModels);
-                editQuestionModel.category = String.valueOf(selectedCategory);
-                editQuestionModel.title = title;
-                editQuestionModel.description = description;
-                editQuestionModel.fkUserId = userId;
-
-                updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
             }
         }
     }

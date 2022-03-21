@@ -145,7 +145,6 @@
                 android:layout_height="match_parent"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center"
-                android:text="+2"
                 android:textColor="#FFFFFF"
                 android:textSize="30dp"
                 android:visibility="gone" />
@@ -190,7 +189,6 @@
         android:layout_marginTop="17dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="348 views"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="12dp"
@@ -256,7 +254,6 @@
         android:layout_toEndOf="@+id/dislikeImageView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="bottom"
-        android:text="2"
         android:textColor="#353635"
         android:textFontWeight="400"
         android:textSize="14dp" />

@@ -106,29 +106,29 @@ public class HomeV1 extends Fragment {
     }
 
     private void setData() {
-        int valueEstimatedGhgFurnace = 0;
+        double valueEstimatedGhgFurnace = 0;
         if (furnaceAuditModel != null) {
-            valueEstimatedGhgFurnace = furnaceAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceAuditModel.annual_ghg_emmision);
+            valueEstimatedGhgFurnace = furnaceAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Double.parseDouble(furnaceAuditModel.annual_ghg_emmision);
         }
 
-        int valueEstimatedGhgAC = 0;
+        double valueEstimatedGhgAC = 0;
         if (airConditionAuditModel != null) {
-            valueEstimatedGhgAC = airConditionAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Integer.parseInt(airConditionAuditModel.annual_ghg_emmision);
+            valueEstimatedGhgAC = airConditionAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Double.parseDouble(airConditionAuditModel.annual_ghg_emmision);
         }
 
-        int averageValue = 0;
+        double averageValue = 0;
         if (averageEngagementModel != null) {
-            averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Integer.parseInt(averageEngagementModel.co2consumption);
+            averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(averageEngagementModel.co2consumption);
         }
 
-        int foodValue = 0;
+        double foodValue = 0;
         if (foodModel != null) {
-            foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(foodModel.ghg_emission);
+            foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(foodModel.ghg_emission);
         }
 
-        int flightValue = 0;
+        double flightValue = 0;
         if (flightModel != null) {
-            flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Integer.parseInt(flightModel.ghg_emission);
+            flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(flightModel.ghg_emission);
         }
 
         double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;

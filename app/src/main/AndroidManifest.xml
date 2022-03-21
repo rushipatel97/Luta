@@ -303,10 +303,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.QAndAListingV1"
-            android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
-        <activity
             android:name=".activities.AnswersScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />

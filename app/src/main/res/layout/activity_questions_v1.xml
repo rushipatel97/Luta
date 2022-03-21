@@ -57,7 +57,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="10dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Trending Hashtags"
+                android:text="@string/trending_hashtags"
                 android:textColor="#979797"
                 android:textFontWeight="500"
                 android:textSize="14dp" />

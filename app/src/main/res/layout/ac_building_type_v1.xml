@@ -54,7 +54,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="What type of building you live in?"
+        android:text="@string/what_type_of_building_you_live_in"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -66,7 +66,8 @@
         android:layout_marginStart="15dp"
         android:padding="10dp"
         android:tint="@color/appGreen"
-        android:src="@drawable/selected_radio_button" />
+        android:src="@drawable/selected_radio_button"
+        android:contentDescription="@string/app_name" />
 
     <TextView
         android:id="@+id/oneto5TextView"
@@ -77,7 +78,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Single Family Detached"
+        android:text="@string/single_family_detached"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -101,7 +102,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Single Family Attached"
+        android:text="@string/single_family_attached"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -125,7 +126,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Apartment"
+        android:text="@string/apartment"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

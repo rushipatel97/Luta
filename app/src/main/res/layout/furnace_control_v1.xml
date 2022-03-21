@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Furnace"
+            android:text="@string/furnace"
             android:textColor="@color/white"
             android:textSize="15dp" />
 
@@ -44,7 +44,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="Do you control your furnace?"
+        android:text="@string/do_you_control_your_furnace"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -68,7 +68,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Yes"
+        android:text="@string/yes"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -93,7 +93,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="No"
+        android:text="@string/no"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

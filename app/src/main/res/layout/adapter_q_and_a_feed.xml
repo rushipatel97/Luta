@@ -33,7 +33,6 @@
             android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
             android:minHeight="40dp"
-            android:text="Nihar Patel"
             android:textColor="@color/blackShade1"
             android:textFontWeight="600"
             android:textSize="15dp" />
@@ -51,7 +50,6 @@
             android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
             android:minHeight="40dp"
-            android:text="Founder, CEO at Google"
             android:textColor="#5B5B5B"
             android:textFontWeight="400"
             android:textSize="12dp" />
@@ -67,7 +65,6 @@
             android:layout_marginEnd="10dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
-            android:text="2m ago"
             android:textColor="#979797"
             android:textFontWeight="400"
             android:textSize="12dp" />
@@ -83,7 +80,6 @@
             android:ellipsize="end"
             android:fontFamily="@font/poppins_light"
             android:gravity="bottom"
-            android:text="It is a long established fact that a reader will be distracted by the readable content of a page when looking.It is a long established fact that a reader will be distracted by the readable content of a page when looking.\n\nIt is a long established fact that a reader will be distracted by the readable content of a page when looking."
             android:textColor="#353635"
             android:textSize="14dp" />
 
@@ -96,7 +92,8 @@
             android:layout_marginTop="18dp"
             android:layout_marginEnd="10dp"
             android:orientation="horizontal"
-            android:weightSum="2">
+            android:weightSum="2"
+            android:baselineAligned="false">
 
             <RelativeLayout
                 android:layout_width="0dp"
@@ -197,7 +194,6 @@
             android:layout_marginTop="17dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="bottom"
-            android:text="348 views"
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="12dp" />
@@ -235,7 +231,6 @@
             android:layout_toEndOf="@+id/likeImageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="bottom"
-            android:text="2"
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="14dp" />
@@ -264,7 +259,6 @@
             android:layout_toEndOf="@+id/dislikeImageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="bottom"
-            android:text="2"
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="14dp"
@@ -294,7 +288,6 @@
             android:layout_toStartOf="@+id/shareImageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="bottom"
-            android:text="2"
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="14dp" />
@@ -335,7 +328,7 @@
             android:layout_marginStart="10dp"
             android:layout_marginTop="10dp"
             android:fontFamily="@font/poppins_medium"
-            android:text="People to follow"
+            android:text="@string/people_to_follow"
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="18dp" />

@@ -88,9 +88,11 @@ public class Commons {
     public static final String furancePostApi = "furancePostApi";
     public static final String airPostApi = "airPostApi";
     public static final String furanceGetApi = "furanceGetApi";
+    public static final String furanceGetApiUpdate = "furanceGetApiUpdate";
     public static final String furanceGetRewardsApi = "furanceGetRewardsApi";
     public static final String airGetRewardsApi = "airGetRewardsApi";
     public static final String airGetApi = "airGetApi";
+    public static final String airGetApiUpdate = "airGetApiUpdate";
     public static final String automobileGetApi = "automobileGetApi";
     public static final String UsergetApi = "UsergetApi";
     public static final String UserPutApi = "UserPutApi";

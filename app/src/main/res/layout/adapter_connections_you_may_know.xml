@@ -39,7 +39,6 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/poppins_medium"
-            android:text="Paul Woods"
             android:textColor="#353635"
             android:textFontWeight="600"
             android:textSize="18dp" />
@@ -55,7 +54,7 @@
             android:background="@drawable/edittext_background"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Follow"
+            android:text="@string/follow"
             android:textColor="@color/appGreen"
             android:textSize="16dp" />
     </RelativeLayout>

@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Profile"
+            android:text="@string/profile"
             android:textColor="@color/white"
             android:textSize="16.5dp" />
 
@@ -41,7 +41,7 @@
 
     </RelativeLayout>
 
-    <ScrollView
+    <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -180,7 +180,7 @@
                             android:layout_below="@+id/count"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:text="Followers"
+                            android:text="@string/followers"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -209,7 +209,7 @@
                             android:layout_below="@+id/count1"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:text="Following"
+                            android:text="@string/following"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -238,7 +238,7 @@
                             android:layout_below="@+id/count2"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:text="Score"
+                            android:text="@string/score"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -268,7 +268,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="Trees Planted"
+                            android:text="@string/trees_planted_captital"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -287,7 +287,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
-                    android:text="Follow"
+                    android:text="@string/follow"
                     android:textColor="@color/white"
                     android:textSize="16dp" />
 
@@ -309,7 +309,7 @@
                         android:layout_height="match_parent"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="Following"
+                        android:text="@string/following"
                         android:textColor="@color/blackShade1"
                         android:textSize="16dp" />
 
@@ -342,7 +342,7 @@
                 android:layout_marginTop="13dp"
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Posts"
+                android:text="@string/posts"
                 android:textColor="#353635"
                 android:textFontWeight="700"
                 android:textSize="16.5dp" />
@@ -357,7 +357,7 @@
                 android:layout_toStartOf="@+id/sortedTextView"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Sort:"
+                android:text="@string/sort"
                 android:textColor="#979797"
                 android:textFontWeight="400"
                 android:textSize="12dp" />
@@ -372,7 +372,7 @@
                 android:layout_toStartOf="@+id/sortedImageView"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Most Recent"
+                android:text="@string/most_recent"
                 android:textColor="#353635"
                 android:textFontWeight="400"
                 android:textSize="14dp" />
@@ -393,9 +393,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/commentsTextView"
+                android:descendantFocusability="blocksDescendants"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
         </RelativeLayout>
 
-    </ScrollView>
+    </androidx.core.widget.NestedScrollView>
 </RelativeLayout>

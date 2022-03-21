@@ -43,7 +43,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="My Annual\nImpact"
+                            android:text="@string/my_annual_nimpact"
                             android:textColor="#FD3939"
                             android:textSize="18dp" />
 
@@ -66,7 +66,6 @@
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center"
-                            android:text="5400 kg"
                             android:textColor="#FD3939"
                             android:textSize="18dp" />
 
@@ -92,7 +91,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center"
-                            android:text="My Actions\nYTD"
+                            android:text="@string/my_actions_nytd"
                             android:textColor="#F59416"
                             android:textSize="18dp" />
 
@@ -115,7 +114,6 @@
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center"
-                            android:text="+ 300kg"
                             android:textColor="#F59416"
                             android:textSize="18dp" />
 
@@ -133,7 +131,7 @@
                 android:layout_marginTop="45dp"
                 android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
-                android:text="Your Activity"
+                android:text="@string/your_activity"
                 android:textColor="@color/black"
                 android:textSize="24dp" />
 
@@ -168,7 +166,7 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Daily Travel"
+                    android:text="@string/daily_travel"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -180,7 +178,7 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Challenge"
+                    android:text="@string/challenge"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -216,7 +214,7 @@
                     android:layout_toEndOf="@+id/imageView2"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Plant"
+                    android:text="@string/plant"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -228,7 +226,7 @@
                     android:layout_toEndOf="@+id/imageView2"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Trees"
+                    android:text="@string/treesss"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -265,7 +263,7 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Leaderboard"
+                    android:text="@string/leaderboard"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -277,7 +275,7 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Stats"
+                    android:text="@string/stats"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>

@@ -283,7 +283,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Do you want to add another mode of travel?")
+        builder.setMessage(getResources().getString(R.string.add_another_mode))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

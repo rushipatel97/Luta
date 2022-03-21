@@ -58,7 +58,7 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
             }
 
             if (provinceString.equalsIgnoreCase("")) {
-                showSnackbar(this, "Please Select Province", false);
+                showSnackbar(this, getResources().getString(R.string.select_pro_text), false);
             } else {
                 Intent intent = new Intent(this, CentralAcAuditV1.class);
                 intent.putExtra("stateName", provinceEditText.getText().toString().trim());

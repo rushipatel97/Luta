@@ -40,7 +40,7 @@
         android:gravity="start|center"
         android:layout_marginBottom="5dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Most Liked"
+        android:text="@string/most_liked"
         android:textColor="@color/black"
         android:textSize="13dp" />
 
@@ -67,7 +67,7 @@
         android:gravity="start|center"
         android:paddingStart="5dp"
         android:paddingEnd="15dp"
-        android:text="Most Discussed"
+        android:text="@string/most_discussed"
         android:textColor="@color/black"
         android:textSize="13dp" />
 
