@@ -5,15 +5,19 @@ import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.userId;
 
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.annotation.NonNull;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
+import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
@@ -23,6 +27,8 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
     private int furanceAge = 0;
     private String stateName;
     private String cityName;
+    private UserModel userModel;
+    boolean notGranted = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +71,9 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        getUserDetailsById(this, userId, "getProfile");
     }
 
     private void setRadioButtons(int i) {
@@ -88,15 +97,52 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
+        if (apiTag.equalsIgnoreCase("getProfile")) {
+            userModel = UserModel.getUserModel(jsonElement);
+        }else if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
             AirConditionAuditModel airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
 
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            Intent intent = new Intent(this, DailyGHGV1.class);
-            startActivity(intent);
-            finish();
+            if (!checkPermission()) {
+                requestPermission();
+            } else {
+                notGranted = false;
+                userModel.location_permission_give = "1";
+                updateUser(this, userModel, "updateUser");
+            }
+        } else if (apiTag.equalsIgnoreCase("updateUser")){
+            if (notGranted) {
+                Intent intent = new Intent(this, DailyGHGV1.class);
+                startActivity(intent);
+            } else {
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
+
+                Intent intent = new Intent(this, FlightControlV1.class);
+                startActivity(intent);
+            }
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == 1) {
+            for (int grantResult : grantResults) {
+                if (grantResult != PackageManager.PERMISSION_GRANTED) {
+                    notGranted = true;
+                    break;
+                }
+            }
+
+            if (notGranted) {
+                userModel.location_permission_give = "0";
+            } else {
+                userModel.location_permission_give = "1";
+            }
+            updateUser(this, userModel, "updateUser");
         }
     }
 }

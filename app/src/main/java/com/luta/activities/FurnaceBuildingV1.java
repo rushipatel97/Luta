@@ -74,7 +74,6 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
 
             Intent intent = new Intent(this, ACControlV1.class);
             startActivity(intent);
-            finish();
         }
     }
 

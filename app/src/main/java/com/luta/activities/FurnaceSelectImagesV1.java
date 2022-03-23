@@ -121,7 +121,6 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
 
             Intent intent = new Intent(this, ACControlV1.class);
             startActivity(intent);
-            finish();
         }
     }
 }

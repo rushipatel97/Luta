@@ -19,6 +19,7 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.renderscript.Element;
 import android.text.Html;
 import android.text.format.DateFormat;
 import android.util.Log;
@@ -47,6 +48,11 @@ import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
+import com.google.android.gms.fitness.Fitness;
+import com.google.android.gms.fitness.data.DataSource;
+import com.google.android.gms.fitness.data.DataType;
+import com.google.android.gms.fitness.request.DataReadRequest;
+import com.google.android.gms.fitness.result.DataReadResult;
 import com.google.android.gms.location.ActivityRecognition;
 import com.google.android.gms.location.ActivityTransition;
 import com.google.android.gms.location.ActivityTransitionRequest;
@@ -75,6 +81,7 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
         AdapterDailyGHGChallenge.DeleteDailyEntry {
@@ -155,6 +162,24 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             setTripId();
         }
 
+       /* DataSource ESTIMATED_STEP_DELTAS = new DataSource.Builder()
+                .setDataType(DataType.TYPE_STEP_COUNT_DELTA)
+                .setType(DataSource.TYPE_DERIVED)
+                .setStreamName("estimated_steps")
+                .setAppPackageName("com.google.android.gms")
+                .build();
+
+        DataReadRequest readRequest = new DataReadRequest.Builder()
+                .aggregate(ESTIMATED_STEP_DELTAS, DataType.AGGREGATE_STEP_COUNT_DELTA)
+                .bucketByActivityType(1, TimeUnit.SECONDS)
+                .setTimeRange(Calendar.getInstance().getTimeInMillis() - (24 * 60 * 60 * 1000), Calendar.getInstance().getTimeInMillis(), TimeUnit.MILLISECONDS)
+                .build();
+
+        DataReadResult dataReadResult =
+                Fitness.HistoryApi.readData(mGoogleApiClient, readRequest).await(1, TimeUnit.MINUTES);
+
+*/
+
         /*activityTrackingEnabled = false;
         // List of activity transitions to track.
         activityTransitionList = new ArrayList<>();
@@ -212,17 +237,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         addDataButton.setOnClickListener(view -> {
                 showDialog(this);
         });
-    }
-
-    private boolean checkPermission() {
-        int result = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION);
-        int result1 = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION);
-        return result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED;
-    }
-
-    private void requestPermission() {
-        String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
-        ActivityCompat.requestPermissions(this, permissions, 1);
     }
 
     private void setTripId() {

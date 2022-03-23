@@ -38,7 +38,6 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
             Intent intent = new Intent(this, FurnaceSelectImagesV1.class);
             intent.putExtra("furanceAge", furanceAge);
             startActivity(intent);
-            finish();
         });
 
     }

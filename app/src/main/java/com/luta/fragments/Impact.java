@@ -242,6 +242,11 @@ public class Impact extends Fragment {
                     furnaceAuditModel = data.getParcelableExtra("furnaceAuditModel");
                     ((RBCHomeScreen) requireActivity()).furnaceAuditModel = furnaceAuditModel;
                 }
+
+                if (isFurnace || isAc) {
+                    yeartodateModel = data.getParcelableExtra("yeartodateModel");
+                    setData();
+                }
             }
         }
     }
@@ -249,12 +254,12 @@ public class Impact extends Fragment {
     private void setData() {
         double valueEstimatedGhgFurnace = 0;
         if (furnaceAuditModel != null) {
-            valueEstimatedGhgFurnace = furnaceAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Double.parseDouble(furnaceAuditModel.annual_ghg_emmision);
+            valueEstimatedGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
         }
 
         double valueEstimatedGhgAC = 0;
         if (airConditionAuditModel != null) {
-            valueEstimatedGhgAC = airConditionAuditModel.annual_ghg_emmision.equalsIgnoreCase("") ? 0 : Double.parseDouble(airConditionAuditModel.annual_ghg_emmision);
+            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
         }
 
         double averageValue = 0;
@@ -272,11 +277,14 @@ public class Impact extends Fragment {
             flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(flightModel.ghg_emission);
         }
 
-        double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
+        double totalImpact = getNetImpact();
+        if (yeartodateModel != null) {
+            netImpact = totalImpact - Double.parseDouble(yeartodateModel.tree_saving);
+            netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
+        }else{
+            netImpactTextView.setText("0.0" + getActivity().getString(R.string.kg));
+        }
 
-        netImpact = getNetImpact();
-
-        netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
         totalImpactTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
 
         furnaceValueTextView.setText(valueEstimatedGhgFurnace + getActivity().getString(R.string.kg));

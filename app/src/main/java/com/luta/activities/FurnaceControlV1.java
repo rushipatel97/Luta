@@ -38,11 +38,9 @@ public class FurnaceControlV1 extends BaseActivity {
             if (whichIndex == 1) {
                 Intent intent = new Intent(this, FurnaceAgeV1.class);
                 startActivity(intent);
-                finish();
             } else {
                 Intent intent = new Intent(this, FurnaceBuildingV1.class);
                 startActivity(intent);
-                finish();
             }
         });
     }

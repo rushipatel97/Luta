@@ -36,11 +36,9 @@ public class ACControlV1 extends BaseActivity {
             if (whichIndex == 1) {
                 Intent intent = new Intent(this, ACAddressV1.class);
                 startActivity(intent);
-                finish();
             } else {
                 Intent intent = new Intent(this, ACBuildingV1.class);
                 startActivity(intent);
-                finish();
             }
         });
     }

@@ -59,7 +59,6 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
 
             Intent intent = new Intent(this, FoodControlV1.class);
             startActivity(intent);
-            finish();
         }
     }
 

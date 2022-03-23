@@ -2,6 +2,7 @@ package com.luta.adapters;
 
 import static com.luta.utils.Commons.getLevel;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -148,7 +149,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.descriptionTextView.setOnClickListener(view -> {
                 Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("questionModel", questionModel);
-                context.startActivity(intent);
+                ((Activity)context).startActivityForResult(intent, 112);
             });
 
 
@@ -228,7 +229,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context, AnswersScreen.class);
             intent.putExtra("questionModel", questionModel);
-            context.startActivity(intent);
+            ((Activity)context).startActivityForResult(intent, 112);
         });
 
         holder.likeImageView.setOnClickListener(view -> {

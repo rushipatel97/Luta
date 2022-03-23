@@ -20,6 +20,12 @@ public class SustainabilityModel {
     public String daily_travel_message;
     public String air_travel_message;
     public String food_message;
+    public String daily_commute_hint;
+    public String daily_commute_message;
+    public String public_transport_hint;
+    public String public_transport_message;
+    public String plant_trees_message;
+    public String plant_trees_hint;
     public boolean isFurnaceUpgradable;
     public boolean isAcUpgradable;
 
@@ -48,5 +54,11 @@ public class SustainabilityModel {
         daily_travel_message = Commons.getJsonString(jsonObject, "daily_travel_message");
         air_travel_message = Commons.getJsonString(jsonObject, "air_travel_message");
         food_message = Commons.getJsonString(jsonObject, "food_message");
+        daily_commute_hint = Commons.getJsonString(jsonObject, "daily_commute_hint");
+        public_transport_hint = Commons.getJsonString(jsonObject, "public_transport_hint");
+        daily_commute_message = Commons.getJsonString(jsonObject, "daily_commute_message");
+        public_transport_message = Commons.getJsonString(jsonObject, "public_transport_message");
+        plant_trees_message = Commons.getJsonString(jsonObject, "plant_trees_message");
+        plant_trees_hint = Commons.getJsonString(jsonObject, "plant_trees_hint");
     }
 }

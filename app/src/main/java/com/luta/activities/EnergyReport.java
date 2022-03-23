@@ -412,7 +412,7 @@ public class EnergyReport extends AppCompatActivity {
         airCondiText.setText(getString(R.string.air_conditioning));
         if (airConditionAuditModel != null) {
 
-            valueCurrentGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
+            valueCurrentGhgAC = (int) airConditionAuditModel.acAuditReportModel.existing_emmission;
             valueOptimalGhgAc = airConditionAuditModel.acAuditReportModel.new_emmission;
             valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.savings_emmission;
 
@@ -461,7 +461,7 @@ public class EnergyReport extends AppCompatActivity {
 
         airCondiText.setText(getString(R.string.furnace));
         if (furnaceAuditModel != null) {
-            valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
+            valueCurrentGhgFurnace = (int) furnaceAuditModel.furnaceAuditReportModel.existing_furance;
             valueOptimalGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.new_furance;
             valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
 

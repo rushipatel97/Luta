@@ -12,6 +12,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -23,7 +24,6 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.annotation.NonNull;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -67,6 +67,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     public int totalitems = 0;
     private AdapterFeedQAndA adapterAskLutaCommunity;
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
+    private boolean isLoading = true;
+    private boolean isLastPage = true;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -109,11 +111,29 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         getOtherUser(this, userId, getOtherUser);
 
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+            scrollView.setOnScrollChangeListener((View.OnScrollChangeListener) (view, scrollX, scrollY, oldScrollX, oldScrollY) -> {
+
+
+                View lastChild = scrollView.getChildAt(scrollView.getChildCount() - 1);
+                if (lastChild != null) {
+
+                    if ((scrollY >= (lastChild.getMeasuredHeight() - scrollView.getMeasuredHeight())) && scrollY > oldScrollY && !isLoading && !isLastPage) {
+                        isLastPage = true;
+                        isLoading = true;
+                        pageNumber = pageNumber + 1;
+                        getQuestionByUser(OtherUserProfileScreen.this, userId, whichSelected, pageNumber, getQuestionsByUser);
+                    }
+                }
+            });
+        }
+
+
         adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
         mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
         recyclerView.setLayoutManager(mLayoutManager);
         recyclerView.setAdapter(adapterAskLutaCommunity);
-        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+      /*  recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 if (dy > 0) {
@@ -134,7 +154,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     }
                 }
             }
-        });
+        });*/
     }
 
     @Override
@@ -144,6 +164,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             this.questionModels.addAll(questionModelsArr);
             adapterAskLutaCommunity.notifyDataSetChanged();
+
+            if (questionModelsArr.size() == 10) {
+                isLastPage = false;
+                isLoading = false;
+            }
 
             if (scrollView.getVisibility() == View.GONE) {
                 scrollView.setVisibility(View.VISIBLE);

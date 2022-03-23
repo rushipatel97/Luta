@@ -14,18 +14,36 @@
         android:layout_marginEnd="15dp"
         android:background="@color/transperent">
 
-        <TextView
-            android:id="@+id/deleteButton"
-            android:layout_width="60dp"
-            android:layout_height="60dp"
+        <RelativeLayout
             android:layout_marginEnd="15dp"
-            android:layout_marginTop="12dp"
-            android:background="@color/errorToastColorRed"
-            android:fontFamily="@font/poppins_medium"
-            android:gravity="center"
-            android:text="@string/delete"
-            android:textColor="@color/white"
-            android:textSize="12dp" />
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp">
+
+            <TextView
+                android:id="@+id/editButton"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:visibility="gone"
+                android:layout_toStartOf="@+id/deleteButton"
+                android:background="@color/errorToastColorRed"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/edit"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/deleteButton"
+                android:layout_width="60dp"
+                android:layout_height="60dp"
+                android:background="@color/errorToastColorRed"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/delete"
+                android:textColor="@color/white"
+                android:textSize="12dp" />
+        </RelativeLayout>
 
     </FrameLayout>
 
@@ -49,6 +67,7 @@
                 android:layout_height="60dp"
                 android:layout_marginEnd="10dp"
                 android:padding="10dp"
+                android:tint="@color/appGreen"
                 android:scaleType="fitCenter"
                 android:src="@mipmap/highefficiency" />
 
@@ -121,15 +140,16 @@
                         android:id="@+id/gHGAmountTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
+                        android:ellipsize="end"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
-                        android:text="@string/_0_00kg"
                         android:maxLines="1"
-                        android:ellipsize="end"
+                        android:text="@string/_0_00kg"
                         android:textColor="@color/black"
                         android:textSize="12dp" />
 
                     <TextView
+                        android:id="@+id/ghglabelTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
                         android:layout_below="@id/gHGAmountTextView"

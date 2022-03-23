@@ -32,10 +32,45 @@
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/ghgChallengeRecyclerView"
         android:layout_width="match_parent"
+        android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout"
-        android:layout_height="match_parent"
-        android:layout_above="@+id/nextButton"
         android:overScrollMode="never" />
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:id="@+id/dataSource"
+        android:baselineAligned="false"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/ghgChallengeRecyclerView"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:layout_marginBottom="50dp"
+        android:layout_marginTop="10dp"
+        android:gravity="center">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Data"
+            android:textColor="@color/black"
+            android:textSize="12dp" />
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:fontFamily="@font/poppins_regular"
+            android:src="@drawable/info"
+            android:text="Data"
+            android:padding="2dp"
+            android:layout_marginStart="5dp"
+            android:textColor="@color/black"
+            android:textSize="12dp"
+            android:tint="@color/appGreen"
+            android:contentDescription="@string/app_name" />
+
+    </LinearLayout>
 
     <TextView
         android:id="@+id/nextButton"

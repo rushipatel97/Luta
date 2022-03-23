@@ -32,6 +32,8 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         private TextView travelledKmText;
         private TextView typeOfTransportText;
         private TextView deleteButton;
+        private TextView editButton;
+        private TextView ghglabelTextView;
         private ImageView imageView;
 
         MyViewHolder(View view) {
@@ -41,6 +43,8 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             travelledKmText = view.findViewById(R.id.travelledKmText);
             typeOfTransportText = view.findViewById(R.id.typeOfTransportText);
             deleteButton = view.findViewById(R.id.deleteButton);
+            editButton = view.findViewById(R.id.editButton);
+            ghglabelTextView = view.findViewById(R.id.ghglabelTextView);
             imageView = view.findViewById(R.id.imageView);
         }
     }
@@ -72,6 +76,12 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             viewBinderHelper.lockSwipe(String.valueOf(dailyEngagementModel.id));
         }
 
+        if (isOnBoarding) {
+            holder.editButton.setVisibility(View.VISIBLE);
+        } else {
+            holder.editButton.setVisibility(View.GONE);
+        }
+
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
             holder.typeOfTransportText.setText(context.getString(R.string.my_car_text));
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.car));
@@ -94,12 +104,19 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
         holder.travelledKmText.setText(dailyEngagementModel.travel_kilometers + context.getString(R.string.kms));
 
-        if (dailyEngagementModel.ghg_emission == null || dailyEngagementModel.ghg_emission.equalsIgnoreCase("")){
+        if (dailyEngagementModel.ghg_emission == null || dailyEngagementModel.ghg_emission.equalsIgnoreCase("")) {
             holder.gHGAmountTextView.setVisibility(View.INVISIBLE);
-        }else {
+            holder.ghglabelTextView.setVisibility(View.INVISIBLE);
+        } else {
+            holder.ghglabelTextView.setVisibility(View.VISIBLE);
             holder.gHGAmountTextView.setVisibility(View.VISIBLE);
             holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
         }
+
+        holder.editButton.setOnClickListener(view -> {
+            EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
+            editDailyEntryLocal.editLocal(position);
+        });
 
         holder.deleteButton.setOnClickListener(view -> {
             showAlert(dailyEngagementModel, position);
@@ -114,8 +131,13 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     public interface DeleteDailyEntry {
         void delete(DailyEngagementModel dailyEngagementModel);
     }
+
     public interface DeleteDailyEntryLocal {
         void deleteLocal(int position);
+    }
+
+    public interface EditDailyEntryLocal {
+        void editLocal(int position);
     }
 
     private void showAlert(DailyEngagementModel redemOptionModel, int position) {
@@ -124,10 +146,10 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
-                    if (!isOnBoarding){
+                    if (!isOnBoarding) {
                         DeleteDailyEntry redeemCoins = (DeleteDailyEntry) context;
                         redeemCoins.delete(redemOptionModel);
-                    }else{
+                    } else {
                         DeleteDailyEntryLocal deleteLocal = (DeleteDailyEntryLocal) context;
                         deleteLocal.deleteLocal(position);
                     }

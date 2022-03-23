@@ -73,7 +73,7 @@ public class WelcomeScreen extends AppCompatActivity {
         TextView footprintText = findViewById(R.id.footprintText);
         AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
-        String text = "<font color=#61D486>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#61D486>" + getString(R.string.ghg_footprint) + "</font>";
+        String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
 
         newUserButton.setOnClickListener(view -> {

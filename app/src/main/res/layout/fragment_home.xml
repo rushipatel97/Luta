@@ -451,7 +451,7 @@
                     android:layout_centerVertical="true"
                     android:padding="14dp"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/flight" />
+                    android:src="@drawable/rank1bottom" />
 
                 <TextView
                     android:id="@+id/fightText"
@@ -513,7 +513,7 @@
                     android:layout_centerVertical="true"
                     android:padding="14dp"
                     android:scaleType="fitCenter"
-                    android:src="@drawable/food"
+                    android:src="@drawable/rank1bottom"
                     android:contentDescription="@string/app_name" />
 
                 <TextView

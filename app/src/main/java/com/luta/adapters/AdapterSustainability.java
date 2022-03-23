@@ -59,9 +59,15 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
             holder.imageView.setImageDrawable(context.getDrawable(R.drawable.profile_following_check));
         }
 
+        if (position == 0 || position == 1 || position == 2){
+            holder.imageView.setVisibility(View.VISIBLE);
+        }else{
+            holder.imageView.setVisibility(View.GONE);
+        }
+
         holder.imageView.setOnClickListener(view -> {
             if (bools.get(position)) {
-                if (models.get(position).equalsIgnoreCase("Plant Trees")) {
+                if (position == 2) {
                     Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);
                     context.startActivity(intent);

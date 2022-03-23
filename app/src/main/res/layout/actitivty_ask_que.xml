@@ -5,12 +5,6 @@
     android:layout_height="match_parent"
     android:background="@color/white">
 
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:focusable="true"
-        android:focusableInTouchMode="true" />
-
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
@@ -245,7 +239,7 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:hint="@string/type"
+                android:hint="@string/start_question"
                 android:inputType="textCapSentences"
                 android:paddingStart="15dp"
                 android:textColor="@color/black"
@@ -275,7 +269,7 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start|top"
-                android:hint="@string/type"
+                android:hint="@string/enter_desc"
                 android:inputType="textCapSentences|textMultiLine"
                 android:minHeight="80dp"
                 android:paddingTop="10dp"

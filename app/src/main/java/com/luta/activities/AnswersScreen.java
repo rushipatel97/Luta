@@ -165,7 +165,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             Intent intent = new Intent(this, AskQuestionScreenV2.class);
             intent.putExtra("isFromEdit", true);
             intent.putExtra("questionModel", questionModel);
-            startActivity(intent);
+            startActivityForResult(intent, 121);
         });
 
         crossImageView.setOnClickListener(v -> {
@@ -625,7 +625,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode == RESULT_OK && requestCode == 222) {
+        if (resultCode == RESULT_OK && requestCode == 121){
+            setResult(RESULT_OK);
+            finish();
+        }else if (resultCode == RESULT_OK && requestCode == 222) {
             if (data != null) {
                 Uri vid  = data.getData();
                 startTrimActivity(vid);

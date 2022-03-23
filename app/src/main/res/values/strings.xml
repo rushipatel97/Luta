@@ -525,6 +525,7 @@
     <string name="trending_hashtags">Trending Hashtags</string>
     <string name="my_actions">My Actions</string>
     <string name="impact_nreduced">Impact\nReduced</string>
+    <string name="reduced">Reduced</string>
     <string name="air_conditioner_upgraded">Air Conditioner Upgraded</string>
     <string name="furnace_upgraded">Furnace Upgraded</string>
     <string name="tips_to_reduce">Tips to Reduce</string>
@@ -545,7 +546,10 @@
     <string name="treesss">Trees</string>
     <string name="stats">Stats</string>
     <string name="total_impact_nytd">Total Impact\nYTD</string>
+    <string name="total_impact">Total Impact</string>
+    <string name="ytd">YTD</string>
     <string name="net_impact_nytd">Net Impact\nYTD</string>
+    <string name="net_impact">Net Impact</string>
     <string name="air_conditioner">Air Conditioner</string>
     <string name="daily_commute">Daily Commute</string>
     <string name="do_you_control_your_furnace">Do you control your furnace?</string>
@@ -557,4 +561,9 @@
     <string name="my_team">My Team</string>
     <string name="most_liked">Most Liked</string>
     <string name="most_discussed">Most Discussed</string>
+    <string name="select_three_intrest">Please select a minimum of 3 interests</string>
+    <string name="if_you_have_air_ground_source">* If you have air/ground source heat pump, please choose high efficiency condensing furnace.</string>
+    <string name="interests_add">Interests Added</string>
+    <string name="start_question">Start your question with “What”, “How”, “Why”, etc.</string>
+    <string name="enter_desc">Enter Description</string>
 </resources>

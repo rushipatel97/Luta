@@ -20,7 +20,7 @@ public class AcAuditReportModel implements Parcelable {
     public int ghg_emission_reduction;
     public double equivalent_to_number_of_trees;
     public double equivalent_to_number_of_trees_old;
-    public int existing_emmission;
+    public double existing_emmission;
     public int new_emmission;
     public int savings_emmission;
     public int current_emmissions_cost;
@@ -45,7 +45,7 @@ public class AcAuditReportModel implements Parcelable {
         ghg_emission_reduction = Commons.getJsonInt(jsonObject, "ghg_emission_reduction");
         equivalent_to_number_of_trees = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees");
         equivalent_to_number_of_trees_old = Commons.getJsonDouble(jsonObject, "equivalent_to_number_of_trees_old");
-        existing_emmission = Commons.getJsonInt(jsonObject, "existing_emmission");
+        existing_emmission = Commons.getJsonDouble(jsonObject, "existing_emmission");
         new_emmission = Commons.getJsonInt(jsonObject, "new_emmission");
         savings_emmission = Commons.getJsonInt(jsonObject, "savings_emmission");
         current_emmissions_cost = Commons.getJsonInt(jsonObject, "current_emmissions_cost");
@@ -78,13 +78,35 @@ public class AcAuditReportModel implements Parcelable {
         dest.writeInt(this.ghg_emission_reduction);
         dest.writeDouble(this.equivalent_to_number_of_trees);
         dest.writeDouble(this.equivalent_to_number_of_trees_old);
-        dest.writeInt(this.existing_emmission);
+        dest.writeDouble(this.existing_emmission);
         dest.writeInt(this.new_emmission);
         dest.writeInt(this.savings_emmission);
         dest.writeInt(this.current_emmissions_cost);
         dest.writeInt(this.new_ac_cost);
         dest.writeInt(this.savings_cost);
         dest.writeDouble(this.co2_emissions);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.cooling_capacity_tons = source.readInt();
+        this.cooling_capacity_btu_hr = source.readInt();
+        this.full_load_cooling_hours = source.readInt();
+        this.existing_energy_usage = source.readInt();
+        this.new_energy_usage = source.readInt();
+        this.energy_reduction = source.readInt();
+        this.electricity_cost = source.readInt();
+        this.ghg_emissions_cost = source.readInt();
+        this.savings = source.readInt();
+        this.ghg_emission_reduction = source.readInt();
+        this.equivalent_to_number_of_trees = source.readDouble();
+        this.equivalent_to_number_of_trees_old = source.readDouble();
+        this.existing_emmission = source.readDouble();
+        this.new_emmission = source.readInt();
+        this.savings_emmission = source.readInt();
+        this.current_emmissions_cost = source.readInt();
+        this.new_ac_cost = source.readInt();
+        this.savings_cost = source.readInt();
+        this.co2_emissions = source.readDouble();
     }
 
     protected AcAuditReportModel(Parcel in) {
@@ -100,7 +122,7 @@ public class AcAuditReportModel implements Parcelable {
         this.ghg_emission_reduction = in.readInt();
         this.equivalent_to_number_of_trees = in.readDouble();
         this.equivalent_to_number_of_trees_old = in.readDouble();
-        this.existing_emmission = in.readInt();
+        this.existing_emmission = in.readDouble();
         this.new_emmission = in.readInt();
         this.savings_emmission = in.readInt();
         this.current_emmissions_cost = in.readInt();

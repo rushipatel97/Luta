@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -30,6 +31,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
     private ArrayList<Integer> integers = new ArrayList<>();
     private AdapterChooseInterests adapterChooseInterests;
     private boolean isSignup;
+    private boolean isOnboarding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,8 +40,13 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
 
         userModel = getIntent().getParcelableExtra("userModel");
         isSignup = getIntent().getBooleanExtra("isSignup", false);
+        isOnboarding = getIntent().getBooleanExtra("isOnboarding", false);
 
         ImageView backIcon = findViewById(R.id.backIcon);
+        if (isOnboarding) {
+            backIcon.setVisibility(View.GONE);
+        }
+
         backIcon.setOnClickListener(view -> {
             if (isSignup) {
                 Intent intent = new Intent();
@@ -67,8 +74,8 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         model.add(new UserCategoryInfoModel(7, userId, getString(R.string.other)));
 
         nextButton.setOnClickListener(view -> {
-            if (integers.size() == 0) {
-                showMessage(getString(R.string.select_one_intrest));
+            if (integers.size() < 3) {
+                showMessage(getString(R.string.select_three_intrest));
                 return;
             }
             ArrayList<UserCategoryInfoModel> userCategoryInfoModels = new ArrayList<>();
@@ -101,9 +108,18 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             startActivity(intent);
             finish();
         } else {*/
-        showMessage(getString(R.string.interests_update_text));
-        setResult(RESULT_OK);
-        finish();
+
+        if (isOnboarding){
+            showMessage(getString(R.string.interests_add));
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        }else{
+            showMessage(getString(R.string.interests_update_text));
+            setResult(RESULT_OK);
+            finish();
+        }
         //}
 
     }
@@ -124,13 +140,15 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
 
     @Override
     public void onBackPressed() {
-        if (!isSignup) {
-            super.onBackPressed();
-        } else {
-            Intent intent = new Intent();
-            intent.putExtra("notSelected", true);
-            setResult(RESULT_OK, intent);
-            finish();
+        if (!isOnboarding) {
+            if (!isSignup) {
+                super.onBackPressed();
+            } else {
+                Intent intent = new Intent();
+                intent.putExtra("notSelected", true);
+                setResult(RESULT_OK, intent);
+                finish();
+            }
         }
     }
 }

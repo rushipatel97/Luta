@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".activities.FurnaceAgeEarn">
+    android:background="@color/white">
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -66,6 +66,7 @@
         android:layout_marginStart="15dp"
         android:contentDescription="@string/app_name"
         android:padding="10dp"
+        android:tint="@color/appGreen"
         android:src="@drawable/selected_radio_button" />
 
     <TextView
@@ -90,6 +91,7 @@
         android:layout_marginTop="5dp"
         android:contentDescription="@string/app_name"
         android:padding="10dp"
+        android:tint="@color/appGreen"
         android:src="@drawable/unselected_radio_button" />
 
     <TextView

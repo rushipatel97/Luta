@@ -39,27 +39,9 @@ public class UserModel implements Parcelable {
     public String branch_code;
     public String eat_meat;
     public String air_travel_every_year;
+    public String location_permission_give;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
-
-    public UserModel(int id, String full_name, String username, String email_address, String password, String profile_image, String city, String province, String postalcode, int rewards_points, String air_mile_collector_number, int daily_avarage_ghg, int number_of_engagement_count, int avg_ghg_emission_per_kilometer, int total_kilometers, int refer_user_id) {
-        this.id = id;
-        this.full_name = full_name;
-        this.username = username;
-        this.email_address = email_address;
-        this.password = password;
-        this.profile_image = profile_image;
-        this.city = city;
-        this.province = province;
-        this.postalcode = postalcode;
-        this.rewards_points = rewards_points;
-        this.air_mile_collector_number = air_mile_collector_number;
-        this.daily_avarage_ghg = daily_avarage_ghg;
-        this.number_of_engagement_count = number_of_engagement_count;
-        this.avg_ghg_emission_per_kilometer = avg_ghg_emission_per_kilometer;
-        this.total_kilometers = total_kilometers;
-        this.refer_user_id = refer_user_id;
-    }
 
     public UserModel() {
 
@@ -112,6 +94,7 @@ public class UserModel implements Parcelable {
         branch_code = Commons.getJsonString(jsonObject, "branch_code");
         eat_meat = Commons.getJsonString(jsonObject, "eat_meat");
         air_travel_every_year = Commons.getJsonString(jsonObject, "air_travel_every_year");
+        location_permission_give = Commons.getJsonString(jsonObject, "location_permission_give");
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null) {
@@ -154,6 +137,7 @@ public class UserModel implements Parcelable {
         dest.writeString(this.branch_code);
         dest.writeString(this.eat_meat);
         dest.writeString(this.air_travel_every_year);
+        dest.writeString(this.location_permission_give);
         dest.writeParcelable(this.carModel, flags);
         dest.writeTypedList(this.userCategoryInfo);
     }
@@ -184,6 +168,7 @@ public class UserModel implements Parcelable {
         this.branch_code = source.readString();
         this.eat_meat = source.readString();
         this.air_travel_every_year = source.readString();
+        this.location_permission_give = source.readString();
         this.carModel = source.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = source.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }
@@ -214,6 +199,7 @@ public class UserModel implements Parcelable {
         this.branch_code = in.readString();
         this.eat_meat = in.readString();
         this.air_travel_every_year = in.readString();
+        this.location_permission_give = in.readString();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
     }

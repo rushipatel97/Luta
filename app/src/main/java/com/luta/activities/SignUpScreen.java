@@ -80,11 +80,11 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
-                + "</font><font color=#61D486>" + getString(R.string.login_now) + "</font>";
+                + "</font><font color=#0150A5>" + getString(R.string.login_now) + "</font>";
         dontHaveAnAccount.setText(Html.fromHtml(textDontHave));
 
         String termsAndCondi = "<font color=#C3C3C3>" + getString(R.string.agree_to_our)
-                + "</font><font color=#61D486>" + getString(R.string.t_c) + "</font>";
+                + "</font><font color=#0150A5>" + getString(R.string.t_c) + "</font>";
         termsAndConditionsText.setText(Html.fromHtml(termsAndCondi));
 
         backImageView.setOnClickListener(view -> onBackPressed());

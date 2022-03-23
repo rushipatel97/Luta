@@ -206,6 +206,18 @@
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
             </RelativeLayout>
+
+            <TextView
+                android:layout_below="@+id/hignEfficiencyView"
+                android:layout_marginStart="20dp"
+                android:layout_marginEnd="20dp"
+                android:layout_marginTop="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:textSize="10dp"
+                android:textColor="@color/black"
+                android:text="@string/if_you_have_air_ground_source"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
         </RelativeLayout>
     </ScrollView>
 
@@ -221,7 +233,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="@string/get_your_report"
+        android:text="@string/next"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

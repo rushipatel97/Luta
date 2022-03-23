@@ -16,9 +16,11 @@ import static com.luta.utils.Commons.newsLetterApi;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.store;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
 import android.net.ConnectivityManager;
@@ -36,6 +38,8 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 
 import com.github.hiteshsondhi88.libffmpeg.FFmpeg;
 import com.github.hiteshsondhi88.libffmpeg.LoadBinaryResponseHandler;
@@ -1094,6 +1098,10 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase("hashTagsList") &&
                 !tag.startsWith("imageuploadNew") &&
                 !tag.startsWith("iimageuploadNew") &&
+                !tag.startsWith("yearTodate") &&
+                !tag.startsWith("usersuggestion") &&
+                !tag.startsWith("accesstoken") &&
+                !tag.startsWith("getAveragedailytravel") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -1114,9 +1122,13 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(getFood) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("likeunlike") &&
+                            !tag.equalsIgnoreCase("yearTodate") &&
+                            !tag.equalsIgnoreCase("getAveragedailytravel") &&
                             !tag.equalsIgnoreCase("hashTagsList") &&
+                            !tag.equalsIgnoreCase("accesstoken") &&
                             !tag.startsWith("imageuploadNew") &&
                             !tag.startsWith("iimageuploadNew") &&
+                            !tag.startsWith("usersuggestion") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
@@ -1507,5 +1519,16 @@ public class BaseActivity extends AppCompatActivity {
         } else if (context instanceof AnswersScreen) {
             ((AnswersScreen) context).videoSet(videoImage, videoPath);
         }
+    }
+
+    public boolean checkPermission() {
+        int result = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION);
+        int result1 = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION);
+        return result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public void requestPermission() {
+        String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
+        ActivityCompat.requestPermissions(this, permissions, 1);
     }
 }

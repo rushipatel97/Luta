@@ -56,13 +56,19 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
             LutaPreferences.getInstance().getEditor().putLong(Commons.foodDate, Calendar.getInstance().getTimeInMillis()).apply();
 
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+            /*Intent intent = new Intent(this, RBCHomeScreen.class);
+            startActivity(intent);
+            finish();*/
+            Intent intent = new Intent(this, ChooseYourInterest.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            intent.putExtra("userModel", userModel);
+            intent.putExtra("isOnboarding", true);
             startActivity(intent);
             finish();
         }
     }
 
-    private void setView(ImageView imageView, ImageView unselected){
+    private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }

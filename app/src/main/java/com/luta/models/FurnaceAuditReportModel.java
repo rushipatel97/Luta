@@ -19,27 +19,11 @@ public class FurnaceAuditReportModel implements Parcelable {
     public int savings;
     public int ghg_reduction;
     public int equivalent_to_number_of_trees;
-    public int existing_furance;
+    public double existing_furance;
     public int new_furance;
     public int current_emmissions_cost;
     public int new_furnace_cost;
     public int savings_cost;
-
-    public FurnaceAuditReportModel(int gas_cost, int typical_average_house_gas_consumption, int typical_portion_of_gas_uses_for_space_heating_percentage, int natural_gas_carbon_content, int co2_sequestration_per_tree_per_year, int report_efficiency_percentage, int new_furance_efficiency, int gas_consumtion_reduction, int savings, int ghg_reduction, int equivalent_to_number_of_trees, int existing_furance, int new_furance) {
-        this.gas_cost = gas_cost;
-        this.typical_average_house_gas_consumption = typical_average_house_gas_consumption;
-        this.typical_portion_of_gas_uses_for_space_heating_percentage = typical_portion_of_gas_uses_for_space_heating_percentage;
-        this.natural_gas_carbon_content = natural_gas_carbon_content;
-        this.co2_sequestration_per_tree_per_year = co2_sequestration_per_tree_per_year;
-        this.report_efficiency_percentage = report_efficiency_percentage;
-        this.new_furance_efficiency = new_furance_efficiency;
-        this.gas_consumtion_reduction = gas_consumtion_reduction;
-        this.savings = savings;
-        this.ghg_reduction = ghg_reduction;
-        this.equivalent_to_number_of_trees = equivalent_to_number_of_trees;
-        this.existing_furance = existing_furance;
-        this.new_furance = new_furance;
-    }
 
     public FurnaceAuditReportModel() {
 
@@ -57,7 +41,7 @@ public class FurnaceAuditReportModel implements Parcelable {
         savings = Commons.getJsonInt(jsonObject, "savings");
         ghg_reduction = Commons.getJsonInt(jsonObject, "ghg_reduction");
         equivalent_to_number_of_trees = Commons.getJsonInt(jsonObject, "equivalent_to_number_of_trees");
-        existing_furance = Commons.getJsonInt(jsonObject, "existing_furance");
+        existing_furance = Commons.getJsonDouble(jsonObject, "existing_furance");
         new_furance = Commons.getJsonInt(jsonObject, "new_furance");
         current_emmissions_cost = Commons.getJsonInt(jsonObject, "current_emmissions_cost");
         new_furnace_cost = Commons.getJsonInt(jsonObject, "new_furnace_cost");
@@ -82,11 +66,30 @@ public class FurnaceAuditReportModel implements Parcelable {
         dest.writeInt(this.savings);
         dest.writeInt(this.ghg_reduction);
         dest.writeInt(this.equivalent_to_number_of_trees);
-        dest.writeInt(this.existing_furance);
+        dest.writeDouble(this.existing_furance);
         dest.writeInt(this.new_furance);
         dest.writeInt(this.current_emmissions_cost);
         dest.writeInt(this.new_furnace_cost);
         dest.writeInt(this.savings_cost);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.gas_cost = source.readDouble();
+        this.typical_average_house_gas_consumption = source.readInt();
+        this.typical_portion_of_gas_uses_for_space_heating_percentage = source.readInt();
+        this.natural_gas_carbon_content = source.readInt();
+        this.co2_sequestration_per_tree_per_year = source.readInt();
+        this.report_efficiency_percentage = source.readInt();
+        this.new_furance_efficiency = source.readInt();
+        this.gas_consumtion_reduction = source.readInt();
+        this.savings = source.readInt();
+        this.ghg_reduction = source.readInt();
+        this.equivalent_to_number_of_trees = source.readInt();
+        this.existing_furance = source.readDouble();
+        this.new_furance = source.readInt();
+        this.current_emmissions_cost = source.readInt();
+        this.new_furnace_cost = source.readInt();
+        this.savings_cost = source.readInt();
     }
 
     protected FurnaceAuditReportModel(Parcel in) {
@@ -101,7 +104,7 @@ public class FurnaceAuditReportModel implements Parcelable {
         this.savings = in.readInt();
         this.ghg_reduction = in.readInt();
         this.equivalent_to_number_of_trees = in.readInt();
-        this.existing_furance = in.readInt();
+        this.existing_furance = in.readDouble();
         this.new_furance = in.readInt();
         this.current_emmissions_cost = in.readInt();
         this.new_furnace_cost = in.readInt();

@@ -1,5 +1,8 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.UserPutApi;
+import static com.luta.utils.Commons.UsergetApi;
+
 import android.os.Bundle;
 import android.widget.EditText;
 import android.widget.ImageView;
@@ -12,9 +15,6 @@ import com.luta.interfaces.ResponseInterface;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
-
-import static com.luta.utils.Commons.UserPutApi;
-import static com.luta.utils.Commons.UsergetApi;
 
 public class UpdateProfile extends BaseActivity implements ResponseInterface {
 
@@ -39,7 +39,13 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
 
         userNameEditText.setText(userName);
-        postalCodeEditText.setText(postalCode);
+
+        if (postalCode == null || postalCode.equalsIgnoreCase("0")) {
+            postalCodeEditText.setText("");
+        } else {
+            postalCodeEditText.setText(postalCode);
+        }
+
 
         updateButton.setOnClickListener(view -> {
             String userNameString = userNameEditText.getText().toString().trim();

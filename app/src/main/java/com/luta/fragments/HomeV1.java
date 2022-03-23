@@ -53,8 +53,8 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
-        valueTextView = view.findViewById(R.id.valueTextView);
-        valueTextView1 = view.findViewById(R.id.valueTextView1);
+        valueTextView = view.findViewById(R.id.totalImpactTextView);
+        valueTextView1 = view.findViewById(R.id.netImpactTextView);
 
         rel1.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
@@ -131,12 +131,33 @@ public class HomeV1 extends Fragment {
             flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(flightModel.ghg_emission);
         }
 
-        double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
+        //double totalImpact = valueEstimatedGhgFurnace + valueEstimatedGhgAC + averageValue + foodValue + flightValue;
 
-        double netImpact = getNetImpact();
+        double totalImpact = getNetImpact();
 
-        valueTextView1.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
+        double acSavings = 0;
+        double furnaceSavings = 0;
+        double treeSavings = 0;
+
+        if (yeartodateModel != null) {
+            if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
+                acSavings = Double.parseDouble(yeartodateModel.ac_saving);
+            }
+
+            if (!yeartodateModel.furnace_saving.equalsIgnoreCase("")) {
+                furnaceSavings = Double.parseDouble(yeartodateModel.furnace_saving);
+            }
+
+
+            if (!yeartodateModel.tree_saving.equalsIgnoreCase("")) {
+                treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
+            }
+        }
+
+        double impactReduced = acSavings + furnaceSavings + treeSavings;
+
         valueTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
+        valueTextView1.setText(round(impactReduced, 2) + getActivity().getString(R.string.kg));
     }
 
     private Double getNetImpact() {
