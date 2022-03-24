@@ -1101,6 +1101,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.startsWith("yearTodate") &&
                 !tag.startsWith("usersuggestion") &&
                 !tag.startsWith("accesstoken") &&
+                !tag.startsWith("yearTodateRefresh") &&
                 !tag.startsWith("getAveragedailytravel") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
@@ -1129,6 +1130,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.startsWith("imageuploadNew") &&
                             !tag.startsWith("iimageuploadNew") &&
                             !tag.startsWith("usersuggestion") &&
+                            !tag.startsWith("yearTodateRefresh") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);

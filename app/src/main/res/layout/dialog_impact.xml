@@ -31,9 +31,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/queTextView"
-        android:layout_margin="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="- Emissions from furnace and air conditioner per the initial interview.\n\n-Emissions from daily commute per daily - quick confirmation.\n\n-Emissions from food and flights per weekly - quick confirmation."
+        android:text="\u2022 Emissions from furnace and air conditioner per the initial interview.\n\n\u2022 Emissions from daily commute per daily - quick confirmation.\n\n\u2022 Emissions from food and flights per weekly - quick confirmation."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

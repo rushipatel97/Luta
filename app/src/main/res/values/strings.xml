@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RBC Luta</string>
+    <string name="app_name">RBC WM Canada Carbon Calculator</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -495,6 +495,7 @@
     <string name="food">Food</string>
     <string name="viewReport">View your report</string>
     <string name="addReport">Add Your Food</string>
+    <string name="addFlight">Add Your Flight</string>
     <string name="addReportFlight">Add Your Flight</string>
     <string name="post">Post</string>
     <string name="impact">Impact</string>
@@ -566,4 +567,13 @@
     <string name="interests_add">Interests Added</string>
     <string name="start_question">Start your question with “What”, “How”, “Why”, etc.</string>
     <string name="enter_desc">Enter Description</string>
+    <string name="air_travel">Air Travel</string>
+    <string name="daily_commute_impact">Daily Commute Impact</string>
+    <string name="furnace_impact">Furnace Impact</string>
+    <string name="air_conditioner_impact">Air Conditioner Impact</string>
+    <string name="food_impact">Food Impact</string>
+    <string name="air_travel_impact">Air Travel Impact</string>
+    <string name="no_ranking">Not Available</string>
+    <string name="password_validation">Password must include at a minimum of one special character</string>
+    <string name="password_validation2">Password must be a minimum of six characters</string>
 </resources>

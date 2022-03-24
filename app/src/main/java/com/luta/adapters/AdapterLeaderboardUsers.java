@@ -1,5 +1,7 @@
 package com.luta.adapters;
 
+import static com.luta.utils.Commons.round;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -65,9 +67,15 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
 
         LeaderBoardModel leaderBoardModel = models.get(position);
 
-        holder.userNameTextView.setText(leaderBoardModel.user.username);
-        holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo + " followers");
-        Glide.with(context).load(leaderBoardModel.user.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
+        if (leaderBoardModel.user != null) {
+            holder.userNameTextView.setText(leaderBoardModel.user.username);
+            holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo + " followers");
+            Glide.with(context).load(leaderBoardModel.user.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
+        } else {
+            holder.userNameTextView.setText("");
+            holder.followersTextView.setText("0 followers");
+            Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
+        }
 
         int rank = 0;
         holder.rankingsTextView.setText(leaderBoardModel.current_all_time_rank);
@@ -81,9 +89,9 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         }
 
-        holder.changeTextView.setText(leaderBoardModel.co2consumption);
+        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 1)  + ""/*+ context.getResources().getString(R.string.kg)*/);
 
-        if (showRankImage) {
+        if (showRankImage && which != 3) {
             holder.rankwhite.setVisibility(View.VISIBLE);
             if (rank > 0) {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));

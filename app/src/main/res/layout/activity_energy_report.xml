@@ -114,7 +114,7 @@
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="top"
                 android:text="@string/energy_ghg_reports"
-                android:textColor="@color/yellow"
+                android:textColor="@color/white"
                 android:textSize="18dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup

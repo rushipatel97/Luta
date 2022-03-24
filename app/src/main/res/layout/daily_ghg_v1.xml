@@ -17,7 +17,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="@string/daily_ghg_challenge"
+            android:text="@string/daily_commute_impact"
             android:textColor="@color/white"
             android:textSize="15dp" />
 

@@ -218,8 +218,8 @@
                     android:background="@drawable/circlegreen"
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:padding="14dp"
+                    android:src="@drawable/furnacev11" />
 
                 <TextView
                     android:id="@+id/furnaceTextView"
@@ -265,8 +265,8 @@
                     android:background="@drawable/circlegreen"
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:padding="14dp"
+                    android:src="@drawable/airconditionerv1" />
 
                 <TextView
                     android:id="@+id/acTextView"
@@ -312,8 +312,8 @@
                     android:background="@drawable/circlegreen"
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:padding="12dp"
+                    android:src="@drawable/dailycommutev1" />
 
                 <TextView
                     android:id="@+id/dailyTravelTextView"
@@ -361,8 +361,8 @@
                     android:background="@drawable/circlegreen"
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:padding="16dp"
+                    android:src="@drawable/foodv1" />
 
                 <TextView
                     android:id="@+id/foodTextView"
@@ -424,7 +424,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/planev1" />
 
                 <TextView
                     android:id="@+id/travelTextView"
@@ -434,7 +434,7 @@
                     android:layout_toEndOf="@+id/imageView5"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="@string/travel"
+                    android:text="@string/air_travel"
                     android:textColor="@color/black"
                     android:textSize="18dp" />
 
@@ -459,7 +459,7 @@
                     android:layout_toEndOf="@id/imageView5"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="@string/addReport"
+                    android:text="@string/addFlight"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:visibility="gone" />

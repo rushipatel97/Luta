@@ -19,7 +19,6 @@ import android.graphics.Color;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.IBinder;
-import android.renderscript.Element;
 import android.text.Html;
 import android.text.format.DateFormat;
 import android.util.Log;
@@ -35,7 +34,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -48,16 +46,8 @@ import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
-import com.google.android.gms.fitness.Fitness;
-import com.google.android.gms.fitness.data.DataSource;
-import com.google.android.gms.fitness.data.DataType;
-import com.google.android.gms.fitness.request.DataReadRequest;
-import com.google.android.gms.fitness.result.DataReadResult;
-import com.google.android.gms.location.ActivityRecognition;
 import com.google.android.gms.location.ActivityTransition;
-import com.google.android.gms.location.ActivityTransitionRequest;
 import com.google.android.gms.location.DetectedActivity;
-import com.google.android.gms.tasks.Task;
 import com.google.gson.JsonElement;
 import com.luta.BuildConfig;
 import com.luta.R;
@@ -81,7 +71,6 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
         AdapterDailyGHGChallenge.DeleteDailyEntry {
@@ -158,7 +147,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (!checkPermission()) {
             requestPermission();
-        }else{
+        } else {
             setTripId();
         }
 
@@ -221,6 +210,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         ImageView leftIcon = findViewById(R.id.leftIcon);
         TextView dateText = findViewById(R.id.dateText);
         textView = findViewById(R.id.textView);
+        ImageView addDataIcon = findViewById(R.id.addDataIcon);
 
         getListFordays();
 
@@ -231,11 +221,15 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         });
 
         leftIcon.setOnClickListener(view -> {
-                setDateForChallege(dateText, false);
+            setDateForChallege(dateText, false);
         });
 
         addDataButton.setOnClickListener(view -> {
-                showDialog(this);
+            showDialog(this);
+        });
+
+        addDataIcon.setOnClickListener(view -> {
+            showDialog(this);
         });
     }
 
@@ -354,7 +348,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     private void printToScreen(@NonNull String message) {
         Log.d(TAG, message);
-     //   Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
+        //   Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
     }
 
     /*private void disableActivityTransitions() {
@@ -426,7 +420,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 }
             }
         } else if (activityRecognitionPermissionApproved() && !activityTrackingEnabled) {
-           // enableActivityTransitions();
+            // enableActivityTransitions();
         }
 
         super.onActivityResult(requestCode, resultCode, data);
@@ -904,6 +898,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 break;
             }
         }
+
+        setView(dailyEngagementModels, last7EngagementModels);
     }
 
     @Override

@@ -17,6 +17,7 @@ import androidx.fragment.app.Fragment;
 import com.luta.R;
 import com.luta.activities.DailyGHGAutomated;
 import com.luta.activities.LeaderboardV1;
+import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.WebViewActivity;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.AverageEngagementModel;
@@ -55,6 +56,17 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         valueTextView = view.findViewById(R.id.totalImpactTextView);
         valueTextView1 = view.findViewById(R.id.netImpactTextView);
+
+        RelativeLayout rell1 = view.findViewById(R.id.rell1);
+        RelativeLayout rell2 = view.findViewById(R.id.rell2);
+
+        rell1.setOnClickListener(view -> {
+            ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
+        });
+
+        rell2.setOnClickListener(view -> {
+            ((RBCHomeScreen) requireActivity()).showReducedDialogForPopUp();
+        });
 
         rel1.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);

@@ -22,6 +22,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
     private final Context context;
     private final ArrayList<String> models;
     private final ArrayList<Boolean> bools;
+    private final ArrayList<Boolean> actionable;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -36,10 +37,11 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         }
     }
 
-    public AdapterSustainability(Context context, ArrayList<String> models, ArrayList<Boolean> bools) {
+    public AdapterSustainability(Context context, ArrayList<String> models, ArrayList<Boolean> bools, ArrayList<Boolean> actionable) {
         this.context = context;
         this.models = models;
         this.bools = bools;
+        this.actionable = actionable;
     }
 
     @NonNull
@@ -59,9 +61,9 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
             holder.imageView.setImageDrawable(context.getDrawable(R.drawable.profile_following_check));
         }
 
-        if (position == 0 || position == 1 || position == 2){
+        if (actionable.get(position)) {
             holder.imageView.setVisibility(View.VISIBLE);
-        }else{
+        } else {
             holder.imageView.setVisibility(View.GONE);
         }
 
@@ -72,9 +74,9 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                     intent.putExtra("webview", 21);
                     context.startActivity(intent);
                 } else {
-                    if (position == 0) {
+                    if (models.get(position).contains("furnace")) {
                         showAlert(position, "Are you sure you want to upgrade furnace?");
-                    } else if (position == 1) {
+                    } else if (models.get(position).contains("conditioner")) {
                         showAlert(position, "Are you sure you want to upgrade air conditioner?");
                     }
                 }

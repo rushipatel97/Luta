@@ -44,6 +44,7 @@ import java.util.Calendar;
 
 import static com.luta.utils.Commons.callReadWritePermission;
 import static com.luta.utils.Commons.readWritePremissionCheck;
+import static com.luta.utils.Commons.treesValue;
 
 public class EnergyReport extends AppCompatActivity {
 
@@ -331,7 +332,7 @@ public class EnergyReport extends AppCompatActivity {
         int valueOptimal$$$Total = valueOptimal$$$Furnace + valueOptimal$$$AC;
         int valueEstimated$$$Total = valueEstimated$$$Furnace + valueEstimated$$$AC;
 
-        int numOfTreesValue = (int) (numOfTreesValueFurnace + numOfTreesValueAC + valueEstimatedGhgAutoMobile / 10.2);
+        int numOfTreesValue = (int) (numOfTreesValueFurnace + numOfTreesValueAC + valueEstimatedGhgAutoMobile / treesValue);
 
         if (isGhgButtonSelected) {
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgTotal + getString(R.string.kg));
@@ -385,7 +386,7 @@ public class EnergyReport extends AppCompatActivity {
                 treeValueTextView.setVisibility(View.VISIBLE);
             }
 
-            int numTress = (int) (valueEstimatedGhgAutoMobile / 10.2);
+            int numTress = (int) Math.ceil(valueEstimatedGhgAutoMobile / treesValue);
             numOfTrees.setText(numTress + "");
 
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + getString(R.string.kg));
@@ -420,7 +421,7 @@ public class EnergyReport extends AppCompatActivity {
             valueOptimal$$$AC = airConditionAuditModel.acAuditReportModel.new_ac_cost;
             valueEstimated$$$AC = airConditionAuditModel.acAuditReportModel.savings_cost;
 
-            numOfTreesValueAC = (int) (valueEstimatedGhgAC / 10.2);
+            numOfTreesValueAC = (int) Math.ceil(valueEstimatedGhgAC / treesValue);
 
             if (isGhgButtonSelected) {
                 currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAC + getString(R.string.kg));
@@ -469,7 +470,7 @@ public class EnergyReport extends AppCompatActivity {
             valueOptimal$$$Furnace = furnaceAuditModel.furnaceAuditReportModel.new_furnace_cost;
             valueEstimated$$$Furnace = furnaceAuditModel.furnaceAuditReportModel.savings_cost;
 
-            numOfTreesValueFurnace = (int) (valueEstimatedGhgFurnace / 10.2);
+            numOfTreesValueFurnace = (int) Math.ceil(valueEstimatedGhgFurnace / treesValue);
 
             if (isGhgButtonSelected) {
                 currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgFurnace + getString(R.string.kg));

@@ -133,8 +133,8 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
                 userModel.location_permission_give = "0";
             } else {
                 userModel.location_permission_give = "1";
-                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", getPackageName(), null)));
+                /*startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        Uri.fromParts("package", getPackageName(), null)));*/
             }
             updateUser(this, userModel, "updateUser");
         }

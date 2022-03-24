@@ -23,7 +23,7 @@ import java.util.ArrayList;
 
 public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
 
-    private int whichIndex = 1;
+    private int whichIndex = 0;
     private int flightOption = 0;
     private boolean isFirst = true;
 

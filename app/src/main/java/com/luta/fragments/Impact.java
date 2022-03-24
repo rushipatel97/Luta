@@ -17,6 +17,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.R;
+import com.luta.activities.DailyGHGAutomated;
 import com.luta.activities.EnergyReport;
 import com.luta.activities.FlightWeekV1;
 import com.luta.activities.FoodEatV1;
@@ -27,6 +28,7 @@ import com.luta.models.AverageEngagementModel;
 import com.luta.models.FlightModel;
 import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.models.UserModel;
 import com.luta.models.YeartodateModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
@@ -53,6 +55,8 @@ public class Impact extends Fragment {
     private FoodModel foodModel;
     private FlightModel flightModel;
     private double netImpact = 0.0;
+    private UserModel userModel;
+    private static int IntervalCount = 2;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -67,6 +71,7 @@ public class Impact extends Fragment {
         ImageView myactions = view.findViewById(R.id.myactions);
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
+        RelativeLayout rel3 = view.findViewById(R.id.rel3);
         addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
         addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
@@ -85,12 +90,25 @@ public class Impact extends Fragment {
         });
 
         rell2.setOnClickListener(view -> {
-            ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
+            ((RBCHomeScreen) requireActivity()).showNetDialogForPopUp();
+        });
+
+        rel1.setOnClickListener(view -> {
+            if (getActivity() instanceof RBCHomeScreen) {
+                if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+                    Intent intent = new Intent(getActivity(), EnergyReport.class);
+                    intent.putExtra("isFuranceAdded", true);
+                    intent.putExtra("isAirConditionAdded", false);
+                    intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
+                    intent.putExtra("furanceshow", true);
+                    startActivity(intent);
+                }
+            }
         });
 
         rel2.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
-                if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null) {
+                if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
                     Intent intent = new Intent(getActivity(), EnergyReport.class);
                     intent.putExtra("isFuranceAdded", false);
                     intent.putExtra("isAirConditionAdded", true);
@@ -101,17 +119,9 @@ public class Impact extends Fragment {
             }
         });
 
-        rel1.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
-                if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null) {
-                    Intent intent = new Intent(getActivity(), EnergyReport.class);
-                    intent.putExtra("isFuranceAdded", true);
-                    intent.putExtra("isAirConditionAdded", false);
-                    intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
-                    intent.putExtra("furanceshow", true);
-                    startActivity(intent);
-                }
-            }
+        rel3.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+            startActivity(intent);
         });
 
         myactions.setOnClickListener(view -> {
@@ -142,6 +152,11 @@ public class Impact extends Fragment {
         setData();
     }
 
+    public void setUser(UserModel userModel) {
+        this.userModel = userModel;
+        setData();
+    }
+
     public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
         this.furnaceAuditModel = furnaceAuditModel;
         setData();
@@ -157,38 +172,54 @@ public class Impact extends Fragment {
         setData();
     }
 
-    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp, FoodModel foodModel, FlightModel flightModel) {
+    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp, FoodModel foodModel, FlightModel flightModel, boolean isOnboarding) {
         if (isFood) {
-            this.foodModel = foodModel;
-            if (createTimeStamp == 0) {
-                int days = getDays(isFood);
-                if (days > 7) {
+            if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
+                if (isOnboarding) {
                     addYourFoodTextView.setVisibility(View.VISIBLE);
                 } else {
-                    addYourFoodTextView.setVisibility(View.GONE);
+                    this.foodModel = foodModel;
+                    if (createTimeStamp == 0) {
+                        int days = getDays(isFood);
+                        if (days > IntervalCount) {
+                            addYourFoodTextView.setVisibility(View.VISIBLE);
+                        } else {
+                            addYourFoodTextView.setVisibility(View.GONE);
+                        }
+                    } else {
+                        if (getDaysApi(createTimeStamp) > IntervalCount) {
+                            addYourFoodTextView.setVisibility(View.VISIBLE);
+                        } else {
+                            addYourFoodTextView.setVisibility(View.GONE);
+                        }
+                    }
                 }
             } else {
-                if (getDaysApi(createTimeStamp) > 7) {
-                    addYourFoodTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFoodTextView.setVisibility(View.GONE);
-                }
+                addYourFoodTextView.setVisibility(View.GONE);
             }
         } else {
-            this.flightModel = flightModel;
-            if (createTimeStamp == 0) {
-                int days = getDays(isFood);
-                if (days > 7) {
+            if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
+                if (isOnboarding) {
                     addYourFlightTextView.setVisibility(View.VISIBLE);
                 } else {
-                    addYourFlightTextView.setVisibility(View.GONE);
+                    this.flightModel = flightModel;
+                    if (createTimeStamp == 0) {
+                        int days = getDays(isFood);
+                        if (days > IntervalCount) {
+                            addYourFlightTextView.setVisibility(View.VISIBLE);
+                        } else {
+                            addYourFlightTextView.setVisibility(View.GONE);
+                        }
+                    } else {
+                        if (getDaysApi(createTimeStamp) > IntervalCount) {
+                            addYourFlightTextView.setVisibility(View.VISIBLE);
+                        } else {
+                            addYourFlightTextView.setVisibility(View.GONE);
+                        }
+                    }
                 }
             } else {
-                if (getDaysApi(createTimeStamp) > 7) {
-                    addYourFlightTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFlightTextView.setVisibility(View.GONE);
-                }
+                addYourFlightTextView.setVisibility(View.GONE);
             }
         }
         setData();
@@ -207,7 +238,8 @@ public class Impact extends Fragment {
         long seconds = diff / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
-        return (int) (hours / 24);
+        //return (int) (hours / 24);
+        return (int) (hours);
     }
 
     private int getDaysApi(long timestamp) {
@@ -217,7 +249,8 @@ public class Impact extends Fragment {
         long seconds = diff / 1000;
         long minutes = seconds / 60;
         long hours = minutes / 60;
-        return (int) (hours / 24);
+        //return (int) (hours / 24);
+        return (int) (hours);
     }
 
     @Override
@@ -225,9 +258,13 @@ public class Impact extends Fragment {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+            addYourFoodTextView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFood);
+            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
+            addYourFlightTextView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlight);
+            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 123 && resultCode == Activity.RESULT_OK) {
             if (data != null) {
                 boolean isFurnace = data.getBooleanExtra("isFurnace", false);
@@ -253,35 +290,35 @@ public class Impact extends Fragment {
 
     private void setData() {
         double valueEstimatedGhgFurnace = 0;
-        if (furnaceAuditModel != null) {
-            valueEstimatedGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
+        if (yeartodateModel != null) {
+            valueEstimatedGhgFurnace = yeartodateModel.furance_co2_consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(yeartodateModel.furance_co2_consumption);
         }
 
         double valueEstimatedGhgAC = 0;
-        if (airConditionAuditModel != null) {
-            valueEstimatedGhgAC = airConditionAuditModel.acAuditReportModel.existing_emmission;
+        if (yeartodateModel != null) {
+            valueEstimatedGhgAC = yeartodateModel.ac_co2_consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(yeartodateModel.ac_co2_consumption);
         }
 
         double averageValue = 0;
-        if (averageEngagementModel != null) {
-            averageValue = averageEngagementModel.co2consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(averageEngagementModel.co2consumption);
+        if (yeartodateModel != null) {
+            averageValue = yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption);
         }
 
         double foodValue = 0;
-        if (foodModel != null) {
-            foodValue = foodModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(foodModel.ghg_emission);
+        if (yeartodateModel != null) {
+            foodValue = yeartodateModel.food_co2_consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(yeartodateModel.food_co2_consumption);
         }
 
         double flightValue = 0;
-        if (flightModel != null) {
-            flightValue = flightModel.ghg_emission.equalsIgnoreCase("") ? 0 : Double.parseDouble(flightModel.ghg_emission);
+        if (yeartodateModel != null) {
+            flightValue = yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("") ? 0 : Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
         }
 
         double totalImpact = getNetImpact();
         if (yeartodateModel != null) {
             netImpact = totalImpact - Double.parseDouble(yeartodateModel.tree_saving);
             netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
-        }else{
+        } else {
             netImpactTextView.setText("0.0" + getActivity().getString(R.string.kg));
         }
 

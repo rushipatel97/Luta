@@ -351,7 +351,7 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="@string/daily_travel"
+                    android:text="@string/daily_commute"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -363,7 +363,7 @@
                     android:layout_toEndOf="@+id/imageView1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="@string/challenge"
+                    android:text="@string/impact"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -389,7 +389,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/planttressv1" />
 
                 <TextView
                     android:id="@+id/plantTextView"
@@ -438,7 +438,7 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
+                    android:src="@drawable/leaderboardv1" />
 
                 <TextView
                     android:id="@+id/leaderboardTextView"

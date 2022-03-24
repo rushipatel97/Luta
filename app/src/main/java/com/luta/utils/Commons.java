@@ -159,6 +159,7 @@ public class Commons {
     public static final String foodDate = "foodDate";
 
     public static final int pageRecordSize = 10;
+    public static final double treesValue = 180.18;
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

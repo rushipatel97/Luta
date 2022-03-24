@@ -1,8 +1,11 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.round;
+
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -48,6 +51,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private ImageView rankwhite;
     private ScrollView scrollView;
     private SegmentedButtonGroup tabsViewUsers;
+    private RelativeLayout nodataRelativeLayout;
+    private TextView noRankingTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,6 +63,9 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         backIcon.setOnClickListener(view -> finish());
 
         scrollView = findViewById(R.id.scrollView);
+
+        nodataRelativeLayout = findViewById(R.id.nodataRelativeLayout);
+        noRankingTextView = findViewById(R.id.noRankingTextView);
 
         firstRankUserName = findViewById(R.id.firstRankUserName);
         secondRankUserName = findViewById(R.id.secondRankUserName);
@@ -130,8 +138,11 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
+        noRankingTextView.setVisibility(View.VISIBLE);
+        nodataRelativeLayout.setVisibility(View.GONE);
+
         for (int i = 0; i < leaderBoardModels.size(); i++) {
-            if (leaderBoardModels.get(i).user.id == userId) {
+            if (leaderBoardModels.get(i).user != null && leaderBoardModels.get(i).user.id == userId) {
                 userNameTextView.setText(leaderBoardModels.get(i).user.username);
                 Glide.with(this).load(leaderBoardModels.get(i).user.profile_image).placeholder(R.drawable.default_user).into(userImageView);
                 followersTextView.setText(leaderBoardModels.get(i).user.UserFollowersInfo + " followers");
@@ -147,7 +158,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 } else {
                     rank = Integer.parseInt(leaderBoardModels.get(i).current_all_time_rank) - Integer.parseInt(leaderBoardModels.get(i).previous_all_time_rank);
                 }
-                rankChangeTextView.setText(leaderBoardModels.get(i).co2consumption);
+                rankChangeTextView.setText(round(Double.parseDouble(leaderBoardModels.get(i).co2consumption), 2) + "");
 
                 if (rank > 0) {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
@@ -156,6 +167,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 } else {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankwhite));
                 }
+                noRankingTextView.setVisibility(View.GONE);
+                nodataRelativeLayout.setVisibility(View.VISIBLE);
                 break;
             }
         }
@@ -202,16 +215,22 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
     private void setTopUsers() {
 
-        firstRankUserName.setText(userModel1.username);
-        secondRankUserName.setText(userModel2.username);
-        thirdRankUserName.setText(userModel3.username);
+        if (userModel1 != null) {
+            firstRankUserName.setText(userModel1.username);
+            firstScoreTextView.setText(userModel1.emulative_score + "");
+            Glide.with(this).load(userModel1.profile_image).placeholder(R.drawable.default_user).into(oneImageView);
+        }
 
-        firstScoreTextView.setText(userModel1.emulative_score + "");
-        secondScoreTextView.setText(userModel2.emulative_score + "");
-        thirdScoreTextView.setText(userModel3.emulative_score + "");
+        if (userModel2 != null) {
+            secondRankUserName.setText(userModel2.username);
+            secondScoreTextView.setText(userModel2.emulative_score + "");
+            Glide.with(this).load(userModel2.profile_image).placeholder(R.drawable.default_user).into(secondserImageView);
+        }
 
-        Glide.with(this).load(userModel1.profile_image).placeholder(R.drawable.default_user).into(oneImageView);
-        Glide.with(this).load(userModel2.profile_image).placeholder(R.drawable.default_user).into(secondserImageView);
-        Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
+        if (userModel3 != null) {
+            thirdRankUserName.setText(userModel3.username);
+            thirdScoreTextView.setText(userModel3.emulative_score + "");
+            Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
+        }
     }
 }

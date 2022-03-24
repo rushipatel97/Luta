@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="@string/flight"
+            android:text="@string/air_travel_impact"
             android:textColor="@color/white"
             android:textSize="15dp" />
 

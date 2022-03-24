@@ -19,7 +19,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="@string/furnace_age"
+            android:text="@string/furnace_impact"
             android:textColor="@color/white"
             android:textSize="15dp" />
 

@@ -144,7 +144,7 @@ public class More extends Fragment {
                             Intent shareIntent = new Intent();
                             shareIntent.setAction(Intent.ACTION_SEND);
                             shareIntent.setType("text/plain");
-                            shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Luta\n" + shortLink);
+                            shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on RBC Wealth Management Canada Carbon Calculator\n" + shortLink);
                             startActivity(Intent.createChooser(shareIntent, "Invite"));
                         }
                     });

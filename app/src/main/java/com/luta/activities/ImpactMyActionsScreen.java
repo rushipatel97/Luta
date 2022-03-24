@@ -3,6 +3,7 @@ package com.luta.activities;
 import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.furancePutApi;
 import static com.luta.utils.Commons.round;
+import static com.luta.utils.Commons.treesValue;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -96,50 +97,67 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
 
             ArrayList<String> messages = new ArrayList<>();
             ArrayList<Boolean> bools = new ArrayList<>();
+            ArrayList<Boolean> actionable = new ArrayList<>();
+
             if (sustainabilityModels.size() > 0) {
-                if (sustainabilityModels.get(0).isFurnaceUpgradable) {
-                    messages.add(processMessage(sustainabilityModels.get(0).furance_hint));
-                    bools.add(true);
-                } else {
-                    bools.add(false);
-                    messages.add(processMessage(sustainabilityModels.get(0).furance_message));
+                if (furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+                    if (sustainabilityModels.get(0).isFurnaceUpgradable) {
+                        messages.add(processMessage(sustainabilityModels.get(0).furance_hint));
+                        bools.add(true);
+                        actionable.add(true);
+                    } else {
+                        actionable.add(true);
+                        bools.add(false);
+                        messages.add(processMessage(sustainabilityModels.get(0).furance_message));
+                    }
                 }
 
-                if (sustainabilityModels.get(0).isAcUpgradable) {
-                    bools.add(true);
-                    messages.add(processMessage(sustainabilityModels.get(0).ac_hint));
-                } else {
-                    bools.add(false);
-                    messages.add(processMessage(sustainabilityModels.get(0).ac_message));
+                if (airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+                    if (sustainabilityModels.get(0).isAcUpgradable) {
+                        bools.add(true);
+                        actionable.add(true);
+                        messages.add(processMessage(sustainabilityModels.get(0).ac_hint));
+                    } else {
+                        bools.add(false);
+                        actionable.add(true);
+                        messages.add(processMessage(sustainabilityModels.get(0).ac_message));
+                    }
                 }
 
                 bools.add(true);
+                actionable.add(true);
                 messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));
 
                 bools.add(false);
+                actionable.add(false);
                 messages.add(sustainabilityModels.get(0).daily_travel_hint);
 
                 bools.add(false);
+                actionable.add(false);
                 messages.add((sustainabilityModels.get(0).public_transport_hint));
 
                 bools.add(false);
+                actionable.add(false);
                 messages.add((sustainabilityModels.get(0).daily_commute_hint));
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
                     bools.add(false);
+                    actionable.add(false);
                     messages.add((sustainabilityModels.get(0).air_travel_message));
                 } else {
                     bools.add(false);
+                    actionable.add(false);
                     messages.add((sustainabilityModels.get(0).air_travel_hint));
                 }
 
                 if (!userModel.eat_meat.equalsIgnoreCase("0")) {
                     bools.add(false);
+                    actionable.add(false);
                     messages.add((sustainabilityModels.get(0).food_hint));
                 }
             }
 
-            AdapterSustainability adapterSustainability = new AdapterSustainability(this, messages, bools);
+            AdapterSustainability adapterSustainability = new AdapterSustainability(this, messages, bools, actionable);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterSustainability);
         } else if (apiTag.equalsIgnoreCase(airconditionPutApi)) {
@@ -151,7 +169,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
             }
 
-            getyeartodateconsumption(this, "yearTodate");
+            getsustainbilityledger(this, "sustainability");
+            //getyeartodateconsumption(this, "yearTodate");
         } else if (apiTag.equalsIgnoreCase(furancePutApi)) {
             isFurnaceUpdated = true;
             getFurnaceAudit(this, Commons.furanceGetApiUpdate);
@@ -161,14 +180,13 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
             }
 
-            getyeartodateconsumption(this, "yearTodate");
-
-
-        }else if (apiTag.equalsIgnoreCase("yearTodate")) {
+            getsustainbilityledger(this, "sustainability");
+            //getyeartodateconsumption(this, "yearTodate");
+        } else if (apiTag.equalsIgnoreCase("yearTodate")) {
             ArrayList<YeartodateModel> yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
 
-            if (yeartodateModels.size() > 0){
-               yeartodateModel = yeartodateModels.get(0);
+            if (yeartodateModels.size() > 0) {
+                yeartodateModel = yeartodateModels.get(0);
             }
             setYearToDate();
             getsustainbilityledger(this, "sustainability");
@@ -212,12 +230,14 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             process = process.replace("ac_ghg_emission", String.valueOf(round(valueEstimatedGhgAC, 2)));
         } else if (process.contains("plant_trees")) {
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
-            int trees = (int) ((netImpact / 10.2) - userModel.TreePlantedInfo);
+            if (userModel != null) {
+                int trees = (int) Math.ceil((netImpact / treesValue) - userModel.TreePlantedInfo);
 
-            if (trees <= 0) {
-                process = process.replace("plant_trees", "");
-            } else {
-                process = process.replace("plant_trees", String.valueOf(trees));
+                if (trees <= 0) {
+                    process = process.replace("plant_trees", "");
+                } else {
+                    process = process.replace("plant_trees", String.valueOf(trees));
+                }
             }
         }
         return process;
@@ -237,19 +257,19 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         finish();
     }
 
-    private void setYearToDate(){
+    private void setYearToDate() {
         double acSavings = 0;
         double furnaceSavings = 0;
         double treeSavings = 0;
 
         if (yeartodateModel != null) {
-            if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
+            /*if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
                 acSavings = Double.parseDouble(yeartodateModel.ac_saving);
             }
 
             if (!yeartodateModel.furnace_saving.equalsIgnoreCase("")) {
                 furnaceSavings = Double.parseDouble(yeartodateModel.furnace_saving);
-            }
+            }*/
 
             if (!yeartodateModel.tree_saving.equalsIgnoreCase("")) {
                 treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
@@ -267,7 +287,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             rel1.setVisibility(View.GONE);
         }
 
-        if (acSavings > 0) {
+        /*if (acSavings > 0) {
             rel2.setVisibility(View.VISIBLE);
             acSavingsTextView.setText(round(acSavings, 2) + getString(R.string.kg));
         } else {
@@ -279,6 +299,6 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             furnaceSavingsTextView.setText(round(furnaceSavings, 2) + getString(R.string.kg));
         } else {
             rel3.setVisibility(View.GONE);
-        }
+        }*/
     }
 }

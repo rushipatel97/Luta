@@ -89,7 +89,7 @@
         android:gravity="center"
         android:src="@drawable/squareranking"
         android:textColor="#353635"
-        android:textSize="14dp" />
+        android:textSize="10dp" />
 
     <ImageView
         android:id="@+id/rankwhite"

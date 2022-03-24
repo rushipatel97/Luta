@@ -335,106 +335,118 @@
                     android:textColor="@color/white"
                     android:textSize="16dp" />
 
-                <ImageView
-                    android:id="@+id/rankingsView"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
-                    android:layout_below="@+id/ranking"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="23dp"
-                    android:layout_marginTop="13dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/rankingsview" />
-
                 <TextView
-                    android:id="@+id/rankingsTextView"
-                    android:layout_width="26dp"
-                    android:layout_height="30dp"
+                    android:id="@+id/noRankingTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
                     android:layout_below="@+id/ranking"
-                    android:layout_centerVertical="true"
-                    android:layout_marginStart="23dp"
-                    android:layout_marginTop="13dp"
-                    android:contentDescription="@string/app_name"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:src="@drawable/rankingsview"
-                    android:textColor="@color/appGreen"
-                    android:textSize="14dp" />
-
-                <de.hdodenhof.circleimageview.CircleImageView
-                    android:id="@+id/userImageView"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:layout_below="@+id/ranking"
-                    android:layout_marginStart="18dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_toEndOf="@+id/rankingsView"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/default_user"
-                    app:civ_border_overlay="true"
-                    app:civ_circle_background_color="@color/grey" />
-
-                <TextView
-                    android:id="@id/userNameTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/ranking"
-                    android:layout_marginStart="11dp"
-                    android:layout_marginTop="6dp"
-                    android:layout_toEndOf="@+id/userImageView"
-                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/no_ranking"
                     android:textColor="@color/white"
-                    android:textSize="16dp" />
+                    android:textSize="14dp"
+                    android:visibility="gone" />
 
-                <TextView
-                    android:id="@+id/followersTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/userNameTextView"
-                    android:layout_marginStart="11dp"
-                    android:layout_marginTop="-5dp"
-                    android:layout_toEndOf="@+id/userImageView"
-                    android:fontFamily="@font/poppins_regular"
-                    android:textColor="#979797"
-                    android:textSize="13dp" />
+                <RelativeLayout
+                    android:id="@+id/nodataRelativeLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@+id/ranking">
 
-                <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_below="@id/ranking"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toStartOf="@+id/rankwhite"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/squareranking"
-                    android:textColor="#EFEFEF"
-                    android:textSize="13dp" />
+                    <ImageView
+                        android:id="@+id/rankingsView"
+                        android:layout_width="26dp"
+                        android:layout_height="30dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="23dp"
+                        android:layout_marginTop="13dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/rankingsview" />
 
-                <TextView
-                    android:id="@+id/rankChangeTextView"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:layout_below="@id/ranking"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toStartOf="@+id/rankwhite"
-                    android:contentDescription="@string/app_name"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:src="@drawable/squareranking"
-                    android:textColor="#353635"
-                    android:textSize="14dp" />
+                    <TextView
+                        android:id="@+id/rankingsTextView"
+                        android:layout_width="26dp"
+                        android:layout_height="30dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="23dp"
+                        android:layout_marginTop="13dp"
+                        android:contentDescription="@string/app_name"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:src="@drawable/rankingsview"
+                        android:textColor="@color/appGreen"
+                        android:textSize="14dp" />
 
-                <ImageView
-                    android:id="@+id/rankwhite"
-                    android:layout_width="16dp"
-                    android:layout_height="16dp"
-                    android:layout_below="@id/ranking"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginEnd="15dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/rankwhite" />
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/userImageView"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="18dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_toEndOf="@+id/rankingsView"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/default_user"
+                        app:civ_border_overlay="true"
+                        app:civ_circle_background_color="@color/grey" />
+
+                    <TextView
+                        android:id="@id/userNameTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="11dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_toEndOf="@+id/userImageView"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/followersTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/userNameTextView"
+                        android:layout_marginStart="11dp"
+                        android:layout_marginTop="-5dp"
+                        android:layout_toEndOf="@+id/userImageView"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textColor="#979797"
+                        android:textSize="13dp" />
+
+                    <ImageView
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_toStartOf="@+id/rankwhite"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/squareranking"
+                        android:textColor="#EFEFEF"
+                        android:textSize="13dp" />
+
+                    <TextView
+                        android:id="@+id/rankChangeTextView"
+                        android:layout_width="32dp"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_toStartOf="@+id/rankwhite"
+                        android:contentDescription="@string/app_name"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:src="@drawable/squareranking"
+                        android:textColor="#353635"
+                        android:textSize="10dp" />
+
+                    <ImageView
+                        android:id="@+id/rankwhite"
+                        android:layout_width="16dp"
+                        android:layout_height="16dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginEnd="15dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/rankwhite" />
+                </RelativeLayout>
 
             </RelativeLayout>
 

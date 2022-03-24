@@ -23,6 +23,8 @@ import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
@@ -92,6 +94,18 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
             if (passwordStr.equalsIgnoreCase("")) {
                 showSnackbar(LoginScreen.this, getString(R.string.enter_pass_text), false);
+                return;
+            }
+
+            if (passwordStr.length() < 6){
+                showSnackbar(LoginScreen.this, getString(R.string.password_validation2), false);
+                return;
+            }
+
+            Pattern regex = Pattern.compile("[^a-z0-9 ]", Pattern.CASE_INSENSITIVE);
+            Matcher matcher = regex.matcher(passwordStr);
+            if(!matcher.find()) {
+                showSnackbar(LoginScreen.this, getString(R.string.password_validation), false);
                 return;
             }
 

@@ -50,8 +50,8 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
         nextButton.setOnClickListener(view -> {
             FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
             furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-            furnaceAuditModel.current_furnace_age = "";
-            furnaceAuditModel.current_furnace_type = "";
+            furnaceAuditModel.current_furnace_age = "0";
+            furnaceAuditModel.current_furnace_type = "0";
             furnaceAuditModel.state_name = "";
             furnaceAuditModel.city_name = "";
             furnaceAuditModel.postal_code = "";
