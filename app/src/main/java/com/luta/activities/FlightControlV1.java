@@ -41,7 +41,7 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
 
-            userModel.eat_meat = String.valueOf(whichIndex);
+            userModel.air_travel_every_year = String.valueOf(whichIndex);
             updateUser(this, userModel, Commons.updateUser);
         });
 

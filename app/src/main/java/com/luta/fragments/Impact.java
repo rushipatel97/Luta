@@ -24,7 +24,6 @@ import com.luta.activities.FoodEatV1;
 import com.luta.activities.ImpactMyActionsScreen;
 import com.luta.activities.RBCHomeScreen;
 import com.luta.models.AirConditionAuditModel;
-import com.luta.models.AverageEngagementModel;
 import com.luta.models.FlightModel;
 import com.luta.models.FoodModel;
 import com.luta.models.FurnaceAuditModel;
@@ -40,7 +39,6 @@ public class Impact extends Fragment {
 
     private View view;
     private YeartodateModel yeartodateModel;
-    private AverageEngagementModel averageEngagementModel;
     private FurnaceAuditModel furnaceAuditModel;
     private AirConditionAuditModel airConditionAuditModel;
     private TextView addYourFlightTextView;
@@ -52,11 +50,11 @@ public class Impact extends Fragment {
     private TextView dailyValueTextView;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
-    private FoodModel foodModel;
-    private FlightModel flightModel;
     private double netImpact = 0.0;
     private UserModel userModel;
     private static int IntervalCount = 2;
+    private RelativeLayout rel4;
+    private RelativeLayout rel5;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -72,6 +70,10 @@ public class Impact extends Fragment {
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
+
+        rel4 = view.findViewById(R.id.rel4);
+        rel5 = view.findViewById(R.id.rel5);
+
         addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
         addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
@@ -91,6 +93,18 @@ public class Impact extends Fragment {
 
         rell2.setOnClickListener(view -> {
             ((RBCHomeScreen) requireActivity()).showNetDialogForPopUp();
+        });
+
+        rel4.setOnClickListener(view -> {
+            if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
+                ((RBCHomeScreen) requireActivity()).showFoodDialogForPopUp();
+            }
+        });
+
+        rel5.setOnClickListener(view -> {
+            if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
+                ((RBCHomeScreen) requireActivity()).showFlightDialogForPopUp();
+            }
         });
 
         rel1.setOnClickListener(view -> {
@@ -167,13 +181,39 @@ public class Impact extends Fragment {
         setData();
     }
 
-    public void setdaily(AverageEngagementModel averageEngagementModel) {
-        this.averageEngagementModel = averageEngagementModel;
-        setData();
-    }
+    public void setVisibilityForFoodFLight(ArrayList<FoodModel> foodModels, ArrayList<FlightModel> flightModels) {
 
-    public void setVisibilityForFoodFLight(boolean isFood, long createTimeStamp, FoodModel foodModel, FlightModel flightModel, boolean isOnboarding) {
-        if (isFood) {
+        if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
+            if (foodModels.size() == 0) {
+                addYourFoodTextView.setVisibility(View.VISIBLE);
+            } else {
+                FoodModel foodModel = foodModels.get(foodModels.size() - 1);
+                if (getDaysApi(foodModel.creationTimestamp) > IntervalCount) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            addYourFoodTextView.setVisibility(View.GONE);
+        }
+
+        if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
+            if (flightModels.size() == 0) {
+                addYourFlightTextView.setVisibility(View.VISIBLE);
+            } else {
+                FlightModel flightModel = flightModels.get(flightModels.size() - 1);
+                if (getDaysApi(flightModel.creationTimestamp) > IntervalCount) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            addYourFlightTextView.setVisibility(View.GONE);
+        }
+
+        /*if (isFood) {
             if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
                 if (isOnboarding) {
                     addYourFoodTextView.setVisibility(View.VISIBLE);
@@ -221,7 +261,7 @@ public class Impact extends Fragment {
             } else {
                 addYourFlightTextView.setVisibility(View.GONE);
             }
-        }
+        }*/
         setData();
     }
 

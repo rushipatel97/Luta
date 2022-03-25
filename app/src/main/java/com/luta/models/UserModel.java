@@ -63,6 +63,10 @@ public class UserModel implements Parcelable {
                 UserModel userModel = new UserModel();
                 userModel.decodeJson(jsonElement.getAsJsonArray().get(i).getAsJsonObject());
                 userModels.add(userModel);
+
+                if (userModels.size() == 20) {
+                    break;
+                }
             }
         }
         return userModels;

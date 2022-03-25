@@ -93,7 +93,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private ArrayList<YeartodateModel> yeartodateModels = new ArrayList<>();
     private ArrayList<UserModel> usersList = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
-    private boolean isOnboarding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -187,8 +186,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             setTitleTextAndIcons(4);
         });
 
-        isOnboarding = getIntent().getBooleanExtra("isFromOnBoarding", false);
-
         callApis();
     }
 
@@ -231,7 +228,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 notificationImageView.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("RBC Community Hub");
+            titleText.setText(getString(R.string.luta_community_hub));
             isEditInterests = true;
             notificationTextView.setVisibility(View.GONE);
             notificationImageView.setVisibility(View.GONE);
@@ -278,13 +275,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
             homeText.setTextColor(getResources().getColor(R.color.appGreen));
         } else if (whichTab == 2) {
-            /*if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
-                prevPosition = position;
-                Intent intent = new Intent(this, ChooseYourInterest.class);
-                intent.putExtra("userModel", userModel);
-                intent.putExtra("isSignup", true);
-                startActivityForResult(intent, 125);
-            }*/
             setBottomView(position, lastItem);
             position = 1;
             lastItem = rewardsTab;
@@ -374,10 +364,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
 
             counter();
-        }  else if (apiTag.equalsIgnoreCase("yearTodateRefresh")) {
+        } else if (apiTag.equalsIgnoreCase("yearTodateRefresh")) {
             yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
 
-            if (impactFrag != null && impactFrag.isAdded()){
+            if (impactFrag != null && impactFrag.isAdded()) {
                 impactFrag.setData(yeartodateModels);
             }
         } else if (apiTag.equalsIgnoreCase("usersuggestion")) {
@@ -511,34 +501,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 if (impactFrag != null && impactFrag.isAdded()) {
                     impactFrag.setAc(airConditionAuditModel);
                     impactFrag.setFurnace(furnaceAuditModel);
-                    impactFrag.setdaily(averageEngagementModel);
                     impactFrag.setData(yeartodateModels);
                     impactFrag.setUser(userModel);
 
-                    if (foodModels.size() > 0) {
-                        impactFrag.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp, foodModels.get(0), null, isOnboarding);
-                        home.setVisibilityForFoodFLight(true, foodModels.get(0).creationTimestamp, foodModels.get(0), null);
-                    } else {
-                        impactFrag.setVisibilityForFoodFLight(true, 0, null, null, isOnboarding);
-                        home.setVisibilityForFoodFLight(true, 0, null, null);
-                    }
-
-                    if (flightModels.size() > 0) {
-                        impactFrag.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp, null, flightModels.get(0), isOnboarding);
-                        home.setVisibilityForFoodFLight(false, flightModels.get(0).creationTimestamp, null, flightModels.get(0));
-                    } else {
-                        impactFrag.setVisibilityForFoodFLight(false, 0, null, null, isOnboarding);
-                        home.setVisibilityForFoodFLight(false, 0, null, null);
-                    }
+                    impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
                 }
 
-                isOnboarding = false;
-
                 if (home != null && home.isAdded()) {
-                    home.setAc(airConditionAuditModel);
-                    home.setFurnace(furnaceAuditModel);
-                    home.setdaily(averageEngagementModel);
-                    home.setData(yeartodateModels);
+                    home.setData(yeartodateModels, userModel);
                 }
 
                 if (ask != null) {
@@ -649,6 +619,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             return;
         }
         progressDialog = ProgressDialog.show(this);
+
         getQuestionV1(this, 1, getQuestionsApi);
         listAlert(this, Commons.listAlerts);
         getAirConditionAudit(this, Commons.airGetApi);
@@ -729,6 +700,36 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_impact_reduced, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    public void showFoodDialogForPopUp() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_food_impact, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    public void showFlightDialogForPopUp() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_flight_impact, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         closeImageView.setOnClickListener(view -> {
             changePwBottomSheet.dismiss();

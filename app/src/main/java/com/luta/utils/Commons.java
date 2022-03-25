@@ -72,6 +72,7 @@ public class Commons {
     public static final String airConditionId = "airConditionId";
     public static final String furanceId = "furanceId";
     public static final String deepLink = "deepLinkReferFriend";
+    public static final String isIntroScreenSeen = "isIntroScreenSeen";
 
 
     /*Api Calls*/

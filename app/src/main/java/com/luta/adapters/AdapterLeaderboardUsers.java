@@ -24,7 +24,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
 
     private final Context context;
     private final ArrayList<LeaderBoardModel> models;
-    private int which;
+    public int which;
     private boolean showRankImage;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {

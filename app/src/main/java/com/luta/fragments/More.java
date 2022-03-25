@@ -1,7 +1,5 @@
 package com.luta.fragments;
 
-import static com.luta.utils.Commons.displayImage;
-
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -26,6 +24,7 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.R;
 import com.luta.activities.AddCar;
+import com.luta.activities.IntroScreens;
 import com.luta.activities.OtherUserProfileScreen;
 import com.luta.activities.RBCHomeScreen;
 import com.luta.activities.UpdateProfile;
@@ -35,8 +34,6 @@ import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.ProgressDialog;
-
-import java.io.IOException;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -73,6 +70,13 @@ public class More extends Fragment {
         RelativeLayout loginSignUpView = view.findViewById(R.id.loginSignUpView);
         RelativeLayout userInfoView = view.findViewById(R.id.userInfoView);
         userImageView = view.findViewById(R.id.userImageView);
+        TextView appTourTextView = view.findViewById(R.id.appTourTextView);
+
+        appTourTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), IntroScreens.class);
+            intent.putExtra("isFromMore", true);
+            startActivity(intent);
+        });
 
         userImageView.setOnClickListener(view -> {
             /*Intent intent = new Intent(getActivity(), ProfileImageScreen.class);
@@ -229,6 +233,8 @@ public class More extends Fragment {
                     }
 
                     LutaPreferences.getInstance().getEditor().clear().apply();
+
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.isIntroScreenSeen, true).apply();
 
                     Intent intent = new Intent(getActivity(), WelcomeScreen.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

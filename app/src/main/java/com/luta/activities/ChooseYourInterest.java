@@ -109,14 +109,15 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             finish();
         } else {*/
 
-        if (isOnboarding){
+        if (isOnboarding) {
             showMessage(getString(R.string.interests_add));
+
             Intent intent = new Intent(this, RBCHomeScreen.class);
             intent.putExtra("isFromOnBoarding", true);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
-        }else{
+        } else {
             showMessage(getString(R.string.interests_update_text));
             setResult(RESULT_OK);
             finish();

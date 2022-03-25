@@ -20,7 +20,15 @@ public class Splash extends AppCompatActivity {
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
-            if (authToken != null && !authToken.equalsIgnoreCase("")) {
+            boolean isIntroScreenSeen = LutaPreferences.getInstance().getPref().getBoolean(Commons.isIntroScreenSeen, false);
+
+            if (!isIntroScreenSeen) {
+                Intent intent = new Intent(this, IntroScreens.class);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+                return;
+            } else if (authToken != null && !authToken.equalsIgnoreCase("")) {
                 boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
                 boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
                 boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);

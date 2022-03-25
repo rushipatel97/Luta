@@ -397,7 +397,7 @@
                     android:layout_toEndOf="@id/imageView4"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="@string/addReport"
+                    android:text="@string/add_food_impact"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:visibility="gone" />
@@ -459,7 +459,7 @@
                     android:layout_toEndOf="@id/imageView5"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="@string/addFlight"
+                    android:text="@string/add_air_travel_impact"
                     android:textColor="@color/appGreen"
                     android:textSize="14dp"
                     android:visibility="gone" />

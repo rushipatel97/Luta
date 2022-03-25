@@ -186,6 +186,10 @@
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
+            android:name=".activities.IntroScreens"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
             android:name=".activities.RedeemGHGCoins"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />

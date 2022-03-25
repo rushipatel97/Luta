@@ -23,6 +23,19 @@
             android:src="@drawable/left_right"
             app:tint="@color/white" />
 
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_centerHorizontal="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="start|center"
+            android:text="@string/choose_your_interests"
+            android:textColor="@color/white"
+            android:textSize="18dp" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"
@@ -44,6 +57,7 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
+                android:visibility="gone"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="start|center"
                 android:text="@string/choose_your_interests"
@@ -69,7 +83,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/plzText"
-                android:layout_marginTop="5dp" />
+                android:layout_marginTop="20dp" />
 
             <!--<RelativeLayout
                 android:id="@+id/heatingCoolingView"

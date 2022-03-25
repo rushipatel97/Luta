@@ -1039,24 +1039,31 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getalltimeleaderboard(Context context, int filter, String tag) {
+    public void getalltimeleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard?filter="+filter, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard?filter="+filter+ "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
         servicecall(context, call, tag);
     }
 
-    public void getmonthlyleaderboard(Context context, int filter, String tag) {
+    public void getmonthlyleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard?filter="+filter, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard?filter="+filter+ "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
         servicecall(context, call, tag);
     }
 
-    public void getweeklyleaderboard(Context context, int filter, String tag) {
+    public void getweeklyleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard?filter="+filter, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard?filter="+filter + "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getUserleaderboardrank(Context context, int leaderboardtype, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("userleaderboardrank?leaderboardtype=" + leaderboardtype, authToken);
         servicecall(context, call, tag);
     }
 

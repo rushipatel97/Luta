@@ -165,7 +165,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             this.questionModels.addAll(questionModelsArr);
             adapterAskLutaCommunity.notifyDataSetChanged();
 
-            if (questionModelsArr.size() == 10) {
+            if (questionModelsArr.size() == Commons.pageRecordSize) {
                 isLastPage = false;
                 isLoading = false;
             }
