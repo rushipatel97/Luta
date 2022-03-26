@@ -76,11 +76,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             viewBinderHelper.lockSwipe(String.valueOf(dailyEngagementModel.id));
         }
 
-        if (isOnBoarding) {
-            holder.editButton.setVisibility(View.VISIBLE);
-        } else {
-            holder.editButton.setVisibility(View.GONE);
-        }
+        holder.editButton.setVisibility(View.VISIBLE);
 
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
             holder.typeOfTransportText.setText(context.getString(R.string.my_car_text));
@@ -114,8 +110,13 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         }
 
         holder.editButton.setOnClickListener(view -> {
-            EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
-            editDailyEntryLocal.editLocal(position);
+            if (isOnBoarding) {
+                EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
+                editDailyEntryLocal.editLocal(position);
+            }else{
+                EditDailyEntry editDailyEntryLocal = (EditDailyEntry) context;
+                editDailyEntryLocal.editDaily(dailyEngagementModel);
+            }
         });
 
         holder.deleteButton.setOnClickListener(view -> {
@@ -138,6 +139,10 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
     public interface EditDailyEntryLocal {
         void editLocal(int position);
+    }
+
+    public interface EditDailyEntry {
+        void editDaily(DailyEngagementModel dailyEngagementModel);
     }
 
     private void showAlert(DailyEngagementModel redemOptionModel, int position) {

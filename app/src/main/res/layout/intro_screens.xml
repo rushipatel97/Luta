@@ -50,7 +50,7 @@
         android:id="@+id/worm_dots_indicator"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_above="@+id/introNext"
+        android:layout_above="@+id/relativeArrows"
         android:layout_centerHorizontal="true"
         android:layout_marginBottom="50dp"
         app:dotsColor="#EFEFEF"
@@ -62,15 +62,35 @@
         app:progressMode="true"
         app:selectedDotColor="@color/appGreen" />
 
-    <ImageView
-        android:id="@+id/introNext"
-        android:layout_width="56dp"
-        android:layout_height="56dp"
+    <RelativeLayout
+        android:id="@+id/relativeArrows"
         android:layout_alignParentBottom="true"
         android:layout_centerHorizontal="true"
-        android:layout_marginBottom="20dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/intronext" />
+        android:layout_width="match_parent"
+        android:gravity="center_horizontal"
+        android:layout_height="wrap_content">
+
+        <ImageView
+            android:id="@+id/introPrevious"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginBottom="20dp"
+            android:layout_marginEnd="20dp"
+            android:visibility="gone"
+            android:rotation="180"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/intronext" />
+
+        <ImageView
+            android:layout_toEndOf="@+id/introPrevious"
+            android:id="@+id/introNext"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginBottom="20dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/intronext" />
+    </RelativeLayout>
 
     <TextView
         android:id="@+id/skipTextView"

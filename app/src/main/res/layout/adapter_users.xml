@@ -67,19 +67,19 @@
         android:textSize="13dp" />
 
     <ImageView
-        android:layout_width="32dp"
+        android:layout_width="64dp"
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="15dp"
         android:layout_toStartOf="@+id/rankwhite"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/squareranking"
+        android:background="@drawable/squareranking"
         android:textSize="13dp"
-        android:tint="#EFEFEF" />
+        android:backgroundTint="#EFEFEF" />
 
     <TextView
         android:id="@+id/changeTextView"
-        android:layout_width="32dp"
+        android:layout_width="64dp"
         android:layout_height="32dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="15dp"
@@ -87,7 +87,6 @@
         android:contentDescription="@string/app_name"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
-        android:src="@drawable/squareranking"
         android:textColor="#353635"
         android:textSize="10dp" />
 

@@ -680,6 +680,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void updateUserDailyEngagement(Context context, DailyEngagementModel dailyEngagementModel, int userdailyengagementid, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.updateDailyEngagement("userdailyengagement/" + userdailyengagementid, dailyEngagementModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void addUserAverageEngagement(Context context, ArrayList<AverageEngagementModel> dailyEngagementModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1018,6 +1027,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void searchLeaderBoard(Context context, String searchterm, int leaderboardtype, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("searchuserleaderboardrank?searchterm=" + searchterm + "&leaderboardtype=" + leaderboardtype, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void updateQuestion(Context context, int questionId, QuestionModel questionModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1346,7 +1364,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC app update");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC Wealth Management Canada Carbon Calculator app");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
@@ -1391,7 +1409,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "RBC Wealth Management Canada Carbon Calculator app");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }

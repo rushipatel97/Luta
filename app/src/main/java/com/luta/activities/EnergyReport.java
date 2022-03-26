@@ -1,5 +1,9 @@
 package com.luta.activities;
 
+import static com.luta.utils.Commons.callReadWritePermission;
+import static com.luta.utils.Commons.readWritePremissionCheck;
+import static com.luta.utils.Commons.treesValue;
+
 import android.content.Intent;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -41,10 +45,6 @@ import java.net.URL;
 import java.net.URLConnection;
 import java.util.ArrayList;
 import java.util.Calendar;
-
-import static com.luta.utils.Commons.callReadWritePermission;
-import static com.luta.utils.Commons.readWritePremissionCheck;
-import static com.luta.utils.Commons.treesValue;
 
 public class EnergyReport extends AppCompatActivity {
 
@@ -347,6 +347,9 @@ public class EnergyReport extends AppCompatActivity {
                 treeValueTextView.setVisibility(View.VISIBLE);
             }
 
+            if (numOfTreesValue < 1) {
+                numOfTreesValue = 1;
+            }
             numOfTrees.setText(numOfTreesValue + "");
 
         } else {
@@ -387,6 +390,9 @@ public class EnergyReport extends AppCompatActivity {
             }
 
             int numTress = (int) Math.ceil(valueEstimatedGhgAutoMobile / treesValue);
+            if (numTress < 1) {
+                numTress = 1;
+            }
             numOfTrees.setText(numTress + "");
 
             currentEstimatedAnnualEnergyCostValue.setText(valueCurrentGhgAutoMobile + getString(R.string.kg));
@@ -434,6 +440,9 @@ public class EnergyReport extends AppCompatActivity {
 
                 if (treeValueTextView.getVisibility() != View.VISIBLE) {
                     treeValueTextView.setVisibility(View.VISIBLE);
+                }
+                if (numOfTreesValueAC < 1) {
+                    numOfTreesValueAC = 1;
                 }
                 numOfTrees.setText(numOfTreesValueAC + "");
             } else {
@@ -483,6 +492,9 @@ public class EnergyReport extends AppCompatActivity {
 
                 if (treeValueTextView.getVisibility() != View.VISIBLE) {
                     treeValueTextView.setVisibility(View.VISIBLE);
+                }
+                if (numOfTreesValueFurnace < 1) {
+                    numOfTreesValueFurnace = 1;
                 }
                 numOfTrees.setText(numOfTreesValueFurnace + "");
             } else {

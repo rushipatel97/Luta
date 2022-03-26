@@ -9,14 +9,15 @@
 
     <!-- Your secondary layout here -->
     <FrameLayout
-        android:layout_width="wrap_content"
+        android:layout_width="135dp"
         android:layout_height="wrap_content"
-        android:layout_marginEnd="15dp"
         android:background="@color/transperent">
 
         <RelativeLayout
+            android:layout_gravity="center"
+            android:gravity="center"
             android:layout_marginEnd="15dp"
-            android:layout_width="wrap_content"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp">
 
@@ -24,19 +25,19 @@
                 android:id="@+id/editButton"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
-                android:visibility="gone"
                 android:layout_toStartOf="@+id/deleteButton"
-                android:background="@color/errorToastColorRed"
+                android:background="@color/grey2"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:text="@string/edit"
-                android:textColor="@color/white"
+                android:textColor="@color/black"
                 android:textSize="12dp" />
 
             <TextView
                 android:id="@+id/deleteButton"
                 android:layout_width="60dp"
                 android:layout_height="60dp"
+                android:layout_alignParentEnd="true"
                 android:background="@color/errorToastColorRed"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"

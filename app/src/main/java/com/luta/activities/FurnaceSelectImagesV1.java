@@ -123,4 +123,9 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
             startActivity(intent);
         }
     }
+
+    @Override
+    public void onBackPressed() {
+
+    }
 }

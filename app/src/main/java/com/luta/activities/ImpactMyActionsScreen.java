@@ -234,7 +234,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 int trees = (int) Math.ceil((netImpact / treesValue) - userModel.TreePlantedInfo);
 
                 if (trees <= 0) {
-                    process = process.replace("plant_trees", "");
+                    process = process.replace("plant_trees", "1");
                 } else {
                     process = process.replace("plant_trees", String.valueOf(trees));
                 }
@@ -281,7 +281,12 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
 
         if (treeSavings > 0) {
             rel1.setVisibility(View.VISIBLE);
-            furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Trees");
+            if (userModel.TreePlantedInfo == 1){
+                furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Tree");
+            }else{
+                furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Trees");
+            }
+
             plantedTreesSavingsTextView.setText(round(treeSavings, 2) + getString(R.string.kg));
         } else {
             rel1.setVisibility(View.GONE);

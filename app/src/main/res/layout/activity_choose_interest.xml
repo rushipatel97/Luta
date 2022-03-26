@@ -24,17 +24,33 @@
             app:tint="@color/white" />
 
         <TextView
+            android:visibility="gone"
+            android:id="@+id/titleTextView"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
-            android:layout_centerHorizontal="true"
-            android:layout_centerVertical="true"
+            android:layout_centerInParent="true"
             android:layout_marginStart="15dp"
             android:layout_marginTop="15dp"
-            android:fontFamily="@font/poppins_bold"
+            android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
             android:text="@string/choose_your_interests"
             android:textColor="@color/white"
-            android:textSize="18dp" />
+            android:textSize="15.5dp" />
+
+        <TextView
+            android:id="@+id/selectAll"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_alignParentEnd="true"
+            android:layout_marginEnd="5dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="start|center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:text="@string/select_all"
+            android:textColor="@color/white"
+            android:textSize="15dp"
+            android:visibility="visible" />
 
         <View
             android:layout_width="match_parent"
@@ -57,12 +73,12 @@
                 android:layout_alignParentStart="true"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
-                android:visibility="gone"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="start|center"
                 android:text="@string/choose_your_interests"
                 android:textColor="@color/appGreen"
-                android:textSize="18dp" />
+                android:textSize="18dp"
+                android:visibility="visible" />
 
             <TextView
                 android:id="@+id/plzText"

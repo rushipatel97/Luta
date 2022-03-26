@@ -69,9 +69,9 @@ public class WelcomeScreen extends AppCompatActivity {
     private void setIds() {
         TextView newUserButton = findViewById(R.id.newUserButton);
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
-        DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
+        //DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
-        AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
+        //AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
@@ -86,12 +86,12 @@ public class WelcomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
 
-        viewPager.startAutoScroll();
-        viewPager.setInterval(4000);
+        /*viewPager.startAutoScroll();
+        viewPager.setInterval(4000);*/
 
         ImagesArray.addAll(Arrays.asList(IMAGES));
 
-        viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
-        dotsIndicator.setViewPager(viewPager);
+        /*viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
+        dotsIndicator.setViewPager(viewPager);*/
     }
 }

@@ -65,4 +65,9 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
             fifteenPlusText.setImageResource(R.drawable.selected_radio_button);
         }
     }
+
+    @Override
+    public void onBackPressed() {
+
+    }
 }

@@ -19,7 +19,7 @@ import java.util.ArrayList;
 public class AdapterChooseInterests extends RecyclerView.Adapter<AdapterChooseInterests.MyViewHolder> {
 
     private Context context;
-    private ArrayList<UserCategoryInfoModel> models;
+    public ArrayList<UserCategoryInfoModel> models;
     public ArrayList<Integer> integers = new ArrayList<>();
 
     static class MyViewHolder extends RecyclerView.ViewHolder {

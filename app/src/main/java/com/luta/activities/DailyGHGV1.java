@@ -121,6 +121,8 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
 
+        kmsEditText.setHint("Please estimate your average daily commute in kms.");
+
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
         myCarView.setOnClickListener(view -> {
@@ -184,6 +186,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         });
 
         if (isEdit) {
+            modeOfTransportation = dailyEngagementModels.get(editPosition).mode_of_transportation;
             addButton.setText(getResources().getString(R.string.update));
             kmsEditText.setText(dailyEngagementModels.get(editPosition).travel_kilometers);
             setPopupBoxBackground(Integer.parseInt(dailyEngagementModels.get(editPosition).mode_of_transportation) + 1);
@@ -343,5 +346,10 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     public void editLocal(int position) {
         this.editPosition = position;
         showDialog(this, true);
+    }
+
+    @Override
+    public void onBackPressed() {
+
     }
 }

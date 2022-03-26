@@ -6,6 +6,7 @@ import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
+import static com.luta.utils.Commons.updateDailyChallenge;
 
 import android.Manifest;
 import android.app.ActivityManager;
@@ -73,7 +74,7 @@ import java.util.List;
 import java.util.Locale;
 
 public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
-        AdapterDailyGHGChallenge.DeleteDailyEntry {
+        AdapterDailyGHGChallenge.DeleteDailyEntry, AdapterDailyGHGChallenge.EditDailyEntry {
 
     private List<TripDetails> tripDetails = new ArrayList<>();
 
@@ -95,6 +96,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     private BarChart chart;
     private RelativeLayout nodataRelativeLayout;
+    private TextView nodataTextView;
     private RecyclerView recyclerView;
     private TextView totalEmissionsAmount;
     private TextView totalTraveledKms;
@@ -108,6 +110,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private RelativeLayout myCarView, publicTransportView, carPoolView, motorBikeView, bikeView, walkView;
     private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
     private UserModel userModel;
+    private DailyEngagementModel dailyEngagementModel;
     //private TextView labelTextView;
 
     private static String toActivityString(int activity) {
@@ -146,7 +149,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         setContentView(R.layout.activity_main);
 
         if (!checkPermission()) {
-            requestPermission();
+            //requestPermission();
         } else {
             setTripId();
         }
@@ -210,7 +213,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         ImageView leftIcon = findViewById(R.id.leftIcon);
         TextView dateText = findViewById(R.id.dateText);
         textView = findViewById(R.id.textView);
+        nodataTextView = findViewById(R.id.nodataTextView);
         ImageView addDataIcon = findViewById(R.id.addDataIcon);
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        backIcon.setOnClickListener(view -> {
+            finish();
+        });
 
         getListFordays();
 
@@ -225,11 +234,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         });
 
         addDataButton.setOnClickListener(view -> {
-            showDialog(this);
+            showDialog(this, false);
         });
 
         addDataIcon.setOnClickListener(view -> {
-            showDialog(this);
+            showDialog(this, false);
         });
     }
 
@@ -276,6 +285,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             setView(dailyEngagementModels, last7EngagementModels);
         } else if (apiTag.equalsIgnoreCase(postDailyChallenge)) {
+            getUserEngagementOfLastSevenDays(this, Get7DaysChallengeTab);
+        } else if (apiTag.equalsIgnoreCase(updateDailyChallenge)) {
             getUserEngagementOfLastSevenDays(this, Get7DaysChallengeTab);
         } else if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
@@ -549,13 +560,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
                         ArrayList<DailyEngagementModel> last7EngagementModels) {
-        if (dailyEngagementModels.size() == 0) {
-            nodataRelativeLayout.setVisibility(View.VISIBLE);
+        if (dailyEngagementModels.size() == 0 && userModel != null && userModel.location_permission_give.equalsIgnoreCase("0")) {
+            nodataTextView.setVisibility(View.VISIBLE);
             recyclerView.setVisibility(View.INVISIBLE);
             totalTraveledKms.setText("0km");
             totalEmissionsAmount.setText("0gm");
         } else {
-            nodataRelativeLayout.setVisibility(View.GONE);
+            nodataTextView.setVisibility(View.GONE);
             recyclerView.setVisibility(View.VISIBLE);
 
             AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels);
@@ -566,7 +577,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             int km = 0;
 
             for (int i = 0; i < dailyEngagementModels.size(); i++) {
-                km = km + Integer.parseInt(dailyEngagementModels.get(i).travel_kilometers);
+                km = (int) (km + Double.parseDouble(dailyEngagementModels.get(i).travel_kilometers));
                 gm = gm + Math.round(Float.parseFloat(dailyEngagementModels.get(i).ghg_emission));
             }
 
@@ -716,7 +727,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         Log.i("Translate / Move", "dX: " + dX + ", dY: " + dY);
     }
 
-    public void showDialog(Context context) {
+    public void showDialog(Context context, boolean isEdit) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
             showSnackbar(this, "Please login first", false);
@@ -810,6 +821,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             modeOfTransportation = "2";
         });
 
+        if (isEdit) {
+            modeOfTransportation = dailyEngagementModel.mode_of_transportation;
+            addButton.setText(getResources().getString(R.string.update));
+            kmsEditText.setText(dailyEngagementModel.travel_kilometers);
+            setPopupBoxBackground(Integer.parseInt(dailyEngagementModel.mode_of_transportation) + 1);
+        }
+
         addButton.setOnClickListener(view -> {
             String kms = kmsEditText.getText().toString().trim();
             if (kms.equalsIgnoreCase("")) {
@@ -832,7 +850,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
                     userId, entryDate, kms, modeOfTransportation, "",
                     carType, number, System.currentTimeMillis());
-            addUserDailyEngagement(this, dailyEngagementModel, postDailyChallenge);
+            if (isEdit) {
+                dailyEngagementModel.id = this.dailyEngagementModel.id;
+                updateUserDailyEngagement(this, dailyEngagementModel, this.dailyEngagementModel.id, updateDailyChallenge);
+            } else {
+                addUserDailyEngagement(this, dailyEngagementModel, postDailyChallenge);
+            }
 
             dialog.dismiss();
         });
@@ -906,6 +929,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
-        setTripId();
+        //setTripId();
+    }
+
+    @Override
+    public void editDaily(DailyEngagementModel dailyEngagementModel) {
+        this.dailyEngagementModel = dailyEngagementModel;
+        showDialog(this, true);
     }
 }

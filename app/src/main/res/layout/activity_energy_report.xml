@@ -113,7 +113,7 @@
                 android:layout_marginStart="15dp"
                 android:fontFamily="@font/poppins_bold"
                 android:gravity="top"
-                android:text="@string/energy_ghg_reports"
+                android:text="@string/annual_impact_report"
                 android:textColor="@color/white"
                 android:textSize="18dp" />
 
@@ -333,8 +333,7 @@
                             android:layout_alignParentBottom="true"
                             android:contentDescription="@string/app_name"
                             android:padding="8dp"
-                            android:src="@drawable/tree"
-                            app:tint="@color/appGreen" />
+                            android:src="@drawable/tree" />
 
                         <TextView
                             android:id="@+id/equivalentTreePlantedText"

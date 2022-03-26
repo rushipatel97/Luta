@@ -90,4 +90,9 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
             elevenTo15TextView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         }
     }
+
+    @Override
+    public void onBackPressed() {
+
+    }
 }

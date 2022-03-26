@@ -89,7 +89,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         }
 
-        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 1)  + ""/*+ context.getResources().getString(R.string.kg)*/);
+        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 2)  + "kgs"/*+ context.getResources().getString(R.string.kg)*/);
 
         if (showRankImage && which != 3) {
             holder.rankwhite.setVisibility(View.VISIBLE);

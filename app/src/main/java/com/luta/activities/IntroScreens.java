@@ -31,6 +31,7 @@ public class IntroScreens extends BaseActivity {
         TextView textView = findViewById(R.id.textView);
         TextView skipTextView = findViewById(R.id.skipTextView);
         ImageView introNext = findViewById(R.id.introNext);
+        ImageView introPrevious = findViewById(R.id.introPrevious);
 
         FragmentPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
         viewPager.setAdapter(adapterViewPager);
@@ -45,16 +46,20 @@ public class IntroScreens extends BaseActivity {
             @Override
             public void onPageSelected(int position) {
                 if (position == 0) {
+                    introPrevious.setVisibility(View.GONE);
                     textView.setText("Conveniently track your environmental impact from heating, cooling, travel and food.");
                 } else if (position == 1) {
+                    introPrevious.setVisibility(View.VISIBLE);
                     textView.setText("Get easy tips to reduce your impact.");
                 } else if (position == 2) {
+                    introPrevious.setVisibility(View.VISIBLE);
                     textView.setText("Compete with your friends and colleagues and check the progress on the Leaderboard.");
                 } else if (position == 3) {
+                    introPrevious.setVisibility(View.VISIBLE);
                     textView.setText("Easily plant trees with a click of a button.");
                 } else if (position == 4) {
+                    introPrevious.setVisibility(View.VISIBLE);
                     textView.setText("Inspire & get inspired with interesting discussions on sustainability in your Community Hub.");
-                    skipTextView.setVisibility(View.GONE);
                 }
             }
 
@@ -66,6 +71,12 @@ public class IntroScreens extends BaseActivity {
 
         skipTextView.setOnClickListener(view -> {
             navigateLogic();
+        });
+
+        introPrevious.setOnClickListener(view -> {
+            if (viewPager.getCurrentItem() != 0) {
+                viewPager.setCurrentItem(viewPager.getCurrentItem() - 1);
+            }
         });
 
         introNext.setOnClickListener(view -> {

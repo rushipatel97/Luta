@@ -54,6 +54,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private CarModel carModel;
     private ArrayList<CarModel> carModels = new ArrayList<>();
     private boolean isFromKey;
+    private boolean isOnBoarding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +74,14 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         carMakeSpinner = findViewById(R.id.carMakeSpinner);
         carModelSpinner = findViewById(R.id.carModelSpinner);
         SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
+        TextView skipTextView = findViewById(R.id.skipTextView);
+
+        isOnBoarding = getIntent().getBooleanExtra("isOnBoarding", false);
+
+        if (isOnBoarding) {
+            skipTextView.setVisibility(View.VISIBLE);
+            backButton.setVisibility(View.GONE);
+        }
 
         gasolineText.setOnClickListener(view -> {
             vehicleType = 2;
@@ -87,6 +96,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         hybridText.setOnClickListener(view -> {
             vehicleType = 1;
             getHybridCarYear(this, pGetYearApi);
+        });
+
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FlightControlV1.class);
+            startActivity(intent);
         });
 
         backButton.setOnClickListener(view -> finish());
@@ -250,10 +264,16 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase(addCar)) {
             Commons.showSnackbar(this, "Car Added", true);
             UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
-            Intent intent = new Intent();
-            intent.putExtra("carInfo", userCarModel);
-            setResult(RESULT_OK, intent);
-            finish();
+
+            if (isOnBoarding) {
+                Intent intent = new Intent(this, FlightControlV1.class);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent();
+                intent.putExtra("carInfo", userCarModel);
+                setResult(RESULT_OK, intent);
+                finish();
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.updateCar)) {
             Commons.showSnackbar(this, "Car Update", true);
             UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
@@ -486,5 +506,12 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         });
 
         dialog.show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!isOnBoarding) {
+            super.onBackPressed();
+        }
     }
 }

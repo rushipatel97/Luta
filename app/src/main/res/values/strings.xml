@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">RBC WM Canada Carbon Calculator</string>
+    <string name="app_name">Carbon Calculator</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -579,4 +579,6 @@
     <string name="add_food_impact">Add Food Impact</string>
     <string name="add_air_travel_impact">Add Air Travel Impact</string>
     <string name="app_tour">App Tour</string>
+    <string name="select_all">Select All</string>
+    <string name="annual_impact_report">Annual Impact Report</string>
 </resources>

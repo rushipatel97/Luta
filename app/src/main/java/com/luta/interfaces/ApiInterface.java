@@ -123,6 +123,9 @@ public interface ApiInterface {
     @POST
     Call<JsonElement> postDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, @Header("Accesstoken") String authToken);
 
+    @PUT
+    Call<JsonElement> updateDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, @Header("Accesstoken") String authToken);
+
     @POST
     Call<JsonElement> postDailyEngagement(@Url String url, @Body ArrayList<AverageEngagementModel> dailyEngagementModel, @Header("Accesstoken") String authToken);
 

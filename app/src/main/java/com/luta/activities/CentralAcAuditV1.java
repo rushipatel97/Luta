@@ -119,7 +119,8 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             } else {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
 
-                Intent intent = new Intent(this, FlightControlV1.class);
+                Intent intent = new Intent(this, AddCar.class);
+                intent.putExtra("isOnBoarding", true);
                 startActivity(intent);
             }
         }
@@ -144,5 +145,10 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             }
             updateUser(this, userModel, "updateUser");
         }
+    }
+
+    @Override
+    public void onBackPressed() {
+
     }
 }

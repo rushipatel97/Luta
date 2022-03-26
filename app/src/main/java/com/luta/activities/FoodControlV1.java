@@ -72,4 +72,9 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }
+
+    @Override
+    public void onBackPressed() {
+
+    }
 }

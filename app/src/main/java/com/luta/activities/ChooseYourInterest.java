@@ -42,10 +42,26 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         isSignup = getIntent().getBooleanExtra("isSignup", false);
         isOnboarding = getIntent().getBooleanExtra("isOnboarding", false);
 
+        TextView titleTextView = findViewById(R.id.titleTextView);
+        TextView chooseInterestText = findViewById(R.id.chooseInterestText);
+        TextView selectAll = findViewById(R.id.selectAll);
         ImageView backIcon = findViewById(R.id.backIcon);
+
         if (isOnboarding) {
             backIcon.setVisibility(View.GONE);
+            chooseInterestText.setVisibility(View.GONE);
+            titleTextView.setVisibility(View.VISIBLE);
         }
+
+        selectAll.setOnClickListener(view -> {
+            if (selectAll.getText().toString().equalsIgnoreCase("Select All")) {
+                selectAll();
+                selectAll.setText("Deselect All");
+            } else {
+                selectAll.setText("Select All");
+                deselectAll();
+            }
+        });
 
         backIcon.setOnClickListener(view -> {
             if (isSignup) {
@@ -151,6 +167,27 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
                 setResult(RESULT_OK, intent);
                 finish();
             }
+        }
+    }
+
+    private void selectAll() {
+        if (adapterChooseInterests != null) {
+            integers.clear();
+            for (int i = 0; i < adapterChooseInterests.models.size(); i++) {
+                integers.add(adapterChooseInterests.models.get(i).id);
+            }
+
+            adapterChooseInterests.integers = integers;
+            adapterChooseInterests.notifyDataSetChanged();
+        }
+    }
+
+    private void deselectAll() {
+        if (adapterChooseInterests != null) {
+
+            integers.clear();
+            adapterChooseInterests.integers = integers;
+            adapterChooseInterests.notifyDataSetChanged();
         }
     }
 }

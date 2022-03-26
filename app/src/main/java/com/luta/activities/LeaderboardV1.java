@@ -2,6 +2,7 @@ package com.luta.activities;
 
 import static com.luta.utils.Commons.round;
 
+import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -15,6 +16,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.bumptech.glide.Glide;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterLeaderboardUsers;
@@ -100,6 +103,20 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         tabsViewUsers = findViewById(R.id.tabsViewUsers);
         recyclerView = findViewById(R.id.recyclerView);
 
+        ImageView infoIcon = findViewById(R.id.infoIcon);
+        ImageView searchIcon = findViewById(R.id.searchIcon);
+
+        infoIcon.setOnClickListener(view -> {
+            showFlightDialogForLeaderboard();
+        });
+
+        searchIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SearchLeaderboardScreenV1.class);
+            intent.putExtra("leaderboardType", tabsView.getPosition());
+            intent.putExtra("showRank", tabsViewUsers.getPosition() == 0);
+            startActivity(intent);
+        });
+
         tabsView.setOnPositionChangedListener(position -> {
             reset();
 
@@ -163,7 +180,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
                 rankingsTextView.setText(userLeaderBoardModel.current_rank + "");
                 int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;
-                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 2) + "");
+                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 2) + "kgs");
 
                 if (rank > 0) {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
@@ -277,8 +294,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel1 != null) {
             firstRankUserName.setText(userModel1.username);
             try {
-                double value = round(Double.parseDouble(score1), 2) < 0 ? 0 : round(Double.parseDouble(score1), 2);
-                firstScoreTextView.setText(value + "");
+                double value = round(Double.parseDouble(score1), 2) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
+                firstScoreTextView.setText(value + "kgs");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 firstScoreTextView.setText("0");
@@ -290,8 +307,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel2 != null) {
             secondRankUserName.setText(userModel2.username);
             try {
-                double value = round(Double.parseDouble(score2), 2) < 0 ? 0 : round(Double.parseDouble(score2), 2);
-                secondScoreTextView.setText(value + "");
+                double value = round(Double.parseDouble(score2), 2) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
+                secondScoreTextView.setText(value + "kgs");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 secondScoreTextView.setText("0");
@@ -302,8 +319,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel3 != null) {
             thirdRankUserName.setText(userModel3.username);
             try {
-                double value = round(Double.parseDouble(score3), 2) < 0 ? 0 : round(Double.parseDouble(score3), 2);
-                thirdScoreTextView.setText(value + "");
+                double value = round(Double.parseDouble(score3), 2) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
+                thirdScoreTextView.setText(value + "kgs");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 thirdScoreTextView.setText("0");
@@ -317,5 +334,20 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         isLastPage = true;
         isLoading = true;
         pageNumber = 1;
+    }
+
+    public void showFlightDialogForLeaderboard() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_leaderboard, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

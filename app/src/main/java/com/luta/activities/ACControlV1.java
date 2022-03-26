@@ -47,4 +47,9 @@ public class ACControlV1 extends BaseActivity {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }
+
+    @Override
+    public void onBackPressed() {
+
+    }
 }

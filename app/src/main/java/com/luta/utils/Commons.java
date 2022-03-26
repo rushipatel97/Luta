@@ -120,6 +120,7 @@ public class Commons {
     public static final String Get7DaysChallenge = "Get7DaysChallenge";
     public static final String Get7DaysChallengeTab = "Get7DaysChallengeTab";
     public static final String postDailyChallenge = "postDailyChallenge";
+    public static final String updateDailyChallenge = "updateDailyChallenge";
     public static final String deleteDailyChallenge = "deleteDailyChallenge";
     public static final String getCaraSuggestion = "getCaraSuggestion";
     public static final String getGasCosting = "getGasCosting";
@@ -160,7 +161,7 @@ public class Commons {
     public static final String foodDate = "foodDate";
 
     public static final int pageRecordSize = 10;
-    public static final double treesValue = 180.18;
+    public static final double treesValue = 180;
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {

@@ -2,7 +2,6 @@
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
     <TextView
@@ -11,171 +10,201 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="20dp"
-        android:text="@string/welcome_to"
         android:fontFamily="@font/poppins_medium"
+        android:text="@string/welcome_to"
         android:textColor="@color/black"
-        android:textSize="14dp" />
+        android:textSize="15dp" />
 
     <ImageView
-        android:layout_width="wrap_content"
-        android:layout_height="50dp"
-        android:src="@drawable/logo"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/welcomeText"
         android:id="@+id/lutaText"
-        android:contentDescription="@string/app_name" />
+        android:layout_width="wrap_content"
+        android:layout_height="80dp"
+        android:layout_marginTop="20dp"
+        android:layout_below="@id/welcomeText"
+        android:layout_centerHorizontal="true"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/logo" />
 
-    <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
-        android:id="@+id/topImageView"
+    <RelativeLayout
+        android:id="@+id/relativeLayoutTexts"
         android:layout_width="match_parent"
         android:layout_height="220dp"
         android:layout_below="@id/lutaText"
-        android:overScrollMode="never" />
+        android:layout_marginStart="25dp"
+        android:layout_marginEnd="25dp"
+        android:gravity="center">
 
-    <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
-        android:id="@+id/dots_indicator"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        app:dotsColor="@color/iconInactiveColor"
-        app:dotsCornerRadius="8dp"
-        app:dotsSize="6dp"
-        app:dotsSpacing="4dp"
-        android:layout_centerHorizontal="true"
-        android:layout_below="@id/topImageView"
-        app:dotsWidthFactor="1"
-        app:selectedDotColor="@color/appGreen"
-        app:progressMode="false"
-        />
+        <TextView
+            android:id="@+id/textView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Wealth Management Canada"
+            android:textColor="#003168"
+            android:textSize="28dp" />
 
+        <TextView
+            android:id="@+id/textView2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/textView1"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Carbon Calculator"
+            android:textColor="@color/black"
+            android:textSize="28dp" />
+    </RelativeLayout>
 
+    <!-- <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
+         android:id="@+id/topImageView"
+         android:layout_width="match_parent"
+         android:layout_height="220dp"
+         android:layout_below="@id/lutaText"
+         android:overScrollMode="never" />
+
+     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
+         android:id="@+id/dots_indicator"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         app:dotsColor="@color/iconInactiveColor"
+         app:dotsCornerRadius="8dp"
+         app:dotsSize="6dp"
+         app:dotsSpacing="4dp"
+         android:layout_centerHorizontal="true"
+         android:layout_below="@id/topImageView"
+         app:dotsWidthFactor="1"
+         app:selectedDotColor="@color/appGreen"
+         app:progressMode="false"
+         />-->
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_below="@id/topImageView"
         android:layout_above="@id/buttonsView"
+        android:layout_below="@id/relativeLayoutTexts"
         android:overScrollMode="never">
 
-    <RelativeLayout
-        android:id="@+id/relativeLayout1"
-        android:layout_width="match_parent"
-        android:layout_gravity="center"
-        android:layout_height="wrap_content">
-
-        <TextView
-            android:id="@+id/yourToolTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerHorizontal="true"
-            android:text="@string/make_a_difference_every_day"
-            android:textColor="@color/black"
-            android:fontFamily="@font/poppins_medium"
-            android:textSize="18dp" />
-
-        <TextView
-            android:id="@+id/footprintText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/yourToolTextView"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="2dp"
-            android:visibility="gone"
-            android:fontFamily="@font/poppins_medium"
-            android:text="@string/energy_ghg_footprint"
-            android:textColor="@color/darkGreen"
-            android:textSize="16dp" />
-
-        <LinearLayout
-            android:id="@+id/linearLayout"
+        <RelativeLayout
+            android:id="@+id/relativeLayout1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@id/footprintText"
-            android:layout_marginTop="20dp"
-            android:baselineAligned="false"
-            android:weightSum="3">
+            android:layout_gravity="center">
 
-            <RelativeLayout
+            <TextView
+                android:id="@+id/yourToolTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_centerHorizontal="true"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/make_a_difference_every_day"
+                android:textColor="@color/black"
+                android:textSize="18dp" />
 
-                <ImageView
-                    android:id="@+id/seekInformationImageView"
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:layout_centerHorizontal="true"
-                    android:contentDescription="@string/app_name"
-                    android:src="@mipmap/seekinfo" />
-
-                <TextView
-                    android:id="@+id/seekInformationText"
-                    android:layout_width="80dp"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/seekInformationImageView"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:fontFamily="@font/poppins_medium"
-                    android:text="@string/assess_nimpact"
-                    android:textColor="@color/black"
-                    android:textSize="10dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
+            <TextView
+                android:id="@+id/footprintText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_below="@id/yourToolTextView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/energy_ghg_footprint"
+                android:textColor="@color/darkGreen"
+                android:textSize="16dp"
+                android:visibility="gone" />
 
-                <ImageView
-                    android:id="@+id/takeActionImageView"
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:layout_centerHorizontal="true"
-                    android:contentDescription="@string/app_name"
-                    android:src="@mipmap/takeaction" />
-
-                <TextView
-                    android:id="@+id/takeActionTextView"
-                    android:layout_width="50dp"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@id/takeActionImageView"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:fontFamily="@font/poppins_medium"
-                    android:text="@string/take_naction"
-                    android:textColor="@color/black"
-                    android:textSize="10dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:id="@+id/linearLayout"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1">
+                android:layout_below="@id/footprintText"
+                android:layout_marginTop="20dp"
+                android:baselineAligned="false"
+                android:weightSum="3">
 
-                <ImageView
-                    android:id="@+id/getRewardsImageView"
-                    android:layout_width="70dp"
-                    android:layout_height="70dp"
-                    android:layout_centerHorizontal="true"
-                    android:contentDescription="@string/app_name"
-                    android:src="@mipmap/getrewards" />
-
-                <TextView
-                    android:id="@+id/getRewardsText"
-                    android:layout_width="70dp"
+                <RelativeLayout
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@id/getRewardsImageView"
-                    android:layout_centerHorizontal="true"
-                    android:layout_marginTop="5dp"
-                    android:gravity="center"
-                    android:fontFamily="@font/poppins_medium"
-                    android:text="@string/get_nrewards"
-                    android:textColor="@color/black"
-                    android:textSize="10dp" />
-            </RelativeLayout>
-        </LinearLayout>
-    </RelativeLayout>
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/seekInformationImageView"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_centerHorizontal="true"
+                        android:contentDescription="@string/app_name"
+                        android:src="@mipmap/seekinfo" />
+
+                    <TextView
+                        android:id="@+id/seekInformationText"
+                        android:layout_width="80dp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/seekInformationImageView"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:text="@string/assess_nimpact"
+                        android:textColor="@color/black"
+                        android:textSize="10dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/takeActionImageView"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_centerHorizontal="true"
+                        android:contentDescription="@string/app_name"
+                        android:src="@mipmap/takeaction" />
+
+                    <TextView
+                        android:id="@+id/takeActionTextView"
+                        android:layout_width="50dp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/takeActionImageView"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:text="@string/take_naction"
+                        android:textColor="@color/black"
+                        android:textSize="10dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <ImageView
+                        android:id="@+id/getRewardsImageView"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        android:layout_centerHorizontal="true"
+                        android:contentDescription="@string/app_name"
+                        android:src="@mipmap/getrewards" />
+
+                    <TextView
+                        android:id="@+id/getRewardsText"
+                        android:layout_width="70dp"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/getRewardsImageView"
+                        android:layout_centerHorizontal="true"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/poppins_medium"
+                        android:gravity="center"
+                        android:text="@string/get_nrewards"
+                        android:textColor="@color/black"
+                        android:textSize="10dp" />
+                </RelativeLayout>
+            </LinearLayout>
+        </RelativeLayout>
     </ScrollView>
 
     <LinearLayout
@@ -195,13 +224,13 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:textSize="14dp"
             android:background="@drawable/selected_button"
-            android:text="@string/let_s_start"
             android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/let_s_start"
             android:textAllCaps="false"
-            android:textColor="@color/white" />
+            android:textColor="@color/white"
+            android:textSize="14dp" />
 
         <TextView
             android:id="@+id/existingUserButton"
@@ -210,12 +239,12 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:gravity="center"
-            android:textSize="14dp"
-            android:fontFamily="@font/poppins_medium"
             android:background="@drawable/unselected_button"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
             android:text="@string/existing_user"
             android:textAllCaps="false"
-            android:textColor="@color/appGreen" />
+            android:textColor="@color/appGreen"
+            android:textSize="14dp" />
     </LinearLayout>
 </RelativeLayout>

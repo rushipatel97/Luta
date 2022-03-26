@@ -33,7 +33,7 @@
         android:layout_below="@+id/queTextView"
         android:layout_margin="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Net Impact is Total Impact reduced by &quot;My Actions&quot;."
+        android:text="\u2022 Total Impact reduced by &quot;Tree Plantation&quot;."
         android:textColor="@color/black"
         android:textSize="16dp" />
 
