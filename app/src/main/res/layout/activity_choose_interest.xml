@@ -24,7 +24,6 @@
             app:tint="@color/white" />
 
         <TextView
-            android:visibility="gone"
             android:id="@+id/titleTextView"
             android:layout_width="wrap_content"
             android:layout_height="40dp"
@@ -33,7 +32,7 @@
             android:layout_marginTop="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
-            android:text="@string/choose_your_interests"
+            android:text="@string/luta_community_hub"
             android:textColor="@color/white"
             android:textSize="15.5dp" />
 

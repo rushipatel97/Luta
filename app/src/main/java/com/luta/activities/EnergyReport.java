@@ -515,9 +515,9 @@ public class EnergyReport extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        Intent intent = new Intent(this, RBCHomeScreen.class);
+        /*Intent intent = new Intent(this, RBCHomeScreen.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
+        startActivity(intent);*/
         finish();
     }
 

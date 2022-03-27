@@ -29,6 +29,8 @@
             android:layout_toStartOf="@+id/cancelTextView"
             android:layout_toEndOf="@+id/searchIcon"
             android:background="@null"
+            android:textColorHint="@color/hint"
+            android:hint="@string/search_by_name"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
             android:importantForAutofill="no"

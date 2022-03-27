@@ -452,7 +452,7 @@
     <string name="trees_planted_space">&#160;Trees Planted</string>
     <string name="tree_planted">&#160;Tree Planted</string>
     <string name="miles">&#160;Miles</string>
-    <string name="your_average">Your Average GHG for last 7 days is:&#160;</string>
+    <string name="your_average">Your Average Impact for last 7 days is:&#160;</string>
     <string name="gm_km">gm/km</string>
     <string name="please_enter_car_year">Please Enter Car Year</string>
     <string name="please_enter_car_make">Please Enter Car Make</string>
@@ -581,4 +581,8 @@
     <string name="app_tour">App Tour</string>
     <string name="select_all">Select All</string>
     <string name="annual_impact_report">Annual Impact Report</string>
+    <string name="get_ninspired">Get\nInspired</string>
+    <string name="branch_code">Branch Code</string>
+    <string name="my_branch">My Branch</string>
+    <string name="search_by_name">Search by name</string>
 </resources>

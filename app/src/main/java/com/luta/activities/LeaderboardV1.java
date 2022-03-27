@@ -180,7 +180,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
                 rankingsTextView.setText(userLeaderBoardModel.current_rank + "");
                 int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;
-                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 2) + "kgs");
+                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 2) + "kg");
 
                 if (rank > 0) {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
@@ -295,7 +295,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             firstRankUserName.setText(userModel1.username);
             try {
                 double value = round(Double.parseDouble(score1), 2) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
-                firstScoreTextView.setText(value + "kgs");
+                firstScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 firstScoreTextView.setText("0");
@@ -308,7 +308,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             secondRankUserName.setText(userModel2.username);
             try {
                 double value = round(Double.parseDouble(score2), 2) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
-                secondScoreTextView.setText(value + "kgs");
+                secondScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 secondScoreTextView.setText("0");
@@ -320,13 +320,31 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             thirdRankUserName.setText(userModel3.username);
             try {
                 double value = round(Double.parseDouble(score3), 2) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
-                thirdScoreTextView.setText(value + "kgs");
+                thirdScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 thirdScoreTextView.setText("0");
             }
             Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
         }
+
+        oneImageView.setOnClickListener(view -> {
+            if (userModel1 != null) {
+                goToProfile(userModel1.id);
+            }
+        });
+
+        secondserImageView.setOnClickListener(view -> {
+            if (userModel2 != null) {
+                goToProfile(userModel2.id);
+            }
+        });
+
+        thirdserImageView.setOnClickListener(view -> {
+            if (userModel3 != null) {
+                goToProfile(userModel3.id);
+            }
+        });
     }
 
     private void reset() {
@@ -349,5 +367,11 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    private void goToProfile(int id) {
+        Intent intent = new Intent(this, OtherUserProfileScreen.class);
+        intent.putExtra("userId", id);
+        startActivity(intent);
     }
 }

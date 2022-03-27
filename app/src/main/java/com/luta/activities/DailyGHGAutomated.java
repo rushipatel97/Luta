@@ -560,13 +560,20 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
                         ArrayList<DailyEngagementModel> last7EngagementModels) {
-        if (dailyEngagementModels.size() == 0 && userModel != null && userModel.location_permission_give.equalsIgnoreCase("0")) {
+
+        if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("1")) {
             nodataTextView.setVisibility(View.VISIBLE);
+        } else {
+            nodataTextView.setVisibility(View.GONE);
+        }
+
+        if (dailyEngagementModels.size() == 0) {
+
             recyclerView.setVisibility(View.INVISIBLE);
             totalTraveledKms.setText("0km");
             totalEmissionsAmount.setText("0gm");
         } else {
-            nodataTextView.setVisibility(View.GONE);
+
             recyclerView.setVisibility(View.VISIBLE);
 
             AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels);

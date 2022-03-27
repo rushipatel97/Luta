@@ -1,7 +1,5 @@
 package com.luta.fragments;
 
-import static com.luta.utils.Commons.round;
-
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
@@ -145,7 +143,7 @@ public class Impact extends Fragment {
             intent.putExtra("airConditionAuditModel", airConditionAuditModel);
             intent.putExtra("netImpact", netImpact);
             intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivityForResult(intent, 123);
+            startActivityForResult(intent, 128);
         });
 
         addYourFoodTextView.setOnClickListener(view -> {
@@ -305,7 +303,7 @@ public class Impact extends Fragment {
             addYourFlightTextView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlight);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
-        } else if (requestCode == 123 && resultCode == Activity.RESULT_OK) {
+        } else if (requestCode == 128 && resultCode == Activity.RESULT_OK) {
             if (data != null) {
                 boolean isFurnace = data.getBooleanExtra("isFurnace", false);
                 boolean isAc = data.getBooleanExtra("isAc", false);
@@ -357,18 +355,18 @@ public class Impact extends Fragment {
         double totalImpact = getNetImpact();
         if (yeartodateModel != null) {
             netImpact = totalImpact - Double.parseDouble(yeartodateModel.tree_saving);
-            netImpactTextView.setText(round(netImpact, 2) + getActivity().getString(R.string.kg));
+            netImpactTextView.setText((int) Math.ceil((netImpact)) + getActivity().getString(R.string.kg));
         } else {
             netImpactTextView.setText("0.0" + getActivity().getString(R.string.kg));
         }
 
-        totalImpactTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
+        totalImpactTextView.setText((int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg));
 
-        furnaceValueTextView.setText(valueEstimatedGhgFurnace + getActivity().getString(R.string.kg));
-        acValueTextView.setText(valueEstimatedGhgAC + getActivity().getString(R.string.kg));
-        foodValueTextView.setText(foodValue + getActivity().getString(R.string.kg));
-        flightValueTextView.setText(flightValue + getActivity().getString(R.string.kg));
-        dailyValueTextView.setText(averageValue + getActivity().getString(R.string.kg));
+        furnaceValueTextView.setText((int) Math.ceil(valueEstimatedGhgFurnace) + getActivity().getString(R.string.kg));
+        acValueTextView.setText((int) Math.ceil(valueEstimatedGhgAC) + getActivity().getString(R.string.kg));
+        foodValueTextView.setText((int) Math.ceil(foodValue) + getActivity().getString(R.string.kg));
+        flightValueTextView.setText((int) Math.ceil(flightValue) + getActivity().getString(R.string.kg));
+        dailyValueTextView.setText((int) Math.ceil(averageValue) + getActivity().getString(R.string.kg));
     }
 
     private Double getNetImpact() {

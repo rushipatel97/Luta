@@ -163,6 +163,9 @@ public class More extends Fragment {
 
         updateProfileText.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), UpdateProfile.class);
+            if (userModel != null) {
+                intent.putExtra("userModel", userModel);
+            }
             startActivity(intent);
         });
 

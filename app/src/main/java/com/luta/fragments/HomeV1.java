@@ -1,6 +1,5 @@
 package com.luta.fragments;
 
-import static com.luta.utils.Commons.round;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -108,8 +107,8 @@ public class HomeV1 extends Fragment {
 
         double impactReduced = acSavings + furnaceSavings + treeSavings;
 
-        valueTextView.setText(round(totalImpact, 2) + getActivity().getString(R.string.kg));
-        valueTextView1.setText(round(impactReduced, 2) + getActivity().getString(R.string.kg));
+        valueTextView.setText((int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg));
+        valueTextView1.setText((int) Math.ceil(impactReduced) + getActivity().getString(R.string.kg));
     }
 
     private Double getNetImpact() {

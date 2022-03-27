@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Leaderboard is decided by carbon emissions including negative numbers such as planting trees. The activities for carbon emissions only include \n\n1) Daily Commute \n2) Food \n3) Air Travel. One-time activities such as upgrading furnace or air conditioner currently will not count towards leaderboard ranking."
+        android:text="\u2022 Leaderboard is decided by carbon emissions including negative numbers such as planting trees. The activities for carbon emissions only include \n\n1) Daily Commute \n2) Food \n3) Air Travel\n\nOne-time activities such as upgrading furnace or air conditioner currently will not count towards leaderboard ranking."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

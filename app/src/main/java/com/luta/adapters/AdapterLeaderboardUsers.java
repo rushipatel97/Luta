@@ -3,6 +3,7 @@ package com.luta.adapters;
 import static com.luta.utils.Commons.round;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
+import com.luta.activities.OtherUserProfileScreen;
 import com.luta.models.LeaderBoardModel;
 
 import java.util.ArrayList;
@@ -89,7 +91,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         }
 
-        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 2)  + "kgs"/*+ context.getResources().getString(R.string.kg)*/);
+        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 2)  + "kg"/*+ context.getResources().getString(R.string.kg)*/);
 
         if (showRankImage && which != 3) {
             holder.rankwhite.setVisibility(View.VISIBLE);
@@ -103,6 +105,14 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         } else {
             holder.rankwhite.setVisibility(View.INVISIBLE);
         }
+
+        holder.itemView.setOnClickListener(view -> {
+            Intent intent = new Intent(context, OtherUserProfileScreen.class);
+            if (leaderBoardModel.user != null) {
+                intent.putExtra("userId", leaderBoardModel.user.id);
+            }
+            context.startActivity(intent);
+        });
     }
 
     @Override

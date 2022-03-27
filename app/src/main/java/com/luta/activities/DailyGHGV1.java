@@ -121,7 +121,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
 
-        kmsEditText.setHint("Please estimate your average daily commute in kms.");
+        kmsEditText.setHint("Estimate your average daily commute in kms.");
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 

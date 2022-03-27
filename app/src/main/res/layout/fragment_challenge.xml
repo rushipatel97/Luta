@@ -11,10 +11,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"
         android:layout_marginTop="10dp"
-        android:gravity="center"
-        android:textColor="@color/black"
         android:layout_marginEnd="10dp"
-        android:layout_marginBottom="10dp" />
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:textColor="@color/black" />
 
     <FrameLayout
         android:id="@+id/parentLayout"
@@ -95,23 +95,24 @@
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/ghgChallengeRecyclerView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:overScrollMode="never" />
 
         <TextView
+            android:visibility="gone"
             android:id="@+id/nodataTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
+            android:layout_below="@+id/ghgChallengeRecyclerView"
             android:layout_marginStart="20dp"
             android:layout_marginEnd="20dp"
             android:background="@drawable/edittext_background_border"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center"
+            android:layout_marginTop="20dp"
             android:padding="10dp"
             android:paddingTop="20dp"
             android:paddingBottom="20dp"
-            android:visibility="gone"
             android:text="You will receive notification every night to confirm your impact. You can edit the data by midnight every day. Should you like to start automatic calculation of the impact, provide app the Location permission in your phone’s Settings."
             android:textSize="14dp" />
 

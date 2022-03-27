@@ -49,8 +49,6 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
 
         if (isOnboarding) {
             backIcon.setVisibility(View.GONE);
-            chooseInterestText.setVisibility(View.GONE);
-            titleTextView.setVisibility(View.VISIBLE);
         }
 
         selectAll.setOnClickListener(view -> {

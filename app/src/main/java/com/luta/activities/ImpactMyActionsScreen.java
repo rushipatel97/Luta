@@ -2,7 +2,6 @@ package com.luta.activities;
 
 import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.furancePutApi;
-import static com.luta.utils.Commons.round;
 import static com.luta.utils.Commons.treesValue;
 
 import android.content.Intent;
@@ -64,7 +63,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         rel2 = findViewById(R.id.rel2);
         rel3 = findViewById(R.id.rel3);
 
-        backIcon.setOnClickListener(view -> onBackPressed());
+        backIcon.setOnClickListener(view -> finish());
 
         yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
@@ -160,6 +159,14 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             AdapterSustainability adapterSustainability = new AdapterSustainability(this, messages, bools, actionable);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterSustainability);
+
+            Intent intent = new Intent();
+            intent.putExtra("isFurnace", isFurnaceUpdated);
+            intent.putExtra("isAc", isAcUpdated);
+            intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+            intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            intent.putExtra("yeartodateModel", yeartodateModel);
+            setResult(RESULT_OK, intent);
         } else if (apiTag.equalsIgnoreCase(airconditionPutApi)) {
             isAcUpdated = true;
             getAirConditionAudit(this, Commons.airGetApiUpdate);
@@ -217,7 +224,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
             }
 
-            process = process.replace("furnace_ghg_emission", String.valueOf(round(valueEstimatedGhgFurnace, 2)));
+            process = process.replace("furnace_ghg_emission", String.valueOf((int) Math.ceil(valueEstimatedGhgFurnace)));
         } else if (process.contains("ac_ghg_emission")) {
             double valueEstimatedGhgAC = 0.0;
 
@@ -227,7 +234,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 valueEstimatedGhgAC = valueCurrentGhgAC - valueOptimalGhgAc;
             }
 
-            process = process.replace("ac_ghg_emission", String.valueOf(round(valueEstimatedGhgAC, 2)));
+            process = process.replace("ac_ghg_emission", String.valueOf((int) Math.ceil((valueEstimatedGhgAC))));
         } else if (process.contains("plant_trees")) {
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
             if (userModel != null) {
@@ -241,20 +248,6 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             }
         }
         return process;
-    }
-
-    @Override
-    public void onBackPressed() {
-        super.onBackPressed();
-
-        Intent intent = new Intent();
-        intent.putExtra("isFurnace", isFurnaceUpdated);
-        intent.putExtra("isAc", isAcUpdated);
-        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
-        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
-        intent.putExtra("yeartodateModel", yeartodateModel);
-        setResult(RESULT_OK, intent);
-        finish();
     }
 
     private void setYearToDate() {
@@ -277,17 +270,17 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         }
 
         double totalImpact = acSavings + furnaceSavings + treeSavings;
-        impactReducedTextView.setText(round(totalImpact, 2) + getString(R.string.kg));
+        impactReducedTextView.setText((int) Math.ceil((totalImpact)) + getString(R.string.kg));
 
         if (treeSavings > 0) {
             rel1.setVisibility(View.VISIBLE);
-            if (userModel.TreePlantedInfo == 1){
+            if (userModel.TreePlantedInfo == 1) {
                 furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Tree");
-            }else{
+            } else {
                 furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Trees");
             }
 
-            plantedTreesSavingsTextView.setText(round(treeSavings, 2) + getString(R.string.kg));
+            plantedTreesSavingsTextView.setText((int) Math.ceil((treeSavings)) + getString(R.string.kg));
         } else {
             rel1.setVisibility(View.GONE);
         }

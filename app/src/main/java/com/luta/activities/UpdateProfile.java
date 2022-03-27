@@ -4,6 +4,9 @@ import static com.luta.utils.Commons.UserPutApi;
 import static com.luta.utils.Commons.UsergetApi;
 
 import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -12,14 +15,24 @@ import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
+import com.luta.models.BranchModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
+import com.luta.utils.NDSpinner;
+
+import java.util.ArrayList;
 
 public class UpdateProfile extends BaseActivity implements ResponseInterface {
 
     private EditText userNameEditText;
     private EditText postalCodeEditText;
+    private EditText branchEditText;
+    private ArrayList<BranchModel> branchModels = new ArrayList<>();
+    private boolean isFirst;
+    private NDSpinner branchSpinner;
+    private String provinceEditTextStr = "";
+    private UserModel userModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -32,24 +45,23 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         ImageView backIcon = findViewById(R.id.backIcon);
         userNameEditText = findViewById(R.id.userNameEditText);
         postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        branchEditText = findViewById(R.id.branchEditText);
+        branchSpinner = findViewById(R.id.branchSpinner);
+
         TextView updateButton = findViewById(R.id.updateButton);
         backIcon.setOnClickListener(view -> finish());
 
         String postalCode = LutaPreferences.getInstance().getPref().getString(Commons.postalCode, "");
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
 
-        userNameEditText.setText(userName);
+        //UserModel userModel = getIntent().getParcelableExtra("userModel");
 
-        if (postalCode == null || postalCode.equalsIgnoreCase("0")) {
-            postalCodeEditText.setText("");
-        } else {
-            postalCodeEditText.setText(postalCode);
-        }
-
+        branchEditText.setOnClickListener(view -> branchSpinner.performClick());
 
         updateButton.setOnClickListener(view -> {
             String userNameString = userNameEditText.getText().toString().trim();
             String postalCodeString = postalCodeEditText.getText().toString().trim();
+            provinceEditTextStr = branchEditText.getText().toString().trim();
 
             if (userNameString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_un_t), false);
@@ -60,30 +72,88 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
                 return;
             }
 
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            getUserDetailsById(UpdateProfile.this, userId, UsergetApi);
+            String branchCode = "";
+            for (int i = 0; i < branchModels.size(); i++) {
+                String concated = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
+                if (concated.equalsIgnoreCase(provinceEditTextStr)) {
+                    branchCode = branchModels.get(i).code;
+                    break;
+                }
+            }
+            userModel.postalcode = postalCodeEditText.getText().toString().trim();
+            userModel.full_name = userNameEditText.getText().toString().trim();
+            userModel.branch_code = branchCode;
+
+            LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+            LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+
+            updateUser(this, userModel, UserPutApi);
         });
 
         backIcon.setOnClickListener(view -> finish());
+
+        getBranches(this, "branches");
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(UsergetApi)) {
-            UserModel userModel = UserModel.getUserModel(jsonElement);
+            userModel = UserModel.getUserModel(jsonElement);
 
+            userNameEditText.setText(userModel.username);
             if (userModel != null) {
-                userModel.postalcode = postalCodeEditText.getText().toString().trim();
-                userModel.full_name = userNameEditText.getText().toString().trim();
+                String branchCode = "";
+                for (int i = 0; i < branchModels.size(); i++) {
+                    if (userModel.branch_code.equalsIgnoreCase(branchModels.get(i).code)) {
+                        branchCode = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
+                        break;
+                    }
+                }
 
-                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-                LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+                branchEditText.setText(branchCode);
+            } else {
+                branchEditText.setText("");
+            }
 
-                updateUser(this, userModel, UserPutApi);
+            if (userModel.postalcode == null || userModel.postalcode.equalsIgnoreCase("0")) {
+                postalCodeEditText.setText("");
+            } else {
+                postalCodeEditText.setText(userModel.postalcode);
             }
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
             showMessage(getString(R.string.updated_txt));
             finish();
+        } else if (apiTag.equalsIgnoreCase("branches")) {
+            branchModels = BranchModel.getBranches(jsonElement);
+
+            ArrayList<String> branchNames = new ArrayList<>();
+            for (int i = 0; i < branchModels.size(); i++) {
+                branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
+            }
+
+            isFirst = true;
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, branchNames);
+            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+            branchSpinner.setAdapter(spinnerAdapter);
+
+            branchSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    if (isFirst) {
+                        isFirst = false;
+                        return;
+                    }
+                    branchEditText.setText(branchNames.get(i));
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(UpdateProfile.this, userId, UsergetApi);
         }
     }
 }

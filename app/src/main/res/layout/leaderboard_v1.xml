@@ -511,7 +511,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
-                    app:text="@string/my_team"
+                    app:text="@string/my_branch"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 
