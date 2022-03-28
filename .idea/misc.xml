@@ -82,11 +82,13 @@
         <entry key="app/src/main/res/layout/furnace_building_type_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.22" />
         <entry key="app/src/main/res/layout/furnace_select_image_v1.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.25" />
         <entry key="app/src/main/res/layout/intro_screens.xml" value="0.75" />
         <entry key="app/src/main/res/layout/leaderboard_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_engager.xml" value="0.5252873563218391" />
+        <entry key="app/src/main/res/layout/popup_engager_2.xml" value="0.25" />
         <entry key="app/src/main/res/layout/popup_media.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_options_answers_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_outside_your_intrest.xml" value="0.191015625" />

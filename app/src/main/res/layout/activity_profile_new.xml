@@ -46,7 +46,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout"
-        android:visibility="visible">
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -225,21 +225,24 @@
 
                         <TextView
                             android:id="@+id/count2"
-                            android:layout_width="wrap_content"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:textColor="#353635"
+                            android:gravity="center"
                             android:textFontWeight="600"
                             android:textSize="16dp" />
 
                         <TextView
-                            android:layout_width="wrap_content"
+                            android:id="@+id/scoreTextView"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/count2"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:text="@string/score"
+                            android:gravity="center"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />

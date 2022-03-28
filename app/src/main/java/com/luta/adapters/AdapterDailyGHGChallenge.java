@@ -1,6 +1,7 @@
 package com.luta.adapters;
 
 import android.content.Context;
+import android.content.DialogInterface;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,39 +12,36 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chauthai.swipereveallayout.SwipeRevealLayout;
-import com.chauthai.swipereveallayout.ViewBinderHelper;
 import com.luta.R;
 import com.luta.models.DailyEngagementModel;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 
 public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyGHGChallenge.MyViewHolder> {
 
     private Context context;
     private ArrayList<DailyEngagementModel> dailyEngagementModels;
-    private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
+    //private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
     public boolean isOnBoarding;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
-        private SwipeRevealLayout swipeRevealLayout;
-        private TextView gHGAmountTextView;
-        private TextView travelledKmText;
-        private TextView typeOfTransportText;
-        private TextView deleteButton;
-        private TextView editButton;
-        private TextView ghglabelTextView;
-        private ImageView imageView;
+        //private SwipeRevealLayout swipeRevealLayout;
+        //private TextView deleteButton;
+        //private TextView editButton;
+        private final TextView gHGAmountTextView;
+        private final TextView travelledKmText;
+        private final TextView typeOfTransportText;
+        private final TextView ghglabelTextView;
+        private final ImageView imageView;
 
         MyViewHolder(View view) {
             super(view);
-            swipeRevealLayout = view.findViewById(R.id.swipeRevealLayout);
+            /*swipeRevealLayout = view.findViewById(R.id.swipeRevealLayout);
+            deleteButton = view.findViewById(R.id.deleteButton);
+            editButton = view.findViewById(R.id.editButton);*/
             gHGAmountTextView = view.findViewById(R.id.gHGAmountTextView);
             travelledKmText = view.findViewById(R.id.travelledKmText);
             typeOfTransportText = view.findViewById(R.id.typeOfTransportText);
-            deleteButton = view.findViewById(R.id.deleteButton);
-            editButton = view.findViewById(R.id.editButton);
             ghglabelTextView = view.findViewById(R.id.ghglabelTextView);
             imageView = view.findViewById(R.id.imageView);
         }
@@ -52,7 +50,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     public AdapterDailyGHGChallenge(Context context, ArrayList<DailyEngagementModel> dailyEngagementModels) {
         this.context = context;
         this.dailyEngagementModels = dailyEngagementModels;
-        viewBinderHelper.setOpenOnlyOne(true);
+        //viewBinderHelper.setOpenOnlyOne(true);
     }
 
     @NonNull
@@ -68,15 +66,15 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         DailyEngagementModel dailyEngagementModel = dailyEngagementModels.get(position);
 
-        viewBinderHelper.bind(holder.swipeRevealLayout, String.valueOf(dailyEngagementModel.id));
+        /*viewBinderHelper.bind(holder.swipeRevealLayout, String.valueOf(dailyEngagementModel.id));
 
         if ((dailyEngagementModel.creationTimestamp * 1000) > (Calendar.getInstance().getTimeInMillis() - (24 * 60 * 60 * 1000))) {
             viewBinderHelper.unlockSwipe(String.valueOf(dailyEngagementModel.id));
         } else {
             viewBinderHelper.lockSwipe(String.valueOf(dailyEngagementModel.id));
-        }
+        }*/
 
-        holder.editButton.setVisibility(View.VISIBLE);
+        //holder.editButton.setVisibility(View.VISIBLE);
 
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
             holder.typeOfTransportText.setText(context.getString(R.string.my_car_text));
@@ -109,7 +107,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
         }
 
-        holder.editButton.setOnClickListener(view -> {
+        /*holder.editButton.setOnClickListener(view -> {
             if (isOnBoarding) {
                 EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
                 editDailyEntryLocal.editLocal(position);
@@ -121,7 +119,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
         holder.deleteButton.setOnClickListener(view -> {
             showAlert(dailyEngagementModel, position);
-        });
+        });*/
+
+        holder.itemView.setOnClickListener(view -> showAlertForactions(dailyEngagementModel, position));
     }
 
     @Override
@@ -162,6 +162,28 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    private void showAlertForactions(DailyEngagementModel dailyEngagementModel, int position) {
+        String[] actions = {"Edit", "Delete"};
+
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setItems(actions, (dialog, which) -> {
+            dialog.dismiss();
+
+            if (which == 0) {
+                if (isOnBoarding) {
+                    EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
+                    editDailyEntryLocal.editLocal(position);
+                } else {
+                    EditDailyEntry editDailyEntryLocal = (EditDailyEntry) context;
+                    editDailyEntryLocal.editDaily(dailyEngagementModel);
+                }
+            } else {
+                showAlert(dailyEngagementModel, position);
+            }
+        });
+        builder.show();
     }
 }
 

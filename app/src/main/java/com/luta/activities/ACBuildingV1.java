@@ -5,11 +5,15 @@ import static com.luta.utils.Commons.userId;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 
 import com.google.gson.JsonElement;
 import com.luta.R;
@@ -133,15 +137,46 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
                 userModel.location_permission_give = "0";
             } else {
                 userModel.location_permission_give = "1";
-                /*startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                        Uri.fromParts("package", getPackageName(), null)));*/
+
+                showlocation();
             }
-            updateUser(this, userModel, "updateUser");
         }
     }
 
     @Override
     public void onBackPressed() {
 
+    }
+
+    private void showlocation() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(getString(R.string.confirm_location))
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                    Uri uri = Uri.fromParts("package", getPackageName(), null);
+                    intent.setData(uri);
+                    startActivityForResult(intent, 121);
+                })
+                .setNegativeButton("No", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    notGranted = true;
+                    userModel.location_permission_give = "0";
+                    updateUser(this, userModel, "updateUser");
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 121) {
+            updateUser(this, userModel, "updateUser");
+        }
     }
 }

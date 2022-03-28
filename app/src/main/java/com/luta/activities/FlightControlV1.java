@@ -1,6 +1,9 @@
 package com.luta.activities;
 
+import android.app.ActivityManager;
+import android.content.Context;
 import android.content.Intent;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -8,8 +11,11 @@ import android.widget.TextView;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.baseclass.BaseActivity;
+import com.luta.database.AppDatabase;
+import com.luta.entities.Trip;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.UserModel;
+import com.luta.services.LocationService;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
@@ -53,6 +59,12 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
+
+            if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("1")){
+                if (checkPermission()) {
+                    setTripId();
+                }
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.updateUser)) {
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
             LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis() - (2*60*60*1000)).apply();
@@ -71,4 +83,29 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
     public void onBackPressed() {
 
     }
+
+    private void setTripId() {
+        AsyncTask.execute(() -> {
+
+            Trip trip = new Trip();
+            trip.created = Calendar.getInstance().getTimeInMillis();
+            AppDatabase.getInstance(this).tripDao().insert(trip);
+
+            Commons.tripId = AppDatabase.getInstance(this).tripDao().getLastId();
+            LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
+
+            Intent serviceIntent = new Intent(this, LocationService.class);
+            startService(serviceIntent);
+            //bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
+        });
+    }
+    /*private boolean isMyServiceRunning(Class<?> serviceClass) {
+        ActivityManager manager = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.getName().equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }*/
 }

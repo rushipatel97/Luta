@@ -683,11 +683,11 @@ public class Commons {
                     speed = speed / tripDetails.size();
 
                     String modeOfTransportation = "";
-                    if (speed <= 10) {
+                    if (speed <= 5) {
                         modeOfTransportation = "5";
-                    } else if (speed > 10 && speed <= 20) {
+                    } else if (speed > 5 && speed <= 10) {
                         modeOfTransportation = "4";
-                    } else if (speed > 20) {
+                    } else if (speed > 10) {
                         modeOfTransportation = "0";
                     }
 

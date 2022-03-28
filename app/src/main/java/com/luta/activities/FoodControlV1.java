@@ -59,10 +59,17 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             /*Intent intent = new Intent(this, RBCHomeScreen.class);
             startActivity(intent);
             finish();*/
-            Intent intent = new Intent(this, ChooseYourInterest.class);
+            /*Intent intent = new Intent(this, ChooseYourInterest.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             intent.putExtra("userModel", userModel);
             intent.putExtra("isOnboarding", true);
+            startActivity(intent);
+            finish();*/
+
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromOnBoarding", true);
+            intent.putExtra("userModel", userModel);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();
         }

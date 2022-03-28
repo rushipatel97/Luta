@@ -239,6 +239,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (searchIcon.getVisibility() != View.VISIBLE) {
                 searchIcon.setVisibility(View.VISIBLE);
             }
+
+            if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
+                Intent intent = new Intent(this, ChooseYourInterest.class);
+                intent.putExtra("userModel", userModel);
+                intent.putExtra("isSignup", true);
+                startActivityForResult(intent, 125);
+            }
         } else if (pageNum == 4) {
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
@@ -337,7 +344,21 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
             }
 
-            counter();
+            if (isInterestUpdated) {
+                isInterestUpdated = false;
+                if (ask != null) {
+                    ask.pageNumber = 1;
+                    ask.pastVisiblesItems = 0;
+                    ask.visibleItemCount = 0;
+                    ask.totalItemCount = 0;
+                    ask.totalitems = 0;
+                    ask.loading = true;
+                    ask.questionModels.clear();
+                }
+                getQuestionV1(this, 1, getQuestionsRefreshApi);
+            } else {
+                counter();
+            }
         } else if (apiTag.equalsIgnoreCase(getFood)) {
             foodModels = FoodModel.getFood(jsonElement);
 
@@ -520,20 +541,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     progressDialog.dismiss();
                 }
 
-                if (isInterestUpdated) {
-                    isInterestUpdated = false;
-                    if (ask != null) {
-                        ask.pageNumber = 1;
-                        ask.pastVisiblesItems = 0;
-                        ask.visibleItemCount = 0;
-                        ask.totalItemCount = 0;
-                        ask.totalitems = 0;
-                        ask.loading = true;
-                        ask.questionModels.clear();
-                    }
-                    getQuestionV1(this, 1, getQuestionsRefreshApi);
-                }
-
                 if (getIntent().getBooleanExtra("fromNotification", false) &&
                         getIntent().getBooleanExtra("notifyType", false)) {
                     String notification_id = getIntent().getStringExtra("notification_id");
@@ -547,12 +554,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     intent.putExtra("isDynamicLink", true);
                     intent.putExtra("questionId", Integer.parseInt(notification_id));
                     startActivityForResult(intent, 333);
-                } else if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
+                }/* else if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
                     Intent intent = new Intent(this, ChooseYourInterest.class);
                     intent.putExtra("userModel", userModel);
                     intent.putExtra("isSignup", true);
                     startActivityForResult(intent, 125);
-                }
+                }*/
             }, 200);
         }
     }
@@ -701,9 +708,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_impact_reduced, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
-        closeImageView.setOnClickListener(view -> {
-            changePwBottomSheet.dismiss();
-        });
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
 
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);

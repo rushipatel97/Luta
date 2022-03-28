@@ -29,6 +29,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.R;
 import com.luta.adapters.AdapterFeedQAndA;
@@ -51,6 +53,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private TextView count;
     private TextView count1;
     private TextView count2;
+    private TextView scoreTextView;
     private TextView count3;
     private CircleImageView profileImageView;
     private TextView followTextView;
@@ -86,6 +89,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         count = findViewById(R.id.count);
         count1 = findViewById(R.id.count1);
         count2 = findViewById(R.id.count2);
+        scoreTextView = findViewById(R.id.scoreTextView);
         count3 = findViewById(R.id.count3);
         followTextView = findViewById(R.id.followTextView);
         followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
@@ -104,8 +108,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         });
 
         count2.setOnClickListener(view -> showEngagerDialog());
+        scoreTextView.setOnClickListener(view -> showEngagerDialog());
 
-        designationTextView.setOnClickListener(view -> showEngagerDialog());
+        designationTextView.setOnClickListener(view -> showEngagerDialog2());
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
@@ -305,10 +310,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         }
     }
 
-    private void showEngagerDialog() {
+    private void showEngagerDialog2() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.popup_engager);
+        dialog.setContentView(R.layout.popup_engager_2);
 
         TextView okText = dialog.findViewById(R.id.okText);
 
@@ -316,5 +321,20 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
+    }
+
+    public void showEngagerDialog() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_engager, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

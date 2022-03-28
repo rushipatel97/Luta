@@ -1,4 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="10dp"
+    android:layout_marginTop="10dp"
+    android:layout_marginBottom="2dp"
+    android:background="@drawable/white_box"
+    android:elevation="3dp">
+
+    <ImageView
+        android:id="@+id/imageView"
+        android:layout_width="60dp"
+        android:layout_height="60dp"
+        android:layout_marginEnd="10dp"
+        android:padding="10dp"
+        android:scaleType="fitCenter"
+        android:tint="@color/appGreen"
+        android:contentDescription="@string/app_name" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_toEndOf="@id/imageView"
+        android:weightSum="3"
+        android:baselineAligned="false">
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/typeOfTransportText"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_marginEnd="10dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="bottom"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@id/typeOfTransportText"
+                android:fontFamily="@font/poppins_regular"
+                android:text="@string/transport"
+                android:textColor="@color/textGrey"
+                android:textSize="12dp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/travelledKmText"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="bottom"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="12dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@id/travelledKmText"
+                android:fontFamily="@font/poppins_regular"
+                android:text="@string/travelled"
+                android:textColor="@color/textGrey"
+                android:textSize="12dp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <TextView
+                android:id="@+id/gHGAmountTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:ellipsize="end"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="bottom"
+                android:maxLines="1"
+                android:textColor="@color/black"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/ghglabelTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="30dp"
+                android:layout_below="@id/gHGAmountTextView"
+                android:fontFamily="@font/poppins_regular"
+                android:text="@string/ghg"
+                android:textColor="@color/textGrey"
+                android:textSize="14dp" />
+        </RelativeLayout>
+
+
+    </LinearLayout>
+
+</RelativeLayout><!--
+<?xml version="1.0" encoding="utf-8"?>
 <com.chauthai.swipereveallayout.SwipeRevealLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/swipeRevealLayout"
@@ -7,7 +118,7 @@
     app:dragEdge="right"
     app:mode="normal">
 
-    <!-- Your secondary layout here -->
+    &lt;!&ndash; Your secondary layout here &ndash;&gt;
     <FrameLayout
         android:layout_width="135dp"
         android:layout_height="wrap_content"
@@ -48,7 +159,7 @@
 
     </FrameLayout>
 
-    <!-- Your main layout here -->
+    &lt;!&ndash; Your main layout here &ndash;&gt;
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -166,3 +277,4 @@
         </RelativeLayout>
     </FrameLayout>
 </com.chauthai.swipereveallayout.SwipeRevealLayout>
+-->
