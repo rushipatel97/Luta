@@ -12,7 +12,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
-import com.luta.activities.QAndAListing;
+import com.luta.activities.AnswersScreen;
 import com.luta.models.NotificationsModel;
 
 import java.text.ParseException;
@@ -62,7 +62,7 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                     model.notification_type.equalsIgnoreCase("10") ||
                     model.notification_type.equalsIgnoreCase("11") ||
                     model.notification_type.equalsIgnoreCase("12")) {
-                Intent intent = new Intent(context, QAndAListing.class);
+                Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("questionId", model.fk_reference_id);
                 context.startActivity(intent);

@@ -41,6 +41,7 @@ import java.util.Collections;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
+import static com.luta.utils.Commons.dpToPx;
 import static com.luta.utils.Commons.getDateString;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -377,11 +378,6 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
                 }
             }
         }
-    }
-
-    public static int dpToPx(int dp, Context context) {
-        //   return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
     }
 
     public int getHeight() {

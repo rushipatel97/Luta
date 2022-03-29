@@ -43,7 +43,7 @@ public class WelcomeScreen extends AppCompatActivity {
                         } else if (deepLinkStr.contains("questionId=")) {
                             String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
-                            Intent intent = new Intent(WelcomeScreen.this, QAndAListing.class);
+                            Intent intent = new Intent(WelcomeScreen.this, AnswersScreen.class);
                             intent.putExtra("isDynamicLink", true);
                             intent.putExtra("questionId", Integer.parseInt(questionId));
                             startActivity(intent);

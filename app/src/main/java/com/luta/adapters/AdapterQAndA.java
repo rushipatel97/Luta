@@ -1,5 +1,8 @@
 package com.luta.adapters;
 
+import static com.luta.utils.Commons.getDateString;
+import static com.luta.utils.Commons.showSnackbar;
+
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
@@ -19,7 +22,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.R;
-import com.luta.activities.QAndAListing;
 import com.luta.activities.ReplyScreen;
 import com.luta.models.AnswerModel;
 import com.luta.utils.Commons;
@@ -28,9 +30,6 @@ import com.luta.utils.LutaPreferences;
 import java.util.ArrayList;
 
 import de.hdodenhof.circleimageview.CircleImageView;
-
-import static com.luta.utils.Commons.getDateString;
-import static com.luta.utils.Commons.showSnackbar;
 
 public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder> {
 
@@ -131,7 +130,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         AdapterQAndA addReceiptsAdapter = (AdapterQAndA) holder.replyRecyclerView.getAdapter();
         if (addReceiptsAdapter != null) {
             setAdapterFollow(addReceiptsAdapter, followingUserId, isFollow);
-        }else{
+        } else {
             Log.d("Perform", "Nothing");
         }
 
@@ -283,7 +282,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         }
     }
 
-    private void setAdapterFollow(AdapterQAndA adapterQAndA, int userId, boolean isFollow){
+    private void setAdapterFollow(AdapterQAndA adapterQAndA, int userId, boolean isFollow) {
         if (adapterQAndA != null && followingUserId != 0) {
             for (int i = 0; i < adapterQAndA.answerModels.size(); i++) {
                 if (adapterQAndA.answerModels.get(i).userModel.id == userId) {

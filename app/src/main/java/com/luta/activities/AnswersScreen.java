@@ -3,7 +3,7 @@ package com.luta.activities;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
-import static com.luta.activities.QAndAListing.dpToPx;
+import static com.luta.utils.Commons.dpToPx;
 import static com.luta.utils.Commons.callGalleryPermission;
 import static com.luta.utils.Commons.galleryPermissionCheck;
 import static com.luta.utils.Commons.getLevel;
@@ -128,7 +128,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
-        questionModel = getIntent().getParcelableExtra("questionModel");
+        //questionModel = getIntent().getParcelableExtra("questionModel");
 
         scrollView = findViewById(R.id.scrollView);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
@@ -338,12 +338,15 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
-        getQuestionById(this, questionModel.id, Commons.getQuestionsBYidApi);
+        int questionId = getIntent().getIntExtra("questionId", 0);
+        getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if(apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)){
+
+            questionModel = QuestionModel.questionModel(jsonElement);
 
             Glide.with(this).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(userImageview);
             userImageview.setOnClickListener(view -> Commons.displayImage(this, userImageview));

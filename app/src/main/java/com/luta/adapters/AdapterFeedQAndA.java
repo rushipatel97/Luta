@@ -149,6 +149,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.descriptionTextView.setOnClickListener(view -> {
                 Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("questionModel", questionModel);
+                intent.putExtra("questionId", questionModel.id);
                 ((Activity)context).startActivityForResult(intent, 112);
             });
 
@@ -229,6 +230,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         holder.itemView.setOnClickListener(view -> {
             Intent intent = new Intent(context, AnswersScreen.class);
             intent.putExtra("questionModel", questionModel);
+            intent.putExtra("questionId", questionModel.id);
             ((Activity)context).startActivityForResult(intent, 112);
         });
 

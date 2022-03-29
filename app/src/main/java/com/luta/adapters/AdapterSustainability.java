@@ -69,16 +69,14 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
 
         holder.imageView.setOnClickListener(view -> {
             if (bools.get(position)) {
-                if (position == 2) {
+                if (models.get(position).contains("furnace")) {
+                    showAlert(position, "Are you sure you want to upgrade furnace?");
+                } else if (models.get(position).contains("conditioner")) {
+                    showAlert(position, "Are you sure you want to upgrade air conditioner?");
+                } else if (models.get(position).contains("tree")) {
                     Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);
                     context.startActivity(intent);
-                } else {
-                    if (models.get(position).contains("furnace")) {
-                        showAlert(position, "Are you sure you want to upgrade furnace?");
-                    } else if (models.get(position).contains("conditioner")) {
-                        showAlert(position, "Are you sure you want to upgrade air conditioner?");
-                    }
                 }
             }
         });

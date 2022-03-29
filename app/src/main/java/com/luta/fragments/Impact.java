@@ -1,8 +1,11 @@
 package com.luta.fragments;
 
+import static com.luta.utils.Commons.checkTime;
+
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,7 +34,6 @@ import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 
 public class Impact extends Fragment {
 
@@ -180,115 +182,49 @@ public class Impact extends Fragment {
     }
 
     public void setVisibilityForFoodFLight(ArrayList<FoodModel> foodModels, ArrayList<FlightModel> flightModels) {
-
-        if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
-            if (foodModels.size() == 0) {
-                addYourFoodTextView.setVisibility(View.VISIBLE);
-            } else {
-                FoodModel foodModel = foodModels.get(foodModels.size() - 1);
-                if (getDaysApi(foodModel.creationTimestamp) > IntervalCount) {
-                    addYourFoodTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFoodTextView.setVisibility(View.GONE);
-                }
-            }
-        } else {
-            addYourFoodTextView.setVisibility(View.GONE);
-        }
-
-        if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
-            if (flightModels.size() == 0) {
-                addYourFlightTextView.setVisibility(View.VISIBLE);
-            } else {
-                FlightModel flightModel = flightModels.get(flightModels.size() - 1);
-                if (getDaysApi(flightModel.creationTimestamp) > IntervalCount) {
-                    addYourFlightTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFlightTextView.setVisibility(View.GONE);
-                }
-            }
-        } else {
-            addYourFlightTextView.setVisibility(View.GONE);
-        }
-
-        /*if (isFood) {
+        if (checkTime()) {
             if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
-                if (isOnboarding) {
+                if (foodModels.size() == 0) {
                     addYourFoodTextView.setVisibility(View.VISIBLE);
                 } else {
-                    this.foodModel = foodModel;
-                    if (createTimeStamp == 0) {
-                        int days = getDays(isFood);
-                        if (days > IntervalCount) {
-                            addYourFoodTextView.setVisibility(View.VISIBLE);
-                        } else {
-                            addYourFoodTextView.setVisibility(View.GONE);
-                        }
+                    FoodModel foodModel = foodModels.get(foodModels.size() - 1);
+                    if (DateUtils.isToday(foodModel.creationTimestamp)) {
+                        addYourFoodTextView.setVisibility(View.GONE);
                     } else {
-                        if (getDaysApi(createTimeStamp) > IntervalCount) {
-                            addYourFoodTextView.setVisibility(View.VISIBLE);
-                        } else {
-                            addYourFoodTextView.setVisibility(View.GONE);
-                        }
+                        addYourFoodTextView.setVisibility(View.VISIBLE);
                     }
                 }
             } else {
                 addYourFoodTextView.setVisibility(View.GONE);
             }
-        } else {
+
             if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
-                if (isOnboarding) {
-                    addYourFlightTextView.setVisibility(View.VISIBLE);
-                } else {
-                    this.flightModel = flightModel;
-                    if (createTimeStamp == 0) {
-                        int days = getDays(isFood);
-                        if (days > IntervalCount) {
-                            addYourFlightTextView.setVisibility(View.VISIBLE);
-                        } else {
-                            addYourFlightTextView.setVisibility(View.GONE);
-                        }
+
+                long l = LutaPreferences.getInstance().getPref().getLong(Commons.flighDate, 0);
+
+                if (!DateUtils.isToday(l)) {
+                    if (flightModels.size() == 0) {
+                        addYourFlightTextView.setVisibility(View.VISIBLE);
                     } else {
-                        if (getDaysApi(createTimeStamp) > IntervalCount) {
-                            addYourFlightTextView.setVisibility(View.VISIBLE);
-                        } else {
+                        FlightModel flightModel = flightModels.get(flightModels.size() - 1);
+                        if (DateUtils.isToday(flightModel.creationTimestamp)) {
                             addYourFlightTextView.setVisibility(View.GONE);
+                        } else {
+                            addYourFlightTextView.setVisibility(View.VISIBLE);
                         }
                     }
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
                 }
+
             } else {
                 addYourFlightTextView.setVisibility(View.GONE);
             }
-        }*/
-        setData();
-    }
-
-    private int getDays(boolean isFood) {
-        Calendar cal = Calendar.getInstance();
-
-        long timestamp;
-        if (isFood) {
-            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.foodDate, 0);
         } else {
-            timestamp = LutaPreferences.getInstance().getPref().getLong(Commons.flighDate, 0);
+            addYourFlightTextView.setVisibility(View.GONE);
+            addYourFoodTextView.setVisibility(View.GONE);
         }
-        long diff = timestamp - cal.getTimeInMillis();
-        long seconds = diff / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-        //return (int) (hours / 24);
-        return (int) (hours);
-    }
-
-    private int getDaysApi(long timestamp) {
-        Calendar cal = Calendar.getInstance();
-
-        long diff = timestamp - cal.getTimeInMillis();
-        long seconds = diff / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-        //return (int) (hours / 24);
-        return (int) (hours);
+        setData();
     }
 
     @Override

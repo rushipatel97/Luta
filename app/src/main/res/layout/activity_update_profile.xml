@@ -142,6 +142,7 @@
         android:textSize="12.5dp" />
 
     <com.luta.utils.NDSpinner
+        android:visibility="gone"
         android:id="@+id/branchSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"

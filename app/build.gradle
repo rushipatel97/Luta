@@ -108,6 +108,7 @@ dependencies {
     annotationProcessor "androidx.room:room-compiler:$room_version"
     implementation 'com.google.android.gms:play-services-location:19.0.1'
     implementation 'com.google.android.gms:play-services-maps:18.0.2'
+    implementation 'com.github.MdFarhanRaja:SearchableSpinner:2.0'
 }
 
 apply plugin: 'com.google.gms.google-services'

@@ -135,9 +135,9 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
 
             if (notGranted) {
                 userModel.location_permission_give = "0";
+                updateUser(this, userModel, "updateUser");
             } else {
                 userModel.location_permission_give = "1";
-
                 showlocation();
             }
         }

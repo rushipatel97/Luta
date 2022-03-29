@@ -4,9 +4,6 @@ import static com.luta.utils.Commons.UserPutApi;
 import static com.luta.utils.Commons.UsergetApi;
 
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -19,9 +16,10 @@ import com.luta.models.BranchModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
-import com.luta.utils.NDSpinner;
 
 import java.util.ArrayList;
+
+import in.galaxyofandroid.spinerdialog.SpinnerDialog;
 
 public class UpdateProfile extends BaseActivity implements ResponseInterface {
 
@@ -30,9 +28,10 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
     private EditText branchEditText;
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
     private boolean isFirst;
-    private NDSpinner branchSpinner;
+    //private NDSpinner branchSpinner;
     private String provinceEditTextStr = "";
     private UserModel userModel;
+    private SpinnerDialog spinnerDialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,17 +45,14 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         userNameEditText = findViewById(R.id.userNameEditText);
         postalCodeEditText = findViewById(R.id.postalCodeEditText);
         branchEditText = findViewById(R.id.branchEditText);
-        branchSpinner = findViewById(R.id.branchSpinner);
+        //branchSpinner = findViewById(R.id.branchSpinner);
 
         TextView updateButton = findViewById(R.id.updateButton);
         backIcon.setOnClickListener(view -> finish());
 
-        String postalCode = LutaPreferences.getInstance().getPref().getString(Commons.postalCode, "");
-        String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-
         //UserModel userModel = getIntent().getParcelableExtra("userModel");
 
-        branchEditText.setOnClickListener(view -> branchSpinner.performClick());
+        branchEditText.setOnClickListener(view -> spinnerDialog.showSpinerDialog());
 
         updateButton.setOnClickListener(view -> {
             String userNameString = userNameEditText.getText().toString().trim();
@@ -130,8 +126,9 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
             for (int i = 0; i < branchModels.size(); i++) {
                 branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
             }
+            showSPinner();
 
-            isFirst = true;
+            /*isFirst = true;
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, branchNames);
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
             branchSpinner.setAdapter(spinnerAdapter);
@@ -150,10 +147,25 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
                 public void onNothingSelected(AdapterView<?> adapterView) {
 
                 }
-            });
+            });*/
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             getUserDetailsById(UpdateProfile.this, userId, UsergetApi);
         }
+    }
+
+    private void showSPinner() {
+        ArrayList<String> branchNames = new ArrayList<>();
+        for (int i = 0; i < branchModels.size(); i++) {
+            branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
+        }
+
+        //spinnerDialog = new SpinnerDialog(this, branchNames, "Select Branch", "Close");// With No Animation
+        spinnerDialog = new SpinnerDialog(this, branchNames, "Select Branch"/*, R.style.DialogAnimations_SmileWindow*/, "");// With 	Animation
+
+        spinnerDialog.setCancellable(true); // for cancellable
+        spinnerDialog.setShowKeyboard(false);// for open keyboard by default
+
+        spinnerDialog.bindOnSpinerListener((item, position) -> branchEditText.setText(branchNames.get(position)));
     }
 }

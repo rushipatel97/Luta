@@ -13,6 +13,7 @@ import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
@@ -584,8 +585,6 @@ public class Commons {
 
     public static void displayImage(Context context, ImageView imageView) {
         ImagePopup imagePopup = new ImagePopup(context);
-        imagePopup.setWindowHeight(800); // Optional
-        imagePopup.setWindowWidth(800); // Optional
         imagePopup.setBackgroundColor(Color.BLACK);  // Optional
         imagePopup.setFullScreen(true); // Optional
         imagePopup.setHideCloseIcon(true);  // Optional
@@ -738,5 +737,39 @@ public class Commons {
         value = value * factor;
         long tmp = Math.round(value);
         return (double) tmp / factor;
+    }
+
+    public static boolean checkTime() {
+        try {
+            if (Calendar.getInstance().get(Calendar.DAY_OF_WEEK) != Calendar.SUNDAY) {
+                return false;
+            }
+
+            Calendar fromTime = Calendar.getInstance();
+            fromTime.set(Calendar.HOUR_OF_DAY, 12);
+            fromTime.set(Calendar.MINUTE, 0);
+            fromTime.set(Calendar.SECOND, 0);
+
+            Calendar toTime = Calendar.getInstance();
+            toTime.set(Calendar.HOUR_OF_DAY, 23);
+            toTime.set(Calendar.MINUTE, 59);
+            toTime.set(Calendar.SECOND, 59);
+
+            Calendar currentTime = Calendar.getInstance();
+            currentTime.set(Calendar.HOUR_OF_DAY, Calendar.HOUR_OF_DAY);
+            currentTime.set(Calendar.MINUTE, Calendar.MINUTE);
+
+            if (currentTime.after(fromTime) && currentTime.before(toTime)) {
+                return true;
+            }
+        } catch (Exception e) {
+            return false;
+        }
+        return false;
+    }
+
+    public static int dpToPx(int dp, Context context) {
+        //   return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
+        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
     }
 }

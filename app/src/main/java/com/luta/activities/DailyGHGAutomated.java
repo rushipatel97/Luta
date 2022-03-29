@@ -17,9 +17,11 @@ import android.content.Intent;
 import android.content.ServiceConnection;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.provider.Settings;
 import android.text.Html;
 import android.text.format.DateFormat;
 import android.util.Log;
@@ -216,6 +218,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         nodataTextView = findViewById(R.id.nodataTextView);
         ImageView addDataIcon = findViewById(R.id.addDataIcon);
         ImageView backIcon = findViewById(R.id.backIcon);
+
+        nodataTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            Uri uri = Uri.fromParts("package", getPackageName(), null);
+            intent.setData(uri);
+            startActivityForResult(intent, 121);
+        });
 
         backIcon.setOnClickListener(view -> {
             finish();

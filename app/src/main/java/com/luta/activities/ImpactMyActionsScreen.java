@@ -123,21 +123,29 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     }
                 }
 
-                bools.add(true);
-                actionable.add(true);
-                messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));
+                if (!sustainabilityModels.get(0).plant_trees_hint.equalsIgnoreCase("")) {
+                    bools.add(true);
+                    actionable.add(true);
+                    messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));
+                }
 
-                bools.add(false);
-                actionable.add(false);
-                messages.add(sustainabilityModels.get(0).daily_travel_hint);
+                if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
+                    bools.add(false);
+                    actionable.add(false);
+                    messages.add(sustainabilityModels.get(0).daily_travel_hint);
+                }
 
-                bools.add(false);
-                actionable.add(false);
-                messages.add((sustainabilityModels.get(0).public_transport_hint));
+                if (!sustainabilityModels.get(0).public_transport_hint.equalsIgnoreCase("")) {
+                    bools.add(false);
+                    actionable.add(false);
+                    messages.add((sustainabilityModels.get(0).public_transport_hint));
+                }
 
-                bools.add(false);
-                actionable.add(false);
-                messages.add((sustainabilityModels.get(0).daily_commute_hint));
+                if (!sustainabilityModels.get(0).daily_commute_hint.equalsIgnoreCase("")) {
+                    bools.add(false);
+                    actionable.add(false);
+                    messages.add((sustainabilityModels.get(0).daily_commute_hint));
+                }
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
                     bools.add(false);

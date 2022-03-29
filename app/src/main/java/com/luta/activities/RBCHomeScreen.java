@@ -550,7 +550,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         readOneMessage(this, alert_id, "accesstoken");
                     }
 
-                    Intent intent = new Intent(RBCHomeScreen.this, QAndAListing.class);
+                    Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
                     intent.putExtra("isDynamicLink", true);
                     intent.putExtra("questionId", Integer.parseInt(notification_id));
                     startActivityForResult(intent, 333);
@@ -656,7 +656,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         } else if (deepLinkStr.contains("uid=")) {
                             String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
-                            Intent intent = new Intent(RBCHomeScreen.this, QAndAListing.class);
+                            Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
                             intent.putExtra("isDynamicLink", true);
                             intent.putExtra("questionId", Integer.parseInt(questionId));
                             startActivity(intent);

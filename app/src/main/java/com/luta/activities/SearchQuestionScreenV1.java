@@ -40,6 +40,8 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
         TextView cancelTextView = findViewById(R.id.cancelTextView);
         cancelTextView.setOnClickListener(view -> finish());
 
+        searchEditText.setHint(getString(R.string.search));
+
         searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {

@@ -85,7 +85,9 @@ public class Splash extends AppCompatActivity {
     private Intent getHomeIntent(Intent home) {
         home.putExtra("fromNotification", true);
         home.putExtra("notification_id", getIntent().getExtras().get("notification_id").toString());
-        home.putExtra("alert_id", getIntent().getExtras().get("alert_id").toString());
+        if (getIntent().getExtras().get("alert_id") != null) {
+            home.putExtra("alert_id", getIntent().getExtras().get("alert_id").toString());
+        }
         home.putExtra("notifyType", isQuestion());
         return home;
     }

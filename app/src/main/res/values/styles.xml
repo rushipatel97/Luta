@@ -64,4 +64,10 @@
         parent="Widget.Design.BottomSheet.Modal">
         <item name="android:background">@drawable/white_curve_top_bg</item>
     </style>
+
+    <style name="DialogAnimations" />
+    <style name="DialogAnimations.SmileWindow">
+        <item name="android:windowEnterAnimation">@anim/slide_in_bottom</item>
+        <item name="android:windowExitAnimation">@anim/slide_out_top</item>
+    </style>
 </resources>

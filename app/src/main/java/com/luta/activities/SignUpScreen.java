@@ -11,8 +11,6 @@ import android.text.Html;
 import android.util.Patterns;
 import android.view.View;
 import android.view.WindowManager;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -29,7 +27,6 @@ import com.luta.models.FurnaceAuditModel;
 import com.luta.models.UserModel;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
-import com.luta.utils.NDSpinner;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
@@ -37,6 +34,7 @@ import java.util.Arrays;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import in.galaxyofandroid.spinerdialog.SpinnerDialog;
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class SignUpScreen extends BaseActivity implements ResponseInterface {
@@ -51,8 +49,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     private boolean isAcAuditSignup;
     private boolean isAutomobileAuditSignup;
     private EditText provinceEditText;
-    private NDSpinner provinceSpinner;
-    private boolean isFirst;
+    private SpinnerDialog spinnerDialog;
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
 
     @Override
@@ -77,9 +74,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
         provinceEditText = findViewById(R.id.provinceEditText);
-        provinceSpinner = findViewById(R.id.provinceSpinner);
 
-        provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
+        provinceEditText.setOnClickListener(view -> spinnerDialog.showSpinerDialog());
 
         String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
                 + "</font><font color=#0150A5>" + getString(R.string.login_now) + "</font>";
@@ -162,22 +158,17 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
 
-            if (passwordStr.length() < 6){
+            if (passwordStr.length() < 6) {
                 showSnackbar(SignUpScreen.this, getString(R.string.password_validation2), false);
                 return;
             }
 
             Pattern regex = Pattern.compile("[^a-z0-9 ]", Pattern.CASE_INSENSITIVE);
             Matcher matcher = regex.matcher(passwordStr);
-            if(!matcher.find()) {
+            if (!matcher.find()) {
                 showSnackbar(SignUpScreen.this, getString(R.string.password_validation), false);
                 return;
             }
-
-            /*if (postalStr.equalsIgnoreCase("")) {
-                showSnackbar(SignUpScreen.this, "Please enter postal code", false);
-                return;
-            }*/
 
             int deepLinkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.deepLink, 0);
 
@@ -263,26 +254,21 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
                 branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
             }
 
-            isFirst = true;
-            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, branchNames);
-            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
-            provinceSpinner.setAdapter(spinnerAdapter);
-
-            provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                @Override
-                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                    if (isFirst) {
-                        isFirst = false;
-                        return;
-                    }
-                    provinceEditText.setText(branchNames.get(i));
-                }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> adapterView) {
-
-                }
-            });
+            showSPinner();
         }
+    }
+
+    private void showSPinner() {
+        ArrayList<String> branchNames = new ArrayList<>();
+        for (int i = 0; i < branchModels.size(); i++) {
+            branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
+        }
+
+        spinnerDialog = new SpinnerDialog(this, branchNames, "Select Branch"/*, R.style.DialogAnimations_SmileWindow*/, "");// With 	Animation
+
+        spinnerDialog.setCancellable(true); // for cancellable
+        spinnerDialog.setShowKeyboard(false);// for open keyboard by default
+
+        spinnerDialog.bindOnSpinerListener((item, position) -> provinceEditText.setText(branchNames.get(position)));
     }
 }

@@ -37,6 +37,7 @@ import com.luta.utils.LutaPreferences;
 import java.util.ArrayList;
 
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.utils.Commons.dpToPx;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
 import static com.luta.utils.Commons.showSnackbar;
 
@@ -162,11 +163,6 @@ public class Ask extends Fragment {
                 }
             }
         }
-    }
-
-    public static int dpToPx(int dp, Context context) {
-        //   return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
-        return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
     }
 
     public int getHeight() {

@@ -114,7 +114,7 @@ public class WebViewActivity extends BaseActivity {
             titleText.setText("Plant Trees");
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
-            myWebView.loadUrl("https://shop.lutaapp.com/products/tree-canada");
+            myWebView.loadUrl("https://shop.lutaapp.com/products/tree-canada-national-greening-program");
         } else if (titleTextValue == 22) {
             titleText.setText(getString(R.string.certificate));
             String url = getIntent().getStringExtra("url");

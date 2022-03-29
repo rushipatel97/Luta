@@ -2,7 +2,7 @@ package com.luta.activities;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-import static com.luta.activities.QAndAListing.dpToPx;
+import static com.luta.utils.Commons.dpToPx;
 import static com.luta.utils.Commons.getLevel;
 import static com.luta.utils.Commons.getOtherUser;
 import static com.luta.utils.Commons.getQuestionsByUser;

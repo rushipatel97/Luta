@@ -94,6 +94,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("5")) {
             holder.typeOfTransportText.setText(context.getString(R.string.walking_text));
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.walk));
+        } else if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("6")) {
+            holder.typeOfTransportText.setText(context.getString(R.string.flight));
+            holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.planev1));
         }
 
         holder.travelledKmText.setText(dailyEngagementModel.travel_kilometers + context.getString(R.string.kms));

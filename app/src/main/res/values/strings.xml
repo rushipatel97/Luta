@@ -534,8 +534,8 @@
     <string name="did_you_eat_beef_or_lamb_this_week">Did you eat beef or lamb this week?</string>
     <string name="do_you_eat_meat">Do you eat meat?</string>
     <string name="did_you_take_a_flight_in_this_week">Did you take a flight in this week?</string>
-    <string name="enter_air_distance">Enter Air Distance</string>
-    <string name="select_flight_option">Select Flight option</string>
+    <string name="enter_air_distance">Enter air distance in km</string>
+    <string name="select_flight_option">Select flight option</string>
     <string name="round_trip">Round Trip</string>
     <string name="one_way">One-way</string>
     <string name="do_you_travel_by_air_every_year">Do you travel by air every year?</string>
@@ -574,8 +574,8 @@
     <string name="food_impact">Food Impact</string>
     <string name="air_travel_impact">Air Travel Impact</string>
     <string name="no_ranking">Not Available</string>
-    <string name="password_validation">Password must include at a minimum of one special character</string>
-    <string name="password_validation2">Password must be a minimum of six characters</string>
+    <string name="password_validation">Password must be six character and at least one special character.</string>
+    <string name="password_validation2">Password must be six character and at least one special character.</string>
     <string name="add_food_impact">Add Food Impact</string>
     <string name="add_air_travel_impact">Add Air Travel Impact</string>
     <string name="app_tour">App Tour</string>
