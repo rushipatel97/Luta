@@ -6,6 +6,7 @@ import static com.luta.application.LutaApplication.getAppContext;
 import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -18,7 +19,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.ImageView;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -27,11 +27,11 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
-import com.ceylonlabs.imageviewpopup.ImagePopup;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.R;
+import com.luta.activities.ImageScreen;
 import com.luta.api.ApiClient;
 import com.luta.database.AppDatabase;
 import com.luta.entities.TripDetails;
@@ -150,7 +150,9 @@ public class Commons {
     public static final String addFood = "addFood";
     public static final String addFlight = "addFlight";
     public static final String getFlight = "getFlight";
+    public static final String getFlightRefresh = "getFlightRefresh";
     public static final String getFood = "getFood";
+    public static final String getFoodRefresh = "getFoodRefresh";
 
     /*Preferences*/
     public static final String furnaceAdded = "furnaceAdded";
@@ -583,15 +585,19 @@ public class Commons {
         methodManager.showSoftInput(view, InputMethodManager.SHOW_IMPLICIT);
     }
 
-    public static void displayImage(Context context, ImageView imageView) {
-        ImagePopup imagePopup = new ImagePopup(context);
+    public static void displayImage(Context context, String url) {
+        Intent intent = new Intent(context, ImageScreen.class);
+        intent.putExtra("url", url);
+        context.startActivity(intent);
+        
+        /*ImagePopup imagePopup = new ImagePopup(context);
         imagePopup.setBackgroundColor(Color.BLACK);  // Optional
         imagePopup.setFullScreen(true); // Optional
         imagePopup.setHideCloseIcon(true);  // Optional
         imagePopup.setImageOnClickClose(true);  // Optional
 
         imagePopup.initiatePopup(imageView.getDrawable()); // Load Image from Drawable
-        imagePopup.viewPopup();
+        imagePopup.viewPopup();*/
     }
 
     public static File createImageFile(Context context) {
@@ -766,6 +772,17 @@ public class Commons {
             return false;
         }
         return false;
+    }
+
+    public static boolean checkTime(long timeStamp) {
+        try {
+            long to = timeStamp + (2 * 60 * 60);
+            long from = Calendar.getInstance().getTimeInMillis()/1000;
+
+            return from > to;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public static int dpToPx(int dp, Context context) {

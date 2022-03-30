@@ -111,7 +111,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         AnswerModel model = models.get(position);
 
         Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
-        holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, holder.userImageview));
+        holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, model.userModel.profile_image));
 
         holder.userNameTextView.setText(model.userModel.full_name);
 
@@ -176,7 +176,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                     intent.putExtra("url", model.MediaPostInfo.get(0).media_url);
                     context.startActivity(intent);
                 } else {
-                    Commons.displayImage(context, holder.mediaImageView);
+                    Commons.displayImage(context, model.MediaPostInfo.get(0).media_url);
                 }
             });
         } else {

@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.R;
 import com.luta.activities.AnswersScreen;
+import com.luta.activities.OtherUserProfileScreen;
 import com.luta.models.NotificationsModel;
 
 import java.text.ParseException;
@@ -65,6 +66,11 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("questionId", model.fk_reference_id);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("13")) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("isDynamicLink", true);
+                intent.putExtra("userId", model.fk_reference_id);
                 context.startActivity(intent);
             }
         });

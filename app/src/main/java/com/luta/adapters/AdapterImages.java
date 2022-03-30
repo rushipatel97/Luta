@@ -96,7 +96,7 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
                 intent.putExtra("url", model.media_url);
                 context.startActivity(intent);
             } else {
-                Commons.displayImage(context, holder.imageView);
+                Commons.displayImage(context, model.media_thumb_url);
             }
         });
     }

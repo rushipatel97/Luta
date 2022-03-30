@@ -119,29 +119,15 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         tabsView.setOnPositionChangedListener(position -> {
             reset();
-
-            int leaderboardType = 1;
-            if (position == 1) {
-                leaderboardType = 2;
-            } else if (position == 2) {
-                leaderboardType = 0;
-            }
-            getUserleaderboardrank(this, leaderboardType, "userRank");
+            getUserleaderboardrank(this, tabsView.getPosition(), "userRank");
         });
 
         tabsViewUsers.setOnPositionChangedListener(position -> {
             reset();
-            if (tabsView.getPosition() == 0) {
-                getweeklyleaderboard(this, position, pageNumber, "weeklyleaderboard");
-            } else if (tabsView.getPosition() == 1) {
-                getmonthlyleaderboard(this, position, pageNumber, "monthlyleaderboard");
-            } else {
-                getalltimeleaderboard(this, position, pageNumber, "alltimeleaderboard");
-            }
+            apicall();
         });
 
         getUserleaderboardrank(this, 1, "userRank");
-        //getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "weeklyleaderboard");
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             scrollView.setOnScrollChangeListener((View.OnScrollChangeListener) (view, scrollX, scrollY, oldScrollX, oldScrollY) -> {
@@ -154,13 +140,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                         isLoading = true;
                         pageNumber = pageNumber + 1;
 
-                        if (tabsView.getPosition() == 0) {
-                            getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "weeklyleaderboard");
-                        } else if (tabsView.getPosition() == 1) {
-                            getmonthlyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "monthlyleaderboard");
-                        } else if (tabsView.getPosition() == 2) {
-                            getalltimeleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "alltimeleaderboard");
-                        }
+                        apicall();
                     }
                 }
             });
@@ -202,24 +182,18 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 followersTextView.setText(userModel.UserFollowersInfo + " followers");
             }
 
-            if (tabsView.getPosition() == 0) {
-                getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "weeklyleaderboard");
-            } else if (tabsView.getPosition() == 1) {
-                getmonthlyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "monthlyleaderboard");
-            } else if (tabsView.getPosition() == 2) {
-                getalltimeleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "alltimeleaderboard");
-            }
-        } else if (apiTag.equalsIgnoreCase("weeklyleaderboard")) {
+            apicall();
+        } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
             rankingLogic(leaderBoardModels, 1);
             setAdapter(leaderBoardModels, 1);
-        } else if (apiTag.equalsIgnoreCase("monthlyleaderboard")) {
+        } else if (apiTag.equalsIgnoreCase("weeklyleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
             rankingLogic(leaderBoardModels, 2);
             setAdapter(leaderBoardModels, 2);
-        } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
+        } else if (apiTag.equalsIgnoreCase("monthlyleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
             rankingLogic(leaderBoardModels, 3);
@@ -261,11 +235,11 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
             String currentRank = "0";
             if (which == 1) {
-                currentRank = leaderBoardModels.get(i).current_weekly_rank;
-            } else if (which == 2) {
-                currentRank = leaderBoardModels.get(i).current_monthly_rank;
-            } else {
                 currentRank = leaderBoardModels.get(i).current_all_time_rank;
+            } else if (which == 2) {
+                currentRank = leaderBoardModels.get(i).current_weekly_rank;
+            } else {
+                currentRank = leaderBoardModels.get(i).current_monthly_rank;
             }
 
             if (currentRank.equalsIgnoreCase("1")) {
@@ -294,7 +268,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel1 != null) {
             firstRankUserName.setText(userModel1.username);
             try {
-                double value = round(Double.parseDouble(score1), 2) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
+                double value = round(Double.parseDouble(score1), 1) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
                 firstScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
@@ -307,7 +281,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel2 != null) {
             secondRankUserName.setText(userModel2.username);
             try {
-                double value = round(Double.parseDouble(score2), 2) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
+                double value = round(Double.parseDouble(score2), 1) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
                 secondScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
@@ -319,7 +293,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         if (userModel3 != null) {
             thirdRankUserName.setText(userModel3.username);
             try {
-                double value = round(Double.parseDouble(score3), 2) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
+                double value = round(Double.parseDouble(score3), 1) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
                 thirdScoreTextView.setText(value + "kg");
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
@@ -373,5 +347,15 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         Intent intent = new Intent(this, OtherUserProfileScreen.class);
         intent.putExtra("userId", id);
         startActivity(intent);
+    }
+
+    private void apicall() {
+        if (tabsView.getPosition() == 0) {
+            getalltimeleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "alltimeleaderboard");
+        } else if (tabsView.getPosition() == 1) {
+            getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "weeklyleaderboard");
+        } else if (tabsView.getPosition() == 2) {
+            getmonthlyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "monthlyleaderboard");
+        }
     }
 }

@@ -89,6 +89,7 @@ public class Splash extends AppCompatActivity {
             home.putExtra("alert_id", getIntent().getExtras().get("alert_id").toString());
         }
         home.putExtra("notifyType", isQuestion());
+        home.putExtra("followUser", isFollowUser());
         return home;
     }
 
@@ -99,10 +100,21 @@ public class Splash extends AppCompatActivity {
                 return nType.equalsIgnoreCase("9") ||
                         nType.equalsIgnoreCase("10") ||
                         nType.equalsIgnoreCase("11") ||
-                        nType.equalsIgnoreCase("12");
+                        nType.equalsIgnoreCase("12") ||
+                        nType.equalsIgnoreCase("13");
             }
         } else if (getIntent().getExtras().containsKey("notifyType")) {
             return getIntent().getBooleanExtra("notifyType", false);
+        }
+        return false;
+    }
+
+    private boolean isFollowUser() {
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
+            String nType = getIntent().getExtras().getString("notification_type");
+            if (nType != null) {
+                return nType.equalsIgnoreCase("13");
+            }
         }
         return false;
     }

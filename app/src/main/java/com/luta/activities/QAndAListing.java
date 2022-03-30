@@ -91,7 +91,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
         backIcon.setOnClickListener(view -> finish());
 
-        shareIcon.setOnClickListener(view -> createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description));
+        shareIcon.setOnClickListener(view -> createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
 
         editText.setOnClickListener(view -> {
             Intent intent = new Intent(this, AskQuestionScreen.class);

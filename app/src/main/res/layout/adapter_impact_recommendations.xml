@@ -10,8 +10,8 @@
         android:layout_height="94dp"
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
-        android:layout_marginBottom="5dp"
         android:layout_marginEnd="20dp"
+        android:layout_marginBottom="5dp"
         android:background="@drawable/impact_rect"
         android:gravity="center|start">
 
@@ -19,13 +19,13 @@
             android:id="@+id/furnaceTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="24dp"
             android:layout_marginEnd="15dp"
-            android:layout_centerVertical="true"
             android:layout_toStartOf="@+id/imageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="Upgrade your furnace to reduce xxx kg"
+            android:text="Upgrade your furnace to reduce xxx kg "
             android:textColor="@color/black"
             android:textSize="14dp" />
 
@@ -33,8 +33,8 @@
             android:id="@+id/imageView"
             android:layout_width="60dp"
             android:layout_height="60dp"
-            android:layout_centerVertical="true"
             android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
             android:layout_marginEnd="20dp"
             android:background="@drawable/circlegreen"
             android:backgroundTint="@color/appGreen"
@@ -42,6 +42,35 @@
             android:padding="18dp"
             android:src="@drawable/rightarr"
             android:tint="@color/white" />
+
+
+        <TextView
+            android:id="@+id/furnaceTextView1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="15dp"
+            android:layout_toStartOf="@+id/infoImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center|start"
+            android:text="Upgrade your furnace to reduce xxx kg "
+            android:textColor="@color/black"
+            android:textSize="14dp"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/infoImageView"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="20dp"
+            android:layout_toStartOf="@+id/imageView"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/info"
+            android:tint="@color/appGreen"
+            android:visibility="gone" />
     </RelativeLayout>
 
 </RelativeLayout>

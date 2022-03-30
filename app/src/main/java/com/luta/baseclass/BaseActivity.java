@@ -1099,6 +1099,13 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void sharePoints(Context context, int userId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.serviceCall("user/setupuserpoint?pointtype=0&operation=0&userid=" + userId , authToken);
+        servicecall(context, call, tag);
+    }
+
     private void servicecall(final Context context, Call<JsonElement> call, final String tag) {
 
         if (!isInternetAvailable(context)) {
@@ -1329,7 +1336,7 @@ public class BaseActivity extends AppCompatActivity {
         return true;
     }
 
-    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String title, String description) {
+    public void createDynamicLink(int questionId, int answerId, int subAnswerId, String title, String description, int questionUserId) {
 
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
@@ -1361,6 +1368,8 @@ public class BaseActivity extends AppCompatActivity {
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
+
+                        sharePoints(this, questionUserId, "accesstoken");
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");

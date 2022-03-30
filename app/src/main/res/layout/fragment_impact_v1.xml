@@ -93,7 +93,7 @@
                                     android:contentDescription="@string/app_name"
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
-                                    android:textSize="20dp"/>
+                                    android:textSize="20dp" />
                             </RelativeLayout>
                         </RelativeLayout>
 
@@ -128,7 +128,7 @@
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact22"/>
+                            android:src="@drawable/impact22" />
 
                         <ImageView
                             android:id="@+id/impact2"
@@ -176,11 +176,11 @@
                                     android:layout_marginStart="5dp"
                                     android:layout_marginTop="4dp"
                                     android:layout_toEndOf="@+id/txt2"
-                                    android:tint="#4C8599"
                                     android:contentDescription="@string/app_name"
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
-                                    android:textSize="20dp" />
+                                    android:textSize="20dp"
+                                    android:tint="#4C8599" />
                             </RelativeLayout>
                         </RelativeLayout>
 
@@ -201,11 +201,11 @@
 
             <RelativeLayout
                 android:id="@+id/rel1"
-                android:layout_width="match_parent"
-                android:layout_height="94dp"
+                android:layout_width="wrap_content"
+                android:layout_height="88dp"
                 android:layout_below="@+id/linearLayout"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="16dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/impact_rect"
                 android:gravity="center|start">
@@ -245,6 +245,20 @@
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/furnaceImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/linearLayout"
+                android:layout_alignBottom="@+id/rel1"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="30dp"
+                android:visibility="gone"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/right_arrow" />
 
             <RelativeLayout
                 android:id="@+id/rel2"
@@ -293,6 +307,20 @@
                     android:textSize="16dp" />
             </RelativeLayout>
 
+            <ImageView
+                android:id="@+id/acImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/rel1"
+                android:layout_alignBottom="@+id/rel2"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="30dp"
+                android:visibility="gone"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/right_arrow" />
+
             <RelativeLayout
                 android:id="@+id/rel3"
                 android:layout_width="match_parent"
@@ -339,6 +367,19 @@
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/dailyImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/rel2"
+                android:layout_alignBottom="@+id/rel3"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="30dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/right_arrow" />
 
             <RelativeLayout
                 android:id="@+id/rel4"
@@ -403,6 +444,21 @@
                     android:visibility="gone" />
             </RelativeLayout>
 
+            <ImageView
+                android:visibility="gone"
+                android:id="@+id/foodImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/rel3"
+                android:layout_alignBottom="@+id/rel4"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="30dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/info"
+                android:tint="@color/appGreen" />
+
             <RelativeLayout
                 android:id="@+id/rel5"
                 android:layout_width="match_parent"
@@ -411,7 +467,7 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
-                android:layout_marginBottom="25dp"
+                android:layout_marginBottom="80dp"
                 android:background="@drawable/impact_rect"
                 android:gravity="center|start">
 
@@ -464,6 +520,21 @@
                     android:textSize="14dp"
                     android:visibility="gone" />
             </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/flightImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/rel4"
+                android:layout_alignBottom="@+id/rel5"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="30dp"
+                android:visibility="gone"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/info"
+                android:tint="@color/appGreen" />
 
             <TextView
                 android:id="@+id/recommended"

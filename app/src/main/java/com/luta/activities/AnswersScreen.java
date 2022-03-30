@@ -198,6 +198,31 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             setLikeDislike();
         });
 
+        likeCountTextView.setOnClickListener(view -> {
+            //0 Upvote, 1 Unvote, 2 Downvote
+
+            int status = 0;
+            if (questionModel.isLikeByYou == 1) {
+                status = 1;
+                questionModel.isLikeByYou = 0;
+                questionModel.likeCount = questionModel.likeCount - 1;
+            } else {
+                questionModel.isLikeByYou = 1;
+                questionModel.likeCount = questionModel.likeCount + 1;
+            }
+
+            if (questionModel.isDisLikeByYou == 1) {
+                questionModel.dislikeCount = questionModel.dislikeCount - 1;
+                questionModel.isDisLikeByYou = 0;
+            }
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            LikeModel likeModel = new LikeModel(0, userId, String.valueOf(0), questionModel.id, String.valueOf(status));
+            likeQuestionAnswer(this, likeModel, "");
+
+            setLikeDislike();
+        });
+
         dislikeImageView.setOnClickListener(view -> {
             //0 Upvote, 1 Unvote, 2 Downvote
 
@@ -223,7 +248,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             setLikeDislike();
         });
 
-        shareImageView.setOnClickListener(view -> createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description));
+        shareImageView.setOnClickListener(view -> createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
 
         userImageview.setOnClickListener(view -> {
             Intent intent = new Intent(this, OtherUserProfileScreen.class);
@@ -349,7 +374,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             questionModel = QuestionModel.questionModel(jsonElement);
 
             Glide.with(this).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(userImageview);
-            userImageview.setOnClickListener(view -> Commons.displayImage(this, userImageview));
+            userImageview.setOnClickListener(view -> Commons.displayImage(this, questionModel.userModel.profile_image));
             questionTextView.setText(questionModel.title);
             userNameTextView.setText(questionModel.userModel.full_name);
             designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
@@ -395,7 +420,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                         intent.putExtra("url", questionModel.MediaPostInfo.get(0).media_url);
                         startActivity(intent);
                     } else {
-                        Commons.displayImage(this, imageView1);
+                        Commons.displayImage(this, questionModel.MediaPostInfo.get(0).media_url);
                     }
                 });
 
@@ -426,7 +451,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                             intent.putExtra("url", questionModel.MediaPostInfo.get(1).media_url);
                             startActivity(intent);
                         } else {
-                            Commons.displayImage(this, imageView2);
+                            Commons.displayImage(this, questionModel.MediaPostInfo.get(1).media_url);
                         }
                     });
                 }

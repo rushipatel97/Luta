@@ -198,7 +198,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     intent.putExtra("userModel", userModel);
                     startActivityForResult(intent, 125);
                 } else {
-                    Commons.displayImage(this, profileImageView);
+                    Commons.displayImage(this, userModel.profile_image);
                 }
             });
 

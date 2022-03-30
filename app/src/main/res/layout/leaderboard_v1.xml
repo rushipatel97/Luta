@@ -95,6 +95,19 @@
                 app:selectedBackground="@drawable/selected_button">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/allTimeSegmented"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="@string/all_time"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/thisWeekSegmented"
                     android:layout_width="60dp"
                     android:layout_height="match_parent"
@@ -119,19 +132,6 @@
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
                     app:text="@string/this_month"
-                    app:textColor="#979797"
-                    app:textSize="15dp" />
-
-                <com.addisonelliott.segmentedbutton.SegmentedButton
-                    android:id="@+id/allTimeSegmented"
-                    android:layout_width="60dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins_regular"
-                    android:padding="10dp"
-                    app:selectedTextColor="@color/white"
-                    app:text="@string/all_time"
                     app:textColor="#979797"
                     app:textSize="15dp" />
 

@@ -3,7 +3,9 @@ package com.luta.activities;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.changePassword;
 import static com.luta.utils.Commons.getFlight;
+import static com.luta.utils.Commons.getFlightRefresh;
 import static com.luta.utils.Commons.getFood;
+import static com.luta.utils.Commons.getFoodRefresh;
 import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.getQuestionsLoadApi;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
@@ -217,7 +219,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         }
 
         if (pageNum == 1) {
-            titleText.setText(getString(R.string.daily_commute_impact));
+            titleText.setText(getString(R.string.daily));
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
             }
@@ -364,6 +366,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             counter();
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
+            flightModels = FlightModel.getFlight(jsonElement);
+
+            counter();
+        }  else if (apiTag.equalsIgnoreCase(getFoodRefresh)) {
+            foodModels = FoodModel.getFood(jsonElement);
+
+            counter();
+        } else if (apiTag.equalsIgnoreCase(getFlightRefresh)) {
             flightModels = FlightModel.getFlight(jsonElement);
 
             counter();
@@ -545,15 +555,22 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         getIntent().getBooleanExtra("notifyType", false)) {
                     String notification_id = getIntent().getStringExtra("notification_id");
 
-                    String alert_id = getIntent().getStringExtra("alert_id");
-                    if (alert_id != null) {
-                        readOneMessage(this, alert_id, "accesstoken");
-                    }
+                    if (getIntent().getBooleanExtra("followUser", false)){
+                        Intent intent = new Intent(RBCHomeScreen.this, OtherUserProfileScreen.class);
+                        intent.putExtra("isDynamicLink", true);
+                        intent.putExtra("userId", Integer.parseInt(notification_id));
+                        startActivity(intent);
+                    }else {
+                        String alert_id = getIntent().getStringExtra("alert_id");
+                        if (alert_id != null) {
+                            readOneMessage(this, alert_id, "accesstoken");
+                        }
 
-                    Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
-                    intent.putExtra("isDynamicLink", true);
-                    intent.putExtra("questionId", Integer.parseInt(notification_id));
-                    startActivityForResult(intent, 333);
+                        Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
+                        intent.putExtra("isDynamicLink", true);
+                        intent.putExtra("questionId", Integer.parseInt(notification_id));
+                        startActivityForResult(intent, 333);
+                    }
                 }/* else if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
                     Intent intent = new Intent(this, ChooseYourInterest.class);
                     intent.putExtra("userModel", userModel);

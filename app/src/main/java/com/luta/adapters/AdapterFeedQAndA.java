@@ -258,6 +258,30 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             notifyDataSetChanged();
         });
 
+        holder.likeCountTextView.setOnClickListener(view -> {
+            //0 Upvote, 1 Unvote, 2 Downvote
+
+            int status = 0;
+            if (questionModel.isLikeByYou == 1) {
+                status = 1;
+                answerModels.get(position).isLikeByYou = 0;
+                answerModels.get(position).likeCount = answerModels.get(position).likeCount - 1;
+            } else {
+                answerModels.get(position).isLikeByYou = 1;
+                answerModels.get(position).likeCount = answerModels.get(position).likeCount + 1;
+            }
+
+            if (questionModel.isDisLikeByYou == 1) {
+                answerModels.get(position).dislikeCount = answerModels.get(position).dislikeCount - 1;
+                answerModels.get(position).isDisLikeByYou = 0;
+            }
+
+            LikeApi likeApi = (LikeApi) context;
+            likeApi.likeApi(status, questionModel.id, 0);
+
+            notifyDataSetChanged();
+        });
+
         holder.dislikeImageView.setOnClickListener(view -> {
             //0 Upvote, 1 Unvote, 2 Downvote
 
@@ -282,7 +306,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             notifyDataSetChanged();
         });
 
-        holder.shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description));
+        holder.shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
     }
 
     @Override

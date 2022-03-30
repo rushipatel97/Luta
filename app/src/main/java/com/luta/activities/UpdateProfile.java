@@ -3,13 +3,22 @@ package com.luta.activities;
 import static com.luta.utils.Commons.UserPutApi;
 import static com.luta.utils.Commons.UsergetApi;
 
+import android.app.Dialog;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.adapters.AdapterBranches;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.BranchModel;
@@ -21,10 +30,10 @@ import java.util.ArrayList;
 
 import in.galaxyofandroid.spinerdialog.SpinnerDialog;
 
-public class UpdateProfile extends BaseActivity implements ResponseInterface {
+public class UpdateProfile extends BaseActivity implements ResponseInterface, AdapterBranches.SelectBranch {
 
     private EditText userNameEditText;
-    private EditText postalCodeEditText;
+    //private EditText postalCodeEditText;
     private EditText branchEditText;
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
     private boolean isFirst;
@@ -32,6 +41,8 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
     private String provinceEditTextStr = "";
     private UserModel userModel;
     private SpinnerDialog spinnerDialog;
+    private ArrayList<BranchModel> filterBranches;
+    private Dialog dialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +54,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
     private void setIds() {
         ImageView backIcon = findViewById(R.id.backIcon);
         userNameEditText = findViewById(R.id.userNameEditText);
-        postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        //postalCodeEditText = findViewById(R.id.postalCodeEditText);
         branchEditText = findViewById(R.id.branchEditText);
         //branchSpinner = findViewById(R.id.branchSpinner);
 
@@ -52,21 +63,21 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
 
         //UserModel userModel = getIntent().getParcelableExtra("userModel");
 
-        branchEditText.setOnClickListener(view -> spinnerDialog.showSpinerDialog());
+        branchEditText.setOnClickListener(view -> showBranchSelection());
 
         updateButton.setOnClickListener(view -> {
             String userNameString = userNameEditText.getText().toString().trim();
-            String postalCodeString = postalCodeEditText.getText().toString().trim();
+            //String postalCodeString = postalCodeEditText.getText().toString().trim();
             provinceEditTextStr = branchEditText.getText().toString().trim();
 
             if (userNameString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_un_t), false);
                 return;
             }
-            if (postalCodeString.equalsIgnoreCase("")) {
+           /* if (postalCodeString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_pc_t), false);
                 return;
-            }
+            }*/
 
             String branchCode = "";
             for (int i = 0; i < branchModels.size(); i++) {
@@ -76,12 +87,12 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
                     break;
                 }
             }
-            userModel.postalcode = postalCodeEditText.getText().toString().trim();
+            //userModel.postalcode = postalCodeEditText.getText().toString().trim();
             userModel.full_name = userNameEditText.getText().toString().trim();
             userModel.branch_code = branchCode;
 
             LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-            LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+            //LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
 
             updateUser(this, userModel, UserPutApi);
         });
@@ -111,11 +122,11 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
                 branchEditText.setText("");
             }
 
-            if (userModel.postalcode == null || userModel.postalcode.equalsIgnoreCase("0")) {
+            /*if (userModel.postalcode == null || userModel.postalcode.equalsIgnoreCase("0")) {
                 postalCodeEditText.setText("");
             } else {
                 postalCodeEditText.setText(userModel.postalcode);
-            }
+            }*/
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
             showMessage(getString(R.string.updated_txt));
             finish();
@@ -126,7 +137,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
             for (int i = 0; i < branchModels.size(); i++) {
                 branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
             }
-            showSPinner();
+            //showSPinner();
 
             /*isFirst = true;
             ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, branchNames);
@@ -167,5 +178,68 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface {
         spinnerDialog.setShowKeyboard(false);// for open keyboard by default
 
         spinnerDialog.bindOnSpinerListener((item, position) -> branchEditText.setText(branchNames.get(position)));
+    }
+
+    private void showBranchSelection() {
+        dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_search_branch);
+
+        RecyclerView recyclerView = dialog.findViewById(R.id.recyclerView);
+        EditText searchEditText = dialog.findViewById(R.id.searchEditText);
+        ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+
+        closeImageView.setOnClickListener(view -> {
+            if (dialog != null && dialog.isShowing()) {
+                dialog.dismiss();
+            }
+        });
+
+        filterBranches = new ArrayList<>(branchModels);
+
+        AdapterBranches adapterBranches = new AdapterBranches(this, filterBranches);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapterBranches);
+
+        searchEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                filterBranches.clear();
+                filterBranches.addAll(getBranchesFromFilter(charSequence.toString()));
+                adapterBranches.notifyDataSetChanged();
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dialog.show();
+    }
+
+    @Override
+    public void selectBranch(String name) {
+        branchEditText.setText(name);
+        if (dialog != null && dialog.isShowing()) {
+            dialog.dismiss();
+        }
+    }
+
+    private ArrayList<BranchModel> getBranchesFromFilter(String text) {
+        ArrayList<BranchModel> br = new ArrayList<>();
+        for (int i = 0; i < branchModels.size(); i++) {
+            if (branchModels.get(i).name.toLowerCase().contains(text.toLowerCase()) ||
+                    branchModels.get(i).code.toLowerCase().contains(text.toLowerCase())) {
+                br.add(branchModels.get(i));
+            }
+        }
+        return br;
     }
 }

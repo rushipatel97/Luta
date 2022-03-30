@@ -21,6 +21,7 @@ import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
 import com.luta.models.AirConditionAuditModel;
 import com.luta.models.FurnaceAuditModel;
+import com.luta.models.SustainabilityLocalModel;
 import com.luta.models.SustainabilityModel;
 import com.luta.models.UserModel;
 import com.luta.models.YeartodateModel;
@@ -94,77 +95,109 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 }
             }
 
-            ArrayList<String> messages = new ArrayList<>();
+            /*ArrayList<String> messages = new ArrayList<>();
             ArrayList<Boolean> bools = new ArrayList<>();
-            ArrayList<Boolean> actionable = new ArrayList<>();
+            ArrayList<Boolean> actionable = new ArrayList<>();*/
+
+            ArrayList<SustainabilityLocalModel> sustainabilityLocalModels = new ArrayList<>();
 
             if (sustainabilityModels.size() > 0) {
                 if (furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
                     if (sustainabilityModels.get(0).isFurnaceUpgradable) {
-                        messages.add(processMessage(sustainabilityModels.get(0).furance_hint));
+                      /*  messages.add(processMessage(sustainabilityModels.get(0).furance_hint));
                         bools.add(true);
-                        actionable.add(true);
+                        actionable.add(true);*/
+
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(1, true, true, processMessage(sustainabilityModels.get(0).furance_hint)));
                     } else {
-                        actionable.add(true);
+/*                        actionable.add(true);
                         bools.add(false);
-                        messages.add(processMessage(sustainabilityModels.get(0).furance_message));
+                        messages.add(processMessage(sustainabilityModels.get(0).furance_message));*/
+
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(1, false, true, sustainabilityModels.get(0).furance_message));
                     }
                 }
 
                 if (airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
                     if (sustainabilityModels.get(0).isAcUpgradable) {
-                        bools.add(true);
+                   /*     bools.add(true);
                         actionable.add(true);
-                        messages.add(processMessage(sustainabilityModels.get(0).ac_hint));
+                        messages.add(processMessage(sustainabilityModels.get(0).ac_hint));*/
+
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, true, true, processMessage(sustainabilityModels.get(0).ac_hint)));
                     } else {
-                        bools.add(false);
+ /*                       bools.add(false);
                         actionable.add(true);
-                        messages.add(processMessage(sustainabilityModels.get(0).ac_message));
+                        messages.add(processMessage(sustainabilityModels.get(0).ac_message));*/
+
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, true, sustainabilityModels.get(0).ac_message));
                     }
                 }
 
                 if (!sustainabilityModels.get(0).plant_trees_hint.equalsIgnoreCase("")) {
-                    bools.add(true);
+                    /*bools.add(true);
                     actionable.add(true);
-                    messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));
+                    messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(3, false, false, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
                 }
 
-                if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
-                    bools.add(false);
+                //if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add(sustainabilityModels.get(0).daily_travel_hint);
+                    messages.add(sustainabilityModels.get(0).daily_travel_hint);*/
+
+                if (userModel.location_permission_give.equalsIgnoreCase("1")) {
+                    if (!sustainabilityModels.get(0).daily_travel_message.equalsIgnoreCase("")) {
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(4, false, false, sustainabilityModels.get(0).daily_travel_message));
+                    }
+                } else {
+                    if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(4, true, false, sustainabilityModels.get(0).daily_travel_hint));
+                    }
                 }
+                // }
 
                 if (!sustainabilityModels.get(0).public_transport_hint.equalsIgnoreCase("")) {
-                    bools.add(false);
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add((sustainabilityModels.get(0).public_transport_hint));
+                    messages.add((sustainabilityModels.get(0).public_transport_hint));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(5, false, false, sustainabilityModels.get(0).public_transport_hint));
                 }
 
                 if (!sustainabilityModels.get(0).daily_commute_hint.equalsIgnoreCase("")) {
-                    bools.add(false);
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add((sustainabilityModels.get(0).daily_commute_hint));
+                    messages.add((sustainabilityModels.get(0).daily_commute_hint));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(6, false, false, sustainabilityModels.get(0).daily_commute_hint));
                 }
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
-                    bools.add(false);
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add((sustainabilityModels.get(0).air_travel_message));
+                    messages.add((sustainabilityModels.get(0).air_travel_message));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_message));
                 } else {
-                    bools.add(false);
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add((sustainabilityModels.get(0).air_travel_hint));
+                    messages.add((sustainabilityModels.get(0).air_travel_hint));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_hint));
                 }
 
                 if (!userModel.eat_meat.equalsIgnoreCase("0")) {
-                    bools.add(false);
+                    /*bools.add(false);
                     actionable.add(false);
-                    messages.add((sustainabilityModels.get(0).food_hint));
+                    messages.add((sustainabilityModels.get(0).food_hint));*/
+
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).food_hint));
                 }
             }
 
-            AdapterSustainability adapterSustainability = new AdapterSustainability(this, messages, bools, actionable);
+            AdapterSustainability adapterSustainability = new AdapterSustainability(this, sustainabilityLocalModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterSustainability);
 
@@ -282,10 +315,12 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
 
         if (treeSavings > 0) {
             rel1.setVisibility(View.VISIBLE);
-            if (userModel.TreePlantedInfo == 1) {
-                furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Tree");
+
+            int trees = (int) Math.ceil((treeSavings / treesValue));
+            if (trees == 1) {
+                furnaceTextView.setText("Planted " + trees + " Tree");
             } else {
-                furnaceTextView.setText("Planted " + userModel.TreePlantedInfo + " Trees");
+                furnaceTextView.setText("Planted " + trees + " Trees");
             }
 
             plantedTreesSavingsTextView.setText((int) Math.ceil((treeSavings)) + getString(R.string.kg));

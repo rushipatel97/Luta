@@ -5,18 +5,27 @@ import static com.luta.utils.Commons.furancePostApi;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.signupApi;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.Html;
+import android.text.TextWatcher;
 import android.util.Patterns;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.gson.JsonElement;
 import com.luta.R;
+import com.luta.adapters.AdapterBranches;
 import com.luta.adapters.SlidingImage_Adapter;
 import com.luta.baseclass.BaseActivity;
 import com.luta.interfaces.ResponseInterface;
@@ -37,7 +46,7 @@ import java.util.regex.Pattern;
 import in.galaxyofandroid.spinerdialog.SpinnerDialog;
 import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
-public class SignUpScreen extends BaseActivity implements ResponseInterface {
+public class SignUpScreen extends BaseActivity implements ResponseInterface, AdapterBranches.SelectBranch {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
@@ -51,6 +60,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
     private EditText provinceEditText;
     private SpinnerDialog spinnerDialog;
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
+    private ArrayList<BranchModel> filterBranches;
+    private Dialog dialog;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -75,7 +86,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         ImageView backImageView = findViewById(R.id.backImageView);
         provinceEditText = findViewById(R.id.provinceEditText);
 
-        provinceEditText.setOnClickListener(view -> spinnerDialog.showSpinerDialog());
+        provinceEditText.setOnClickListener(view -> showBranchSelection());
 
         String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
                 + "</font><font color=#0150A5>" + getString(R.string.login_now) + "</font>";
@@ -254,7 +265,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
                 branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
             }
 
-            showSPinner();
+            // showSPinner();
         }
     }
 
@@ -270,5 +281,68 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface {
         spinnerDialog.setShowKeyboard(false);// for open keyboard by default
 
         spinnerDialog.bindOnSpinerListener((item, position) -> provinceEditText.setText(branchNames.get(position)));
+    }
+
+    private void showBranchSelection() {
+        dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_search_branch);
+
+        RecyclerView recyclerView = dialog.findViewById(R.id.recyclerView);
+        EditText searchEditText = dialog.findViewById(R.id.searchEditText);
+        ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+
+        closeImageView.setOnClickListener(view -> {
+            if (dialog != null && dialog.isShowing()) {
+                dialog.dismiss();
+            }
+        });
+
+        filterBranches = new ArrayList<>(branchModels);
+
+        AdapterBranches adapterBranches = new AdapterBranches(this, filterBranches);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        recyclerView.setAdapter(adapterBranches);
+
+        searchEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                filterBranches.clear();
+                filterBranches.addAll(getBranchesFromFilter(charSequence.toString()));
+                adapterBranches.notifyDataSetChanged();
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        dialog.getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        dialog.show();
+    }
+
+    @Override
+    public void selectBranch(String name) {
+        provinceEditText.setText(name);
+        if (dialog != null && dialog.isShowing()) {
+            dialog.dismiss();
+        }
+    }
+
+    private ArrayList<BranchModel> getBranchesFromFilter(String text) {
+        ArrayList<BranchModel> br = new ArrayList<>();
+        for (int i = 0; i < branchModels.size(); i++) {
+            if (branchModels.get(i).name.toLowerCase().contains(text.toLowerCase()) ||
+                    branchModels.get(i).code.toLowerCase().contains(text.toLowerCase())) {
+                br.add(branchModels.get(i));
+            }
+        }
+        return br;
     }
 }

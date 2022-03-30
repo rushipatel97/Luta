@@ -82,18 +82,18 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         int rank = 0;
         holder.rankingsTextView.setText(leaderBoardModel.current_all_time_rank);
         if (which == 1) {
+            rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
+        } else if (which == 2) {
             holder.rankingsTextView.setText(leaderBoardModel.current_weekly_rank);
             rank = Integer.parseInt(leaderBoardModel.current_weekly_rank) - Integer.parseInt(leaderBoardModel.previous_weekly_rank);
-        } else if (which == 2) {
+        } else {
             holder.rankingsTextView.setText(leaderBoardModel.current_monthly_rank);
             rank = Integer.parseInt(leaderBoardModel.current_monthly_rank) - Integer.parseInt(leaderBoardModel.previous_monthly_rank);
-        } else {
-            rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         }
 
         holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 2)  + "kg"/*+ context.getResources().getString(R.string.kg)*/);
 
-        if (showRankImage && which != 3) {
+        if (showRankImage && which != 1) {
             holder.rankwhite.setVisibility(View.VISIBLE);
             if (rank > 0) {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));

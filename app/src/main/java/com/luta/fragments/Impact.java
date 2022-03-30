@@ -5,7 +5,6 @@ import static com.luta.utils.Commons.checkTime;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -31,7 +30,6 @@ import com.luta.models.FurnaceAuditModel;
 import com.luta.models.UserModel;
 import com.luta.models.YeartodateModel;
 import com.luta.utils.Commons;
-import com.luta.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -55,6 +53,10 @@ public class Impact extends Fragment {
     private static int IntervalCount = 2;
     private RelativeLayout rel4;
     private RelativeLayout rel5;
+    private ImageView furnaceImageView;
+    private ImageView acImageView;
+    private ImageView foodImageView;
+    private ImageView flightImageView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -83,6 +85,10 @@ public class Impact extends Fragment {
         dailyValueTextView = view.findViewById(R.id.dailyValueTextView);
         foodValueTextView = view.findViewById(R.id.foodValueTextView);
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
+        furnaceImageView = view.findViewById(R.id.furnaceImageView);
+        acImageView = view.findViewById(R.id.acImageView);
+        foodImageView = view.findViewById(R.id.foodImageView);
+        flightImageView = view.findViewById(R.id.flightImageView);
 
         RelativeLayout rell1 = view.findViewById(R.id.rell1);
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
@@ -95,13 +101,13 @@ public class Impact extends Fragment {
             ((RBCHomeScreen) requireActivity()).showNetDialogForPopUp();
         });
 
-        rel4.setOnClickListener(view -> {
+        foodImageView.setOnClickListener(view -> {
             if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
                 ((RBCHomeScreen) requireActivity()).showFoodDialogForPopUp();
             }
         });
 
-        rel5.setOnClickListener(view -> {
+        flightImageView.setOnClickListener(view -> {
             if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
                 ((RBCHomeScreen) requireActivity()).showFlightDialogForPopUp();
             }
@@ -138,6 +144,20 @@ public class Impact extends Fragment {
             startActivity(intent);
         });
 
+        rel4.setOnClickListener(view -> {
+            if (addYourFoodTextView.getVisibility() == View.VISIBLE) {
+                Intent intent = new Intent(getActivity(), FoodEatV1.class);
+                startActivityForResult(intent, 121);
+            }
+        });
+
+        rel5.setOnClickListener(view -> {
+            if (addYourFlightTextView.getVisibility() == View.VISIBLE) {
+                Intent intent = new Intent(getActivity(), FlightWeekV1.class);
+                startActivityForResult(intent, 122);
+            }
+        });
+
         myactions.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), ImpactMyActionsScreen.class);
             intent.putExtra("yeartodateModel", yeartodateModel);
@@ -146,16 +166,6 @@ public class Impact extends Fragment {
             intent.putExtra("netImpact", netImpact);
             intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
             startActivityForResult(intent, 128);
-        });
-
-        addYourFoodTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), FoodEatV1.class);
-            startActivityForResult(intent, 121);
-        });
-
-        addYourFlightTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), FlightWeekV1.class);
-            startActivityForResult(intent, 122);
         });
     }
 
@@ -173,29 +183,91 @@ public class Impact extends Fragment {
 
     public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
         this.furnaceAuditModel = furnaceAuditModel;
+
+        if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+            furnaceImageView.setVisibility(View.VISIBLE);
+        } else {
+            furnaceImageView.setVisibility(View.GONE);
+        }
+
         setData();
     }
 
     public void setAc(AirConditionAuditModel airConditionAuditModel) {
         this.airConditionAuditModel = airConditionAuditModel;
+
+        if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+            acImageView.setVisibility(View.VISIBLE);
+        } else {
+            acImageView.setVisibility(View.GONE);
+        }
         setData();
     }
 
+    public void setVisibilityFood(ArrayList<FoodModel> foodModels) {
+        if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
+            if (foodModels.size() == 0) {
+                addYourFoodTextView.setVisibility(View.VISIBLE);
+                foodImageView.setVisibility(View.VISIBLE);
+            } else {
+                FoodModel foodModel = foodModels.get(foodModels.size() - 1);
+                if (checkTime(foodModel.creationTimestamp)) {
+                    addYourFoodTextView.setVisibility(View.VISIBLE);
+                    foodImageView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFoodTextView.setVisibility(View.GONE);
+                    foodImageView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            addYourFoodTextView.setVisibility(View.GONE);
+            foodImageView.setVisibility(View.GONE);
+        }
+    }
+
+    public void setVisibilityFLight(ArrayList<FlightModel> flightModels) {
+        if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
+            if (flightModels.size() == 0) {
+                addYourFlightTextView.setVisibility(View.VISIBLE);
+                flightImageView.setVisibility(View.VISIBLE);
+            } else {
+                FlightModel flightModel = flightModels.get(flightModels.size() - 1);
+                if (checkTime(flightModel.creationTimestamp)) {
+                    addYourFlightTextView.setVisibility(View.VISIBLE);
+                    flightImageView.setVisibility(View.VISIBLE);
+                } else {
+                    addYourFlightTextView.setVisibility(View.GONE);
+                    flightImageView.setVisibility(View.GONE);
+                }
+            }
+        } else {
+            addYourFlightTextView.setVisibility(View.GONE);
+            flightImageView.setVisibility(View.GONE);
+        }
+    }
+
     public void setVisibilityForFoodFLight(ArrayList<FoodModel> foodModels, ArrayList<FlightModel> flightModels) {
-        if (checkTime()) {
+        setVisibilityFood(foodModels);
+        setVisibilityFLight(flightModels);
+
+        /*if (checkTime()) {
             if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
                 if (foodModels.size() == 0) {
                     addYourFoodTextView.setVisibility(View.VISIBLE);
+                    foodImageView.setVisibility(View.VISIBLE);
                 } else {
                     FoodModel foodModel = foodModels.get(foodModels.size() - 1);
                     if (DateUtils.isToday(foodModel.creationTimestamp)) {
                         addYourFoodTextView.setVisibility(View.GONE);
+                        foodImageView.setVisibility(View.GONE);
                     } else {
                         addYourFoodTextView.setVisibility(View.VISIBLE);
+                        foodImageView.setVisibility(View.VISIBLE);
                     }
                 }
             } else {
                 addYourFoodTextView.setVisibility(View.GONE);
+                foodImageView.setVisibility(View.GONE);
             }
 
             if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
@@ -205,25 +277,33 @@ public class Impact extends Fragment {
                 if (!DateUtils.isToday(l)) {
                     if (flightModels.size() == 0) {
                         addYourFlightTextView.setVisibility(View.VISIBLE);
+                        flightImageView.setVisibility(View.VISIBLE);
                     } else {
                         FlightModel flightModel = flightModels.get(flightModels.size() - 1);
                         if (DateUtils.isToday(flightModel.creationTimestamp)) {
                             addYourFlightTextView.setVisibility(View.GONE);
+                            flightImageView.setVisibility(View.GONE);
                         } else {
                             addYourFlightTextView.setVisibility(View.VISIBLE);
+                            flightImageView.setVisibility(View.VISIBLE);
                         }
                     }
                 } else {
                     addYourFlightTextView.setVisibility(View.GONE);
+                    flightImageView.setVisibility(View.GONE);
                 }
 
             } else {
                 addYourFlightTextView.setVisibility(View.GONE);
+                flightImageView.setVisibility(View.GONE);
             }
         } else {
             addYourFlightTextView.setVisibility(View.GONE);
             addYourFoodTextView.setVisibility(View.GONE);
-        }
+
+            foodImageView.setVisibility(View.GONE);
+            flightImageView.setVisibility(View.GONE);
+        }*/
         setData();
     }
 
@@ -233,11 +313,13 @@ public class Impact extends Fragment {
 
         if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             addYourFoodTextView.setVisibility(View.GONE);
-            ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFood);
+            foodImageView.setVisibility(View.GONE);
+            ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
             addYourFlightTextView.setVisibility(View.GONE);
-            ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlight);
+            flightImageView.setVisibility(View.GONE);
+            ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlightRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 128 && resultCode == Activity.RESULT_OK) {
             if (data != null) {
