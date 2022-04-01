@@ -150,12 +150,14 @@
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact11" />
+                            android:src="@drawable/impact11"
+                            android:tint="#346ECF" />
 
                         <ImageView
                             android:id="@+id/impact1"
                             android:layout_width="match_parent"
                             android:layout_height="100dp"
+                            android:tint="#E7EEF9"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
                             android:src="@drawable/impact1" />
@@ -173,7 +175,7 @@
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
                                 android:text="@string/total_impact"
-                                android:textColor="#D67059"
+                                android:textColor="#346ECF"
                                 android:textSize="20dp" />
 
                             <RelativeLayout
@@ -189,7 +191,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
                                     android:text="@string/ytd"
-                                    android:textColor="#D67059"
+                                    android:textColor="#346ECF"
                                     android:textSize="20dp" />
 
                                 <ImageView
@@ -201,6 +203,7 @@
                                     android:contentDescription="@string/app_name"
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
+                                    android:tint="#346ECF"
                                     android:textSize="20dp" />
                             </RelativeLayout>
                         </RelativeLayout>
@@ -235,6 +238,7 @@
                             android:layout_marginStart="12.5dp"
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
+                            android:tint="#E67B29"
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/impact22" />
 
@@ -244,6 +248,7 @@
                             android:layout_height="100dp"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
+                            android:tint="#FCEFE6"
                             android:src="@drawable/impact2" />
 
                         <RelativeLayout
@@ -259,7 +264,7 @@
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
                                 android:text="@string/impact"
-                                android:textColor="#4C8599"
+                                android:textColor="#E67B29"
                                 android:textSize="20dp" />
 
                             <RelativeLayout
@@ -275,7 +280,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
                                     android:text="@string/reduced"
-                                    android:textColor="#4C8599"
+                                    android:textColor="#E67B29"
                                     android:textSize="20dp" />
 
                                 <ImageView
@@ -288,7 +293,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
                                     android:textSize="20dp"
-                                    android:tint="#4C8599" />
+                                    android:tint="#E67B29" />
                             </RelativeLayout>
                         </RelativeLayout>
 

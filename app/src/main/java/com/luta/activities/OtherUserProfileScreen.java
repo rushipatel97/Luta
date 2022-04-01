@@ -53,7 +53,6 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private TextView count;
     private TextView count1;
     private TextView count2;
-    private TextView scoreTextView;
     private TextView count3;
     private CircleImageView profileImageView;
     private TextView followTextView;
@@ -64,10 +63,6 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private NestedScrollView scrollView;
 
     public int pageNumber = 1;
-    private LinearLayoutManager mLayoutManager;
-    public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
-    public boolean loading = true;
-    public int totalitems = 0;
     private AdapterFeedQAndA adapterAskLutaCommunity;
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private boolean isLoading = true;
@@ -80,8 +75,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         RecyclerView recyclerView = findViewById(R.id.recyclerView);
         ImageView backIcon = findViewById(R.id.backIcon);
-        backIcon.setOnClickListener(view -> finish());
-
+        TextView scoreTextView = findViewById(R.id.scoreTextView);
         profileImageView = findViewById(R.id.profileImageView);
         userNameTextView = findViewById(R.id.userNameTextView);
         designationTextView = findViewById(R.id.designationTextView);
@@ -89,13 +83,14 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         count = findViewById(R.id.count);
         count1 = findViewById(R.id.count1);
         count2 = findViewById(R.id.count2);
-        scoreTextView = findViewById(R.id.scoreTextView);
         count3 = findViewById(R.id.count3);
         followTextView = findViewById(R.id.followTextView);
         followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
         scrollView = findViewById(R.id.scrollView);
 
         userId = getIntent().getIntExtra("userId", 0);
+
+        backIcon.setOnClickListener(view -> finish());
 
         followTextView.setOnClickListener(view -> {
             setFollowView(1);
@@ -133,33 +128,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             });
         }
 
-
         adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
-        mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+        LinearLayoutManager mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
         recyclerView.setLayoutManager(mLayoutManager);
         recyclerView.setAdapter(adapterAskLutaCommunity);
-      /*  recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-            @Override
-            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                if (dy > 0) {
-                    visibleItemCount = mLayoutManager.getChildCount();
-                    totalItemCount = mLayoutManager.getItemCount();
-                    pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
-
-                    loading = totalitems < totalItemCount;
-                    if (loading) {
-                        if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
-                            totalitems = totalItemCount;
-                            loading = false;
-                            pageNumber = pageNumber + 1;
-
-                            getQuestionByUser(OtherUserProfileScreen.this, userId, whichSelected, pageNumber, getQuestionsByUser);
-
-                        }
-                    }
-                }
-            }
-        });*/
     }
 
     @Override
@@ -168,7 +140,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             ArrayList<QuestionModel> questionModelsArr = QuestionModel.getQuestionModels(jsonElement);
 
             this.questionModels.addAll(questionModelsArr);
-            adapterAskLutaCommunity.notifyDataSetChanged();
+            if (adapterAskLutaCommunity != null) {
+                adapterAskLutaCommunity.notifyDataSetChanged();
+            }
 
             if (questionModelsArr.size() == Commons.pageRecordSize) {
                 isLastPage = false;
@@ -289,10 +263,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 popup.setWidth(dpToPx(180, this));
                 popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
                 popup.setFocusable(true);
-                //popup.setBackgroundDrawable(null);
 
                 if (!popup.isShowing()) {
-                    //dimBehind(popup);
                     popup.showAsDropDown(sortedTextView);
                 }
 

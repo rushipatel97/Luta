@@ -31,7 +31,6 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private TextView furnaceTextView;
-        private TextView furnaceTextView1;
         private ImageView imageView;
         private ImageView infoImageView;
 
@@ -41,7 +40,6 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
             furnaceTextView = view.findViewById(R.id.furnaceTextView);
             imageView = view.findViewById(R.id.imageView);
             infoImageView = view.findViewById(R.id.infoImageView);
-            furnaceTextView1 = view.findViewById(R.id.furnaceTextView1);
         }
     }
 
@@ -67,26 +65,17 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         }
 
         holder.furnaceTextView.setText(sustainabilityLocalModels.get(position).message);
-        holder.furnaceTextView1.setText(sustainabilityLocalModels.get(position).message);
 
         if (!sustainabilityLocalModels.get(position).isAction && sustainabilityLocalModels.get(position).type == 1) {
-            holder.furnaceTextView1.setVisibility(View.VISIBLE);
             holder.infoImageView.setVisibility(View.VISIBLE);
-
-            holder.furnaceTextView.setVisibility(View.GONE);
-            holder.imageView.setVisibility(View.GONE);
         } else {
-            holder.furnaceTextView1.setVisibility(View.GONE);
             holder.infoImageView.setVisibility(View.GONE);
+        }
 
-            holder.furnaceTextView.setVisibility(View.VISIBLE);
+        if (sustainabilityLocalModels.get(position).actionImage) {
             holder.imageView.setVisibility(View.VISIBLE);
-
-            if (sustainabilityLocalModels.get(position).actionImage) {
-                holder.imageView.setVisibility(View.VISIBLE);
-            } else {
-                holder.imageView.setVisibility(View.GONE);
-            }
+        } else {
+            holder.imageView.setVisibility(View.GONE);
         }
 
         holder.infoImageView.setOnClickListener(view -> showNetDialogForPopUp());
@@ -145,7 +134,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(context, R.style.DialogStyle);
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
-        View bottomSheetView = ((Activity)context).getLayoutInflater().inflate(R.layout.dialog_furnace_info, null);
+        View bottomSheetView = ((Activity) context).getLayoutInflater().inflate(R.layout.dialog_furnace_info, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         closeImageView.setOnClickListener(view -> {
             changePwBottomSheet.dismiss();

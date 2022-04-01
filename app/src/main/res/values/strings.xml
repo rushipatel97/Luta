@@ -533,9 +533,10 @@
     <string name="people_to_follow">People to follow</string>
     <string name="did_you_eat_beef_or_lamb_this_week">Did you eat beef or lamb this week?</string>
     <string name="do_you_eat_meat">Do you eat meat?</string>
-    <string name="did_you_take_a_flight_in_this_week">Did you take a flight in this week?</string>
+    <string name="did_you_take_a_flight_in_this_week">Did you take a flight this past week?</string>
     <string name="enter_air_distance">Enter air distance in km</string>
     <string name="select_flight_option">Select flight option</string>
+    <string name="select_please_flight_option">Please select flight option</string>
     <string name="round_trip">Round Trip</string>
     <string name="one_way">One-way</string>
     <string name="do_you_travel_by_air_every_year">Do you travel by air every year?</string>
@@ -588,4 +589,7 @@
     <string name="search_branch">Search branch</string>
     <string name="start_text">Start</string>
     <string name="confirm_location">To enjoy the full features of the application please enable Location permission with option selected as "Allow all the time" in the App permissions.</string>
+    <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
+    <string name="did_you_buy_offset_for_this_travel">Did you buy offset for this travel?</string>
+    <string name="enter_air_dista">Please enter air distance</string>
 </resources>

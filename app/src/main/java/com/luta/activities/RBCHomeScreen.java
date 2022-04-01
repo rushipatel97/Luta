@@ -9,10 +9,13 @@ import static com.luta.utils.Commons.getFoodRefresh;
 import static com.luta.utils.Commons.getQuestionsApi;
 import static com.luta.utils.Commons.getQuestionsLoadApi;
 import static com.luta.utils.Commons.getQuestionsRefreshApi;
+import static com.luta.utils.Commons.isMyServiceRunning;
 import static com.luta.utils.Commons.showSnackbar;
 
+import android.app.Activity;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -36,6 +39,8 @@ import com.luta.R;
 import com.luta.adapters.AdapterConnections;
 import com.luta.adapters.AdapterFeedQAndA;
 import com.luta.baseclass.BaseActivity;
+import com.luta.database.AppDatabase;
+import com.luta.entities.Trip;
 import com.luta.fragments.AskV1;
 import com.luta.fragments.HomeV1;
 import com.luta.fragments.Impact;
@@ -53,12 +58,14 @@ import com.luta.models.QuestionModel;
 import com.luta.models.TrendingHashTagModel;
 import com.luta.models.UserModel;
 import com.luta.models.YeartodateModel;
+import com.luta.services.LocationService;
 import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 import com.luta.utils.NonSwipeableViewPager;
 import com.luta.utils.ProgressDialog;
 
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.List;
 
 public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
@@ -85,6 +92,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     public AirConditionAuditModel airConditionAuditModel;
     public AverageEngagementModel averageEngagementModel;
     public FurnaceAuditModel furnaceAuditModel;
+    public YeartodateModel yeartodateModel;
     public UserModel userModel;
     private ArrayList<QuestionModel> questionModels = new ArrayList<>();
     public boolean isResourcesTab = false;
@@ -123,6 +131,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
+
+        homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
+        homeText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
 
         notificationImageView.setOnClickListener(view -> {
             unread = 0;
@@ -369,7 +380,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             flightModels = FlightModel.getFlight(jsonElement);
 
             counter();
-        }  else if (apiTag.equalsIgnoreCase(getFoodRefresh)) {
+        } else if (apiTag.equalsIgnoreCase(getFoodRefresh)) {
             foodModels = FoodModel.getFood(jsonElement);
 
             counter();
@@ -400,6 +411,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             if (impactFrag != null && impactFrag.isAdded()) {
                 impactFrag.setData(yeartodateModels);
+            }
+
+            if (home != null && home.isAdded()) {
+                home.setData(yeartodateModels, userModel);
             }
         } else if (apiTag.equalsIgnoreCase("usersuggestion")) {
             usersList = UserModel.getUserModelList(jsonElement);
@@ -555,12 +570,24 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         getIntent().getBooleanExtra("notifyType", false)) {
                     String notification_id = getIntent().getStringExtra("notification_id");
 
-                    if (getIntent().getBooleanExtra("followUser", false)){
+                    String type = getIntent().getStringExtra("type");
+
+                    if (type != null && type.equalsIgnoreCase("17")) {
+                        Intent intent = new Intent(this, DailyGHGAutomated.class);
+                        intent.putExtra("pushNotification", true);
+                        startActivity(intent);
+                    } else if (type != null && type.equalsIgnoreCase("20")) {
+                        Intent intent = new Intent(this, FlightWeekV1.class);
+                        startActivityForResult(intent, 122);
+                    } else if (type != null && type.equalsIgnoreCase("21")) {
+                        Intent intent = new Intent(this, FoodEatV1.class);
+                        startActivityForResult(intent, 121);
+                    } else if (getIntent().getBooleanExtra("followUser", false)) {
                         Intent intent = new Intent(RBCHomeScreen.this, OtherUserProfileScreen.class);
                         intent.putExtra("isDynamicLink", true);
                         intent.putExtra("userId", Integer.parseInt(notification_id));
                         startActivity(intent);
-                    }else {
+                    } else {
                         String alert_id = getIntent().getStringExtra("alert_id");
                         if (alert_id != null) {
                             readOneMessage(this, alert_id, "accesstoken");
@@ -571,12 +598,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         intent.putExtra("questionId", Integer.parseInt(notification_id));
                         startActivityForResult(intent, 333);
                     }
-                }/* else if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
-                    Intent intent = new Intent(this, ChooseYourInterest.class);
-                    intent.putExtra("userModel", userModel);
-                    intent.putExtra("isSignup", true);
-                    startActivityForResult(intent, 125);
-                }*/
+                } else if (unread > 0) {
+                    unread = 0;
+                    notificationTextView.setVisibility(View.GONE);
+                    Intent intent = new Intent(this, NotificationScreen.class);
+                    startActivity(intent);
+                }
             }, 200);
         }
     }
@@ -584,7 +611,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 333) {
+        if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+            getFood(this, Commons.getFoodRefresh);
+            getyeartodateconsumption(this, "yearTodateRefresh");
+        } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
+            getFlightAudit(this, Commons.getFlightRefresh);
+            getyeartodateconsumption(this, "yearTodateRefresh");
+        } else if (requestCode == 333) {
             listAlert(this, Commons.listAlerts);
         } else if (requestCode == 111 && resultCode == RESULT_OK) {
             if (data != null) {
@@ -670,7 +703,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                             intent.putExtra("url", questionId);
                             intent.putExtra("isDynamicLink", true);
                             startActivity(intent);
-                        } else if (deepLinkStr.contains("uid=")) {
+                        } else if (deepLinkStr.contains("questionId=")) {
                             String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
                             Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
@@ -760,5 +793,29 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    public void updateHomeScreen(YeartodateModel yeartodateModel) {
+        if (home != null && home.isAdded()) {
+            home.setData(yeartodateModel, userModel);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Commons.checkLocationPermission(this)) {
+            setTripId();
+        }
+    }
+
+    private void setTripId() {
+        AsyncTask.execute(() -> {
+            if (!isMyServiceRunning(LocationService.class, this)) {
+                Intent serviceIntent = new Intent(this, LocationService.class);
+                startService(serviceIntent);
+                //bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
+            }
+        });
     }
 }

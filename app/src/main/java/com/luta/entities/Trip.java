@@ -11,4 +11,7 @@ public class Trip {
 
     @ColumnInfo(name = "created")
     public long created;
+
+    @ColumnInfo(name = "trip_mode")
+    public String trip_mode;
 }

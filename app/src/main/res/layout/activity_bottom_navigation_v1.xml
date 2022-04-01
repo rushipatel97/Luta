@@ -153,7 +153,7 @@
                 android:layout_centerHorizontal="true"
                 android:contentDescription="@string/app_name"
                 android:padding="2dp"
-                android:src="@drawable/home_v1" />
+                android:src="@drawable/daily" />
 
             <TextView
                 android:id="@+id/homeText"

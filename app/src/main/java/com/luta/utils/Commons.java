@@ -1,10 +1,12 @@
 package com.luta.utils;
 
 import static androidx.core.content.ContextCompat.checkSelfPermission;
+import static com.facebook.FacebookSdk.getApplicationContext;
 import static com.luta.application.LutaApplication.getAppContext;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.ActivityManager;
 import android.content.Context;
 import android.content.Intent;
 import android.content.pm.PackageManager;
@@ -34,7 +36,8 @@ import com.luta.R;
 import com.luta.activities.ImageScreen;
 import com.luta.api.ApiClient;
 import com.luta.database.AppDatabase;
-import com.luta.entities.TripDetails;
+import com.luta.entities.DetectTrip;
+import com.luta.entities.Trip;
 import com.luta.interfaces.ApiInterface;
 import com.luta.models.DailyEngagementModel;
 
@@ -165,6 +168,7 @@ public class Commons {
 
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
+    public static final String dynamicLinkShareImageUrl = "https://luta-development.s3.ca-central-1.amazonaws.com/images/1648790501rbclogo.png";
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -657,64 +661,80 @@ public class Commons {
         return file.getAbsolutePath();
     }
 
-    public static void isTripOver() {
+    public static final int tripCount = 15;
+    private static long lastMillis = 0;
+
+    /*public static void isTripOver(TripDetails tripDetail) {
         AsyncTask.execute(() -> {
             int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
             List<TripDetails> tripDetails = AppDatabase.getInstance(getAppContext()).tripDetailsDao().getAll(tripId);
 
-            if (tripDetails.size() < 100) {
+            if (tripDetails.size() < tripCount) {
                 return;
             }
 
-            double lat1 = tripDetails.get(tripDetails.size() - 1).latitude;
-            double long1 = tripDetails.get(tripDetails.size() - 1).longitude;
-            double time1 = tripDetails.get(tripDetails.size() - 1).timeStamp;
-            double speed1 = tripDetails.get(tripDetails.size() - 1).speed;
+            if (tripDetail.speed > 0.6 && tripDetail.speed < 5) {
 
-            double lat2 = tripDetails.get(tripDetails.size() - 100).latitude;
-            double long2 = tripDetails.get(tripDetails.size() - 100).longitude;
-            long time2 = tripDetails.get(tripDetails.size() - 100).timeStamp;
-            double speed2 = tripDetails.get(tripDetails.size() - 100).speed;
+            } else {
+                lastMillis = Calendar.getInstance().getTimeInMillis();
+            }
 
-            double d = distance(lat1, long1, lat2, long2) * 1000;
-
-            if (d < 500) {
-                if (time2 - time1 > 600000) {
-                    double speed = 0;
-                    for (int i = 0; i < tripDetails.size(); i++) {
-                        speed = speed + tripDetails.get(i).speed;
-                    }
-
-                    speed = speed / tripDetails.size();
-
-                    String modeOfTransportation = "";
-                    if (speed <= 5) {
-                        modeOfTransportation = "5";
-                    } else if (speed > 5 && speed <= 10) {
-                        modeOfTransportation = "4";
-                    } else if (speed > 10) {
-                        modeOfTransportation = "0";
-                    }
-
-                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-
-                    String carType = "0";
-                    DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
-                            userId, getCurrentDateApi(), String.valueOf(d), modeOfTransportation, "",
-                            carType, 1, System.currentTimeMillis());
-
-                    String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-
-                    ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-                    retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
-                    try {
-                        call.execute();
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    }
+            long time1 = 5000;
+            long time2 = 4000;
+            if (time1 - time2 > 150000) {
+                double speed = 0;
+                for (int i = 0; i < tripDetails.size(); i++) {
+                    speed = speed + tripDetails.get(i).speed;
                 }
+
+                speed = speed / tripDetails.size();
+
+                String modeOfTransportation = "5";
+                if (speed >= 0.6 && speed <= 5) {
+                    modeOfTransportation = "5";
+                } else if (speed > 5 && speed <= 10) {
+                    modeOfTransportation = "4";
+                } else if (speed > 10) {
+                    modeOfTransportation = "0";
+                }
+
+                // Let' say, speed = 12km/h
+                // time is 600 seconds
+                // so distance will be ((time / 60) * speed);
+                insertApiCall(modeOfTransportation, speed, time1 - time2);
             }
         });
+    }*/
+
+    public static void insertApiCall(String modeOfTransportation, double distance, DetectTrip detectTrip) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        createNewTrip("");
+
+        String carType = "0";
+        DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
+                userId, getCurrentDateApi(), String.valueOf(distance), modeOfTransportation, "",
+                carType, 1, System.currentTimeMillis());
+
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
+        try {
+            call.execute();
+
+            AsyncTask.execute(() -> {
+                detectTrip.uploaded = 1;
+                AppDatabase.getInstance(getApplicationContext()).detectTripDao().update(detectTrip);
+            });
+        } catch (IOException e) {
+            e.printStackTrace();
+
+            AsyncTask.execute(() -> {
+                detectTrip.uploaded = 0;
+                AppDatabase.getInstance(getApplicationContext()).detectTripDao().update(detectTrip);
+            });
+        }
     }
 
     public static double distance(double lat1, double lon1, double lat2, double lon2) {
@@ -777,7 +797,7 @@ public class Commons {
     public static boolean checkTime(long timeStamp) {
         try {
             long to = timeStamp + (2 * 60 * 60);
-            long from = Calendar.getInstance().getTimeInMillis()/1000;
+            long from = Calendar.getInstance().getTimeInMillis() / 1000;
 
             return from > to;
         } catch (Exception e) {
@@ -788,5 +808,41 @@ public class Commons {
     public static int dpToPx(int dp, Context context) {
         //   return (int) (dp * Resources.getSystem().getDisplayMetrics().density);
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, dp, context.getResources().getDisplayMetrics());
+    }
+
+    public static boolean checkLocationPermission(Context context) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        } else {
+            return checkPermission(context);
+        }
+    }
+
+    public static boolean checkPermission(Context context) {
+        int result = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
+        int result1 = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
+        return result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED;
+    }
+
+    public static boolean isMyServiceRunning(Class<?> serviceClass, Context context) {
+        ActivityManager manager = (ActivityManager) context.getSystemService(Context.ACTIVITY_SERVICE);
+        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
+            if (serviceClass.getName().equals(service.service.getClassName())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void createNewTrip(String info) {
+        AsyncTask.execute(() -> {
+            Trip trip = new Trip();
+            trip.created = Calendar.getInstance().getTimeInMillis();
+            trip.trip_mode = info;
+            AppDatabase.getInstance(getAppContext()).tripDao().insert(trip);
+
+            Commons.tripId = AppDatabase.getInstance(getAppContext()).tripDao().getLastId();
+            LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
+        });
     }
 }

@@ -105,8 +105,11 @@ public class UserModel implements Parcelable {
             carModel = UserCarModel.userCarModel(carInfo);
         }
 
+        JsonArray jsonArrayUserCategory = Commons.getJsonArray(jsonObject, "userCategoryInfo");
         userCategoryInfo = new ArrayList<>();
-        userCategoryInfo = userCategoryInfoModels(jsonObject.get("userCategoryInfo").getAsJsonArray());
+        if (jsonArrayUserCategory != null) {
+            userCategoryInfo = userCategoryInfoModels(jsonArrayUserCategory);
+        }
     }
 
     @Override

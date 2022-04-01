@@ -35,7 +35,6 @@ import de.hdodenhof.circleimageview.CircleImageView;
 public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
     private RecyclerView recyclerView;
-    private UserModel userModel;
     private UserModel userModel1;
     private UserModel userModel2;
     private UserModel userModel3;
@@ -106,9 +105,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         ImageView infoIcon = findViewById(R.id.infoIcon);
         ImageView searchIcon = findViewById(R.id.searchIcon);
 
-        infoIcon.setOnClickListener(view -> {
-            showFlightDialogForLeaderboard();
-        });
+        infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
 
         searchIcon.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchLeaderboardScreenV1.class);
@@ -127,7 +124,23 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             apicall();
         });
 
-        getUserleaderboardrank(this, 1, "userRank");
+        oneImageView.setOnClickListener(view -> {
+            if (userModel1 != null) {
+                goToProfile(userModel1.id);
+            }
+        });
+
+        secondserImageView.setOnClickListener(view -> {
+            if (userModel2 != null) {
+                goToProfile(userModel2.id);
+            }
+        });
+
+        thirdserImageView.setOnClickListener(view -> {
+            if (userModel3 != null) {
+                goToProfile(userModel3.id);
+            }
+        });
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
             scrollView.setOnScrollChangeListener((View.OnScrollChangeListener) (view, scrollX, scrollY, oldScrollX, oldScrollY) -> {
@@ -145,6 +158,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 }
             });
         }
+
+        getUserleaderboardrank(this, tabsView.getPosition(), "userRank");
     }
 
     @Override
@@ -160,7 +175,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
                 rankingsTextView.setText(userLeaderBoardModel.current_rank + "");
                 int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;
-                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 2) + "kg");
+                rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 1) + getString(R.string.kg));
 
                 if (rank > 0) {
                     rankwhite.setImageDrawable(getResources().getDrawable(R.drawable.rankup));
@@ -180,23 +195,24 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 userNameTextView.setText(userModel.username);
                 Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
                 followersTextView.setText(userModel.UserFollowersInfo + " followers");
+            } else {
+                userNameTextView.setText("");
+                Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);
+                followersTextView.setText("");
             }
 
             apicall();
         } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
-            rankingLogic(leaderBoardModels, 1);
             setAdapter(leaderBoardModels, 1);
         } else if (apiTag.equalsIgnoreCase("weeklyleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
-            rankingLogic(leaderBoardModels, 2);
             setAdapter(leaderBoardModels, 2);
         } else if (apiTag.equalsIgnoreCase("monthlyleaderboard")) {
             ArrayList<LeaderBoardModel> leaderBoardModels = LeaderBoardModel.getLeaderboardList(jsonElement);
 
-            rankingLogic(leaderBoardModels, 3);
             setAdapter(leaderBoardModels, 3);
         }
     }
@@ -208,6 +224,14 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             this.leaderBoardModelsFinal.clear();
         }
         this.leaderBoardModelsFinal.addAll(leaderBoardModels);
+
+        if (pageNumber == 1) {
+            rankingLogic(leaderBoardModels);
+
+            if (leaderBoardModelsFinal.size() > 3) {
+                leaderBoardModelsFinal.subList(0, 3).clear();
+            }
+        }
 
         if (adapterLeaderboardUsers == null) {
             adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModelsFinal, which, tabsViewUsers.getPosition() == 0);
@@ -228,97 +252,82 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         }
     }
 
-    private void rankingLogic(ArrayList<LeaderBoardModel> leaderBoardModels, int which) {
-        boolean first = false, second = false, third = false;
-        String score1 = "0", score2 = "0", score3 = "0";
+    private void rankingLogic(ArrayList<LeaderBoardModel> leaderBoardModels) {
+
+        setFirstUser(null, "");
+        setSecondUser(null, "");
+        setThirdUser(null, "");
+
         for (int i = 0; i < leaderBoardModels.size(); i++) {
-
-            String currentRank = "0";
-            if (which == 1) {
-                currentRank = leaderBoardModels.get(i).current_all_time_rank;
-            } else if (which == 2) {
-                currentRank = leaderBoardModels.get(i).current_weekly_rank;
-            } else {
-                currentRank = leaderBoardModels.get(i).current_monthly_rank;
+            if (i == 0) {
+                setFirstUser(leaderBoardModels.get(i).user, leaderBoardModels.get(i).co2consumption);
+            } else if (i == 1) {
+                setSecondUser(leaderBoardModels.get(i).user, leaderBoardModels.get(i).co2consumption);
+            } else if (i == 2) {
+                setThirdUser(leaderBoardModels.get(i).user, leaderBoardModels.get(i).co2consumption);
             }
-
-            if (currentRank.equalsIgnoreCase("1")) {
-                first = true;
-                score1 = leaderBoardModels.get(i).co2consumption;
-                userModel1 = leaderBoardModels.get(i).user;
-            } else if (currentRank.equalsIgnoreCase("2")) {
-                second = true;
-                score2 = leaderBoardModels.get(i).co2consumption;
-                userModel2 = leaderBoardModels.get(i).user;
-            } else if (currentRank.equalsIgnoreCase("3")) {
-                third = true;
-                score3 = leaderBoardModels.get(i).co2consumption;
-                userModel3 = leaderBoardModels.get(i).user;
-            }
-
-            if (first && second && third) {
-                setTopUsers(score1, score2, score3);
+            if (i == 2) {
                 break;
             }
         }
     }
 
-    private void setTopUsers(String score1, String score2, String score3) {
-
+    private void setFirstUser(UserModel userModel, String score) {
+        this.userModel1 = userModel;
         if (userModel1 != null) {
             firstRankUserName.setText(userModel1.username);
             try {
-                double value = round(Double.parseDouble(score1), 1) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
-                firstScoreTextView.setText(value + "kg");
+                double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
+                firstScoreTextView.setText(value + getString(R.string.kg));
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 firstScoreTextView.setText("0");
             }
 
             Glide.with(this).load(userModel1.profile_image).placeholder(R.drawable.default_user).into(oneImageView);
+        } else {
+            Glide.with(this).load("").placeholder(R.drawable.default_user).into(oneImageView);
+            firstRankUserName.setText("");
+            firstScoreTextView.setText("");
         }
+    }
 
+    private void setSecondUser(UserModel userModel, String score) {
+        this.userModel2 = userModel;
         if (userModel2 != null) {
             secondRankUserName.setText(userModel2.username);
             try {
-                double value = round(Double.parseDouble(score2), 1) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
-                secondScoreTextView.setText(value + "kg");
+                double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
+                secondScoreTextView.setText(value + getString(R.string.kg));
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 secondScoreTextView.setText("0");
             }
             Glide.with(this).load(userModel2.profile_image).placeholder(R.drawable.default_user).into(secondserImageView);
+        } else {
+            Glide.with(this).load("").placeholder(R.drawable.default_user).into(secondserImageView);
+            secondRankUserName.setText("");
+            secondScoreTextView.setText("");
         }
+    }
 
+    private void setThirdUser(UserModel userModel, String score) {
+        this.userModel3 = userModel;
         if (userModel3 != null) {
             thirdRankUserName.setText(userModel3.username);
             try {
-                double value = round(Double.parseDouble(score3), 1) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
-                thirdScoreTextView.setText(value + "kg");
+                double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
+                thirdScoreTextView.setText(value + getString(R.string.kg));
             } catch (NumberFormatException numberFormatException) {
                 numberFormatException.printStackTrace();
                 thirdScoreTextView.setText("0");
             }
             Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
+        } else {
+            Glide.with(this).load("").placeholder(R.drawable.default_user).into(thirdserImageView);
+            thirdRankUserName.setText("");
+            thirdScoreTextView.setText("");
         }
-
-        oneImageView.setOnClickListener(view -> {
-            if (userModel1 != null) {
-                goToProfile(userModel1.id);
-            }
-        });
-
-        secondserImageView.setOnClickListener(view -> {
-            if (userModel2 != null) {
-                goToProfile(userModel2.id);
-            }
-        });
-
-        thirdserImageView.setOnClickListener(view -> {
-            if (userModel3 != null) {
-                goToProfile(userModel3.id);
-            }
-        });
     }
 
     private void reset() {
@@ -334,9 +343,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_leaderboard, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
-        closeImageView.setOnClickListener(view -> {
-            changePwBottomSheet.dismiss();
-        });
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
 
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);

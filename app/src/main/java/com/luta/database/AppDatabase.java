@@ -8,16 +8,20 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
+import com.luta.dao.DetectTripDao;
 import com.luta.dao.TripDao;
 import com.luta.dao.TripDetailsDao;
+import com.luta.entities.DetectTrip;
 import com.luta.entities.Trip;
 import com.luta.entities.TripDetails;
 
-@Database(entities = {Trip.class, TripDetails.class}, version = 1)
+@Database(entities = {Trip.class, TripDetails.class, DetectTrip.class}, version = 1)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract TripDao tripDao();
 
     public abstract TripDetailsDao tripDetailsDao();
+
+    public abstract DetectTripDao detectTripDao();
 
     private static AppDatabase instance;
 

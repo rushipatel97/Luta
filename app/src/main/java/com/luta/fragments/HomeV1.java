@@ -84,6 +84,16 @@ public class HomeV1 extends Fragment {
         setData();
     }
 
+    public void setData(YeartodateModel yeartodateModel, UserModel userModel) {
+        if (yeartodateModel != null) {
+            this.yeartodateModel = yeartodateModel;
+        }
+        if (userModel != null) {
+            this.userModel = userModel;
+        }
+        setData();
+    }
+
     private void setData() {
         double totalImpact = getNetImpact();
 
@@ -120,23 +130,23 @@ public class HomeV1 extends Fragment {
             double flightSavings = 0;
 
             if (!yeartodateModel.ac_co2_consumption.equalsIgnoreCase("")) {
-                acSavings = Double.parseDouble(yeartodateModel.ac_co2_consumption);
+                acSavings = Math.ceil(Double.parseDouble(yeartodateModel.ac_co2_consumption));
             }
 
             if (!yeartodateModel.furance_co2_consumption.equalsIgnoreCase("")) {
-                furnaceSavings = Double.parseDouble(yeartodateModel.furance_co2_consumption);
+                furnaceSavings = Math.ceil(Double.parseDouble(yeartodateModel.furance_co2_consumption));
             }
 
             if (!yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("")) {
-                treeSavings = Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption);
+                treeSavings = Math.ceil(Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption));
             }
 
             if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
-                foodSavings = Double.parseDouble(yeartodateModel.food_co2_consumption);
+                foodSavings = Math.ceil(Double.parseDouble(yeartodateModel.food_co2_consumption));
             }
 
             if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
-                flightSavings = Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
+                flightSavings = Math.ceil(Double.parseDouble(yeartodateModel.air_travel_co2_consumption));
             }
 
             return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;

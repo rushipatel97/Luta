@@ -106,6 +106,10 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             for (int i = 0; i < userModel.userCategoryInfo.size(); i++) {
                 integers.add(Integer.valueOf(userModel.userCategoryInfo.get(i).category));
             }
+
+            if (integers.size() == model.size()) {
+                selectAll.setText("Deselect All");
+            }
         }
 
         adapterChooseInterests = new AdapterChooseInterests(this, model, integers);

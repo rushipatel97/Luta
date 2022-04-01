@@ -86,7 +86,7 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            if (!checkPermission()) {
+            if (!Commons.checkPermission(this)) {
                 requestPermission();
             } else {
                 notGranted = false;

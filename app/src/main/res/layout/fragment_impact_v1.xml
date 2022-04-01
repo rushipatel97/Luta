@@ -41,6 +41,7 @@
                             android:layout_marginStart="12.5dp"
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
+                            android:tint="#346ECF"
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/impact11" />
 
@@ -48,6 +49,7 @@
                             android:id="@+id/impact1"
                             android:layout_width="match_parent"
                             android:layout_height="100dp"
+                            android:tint="#E7EEF9"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
                             android:src="@drawable/impact1" />
@@ -65,7 +67,7 @@
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
                                 android:text="@string/total_impact"
-                                android:textColor="#D67059"
+                                android:textColor="#346ECF"
                                 android:textSize="20dp" />
 
                             <RelativeLayout
@@ -81,7 +83,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
                                     android:text="@string/ytd"
-                                    android:textColor="#D67059"
+                                    android:textColor="#346ECF"
                                     android:textSize="20dp" />
 
                                 <ImageView
@@ -90,6 +92,7 @@
                                     android:layout_marginStart="5dp"
                                     android:layout_marginTop="4dp"
                                     android:layout_toEndOf="@+id/txt1"
+                                    android:tint="#346ECF"
                                     android:contentDescription="@string/app_name"
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
@@ -127,6 +130,7 @@
                             android:layout_marginStart="12.5dp"
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
+                            android:tint="#E67B29"
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/impact22" />
 
@@ -136,7 +140,8 @@
                             android:layout_height="100dp"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
-                            android:src="@drawable/impact2" />
+                            android:src="@drawable/impact2"
+                            android:tint="#FCEFE6" />
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -151,7 +156,7 @@
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
                                 android:text="@string/net_impact"
-                                android:textColor="#4C8599"
+                                android:textColor="#E67B29"
                                 android:textSize="20dp" />
 
                             <RelativeLayout
@@ -167,7 +172,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
                                     android:text="@string/ytd"
-                                    android:textColor="#4C8599"
+                                    android:textColor="#E67B29"
                                     android:textSize="20dp" />
 
                                 <ImageView
@@ -180,7 +185,7 @@
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
                                     android:textSize="20dp"
-                                    android:tint="#4C8599" />
+                                    android:tint="#E67B29" />
                             </RelativeLayout>
                         </RelativeLayout>
 
@@ -255,7 +260,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="30dp"
+                android:layout_marginEnd="32.5dp"
                 android:visibility="gone"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/right_arrow" />
@@ -316,7 +321,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="30dp"
+                android:layout_marginEnd="32.5dp"
                 android:visibility="gone"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/right_arrow" />
@@ -377,7 +382,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="30dp"
+                android:layout_marginEnd="32.5dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/right_arrow" />
 
@@ -445,7 +450,6 @@
             </RelativeLayout>
 
             <ImageView
-                android:visibility="gone"
                 android:id="@+id/foodImageView"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
@@ -454,7 +458,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="30dp"
+                android:layout_marginEnd="32.5dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/info"
                 android:tint="@color/appGreen" />
@@ -530,8 +534,7 @@
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"
                 android:layout_marginTop="20dp"
-                android:layout_marginEnd="30dp"
-                android:visibility="gone"
+                android:layout_marginEnd="32.5dp"
                 android:contentDescription="@string/app_name"
                 android:src="@drawable/info"
                 android:tint="@color/appGreen" />

@@ -4,6 +4,7 @@ import static com.luta.utils.Commons.Get7DaysChallenge;
 import static com.luta.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.utils.Commons.GetDailyChallenge;
 import static com.luta.utils.Commons.GetDailyChallengeTab;
+import static com.luta.utils.Commons.isMyServiceRunning;
 import static com.luta.utils.Commons.postDailyChallenge;
 import static com.luta.utils.Commons.showSnackbar;
 import static com.luta.utils.Commons.updateDailyChallenge;
@@ -33,6 +34,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -113,6 +115,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private TextView myCarText, publicTransportText, carPoolText, motorBikeText, bikeText, walkText;
     private UserModel userModel;
     private DailyEngagementModel dailyEngagementModel;
+    private boolean pushNotification;
     //private TextView labelTextView;
 
     private static String toActivityString(int activity) {
@@ -150,11 +153,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        if (!checkPermission()) {
+        pushNotification = getIntent().getBooleanExtra("pushNotification", false);
+
+        /*if (!Commons.checkPermission(this)) {
             //requestPermission();
         } else {
             setTripId();
-        }
+        }*/
 
        /* DataSource ESTIMATED_STEP_DELTAS = new DataSource.Builder()
                 .setDataType(DataType.TYPE_STEP_COUNT_DELTA)
@@ -232,7 +237,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         getListFordays();
 
-        dateText.setText(getCurrentDate());
+        if (pushNotification) {
+            dateText.setText(getCurrentPushDate());
+        } else {
+            dateText.setText(getCurrentDate());
+        }
 
         rightIcon.setOnClickListener(view -> {
             setDateForChallege(dateText, true);
@@ -261,7 +270,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             Commons.tripId = AppDatabase.getInstance(this).tripDao().getLastId();
             LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
 
-            if (isMyServiceRunning(LocationService.class)) {
+            if (!isMyServiceRunning(LocationService.class, this)) {
                 Intent serviceIntent = new Intent(this, LocationService.class);
                 startService(serviceIntent);
                 bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
@@ -289,7 +298,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             setView(dailyEngagementModels, last7EngagementModels);
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-            getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallengeTab);
+
+            if (pushNotification) {
+                pushNotification = false;
+                getUserDailyEngagement(this, getPushDate(), GetDailyChallengeTab);
+            } else {
+                getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallengeTab);
+            }
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             setView(dailyEngagementModels, last7EngagementModels);
@@ -560,11 +575,28 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         return df.format(c);
     }
 
+    public static String getCurrentPushDate() {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_YEAR, -1);
+        Date d = c.getTime();
+        SimpleDateFormat df = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
+        return df.format(d);
+    }
+
     public String getCurrentDateApi() {
         Date c = Calendar.getInstance().getTime();
         SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         entryDate = df.format(c);
         return df.format(c);
+    }
+
+    public String getPushDate() {
+        Calendar c = Calendar.getInstance();
+        c.add(Calendar.DAY_OF_YEAR, -1);
+
+        SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
+        entryDate = df.format(c.getTime());
+        return df.format(c.getTime());
     }
 
     public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
@@ -915,16 +947,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             walkView.setBackgroundResource(R.drawable.unselected_button);
             walkText.setTextColor(getResources().getColor(R.color.appGreen));
         }
-    }
-
-    private boolean isMyServiceRunning(Class<?> serviceClass) {
-        ActivityManager manager = (ActivityManager) getSystemService(Context.ACTIVITY_SERVICE);
-        for (ActivityManager.RunningServiceInfo service : manager.getRunningServices(Integer.MAX_VALUE)) {
-            if (serviceClass.getName().equals(service.service.getClassName())) {
-                return true;
-            }
-        }
-        return false;
     }
 
     @Override

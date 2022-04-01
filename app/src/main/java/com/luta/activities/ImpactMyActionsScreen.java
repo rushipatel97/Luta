@@ -3,6 +3,7 @@ package com.luta.activities;
 import static com.luta.utils.Commons.airconditionPutApi;
 import static com.luta.utils.Commons.furancePutApi;
 import static com.luta.utils.Commons.treesValue;
+import static com.luta.utils.Commons.updateUser;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -139,7 +140,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     actionable.add(true);
                     messages.add(processMessage(sustainabilityModels.get(0).plant_trees_hint));*/
 
-                    sustainabilityLocalModels.add(new SustainabilityLocalModel(3, false, false, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
                 }
 
                 //if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
@@ -238,6 +239,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             }
             setYearToDate();
             getsustainbilityledger(this, "sustainability");
+        } else if (apiTag.equalsIgnoreCase(updateUser)) {
+            getsustainbilityledger(this, "sustainability");
         }
     }
 
@@ -279,7 +282,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         } else if (process.contains("plant_trees")) {
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
             if (userModel != null) {
-                int trees = (int) Math.ceil((netImpact / treesValue) - userModel.TreePlantedInfo);
+                int trees = (int) Math.ceil((netImpact / treesValue) /*- userModel.TreePlantedInfo*/);
 
                 if (trees <= 0) {
                     process = process.replace("plant_trees", "1");
@@ -341,5 +344,14 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         } else {
             rel3.setVisibility(View.GONE);
         }*/
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (Commons.checkLocationPermission(this) && userModel != null && !userModel.location_permission_give.equalsIgnoreCase("1")) {
+            userModel.location_permission_give = "1";
+            updateUser(this, userModel, updateUser);
+        }
     }
 }

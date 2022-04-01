@@ -55,8 +55,6 @@ public class Impact extends Fragment {
     private RelativeLayout rel5;
     private ImageView furnaceImageView;
     private ImageView acImageView;
-    private ImageView foodImageView;
-    private ImageView flightImageView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -87,8 +85,8 @@ public class Impact extends Fragment {
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
         furnaceImageView = view.findViewById(R.id.furnaceImageView);
         acImageView = view.findViewById(R.id.acImageView);
-        foodImageView = view.findViewById(R.id.foodImageView);
-        flightImageView = view.findViewById(R.id.flightImageView);
+        ImageView foodImageView = view.findViewById(R.id.foodImageView);
+        ImageView flightImageView = view.findViewById(R.id.flightImageView);
 
         RelativeLayout rell1 = view.findViewById(R.id.rell1);
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
@@ -208,20 +206,16 @@ public class Impact extends Fragment {
         if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
             if (foodModels.size() == 0) {
                 addYourFoodTextView.setVisibility(View.VISIBLE);
-                foodImageView.setVisibility(View.VISIBLE);
             } else {
                 FoodModel foodModel = foodModels.get(foodModels.size() - 1);
                 if (checkTime(foodModel.creationTimestamp)) {
                     addYourFoodTextView.setVisibility(View.VISIBLE);
-                    foodImageView.setVisibility(View.VISIBLE);
                 } else {
                     addYourFoodTextView.setVisibility(View.GONE);
-                    foodImageView.setVisibility(View.GONE);
                 }
             }
         } else {
             addYourFoodTextView.setVisibility(View.GONE);
-            foodImageView.setVisibility(View.GONE);
         }
     }
 
@@ -229,20 +223,16 @@ public class Impact extends Fragment {
         if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
             if (flightModels.size() == 0) {
                 addYourFlightTextView.setVisibility(View.VISIBLE);
-                flightImageView.setVisibility(View.VISIBLE);
             } else {
                 FlightModel flightModel = flightModels.get(flightModels.size() - 1);
                 if (checkTime(flightModel.creationTimestamp)) {
                     addYourFlightTextView.setVisibility(View.VISIBLE);
-                    flightImageView.setVisibility(View.VISIBLE);
                 } else {
                     addYourFlightTextView.setVisibility(View.GONE);
-                    flightImageView.setVisibility(View.GONE);
                 }
             }
         } else {
             addYourFlightTextView.setVisibility(View.GONE);
-            flightImageView.setVisibility(View.GONE);
         }
     }
 
@@ -313,12 +303,10 @@ public class Impact extends Fragment {
 
         if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             addYourFoodTextView.setVisibility(View.GONE);
-            foodImageView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
             addYourFlightTextView.setVisibility(View.GONE);
-            flightImageView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlightRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 128 && resultCode == Activity.RESULT_OK) {
@@ -338,6 +326,8 @@ public class Impact extends Fragment {
 
                 if (isFurnace || isAc) {
                     yeartodateModel = data.getParcelableExtra("yeartodateModel");
+                    ((RBCHomeScreen) requireActivity()).yeartodateModel = yeartodateModel;
+                    ((RBCHomeScreen) requireActivity()).updateHomeScreen(yeartodateModel);
                     setData();
                 }
             }
@@ -396,23 +386,23 @@ public class Impact extends Fragment {
             double flightSavings = 0;
 
             if (!yeartodateModel.ac_co2_consumption.equalsIgnoreCase("")) {
-                acSavings = Double.parseDouble(yeartodateModel.ac_co2_consumption);
+                acSavings = Math.ceil(Double.parseDouble(yeartodateModel.ac_co2_consumption));
             }
 
             if (!yeartodateModel.furance_co2_consumption.equalsIgnoreCase("")) {
-                furnaceSavings = Double.parseDouble(yeartodateModel.furance_co2_consumption);
+                furnaceSavings = Math.ceil(Double.parseDouble(yeartodateModel.furance_co2_consumption));
             }
 
             if (!yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("")) {
-                treeSavings = Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption);
+                treeSavings = Math.ceil(Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption));
             }
 
             if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
-                foodSavings = Double.parseDouble(yeartodateModel.food_co2_consumption);
+                foodSavings = Math.ceil(Double.parseDouble(yeartodateModel.food_co2_consumption));
             }
 
             if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
-                flightSavings = Double.parseDouble(yeartodateModel.air_travel_co2_consumption);
+                flightSavings = Math.ceil(Double.parseDouble(yeartodateModel.air_travel_co2_consumption));
             }
 
             return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;

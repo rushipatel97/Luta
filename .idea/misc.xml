@@ -5,6 +5,7 @@
       <map>
         <entry key="app/src/main/res/drawable/background.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/chip_background.xml" value="0.2545" />
+        <entry key="app/src/main/res/drawable/circle_border.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/circle_drawable.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/circle_gradeint_.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/circle_gradeint_1.xml" value="0.2545" />
@@ -26,7 +27,7 @@
         <entry key="app/src/main/res/layout/activity_automobile_audit.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_bottom_navigation.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_bottom_navigation_V1.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/activity_bottom_navigation_v1.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_bottom_navigation_v1.xml" value="0.4761441090555015" />
         <entry key="app/src/main/res/layout/activity_central_ac_audit.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_choose_interest.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_choose_interest_v1.xml" value="0.191015625" />
@@ -46,19 +47,19 @@
         <entry key="app/src/main/res/layout/activity_select_your_car.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_signup_screen.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_spinner.xml" value="0.20906370243693886" />
-        <entry key="app/src/main/res/layout/activity_splash.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/activity_splash.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_update_profile.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_video_screen.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_web_view.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_welcome_screen.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/activty_impact_v1.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/activty_impact_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/adapter_add_media.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_branches.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_comments_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_connections_you_may_know.xml" value="0.5" />
         <entry key="app/src/main/res/layout/adapter_daily_ghg_coins.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_images.xml" value="0.32549857549857547" />
-        <entry key="app/src/main/res/layout/adapter_impact_recommendations.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/adapter_impact_recommendations.xml" value="0.22" />
         <entry key="app/src/main/res/layout/adapter_notification.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_q_and_a_feed.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_q_and_a_feed_details.xml" value="0.33" />
@@ -76,6 +77,7 @@
         <entry key="app/src/main/res/layout/dialog_new_impact.xml" value="0.33" />
         <entry key="app/src/main/res/layout/flight_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/flight_details_v1.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/flight_offet_v1.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/flight_week_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/food_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/food_weekly_v1.xml" value="0.191015625" />
@@ -89,7 +91,7 @@
         <entry key="app/src/main/res/layout/furnace_building_type_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.22" />
         <entry key="app/src/main/res/layout/furnace_select_image_v1.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.18" />
         <entry key="app/src/main/res/layout/intro_screens.xml" value="0.75" />
         <entry key="app/src/main/res/layout/leaderboard_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.191015625" />

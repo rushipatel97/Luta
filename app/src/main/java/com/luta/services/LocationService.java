@@ -1,6 +1,11 @@
+
+
 package com.luta.services;
 
-import static com.luta.utils.Commons.isTripOver;
+import static com.luta.application.LutaApplication.getAppContext;
+import static com.luta.utils.Commons.createNewTrip;
+import static com.luta.utils.Commons.insertApiCall;
+import static com.luta.utils.Commons.tripId;
 
 import android.Manifest;
 import android.app.NotificationChannel;
@@ -25,19 +30,29 @@ import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
+import com.luta.BuildConfig;
 import com.luta.R;
 import com.luta.application.LutaApplication;
 import com.luta.database.AppDatabase;
+import com.luta.entities.DetectTrip;
 import com.luta.entities.TripDetails;
+import com.luta.utils.Commons;
 import com.luta.utils.LutaPreferences;
 
 import java.util.Calendar;
+import java.util.List;
 
 public class LocationService extends Service {
 
     private static final long UPDATE_INTERVAL_IN_MILLISECONDS = 5000;
     private FusedLocationProviderClient mFusedLocationClient;
     private LocationRequest locationRequest;
+    private long lastMillis = 0;
+    private static final long checkEndTripTimer = 3 * 60 * 1000;
+    private static final long checkStartripTimer = 30000;
+    private static final int walking = 5;
+    private static final int running = 4;
+    private static final int car = 0;
 
     @Nullable
     @Override
@@ -49,12 +64,14 @@ public class LocationService extends Service {
     public void onCreate() {
         super.onCreate();
 
-        String NOTIFICATION_CHANNEL_ID = "my_notification_location";
+        createNewTrip("New Entry");
+
+        String NOTIFICATION_CHANNEL_ID = "RBC_Luta_location";
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")
-                .setContentText("Tracking helps us to get all the data and we can provide you with best results.")
-                .setSmallIcon(R.drawable.ic_launcher_background);
+                .setContentText("Tracking helps us to detect the impact.")
+                .setSmallIcon(R.drawable.logo);
 
         /*Intent yesReceive = new Intent();
         yesReceive.setAction("STOP_ACTION");
@@ -93,7 +110,15 @@ public class LocationService extends Service {
 
             AsyncTask.execute(() -> AppDatabase.getInstance(getApplicationContext()).tripDetailsDao().insert(tripDetails));
 
-            isTripOver();
+            AsyncTask.execute(() -> {
+                DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus();
+
+                if (detectTrip != null && detectTrip.running == 1) {
+                    logicForEndingATrip(detectTrip);
+                } else {
+                    logicForStartingNewTrip();
+                }
+            });
             Log.d("Locations", currentLocation.getLatitude() + "," + currentLocation.getLongitude());
         }
     };
@@ -124,6 +149,105 @@ public class LocationService extends Service {
     public void onDestroy() {
         super.onDestroy();
         stopLocationUpdates();
+    }
+
+    private void logicForStartingNewTrip() {
+        if (lastMillis == 0) {
+            lastMillis = Calendar.getInstance().getTimeInMillis();
+            return;
+        }
+        if (lastMillis + checkStartripTimer < Calendar.getInstance().getTimeInMillis()) {
+            lastMillis = Calendar.getInstance().getTimeInMillis();
+
+            AsyncTask.execute(() -> {
+                int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
+                List<TripDetails> trips = AppDatabase.getInstance(getAppContext()).tripDetailsDao().getAll(tripId);
+
+                double speed = 0;
+                for (int i = 0; i < trips.size(); i++) {
+                    speed = speed + trips.get(i).speed;
+                }
+
+                speed = speed / trips.size();
+
+                int modeOfTransportation = -1;
+                if (speed >= 0.6 && speed <= 5) {
+                    modeOfTransportation = walking;
+                } else if (speed > 5 && speed <= 10) {
+                    modeOfTransportation = running;
+                } else if (speed > 10) {
+                    modeOfTransportation = car;
+                }
+
+                if (modeOfTransportation != -1) {
+                    DetectTrip detectTrip = new DetectTrip();
+                    detectTrip.created = Calendar.getInstance().getTimeInMillis();
+                    detectTrip.running = 1;
+                    detectTrip.trip_mode = modeOfTransportation;
+
+                    AppDatabase.getInstance(getApplicationContext()).detectTripDao().insert(detectTrip);
+                } else {
+                    AppDatabase.getInstance(getAppContext()).tripDetailsDao().deleteAll(tripId);
+                }
+            });
+        }
+    }
+
+    private void logicForEndingATrip(DetectTrip detectTrip) {
+        if (lastMillis + checkEndTripTimer < Calendar.getInstance().getTimeInMillis()) {
+            lastMillis = Calendar.getInstance().getTimeInMillis();
+
+            int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
+
+            long ts = Calendar.getInstance().getTimeInMillis() - checkEndTripTimer;
+            List<TripDetails> trips = AppDatabase.getInstance(getAppContext()).tripDetailsDao().getAll(tripId, ts);
+
+            double speed = 0;
+            for (int i = 0; i < trips.size(); i++) {
+                speed = speed + trips.get(i).speed;
+            }
+            speed = speed / trips.size();
+
+            // When trip ended, remove last 30 seconds data.
+            if (detectTrip.trip_mode == walking) {
+                if (speed < 0.6 || speed > 5) {
+                    completeTrip(detectTrip);
+                }
+            } else if (detectTrip.trip_mode == running) {
+                if (speed < 5 || speed > 10) {
+                    completeTrip(detectTrip);
+                }
+            } else if (detectTrip.trip_mode == car) {
+                if (speed < 10) {
+                    completeTrip(detectTrip);
+                }
+            }
+        }
+    }
+
+    private void completeTrip(DetectTrip detectTrip) {
+        detectTrip.running = 0;
+        AppDatabase.getInstance(getApplicationContext()).detectTripDao().update(detectTrip);
+
+        long l = Calendar.getInstance().getTimeInMillis() - checkEndTripTimer;
+        List<TripDetails> finalTrips = AppDatabase.getInstance(getAppContext()).tripDetailsDao().getAllFinalTrips(l, tripId);
+
+        double finalSpeed = 0;
+        for (int i = 0; i < finalTrips.size(); i++) {
+            finalSpeed = finalSpeed + finalTrips.get(i).speed;
+        }
+
+        finalSpeed = finalSpeed / finalTrips.size();
+
+        long time1 = finalTrips.get(0).timeStamp;
+        long time2 = finalTrips.get(finalTrips.size() - 1).timeStamp;
+
+        long time = time2 - time1;
+
+        time = time / 1000;
+        double distance = ((time / 60) * finalSpeed);
+
+        insertApiCall(String.valueOf(detectTrip.trip_mode), distance, detectTrip);
     }
 }
 /*Timer timer = new Timer();

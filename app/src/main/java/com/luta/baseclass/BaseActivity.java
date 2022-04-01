@@ -6,6 +6,7 @@ import static com.luta.utils.Commons.NoInternetConnection;
 import static com.luta.utils.Commons.UsergetApi;
 import static com.luta.utils.Commons.airGetApi;
 import static com.luta.utils.Commons.automobileGetApi;
+import static com.luta.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.utils.Commons.furanceGetApi;
 import static com.luta.utils.Commons.getFlight;
 import static com.luta.utils.Commons.getFood;
@@ -1347,7 +1348,7 @@ public class BaseActivity extends AppCompatActivity {
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setTitle(title)
                                 .setDescription(description)
-                                .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/1646126747rbc_logo.png"))
+                                .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
@@ -1555,12 +1556,6 @@ public class BaseActivity extends AppCompatActivity {
         } else if (context instanceof AnswersScreen) {
             ((AnswersScreen) context).videoSet(videoImage, videoPath);
         }
-    }
-
-    public boolean checkPermission() {
-        int result = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION);
-        int result1 = ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION);
-        return result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED;
     }
 
     public void requestPermission() {

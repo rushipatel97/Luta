@@ -1,5 +1,7 @@
 package com.luta.fragments;
 
+import static com.luta.utils.Commons.dynamicLinkShareImageUrl;
+
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -123,7 +125,7 @@ public class More extends Fragment {
                     .setSocialMetaTagParameters(
                             new DynamicLink.SocialMetaTagParameters.Builder()
                                     .setDescription("")
-                                    .setImageUrl(Uri.parse("https://luta-development.s3.ca-central-1.amazonaws.com/images/1646126747rbc_logo.png"))
+                                    .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
                                     .build())
                     .setAndroidParameters(
                             new DynamicLink.AndroidParameters.Builder("com.luta")

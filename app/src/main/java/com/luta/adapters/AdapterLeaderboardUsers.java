@@ -27,16 +27,16 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
     private final Context context;
     private final ArrayList<LeaderBoardModel> models;
     public int which;
-    private boolean showRankImage;
+    private final boolean showRankImage;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
-        private TextView rankingsTextView;
-        private TextView userNameTextView;
-        private TextView followersTextView;
-        private TextView changeTextView;
-        private CircleImageView userImageView;
-        private ImageView rankwhite;
+        private final TextView rankingsTextView;
+        private final TextView userNameTextView;
+        private final TextView followersTextView;
+        private final TextView changeTextView;
+        private final CircleImageView userImageView;
+        private final ImageView rankwhite;
 
         MyViewHolder(View view) {
             super(view);
@@ -79,29 +79,28 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
         }
 
-        int rank = 0;
-        holder.rankingsTextView.setText(leaderBoardModel.current_all_time_rank);
+        holder.rankingsTextView.setText(String.valueOf((position + 4)));
+
+        int rank;
         if (which == 1) {
             rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
         } else if (which == 2) {
-            holder.rankingsTextView.setText(leaderBoardModel.current_weekly_rank);
             rank = Integer.parseInt(leaderBoardModel.current_weekly_rank) - Integer.parseInt(leaderBoardModel.previous_weekly_rank);
         } else {
-            holder.rankingsTextView.setText(leaderBoardModel.current_monthly_rank);
             rank = Integer.parseInt(leaderBoardModel.current_monthly_rank) - Integer.parseInt(leaderBoardModel.previous_monthly_rank);
         }
 
-        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 2)  + "kg"/*+ context.getResources().getString(R.string.kg)*/);
+        holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 1) + context.getString(R.string.kg));
 
         if (showRankImage && which != 1) {
             holder.rankwhite.setVisibility(View.VISIBLE);
             if (rank > 0) {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));
-            } else if (rank < 0) {
+            } /*else if (rank < 0)*/ else {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankdown));
-            } else {
+            }/* else {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankwhite));
-            }
+            }*/
         } else {
             holder.rankwhite.setVisibility(View.INVISIBLE);
         }

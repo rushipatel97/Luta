@@ -9,7 +9,6 @@ import com.luta.entities.TripDetails;
 
 import java.util.List;
 
-
 @Dao
 public interface TripDetailsDao {
     @Query("SELECT * FROM trip_details")
@@ -17,6 +16,12 @@ public interface TripDetailsDao {
 
     @Query("SELECT * FROM trip_details where tripId = :id")
     List<TripDetails> getAll(int id);
+
+    @Query("SELECT * FROM trip_details where tripId = :id AND timeStamp > :timeStamp")
+    List<TripDetails> getAll(int id, long timeStamp);
+
+    @Query("SELECT * FROM trip_details where timeStamp < :timeStamp AND tripId = :tripId")
+    List<TripDetails> getAllFinalTrips(long timeStamp, int tripId);
 
     @Insert
     void insert(TripDetails trip);
@@ -26,4 +31,7 @@ public interface TripDetailsDao {
 
     @Delete
     void delete(TripDetails trip);
+
+    @Query("DELETE FROM trip_details where tripId = :tripId")
+    void deleteAll(int tripId);
 }

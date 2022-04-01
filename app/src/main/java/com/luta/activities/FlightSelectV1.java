@@ -85,11 +85,11 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             String province = provinceEditText.getText().toString().trim();
 
             if (kms.equalsIgnoreCase("")) {
-                showMessage("Please enter air distance");
+                showMessage(getString(R.string.enter_air_dista));
                 return;
             }
             if (province.equalsIgnoreCase("")) {
-                showMessage("Please select flight option");
+                showMessage(getString(R.string.select_please_flight_option));
                 return;
             }
 

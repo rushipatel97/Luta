@@ -42,10 +42,10 @@ public class FlightWeekV1 extends BaseActivity implements ResponseInterface {
         nextButton.setOnClickListener(view -> {
 
             if (whichIndex == 1) {
-                Intent intent = new Intent(this, FlightSelectV1.class);
+                Intent intent = new Intent(this, FlightOffsetV1.class);
                 startActivityForResult(intent, 112);
             } else {
-                LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis()).apply();
+                LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis()/1000).apply();
 
                 setResult(RESULT_OK);
                 finish();
@@ -68,7 +68,7 @@ public class FlightWeekV1 extends BaseActivity implements ResponseInterface {
         }
     }
 
-    private void setView(ImageView imageView, ImageView unselected){
+    private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }
