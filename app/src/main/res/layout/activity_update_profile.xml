@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    tools:context=".activities.UpdateProfile">
+    tools:context=".carbon.calculator.activities.UpdateProfile">
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -144,7 +144,7 @@
         android:textColor="@color/black"
         android:textSize="12.5dp" />
 
-    <com.luta.utils.NDSpinner
+    <com.luta.carbon.calculator.utils.NDSpinner
         android:visibility="gone"
         android:id="@+id/branchSpinner"
         android:layout_width="match_parent"

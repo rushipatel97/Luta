@@ -162,10 +162,9 @@
                 app:riv_mutate_background="true"
                 app:riv_oval="false" />
         </RelativeLayout>
-
     </LinearLayout>
 
-    <TextView
+    <com.tylersuehr.socialtextview.SocialTextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -176,6 +175,10 @@
         android:ellipsize="end"
         android:fontFamily="@font/poppins_light"
         android:gravity="bottom"
+        app:hashtagColor="@color/appGreen"
+        app:urlColor="@color/appGreen"
+        app:emailColor="@color/appGreen"
+        app:linkModes="email|hashtag|url"
         android:textColor="#353635"
         android:textFontWeight="700"
         android:textSize="14dp" />

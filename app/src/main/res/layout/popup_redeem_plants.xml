@@ -118,7 +118,7 @@
         android:padding="14dp"
         android:src="@drawable/drop_down" />
 
-    <com.luta.utils.NDSpinner
+    <com.luta.carbon.calculator.utils.NDSpinner
         android:id="@+id/citySpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"

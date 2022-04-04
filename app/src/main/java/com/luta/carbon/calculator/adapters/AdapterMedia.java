@@ -1,0 +1,93 @@
+package com.luta.carbon.calculator.adapters;
+
+import android.content.Context;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+
+import androidx.annotation.NonNull;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.bumptech.glide.Glide;
+import com.luta.carbon.calculator.R;
+import com.luta.carbon.calculator.activities.AskQuestionScreenV2;
+import com.luta.carbon.calculator.models.MediaPostModel;
+import com.makeramen.roundedimageview.RoundedImageView;
+
+import java.util.ArrayList;
+
+public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder> {
+
+    private Context context;
+    public ArrayList<MediaPostModel> mediaPostModels;
+
+    public static class MyViewHolder extends RecyclerView.ViewHolder {
+
+        private RoundedImageView imageView;
+        private ImageView playImageView;
+        private ImageView removeImageView;
+        private RelativeLayout relativeLayout;
+
+        MyViewHolder(View view) {
+            super(view);
+            playImageView = view.findViewById(R.id.playImageView);
+            imageView = view.findViewById(R.id.imageView);
+            relativeLayout = view.findViewById(R.id.relativeLayout);
+            removeImageView = view.findViewById(R.id.removeImageView);
+        }
+    }
+
+    public AdapterMedia(Context context, ArrayList<MediaPostModel> mediaPostModels) {
+        this.context = context;
+        this.mediaPostModels = mediaPostModels;
+    }
+
+    @NonNull
+    @Override
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.adapter_add_media, parent, false);
+        return new MyViewHolder(itemView);
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
+
+        if (position == mediaPostModels.size() - 1) {
+            holder.relativeLayout.setVisibility(View.VISIBLE);
+            holder.imageView.setVisibility(View.GONE);
+            holder.removeImageView.setVisibility(View.GONE);
+
+            holder.relativeLayout.setOnClickListener(view -> {
+                StartImagePicker startImagePicker = (StartImagePicker) context;
+                startImagePicker.start();
+            });
+        } else {
+            holder.relativeLayout.setVisibility(View.GONE);
+            holder.imageView.setVisibility(View.VISIBLE);
+            holder.removeImageView.setVisibility(View.VISIBLE);
+
+            Glide.with(context).load(mediaPostModels.get(position).media_thumb_url).into(holder.imageView);
+
+            if (mediaPostModels.get(position).media_type.equalsIgnoreCase("1")){
+                holder.playImageView.setVisibility(View.VISIBLE);
+            }else{
+                holder.playImageView.setVisibility(View.GONE);
+            }
+        }
+
+        holder.removeImageView.setOnClickListener(view -> {
+            ((AskQuestionScreenV2) context).removeImage(position);
+        });
+    }
+
+    @Override
+    public int getItemCount() {
+        return mediaPostModels.size();
+    }
+
+    public interface StartImagePicker{
+        void start();
+    }
+}

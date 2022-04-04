@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Net Impact Includes"
+        android:text="Net Impact:"
         android:textColor="@color/black"
         android:textSize="20dp" />
 

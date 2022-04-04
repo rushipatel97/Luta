@@ -31,9 +31,12 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@+id/queTextView"
-        android:layout_margin="20dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Impact Reduced includes impact reduced by &quot;Tree Plantation&quot;."
+        android:text="\u2022 Impact Reduced by &quot;Tree Plantation&quot;."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

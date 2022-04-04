@@ -42,7 +42,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center"
         android:minHeight="100dp"
-        android:text="Conveniently track your environmental impact from heating, cooling, travel and food."
+        android:text="Conveniently track your environmental impact from your daily activities such as food, daily commute, air travel and home heating/ cooling."
         android:textColor="#353635"
         android:textSize="18dp" />
 

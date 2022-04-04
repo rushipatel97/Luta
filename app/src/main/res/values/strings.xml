@@ -10,9 +10,8 @@
     <string name="previous">Previous</string>
 
     <string name="hello_first_fragment">Hello first fragment</string>
-    <string name="disclaimer_text">The values presented are estimates, based on average house gas consumption and average gas cost. The actual emissions and costs may differ.
-                     An accurate estimate may be obtained through an "in-home consultation"
-                     from one of our experts. Please contact our vendor partner for a free consultation. To book an appointment see above.</string>
+    <string name="disclaimer_text">Disclaimer – The values presented are estimates based on heating needs of an average house of 1800 m3 of natural gas. The actual emissions may differ. An accurate estimate may be obtained from a licensed HVAC technician.</string>
+    <string name="disclaimer_text_ac">Disclaimer – The values presented are estimates based on cooling needs of three tonnes for an average house. The actual emissions may differ. An accurate estimate may be obtained from a licensed HVAC technician.</string>
     <!--<string name="disclaimer_text_auto">&#169; 2020 Vincentric, LLC. This report compares your existing car to your preferred new car selection. The automotive data is provided by Vincentric and is provided AS IS without warranty or guarantee of any kind, and Vincentric disclaims all warranties or conditions of any kind, expressed or implied, with respect to such data, including the implied warranties of merchantable quality and fitness for a particular purpose.</string>-->
     <string name="disclaimer_text_auto"> Natural Resources Canada Fuel Consumption Ratings.</string>
     <string name="hello_second_fragment">Hello second fragment. Arg: %1$s</string>
@@ -588,8 +587,10 @@
     <string name="search_by_name">Search by name</string>
     <string name="search_branch">Search branch</string>
     <string name="start_text">Start</string>
-    <string name="confirm_location">To enjoy the full features of the application please enable Location permission with option selected as "Allow all the time" in the App permissions.</string>
+    <string name="confirm_location">To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
     <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
     <string name="did_you_buy_offset_for_this_travel">Did you buy offset for this travel?</string>
     <string name="enter_air_dista">Please enter air distance</string>
+    <string name="do_you_make_influence_upgrade_furnace">Do you make/influence upgrade decisions regarding your furnace?</string>
+    <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
 </resources>

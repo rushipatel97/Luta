@@ -31,7 +31,7 @@
         <entry key="app/src/main/res/layout/activity_central_ac_audit.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_choose_interest.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_choose_interest_v1.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/activity_energy_report.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/activity_energy_report.xml" value="0.4381720430107527" />
         <entry key="app/src/main/res/layout/activity_furnace_address_que.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_image_screen.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_login_screen.xml" value="0.33" />
@@ -70,9 +70,9 @@
         <entry key="app/src/main/res/layout/daily_ghg_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_flight_impact.xml" value="0.61125" />
         <entry key="app/src/main/res/layout/dialog_food_impact.xml" value="0.61125" />
-        <entry key="app/src/main/res/layout/dialog_furnace_info.xml" value="0.20906370243693886" />
-        <entry key="app/src/main/res/layout/dialog_impact.xml" value="0.33" />
-        <entry key="app/src/main/res/layout/dialog_impact_reduced.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/dialog_furnace_info.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/dialog_impact.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/dialog_impact_reduced.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_leaderboard.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_new_impact.xml" value="0.33" />
         <entry key="app/src/main/res/layout/flight_control_v1.xml" value="0.191015625" />
@@ -89,10 +89,10 @@
         <entry key="app/src/main/res/layout/fragment_more.xml" value="0.75" />
         <entry key="app/src/main/res/layout/furnace_age_earn_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/furnace_building_type_v1.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/furnace_select_image_v1.xml" value="0.25" />
-        <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.18" />
-        <entry key="app/src/main/res/layout/intro_screens.xml" value="0.75" />
+        <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/intro_screens.xml" value="0.22" />
         <entry key="app/src/main/res/layout/leaderboard_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />

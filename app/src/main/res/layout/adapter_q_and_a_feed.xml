@@ -69,7 +69,7 @@
             android:textFontWeight="400"
             android:textSize="12dp" />
 
-        <TextView
+        <com.tylersuehr.socialtextview.SocialTextView
             android:id="@+id/descriptionTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -77,6 +77,10 @@
             android:layout_marginStart="10dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="10dp"
+            app:hashtagColor="@color/appGreen"
+            app:urlColor="@color/appGreen"
+            app:emailColor="@color/appGreen"
+            app:linkModes="email|hashtag|url"
             android:ellipsize="end"
             android:fontFamily="@font/poppins_light"
             android:gravity="bottom"

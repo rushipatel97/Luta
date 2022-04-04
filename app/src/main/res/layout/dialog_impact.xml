@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Total Impact Includes"
+        android:text="Total Impact Includes:"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Emissions from furnace and air conditioner per the initial interview.\n\n\u2022 Emissions from daily commute per daily - quick confirmation.\n\n\u2022 Emissions from food and flights per weekly - quick confirmation."
+        android:text="\u2022 Emissions from your daily commute require daily quick confirmation.\n\n\u2022 Emissions from food and flights require weekly quick confirmation.\n\n\u2022 Emissions from furnace and air conditioner are effective January 1st per the initial interview responses."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

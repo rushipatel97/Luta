@@ -119,7 +119,7 @@
                 android:padding="10dp"
                 android:paddingTop="20dp"
                 android:paddingBottom="20dp"
-                android:text="You will receive notification every night to confirm your impact. You can edit the data by midnight every day. Should you like to start automatic calculation of the impact, provide app the Location permission in your phone’s Settings."
+                android:text="You will receive notification every following day in the morning at 10 a.m. to confirm your carbon impact. You can edit the data by 2 p.m. Should you like to start automated calculation of the impact, provide the App the Location permission with “Always On” in your phone’s Settings."
                 android:textSize="14dp" />
 
             <RelativeLayout

@@ -60,7 +60,7 @@
         android:textColorHint="@color/hint"
         android:textSize="12.5dp" />
 
-    <com.luta.utils.NDSpinner
+    <com.luta.carbon.calculator.utils.NDSpinner
         android:id="@+id/citySpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"
