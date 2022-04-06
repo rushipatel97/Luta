@@ -80,7 +80,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         if (isOnBoarding) {
             skipTextView.setVisibility(View.VISIBLE);
-            backButton.setVisibility(View.GONE);
+            //backButton.setVisibility(View.GONE);
         }
 
         gasolineText.setOnClickListener(view -> {
@@ -506,12 +506,5 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         });
 
         dialog.show();
-    }
-
-    @Override
-    public void onBackPressed() {
-        if (!isOnBoarding) {
-            super.onBackPressed();
-        }
     }
 }

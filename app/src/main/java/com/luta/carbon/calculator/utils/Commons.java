@@ -16,6 +16,7 @@ import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
+import android.text.format.DateUtils;
 import android.text.util.Linkify;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -45,6 +46,7 @@ import com.luta.carbon.calculator.models.DailyEngagementModel;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -852,5 +854,18 @@ public class Commons {
             Commons.tripId = AppDatabase.getInstance(getAppContext()).tripDao().getLastId();
             LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
         });
+    }
+
+    public static boolean isToday(String date){
+        try {
+            Date initDate = new SimpleDateFormat("dd-MM-yyyy").parse(date);
+            if (initDate != null) {
+                return DateUtils.isToday(initDate.getTime());
+            }
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+
+        return false;
     }
 }

@@ -25,6 +25,9 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.flight_control_v1);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
         TextView nextButton = findViewById(R.id.nextButton);
@@ -71,10 +74,5 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
     private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

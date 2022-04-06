@@ -31,6 +31,9 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_select_image_v1);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         ImageView furnaceInfoIconHigh = findViewById(R.id.furnaceInfoIconHigh);
         ImageView furnaceInfoIconMid = findViewById(R.id.furnaceInfoIconMid);
         ImageView furnaceInfoIconStandard = findViewById(R.id.furnaceInfoIconStandard);
@@ -122,10 +125,5 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
             Intent intent = new Intent(this, ACControlV1.class);
             startActivity(intent);
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

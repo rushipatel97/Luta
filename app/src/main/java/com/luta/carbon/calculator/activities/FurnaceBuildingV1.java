@@ -4,6 +4,7 @@ import static com.luta.carbon.calculator.utils.Commons.userId;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -26,6 +27,9 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_building_type_v1);
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
 
         oneTo5TextView = findViewById(R.id.oneTo5TextView);
         sixTo10TextView = findViewById(R.id.sixTo10TextView);
@@ -89,10 +93,5 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
         } else {
             elevenTo15TextView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

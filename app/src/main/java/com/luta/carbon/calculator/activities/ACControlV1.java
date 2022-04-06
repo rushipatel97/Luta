@@ -17,6 +17,9 @@ public class ACControlV1 extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_control_v1);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
         TextView nextButton = findViewById(R.id.nextButton);
@@ -46,10 +49,5 @@ public class ACControlV1 extends BaseActivity {
     private void setView(ImageView imageView, ImageView unselected){
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

@@ -9,6 +9,19 @@
     android:elevation="3dp">
 
     <ImageView
+        android:id="@+id/moreImageView"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_marginTop="2.5dp"
+        android:layout_alignParentEnd="true"
+        android:rotation="90"
+        android:visibility="gone"
+        android:src="@drawable/more"
+        android:scaleType="fitCenter"
+        android:tint="@color/appGreen"
+        android:contentDescription="@string/app_name" />
+
+    <ImageView
         android:id="@+id/imageView"
         android:layout_width="60dp"
         android:layout_height="60dp"

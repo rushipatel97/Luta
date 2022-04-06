@@ -61,7 +61,8 @@
         <entry key="app/src/main/res/layout/adapter_images.xml" value="0.32549857549857547" />
         <entry key="app/src/main/res/layout/adapter_impact_recommendations.xml" value="0.22" />
         <entry key="app/src/main/res/layout/adapter_notification.xml" value="0.20906370243693886" />
-        <entry key="app/src/main/res/layout/adapter_q_and_a_feed.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/adapter_q_and_a.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/adapter_q_and_a_feed.xml" value="0.67" />
         <entry key="app/src/main/res/layout/adapter_q_and_a_feed_details.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_redeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_resource.xml" value="0.191015625" />

@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -38,6 +39,9 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_address_que_v1);
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
 
         TextView nextButton = findViewById(R.id.nextButton);
         provinceEditText = findViewById(R.id.provinceEditText);
@@ -135,10 +139,5 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
                 }
             });
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

@@ -22,6 +22,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     private ArrayList<DailyEngagementModel> dailyEngagementModels;
     //private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
     public boolean isOnBoarding;
+    public boolean isToday;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         //private SwipeRevealLayout swipeRevealLayout;
@@ -32,6 +33,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         private final TextView typeOfTransportText;
         private final TextView ghglabelTextView;
         private final ImageView imageView;
+        private final ImageView moreImageView;
 
         MyViewHolder(View view) {
             super(view);
@@ -43,12 +45,14 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             typeOfTransportText = view.findViewById(R.id.typeOfTransportText);
             ghglabelTextView = view.findViewById(R.id.ghglabelTextView);
             imageView = view.findViewById(R.id.imageView);
+            moreImageView = view.findViewById(R.id.moreImageView);
         }
     }
 
-    public AdapterDailyGHGChallenge(Context context, ArrayList<DailyEngagementModel> dailyEngagementModels) {
+    public AdapterDailyGHGChallenge(Context context, ArrayList<DailyEngagementModel> dailyEngagementModels, boolean isToday) {
         this.context = context;
         this.dailyEngagementModels = dailyEngagementModels;
+        this.isToday = isToday;
         //viewBinderHelper.setOpenOnlyOne(true);
     }
 
@@ -123,7 +127,17 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             showAlert(dailyEngagementModel, position);
         });*/
 
-        holder.itemView.setOnClickListener(view -> showAlertForactions(dailyEngagementModel, position));
+        if (isToday) {
+            holder.moreImageView.setVisibility(View.VISIBLE);
+        } else {
+            holder.moreImageView.setVisibility(View.GONE);
+        }
+
+        holder.itemView.setOnClickListener(view -> {
+            if (isToday || isOnBoarding) {
+                showAlertForactions(dailyEngagementModel, position);
+            }
+        });
     }
 
     @Override
@@ -167,7 +181,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     }
 
     private void showAlertForactions(DailyEngagementModel dailyEngagementModel, int position) {
-        String[] actions = {"Edit", "Delete"};
+        String[] actions = {"Edit", "Delete", "Cancel"};
 
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setItems(actions, (dialog, which) -> {
@@ -181,7 +195,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
                     EditDailyEntry editDailyEntryLocal = (EditDailyEntry) context;
                     editDailyEntryLocal.editDaily(dailyEngagementModel);
                 }
-            } else {
+            } else if (which == 1) {
                 showAlert(dailyEngagementModel, position);
             }
         });

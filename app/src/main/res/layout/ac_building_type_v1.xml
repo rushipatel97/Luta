@@ -28,7 +28,7 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:padding="11dp"
-            android:visibility="gone"
+            android:layout_centerVertical="true"
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/white" />

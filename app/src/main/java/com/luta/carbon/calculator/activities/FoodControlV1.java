@@ -2,6 +2,7 @@ package com.luta.carbon.calculator.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -24,6 +25,9 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.food_control_v1);
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
 
         ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
@@ -78,10 +82,5 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
     private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 }

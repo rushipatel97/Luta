@@ -18,6 +18,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -60,6 +61,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final RoundedImageView imageView1;
         private final RoundedImageView imageView2;
         private final LinearLayout imagesLinear;
+        private final ConstraintLayout constraint;
         private final RelativeLayout connectionView;
         private final RelativeLayout relativeLayout;
         private final RecyclerView recyclerView;
@@ -93,6 +95,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             imagesCountTextView = view.findViewById(R.id.imagesCountTextView);
             playImageView1 = view.findViewById(R.id.playImageView1);
             playImageView2 = view.findViewById(R.id.playImageView2);
+            constraint = view.findViewById(R.id.constraint);
         }
     }
 
@@ -164,6 +167,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.commentTextView.setText(String.valueOf(questionModel.replyCount));
 
             if (questionModel.MediaPostInfo.size() > 0) {
+                holder.constraint.setVisibility(View.VISIBLE);
                 holder.imagesLinear.setVisibility(View.VISIBLE);
                 Glide.with(context).load(questionModel.MediaPostInfo.get(0).media_url).into(holder.imageView1);
 
@@ -197,6 +201,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                     holder.imagesCountTextView.setVisibility(View.GONE);
                 }
             } else {
+                holder.constraint.setVisibility(View.GONE);
                 holder.imagesLinear.setVisibility(View.GONE);
             }
         }

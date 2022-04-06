@@ -39,6 +39,9 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_audit_age_v1);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         stateName = getIntent().getStringExtra("stateName");
         cityName = getIntent().getStringExtra("cityName");
 
@@ -109,7 +112,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            if (!Commons.checkPermission(this)) {
+            if (!Commons.checkLocationPermission(this)) {
                 requestPermission();
             } else {
                 notGranted = false;
@@ -151,11 +154,6 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             }
             //updateUser(this, userModel, "updateUser");
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 
     private void showlocation() {

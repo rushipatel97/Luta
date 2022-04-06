@@ -76,6 +76,10 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     }
 
     private void setId() {
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         recyclerView = findViewById(R.id.ghgChallengeRecyclerView);
         TextView nextButton = findViewById(R.id.nextButton);
         LinearLayout dataSource = findViewById(R.id.dataSource);
@@ -234,7 +238,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             }
 
             if (adapterDailyGHGChallenge == null) {
-                adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels);
+                adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, false);
                 adapterDailyGHGChallenge.isOnBoarding = true;
                 recyclerView.setLayoutManager(new LinearLayoutManager(this));
                 recyclerView.setAdapter(adapterDailyGHGChallenge);

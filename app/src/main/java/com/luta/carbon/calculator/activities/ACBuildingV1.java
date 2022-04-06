@@ -38,6 +38,9 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_building_type_v1);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
         oneTo5TextView = findViewById(R.id.oneTo5TextView);
         sixTo10TextView = findViewById(R.id.sixTo10TextView);
         elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
@@ -86,7 +89,7 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            if (!Commons.checkPermission(this)) {
+            if (!Commons.checkLocationPermission(this)) {
                 requestPermission();
             } else {
                 notGranted = false;
@@ -141,11 +144,6 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
                 showlocation();
             }
         }
-    }
-
-    @Override
-    public void onBackPressed() {
-
     }
 
     private void showlocation() {

@@ -5,6 +5,7 @@ import static com.luta.carbon.calculator.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallenge;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallengeTab;
 import static com.luta.carbon.calculator.utils.Commons.isMyServiceRunning;
+import static com.luta.carbon.calculator.utils.Commons.isToday;
 import static com.luta.carbon.calculator.utils.Commons.postDailyChallenge;
 import static com.luta.carbon.calculator.utils.Commons.showSnackbar;
 import static com.luta.carbon.calculator.utils.Commons.updateDailyChallenge;
@@ -98,6 +99,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     private BarChart chart;
     private RelativeLayout nodataRelativeLayout;
+    private TextView dateText;
     private TextView nodataTextView;
     private RecyclerView recyclerView;
     private TextView totalEmissionsAmount;
@@ -216,7 +218,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         totalTraveledKms = findViewById(R.id.totalTraveledKms);
         ImageView rightIcon = findViewById(R.id.rightIcon);
         ImageView leftIcon = findViewById(R.id.leftIcon);
-        TextView dateText = findViewById(R.id.dateText);
+        dateText = findViewById(R.id.dateText);
         textView = findViewById(R.id.textView);
         nodataTextView = findViewById(R.id.nodataTextView);
         ImageView addDataIcon = findViewById(R.id.addDataIcon);
@@ -617,7 +619,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             recyclerView.setVisibility(View.VISIBLE);
 
-            AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels);
+            AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, isToday(dateText.getText().toString()));
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterDailyGHGChallenge);
 
