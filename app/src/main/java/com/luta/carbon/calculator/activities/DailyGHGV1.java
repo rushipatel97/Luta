@@ -347,7 +347,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     private void showAlertMessage() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("You can edit the mode of transportation by midnight.\n\nData Source: My Car - Natural Resources Canada\n\nDisclaimer: For Public Transport and Motorcycles, Luta's research included a combination of data sources. If you are interested in knowing more, please contact us at: help@lutaapp.com.");
+        builder.setMessage("Data Source: My Car - Natural Resources Canada\n\nDisclaimer: For Public Transport and Motorcycles, Luta's research included a combination of data sources. If you are interested in knowing more, please contact us at: help@lutaapp.com.");
         AlertDialog alert = builder.create();
         alert.show();
     }

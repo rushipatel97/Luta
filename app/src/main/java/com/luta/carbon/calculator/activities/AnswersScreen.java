@@ -3,11 +3,8 @@ package com.luta.carbon.calculator.activities;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.carbon.calculator.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
-import static com.luta.carbon.calculator.utils.Commons.HASH_TAG_PATTERN;
-import static com.luta.carbon.calculator.utils.Commons.URL_PATTERN;
-import static com.luta.carbon.calculator.utils.Commons.dpToPx;
 import static com.luta.carbon.calculator.utils.Commons.callGalleryPermission;
-import static com.luta.carbon.calculator.utils.Commons.filter;
+import static com.luta.carbon.calculator.utils.Commons.dpToPx;
 import static com.luta.carbon.calculator.utils.Commons.galleryPermissionCheck;
 import static com.luta.carbon.calculator.utils.Commons.getLevel;
 import static com.luta.carbon.calculator.utils.Commons.showKeyboard;
@@ -28,7 +25,6 @@ import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.text.style.ForegroundColorSpan;
-import android.text.util.Linkify;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
@@ -67,7 +63,6 @@ import com.luta.carbon.calculator.utils.LutaPreferences;
 import com.luta.carbon.calculator.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
-import com.volokh.danylo.hashtaghelper.HashTagHelper;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -195,6 +190,11 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 questionModel.dislikeCount = questionModel.dislikeCount - 1;
                 questionModel.isDisLikeByYou = 0;
             }
+
+            Commons.likeCount = questionModel.likeCount;
+            Commons.postId = questionModel.id;
+            Commons.isLikeUpdated = true;
+            Commons.isLiked = questionModel.isLikeByYou;
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             LikeModel likeModel = new LikeModel(0, userId, String.valueOf(0), questionModel.id, String.valueOf(status));
@@ -374,7 +374,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if(apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)){
+        if (apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)) {
 
             questionModel = QuestionModel.questionModel(jsonElement);
 
@@ -406,9 +406,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             commentTextView.setText(String.valueOf(questionModel.replyCount));
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            if (questionModel.fkUserId == userId){
+            if (questionModel.fkUserId == userId) {
                 editTextView.setVisibility(View.VISIBLE);
-            }else{
+            } else {
                 editTextView.setVisibility(View.GONE);
             }
 
@@ -473,7 +473,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
             getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
-        }else if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
+        } else if (apiTag.equalsIgnoreCase(Commons.getAnswers)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
 
             if (fk_answer_id != 0) {
@@ -597,12 +597,12 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
 
                 View container = popup.getContentView().getRootView();
-                if(container != null) {
-                    WindowManager wm = (WindowManager)getSystemService(Context.WINDOW_SERVICE);
-                    WindowManager.LayoutParams p = (WindowManager.LayoutParams)container.getLayoutParams();
+                if (container != null) {
+                    WindowManager wm = (WindowManager) getSystemService(Context.WINDOW_SERVICE);
+                    WindowManager.LayoutParams p = (WindowManager.LayoutParams) container.getLayoutParams();
                     p.flags = WindowManager.LayoutParams.FLAG_DIM_BEHIND;
                     p.dimAmount = 0.3f;
-                    if(wm != null) {
+                    if (wm != null) {
                         wm.updateViewLayout(container, p);
                     }
                 }
@@ -662,12 +662,12 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (resultCode == RESULT_OK && requestCode == 121){
+        if (resultCode == RESULT_OK && requestCode == 121) {
             setResult(RESULT_OK);
             finish();
-        }else if (resultCode == RESULT_OK && requestCode == 222) {
+        } else if (resultCode == RESULT_OK && requestCode == 222) {
             if (data != null) {
-                Uri vid  = data.getData();
+                Uri vid = data.getData();
                 startTrimActivity(vid);
             }
 

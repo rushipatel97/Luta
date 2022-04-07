@@ -170,6 +170,11 @@ public class Commons {
     public static final String flighDate = "flighDate";
     public static final String foodDate = "foodDate";
 
+    public static boolean isLikeUpdated = false;
+    public static int isLiked = 0;
+    public static int postId = 0;
+    public static int likeCount = 0;
+
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
     public static final String dynamicLinkShareImageUrl = "https://luta-development.s3.ca-central-1.amazonaws.com/images/1648790501rbclogo.png";

@@ -153,4 +153,27 @@ public class AskV1 extends Fragment {
             chipGroup.addView(textView);
         }
     }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+
+        if (Commons.isLikeUpdated) {
+            if (adapterAskLutaCommunity != null && questionModels != null) {
+                for (int i = 0; i < questionModels.size(); i++) {
+                    if (questionModels.get(i).id == Commons.postId) {
+                        questionModels.get(i).likeCount = Commons.likeCount;
+                        questionModels.get(i).isLikeByYou = Commons.isLiked;
+                        adapterAskLutaCommunity.notifyItemChanged(i);
+                        break;
+                    }
+                }
+
+                Commons.likeCount = 0;
+                Commons.postId = 0;
+                Commons.isLikeUpdated = false;
+                Commons.isLiked = 0;
+            }
+        }
+    }
 }

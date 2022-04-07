@@ -493,8 +493,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         daysList = new ArrayList<>();
 
-        daysList.add("T'Day");
-        daysList.add("Y'Day");
+        daysList.add("Today");
+        daysList.add(two);
         daysList.add(three);
         daysList.add(four);
         daysList.add(five);
