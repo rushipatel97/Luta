@@ -134,7 +134,7 @@
     <string name="detailed_stats">Est. Annual Stats</string>
     <string name="_27kg">27kg</string>
     <string name="equivalent_to">Equivalent to</string>
-    <string name="trees_planted">trees Planted</string>
+    <string name="trees_planted">trees planted</string>
     <string name="air_conditioning">Air Conditioning</string>
     <string name="current_estimated_annual_energy_cost">Current Energy Cost</string>
     <string name="optimal_annual_energy_cost">Optimal Energy Cost</string>
@@ -322,6 +322,7 @@
     <string name="shop_green_text">Shop Green</string>
     <string name="more_t">More</string>
     <string name="select_how_km">Please select how many kilometers did you travel today</string>
+    <string name="select_how_km_average">Please estimate your average daily commute in kms</string>
     <string name="select_one_intrest">Please select atleast one interest</string>
     <string name="interests_update_text">Interests Updated</string>
     <string name="book_test_text">Book a Test Drive</string>
@@ -451,7 +452,7 @@
     <string name="trees_planted_space">&#160;Trees Planted</string>
     <string name="tree_planted">&#160;Tree Planted</string>
     <string name="miles">&#160;Miles</string>
-    <string name="your_average">Your Average Impact for last 7 days is:&#160;</string>
+    <string name="your_average">Your Average Impact for the last 7 days is:&#160;</string>
     <string name="gm_km">gm/km</string>
     <string name="please_enter_car_year">Please Enter Car Year</string>
     <string name="please_enter_car_make">Please Enter Car Make</string>
@@ -513,10 +514,10 @@
     <string name="add_another_mode">Do you want to add another mode of travel?</string>
     <string name="alert_delete">Are you sure you want to delete this question? It is not reversible.</string>
     <string name="do_you_control_your_ac">Do you control your AC?</string>
-    <string name="what_type_of_building_you_live_in">What type of building you live in?</string>
+    <string name="what_type_of_building_you_live_in">What type of building do you live in?</string>
     <string name="single_family_detached">Single Family Detached</string>
     <string name="single_family_attached">Single Family Attached</string>
-    <string name="apartment">Apartment</string>
+    <string name="apartment">Apartment/Condo</string>
     <string name="profile">Profile</string>
     <string name="followers">Followers</string>
     <string name="score">Score</string>

@@ -53,8 +53,8 @@ import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.activities.AnswersScreen;
 import com.luta.carbon.calculator.activities.AskQuestionScreenV2;
-import com.luta.carbon.calculator.activities.RBCHomeScreen;
 import com.luta.carbon.calculator.activities.ProfileImageScreen;
+import com.luta.carbon.calculator.activities.RBCHomeScreen;
 import com.luta.carbon.calculator.api.ApiClient;
 import com.luta.carbon.calculator.interfaces.ApiInterface;
 import com.luta.carbon.calculator.interfaces.ResponseInterface;
@@ -91,8 +91,11 @@ import org.json.JSONObject;
 import java.io.File;
 import java.io.IOException;
 import java.net.InetAddress;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Date;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -645,6 +648,25 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    //UserDailyEngagement
+    public void getUserDailyEngagementV2(Context context, String entryDate, String tag) {
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+        try {
+            Date convertedCurrentDate = sdf.parse(entryDate);
+            Date startOfDay = atStartOfDay(convertedCurrentDate);
+            Date endOfDay = atEndOfDay(convertedCurrentDate);
+
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("userengagementbydate/" + startOfDay.getTime() / 1000 + "/" + endOfDay.getTime() / 1000, authToken);
+            servicecall(context, call, tag);
+
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+    }
+
     public void getMonthlyUserEngagement(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1059,21 +1081,21 @@ public class BaseActivity extends AppCompatActivity {
     public void getalltimeleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard?filter="+filter+ "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getalltimeleaderboard?filter=" + filter + "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
         servicecall(context, call, tag);
     }
 
     public void getmonthlyleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard?filter="+filter+ "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getmonthlyleaderboard?filter=" + filter + "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
         servicecall(context, call, tag);
     }
 
     public void getweeklyleaderboard(Context context, int filter, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard?filter="+filter + "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        Call<JsonElement> call = apiService.getserviceCall("getweeklyleaderboard?filter=" + filter + "&recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
         servicecall(context, call, tag);
     }
 
@@ -1101,7 +1123,7 @@ public class BaseActivity extends AppCompatActivity {
     public void sharePoints(Context context, int userId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.serviceCall("user/setupuserpoint?pointtype=0&operation=0&userid=" + userId , authToken);
+        Call<JsonElement> call = apiService.serviceCall("user/setupuserpoint?pointtype=0&operation=0&userid=" + userId, authToken);
         servicecall(context, call, tag);
     }
 
@@ -1559,5 +1581,25 @@ public class BaseActivity extends AppCompatActivity {
     public void requestPermission() {
         String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
         ActivityCompat.requestPermissions(this, permissions, 1);
+    }
+
+    public Date atEndOfDay(Date date) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.set(Calendar.HOUR_OF_DAY, 23);
+        calendar.set(Calendar.MINUTE, 59);
+        calendar.set(Calendar.SECOND, 59);
+        calendar.set(Calendar.MILLISECOND, 999);
+        return calendar.getTime();
+    }
+
+    public Date atStartOfDay(Date date) {
+        Calendar calendar = Calendar.getInstance();
+        calendar.setTime(date);
+        calendar.set(Calendar.HOUR_OF_DAY, 0);
+        calendar.set(Calendar.MINUTE, 0);
+        calendar.set(Calendar.SECOND, 0);
+        calendar.set(Calendar.MILLISECOND, 0);
+        return calendar.getTime();
     }
 }

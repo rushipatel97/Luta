@@ -13,6 +13,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.activities.AnswersScreen;
+import com.luta.carbon.calculator.activities.DailyGHGAutomated;
+import com.luta.carbon.calculator.activities.FlightWeekV1;
+import com.luta.carbon.calculator.activities.FoodEatV1;
 import com.luta.carbon.calculator.activities.OtherUserProfileScreen;
 import com.luta.carbon.calculator.models.NotificationsModel;
 
@@ -71,6 +74,16 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 Intent intent = new Intent(context, OtherUserProfileScreen.class);
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("userId", model.fk_reference_id);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("17")) {
+                Intent intent = new Intent(context, DailyGHGAutomated.class);
+                intent.putExtra("pushNotification", true);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("19") || model.notification_type.equalsIgnoreCase("20")) {
+                Intent intent = new Intent(context, FlightWeekV1.class);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("18") || model.notification_type.equalsIgnoreCase("21")) {
+                Intent intent = new Intent(context, FoodEatV1.class);
                 context.startActivity(intent);
             }
         });

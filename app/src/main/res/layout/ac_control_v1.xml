@@ -104,8 +104,24 @@
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
         android:text="@string/no"
+        android:id="@+id/noTextView"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/infoTextView"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
+        android:layout_below="@id/oneTo5TextView"
+        android:layout_marginStart="7.5dp"
+        android:layout_marginTop="14dp"
+        android:padding="2.5dp"
+        android:layout_toEndOf="@+id/noTextView"
+        android:contentDescription="@string/app_name"
+        android:fontFamily="@font/poppins_medium"
+        android:src="@drawable/info"
+        android:textSize="20dp"
+        android:tint="@color/appGreen" />
 
     <TextView
         android:id="@+id/nextButton"

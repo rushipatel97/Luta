@@ -52,6 +52,8 @@ import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.google.android.gms.location.ActivityTransition;
 import com.google.android.gms.location.DetectedActivity;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.carbon.calculator.BuildConfig;
 import com.luta.carbon.calculator.R;
@@ -301,9 +303,9 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             if (pushNotification) {
                 pushNotification = false;
-                getUserDailyEngagement(this, getPushDate(), GetDailyChallengeTab);
+                getUserDailyEngagementV2(this, getPushDate(), GetDailyChallengeTab);
             } else {
-                getUserDailyEngagement(this, getCurrentDateApi(), GetDailyChallengeTab);
+                getUserDailyEngagementV2(this, getCurrentDateApi(), GetDailyChallengeTab);
             }
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
@@ -546,7 +548,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             textView.setText(dateString);
             entryDate = dateStringApi;
-            getUserDailyEngagement(this, dateStringApi, GetDailyChallengeTab);
+            getUserDailyEngagementV2(this, dateStringApi, GetDailyChallengeTab);
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -607,7 +609,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             nodataTextView.setText("You will receive notification every following day in the morning at 10am to confirm your carbon impact. You can edit the data by 2 p.m.");
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You will receive notification every following day in the morning at 10 a.m. to confirm your carbon impact. You can edit the data by 2 p.m. Should you like to start automated calculation of the impact, provide the App the Location permission with “Always On” in your phone’s Settings.");
+            nodataTextView.setText("You will receive a notification every following day at 10 a.m. ET to confirm your carbon impact. You can edit the data until 2 p.m ET. To start automated impact calculation, please provide the App with the permission “Always On” in your phone’s Location settings.");
         }
 
         if (dailyEngagementModels.size() == 0) {
@@ -791,6 +793,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
         TextView addButton = dialog.findViewById(R.id.addButton);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
+        ImageView infoImageView = dialog.findViewById(R.id.infoImageView);
+
         myCarView = dialog.findViewById(R.id.myCarView);
         publicTransportView = dialog.findViewById(R.id.publicTransportView);
         carPoolView = dialog.findViewById(R.id.carPoolView);
@@ -808,6 +812,10 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         RelativeLayout carPoolExtraLayout = dialog.findViewById(R.id.carPoolExtraLayout);
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
+
+        infoImageView.setOnClickListener(view -> {
+            showInfo();
+        });
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
@@ -976,5 +984,20 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     public void editDaily(DailyEngagementModel dailyEngagementModel) {
         this.dailyEngagementModel = dailyEngagementModel;
         showDialog(this, true);
+    }
+
+    public void showInfo() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_info_add, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

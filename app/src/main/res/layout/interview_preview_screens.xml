@@ -59,8 +59,8 @@
                android:layout_marginTop="5dp"
                android:layout_marginEnd="20dp"
                android:fontFamily="@font/poppins_regular"
-               android:text="1.) The information you provide will only be used for enhancing your experience on your RBC Carbon Calculator App and will not be shared with any third -party for marketing purposes.\n\n
-2.) To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature at the interview stage."
+               android:text="1. The information you provide will only be used for enhancing your experience on your RBC Carbon Calculator App and will not be shared with any third -party for marketing purposes.\n\n
+2. To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature at the interview stage."
                android:textColor="@color/black"
                android:textSize="14dp" />
        </RelativeLayout>

@@ -21,6 +21,8 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.adapters.AdapterDailyGHGChallenge;
@@ -107,6 +109,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
         TextView addButton = dialog.findViewById(R.id.addButton);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
+        ImageView infoImageView = dialog.findViewById(R.id.infoImageView);
         myCarView = dialog.findViewById(R.id.myCarView);
         publicTransportView = dialog.findViewById(R.id.publicTransportView);
         carPoolView = dialog.findViewById(R.id.carPoolView);
@@ -128,6 +131,9 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         kmsEditText.setHint("Estimate your average daily commute in kms.");
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
+        infoImageView.setOnClickListener(view -> {
+            showInfo();
+        });
 
         myCarView.setOnClickListener(view -> {
             setPopupBoxBackground(1);
@@ -199,7 +205,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         addButton.setOnClickListener(view -> {
             String kms = kmsEditText.getText().toString().trim();
             if (kms.equalsIgnoreCase("")) {
-                showSnackbar(this, getString(R.string.select_how_km), false);
+                showSnackbar(this, getString(R.string.select_how_km_average), false);
                 return;
             }
 
@@ -355,5 +361,20 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     @Override
     public void onBackPressed() {
 
+    }
+
+    public void showInfo() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_info_add, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

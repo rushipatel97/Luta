@@ -22,6 +22,19 @@
             android:textSize="13dp" />
 
         <ImageView
+            android:id="@+id/infoImageView"
+            android:layout_width="15dp"
+            android:layout_height="15dp"
+            android:layout_marginStart="7.5dp"
+            android:layout_marginTop="17.5dp"
+            android:layout_toEndOf="@+id/addDataText"
+            android:contentDescription="@string/app_name"
+            android:fontFamily="@font/poppins_medium"
+            android:src="@drawable/info"
+            android:textSize="20dp"
+            android:tint="@color/appGreen" />
+
+        <ImageView
             android:id="@+id/cancelIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"

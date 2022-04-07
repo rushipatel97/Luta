@@ -48,7 +48,7 @@ public class IntroScreens extends BaseActivity {
                 if (position == 0) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.GONE);
-                    textView.setText("Conveniently track your environmental impact from your daily activities such as food, daily commute, air travel and home heating/ cooling.");
+                    textView.setText("Conveniently track the environmental impact of your daily activities such as food, daily commute, air travel and home heating/cooling.");
                 } else if (position == 1) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
@@ -56,15 +56,15 @@ public class IntroScreens extends BaseActivity {
                 } else if (position == 2) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Compete with your friends and colleagues and check the progress on the Leaderboard.");
+                    textView.setText("Compete with friends and colleagues and check your progress on the Leaderboard.");
                 } else if (position == 3) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Easily plant trees with a click of a button.");
+                    textView.setText("Plant trees to offset your impact with a click of a button.");
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText("Done");
-                    textView.setText("Share your engaging ideas, pictures or videos and participate in interesting discussions on sustainability in RBC Community Hub.");
+                    textView.setText("Share your ideas, pictures or videos and participate in discussions about sustainability in the RBC Community Hub.");
                 }
             }
 

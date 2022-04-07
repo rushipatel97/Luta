@@ -102,15 +102,11 @@ public class Impact extends Fragment {
         });
 
         foodImageView.setOnClickListener(view -> {
-            if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
-                ((RBCHomeScreen) requireActivity()).showFoodDialogForPopUp();
-            }
+            ((RBCHomeScreen) requireActivity()).showFoodDialogForPopUp();
         });
 
         flightImageView.setOnClickListener(view -> {
-            if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
-                ((RBCHomeScreen) requireActivity()).showFlightDialogForPopUp();
-            }
+            ((RBCHomeScreen) requireActivity()).showFlightDialogForPopUp();
         });
 
         rel1.setOnClickListener(view -> {
