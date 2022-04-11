@@ -301,8 +301,9 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     protected void onResume() {
         super.onResume();
         if (Commons.checkLocationPermission(this) && userModel != null && !userModel.location_permission_give.equalsIgnoreCase("1")) {
-            userModel.location_permission_give = "1";
-            updateUser(this, userModel, updateUser);
+            /*userModel.location_permission_give = "1";
+            updateUser(this, userModel, updateUser);*/
+            getsustainbilityledger(this, "sustainability");
         }
     }
 }

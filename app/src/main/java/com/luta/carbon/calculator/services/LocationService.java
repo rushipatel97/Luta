@@ -5,6 +5,7 @@ package com.luta.carbon.calculator.services;
 import static com.luta.carbon.calculator.application.LutaApplication.getAppContext;
 import static com.luta.carbon.calculator.utils.Commons.createNewTrip;
 import static com.luta.carbon.calculator.utils.Commons.insertApiCall;
+import static com.luta.carbon.calculator.utils.Commons.round;
 import static com.luta.carbon.calculator.utils.Commons.tripId;
 
 import android.Manifest;
@@ -47,7 +48,7 @@ public class LocationService extends Service {
     private FusedLocationProviderClient mFusedLocationClient;
     private LocationRequest locationRequest;
     private long lastMillis = 0;
-    private static final long checkEndTripTimer = 3 * 60 * 1000;
+    private static final long checkEndTripTimer = 2 * 60 * 1000;
     private static final long checkStartripTimer = 30000;
     private static final int walking = 5;
     private static final int running = 4;
@@ -65,7 +66,7 @@ public class LocationService extends Service {
 
         createNewTrip("New Entry");
 
-        String NOTIFICATION_CHANNEL_ID = "RBC_Luta_location";
+        String NOTIFICATION_CHANNEL_ID = "CarbonCalculator";
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")
@@ -245,10 +246,24 @@ public class LocationService extends Service {
 
         long time = time2 - time1;
 
-        time = time / 1000;
-        double distance = ((time / 60) * finalSpeed);
+        //time = time / 1000;
+        double ll = (double) time / (double) 3600000;
+        double distance = (ll * finalSpeed);
+        distance = round(distance, 2);
 
-        insertApiCall(String.valueOf(detectTrip.trip_mode), distance, detectTrip);
+        if (distance > 0) {
+            insertApiCall(String.valueOf(detectTrip.trip_mode), distance, detectTrip);
+        } else {
+            if (finalTrips.size() > 0) {
+                createNewTrip("Size: " + finalTrips.size() + " Speed" + finalSpeed + " Distance:" + distance + " EndTrip Before" + l + " Time:" + time + " First:" + finalTrips.get(0).id + " Last:" + finalTrips.get(finalTrips.size() - 1).id);
+            } else {
+                createNewTrip("Size: " + finalTrips.size() + " Speed" + finalSpeed + " Distance:" + distance + " EndTrip Before" + l + " Time:" + time);
+            }
+            AsyncTask.execute(() -> {
+                detectTrip.uploaded = 2;
+                AppDatabase.getInstance(getAppContext()).detectTripDao().update(detectTrip);
+            });
+        }
     }
 }
 /*Timer timer = new Timer();

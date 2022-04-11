@@ -238,12 +238,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         });
 
         getListFordays();
-
-        if (pushNotification) {
+        dateText.setText(getCurrentDate());
+        /* if (pushNotification) {
             dateText.setText(getCurrentPushDate());
         } else {
             dateText.setText(getCurrentDate());
-        }
+        }*/
 
         rightIcon.setOnClickListener(view -> {
             setDateForChallege(dateText, true);
@@ -300,13 +300,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             setView(dailyEngagementModels, last7EngagementModels);
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-
-            if (pushNotification) {
+            getUserDailyEngagementV2(this, getCurrentDateApi(), GetDailyChallengeTab);
+            /*if (pushNotification) {
                 pushNotification = false;
                 getUserDailyEngagementV2(this, getPushDate(), GetDailyChallengeTab);
             } else {
                 getUserDailyEngagementV2(this, getCurrentDateApi(), GetDailyChallengeTab);
-            }
+            }*/
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             setView(dailyEngagementModels, last7EngagementModels);

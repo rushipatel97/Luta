@@ -588,7 +588,7 @@
     <string name="search_by_name">Search by name</string>
     <string name="search_branch">Search branch</string>
     <string name="start_text">Start</string>
-    <string name="confirm_location">To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
+    <string name="confirm_location">Carbon Calculator app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
     <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
     <string name="did_you_buy_offset_for_this_travel">Did you buy offset for this travel?</string>
     <string name="enter_air_dista">Please enter air distance</string>

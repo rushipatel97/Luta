@@ -72,15 +72,24 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         } else if (apiTag.equalsIgnoreCase(postDailyChallenge)) {
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
 
-            Intent intent = new Intent(this, FlightControlV1.class);
-            startActivity(intent);
+            if (getIntent().getBooleanExtra("homeScreen", false)) {
+                setResult(RESULT_OK);
+                finish();
+            } else {
+                Intent intent = new Intent(this, FlightControlV1.class);
+                startActivity(intent);
+            }
         }
     }
 
     private void setId() {
 
         ImageView backIcon = findViewById(R.id.backIcon);
-        backIcon.setOnClickListener(view -> finish());
+        backIcon.setOnClickListener(view -> {
+            if (!getIntent().getBooleanExtra("homeScreen", false)) {
+                finish();
+            }
+        });
 
         recyclerView = findViewById(R.id.ghgChallengeRecyclerView);
         TextView nextButton = findViewById(R.id.nextButton);

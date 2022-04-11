@@ -1,8 +1,11 @@
 package com.luta.carbon.calculator.activities;
 
+import static com.luta.carbon.calculator.utils.Commons.round;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 
 import androidx.appcompat.app.AppCompatActivity;
 

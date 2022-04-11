@@ -113,7 +113,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
             if (!Commons.checkLocationPermission(this)) {
-                requestPermission();
+                showlocation();
             } else {
                 notGranted = false;
                 userModel.location_permission_give = "1";
@@ -149,10 +149,11 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
                 userModel.location_permission_give = "0";
                 updateUser(this, userModel, "updateUser");
             } else {
-                userModel.location_permission_give = "1";
-                showlocation();
+                Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                Uri uri = Uri.fromParts("package", getPackageName(), null);
+                intent.setData(uri);
+                startActivityForResult(intent, 121);
             }
-            //updateUser(this, userModel, "updateUser");
         }
     }
 
@@ -163,10 +164,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
 
-                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                    Uri uri = Uri.fromParts("package", getPackageName(), null);
-                    intent.setData(uri);
-                    startActivityForResult(intent, 121);
+                    requestPermission();
                 })
                 .setNegativeButton("No", (dialog, id) -> {
                     dialog.dismiss();
@@ -184,7 +182,15 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 121) {
-            updateUser(this, userModel, "updateUser");
+            if (!Commons.checkLocationPermission(this)) {
+                notGranted = true;
+                userModel.location_permission_give = "0";
+                updateUser(this, userModel, "updateUser");
+            } else {
+                notGranted = false;
+                userModel.location_permission_give = "1";
+                updateUser(this, userModel, "updateUser");
+            }
         }
     }
 }

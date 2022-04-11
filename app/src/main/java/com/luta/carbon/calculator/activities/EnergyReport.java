@@ -145,8 +145,8 @@ public class EnergyReport extends AppCompatActivity {
         text1 = findViewById(R.id.text1);
         text2 = findViewById(R.id.text2);
         text3 = findViewById(R.id.text3);
-        ImageView shareImageView = findViewById(R.id.shareImageView);
-        ImageView shareImageView2 = findViewById(R.id.shareImageView2);
+        /*ImageView shareImageView = findViewById(R.id.shareImageView);
+        ImageView shareImageView2 = findViewById(R.id.shareImageView2);*/
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         youHaveText.setText(getString(R.string.hello) + userName + getString(R.string.here_is_your));
@@ -171,13 +171,13 @@ public class EnergyReport extends AppCompatActivity {
             takeAccAuditButton.setVisibility(View.VISIBLE);
         }
 
-        shareImageView.setOnClickListener(view -> {
+        /*shareImageView.setOnClickListener(view -> {
             performShare();
         });
 
         shareImageView2.setOnClickListener(view -> {
             performShare();
-        });
+        });*/
 
         if (autoMobileAuditModel != null) {
             bookTestDriveButton.setText(getString(R.string.book_test_text));
@@ -249,14 +249,14 @@ public class EnergyReport extends AppCompatActivity {
 
         if (isFromEditOrAdd) {
             crossImageView.setVisibility(View.VISIBLE);
-            shareImageView2.setVisibility(View.VISIBLE);
-            shareImageView.setVisibility(View.GONE);
+           // shareImageView2.setVisibility(View.VISIBLE);
+            //shareImageView.setVisibility(View.GONE);
             backIcon.setOnClickListener(view -> super.onBackPressed());
             backIcon.setImageDrawable(getResources().getDrawable(R.drawable.left_right));
         } else {
-            shareImageView2.setVisibility(View.GONE);
+            //shareImageView2.setVisibility(View.GONE);
             crossImageView.setVisibility(View.GONE);
-            shareImageView.setVisibility(View.VISIBLE);
+            //shareImageView.setVisibility(View.VISIBLE);
             backIcon.setOnClickListener(view -> onBackPressed());
             backIcon.setImageDrawable(getResources().getDrawable(R.drawable.cancel));
         }
@@ -295,9 +295,11 @@ public class EnergyReport extends AppCompatActivity {
         });
 
         if (furanceshow) {
-            selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.furnace)));
+          //  selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.furnace)));
+            setFurance();
         } else if (acaudit) {
-            selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.air_conditioning)));
+            //selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.air_conditioning)));
+            setAirCondition();
         } else {
             selectionSpinner.setSelection(dropdownOptionStrings.indexOf(getString(R.string.automobile)));
         }

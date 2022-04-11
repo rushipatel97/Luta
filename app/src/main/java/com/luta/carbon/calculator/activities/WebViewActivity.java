@@ -72,7 +72,9 @@ public class WebViewActivity extends BaseActivity {
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf");
+            //myWebView.getSettings().setJavaScriptEnabled(true);
+            //myWebView.loadUrl("https://carboncalculator.lutaapp.com/public/privacypolicy");
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://carboncalculator.lutaapp.com/public/privacy_policy_luta.pdf");
             /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
@@ -81,7 +83,7 @@ public class WebViewActivity extends BaseActivity {
             }*/
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf");
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://carboncalculator.lutaapp.com/public/Terms_and_conditions.pdf");
             /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
