@@ -1,7 +1,6 @@
 package com.luta.carbon.calculator.utils;
 
 import static androidx.core.content.ContextCompat.checkSelfPermission;
-import static com.facebook.FacebookSdk.getApplicationContext;
 import static com.luta.carbon.calculator.application.LutaApplication.getAppContext;
 
 import android.Manifest;
@@ -861,16 +860,26 @@ public class Commons {
         });
     }
 
-    public static boolean isToday(String date){
+    public static boolean isToday(String date) {
         try {
             Date initDate = new SimpleDateFormat("dd-MM-yyyy").parse(date);
             if (initDate != null) {
-                return DateUtils.isToday(initDate.getTime());
+                return DateUtils.isToday(initDate.getTime()) || (initDate.getTime() == yesterday().getTime());
             }
         } catch (ParseException e) {
             e.printStackTrace();
         }
 
         return false;
+    }
+
+    private static Date yesterday() {
+        final Calendar cal = Calendar.getInstance();
+        cal.add(Calendar.DATE, -1);
+        cal.set(Calendar.SECOND, 0);
+        cal.set(Calendar.HOUR_OF_DAY, 0);
+        cal.set(Calendar.MINUTE, 0);
+        cal.set(Calendar.MILLISECOND, 0);
+        return cal.getTime();
     }
 }

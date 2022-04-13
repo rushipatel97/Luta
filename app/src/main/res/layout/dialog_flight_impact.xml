@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 The system will generate a notification every Sunday at noon. If no data is added by midnight, the system will add zero value to your impact."
+        android:text="\u2022 The system will generate notification every Sunday at noon ET. If no data is added by midnight ET, the system will add zero value to your impact."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

@@ -4,6 +4,7 @@ import static com.luta.carbon.calculator.utils.Commons.Get7DaysChallenge;
 import static com.luta.carbon.calculator.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallenge;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallengeTab;
+import static com.luta.carbon.calculator.utils.Commons.checkLocationPermission;
 import static com.luta.carbon.calculator.utils.Commons.isMyServiceRunning;
 import static com.luta.carbon.calculator.utils.Commons.isToday;
 import static com.luta.carbon.calculator.utils.Commons.postDailyChallenge;
@@ -238,12 +239,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         });
 
         getListFordays();
-        dateText.setText(getCurrentDate());
-        /* if (pushNotification) {
+
+        if (pushNotification) {
             dateText.setText(getCurrentPushDate());
         } else {
             dateText.setText(getCurrentDate());
-        }*/
+        }
 
         rightIcon.setOnClickListener(view -> {
             setDateForChallege(dateText, true);
@@ -259,24 +260,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         addDataIcon.setOnClickListener(view -> {
             showDialog(this, false);
-        });
-    }
-
-    private void setTripId() {
-        AsyncTask.execute(() -> {
-
-            Trip trip = new Trip();
-            trip.created = Calendar.getInstance().getTimeInMillis();
-            AppDatabase.getInstance(this).tripDao().insert(trip);
-
-            Commons.tripId = AppDatabase.getInstance(this).tripDao().getLastId();
-            LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
-
-            if (!isMyServiceRunning(LocationService.class, this)) {
-                Intent serviceIntent = new Intent(this, LocationService.class);
-                startService(serviceIntent);
-                bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
-            }
         });
     }
 
@@ -300,13 +283,19 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             setView(dailyEngagementModels, last7EngagementModels);
         } else if (apiTag.equalsIgnoreCase(Get7DaysChallengeTab)) {
             last7EngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
-            getUserDailyEngagementV2(this, getCurrentDateApi(), GetDailyChallengeTab);
-            /*if (pushNotification) {
+
+            if (pushNotification) {
+                dateText.setText(getCurrentPushDate());
+            } else {
+                dateText.setText(getCurrentDate());
+            }
+
+            if (pushNotification) {
                 pushNotification = false;
                 getUserDailyEngagementV2(this, getPushDate(), GetDailyChallengeTab);
             } else {
                 getUserDailyEngagementV2(this, getCurrentDateApi(), GetDailyChallengeTab);
-            }*/
+            }
         } else if (apiTag.equalsIgnoreCase(GetDailyChallengeTab)) {
             dailyEngagementModels = DailyEngagementModel.dailyEngagementModels(jsonElement);
             setView(dailyEngagementModels, last7EngagementModels);
@@ -604,12 +593,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
                         ArrayList<DailyEngagementModel> last7EngagementModels) {
 
-        if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("1")) {
+        if (checkLocationPermission(this)) {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You will receive notification every following day in the morning at 10am to confirm your carbon impact. You can edit the data by 2 p.m.");
+            nodataTextView.setText("You will receive notification every following day in the morning at 11am ET to confirm your carbon impact. You can edit the data by midnight ET.");
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You will receive a notification every following day at 10 a.m. ET to confirm your carbon impact. You can edit the data until 2 p.m ET. To start automated impact calculation, please provide the App with the permission “Always On” in your phone’s Location settings.");
+            nodataTextView.setText("You will receive notification every following day in the morning at 11 a.m. ET to confirm your carbon impact. You can edit the data by midnight ET. Should you like to start automated calculation of the impact, provide the App the Location permission with “Always On” in your phone’s Settings.");
         }
 
         if (dailyEngagementModels.size() == 0) {

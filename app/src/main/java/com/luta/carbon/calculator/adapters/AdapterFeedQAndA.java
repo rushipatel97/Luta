@@ -18,6 +18,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -29,7 +30,10 @@ import com.luta.carbon.calculator.activities.OtherUserProfileScreen;
 import com.luta.carbon.calculator.activities.TrendingHashTagQuestions;
 import com.luta.carbon.calculator.baseclass.BaseActivity;
 import com.luta.carbon.calculator.models.QuestionModel;
+import com.luta.carbon.calculator.models.ReportUserModel;
 import com.luta.carbon.calculator.models.UserModel;
+import com.luta.carbon.calculator.utils.Commons;
+import com.luta.carbon.calculator.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
 
@@ -68,6 +72,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final ImageView shareImageView;
         private final ImageView playImageView1;
         private final ImageView playImageView2;
+        private final ImageView blockUser;
         private final RoundedImageView textCountView;
         private final TextView imagesCountTextView;
 
@@ -96,6 +101,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             playImageView1 = view.findViewById(R.id.playImageView1);
             playImageView2 = view.findViewById(R.id.playImageView2);
             constraint = view.findViewById(R.id.constraint);
+            blockUser = view.findViewById(R.id.blockUser);
         }
     }
 
@@ -315,6 +321,10 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             notifyDataSetChanged();
         });
 
+        holder.blockUser.setOnClickListener(view -> {
+            showAlert(questionModel);
+        });
+
         holder.shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
     }
 
@@ -325,5 +335,21 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
     public interface LikeApi {
         void likeApi(int status, int post_id, int likeType);
+    }
+
+    private void showAlert(QuestionModel questionModel) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setMessage("Are you sure you want to report this post as inappropriate?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                    ReportUserModel reportUserModel = new ReportUserModel(0, "1", questionModel.id, questionModel.fkUserId, userId);
+                    ((BaseActivity)context).reportpost(context, reportUserModel, "reportPost");
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

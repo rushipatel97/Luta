@@ -216,6 +216,21 @@
             android:textFontWeight="400"
             android:textSize="12dp" />
 
+
+        <ImageView
+            android:layout_alignParentEnd="true"
+            android:id="@+id/blockUser"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_below="@id/constraint"
+            android:layout_marginEnd="10dp"
+            android:layout_marginTop="15dp"
+            android:layout_gravity="center"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/blocked"
+            app:tint="@color/textGrey" />
+
         <View
             android:id="@+id/viewLine2"
             android:layout_width="wrap_content"

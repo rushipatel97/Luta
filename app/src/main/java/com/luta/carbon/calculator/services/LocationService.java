@@ -48,7 +48,7 @@ public class LocationService extends Service {
     private FusedLocationProviderClient mFusedLocationClient;
     private LocationRequest locationRequest;
     private long lastMillis = 0;
-    private static final long checkEndTripTimer = 2 * 60 * 1000;
+    private static final long checkEndTripTimer = 3 * 60 * 1000;
     private static final long checkStartripTimer = 30000;
     private static final int walking = 5;
     private static final int running = 4;

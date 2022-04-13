@@ -1,5 +1,7 @@
 package com.luta.carbon.calculator.adapters;
 
+import static com.luta.carbon.calculator.utils.Commons.round;
+
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -110,7 +112,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         } else {
             holder.ghglabelTextView.setVisibility(View.VISIBLE);
             holder.gHGAmountTextView.setVisibility(View.VISIBLE);
-            holder.gHGAmountTextView.setText(Math.round(Float.parseFloat(dailyEngagementModel.ghg_emission)) + context.getString(R.string.gm));
+            holder.gHGAmountTextView.setText(round(Double.parseDouble(dailyEngagementModel.ghg_emission), 2) + context.getString(R.string.gm));
         }
 
         /*holder.editButton.setOnClickListener(view -> {
