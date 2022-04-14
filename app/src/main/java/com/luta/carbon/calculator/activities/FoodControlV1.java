@@ -45,6 +45,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
             userModel.eat_meat = String.valueOf(whichIndex);
+            userModel.boarding_step = 1;
             updateUser(this, userModel, Commons.updateUser);
         });
 

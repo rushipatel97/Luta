@@ -82,6 +82,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
         EditText userNameEditText = findViewById(R.id.userNameEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);
+        EditText rbcemailEditText = findViewById(R.id.rbcemailEditText);
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
         provinceEditText = findViewById(R.id.provinceEditText);
@@ -140,6 +141,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
 
             String userNameStr = userNameEditText.getText().toString().trim();
             String emailStr = emailEditText.getText().toString().trim();
+            String rbcEmailStr = rbcemailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
             String provinceEditTextStr = provinceEditText.getText().toString().trim();
             //String postalStr = postalCodeEditText.getText().toString().trim();
@@ -197,6 +199,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
             userModel.email_address = emailStr;
+            userModel.rbc_email_address = rbcEmailStr;
             userModel.branch_code = branchCode;
             //userModel.postalcode = postalStr;
             userModel.password = passwordStr;
@@ -226,7 +229,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                     addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
                 }
             } else {
-                parseLoginSignup(jsonElement, false);
+                parseLoginSignup(this, jsonElement, false);
             }
         } else if (apiTag.equalsIgnoreCase(furancePostApi)) {
             showSnackbar(this, "Audit Submitted", true);

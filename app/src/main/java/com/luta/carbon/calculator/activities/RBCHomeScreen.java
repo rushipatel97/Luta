@@ -609,8 +609,16 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     Intent intent = new Intent(this, NotificationScreen.class);
                     startActivity(intent);
                 } else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("0") && Commons.checkLocationPermission(this)) {
-                    userModel.location_permission_give = "1";
-                    updateUser(this, userModel, "updateUser");
+
+                    if (userModel.carModel != null) {
+                        userModel.location_permission_give = "1";
+                        updateUser(this, userModel, "updateUser");
+                    } else {
+                        Intent intent = new Intent(this, AddCar.class);
+                        intent.putExtra("isOnBoarding", true);
+                        intent.putExtra("isPermissionChange", true);
+                        startActivityForResult(intent, 124);
+                    }
                 } else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("1") && !Commons.checkLocationPermission(this)) {
                     if (averageEngagementModels.size() > 0) {
                         userModel.location_permission_give = "0";
@@ -628,10 +636,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == 123 && resultCode == Activity.RESULT_OK) {
+        if (requestCode == 124 && resultCode == Activity.RESULT_OK) {
+            userModel.location_permission_give = "1";
+            updateUser(this, userModel, "updateUser");
+        } else if (requestCode == 123 && resultCode == Activity.RESULT_OK) {
             userModel.location_permission_give = "0";
             updateUser(this, userModel, "updateUser");
-        }else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+        } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             getFood(this, Commons.getFoodRefresh);
             getyeartodateconsumption(this, "yearTodateRefresh");
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {

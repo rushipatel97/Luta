@@ -19,6 +19,7 @@ import static com.luta.carbon.calculator.utils.Commons.store;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
@@ -32,11 +33,15 @@ import android.os.StrictMode;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
+import android.view.Window;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 
@@ -53,6 +58,7 @@ import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.activities.AnswersScreen;
 import com.luta.carbon.calculator.activities.AskQuestionScreenV2;
+import com.luta.carbon.calculator.activities.LoginScreen;
 import com.luta.carbon.calculator.activities.ProfileImageScreen;
 import com.luta.carbon.calculator.activities.RBCHomeScreen;
 import com.luta.carbon.calculator.api.ApiClient;
@@ -744,6 +750,14 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void resendEmail(Context context, String email_address, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.serviceCall("user/verifyemailaddress?email_address= " + email_address);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void signUpApiCall(Context context, UserModel userModel, String tag) {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.signUpApiCall("user/signup", userModel);
@@ -1267,7 +1281,7 @@ public class BaseActivity extends AppCompatActivity {
         return editText.getText().toString().trim();
     }
 
-    public void parseLoginSignup(JsonElement jsonElement, boolean isLogin) {
+    public void parseLoginSignup(Context context, JsonElement jsonElement, boolean isLogin) {
         if (jsonElement == null || !(jsonElement instanceof JsonObject)) {
             if (isLogin) {
                 showMessage("Username and password do not match");
@@ -1288,6 +1302,28 @@ public class BaseActivity extends AppCompatActivity {
         }
 
         UserModel userModel = UserModel.getUserModel(jsonElement.getAsJsonObject().get("user").getAsJsonObject());
+        if (isLogin && (userModel.is_verified.equalsIgnoreCase("") || userModel.is_verified.equalsIgnoreCase("0"))) {
+            showLoginVerificationDialog(context, userModel.email_address);
+            return;
+        }
+
+        if (!isLogin) {
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            builder.setMessage(getString(R.string.signup_verify))
+                    .setCancelable(false)
+                    .setPositiveButton("Okay", (dialog, id) -> {
+                        dialog.dismiss();
+                        setResult(RESULT_OK);
+
+                        Intent intent = new Intent(this, LoginScreen.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    });
+            AlertDialog alert = builder.create();
+            alert.show();
+            return;
+        }
 
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
@@ -1298,13 +1334,12 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putString(Commons.profilepic, userModel.profile_image).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
 
-
         FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this, token -> {
             DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
                     authToken, "", "0", token, "1");
             updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
-            if (!isLogin) {
+            if (userModel.boarding_step == 0) {
                 Intent intent = new Intent(this, ProfileImageScreen.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
@@ -1601,5 +1636,26 @@ public class BaseActivity extends AppCompatActivity {
         calendar.set(Calendar.SECOND, 0);
         calendar.set(Calendar.MILLISECOND, 0);
         return calendar.getTime();
+    }
+
+    private void showLoginVerificationDialog(Context context, String emailAddress) {
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_verify_email);
+
+        TextView resendTextView = dialog.findViewById(R.id.resendTextView);
+        TextView okayTextView = dialog.findViewById(R.id.okayTextView);
+
+        okayTextView.setOnClickListener(view -> dialog.dismiss());
+        resendTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            resendEmail(context, emailAddress, "resendEmail");
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
+                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 }

@@ -18,6 +18,9 @@ public class UserModel implements Parcelable {
     public String full_name;
     public String username;
     public String email_address;
+    public String rbc_email_address;
+    public String is_verified;
+    public int boarding_step;
     public String password;
     public String profile_image;
     public String city;
@@ -77,6 +80,9 @@ public class UserModel implements Parcelable {
         full_name = Commons.getJsonString(jsonObject, "full_name");
         username = Commons.getJsonString(jsonObject, "username");
         email_address = Commons.getJsonString(jsonObject, "email_address");
+        rbc_email_address = Commons.getJsonString(jsonObject, "rbc_email_address");
+        is_verified = Commons.getJsonString(jsonObject, "is_verified");
+        boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
         password = Commons.getJsonString(jsonObject, "password");
         profile_image = Commons.getJsonString(jsonObject, "profile_image");
         city = Commons.getJsonString(jsonObject, "city");
@@ -123,6 +129,9 @@ public class UserModel implements Parcelable {
         dest.writeString(this.full_name);
         dest.writeString(this.username);
         dest.writeString(this.email_address);
+        dest.writeString(this.rbc_email_address);
+        dest.writeString(this.is_verified);
+        dest.writeInt(this.boarding_step);
         dest.writeString(this.password);
         dest.writeString(this.profile_image);
         dest.writeString(this.city);
@@ -154,6 +163,9 @@ public class UserModel implements Parcelable {
         this.full_name = source.readString();
         this.username = source.readString();
         this.email_address = source.readString();
+        this.rbc_email_address = source.readString();
+        this.is_verified = source.readString();
+        this.boarding_step = source.readInt();
         this.password = source.readString();
         this.profile_image = source.readString();
         this.city = source.readString();
@@ -185,6 +197,9 @@ public class UserModel implements Parcelable {
         this.full_name = in.readString();
         this.username = in.readString();
         this.email_address = in.readString();
+        this.rbc_email_address = in.readString();
+        this.is_verified = in.readString();
+        this.boarding_step = in.readInt();
         this.password = in.readString();
         this.profile_image = in.readString();
         this.city = in.readString();

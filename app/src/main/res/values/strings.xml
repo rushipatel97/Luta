@@ -594,4 +594,9 @@
     <string name="enter_air_dista">Please enter air distance</string>
     <string name="do_you_make_influence_upgrade_furnace">Do you make/influence upgrade decisions regarding your furnace?</string>
     <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
+    <string name="rbc_email">RBC Email</string>
+    <string name="signup_verify">Verification email has been successfully sent. Please verify your account.</string>
+    <string name="verify_account">Verify Account</string>
+    <string name="verify_account_message">Verification email has been sent to your email address. Please verify to continue enjoying the exciting features in the application.</string>
+    <string name="resend_email">Resend Email</string>
 </resources>

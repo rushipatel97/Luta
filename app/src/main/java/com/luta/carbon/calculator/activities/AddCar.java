@@ -55,6 +55,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     private ArrayList<CarModel> carModels = new ArrayList<>();
     private boolean isFromKey;
     private boolean isOnBoarding;
+    private boolean isPermissionChange;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +78,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         TextView skipTextView = findViewById(R.id.skipTextView);
 
         isOnBoarding = getIntent().getBooleanExtra("isOnBoarding", false);
+        isPermissionChange = getIntent().getBooleanExtra("isPermissionChange", false);
 
         if (isOnBoarding) {
             skipTextView.setVisibility(View.VISIBLE);
@@ -99,11 +101,23 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         });
 
         skipTextView.setOnClickListener(view -> {
+            if (isPermissionChange) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
             Intent intent = new Intent(this, FlightControlV1.class);
             startActivity(intent);
         });
 
-        backButton.setOnClickListener(view -> finish());
+        backButton.setOnClickListener(view -> {
+            if (isPermissionChange) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+            finish();
+        });
 
         updateCar = getIntent().getBooleanExtra("updateCar", false);
         isFromRewards = getIntent().getBooleanExtra("isFromRewards", false);
@@ -265,7 +279,10 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             Commons.showSnackbar(this, "Car Added", true);
             UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
 
-            if (isOnBoarding) {
+            if (isOnBoarding && isPermissionChange) {
+                setResult(RESULT_OK);
+                finish();
+            } else if (isOnBoarding) {
                 Intent intent = new Intent(this, FlightControlV1.class);
                 startActivity(intent);
             } else {
@@ -506,5 +523,12 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         });
 
         dialog.show();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!isPermissionChange) {
+            super.onBackPressed();
+        }
     }
 }

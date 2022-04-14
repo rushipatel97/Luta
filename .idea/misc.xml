@@ -107,6 +107,7 @@
         <entry key="app/src/main/res/layout/popup_rdeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_redeem_plants.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_search_branch.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/popup_verify_email.xml" value="0.5" />
         <entry key="app/src/main/res/layout/trending_hashtag_questions_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/menu/popup_report.xml" value="0.191015625" />
         <entry key="app/src/main/res/menu/popup_report_mine.xml" value="0.191015625" />
