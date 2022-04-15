@@ -80,7 +80,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
         DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
         EditText userNameEditText = findViewById(R.id.userNameEditText);
-        EditText emailEditText = findViewById(R.id.emailEditText);
+        //EditText emailEditText = findViewById(R.id.emailEditText);
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         EditText rbcemailEditText = findViewById(R.id.rbcemailEditText);
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
@@ -140,7 +140,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
         signUpButtonButton.setOnClickListener(view -> {
 
             String userNameStr = userNameEditText.getText().toString().trim();
-            String emailStr = emailEditText.getText().toString().trim();
+            //String emailStr = emailEditText.getText().toString().trim();
             String rbcEmailStr = rbcemailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
             String provinceEditTextStr = provinceEditText.getText().toString().trim();
@@ -156,15 +156,15 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                 return;
             }
 
-            if (emailStr.equalsIgnoreCase("")) {
+            if (rbcEmailStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, getString(R.string.enter_email_txt), false);
                 return;
             }
 
-            if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
+            /*if (!Patterns.EMAIL_ADDRESS.matcher(emailStr).matches()) {
                 showSnackbar(SignUpScreen.this, getString(R.string.email_te), false);
                 return;
-            }
+            }*/
 
             if (passwordStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, getString(R.string.enter_pw_t), false);
@@ -198,7 +198,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             userModel.username = userNameStr;
             userModel.full_name = userNameStr;
             userModel.profile_image = "";
-            userModel.email_address = emailStr;
+            userModel.email_address = rbcEmailStr;
             userModel.rbc_email_address = rbcEmailStr;
             userModel.branch_code = branchCode;
             //userModel.postalcode = postalStr;
