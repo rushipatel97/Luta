@@ -233,12 +233,16 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         } else if (process.contains("plant_trees")) {
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
             if (userModel != null) {
-                int trees = (int) Math.ceil((netImpact / treesValue) /*- userModel.TreePlantedInfo*/);
-
-                if (trees <= 0) {
-                    process = process.replace("plant_trees", "1");
+                if (netImpact <= 0) {
+                    process = "Well done with tree planting and offsetting your impact to date.";
                 } else {
-                    process = process.replace("plant_trees", String.valueOf(trees));
+                    int trees = (int) Math.ceil((netImpact / treesValue) /*- userModel.TreePlantedInfo*/);
+
+                    if (trees <= 0) {
+                        process = process.replace("plant_trees", "1");
+                    } else {
+                        process = process.replace("plant_trees", String.valueOf(trees));
+                    }
                 }
             }
         }

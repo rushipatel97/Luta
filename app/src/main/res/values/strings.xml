@@ -596,6 +596,7 @@
     <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
     <string name="rbc_email">RBC Email</string>
     <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your RBC email for the verification link.</string>
+    <string name="my_actions_plant_trees">RBC Wealth Management Canada is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
     <string name="verify_account">Verify Account</string>
     <string name="verify_account_message">Verification email was sent successfully. Please check your RBC email for the verification link. Please also check your spam filter.</string>
     <string name="resend_email">Resend Email</string>

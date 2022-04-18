@@ -15,6 +15,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.luta.carbon.calculator.R;
@@ -155,13 +156,23 @@ public class Impact extends Fragment {
         });
 
         myactions.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), ImpactMyActionsScreen.class);
-            intent.putExtra("yeartodateModel", yeartodateModel);
-            intent.putExtra("furnaceAuditModel", furnaceAuditModel);
-            intent.putExtra("airConditionAuditModel", airConditionAuditModel);
-            intent.putExtra("netImpact", netImpact);
-            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivityForResult(intent, 128);
+            boolean isFirstActionClick = LutaPreferences.getInstance().getPref().getBoolean("isFirstActionClick", false);
+            if (!isFirstActionClick) {
+                LutaPreferences.getInstance().getEditor().putBoolean("isFirstActionClick", true).apply();
+
+                AlertDialog.Builder builder = new AlertDialog.Builder(requireActivity());
+                builder.setMessage(getString(R.string.my_actions_plant_trees))
+                        .setCancelable(false)
+                        .setPositiveButton("Okay", (dialog, id) -> {
+                            dialog.dismiss();
+
+                            performClick();
+                        });
+                AlertDialog alert = builder.create();
+                alert.show();
+            } else {
+                performClick();
+            }
         });
     }
 
@@ -398,5 +409,15 @@ public class Impact extends Fragment {
             return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;
         }
         return 0.0;
+    }
+
+    private void performClick() {
+        Intent intent = new Intent(getActivity(), ImpactMyActionsScreen.class);
+        intent.putExtra("yeartodateModel", yeartodateModel);
+        intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+        intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+        intent.putExtra("netImpact", netImpact);
+        intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
+        startActivityForResult(intent, 128);
     }
 }

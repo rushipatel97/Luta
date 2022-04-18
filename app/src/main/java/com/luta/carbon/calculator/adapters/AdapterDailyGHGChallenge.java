@@ -104,7 +104,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.planev1));
         }
 
-        holder.travelledKmText.setText(dailyEngagementModel.travel_kilometers + context.getString(R.string.kms));
+        holder.travelledKmText.setText(round(Double.parseDouble(dailyEngagementModel.travel_kilometers),2) + context.getString(R.string.kms));
 
         if (dailyEngagementModel.ghg_emission == null || dailyEngagementModel.ghg_emission.equalsIgnoreCase("")) {
             holder.gHGAmountTextView.setVisibility(View.INVISIBLE);
