@@ -35,6 +35,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.activities.ImageScreen;
+import com.luta.carbon.calculator.activities.RBCHomeScreen;
 import com.luta.carbon.calculator.api.ApiClient;
 import com.luta.carbon.calculator.database.AppDatabase;
 import com.luta.carbon.calculator.entities.DetectTrip;
@@ -42,8 +43,10 @@ import com.luta.carbon.calculator.entities.Trip;
 import com.luta.carbon.calculator.interfaces.ApiInterface;
 import com.luta.carbon.calculator.models.DailyEngagementModel;
 
+import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -173,6 +176,8 @@ public class Commons {
     public static int isLiked = 0;
     public static int postId = 0;
     public static int likeCount = 0;
+
+    public static final long DETECTION_INTERVAL_IN_MILLISECONDS = 10 * 1000;
 
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
@@ -738,6 +743,7 @@ public class Commons {
             call.execute();
 
             AsyncTask.execute(() -> {
+                appendLog("Trip Got Updated");
                 detectTrip.uploaded = 1;
                 AppDatabase.getInstance(getAppContext()).detectTripDao().update(detectTrip);
             });
@@ -745,6 +751,7 @@ public class Commons {
             e.printStackTrace();
 
             AsyncTask.execute(() -> {
+                appendLog("Trip Update Failed");
                 detectTrip.uploaded = 0;
                 AppDatabase.getInstance(getAppContext()).detectTripDao().update(detectTrip);
             });
@@ -832,6 +839,21 @@ public class Commons {
         }
     }
 
+    public static boolean checkActivityPermission(Context context) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION)
+                    != PackageManager.PERMISSION_GRANTED) {
+                Intent startIntent = new Intent(context, PermissionRationalActivity.class);
+                ((RBCHomeScreen) context).startActivityForResult(startIntent, 113);
+                return false;
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    }
+
     public static boolean checkPermission(Context context) {
         int result = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
         int result1 = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
@@ -857,6 +879,8 @@ public class Commons {
 
             Commons.tripId = AppDatabase.getInstance(getAppContext()).tripDao().getLastId();
             LutaPreferences.getInstance().getEditor().putInt("tripId", Commons.tripId).apply();
+
+            appendLog("New Trip Created");
         });
     }
 
@@ -881,5 +905,37 @@ public class Commons {
         cal.set(Calendar.MINUTE, 0);
         cal.set(Calendar.MILLISECOND, 0);
         return cal.getTime();
+    }
+
+    public static void appendLog(String text) {
+        File logFiles = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "RBC");
+        if (!logFiles.exists()) {
+            logFiles.mkdirs();
+        }
+
+        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs5.txt");
+        if (!logFile.exists()) {
+            try {
+                logFile.createNewFile();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
+
+        SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+        String currentDateandTime = sdf.format(new Date());
+
+        try {
+            BufferedWriter buf = new BufferedWriter(new FileWriter(logFile, true));
+            buf.append(currentDateandTime);
+            buf.newLine();
+            buf.append(text);
+            buf.append("\n");
+            buf.append("\n");
+            buf.newLine();
+            buf.close();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

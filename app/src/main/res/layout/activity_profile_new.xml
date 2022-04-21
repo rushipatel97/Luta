@@ -88,6 +88,18 @@
                 android:layout_marginEnd="16dp"
                 android:background="#EFEFEF" />
 
+            <ImageView
+                android:id="@+id/blockUserImageView"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_marginTop="130dp"
+                android:layout_marginEnd="25dp"
+                android:tint="@color/red"
+                android:layout_alignParentEnd="true"
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/blockuser" />
+
             <RelativeLayout
                 android:id="@+id/profileRelativeLayout"
                 android:layout_width="match_parent"

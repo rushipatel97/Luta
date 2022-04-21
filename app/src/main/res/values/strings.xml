@@ -502,8 +502,8 @@
     <string name="leaderboard">Leaderboard</string>
 
     <string name="title_activity_permission_rational">PermissionRationalActivity</string>
-    <string name="main_message_activity_permission_rational">Track activity changes by letting us read your phone\'s activity transitions.</string>
-    <string name="details_message_activity_permission_rational">This app\'s experience requires access to your phone\'s activity transitions to display changes from walking to standing still.</string>
+    <string name="main_message_activity_permission_rational">Track activity changes by letting us read your phone\'s activity transitions. This app\'s experience requires access to your phone\'s activity transitions to display changes from walking to standing still.</string>
+    <string name="details_message_activity_permission_rational">This app\'s experience requires access to your phone\'s activity transitions to display changes from walking to standing still. </string>
     <string name="no_thanks_activity_permission_rational">No Thanks</string>
     <string name="continue_activity_permission_rational">Continue</string>
     <string name="enable_disable_button_activity_recognition">Enable/Disable Activity Recognition</string>
@@ -600,4 +600,5 @@
     <string name="verify_account">Verify Account</string>
     <string name="verify_account_message">Verification email was sent successfully. Please check your RBC email for the verification link. Please also check your spam filter.</string>
     <string name="resend_email">Resend Email</string>
+    <string name="send_logs">Send Logs</string>
 </resources>

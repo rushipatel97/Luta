@@ -20,4 +20,7 @@ public class DetectTrip {
 
     @ColumnInfo(name = "running")
     public int running;
+
+    @ColumnInfo(name = "tripId")
+    public int tripId;
 }

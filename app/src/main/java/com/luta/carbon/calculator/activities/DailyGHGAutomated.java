@@ -5,22 +5,18 @@ import static com.luta.carbon.calculator.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallenge;
 import static com.luta.carbon.calculator.utils.Commons.GetDailyChallengeTab;
 import static com.luta.carbon.calculator.utils.Commons.checkLocationPermission;
-import static com.luta.carbon.calculator.utils.Commons.isMyServiceRunning;
 import static com.luta.carbon.calculator.utils.Commons.isToday;
 import static com.luta.carbon.calculator.utils.Commons.postDailyChallenge;
 import static com.luta.carbon.calculator.utils.Commons.showSnackbar;
 import static com.luta.carbon.calculator.utils.Commons.updateDailyChallenge;
 
-import android.Manifest;
 import android.app.Dialog;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
-import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.IBinder;
 import android.provider.Settings;
@@ -38,7 +34,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.core.app.ActivityCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -51,23 +46,16 @@ import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
-import com.google.android.gms.location.ActivityTransition;
-import com.google.android.gms.location.DetectedActivity;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
-import com.luta.carbon.calculator.BuildConfig;
 import com.luta.carbon.calculator.R;
 import com.luta.carbon.calculator.adapters.AdapterDailyGHGChallenge;
 import com.luta.carbon.calculator.baseclass.BaseActivity;
 import com.luta.carbon.calculator.baseclass.MyMarkerView;
-import com.luta.carbon.calculator.database.AppDatabase;
-import com.luta.carbon.calculator.entities.Trip;
-import com.luta.carbon.calculator.entities.TripDetails;
 import com.luta.carbon.calculator.interfaces.ResponseInterface;
 import com.luta.carbon.calculator.models.DailyEngagementModel;
 import com.luta.carbon.calculator.models.UserModel;
-import com.luta.carbon.calculator.services.LocationService;
 import com.luta.carbon.calculator.utils.Commons;
 import com.luta.carbon.calculator.utils.LutaPreferences;
 
@@ -76,32 +64,12 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
         AdapterDailyGHGChallenge.DeleteDailyEntry, AdapterDailyGHGChallenge.EditDailyEntry {
 
-    private List<TripDetails> tripDetails = new ArrayList<>();
-
-    private final static String TAG = "MainActivityTransition";
-    private final boolean runningQOrLater =
-            android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q;
-
-    private boolean activityTrackingEnabled;
-
-    private List<ActivityTransition> activityTransitionList;
-    private StringBuilder stringBuilder = new StringBuilder();
-
-    // Action fired when transitions are triggered.
-    private final String TRANSITIONS_RECEIVER_ACTION =
-            BuildConfig.APPLICATION_ID + "TRANSITIONS_RECEIVER_ACTION";
-
-    //private PendingIntent mActivityTransitionsPendingIntent;
-    //private TransitionsReceiver mTransitionsReceiver;
-
     private BarChart chart;
-    private RelativeLayout nodataRelativeLayout;
     private TextView dateText;
     private TextView nodataTextView;
     private RecyclerView recyclerView;
@@ -121,91 +89,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private boolean pushNotification;
     //private TextView labelTextView;
 
-    private static String toActivityString(int activity) {
-        switch (activity) {
-            case DetectedActivity.STILL:
-                return "STILL";
-            case DetectedActivity.WALKING:
-                return "WALKING";
-            case DetectedActivity.IN_VEHICLE:
-                return "IN_VEHICLE";
-            case DetectedActivity.ON_BICYCLE:
-                return "ON_BICYCLE";
-            case DetectedActivity.ON_FOOT:
-                return "ON_FOOT";
-            case DetectedActivity.RUNNING:
-                return "RUNNING";
-            default:
-                return "UNKNOWN";
-        }
-    }
-
-    private static String toTransitionType(int transitionType) {
-        switch (transitionType) {
-            case ActivityTransition.ACTIVITY_TRANSITION_ENTER:
-                return "ENTER";
-            case ActivityTransition.ACTIVITY_TRANSITION_EXIT:
-                return "EXIT";
-            default:
-                return "UNKNOWN";
-        }
-    }
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
         pushNotification = getIntent().getBooleanExtra("pushNotification", false);
-
-        /*if (!Commons.checkPermission(this)) {
-            //requestPermission();
-        } else {
-            setTripId();
-        }*/
-
-       /* DataSource ESTIMATED_STEP_DELTAS = new DataSource.Builder()
-                .setDataType(DataType.TYPE_STEP_COUNT_DELTA)
-                .setType(DataSource.TYPE_DERIVED)
-                .setStreamName("estimated_steps")
-                .setAppPackageName("com.google.android.gms")
-                .build();
-
-        DataReadRequest readRequest = new DataReadRequest.Builder()
-                .aggregate(ESTIMATED_STEP_DELTAS, DataType.AGGREGATE_STEP_COUNT_DELTA)
-                .bucketByActivityType(1, TimeUnit.SECONDS)
-                .setTimeRange(Calendar.getInstance().getTimeInMillis() - (24 * 60 * 60 * 1000), Calendar.getInstance().getTimeInMillis(), TimeUnit.MILLISECONDS)
-                .build();
-
-        DataReadResult dataReadResult =
-                Fitness.HistoryApi.readData(mGoogleApiClient, readRequest).await(1, TimeUnit.MINUTES);
-
-*/
-
-        /*activityTrackingEnabled = false;
-        // List of activity transitions to track.
-        activityTransitionList = new ArrayList<>();
-
-        ArrayList<Integer> integers = new ArrayList<>();
-        integers.add(DetectedActivity.WALKING);
-        integers.add(DetectedActivity.STILL);
-        integers.add(DetectedActivity.ON_BICYCLE);
-        integers.add(DetectedActivity.ON_FOOT);
-        integers.add(DetectedActivity.IN_VEHICLE);
-        integers.add(DetectedActivity.RUNNING);
-
-        for (int i = 0; i < integers.size(); i++) {
-            activityTransitionList.add(new ActivityTransition.Builder().setActivityType(integers.get(i))
-                    .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
-            activityTransitionList.add(new ActivityTransition.Builder().setActivityType(integers.get(i))
-                    .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
-        }
-
-        Intent intent = new Intent(TRANSITIONS_RECEIVER_ACTION);
-        mActivityTransitionsPendingIntent = PendingIntent.getBroadcast(this, 0, intent, 0);
-        mTransitionsReceiver = new TransitionsReceiver();
-
-        onClickEnableOrDisableActivityRecognition();*/
 
         setId();
 
@@ -216,7 +105,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private void setId() {
         TextView addDataButton = findViewById(R.id.addDataButton);
         recyclerView = findViewById(R.id.ghgChallengeRecyclerView);
-        nodataRelativeLayout = findViewById(R.id.nodataRelativeLayout);
         totalEmissionsAmount = findViewById(R.id.totalEmissionsAmount);
         totalTraveledKms = findViewById(R.id.totalTraveledKms);
         ImageView rightIcon = findViewById(R.id.rightIcon);
@@ -246,21 +134,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             dateText.setText(getCurrentDate());
         }
 
-        rightIcon.setOnClickListener(view -> {
-            setDateForChallege(dateText, true);
-        });
+        rightIcon.setOnClickListener(view -> setDateForChallege(dateText, true));
 
-        leftIcon.setOnClickListener(view -> {
-            setDateForChallege(dateText, false);
-        });
+        leftIcon.setOnClickListener(view -> setDateForChallege(dateText, false));
 
-        addDataButton.setOnClickListener(view -> {
-            showDialog(this, false);
-        });
+        addDataButton.setOnClickListener(view -> showDialog(this, false));
 
-        addDataIcon.setOnClickListener(view -> {
-            showDialog(this, false);
-        });
+        addDataIcon.setOnClickListener(view -> showDialog(this, false));
     }
 
     @Override
@@ -309,132 +189,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         }
     }
 
-    /*public class TransitionsReceiver extends BroadcastReceiver {
-
-        @Override
-        public void onReceive(Context context, Intent intent) {
-
-            if (!TextUtils.equals(TRANSITIONS_RECEIVER_ACTION, intent.getAction())) {
-                printToScreen("Received an unsupported action in TransitionsReceiver: action = " +
-                        intent.getAction());
-                return;
-            }
-
-            if (ActivityTransitionResult.hasResult(intent)) {
-                ActivityTransitionResult result = ActivityTransitionResult.extractResult(intent);
-                for (ActivityTransitionEvent event : result.getTransitionEvents()) {
-
-                    String info = "Transition: " + toActivityString(event.getActivityType()) +
-                            " (" + toTransitionType(event.getTransitionType()) + ")" + "   " +
-                            new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date());
-
-                    stringBuilder.append(info).append("\n");
-
-                    //labelTextView.setText(stringBuilder.toString());
-                    printToScreen(info);
-
-                    if (toTransitionType(event.getTransitionType()).equalsIgnoreCase("ENTER")) {
-                        setTripId();
-                    } else if (toTransitionType(event.getTransitionType()).equalsIgnoreCase("EXIT")) {
-
-                        modeOfTransportation = "";
-                        if (event.getActivityType() == DetectedActivity.WALKING) {
-                            modeOfTransportation = "5";
-                        } else if (event.getActivityType() == DetectedActivity.IN_VEHICLE) {
-                            modeOfTransportation = "0";
-                        } else if (event.getActivityType() == DetectedActivity.ON_BICYCLE) {
-                            modeOfTransportation = "4";
-                        }
-
-                        if (!modeOfTransportation.equalsIgnoreCase("")) {
-                            int tripId = Commons.tripId = LutaPreferences.getInstance().getPref().getInt("tripId", 0);
-                            AsyncTask.execute(() -> tripDetails = AppDatabase.getInstance(DailyGHGAutomated.this).tripDetailsDao().getAll(tripId));
-
-                            if (tripDetails.size() > 0) {
-                                double lat1 = tripDetails.get(0).latitude;
-                                double long1 = tripDetails.get(0).longitude;
-
-                                double lat2 = tripDetails.get(tripDetails.size() - 1).latitude;
-                                double long2 = tripDetails.get(tripDetails.size() - 1).longitude;
-
-                                double d = distance(lat1, long1, lat2, long2);
-
-                                carType = "0";
-                                DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
-                                        userModel.id, entryDate, String.valueOf(d), modeOfTransportation, "",
-                                        carType, 1, System.currentTimeMillis());
-                                addUserDailyEngagement(DailyGHGAutomated.this, dailyEngagementModel, postDailyChallenge);
-                            }
-                        }
-                    }
-                }
-            }
-        }
-    }*/
-
-    private void printToScreen(@NonNull String message) {
-        Log.d(TAG, message);
-        //   Toast.makeText(this, message, Toast.LENGTH_SHORT).show();
-    }
-
-    /*private void disableActivityTransitions() {
-
-        Log.d(TAG, "disableActivityTransitions()");
-
-        ActivityRecognition.getClient(this).removeActivityTransitionUpdates(mActivityTransitionsPendingIntent)
-                .addOnSuccessListener(aVoid -> {
-                    activityTrackingEnabled = false;
-                    printToScreen("Transitions successfully unregistered.");
-                })
-                .addOnFailureListener(e -> {
-                    printToScreen("Transitions could not be unregistered: " + e);
-                    Log.e(TAG, "Transitions could not be unregistered: " + e);
-                });
-    }*/
-
-    private boolean activityRecognitionPermissionApproved() {
-        if (runningQOrLater) {
-            return PackageManager.PERMISSION_GRANTED == ActivityCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION);
-        } else {
-            return true;
-        }
-    }
-
-    /*public void onClickEnableOrDisableActivityRecognition() {
-        if (activityRecognitionPermissionApproved()) {
-            if (activityTrackingEnabled) {
-                disableActivityTransitions();
-            } else {
-                enableActivityTransitions();
-            }
-        } else {
-            Intent startIntent = new Intent(this, PermissionRationalActivity.class);
-            startActivityForResult(startIntent, 0);
-        }
-    }
-
-    @Override
-    protected void onStart() {
-        super.onStart();
-        registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
-    }*/
-
-    /*@Override
-    protected void onPause() {
-        if (activityTrackingEnabled) {
-            disableActivityTransitions();
-        }
-        super.onPause();
-    }*/
-
-
-    @Override
-    protected void onStop() {
-        //unregisterReceiver(mTransitionsReceiver);
-
-        super.onStop();
-    }
-
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
 
@@ -442,36 +196,17 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             if (data != null) {
                 if (this.userModel != null) {
                     this.userModel.carModel = data.getParcelableExtra("carInfo");
-
                 }
             }
-        } else if (activityRecognitionPermissionApproved() && !activityTrackingEnabled) {
-            // enableActivityTransitions();
         }
 
         super.onActivityResult(requestCode, resultCode, data);
     }
 
-    /*private void enableActivityTransitions() {
-        Log.d(TAG, "enableActivityTransitions()");
-        ActivityTransitionRequest request = new ActivityTransitionRequest(activityTransitionList);
-
-        Task<Void> task = ActivityRecognition.getClient(this).requestActivityTransitionUpdates(request, mActivityTransitionsPendingIntent);
-        task.addOnSuccessListener(result -> {
-            activityTrackingEnabled = true;
-            printToScreen("Transitions was successfully registered.");
-        });
-
-        task.addOnFailureListener(e -> {
-            printToScreen("Transitions Api could NOT be registered: " + e);
-            Log.e(TAG, "Transitions Api could NOT be registered: " + e);
-        });
-    }*/
-
     private void getListFordays() {
         Date date = new Date();
         date.setTime(Calendar.getInstance().getTimeInMillis());
-        String dayOfTheWeek = (String) DateFormat.format("EEE", date);
+        //String dayOfTheWeek = (String) DateFormat.format("EEE", date);
 
         String two = (String) DateFormat.format("EEE", decrementDateByOne(date, -1));
         String three = (String) DateFormat.format("EEE", decrementDateByOne(date, -2));
@@ -802,9 +537,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
 
-        infoImageView.setOnClickListener(view -> {
-            showInfo();
-        });
+        infoImageView.setOnClickListener(view -> showInfo());
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
@@ -981,9 +714,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_info_add, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
-        closeImageView.setOnClickListener(view -> {
-            changePwBottomSheet.dismiss();
-        });
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
 
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);

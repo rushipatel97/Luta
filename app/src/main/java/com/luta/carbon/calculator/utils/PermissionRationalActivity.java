@@ -71,6 +71,7 @@ public class PermissionRationalActivity extends AppCompatActivity implements
 
     public void onClickDenyPermissionRequest(View view) {
         Log.d(TAG, "onClickDenyPermissionRequest()");
+        setResult(RESULT_OK);
         finish();
     }
 

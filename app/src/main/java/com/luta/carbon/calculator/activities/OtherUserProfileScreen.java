@@ -24,6 +24,7 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -37,6 +38,7 @@ import com.luta.carbon.calculator.adapters.AdapterFeedQAndA;
 import com.luta.carbon.calculator.baseclass.BaseActivity;
 import com.luta.carbon.calculator.interfaces.ResponseInterface;
 import com.luta.carbon.calculator.models.LikeModel;
+import com.luta.carbon.calculator.models.MuteNotificationModel;
 import com.luta.carbon.calculator.models.QuestionModel;
 import com.luta.carbon.calculator.models.UserModel;
 import com.luta.carbon.calculator.utils.Commons;
@@ -57,6 +59,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private CircleImageView profileImageView;
     private TextView followTextView;
     private RelativeLayout followingRelativeLayout;
+    private ImageView blockUserImageView;
     private int whichSelected = 0;
     private int userId = 0;
     private TextView sortedTextView;
@@ -86,6 +89,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         count3 = findViewById(R.id.count3);
         followTextView = findViewById(R.id.followTextView);
         followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
+        blockUserImageView = findViewById(R.id.blockUserImageView);
         scrollView = findViewById(R.id.scrollView);
 
         userId = getIntent().getIntExtra("userId", 0);
@@ -165,6 +169,14 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(profileImageView);
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            if (userId == userModel.id) {
+                blockUserImageView.setVisibility(View.GONE);
+            } else {
+                blockUserImageView.setVisibility(View.VISIBLE);
+            }
+
+            blockUserImageView.setOnClickListener(view -> showAlert(userModel.id, userModel.username));
 
             profileImageView.setOnClickListener(view -> {
                 if (userId == userModel.id) {
@@ -301,12 +313,26 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_engager, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
-        closeImageView.setOnClickListener(view -> {
-            changePwBottomSheet.dismiss();
-        });
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
 
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    private void showAlert(int otherUserId, String name) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Are you sure you want to block " + name + "?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                    MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(otherUserId), "0", "1");
+                    postUserMuteNotification(this, muteNotificationModel, "muteUser");
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

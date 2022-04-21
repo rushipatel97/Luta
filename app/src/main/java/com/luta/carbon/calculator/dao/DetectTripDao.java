@@ -21,6 +21,9 @@ public interface DetectTripDao {
     @Query("SELECT * FROM trip_detect ORDER BY id DESC LIMIT 1")
     DetectTrip getLastTripStatus();
 
+    @Query("SELECT * FROM trip_detect where trip_mode = :mode ORDER BY id DESC LIMIT 1")
+    DetectTrip getLastTripStatus(int mode);
+
     @Insert
     void insert(DetectTrip trip);
 

@@ -411,6 +411,10 @@
         <meta-data
             android:name="com.google.android.awareness.API_KEY"
             android:value="@string/google_maps_key" />
+        <service
+            android:name=".logs.DetectedActivitiesIntentService"
+            android:exported="false" />
+
     </application>
 
 </manifest>

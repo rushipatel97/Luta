@@ -73,6 +73,9 @@ public class More extends Fragment {
         RelativeLayout userInfoView = view.findViewById(R.id.userInfoView);
         userImageView = view.findViewById(R.id.userImageView);
         TextView appTourTextView = view.findViewById(R.id.appTourTextView);
+        TextView logPermissionText = view.findViewById(R.id.logPermissionText);
+
+        logPermissionText.setOnClickListener(view -> ((RBCHomeScreen) getActivity()).requestGPermission());
 
         appTourTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), IntroScreens.class);

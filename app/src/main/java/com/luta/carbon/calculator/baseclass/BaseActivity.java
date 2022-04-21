@@ -1618,6 +1618,11 @@ public class BaseActivity extends AppCompatActivity {
         ActivityCompat.requestPermissions(this, permissions, 1);
     }
 
+    public void requestGPermission() {
+        String[] permissions = {Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE};
+        ActivityCompat.requestPermissions(this, permissions, 4);
+    }
+
     public Date atEndOfDay(Date date) {
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(date);

@@ -2,6 +2,7 @@ package com.luta.carbon.calculator.activities;
 
 import static com.luta.carbon.calculator.utils.Commons.UsergetApi;
 import static com.luta.carbon.calculator.utils.Commons.changePassword;
+import static com.luta.carbon.calculator.utils.Commons.checkActivityPermission;
 import static com.luta.carbon.calculator.utils.Commons.getFlight;
 import static com.luta.carbon.calculator.utils.Commons.getFlightRefresh;
 import static com.luta.carbon.calculator.utils.Commons.getFood;
@@ -100,6 +101,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private ArrayList<YeartodateModel> yeartodateModels = new ArrayList<>();
     private ArrayList<UserModel> usersList = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
+    private boolean allLoaded;
+    private boolean permissionNotGranted;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -534,6 +537,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             new Handler(Looper.myLooper()).postDelayed(() -> {
 
+                allLoaded = true;
+                onResume();
+
                 if (more != null) {
                     more.setView(userModel);
                 }
@@ -657,6 +663,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     more.setView(userModel);
                 }
             }
+        }  else if (requestCode == 113 && resultCode == RESULT_OK) {
+            permissionNotGranted = true;
         } else if (requestCode == 112 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("isImage", false)) {
                 setTab(5);
@@ -835,8 +843,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     @Override
     protected void onResume() {
         super.onResume();
-        if (Commons.checkLocationPermission(this)) {
-            setTripId();
+        if (allLoaded && !permissionNotGranted) {
+            if (Commons.checkLocationPermission(this)) {
+                if (checkActivityPermission(this)) {
+                    setTripId();
+                }
+            }
         }
     }
 
