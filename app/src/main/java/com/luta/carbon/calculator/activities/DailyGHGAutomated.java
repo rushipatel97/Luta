@@ -72,6 +72,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private BarChart chart;
     private TextView dateText;
     private TextView nodataTextView;
+    private ImageView addDataIcon;
     private RecyclerView recyclerView;
     private TextView totalEmissionsAmount;
     private TextView totalTraveledKms;
@@ -112,7 +113,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         dateText = findViewById(R.id.dateText);
         textView = findViewById(R.id.textView);
         nodataTextView = findViewById(R.id.nodataTextView);
-        ImageView addDataIcon = findViewById(R.id.addDataIcon);
+        addDataIcon = findViewById(R.id.addDataIcon);
         ImageView backIcon = findViewById(R.id.backIcon);
 
         nodataTextView.setOnClickListener(view -> {
@@ -336,6 +337,14 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             nodataTextView.setText("You will receive notification every following day in the morning at 11 a.m. ET to confirm your carbon impact. You can edit the data by midnight ET. Should you like to start automated calculation of the impact, provide the App the Location permission with “Always On” in your phone’s Settings.");
         }
 
+        boolean isToday = isToday(dateText.getText().toString());
+
+        if (isToday) {
+            addDataIcon.setVisibility(View.VISIBLE);
+        } else {
+            addDataIcon.setVisibility(View.GONE);
+        }
+
         if (dailyEngagementModels.size() == 0) {
 
             recyclerView.setVisibility(View.INVISIBLE);
@@ -345,7 +354,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             recyclerView.setVisibility(View.VISIBLE);
 
-            AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, isToday(dateText.getText().toString()));
+            AdapterDailyGHGChallenge adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, isToday);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterDailyGHGChallenge);
 
@@ -629,7 +638,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
                     userId, entryDate, kms, modeOfTransportation, "",
-                    carType, number, System.currentTimeMillis());
+                    carType, number, System.currentTimeMillis() / 1000);
             if (isEdit) {
                 dailyEngagementModel.id = this.dailyEngagementModel.id;
                 updateUserDailyEngagement(this, dailyEngagementModel, this.dailyEngagementModel.id, updateDailyChallenge);

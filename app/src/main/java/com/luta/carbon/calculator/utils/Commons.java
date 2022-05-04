@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.text.format.DateUtils;
 import android.text.util.Linkify;
+import android.util.Log;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -733,7 +734,7 @@ public class Commons {
         String carType = "0";
         DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
                 userId, getCurrentDateApi(), String.valueOf(distance), modeOfTransportation, "",
-                carType, 1, System.currentTimeMillis());
+                carType, 1, System.currentTimeMillis()/1000);
 
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
@@ -803,8 +804,6 @@ public class Commons {
             toTime.set(Calendar.SECOND, 59);
 
             Calendar currentTime = Calendar.getInstance();
-            currentTime.set(Calendar.HOUR_OF_DAY, Calendar.HOUR_OF_DAY);
-            currentTime.set(Calendar.MINUTE, Calendar.MINUTE);
 
             if (currentTime.after(fromTime) && currentTime.before(toTime)) {
                 return true;

@@ -702,7 +702,7 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
+            Call<JsonElement> call = apiService.postDailyEngagement("v1/userdailyengagement", dailyEngagementModel, authToken);
             servicecall(context, call, tag);
         }
     }

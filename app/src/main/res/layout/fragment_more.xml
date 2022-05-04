@@ -367,6 +367,7 @@
                     android:id="@+id/line33"
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
+                    android:visibility="gone"
                     android:layout_below="@id/contactUsText"
                     android:layout_marginStart="10dp"
                     android:background="@color/hint" />
@@ -380,6 +381,7 @@
                     android:gravity="center|start"
                     android:paddingStart="10dp"
                     android:text="@string/send_logs"
+                    android:visibility="gone"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -389,6 +391,7 @@
                     android:layout_below="@id/line33"
                     android:layout_alignParentEnd="true"
                     android:padding="16.5dp"
+                    android:visibility="gone"
                     android:src="@drawable/left_right"
                     app:tint="@color/iconInactiveColor" />
             </RelativeLayout>

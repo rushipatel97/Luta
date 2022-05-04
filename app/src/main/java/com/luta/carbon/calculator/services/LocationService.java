@@ -148,7 +148,7 @@ public class LocationService extends Service {
         //mPendingIntent = PendingIntent.getService(getAppContext(), 1, mIntentService, PendingIntent.FLAG_UPDATE_CURRENT);
 
         Intent mIntentService = new Intent(TRANSITIONS_RECEIVER_ACTION);
-        mPendingIntent = PendingIntent.getBroadcast(getAppContext(), 0, mIntentService, 0);
+        mPendingIntent = PendingIntent.getBroadcast(getAppContext(), 0, mIntentService, PendingIntent.FLAG_IMMUTABLE);
         requestActivityUpdatesButtonHandler(request, mPendingIntent);
         TransitionsReceiver mTransitionsReceiver = new TransitionsReceiver();
         registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));

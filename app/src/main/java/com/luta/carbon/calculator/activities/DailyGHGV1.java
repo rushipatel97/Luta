@@ -244,7 +244,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
             DailyEngagementModel dE = new DailyEngagementModel(0,
                     userId, getCurrentDateApi(), kms, modeOfTransportation, "",
-                    carType, number, System.currentTimeMillis());
+                    carType, number, System.currentTimeMillis()/1000);
 
             if (isEdit) {
                 dailyEngagementModels.set(editPosition, dE);

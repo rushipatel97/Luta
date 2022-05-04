@@ -24,7 +24,7 @@ public class DailyEngagementModel {
                                 String ghg_emission, String car_type, int number_of_people,
                                 long creationTimestamp) {
         this.id = id;
-        this.fk_user_id = fk_user_id;
+        this.fk_user_id = fkUserId;
         this.entry_date = entry_date;
         this.travel_kilometers = travel_kilometers;
         this.mode_of_transportation = mode_of_transportation;
