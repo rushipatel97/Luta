@@ -197,7 +197,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         holder.repliesCountTextView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, false);
+            replyComment.commentReply(model.id, model.userModel.full_name, position, model.userModel, holder.commentTextView, holder, false);
         });
 
         holder.likeImageView.setOnClickListener(view -> {
@@ -248,12 +248,12 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         holder.commentImageView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, true);
+            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.full_name, position, model.userModel, holder.commentTextView, holder, true);
         });
 
         holder.commentTextView.setOnClickListener(view -> {
             ReplyComment replyComment = (ReplyComment) context;
-            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.username, position, model.userModel, holder.commentTextView, holder, true);
+            replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.full_name, position, model.userModel, holder.commentTextView, holder, true);
         });
 
         holder.moreImageView.setOnClickListener(view -> {

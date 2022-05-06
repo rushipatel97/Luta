@@ -313,7 +313,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 for (int j = 0; j < sendUsersToComment.size(); j++) {
                     boolean truefalse = false;
                     for (int k = 0; k < sendUsersToComment.size(); k++) {
-                        if (sendUsersToComment.get(k).username.equalsIgnoreCase(sendUsersToComment.get(j).username)) {
+                        if (sendUsersToComment.get(k).full_name.equalsIgnoreCase(sendUsersToComment.get(j).full_name)) {
                             if (truefalse) {
                                 users.remove(sendUsersToComment.get(k));
                             }
@@ -325,8 +325,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
                 commentText = answerEditText.getText().toString().trim();
                 for (int i = 0; i < sendUsersToComment.size(); i++) {
-                    if (commentText.contains(sendUsersToComment.get(i).username)) {
-                        commentText = commentText.replaceAll("@\\b" + sendUsersToComment.get(i).username.trim() + "\\b", "<u username=\"" + sendUsersToComment.get(i).username + "\">" + "@" + sendUsersToComment.get(i).username + "</u>");
+                    if (commentText.contains(sendUsersToComment.get(i).full_name)) {
+                        commentText = commentText.replaceAll("@\\b" + sendUsersToComment.get(i).full_name.trim() + "\\b", "<u username=\"" + sendUsersToComment.get(i).full_name + "\">" + "@" + sendUsersToComment.get(i).full_name + "</u>");
                         if ((i + 1) == sendUsersToComment.size()) {
                             sb.append(sendUsersToComment.get(i).id);
                         } else {

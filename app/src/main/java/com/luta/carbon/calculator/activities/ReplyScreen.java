@@ -50,7 +50,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
                 });
             } else {
                 if (isReply) {
-                    emailEditText.setText("@" + answerModel.userModel.username + " ");
+                    emailEditText.setText("@" + answerModel.userModel.full_name + " ");
                     emailEditText.setSelection(emailEditText.getText().toString().length());
                 }
             }

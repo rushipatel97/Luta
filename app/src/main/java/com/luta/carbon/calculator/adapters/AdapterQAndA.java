@@ -110,7 +110,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
         Glide.with(context).load(answerModel.userModel.profile_image)
                 .placeholder(R.drawable.default_user).into(holder.userImageView);
         holder.dateTextView.setText(getDateString(answerModel.createdtimestamp));
-        holder.userNameText.setText(answerModel.userModel.username);
+        holder.userNameText.setText(answerModel.userModel.full_name);
         holder.answerText.setText(answerModel.answer);
         holder.likeCountText.setText(String.valueOf(answerModel.likeCount));
 

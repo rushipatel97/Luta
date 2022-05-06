@@ -176,7 +176,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 blockUserImageView.setVisibility(View.VISIBLE);
             }
 
-            blockUserImageView.setOnClickListener(view -> showAlert(userModel.id, userModel.username));
+            blockUserImageView.setOnClickListener(view -> showAlert(userModel.id, userModel.full_name));
 
             profileImageView.setOnClickListener(view -> {
                 if (userId == userModel.id) {

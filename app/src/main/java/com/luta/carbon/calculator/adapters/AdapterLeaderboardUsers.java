@@ -70,7 +70,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         LeaderBoardModel leaderBoardModel = models.get(position);
 
         if (leaderBoardModel.user != null) {
-            holder.userNameTextView.setText(leaderBoardModel.user.username);
+            holder.userNameTextView.setText(leaderBoardModel.user.full_name);
             holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo + " followers");
             Glide.with(context).load(leaderBoardModel.user.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
         } else {

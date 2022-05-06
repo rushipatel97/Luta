@@ -89,7 +89,6 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
             }
             //userModel.postalcode = postalCodeEditText.getText().toString().trim();
             userModel.full_name = userNameEditText.getText().toString().trim();
-            userModel.username = userNameEditText.getText().toString().trim();
             userModel.branch_code = branchCode;
 
             LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
@@ -109,7 +108,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
         if (apiTag.equalsIgnoreCase(UsergetApi)) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            userNameEditText.setText(userModel.username);
+            userNameEditText.setText(userModel.full_name);
             if (userModel != null) {
                 String branchCode = "";
                 for (int i = 0; i < branchModels.size(); i++) {

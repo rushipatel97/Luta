@@ -192,7 +192,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
             UserModel userModel = getIntent().getParcelableExtra("userModel");
             if (userModel != null) {
-                userNameTextView.setText(userModel.username);
+                userNameTextView.setText(userModel.full_name);
                 Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
                 followersTextView.setText(userModel.UserFollowersInfo + " followers");
             } else {
@@ -277,7 +277,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private void setFirstUser(UserModel userModel, String score) {
         this.userModel1 = userModel;
         if (userModel1 != null) {
-            firstRankUserName.setText(userModel1.username);
+            firstRankUserName.setText(userModel1.full_name);
             try {
                 double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score1), 2)*/;
                 firstScoreTextView.setText(value + getString(R.string.kg));
@@ -297,7 +297,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private void setSecondUser(UserModel userModel, String score) {
         this.userModel2 = userModel;
         if (userModel2 != null) {
-            secondRankUserName.setText(userModel2.username);
+            secondRankUserName.setText(userModel2.full_name);
             try {
                 double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score2), 2)*/;
                 secondScoreTextView.setText(value + getString(R.string.kg));
@@ -316,7 +316,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private void setThirdUser(UserModel userModel, String score) {
         this.userModel3 = userModel;
         if (userModel3 != null) {
-            thirdRankUserName.setText(userModel3.username);
+            thirdRankUserName.setText(userModel3.full_name);
             try {
                 double value = round(Double.parseDouble(score), 1) /*< 0 ? 0 : round(Double.parseDouble(score3), 2)*/;
                 thirdScoreTextView.setText(value + getString(R.string.kg));

@@ -273,7 +273,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
     }
 
     private void updateData() {
-        userNameText.setText(questionModel.userModel.username);
+        userNameText.setText(questionModel.userModel.full_name);
         titleTextView.setText(questionModel.title);
         descriptionTextView.setText(questionModel.description);
         dateTimeText.setText(getDateString(questionModel.createdtimestamp));
