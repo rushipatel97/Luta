@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    tools:context=".carbon.calculator.activities.SearchAddress">
+    android:background="@color/white">
 
     <RelativeLayout
         android:id="@+id/topLayout"

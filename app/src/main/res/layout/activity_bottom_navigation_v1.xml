@@ -112,7 +112,7 @@
 
     </RelativeLayout>
 
-    <com.luta.carbon.calculator.utils.NonSwipeableViewPager
+    <com.luta.trees.utils.NonSwipeableViewPager
         android:id="@+id/viewPager"
         android:layout_width="match_parent"
         android:layout_height="match_parent"

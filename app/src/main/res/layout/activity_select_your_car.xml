@@ -4,8 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/white"
-    tools:context=".carbon.calculator.activities.SelectYourCar">
+    android:background="@color/white">
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -134,7 +133,7 @@
         android:textSize="14dp"
         android:textStyle="bold" />
 
-    <com.luta.carbon.calculator.utils.NDSpinner
+    <com.luta.trees.utils.NDSpinner
         android:id="@+id/carYearSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -172,7 +171,7 @@
         android:layout_marginEnd="15dp"
         android:src="@drawable/drop_down" />
 
-    <com.luta.carbon.calculator.utils.NDSpinner
+    <com.luta.trees.utils.NDSpinner
         android:id="@+id/carMakeSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"
@@ -210,7 +209,7 @@
         android:layout_marginEnd="15dp"
         android:src="@drawable/drop_down" />
 
-    <com.luta.carbon.calculator.utils.NDSpinner
+    <com.luta.trees.utils.NDSpinner
         android:id="@+id/carModelSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"

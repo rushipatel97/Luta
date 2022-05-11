@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Luta</string>
+    <string name="app_name">Arbres Canada</string>
     <string name="energy_ghg_footprint"><![CDATA[Empreinte énergétique et GES]]></string>
     <string name="start_your">Commencez votre";</string>
     <string name="title_activity_redeem_g_h_g_coins">Échangez des pièces de GES </string>
@@ -14,7 +14,7 @@
     <string name="disclaimer_text_auto">Cotes de consommation de carburant de Ressources naturelles Canada.</string>
     <string name="hello_second_fragment">Bonjour deuxième fragment. Arg: %1$s</string>
     <string name="redemption_terms_conditions"><![CDATA[Modalités et conditions de récompenses ]]></string>
-    <string name="disclaimer_upload_text"> Achats éligibles : pour être éligible aux GES Coins, l\'achat doit être effectué via l\'application Luta. </string>
+    <string name="disclaimer_upload_text"> Achats éligibles : pour être éligible aux GES Coins, l\'achat doit être effectué via l\'application Arbres Canada. </string>
     <string name="our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points"> Notre équipe est engagée a la vérification. Revenez après 3 à 5 jours pour la récompense créditée</string>
     <string name="terms_conditions"><![CDATA[Modalités et conditions ]]></string>
     <string name="energy_ghg_reports"><![CDATA[Rapport Énergie & GES ]]></string>
@@ -57,7 +57,7 @@
     <string name="years_of_ownership"> Années de propriété</string>
     <string name="province"> Province</string>
     <string name="your_new_car_suggested_by_luta">
-		Votre nouvelle voiture - Suggéré par Luta </string>
+		Votre nouvelle voiture - Suggéré par Arbres Canada</string>
     <string name="gasoline"> L’essence </string>
     <string name="year"> année </string>
     <string name="_2020">2020</string>
@@ -172,7 +172,7 @@
     <string name="cancel">Annulez </string>
     <string name="skip">Sauter</string>
     <string name="upload_profile_picture">Télécharger la photo de profil </string>
-    <string name="luta_community_hub">Centre communautaire de RBC </string>
+    <string name="luta_community_hub">Centre communautaire de Arbres Canada</string>
     <string name="follow">Suivez</string>
     <string name="edit">Modifiez</string>
     <string name="redeem_ghg_coins"> Échangez des pièces de GES </string>
@@ -228,10 +228,10 @@
     <string name="total_emissions"> Émissions totales</string>
     <string name="_0kms">0kms</string>
     <string name="total_kms_travelled">Kms totaux parcourus</string>
-    <string name="luta">RBC</string>
+    <string name="luta">Arbres Canada</string>
     <string name="community_hub"> Carrefour communautaire </string>
     <string name="view_your"> Visualisez votre </string>
-    <string name="shop_green">Boutique Luta</string>
+    <string name="shop_green">Boutique Arbres Canada</string>
     <string name="take_your"> Prenez votre </string>
     <string name="daily_ghg_challenge"> Défi GES quotidien </string>
     <string name="ghg_rewards"> Récompenses GES &amp; Arbres plantés</string>
@@ -316,8 +316,8 @@
     <string name="login_first_t"> S\'il vous plait Connectez-vous d\'abord </string>
     <string name="home_t"> Demeure </string>
     <string name="daily_ghg_t"> Défi GES quotidien</string>
-    <string name="luta_comm_t"> Centre communautaire de RBC</string>
-    <string name="shop_g_text">Boutique Luta</string>
+    <string name="luta_comm_t"> Centre communautaire de Arbres Canada</string>
+    <string name="shop_g_text">Boutique Arbres Canada</string>
     <string name="shop_green_text">Boutique verte</string>
     <string name="more_t"> En Plus </string>
     <string name="select_how_km"> Veuillez sélectionner combien de kilomètres avez-vous parcouru aujourd\'hui</string>
@@ -442,7 +442,7 @@
     <string name="ac_rew"> Climatisation\nRécompenses</string>
     <string name="auto_rew"> Automobile\nRécompenses</string>
     <string name="air_miles_r"> Airmile\nRécompenses </string>
-    <string name="shop_green_r">Boutique Luta\nvertes </string>
+    <string name="shop_green_r">Boutique Arbres Canada\nvertes </string>
     <string name="promo"> Récompenses\npromotionnelles </string>
     <string name="kms">kms</string>
     <string name="gm">gm</string>
@@ -475,15 +475,15 @@
     <string name="ontario"> Ontario</string>
     <string name="quebec"> Québec</string>
     <string name="newbrunswick"> Nouveau-Brunswick</string>
-    <string name="trees_planted_luta">Arbres plantés avec Luta</string>
+    <string name="trees_planted_luta">Arbres plantés avec Arbres Canada</string>
     <string name="plant_trees">Planter des arbres</string>
-    <string name="with_luta">Avec Luta</string>
+    <string name="with_luta">Avec Arbres Canada</string>
     <string name="share_friends">Partager</string>
     <string name="selectcar1">Veuillez sélectionner une voiture à essence</string>
     <string name="selectcar2">Veuillez sélectionner une voiture EV / PHEV</string>
     <string name="view_share_certificate">Afficher et partager le certificat</string>
     <string name="certificate">Certificat</string>
-    <string name="dynamic_link_planted_trees">Je viens de planter des arbres avec l\'aide de Luta App. C\'était rapide, facile, abordable et fera une différence. Vérifiez-le!</string>
+    <string name="dynamic_link_planted_trees">Je viens de planter des arbres avec l\'aide de Arbres Canada App. C\'était rapide, facile, abordable et fera une différence. Vérifiez-le!</string>
     <string name="your_current_car">Votre voiture actuelle</string>
     <string name="new_gasoline_car">Nouvelle voiture à essence</string>
     <string name="new_ev_phev_car">Nouvelle voiture EV / PHEV</string>

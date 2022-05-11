@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    package="com.luta.carbon.calculator">
+    package="com.luta.trees">
 
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
@@ -22,157 +22,157 @@
     <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
 
     <application
-        android:name=".application.LutaApplication"
+        android:name="com.luta.trees.application.LutaApplication"
         android:allowBackup="false"
         android:allowClearUserData="true"
-        android:icon="@drawable/logo"
+        android:icon="@drawable/logonew"
         android:label="@string/app_name"
         android:requestLegacyExternalStorage="true"
-        android:roundIcon="@drawable/logo"
+        android:roundIcon="@drawable/logonew"
         android:supportsRtl="true"
         android:theme="@style/AppTheme"
         android:usesCleartextTraffic="true"
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup">
         <activity
-            android:name=".activities.SearchLeaderboardScreenV1"
+            android:name="com.luta.trees.activities.SearchLeaderboardScreenV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.LeaderboardV1"
+            android:name="com.luta.trees.activities.LeaderboardV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.DailyGHGAutomated"
+            android:name="com.luta.trees.activities.DailyGHGAutomated"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".utils.PermissionRationalActivity"
+            android:name="com.luta.trees.utils.PermissionRationalActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FlightSelectV1"
+            android:name="com.luta.trees.activities.FlightSelectV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FlightWeekV1"
+            android:name="com.luta.trees.activities.FlightWeekV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FlightOffsetV1"
+            android:name="com.luta.trees.activities.FlightOffsetV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FoodEatV1"
+            android:name="com.luta.trees.activities.FoodEatV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ACAddressV1"
+            android:name="com.luta.trees.activities.ACAddressV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ACBuildingV1"
+            android:name="com.luta.trees.activities.ACBuildingV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ACControlV1"
+            android:name="com.luta.trees.activities.ACControlV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.CentralAcAuditV1"
+            android:name="com.luta.trees.activities.CentralAcAuditV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.DailyGHGV1"
+            android:name="com.luta.trees.activities.DailyGHGV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FoodControlV1"
+            android:name="com.luta.trees.activities.FoodControlV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FlightControlV1"
+            android:name="com.luta.trees.activities.FlightControlV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceAgeV1"
+            android:name="com.luta.trees.activities.FurnaceAgeV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ImpactMyActionsScreen"
+            android:name="com.luta.trees.activities.ImpactMyActionsScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceBuildingV1"
+            android:name="com.luta.trees.activities.FurnaceBuildingV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceControlV1"
+            android:name="com.luta.trees.activities.FurnaceControlV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceSelectImagesV1"
+            android:name="com.luta.trees.activities.FurnaceSelectImagesV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
 
         <activity
-            android:name=".activities.ProfileImageScreen"
+            android:name="com.luta.trees.activities.ProfileImageScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.SearchQuestionScreen"
+            android:name="com.luta.trees.activities.SearchQuestionScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar1" />
         <activity
-            android:name=".activities.SearchQuestionScreenV1"
+            android:name="com.luta.trees.activities.SearchQuestionScreenV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar1" />
         <activity
-            android:name=".activities.ReplyScreen"
+            android:name="com.luta.trees.activities.ReplyScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AskQuestionScreen"
+            android:name="com.luta.trees.activities.AskQuestionScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AskQuestionScreenV1"
+            android:name="com.luta.trees.activities.AskQuestionScreenV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AskQuestionScreenV2"
+            android:name="com.luta.trees.activities.AskQuestionScreenV2"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.TrendingHashTagQuestions"
+            android:name="com.luta.trees.activities.TrendingHashTagQuestions"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.OtherUserProfileScreen"
+            android:name="com.luta.trees.activities.OtherUserProfileScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ImageScreen"
+            android:name="com.luta.trees.activities.ImageScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar2" />
         <activity
-            android:name=".activities.ImagesScreen"
+            android:name="com.luta.trees.activities.ImagesScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.RewardsScreen"
+            android:name="com.luta.trees.activities.RewardsScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.Deals"
+            android:name="com.luta.trees.activities.Deals"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.NotificationScreen"
+            android:name="com.luta.trees.activities.NotificationScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.Splash"
+            android:name="com.luta.trees.activities.Splash"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme">
@@ -183,31 +183,31 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".activities.FurnaceSelectImage"
+            android:name="com.luta.trees.activities.FurnaceSelectImage"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.SignUpScreen"
+            android:name="com.luta.trees.activities.SignUpScreen"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".baseclass.BaseActivity"
+            android:name="com.luta.trees.baseclass.BaseActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.LoginScreen"
+            android:name="com.luta.trees.activities.LoginScreen"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".activities.InterviewPreviewScreen"
+            android:name="com.luta.trees.activities.InterviewPreviewScreen"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".activities.IntroScreens"
+            android:name="com.luta.trees.activities.IntroScreens"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".activities.RedeemGHGCoins"
+            android:name="com.luta.trees.activities.RedeemGHGCoins"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <!--<activity
@@ -221,7 +221,7 @@
             </intent-filter>
         </activity>-->
         <activity
-            android:name=".activities.RBCHomeScreen"
+            android:name="com.luta.trees.activities.RBCHomeScreen"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">
@@ -232,103 +232,103 @@
 
         </activity>
         <activity
-            android:name=".activities.ThankYouScreen"
+            android:name="com.luta.trees.activities.ThankYouScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.UploadProofOfPurchase"
+            android:name="com.luta.trees.activities.UploadProofOfPurchase"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceAgeEarn"
+            android:name="com.luta.trees.activities.FurnaceAgeEarn"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.BookFreeHomeConsultation"
+            android:name="com.luta.trees.activities.BookFreeHomeConsultation"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.WebViewActivity"
+            android:name="com.luta.trees.activities.WebViewActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.UpdateProfile"
+            android:name="com.luta.trees.activities.UpdateProfile"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.SelectUploadedImages"
+            android:name="com.luta.trees.activities.SelectUploadedImages"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AddCar"
+            android:name="com.luta.trees.activities.AddCar"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.EquivalentTreesPlanted"
+            android:name="com.luta.trees.activities.EquivalentTreesPlanted"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.FurnaceAddress"
+            android:name="com.luta.trees.activities.FurnaceAddress"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.DailyEnagementGraph"
+            android:name="com.luta.trees.activities.DailyEnagementGraph"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AccountActivityRewards"
+            android:name="com.luta.trees.activities.AccountActivityRewards"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.EnergyReport"
+            android:name="com.luta.trees.activities.EnergyReport"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AutomobileAudit"
+            android:name="com.luta.trees.activities.AutomobileAudit"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.BookTestDriveAddress"
+            android:name="com.luta.trees.activities.BookTestDriveAddress"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.BookTestDrive"
+            android:name="com.luta.trees.activities.BookTestDrive"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.CentralAcAudit"
+            android:name="com.luta.trees.activities.CentralAcAudit"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.SelectYourCar"
+            android:name="com.luta.trees.activities.SelectYourCar"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.TotalCostofOwnership"
+            android:name="com.luta.trees.activities.TotalCostofOwnership"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.WelcomeScreen"
+            android:name="com.luta.trees.activities.WelcomeScreen"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".activities.SearchAddress"
+            android:name="com.luta.trees.activities.SearchAddress"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.ChooseYourInterest"
+            android:name="com.luta.trees.activities.ChooseYourInterest"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.QAndAListing"
+            android:name="com.luta.trees.activities.QAndAListing"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.AnswersScreen"
+            android:name="com.luta.trees.activities.AnswersScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
-            android:name=".activities.VideoScreen"
+            android:name="com.luta.trees.activities.VideoScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
 
@@ -379,14 +379,14 @@
             android:resource="@color/appGreen" />
 
         <service
-            android:name=".firebase.MyFirebaseMessagingService"
+            android:name="com.luta.trees.firebase.MyFirebaseMessagingService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.MESSAGING_EVENT" />
             </intent-filter>
         </service>
         <service
-            android:name=".firebase.MyFirebaseInstanceIDService"
+            android:name="com.luta.trees.firebase.MyFirebaseInstanceIDService"
             android:exported="false">
             <intent-filter>
                 <action android:name="com.google.firebase.INSTANCE_ID_EVENT" />
@@ -395,7 +395,7 @@
 
 
         <service
-            android:name=".services.LocationService"
+            android:name="com.luta.trees.services.LocationService"
             android:enabled="true"
             android:exported="false"
             android:foregroundServiceType="location"/>
@@ -412,7 +412,7 @@
             android:name="com.google.android.awareness.API_KEY"
             android:value="@string/google_maps_key" />
         <service
-            android:name=".logs.DetectedActivitiesIntentService"
+            android:name="com.luta.trees.logs.DetectedActivitiesIntentService"
             android:exported="false" />
 
     </application>

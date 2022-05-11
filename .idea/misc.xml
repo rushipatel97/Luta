@@ -96,7 +96,7 @@
         <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.5" />
         <entry key="app/src/main/res/layout/furnace_select_image_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.22" />
-        <entry key="app/src/main/res/layout/intro_screens.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/intro_screens.xml" value="0.25" />
         <entry key="app/src/main/res/layout/leaderboard_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />

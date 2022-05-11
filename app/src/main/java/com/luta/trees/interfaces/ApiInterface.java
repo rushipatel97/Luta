@@ -1,0 +1,153 @@
+package com.luta.trees.interfaces;
+
+import com.google.gson.JsonElement;
+import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.AutoMobileAuditModel;
+import com.luta.trees.models.AverageEngagementModel;
+import com.luta.trees.models.DailyEngagementModel;
+import com.luta.trees.models.DeviceTokenModel;
+import com.luta.trees.models.FlightModel;
+import com.luta.trees.models.FoodModel;
+import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.models.InHomeConsultationModel;
+import com.luta.trees.models.LikeModel;
+import com.luta.trees.models.MuteNotificationModel;
+import com.luta.trees.models.NrCanAutoMobileAuditModel;
+import com.luta.trees.models.ProofPurchaseModel;
+import com.luta.trees.models.AnswerModel;
+import com.luta.trees.models.QuestionModel;
+import com.luta.trees.models.RedemRequestModel;
+import com.luta.trees.models.ReportUserModel;
+import com.luta.trees.models.TestDriveModel;
+import com.luta.trees.models.UserCarModel;
+import com.luta.trees.models.UserModel;
+import com.luta.trees.models.VincentricGasEvCostModel;
+
+import java.util.ArrayList;
+
+import okhttp3.MultipartBody;
+import retrofit2.Call;
+import retrofit2.http.Body;
+import retrofit2.http.DELETE;
+import retrofit2.http.GET;
+import retrofit2.http.Header;
+import retrofit2.http.Multipart;
+import retrofit2.http.POST;
+import retrofit2.http.PUT;
+import retrofit2.http.Part;
+import retrofit2.http.Url;
+
+public interface ApiInterface {
+
+    @POST
+    Call<JsonElement> serviceCall(@Url String url);
+
+    @POST
+    Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @DELETE
+    Call<JsonElement> deleteServiceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body DeviceTokenModel deviceTokenModel);
+
+    @POST
+    Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel);
+
+    @POST
+    Call<JsonElement> signUpApiCall(@Url String url, @Body UserModel userModel);
+
+    @GET
+    Call<JsonElement> getserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @DELETE
+    Call<JsonElement> deleteserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @GET
+    Call<JsonElement> getStatesServiceCall(@Url String url);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AutoMobileAuditModel autoMobileAuditModel);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body UserCarModel userCarModel);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body FurnaceAuditModel furnaceAuditModel);
+
+    @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AirConditionAuditModel airConditionAuditModel);
+
+    @POST
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body LikeModel likeModel);
+
+    @POST
+    Call<JsonElement> postAirConditionAudit(@Url String url, @Body AirConditionAuditModel addAirConditionAudit, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAutoMobileAuditAudit(@Url String url, @Body AutoMobileAuditModel autoMobileAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postUserCar(@Url String url, @Body UserCarModel carModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postProof(@Url String url, @Body ProofPurchaseModel carModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postNrCanAutomobileAudit(@Url String url, @Body NrCanAutoMobileAuditModel nrCanAutoMobileAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postFurnaceAudit(@Url String url, @Body FurnaceAuditModel furnaceAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postFoodAudit(@Url String url, @Body FoodModel furnaceAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postFlightAudit(@Url String url, @Body FlightModel furnaceAuditModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postInHomeConsultation(@Url String url, @Body InHomeConsultationModel inHomeConsultationModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postVincentricGasEvCost(@Url String url, @Body VincentricGasEvCostModel vincentricGasEvCostModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postRedemRequest(@Url String url, @Body RedemRequestModel redemRequestModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postTestDrive(@Url String url, @Body TestDriveModel testDriveModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> updateDailyEngagement(@Url String url, @Body DailyEngagementModel dailyEngagementModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postDailyEngagement(@Url String url, @Body ArrayList<AverageEngagementModel> dailyEngagementModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body ReportUserModel answerModel, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body AnswerModel answerModel);
+
+    @POST
+    Call<JsonElement> postMuteNotification(@Url String url, @Body MuteNotificationModel muteNotificationModel, @Header("Accesstoken") String authToken);
+
+    @PUT
+    Call<JsonElement> putQuestion(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel);
+
+    @Multipart
+    @POST("user/uploadimage")
+    Call<JsonElement> uploadProof(@Part MultipartBody.Part file, @Header("Accesstoken") String header);
+}

@@ -89,7 +89,7 @@
                 android:src="@mipmap/user"
                 app:tint="@color/hint" />
 
-            <com.luta.carbon.calculator.utils.NDSpinner
+            <com.luta.trees.utils.NDSpinner
                 android:visibility="gone"
                 android:id="@+id/provinceSpinner"
                 android:layout_width="match_parent"

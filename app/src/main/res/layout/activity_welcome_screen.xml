@@ -23,12 +23,12 @@
         android:layout_below="@id/welcomeText"
         android:layout_centerHorizontal="true"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/logo" />
+        android:src="@drawable/logonew" />
 
     <RelativeLayout
         android:id="@+id/relativeLayoutTexts"
         android:layout_width="match_parent"
-        android:layout_height="220dp"
+        android:layout_height="120dp"
         android:layout_below="@id/lutaText"
         android:layout_marginStart="25dp"
         android:layout_marginEnd="25dp"
@@ -41,6 +41,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Wealth Management Canada"
+            android:visibility="gone"
             android:textColor="#003168"
             android:textSize="28dp" />
 
@@ -51,8 +52,8 @@
             android:layout_below="@id/textView1"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Carbon Calculator"
-            android:textColor="@color/black"
+            android:text="Tree Canada"
+            android:textColor="@color/appGreen"
             android:textSize="28dp" />
     </RelativeLayout>
 
