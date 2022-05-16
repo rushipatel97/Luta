@@ -68,7 +68,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
         updateButton.setOnClickListener(view -> {
             String userNameString = userNameEditText.getText().toString().trim();
             //String postalCodeString = postalCodeEditText.getText().toString().trim();
-            provinceEditTextStr = branchEditText.getText().toString().trim();
+            //provinceEditTextStr = branchEditText.getText().toString().trim();
 
             if (userNameString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(UpdateProfile.this, getString(R.string.enter_un_t), false);
@@ -80,13 +80,13 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
             }*/
 
             String branchCode = "";
-            for (int i = 0; i < branchModels.size(); i++) {
+            /*for (int i = 0; i < branchModels.size(); i++) {
                 String concated = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
                 if (concated.equalsIgnoreCase(provinceEditTextStr)) {
                     branchCode = branchModels.get(i).code;
                     break;
                 }
-            }
+            }*/
             //userModel.postalcode = postalCodeEditText.getText().toString().trim();
             userModel.full_name = userNameEditText.getText().toString().trim();
             userModel.branch_code = branchCode;
@@ -100,7 +100,9 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
 
         backIcon.setOnClickListener(view -> finish());
 
-        getBranches(this, "branches");
+        //getBranches(this, "branches");
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        getUserDetailsById(UpdateProfile.this, userId, UsergetApi);
     }
 
     @Override
@@ -109,25 +111,6 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
             userModel = UserModel.getUserModel(jsonElement);
 
             userNameEditText.setText(userModel.full_name);
-            if (userModel != null) {
-                String branchCode = "";
-                for (int i = 0; i < branchModels.size(); i++) {
-                    if (userModel.branch_code.equalsIgnoreCase(branchModels.get(i).code)) {
-                        branchCode = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
-                        break;
-                    }
-                }
-
-                branchEditText.setText(branchCode);
-            } else {
-                branchEditText.setText("");
-            }
-
-            /*if (userModel.postalcode == null || userModel.postalcode.equalsIgnoreCase("0")) {
-                postalCodeEditText.setText("");
-            } else {
-                postalCodeEditText.setText(userModel.postalcode);
-            }*/
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
             showMessage(getString(R.string.updated_txt));
             finish();

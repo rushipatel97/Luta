@@ -142,7 +142,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             //String emailStr = emailEditText.getText().toString().trim();
             String rbcEmailStr = rbcemailEditText.getText().toString().trim();
             String passwordStr = passwordEditText.getText().toString().trim();
-            String provinceEditTextStr = provinceEditText.getText().toString().trim();
+            //String provinceEditTextStr = provinceEditText.getText().toString().trim();
             //String postalStr = postalCodeEditText.getText().toString().trim();
 
             if (userNameStr.equalsIgnoreCase("")) {
@@ -150,10 +150,10 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                 return;
             }
 
-            if (provinceEditTextStr.equalsIgnoreCase("")) {
+            /*if (provinceEditTextStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, getString(R.string.select_branch_name), false);
                 return;
-            }
+            }*/
 
             if (rbcEmailStr.equalsIgnoreCase("")) {
                 showSnackbar(SignUpScreen.this, getString(R.string.enter_email_txt), false);
@@ -185,13 +185,13 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             int deepLinkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.deepLink, 0);
 
             String branchCode = "";
-            for (int i = 0; i < branchModels.size(); i++) {
+            /*for (int i = 0; i < branchModels.size(); i++) {
                 String concated = branchModels.get(i).name + " (" + branchModels.get(i).code + ")";
                 if (concated.equalsIgnoreCase(provinceEditTextStr)) {
                     branchCode = branchModels.get(i).code;
                     break;
                 }
-            }
+            }*/
 
             UserModel userModel = new UserModel();
             userModel.username = userNameStr;
@@ -208,7 +208,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             signUpApiCall(this, userModel, signupApi);
         });
 
-        getBranches(this, "branches");
+        //getBranches(this, "branches");
     }
 
     @Override

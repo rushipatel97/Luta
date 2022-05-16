@@ -594,11 +594,11 @@
     <string name="enter_air_dista">Please enter air distance</string>
     <string name="do_you_make_influence_upgrade_furnace">Do you make/influence upgrade decisions regarding your furnace?</string>
     <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
-    <string name="rbc_email">Tree Canada Email</string>
-    <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your Tree Canada email for the verification link.</string>
+    <string name="rbc_email">Email</string>
+    <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your email for the verification link.</string>
     <string name="my_actions_plant_trees">Tree Canada Wealth Management Canada is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
     <string name="verify_account">Verify Account</string>
-    <string name="verify_account_message">Verification email was sent successfully. Please check your Tree Canada email for the verification link. Please also check your spam filter.</string>
+    <string name="verify_account_message">Verification email was sent successfully. Please check your email for the verification link. Please also check your spam filter.</string>
     <string name="resend_email">Resend Email</string>
     <string name="send_logs">Send Logs</string>
 </resources>
