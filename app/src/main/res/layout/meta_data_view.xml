@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="10dp"
+    android:backgroundTint="@color/background"
+    android:background="@drawable/edittext_background">
+
+    <com.makeramen.roundedimageview.RoundedImageView
+        android:id="@+id/metaImageView"
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:background="@color/white"
+        android:contentDescription="@string/app_name"
+        android:overScrollMode="never"
+        android:scaleType="fitCenter"
+        app:riv_border_color="#000000"
+        app:riv_corner_radius="10dp"
+        app:riv_mutate_background="true"
+        app:riv_oval="false" />
+
+    <TextView
+        android:id="@+id/metaTitleTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="12.5dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@id/metaImageView"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="start|center"
+        android:maxLines="1"
+        android:textColor="@color/blackShade1"
+        android:textFontWeight="600"
+        android:textSize="14dp" />
+
+    <TextView
+        android:id="@+id/metaDescriptionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/metaTitleTextView"
+        android:layout_marginStart="5dp"
+        android:layout_marginEnd="10dp"
+        android:layout_toEndOf="@id/metaImageView"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="start|center"
+        android:maxLines="2"
+        android:textColor="#4A4A48"
+        android:textSize="12dp" />
+
+    <TextView
+        android:id="@+id/metaUrlTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/metaImageView"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="10dp"
+        android:ellipsize="end"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="start|center"
+        android:maxLines="2"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp" />
+
+</RelativeLayout>

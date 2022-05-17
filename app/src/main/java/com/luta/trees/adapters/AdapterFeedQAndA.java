@@ -1,5 +1,7 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.UserAgent;
+import static com.luta.trees.utils.Commons.extractLinks;
 import static com.luta.trees.utils.Commons.getLevel;
 
 import android.app.Activity;
@@ -7,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -36,13 +39,17 @@ import com.luta.trees.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
 
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.select.Elements;
+
 import java.util.ArrayList;
 import java.util.Calendar;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyViewHolder> {
-
+    public static final String URL_REGEX = "^((https?|ftp)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?].*)?$";
     private final Context context;
     public ArrayList<QuestionModel> answerModels;
     public ArrayList<UserModel> connectionsList = new ArrayList<>();
@@ -74,6 +81,12 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final ImageView blockUser;
         private final RoundedImageView textCountView;
         private final TextView imagesCountTextView;
+        private final View metaDataView;
+        private final RoundedImageView metaImageView;
+        private final TextView metaTitleTextView;
+        private final TextView metaDescriptionTextView;
+        private final TextView metaUrlTextView;
+        //private boolean isMetaFound;
 
         MyViewHolder(View view) {
             super(view);
@@ -101,6 +114,11 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             playImageView2 = view.findViewById(R.id.playImageView2);
             constraint = view.findViewById(R.id.constraint);
             blockUser = view.findViewById(R.id.blockUser);
+            metaDataView = view.findViewById(R.id.metaDataView);
+            metaImageView = metaDataView.findViewById(R.id.metaImageView);
+            metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
+            metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
+            metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
         }
     }
 
@@ -165,6 +183,15 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                 intent.putExtra("questionId", questionModel.id);
                 ((Activity) context).startActivityForResult(intent, 112);
             });
+
+            //if (!holder.isMetaFound) {
+            String url = extractLinks(questionModel.description);
+            if (!url.equalsIgnoreCase("")) {
+                new displayMetaData(holder, url).execute();
+            } else {
+                holder.metaDataView.setVisibility(View.GONE);
+            }
+            //}
 
             holder.viewTextView.setText(questionModel.viewCount + " views");
             holder.likeCountTextView.setText(String.valueOf(questionModel.likeCount));
@@ -345,10 +372,74 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     ReportUserModel reportUserModel = new ReportUserModel(0, "1", questionModel.id, questionModel.fkUserId, userId);
-                    ((BaseActivity)context).reportpost(context, reportUserModel, "reportPost");
+                    ((BaseActivity) context).reportpost(context, reportUserModel, "reportPost");
                 })
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    class displayMetaData extends AsyncTask<Void, Void, Void> {
+
+        private String url = "";
+        private String title = "";
+        private String descriptionStr = "";
+        private String imageUrl = "";
+        private MyViewHolder holder;
+
+        public displayMetaData(MyViewHolder holder, String url) {
+            this.holder = holder;
+            this.url = url;
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            try {
+                Document document = Jsoup.connect(url).userAgent(UserAgent).get();
+                title = document.title();
+                System.out.println("src :<<<------>>> " + title);
+
+                Elements description = document.select("meta[name=description]");
+                descriptionStr = description.attr("content");
+                System.out.println("src :<<<------>>> " + descriptionStr);
+
+                Elements metaOgImage = document.select("meta[property=og:image]");
+                if (metaOgImage != null) {
+                    imageUrl = metaOgImage.first().attr("content");
+                    System.out.println("src :<<<------>>> " + imageUrl);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void unused) {
+            super.onPostExecute(unused);
+            holder.metaDataView.setVisibility(View.VISIBLE);
+
+            holder.metaDataView.setOnClickListener(view -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                context.startActivity(browserIntent);
+            });
+
+            //holder.isMetaFound = true;
+
+            if (title == null) {
+                title = "";
+            }
+            if (descriptionStr == null) {
+                descriptionStr = "";
+            }
+            if (imageUrl == null) {
+                imageUrl = "";
+            }
+
+            holder.metaTitleTextView.setText(title);
+            holder.metaDescriptionTextView.setText(descriptionStr);
+            holder.metaUrlTextView.setText(url);
+            Glide.with(context).load(imageUrl).into(holder.metaImageView);
+        }
     }
 }

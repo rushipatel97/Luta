@@ -17,6 +17,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.text.format.DateUtils;
 import android.text.util.Linkify;
+import android.util.Patterns;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
@@ -55,6 +56,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class Commons {
@@ -67,6 +69,7 @@ public class Commons {
 
     public static int tripId = 0;
     public static final int MY_PERMISSIONS_REQUEST_GALLERY = 333;
+    public static final String UserAgent = "Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/47.0.2526.106 Safari/537.36";
     public static final String NoInternetConnection = "No Internet Connection";
     public static final String SettingsApi = "settingsApi";
     public static final String authToken = "authToken";
@@ -934,6 +937,21 @@ public class Commons {
             buf.close();
         } catch (IOException e) {
             e.printStackTrace();
+        }
+    }
+
+    public static String extractLinks(String text) {
+        List<String> links = new ArrayList<>();
+        Matcher m = Patterns.WEB_URL.matcher(text);
+        while (m.find()) {
+            String url = m.group();
+            links.add(url);
+        }
+
+        if (links.size() > 0) {
+            return links.get(links.size() - 1);
+        } else {
+            return "";
         }
     }
 }

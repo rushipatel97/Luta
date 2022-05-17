@@ -2,17 +2,22 @@ package com.luta.trees.activities;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.trees.utils.Commons.UserAgent;
 import static com.luta.trees.utils.Commons.addQuestions;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
+import static com.luta.trees.utils.Commons.extractLinks;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.updateQuestions;
 
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
@@ -27,6 +32,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
@@ -43,6 +49,11 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NDSpinner;
 import com.luta.trees.utils.ProgressDialog;
+import com.makeramen.roundedimageview.RoundedImageView;
+
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.select.Elements;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -74,6 +85,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private HashMap<String, String> fullurls = new HashMap<>();
     private ProgressDialog progressDialog;
     public static final int REQUEST_VIDEO_TRIMMER = 0x01;
+    private View metaDataView;
+    private RoundedImageView metaImageView;
+    private TextView metaTitleTextView;
+    private TextView metaDescriptionTextView;
+    private TextView metaUrlTextView;
+    private String detectedurl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,6 +112,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         TextView keepText2 = findViewById(R.id.keepText2);
         ImageView deleteIcon = findViewById(R.id.deleteIcon);
         RecyclerView mediaRecyclerView = findViewById(R.id.mediaRecyclerView);
+
+        metaDataView = findViewById(R.id.metaDataView);
+        metaImageView = metaDataView.findViewById(R.id.metaImageView);
+        metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
+        metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
+        metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
 
         loadFFmpeg();
 
@@ -152,6 +175,36 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         adapterMedia = new AdapterMedia(this, mediaPostModels);
         mediaRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
         mediaRecyclerView.setAdapter(adapterMedia);
+
+        descriptionEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+                if (charSequence.length() > 0) {
+                    String url = extractLinks(charSequence.toString());
+                    if (!url.equalsIgnoreCase("")) {
+                        if (url.equalsIgnoreCase(detectedurl)) {
+                            return;
+                        }
+                        new displayMetaData(url).execute();
+                    } else {
+                        metaDataView.setVisibility(View.GONE);
+                    }
+                } else {
+                    metaDataView.setVisibility(View.GONE);
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
 
         if (isFromEdit) {
             editQuestionModel = getIntent().getParcelableExtra("questionModel");
@@ -562,6 +615,67 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         if (adapterMedia != null) {
             adapterMedia.notifyDataSetChanged();
+        }
+    }
+
+    class displayMetaData extends AsyncTask<Void, Void, Void> {
+
+        private String url = "";
+        private String title = "";
+        private String descriptionStr = "";
+        private String imageUrl = "";
+
+        public displayMetaData(String url) {
+            this.url = url;
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            try {
+                Document document = Jsoup.connect(url).userAgent(UserAgent).get();
+                title = document.title();
+                System.out.println("src :<<<------>>> " + title);
+
+                Elements description = document.select("meta[name=description]");
+                descriptionStr = description.attr("content");
+                System.out.println("src :<<<------>>> " + descriptionStr);
+
+                Elements metaOgImage = document.select("meta[property=og:image]");
+                if (metaOgImage != null) {
+                    imageUrl = metaOgImage.first().attr("content");
+                    System.out.println("src :<<<------>>> " + imageUrl);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void unused) {
+            super.onPostExecute(unused);
+            metaDataView.setVisibility(View.VISIBLE);
+            metaDataView.setOnClickListener(view -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                startActivity(browserIntent);
+            });
+
+            detectedurl = url;
+
+            if (title == null) {
+                title = "";
+            }
+            if (descriptionStr == null) {
+                descriptionStr = "";
+            }
+            if (imageUrl == null) {
+                imageUrl = "";
+            }
+
+            metaTitleTextView.setText(title);
+            metaDescriptionTextView.setText(descriptionStr);
+            metaUrlTextView.setText(url);
+            Glide.with(AskQuestionScreenV2.this).load(imageUrl).into(metaImageView);
         }
     }
 }

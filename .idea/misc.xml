@@ -63,7 +63,7 @@
         <entry key="app/src/main/res/layout/adapter_impact_recommendations.xml" value="0.22" />
         <entry key="app/src/main/res/layout/adapter_notification.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_q_and_a.xml" value="0.20906370243693886" />
-        <entry key="app/src/main/res/layout/adapter_q_and_a_feed.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/adapter_q_and_a_feed.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_q_and_a_feed_details.xml" value="0.33" />
         <entry key="app/src/main/res/layout/adapter_redeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_resource.xml" value="0.191015625" />
@@ -98,6 +98,7 @@
         <entry key="app/src/main/res/layout/interview_preview_screens.xml" value="0.22" />
         <entry key="app/src/main/res/layout/intro_screens.xml" value="0.22" />
         <entry key="app/src/main/res/layout/leaderboard_v1.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/meta_data_view.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_add_data.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_change_password.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_engager.xml" value="0.33" />

@@ -87,11 +87,20 @@
             android:textColor="#353635"
             android:textSize="14dp" />
 
+        <include
+            android:id="@+id/metaDataView"
+            android:layout_width="match_parent"
+            android:layout_below="@+id/descriptionTextView"
+            layout="@layout/meta_data_view"
+            android:layout_margin="10dp"
+            android:visibility="gone"
+            android:layout_height="wrap_content" />
+
         <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:id="@+id/constraint"
-            android:layout_below="@+id/descriptionTextView">
+            android:layout_below="@+id/metaDataView">
 
             <FrameLayout
                 android:layout_width="0dp"

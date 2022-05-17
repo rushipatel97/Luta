@@ -3,8 +3,10 @@ package com.luta.trees.activities;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
+import static com.luta.trees.utils.Commons.UserAgent;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.dpToPx;
+import static com.luta.trees.utils.Commons.extractLinks;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.getLevel;
 import static com.luta.trees.utils.Commons.showKeyboard;
@@ -17,6 +19,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -39,6 +42,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -63,6 +67,10 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
+
+import org.jsoup.Jsoup;
+import org.jsoup.nodes.Document;
+import org.jsoup.select.Elements;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -113,12 +121,18 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private ImageView playImageView1;
     private ImageView playImageView2;
     private LinearLayout imagesLinear;
+    private ConstraintLayout constraint;
     private TextView imagesCountTextView;
     private CircleImageView userImageview;
     private RoundedImageView textCountView;
     private HashMap<Uri, String> urisVideo = new HashMap<>();
     private HashMap<String, String> hashurls = new HashMap<>();
     private HashMap<String, String> fullurls = new HashMap<>();
+    private View metaDataView;
+    private RoundedImageView metaImageView;
+    private TextView metaTitleTextView;
+    private TextView metaDescriptionTextView;
+    private TextView metaUrlTextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -131,6 +145,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         //questionModel = getIntent().getParcelableExtra("questionModel");
 
         scrollView = findViewById(R.id.scrollView);
+        constraint = findViewById(R.id.constraint);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
         answerEditText = findViewById(R.id.answerEditText);
         ImageView sendImageView = findViewById(R.id.sendImageView);
@@ -160,6 +175,12 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         editTextView = findViewById(R.id.editTextView);
+
+        metaDataView = findViewById(R.id.metaDataView);
+        metaImageView = metaDataView.findViewById(R.id.metaImageView);
+        metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
+        metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
+        metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
 
         editTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, AskQuestionScreenV2.class);
@@ -401,6 +422,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             });
 
+            String url = extractLinks(questionModel.description);
+            if (!url.equalsIgnoreCase("")) {
+                new displayMetaData(url).execute();
+            } else {
+                metaDataView.setVisibility(View.GONE);
+            }
+
             likeCountTextView.setText(String.valueOf(questionModel.likeCount));
             dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
             commentTextView.setText(String.valueOf(questionModel.replyCount));
@@ -415,6 +443,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             setLikeDislike();
 
             if (questionModel.MediaPostInfo.size() > 0) {
+                constraint.setVisibility(View.VISIBLE);
                 imagesLinear.setVisibility(View.VISIBLE);
                 Glide.with(this).load(questionModel.MediaPostInfo.get(0).media_url).into(imageView1);
 
@@ -466,6 +495,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             } else {
                 imagesLinear.setVisibility(View.GONE);
+                constraint.setVisibility(View.GONE);
             }
 
             if (scrollView.getVisibility() == View.GONE) {
@@ -890,5 +920,66 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         imagesRecyclerView.setVisibility(View.VISIBLE);
         imageUploadImageView.setVisibility(View.GONE);
+    }
+
+    class displayMetaData extends AsyncTask<Void, Void, Void> {
+
+        private String url = "";
+        private String title = "";
+        private String descriptionStr = "";
+        private String imageUrl = "";
+
+        public displayMetaData(String url) {
+            this.url = url;
+        }
+
+        @Override
+        protected Void doInBackground(Void... voids) {
+            try {
+                Document document = Jsoup.connect(url).userAgent(UserAgent).get();
+                title = document.title();
+                System.out.println("src :<<<------>>> " + title);
+
+                Elements description = document.select("meta[name=description]");
+                descriptionStr = description.attr("content");
+                System.out.println("src :<<<------>>> " + descriptionStr);
+
+                Elements metaOgImage = document.select("meta[property=og:image]");
+                if (metaOgImage != null) {
+                    imageUrl = metaOgImage.first().attr("content");
+                    System.out.println("src :<<<------>>> " + imageUrl);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            return null;
+        }
+
+        @Override
+        protected void onPostExecute(Void unused) {
+            super.onPostExecute(unused);
+            metaDataView.setVisibility(View.VISIBLE);
+            metaDataView.setOnClickListener(view -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                startActivity(browserIntent);
+            });
+
+            //holder.isMetaFound = true;
+
+            if (title == null) {
+                title = "";
+            }
+            if (descriptionStr == null) {
+                descriptionStr = "";
+            }
+            if (imageUrl == null) {
+                imageUrl = "";
+            }
+
+            metaTitleTextView.setText(title);
+            metaDescriptionTextView.setText(descriptionStr);
+            metaUrlTextView.setText(url);
+            Glide.with(AnswersScreen.this).load(imageUrl).into(metaImageView);
+        }
     }
 }

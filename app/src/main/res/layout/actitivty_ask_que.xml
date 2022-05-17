@@ -272,19 +272,28 @@
                 android:hint="@string/enter_desc"
                 android:inputType="textCapSentences|textMultiLine"
                 android:minHeight="80dp"
-                android:paddingTop="10dp"
-                android:paddingBottom="10dp"
-                android:paddingEnd="15dp"
                 android:paddingStart="15dp"
+                android:paddingTop="10dp"
+                android:paddingEnd="15dp"
+                android:paddingBottom="10dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
+
+            <include
+                android:id="@+id/metaDataView"
+                android:layout_width="match_parent"
+                android:layout_below="@+id/descriptionEditText"
+                layout="@layout/meta_data_view"
+                android:layout_margin="10dp"
+                android:visibility="gone"
+                android:layout_height="wrap_content" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/mediaRecyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/descriptionEditText" />
+                android:layout_below="@+id/metaDataView" />
         </RelativeLayout>
     </ScrollView>
 
