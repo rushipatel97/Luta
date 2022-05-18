@@ -15,7 +15,6 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.luta.trees.R;
@@ -156,7 +155,7 @@ public class Impact extends Fragment {
         });
 
         myactions.setOnClickListener(view -> {
-            boolean isFirstActionClick = LutaPreferences.getInstance().getPref().getBoolean("isFirstActionClick", false);
+            /*boolean isFirstActionClick = LutaPreferences.getInstance().getPref().getBoolean("isFirstActionClick", false);
             if (!isFirstActionClick) {
                 LutaPreferences.getInstance().getEditor().putBoolean("isFirstActionClick", true).apply();
 
@@ -170,9 +169,9 @@ public class Impact extends Fragment {
                         });
                 AlertDialog alert = builder.create();
                 alert.show();
-            } else {
-                performClick();
-            }
+            } else {*/
+            performClick();
+            // }
         });
     }
 

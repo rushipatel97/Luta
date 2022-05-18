@@ -101,6 +101,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         tabsView = findViewById(R.id.tabsView);
         tabsViewUsers = findViewById(R.id.tabsViewUsers);
         recyclerView = findViewById(R.id.recyclerView);
+        tabsViewUsers.setVisibility(View.GONE);
 
         ImageView infoIcon = findViewById(R.id.infoIcon);
         ImageView searchIcon = findViewById(R.id.searchIcon);

@@ -3,10 +3,8 @@ package com.luta.trees.activities;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
-import static com.luta.trees.utils.Commons.UserAgent;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.dpToPx;
-import static com.luta.trees.utils.Commons.extractLinks;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.getLevel;
 import static com.luta.trees.utils.Commons.showKeyboard;
@@ -19,7 +17,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -67,10 +64,6 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
-
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.select.Elements;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -422,9 +415,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             });
 
-            String url = extractLinks(questionModel.description);
-            if (!url.equalsIgnoreCase("")) {
-                new displayMetaData(url).execute();
+            if (!questionModel.metaUrl.equalsIgnoreCase("")) {
+                metaTitleTextView.setText(questionModel.metaTitle);
+                metaDescriptionTextView.setText(questionModel.metaDescription);
+                metaUrlTextView.setText(questionModel.metaUrl);
+                Glide.with(this).load(questionModel.metaImage).into(metaImageView);
+
+                metaDataView.setVisibility(View.VISIBLE);
             } else {
                 metaDataView.setVisibility(View.GONE);
             }
@@ -922,7 +919,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         imageUploadImageView.setVisibility(View.GONE);
     }
 
-    class displayMetaData extends AsyncTask<Void, Void, Void> {
+    /*class displayMetaData extends AsyncTask<Void, Void, Void> {
 
         private String url = "";
         private String title = "";
@@ -981,5 +978,5 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             metaUrlTextView.setText(url);
             Glide.with(AnswersScreen.this).load(imageUrl).into(metaImageView);
         }
-    }
+    }*/
 }

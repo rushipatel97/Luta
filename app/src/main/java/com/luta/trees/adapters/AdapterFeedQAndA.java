@@ -1,7 +1,5 @@
 package com.luta.trees.adapters;
 
-import static com.luta.trees.utils.Commons.UserAgent;
-import static com.luta.trees.utils.Commons.extractLinks;
 import static com.luta.trees.utils.Commons.getLevel;
 
 import android.app.Activity;
@@ -9,7 +7,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
-import android.os.AsyncTask;
 import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -39,17 +36,12 @@ import com.luta.trees.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
 
-import org.jsoup.Jsoup;
-import org.jsoup.nodes.Document;
-import org.jsoup.select.Elements;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
 public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyViewHolder> {
-    public static final String URL_REGEX = "^((https?|ftp)://|(www|ftp)\\.)?[a-z0-9-]+(\\.[a-z0-9-]+)+([/?].*)?$";
     private final Context context;
     public ArrayList<QuestionModel> answerModels;
     public ArrayList<UserModel> connectionsList = new ArrayList<>();
@@ -184,10 +176,14 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                 ((Activity) context).startActivityForResult(intent, 112);
             });
 
-            //if (!holder.isMetaFound) {
-            String url = extractLinks(questionModel.description);
-            if (!url.equalsIgnoreCase("")) {
-                new displayMetaData(holder, url).execute();
+            if (!questionModel.metaUrl.equalsIgnoreCase("")) {
+                holder.metaTitleTextView.setText(questionModel.metaTitle);
+                holder.metaDescriptionTextView.setText(questionModel.metaDescription);
+                holder.metaUrlTextView.setText(questionModel.metaUrl);
+                Glide.with(context).load(questionModel.metaImage).into(holder.metaImageView);
+
+                holder.metaDataView.setVisibility(View.VISIBLE);
+                //new displayMetaData(holder, url).execute();
             } else {
                 holder.metaDataView.setVisibility(View.GONE);
             }
@@ -379,7 +375,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         alert.show();
     }
 
-    class displayMetaData extends AsyncTask<Void, Void, Void> {
+    /*class displayMetaData extends AsyncTask<Void, Void, Void> {
 
         private String url = "";
         private String title = "";
@@ -441,5 +437,5 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.metaUrlTextView.setText(url);
             Glide.with(context).load(imageUrl).into(holder.metaImageView);
         }
-    }
+    }*/
 }

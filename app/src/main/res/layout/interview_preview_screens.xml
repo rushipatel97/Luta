@@ -13,58 +13,57 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/logonew" />
 
-   <ScrollView
-       android:layout_marginTop="30dp"
-       android:layout_below="@+id/imageView"
-       android:layout_above="@+id/skipTextView"
-       android:layout_width="match_parent"
-       android:layout_height="match_parent">
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/skipTextView"
+        android:layout_below="@+id/imageView">
 
-       <RelativeLayout
-           android:layout_gravity="center"
-           android:layout_width="match_parent"
-           android:layout_height="wrap_content"
-           android:gravity="center|top">
+        <RelativeLayout
+            android:layout_marginTop="50dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center|top">
 
-           <TextView
-               android:id="@+id/textView"
-               android:layout_width="match_parent"
-               android:layout_height="wrap_content"
-               android:layout_marginStart="20dp"
-               android:layout_marginEnd="20dp"
-               android:fontFamily="@font/poppins_semibold"
-               android:gravity="center"
-               android:text="Let’s get started!\n\nPlease answer a few questions to calculate your carbon impact."
-               android:textColor="@color/appGreen"
-               android:textSize="24dp" />
+            <TextView
+                android:id="@+id/textView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:text="Let’s get started!\n\nPlease answer a few questions to calculate your carbon impact."
+                android:textColor="@color/appGreen"
+                android:textSize="24dp" />
 
-           <TextView
-               android:id="@+id/textView2"
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               android:layout_below="@+id/textView"
-               android:layout_marginStart="20dp"
-               android:layout_marginTop="30dp"
-               android:layout_marginEnd="20dp"
-               android:fontFamily="@font/poppins_semibold"
-               android:text="Please Note:"
-               android:textColor="@color/appGreen"
-               android:textSize="18dp" />
-
-           <TextView
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               android:layout_below="@+id/textView2"
-               android:layout_marginStart="20dp"
-               android:layout_marginTop="5dp"
-               android:layout_marginEnd="20dp"
-               android:fontFamily="@font/poppins_regular"
-               android:text="1. The information you provide will only be used for enhancing your experience on your Tree Canada App and will not be shared with any third-party for marketing purposes.\n\n
-2. To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature at the interview stage."
-               android:textColor="@color/black"
-               android:textSize="14dp" />
-       </RelativeLayout>
-   </ScrollView>
+            <TextView
+                android:id="@+id/textView2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/textView"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_semibold"
+                android:text="Please Note:"
+                android:textColor="@color/appGreen"
+                android:textSize="18dp" />
+            <!--1. The information you provide will only be used for enhancing your experience on your Tree Canada App and will not be shared with any third-party for marketing purposes.\n\n
+           2.-->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/textView2"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature at the interview stage."
+                android:textColor="@color/black"
+                android:textSize="14dp" />
+        </RelativeLayout>
+    </ScrollView>
 
     <TextView
         android:id="@+id/skipTextView"

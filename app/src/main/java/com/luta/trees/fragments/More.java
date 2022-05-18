@@ -133,7 +133,7 @@ public class More extends Fragment {
                     .setAndroidParameters(
                             new DynamicLink.AndroidParameters.Builder("com.luta.trees")
                                     .setMinimumVersion(1)
-                                    .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta"))
+                                    .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta.trees"))
                                     .build())
                     .setIosParameters(
                             new DynamicLink.IosParameters.Builder("com.luta.calculator")

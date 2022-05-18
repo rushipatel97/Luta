@@ -91,6 +91,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private TextView metaDescriptionTextView;
     private TextView metaUrlTextView;
     private String detectedurl = "";
+    private String imageUrl = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -193,9 +194,11 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                         }
                         new displayMetaData(url).execute();
                     } else {
+                        detectedurl = "";
                         metaDataView.setVisibility(View.GONE);
                     }
                 } else {
+                    detectedurl = "";
                     metaDataView.setVisibility(View.GONE);
                 }
             }
@@ -219,6 +222,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
             mediaPostModels.addAll(0, editQuestionModel.MediaPostInfo);
             adapterMedia.notifyDataSetChanged();
+        }
+
+        boolean isShare = getIntent().getBooleanExtra("isShare", false);
+
+        if (isShare) {
+            String shareText = getIntent().getStringExtra("shareText");
+            descriptionEditText.setText(shareText);
         }
 
         submitButton.setOnClickListener(view -> {
@@ -357,6 +367,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 editQuestionModel.category = String.valueOf(selectedCategory);
                 editQuestionModel.title = title;
                 editQuestionModel.description = description;
+                if (!detectedurl.equalsIgnoreCase("")) {
+                    editQuestionModel.metaUrl = detectedurl;
+                    editQuestionModel.metaDescription = metaDescriptionTextView.getText().toString().trim();
+                    editQuestionModel.metaTitle = metaTitleTextView.getText().toString().trim();
+                    editQuestionModel.metaImage = imageUrl;
+                }
                 updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
             } else {
                 QuestionModel questionModel = new QuestionModel();
@@ -364,6 +380,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 questionModel.title = title;
                 questionModel.description = description;
                 questionModel.fkUserId = userId;
+                if (!detectedurl.equalsIgnoreCase("")) {
+                    questionModel.metaUrl = detectedurl;
+                    questionModel.metaDescription = metaDescriptionTextView.getText().toString().trim();
+                    questionModel.metaTitle = metaTitleTextView.getText().toString().trim();
+                    questionModel.metaImage = imageUrl;
+                }
                 addQuestionV1(this, questionModel, addQuestions);
             }
         }
@@ -499,6 +521,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 editQuestionModel.title = title;
                 editQuestionModel.description = description;
                 editQuestionModel.fkUserId = userId;
+                if (!detectedurl.equalsIgnoreCase("")) {
+                    editQuestionModel.metaUrl = detectedurl;
+                    editQuestionModel.metaDescription = metaDescriptionTextView.getText().toString().trim();
+                    editQuestionModel.metaTitle = metaTitleTextView.getText().toString().trim();
+                    editQuestionModel.metaImage = imageUrl;
+                }
                 updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
 
             } else {
@@ -508,6 +536,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 questionModel.description = description;
                 questionModel.fkUserId = userId;
                 questionModel.MediaPostInfo = mediaPostModels;
+                if (!detectedurl.equalsIgnoreCase("")) {
+                    questionModel.metaUrl = detectedurl;
+                    questionModel.metaDescription = metaDescriptionTextView.getText().toString().trim();
+                    questionModel.metaTitle = metaTitleTextView.getText().toString().trim();
+                    questionModel.metaImage = imageUrl;
+                }
                 addQuestionV1(this, questionModel, addQuestions);
             }
         }
@@ -623,7 +657,6 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         private String url = "";
         private String title = "";
         private String descriptionStr = "";
-        private String imageUrl = "";
 
         public displayMetaData(String url) {
             this.url = url;

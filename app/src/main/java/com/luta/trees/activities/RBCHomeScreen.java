@@ -20,6 +20,7 @@ import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -102,7 +103,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private ArrayList<UserModel> usersList = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
     private boolean allLoaded;
+    private boolean isReached;
     private boolean permissionNotGranted;
+    private String shareText = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -635,6 +638,18 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         startActivityForResult(intent, 123);
                     }
                 }
+
+                isReached = true;
+                if (getIntent().getAction() != null && getIntent().getAction().equalsIgnoreCase(Intent.ACTION_SEND)) {
+                    shareText = getIntent().getStringExtra(Intent.EXTRA_TEXT);
+                    Log.d("TAGGGGGGG", shareText);
+
+                    Intent intent = new Intent(this, AskQuestionScreenV2.class);
+                    intent.putExtra("userModel", userModel);
+                    intent.putExtra("shareText", shareText);
+                    intent.putExtra("isShare", true);
+                    startActivityForResult(intent, 112);
+                }
             }, 200);
         }
     }
@@ -663,7 +678,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     more.setView(userModel);
                 }
             }
-        }  else if (requestCode == 113 && resultCode == RESULT_OK) {
+        } else if (requestCode == 113 && resultCode == RESULT_OK) {
             permissionNotGranted = true;
         } else if (requestCode == 112 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("isImage", false)) {
@@ -848,6 +863,26 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 if (checkActivityPermission(this)) {
                     setTripId();
                 }
+            }
+        }
+
+        if (allLoaded && isReached) {
+            if (getIntent().getAction() != null && getIntent().getAction().equalsIgnoreCase(Intent.ACTION_SEND)) {
+
+                String shareText = getIntent().getStringExtra(Intent.EXTRA_TEXT);
+                Log.d("TAGGGGGGG", shareText);
+
+                if (shareText.equalsIgnoreCase(this.shareText)) {
+                    return;
+                }
+
+                this.shareText = shareText;
+
+                Intent intent = new Intent(this, AskQuestionScreenV2.class);
+                intent.putExtra("userModel", userModel);
+                intent.putExtra("shareText", shareText);
+                intent.putExtra("isShare", true);
+                startActivityForResult(intent, 112);
             }
         }
     }

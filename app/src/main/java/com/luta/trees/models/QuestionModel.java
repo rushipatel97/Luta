@@ -25,6 +25,10 @@ public class QuestionModel implements Parcelable {
     public int isQuestionMuteByYou;
     public int viewCount;
     public long createdtimestamp;
+    public String metaUrl;
+    public String metaImage;
+    public String metaTitle;
+    public String metaDescription;
     public UserModel userModel = new UserModel();
     public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
 
@@ -69,6 +73,10 @@ public class QuestionModel implements Parcelable {
         isQuestionMuteByYou = Commons.getJsonInt(jsonObject, "isQuestionMuteByYou");
         viewCount = Commons.getJsonInt(jsonObject, "viewCount");
         createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
+        metaUrl = Commons.getJsonString(jsonObject, "metaUrl");
+        metaImage = Commons.getJsonString(jsonObject, "metaImage");
+        metaTitle = Commons.getJsonString(jsonObject, "metaTitle");
+        metaDescription = Commons.getJsonString(jsonObject, "metaDescription");
 
         MediaPostInfo = new ArrayList<>();
 
@@ -118,6 +126,10 @@ public class QuestionModel implements Parcelable {
         dest.writeInt(this.isQuestionMuteByYou);
         dest.writeInt(this.viewCount);
         dest.writeLong(this.createdtimestamp);
+        dest.writeString(this.metaUrl);
+        dest.writeString(this.metaImage);
+        dest.writeString(this.metaTitle);
+        dest.writeString(this.metaDescription);
         dest.writeParcelable(this.userModel, flags);
         dest.writeTypedList(this.MediaPostInfo);
     }
@@ -136,6 +148,10 @@ public class QuestionModel implements Parcelable {
         this.isQuestionMuteByYou = source.readInt();
         this.viewCount = source.readInt();
         this.createdtimestamp = source.readLong();
+        this.metaUrl = source.readString();
+        this.metaImage = source.readString();
+        this.metaTitle = source.readString();
+        this.metaDescription = source.readString();
         this.userModel = source.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
     }
@@ -154,6 +170,10 @@ public class QuestionModel implements Parcelable {
         this.isQuestionMuteByYou = in.readInt();
         this.viewCount = in.readInt();
         this.createdtimestamp = in.readLong();
+        this.metaUrl = in.readString();
+        this.metaImage = in.readString();
+        this.metaTitle = in.readString();
+        this.metaDescription = in.readString();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);
     }

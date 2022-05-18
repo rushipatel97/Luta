@@ -56,7 +56,7 @@ public class IntroScreens extends BaseActivity {
                 } else if (position == 2) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Compete with friends and colleagues and check your progress on the Leaderboard.");
+                    textView.setText("Compete with others and check your progress on the Leaderboard.");
                 } else if (position == 3) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
