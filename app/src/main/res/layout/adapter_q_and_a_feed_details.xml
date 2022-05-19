@@ -304,7 +304,6 @@
         android:layout_width="wrap_content"
         android:layout_height="24dp"
         android:layout_below="@id/viewLine2"
-        android:layout_alignParentEnd="true"
         android:layout_marginStart="5dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="10dp"
@@ -326,8 +325,7 @@
         android:layout_marginEnd="10dp"
         android:contentDescription="@string/app_name"
         android:padding="3dp"
-        android:src="@drawable/share_new"
-        android:visibility="gone" />
+        android:src="@drawable/share_new" />
 
     <View
         android:id="@+id/viewLine1"

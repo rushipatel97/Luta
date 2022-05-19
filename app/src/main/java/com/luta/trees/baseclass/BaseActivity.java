@@ -1397,7 +1397,7 @@ public class BaseActivity extends AppCompatActivity {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://www.lutaapp.com?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
+                .setLink(Uri.parse("https://treecanada.ca?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -1417,7 +1417,7 @@ public class BaseActivity extends AppCompatActivity {
                                 .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
                                 .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://www.lutaapp.com")
+                                .setCustomScheme("https://treecanada.ca")
                                 .setAppStoreId("1607156176")
                                 .build())
                 .buildShortDynamicLink()
@@ -1444,7 +1444,7 @@ public class BaseActivity extends AppCompatActivity {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://www.lutaapp.com?&certificate_url=" + pdfUrl))
+                .setLink(Uri.parse("https://treecanada.ca?&certificate_url=" + pdfUrl))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -1464,7 +1464,7 @@ public class BaseActivity extends AppCompatActivity {
                                 .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
                                 .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://www.lutaapp.com")
+                                .setCustomScheme("https://treecanada.ca")
                                 .setAppStoreId("1607156176")
                                 .build())
                 .buildShortDynamicLink()

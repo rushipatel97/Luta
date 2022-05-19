@@ -16,6 +16,7 @@ import static com.luta.trees.utils.Commons.showSnackbar;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Bundle;
 import android.os.Handler;
@@ -25,6 +26,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -78,6 +80,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private ImageView homeTab, rewardsTab, resourceTab, moreTab;
     private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon;
     private TextView homeText, rewardsText, resourceText, moreText;
+    private ImageView helpIcon;
     private TextView titleText;
     private TextView notificationTextView;
     private Impact impactFrag;
@@ -130,6 +133,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         editCarIcon = findViewById(R.id.editCarIcon);
         addDataIcon = findViewById(R.id.addDataIcon);
         notificationImageView = findViewById(R.id.notificationImageView);
+        helpIcon = findViewById(R.id.helpIcon);
         searchIcon = findViewById(R.id.searchIcon);
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
@@ -148,6 +152,20 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         searchIcon.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchQuestionScreenV1.class);
             startActivity(intent);
+        });
+
+        helpIcon.setOnClickListener(view -> {
+            String[] address = {"help@lutaapp.com"};
+            Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+            emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From RBC User");
+            emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
+            emailIntent.putExtra(Intent.EXTRA_TEXT, "");
+            try {
+                startActivity(Intent.createChooser(emailIntent, "Send mail"));
+            } catch (android.content.ActivityNotFoundException ex) {
+                Toast.makeText(this, getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
+            }
         });
 
         editCarIcon.setOnClickListener(view -> {
@@ -225,6 +243,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         if (searchIcon.getVisibility() != View.GONE) {
             searchIcon.setVisibility(View.GONE);
         }
+        if (helpIcon.getVisibility() != View.VISIBLE) {
+            helpIcon.setVisibility(View.VISIBLE);
+        }
         if (unread > 0) {
             notificationTextView.setText(String.valueOf(unread));
             notificationTextView.setVisibility(View.VISIBLE);
@@ -248,6 +269,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             isEditInterests = true;
             notificationTextView.setVisibility(View.GONE);
             notificationImageView.setVisibility(View.GONE);
+            helpIcon.setVisibility(View.GONE);
 
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);

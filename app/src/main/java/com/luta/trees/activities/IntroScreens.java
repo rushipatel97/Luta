@@ -64,7 +64,7 @@ public class IntroScreens extends BaseActivity {
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText("Done");
-                    textView.setText("Share your ideas, pictures or videos and participate in discussions about sustainability in the RBC Community Hub.");
+                    textView.setText("Share your ideas, pictures or videos and participate in discussions about sustainability in the Community Hub.");
                 }
             }
 

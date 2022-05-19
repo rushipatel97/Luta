@@ -18,11 +18,25 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
             android:contentDescription="@string/app_name"
             android:padding="8dp"
-            android:layout_centerVertical="true"
             android:scaleType="fitCenter"
             android:src="@drawable/edit_icon"
+            android:visibility="gone"
+            app:tint="@color/white" />
+
+        <ImageView
+            android:id="@+id/helpIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="5dp"
+            android:contentDescription="@string/app_name"
+            android:padding="8dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/help"
             android:visibility="gone"
             app:tint="@color/white" />
 
@@ -31,8 +45,8 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             android:layout_alignParentEnd="true"
-            android:layout_marginEnd="10dp"
             android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp"
             android:contentDescription="@string/app_name"
             android:padding="10dp"
             android:scaleType="fitCenter"
@@ -98,8 +112,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:fontFamily="@font/poppins_medium"
             android:layout_centerVertical="true"
+            android:fontFamily="@font/poppins_medium"
             android:textColor="@color/white"
             android:textSize="16.5dp" />
 
