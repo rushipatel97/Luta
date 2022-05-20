@@ -16,7 +16,7 @@
         android:layout_width="match_parent"
         android:layout_height="170dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:id="@+id/titleText1"
@@ -26,7 +26,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Question &amp; Answer"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="15dp" />
 
         <ImageView
@@ -37,7 +37,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <TextView
             android:id="@+id/titleText2"
@@ -49,7 +49,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Please Ask\nyour Question"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="26dp" />
 
     </RelativeLayout>

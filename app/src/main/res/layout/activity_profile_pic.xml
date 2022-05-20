@@ -5,13 +5,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:background="@color/white">
 
-
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
         android:layout_height="40.4dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:id="@+id/titleText"
@@ -20,7 +19,7 @@
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
             android:text="@string/cancel"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="15dp" />
 
         <View

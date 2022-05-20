@@ -16,46 +16,69 @@
         <entry key="app/src/main/res/drawable/selected_button.xml" value="0.20625" />
         <entry key="app/src/main/res/drawable/unselected_button.xml" value="0.2545" />
         <entry key="app/src/main/res/drawable/unselected_button_interests.xml" value="0.2545" />
-        <entry key="app/src/main/res/layout/ac_address_que_v1.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/ac_audit_age_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/ac_address_que_v1.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/ac_audit_age_v1.xml" value="0.5" />
         <entry key="app/src/main/res/layout/ac_building_type_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/ac_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/actitivty_ask_que.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/actitivty_ask_que_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_account_activity.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_add_car.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_answer_new.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_ask_luta_community.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_automobile_audit.xml" value="0.22" />
+        <entry key="app/src/main/res/layout/activity_book_free_home_consultation.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_book_test_drive.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_book_test_drive_address.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_bottom_navigation.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_bottom_navigation_V1.xml" value="0.191015625" />
-        <entry key="app/src/main/res/layout/activity_bottom_navigation_v1.xml" value="0.4761441090555015" />
+        <entry key="app/src/main/res/layout/activity_bottom_navigation_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/activity_central_ac_audit.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_choose_interest.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_choose_interest_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_daily_enagement_graph.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_deals.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_energy_report.xml" value="0.4381720430107527" />
+        <entry key="app/src/main/res/layout/activity_equivalent_trees_planted.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_furnace_address_que.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_furnace_age_earn.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_furnace_select_image.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_image_screen.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_image_slider.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_images.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_login_screen.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_notification.xml" value="0.31758165392633775" />
         <entry key="app/src/main/res/layout/activity_permission_rational.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_popup_info.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/activity_profile_image_screen.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_profile_new.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/activity_profile_pic.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_q_a.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_questions_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_redeem_g_h_g_coins.xml" value="0.1" />
+        <entry key="app/src/main/res/layout/activity_reply.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_rewards_screen.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_search_address.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_search_question_screen.xml" value="0.5" />
         <entry key="app/src/main/res/layout/activity_select_your_car.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_signup_screen.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activity_spinner.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_splash.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/activity_thank_you_screen.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_total_costof_ownership.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_update_profile.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/activity_upload_receipt.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/activity_uploaded_images.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/activity_video_screen.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/activity_web_view.xml" value="0.22" />
         <entry key="app/src/main/res/layout/activity_welcome_screen.xml" value="0.33" />
         <entry key="app/src/main/res/layout/activty_impact_v1.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/adapter_account_activity.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_add_media.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/adapter_ask_que.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_branches.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/adapter_choose_interests.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_comments_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_connections_you_may_know.xml" value="0.5" />
         <entry key="app/src/main/res/layout/adapter_daily_ghg_coins.xml" value="0.33" />
@@ -68,7 +91,9 @@
         <entry key="app/src/main/res/layout/adapter_redeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_resource.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/adapter_tree_planted.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/adapter_upload_images.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/adapter_users.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/custom_marker_view.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/daily_ghg_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_flight_impact.xml" value="0.61125" />
         <entry key="app/src/main/res/layout/dialog_food_impact.xml" value="0.61125" />
@@ -79,18 +104,23 @@
         <entry key="app/src/main/res/layout/dialog_info_no.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/dialog_leaderboard.xml" value="0.33" />
         <entry key="app/src/main/res/layout/dialog_new_impact.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/dialog_progressbar.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/flight_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/flight_details_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/flight_offet_v1.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/flight_week_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/food_control_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/food_weekly_v1.xml" value="0.191015625" />
+        <entry key="app/src/main/res/layout/fragment_ask.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/fragment_challenge.xml" value="0.22" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_home_v1.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_image_intro_screen.xml" value="0.61125" />
         <entry key="app/src/main/res/layout/fragment_impact_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/fragment_more.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/fragment_resources.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/fragment_rewards.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/fragment_store.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/furnace_age_earn_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/furnace_building_type_v1.xml" value="0.33" />
         <entry key="app/src/main/res/layout/furnace_control_v1.xml" value="0.5" />
@@ -104,13 +134,17 @@
         <entry key="app/src/main/res/layout/popup_engager.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_engager_2.xml" value="0.25" />
         <entry key="app/src/main/res/layout/popup_forgot_password.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/popup_info.xml" value="0.20906370243693886" />
+        <entry key="app/src/main/res/layout/popup_km_add.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/popup_media.xml" value="0.33" />
+        <entry key="app/src/main/res/layout/popup_options.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/popup_options_answers_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_outside_your_intrest.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_rdeem.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_redeem_plants.xml" value="0.191015625" />
         <entry key="app/src/main/res/layout/popup_search_branch.xml" value="0.33" />
         <entry key="app/src/main/res/layout/popup_verify_email.xml" value="0.5" />
+        <entry key="app/src/main/res/layout/textview.xml" value="0.20906370243693886" />
         <entry key="app/src/main/res/layout/trending_hashtag_questions_v1.xml" value="0.191015625" />
         <entry key="app/src/main/res/menu/popup_report.xml" value="0.191015625" />
         <entry key="app/src/main/res/menu/popup_report_mine.xml" value="0.191015625" />

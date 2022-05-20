@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,7 +19,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/daily_commute_impact"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="15dp" />
 
         <ImageView
@@ -30,7 +30,7 @@
             android:rotation="180"
             android:layout_centerVertical="true"
             android:src="@drawable/left_right"
-            app:tint="@color/white"
+            app:tint="@color/headertint"
             android:contentDescription="@string/app_name" />
 
         <View

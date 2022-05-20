@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <ImageView
             android:layout_width="40dp"
@@ -21,7 +21,7 @@
             android:layout_centerVertical="true"
             android:id="@+id/cancelIcon"
             android:contentDescription="@string/app_name"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <TextView
             android:id="@+id/titleText"
@@ -29,7 +29,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:textSize="16.5dp"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:fontFamily="@font/poppins_medium"
             android:text="@string/terms_conditions"/>
 

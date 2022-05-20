@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,25 +19,25 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/air_conditioner_impact"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="15dp" />
 
         <ImageView
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:rotation="180"
-            android:layout_centerVertical="true"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"
             android:layout_alignParentBottom="true"
             android:background="@color/grey" />
-
     </RelativeLayout>
 
     <TextView

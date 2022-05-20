@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:layout_width="wrap_content"
@@ -20,7 +20,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/my_actions"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="16.5dp" />
 
         <ImageView
@@ -32,7 +32,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"

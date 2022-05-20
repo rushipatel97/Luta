@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="40.4dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <ImageView
             android:id="@+id/backIcon"
@@ -20,7 +20,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"
