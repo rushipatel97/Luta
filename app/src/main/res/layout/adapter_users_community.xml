@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="15dp"
+    android:background="@color/white">
+
+    <ImageView
+        android:id="@+id/rankingsView"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="23dp"
+        android:layout_marginTop="18dp"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/rankingsview"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/rankingsTextView"
+        android:layout_width="30dp"
+        android:layout_height="34dp"
+        android:layout_centerVertical="true"
+        android:layout_marginStart="23dp"
+        android:layout_marginTop="25dp"
+        android:contentDescription="@string/app_name"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:src="@drawable/rankingsview"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+
+    <de.hdodenhof.circleimageview.CircleImageView
+        android:id="@+id/userImageView"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="18dp"
+        android:layout_marginTop="8dp"
+        android:layout_toEndOf="@+id/rankingsView"
+        android:contentDescription="@string/app_name"
+        android:src="@drawable/default_user"
+        app:civ_border_overlay="true"
+        app:civ_circle_background_color="@color/grey" />
+
+    <TextView
+        android:id="@+id/userNameTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11dp"
+        android:layout_marginTop="11dp"
+        android:layout_marginEnd="5dp"
+        android:layout_toStartOf="@+id/changeTextView"
+        android:layout_toEndOf="@+id/userImageView"
+        android:fontFamily="@font/poppins_semibold"
+        android:textColor="#353635"
+        android:textSize="16dp" />
+
+    <TextView
+        android:id="@+id/userNameTextView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="11dp"
+        android:visibility="gone"
+        android:layout_marginEnd="5dp"
+        android:layout_toStartOf="@+id/changeTextView"
+        android:layout_alignTop="@+id/userImageView"
+        android:layout_alignBottom="@+id/userImageView"
+        android:layout_marginTop="11dp"
+        android:layout_toEndOf="@+id/userImageView"
+        android:fontFamily="@font/poppins_semibold"
+        android:textColor="#353635"
+        android:textSize="16dp" />
+
+    <TextView
+        android:id="@+id/followersTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/userNameTextView"
+        android:layout_marginStart="11dp"
+        android:layout_marginTop="-5dp"
+        android:layout_marginEnd="5dp"
+        android:layout_toStartOf="@+id/changeTextView"
+        android:layout_toEndOf="@+id/userImageView"
+        android:fontFamily="@font/poppins_regular"
+        android:textColor="#979797"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:layout_width="64dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/app_name"
+        android:background="@drawable/squareranking"
+        android:textSize="13dp"
+        android:backgroundTint="#EFEFEF" />
+
+    <TextView
+        android:id="@+id/changeTextView"
+        android:layout_width="64dp"
+        android:layout_height="32dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_alignParentEnd="true"
+        android:contentDescription="@string/app_name"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:textColor="#353635"
+        android:textSize="10dp" />
+
+</RelativeLayout>

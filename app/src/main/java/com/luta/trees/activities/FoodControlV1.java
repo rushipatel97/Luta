@@ -17,8 +17,14 @@ import java.util.Calendar;
 
 public class FoodControlV1 extends BaseActivity implements ResponseInterface {
 
-    private int whichIndex = 1;
+    private int whichIndex = -1;
     private UserModel userModel;
+    private TextView messageTextView;
+    private TextView messageTextView2;
+    private boolean isUpdateResponse;
+    private ImageView oneTo5TextView;
+    private ImageView sixTo10TextView;
+    private ImageView sixTo11TextView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,25 +34,48 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
-        ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
-        ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
+        oneTo5TextView = findViewById(R.id.oneTo5TextView);
+        sixTo10TextView = findViewById(R.id.sixTo10TextView);
+        sixTo11TextView = findViewById(R.id.sixTo11TextView);
         TextView nextButton = findViewById(R.id.nextButton);
+        messageTextView = findViewById(R.id.messageTextView);
+        messageTextView2 = findViewById(R.id.messageTextView2);
 
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
-            setView(oneTo5TextView, sixTo10TextView);
+            setView(oneTo5TextView, sixTo10TextView, sixTo11TextView);
         });
 
         sixTo10TextView.setOnClickListener(view -> {
             whichIndex = 0;
-            setView(sixTo10TextView, oneTo5TextView);
+            setView(sixTo10TextView, oneTo5TextView, sixTo11TextView);
+        });
+
+        sixTo11TextView.setOnClickListener(view -> {
+            whichIndex = 2;
+            setView(sixTo11TextView, sixTo10TextView, oneTo5TextView);
         });
 
         nextButton.setOnClickListener(view -> {
+
+            if (whichIndex == -1) {
+
+                showMessage("Please select your diet");
+                return;
+            }
+
             userModel.eat_meat = String.valueOf(whichIndex);
-            userModel.boarding_step = 1;
+            if (!isUpdateResponse) {
+                userModel.boarding_step = 1;
+            }
             updateUser(this, userModel, Commons.updateUser);
         });
+
+        isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
+
+        if (isUpdateResponse){
+            nextButton.setText("Save");
+        }
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         getUserDetailsById(this, userId, "getProfile");
@@ -56,9 +85,26 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
+
+            if (userModel != null && isUpdateResponse) {
+                if (userModel.eat_meat.equalsIgnoreCase("0")) {
+                    sixTo10TextView.performClick();
+                } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                    oneTo5TextView.performClick();
+                } else if (userModel.eat_meat.equalsIgnoreCase("2")) {
+                    sixTo11TextView.performClick();
+                }
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.updateUser)) {
+            if (isUpdateResponse) {
+                showMessage("Response updated");
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
-            LutaPreferences.getInstance().getEditor().putLong(Commons.foodDate, Calendar.getInstance().getTimeInMillis() - (2*60*60*1000)).apply();
+            LutaPreferences.getInstance().getEditor().putLong(Commons.foodDate, Calendar.getInstance().getTimeInMillis() - (2 * 60 * 60 * 1000)).apply();
 
             /*Intent intent = new Intent(this, RBCHomeScreen.class);
             startActivity(intent);
@@ -79,8 +125,21 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         }
     }
 
-    private void setView(ImageView imageView, ImageView unselected) {
+    private void setView(ImageView imageView, ImageView unselected, ImageView unselected2) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+        unselected2.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+
+        int kgs = 1700;
+        String message = "Well done! Compared to non-vegetarians your diet saves more than 1 tonne (equivalent to planting 5 trees) of emissions annually.";
+        if (whichIndex == 1) {
+            kgs = 2900;
+            message = "Did you know that a vegetarian diet can save more than 1 tonne (equivalent to planting 5 trees) of emissions annually?";
+        } else if (whichIndex == 2) {
+            kgs = 1500;
+        }
+
+        messageTextView.setText("Estimated annual impact based on your diet is " + kgs + " kg.");
+        messageTextView2.setText(message);
     }
 }

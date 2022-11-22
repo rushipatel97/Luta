@@ -158,7 +158,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From RBC User");
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada User");
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
@@ -608,7 +608,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                     String type = getIntent().getStringExtra("type");
 
-                    if (type != null && type.equalsIgnoreCase("17")) {
+                    if (type != null && type.equalsIgnoreCase("26")) {
+                        rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                        rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+
+                        setTab(2);
+                        setTitleTextAndIcons(2);
+                    }else if (type != null && type.equalsIgnoreCase("17")) {
                         Intent intent = new Intent(this, DailyGHGAutomated.class);
                         intent.putExtra("pushNotification", true);
                         startActivity(intent);
@@ -704,8 +710,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             permissionNotGranted = true;
         } else if (requestCode == 112 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("isImage", false)) {
-                setTab(5);
-                setTitleTextAndIcons(5);
+                setTab(4);
+                setTitleTextAndIcons(4);
             } else {
                 if (data != null && data.getBooleanExtra("updateProfile", false)) {
                     isInterestUpdated = true;

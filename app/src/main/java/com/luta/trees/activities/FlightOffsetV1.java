@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -11,6 +12,7 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.FlightModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
@@ -28,6 +30,12 @@ public class FlightOffsetV1 extends BaseActivity implements ResponseInterface {
         ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
         TextView nextButton = findViewById(R.id.nextButton);
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        boolean isEdit = getIntent().getBooleanExtra("isEdit", false);
+        boolean inAppEdit = getIntent().getBooleanExtra("inAppEdit", false);
+
+        backIcon.setOnClickListener(view -> finish());
 
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
@@ -48,6 +56,12 @@ public class FlightOffsetV1 extends BaseActivity implements ResponseInterface {
                 finish();
             } else {
                 Intent intent = new Intent(this, FlightSelectV1.class);
+                intent.putExtra("isEdit", isEdit);
+                intent.putExtra("inAppEdit", inAppEdit);
+                if (isEdit){
+                    FlightModel model = getIntent().getParcelableExtra("model");
+                    intent.putExtra("model", model);
+                }
                 startActivityForResult(intent, 112);
             }
         });

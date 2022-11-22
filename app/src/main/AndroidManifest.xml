@@ -87,6 +87,14 @@
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
+            android:name="com.luta.trees.activities.FlightDetailsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name="com.luta.trees.activities.FoodDetailsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name="com.luta.trees.activities.FoodControlV1"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
@@ -155,6 +163,14 @@
             android:name="com.luta.trees.activities.ImageScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar2" />
+        <activity
+            android:name="com.luta.trees.activities.CampaignsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar2" />
+        <activity
+            android:name="com.luta.trees.activities.CommunityLeaderboard"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name="com.luta.trees.activities.ImagesScreen"
             android:screenOrientation="portrait"
@@ -342,7 +358,7 @@
 
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.luta.fileprovider"
+            android:authorities="com.luta.trees.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

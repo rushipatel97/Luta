@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.postDailyChallenge;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
@@ -40,8 +41,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-public class DailyGHGV1 extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntryLocal,
-        AdapterDailyGHGChallenge.EditDailyEntryLocal {
+public class DailyGHGV1 extends BaseActivity implements ResponseInterface, AdapterDailyGHGChallenge.DeleteDailyEntryLocal, AdapterDailyGHGChallenge.EditDailyEntryLocal {
 
     private RecyclerView recyclerView;
     private RelativeLayout myCarView, publicTransportView, carPoolView, motorBikeView, bikeView, walkView;
@@ -53,11 +53,19 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     private ArrayList<AverageEngagementModel> averageEngagementModels = new ArrayList<>();
     private AdapterDailyGHGChallenge adapterDailyGHGChallenge;
     private int editPosition;
+    private boolean editResponse;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.daily_ghg_v1);
+
+        editResponse = getIntent().getBooleanExtra("editResponse", false);
+
+        TextView textView = findViewById(R.id.textView);
+        if (editResponse) {
+            textView.setText("Initial Interview Response");
+        }
 
         setId();
 
@@ -69,14 +77,45 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
+
+            if (editResponse) {
+                getAveragedailytravel(this, "getAveragedailytravel");
+            }
+        } else if (apiTag.equalsIgnoreCase("getAveragedailytravel")) {
+            averageEngagementModels = AverageEngagementModel.getAverageEngagements(jsonElement);
+
+
+            for (int i = 0; i < averageEngagementModels.size(); i++) {
+                int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+                int number = 0;
+                if (averageEngagementModels.get(i).mode_of_transport.equalsIgnoreCase("2")) {
+                    number = 2;
+                }
+
+                DailyEngagementModel dE = new DailyEngagementModel(0, userId, getCurrentDateApi(), averageEngagementModels.get(i).averagekms, averageEngagementModels.get(i).mode_of_transport, "", averageEngagementModels.get(i).car_type, number, averageEngagementModels.get(i).creationTimestamp);
+                dailyEngagementModels.add(dE);
+            }
+
+            adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, false);
+            adapterDailyGHGChallenge.isOnBoarding = true;
+            adapterDailyGHGChallenge.isOnBoardingEdit = editResponse;
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            recyclerView.setAdapter(adapterDailyGHGChallenge);
         } else if (apiTag.equalsIgnoreCase(postDailyChallenge)) {
+
+            if (editResponse) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
 
             if (getIntent().getBooleanExtra("homeScreen", false)) {
                 setResult(RESULT_OK);
                 finish();
             } else {
-                Intent intent = new Intent(this, FlightControlV1.class);
+                Intent intent = new Intent(this, FoodControlV1.class);
                 startActivity(intent);
             }
         }
@@ -101,7 +140,9 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
         nextButton.setOnClickListener(view -> showAlert());
 
-        showDialog(this, false);
+        if (!editResponse) {
+            showDialog(this, false);
+        }
     }
 
     public void showDialog(Context context, boolean isEdit) {
@@ -232,9 +273,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
             dialog.dismiss();
 
-            AverageEngagementModel averageEngagementModel = new AverageEngagementModel(0,
-                    userId, kms, modeOfTransportation, "",
-                    carType, number, System.currentTimeMillis());
+            AverageEngagementModel averageEngagementModel = new AverageEngagementModel(0, userId, kms, modeOfTransportation, "", carType, number, System.currentTimeMillis());
 
             if (isEdit) {
                 averageEngagementModels.set(editPosition, averageEngagementModel);
@@ -242,9 +281,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
                 averageEngagementModels.add(averageEngagementModel);
             }
 
-            DailyEngagementModel dE = new DailyEngagementModel(0,
-                    userId, getCurrentDateApi(), kms, modeOfTransportation, "",
-                    carType, number, System.currentTimeMillis()/1000);
+            DailyEngagementModel dE = new DailyEngagementModel(0, userId, getCurrentDateApi(), kms, modeOfTransportation, "", carType, number, System.currentTimeMillis() / 1000);
 
             if (isEdit) {
                 dailyEngagementModels.set(editPosition, dE);
@@ -255,6 +292,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             if (adapterDailyGHGChallenge == null) {
                 adapterDailyGHGChallenge = new AdapterDailyGHGChallenge(this, dailyEngagementModels, false);
                 adapterDailyGHGChallenge.isOnBoarding = true;
+                adapterDailyGHGChallenge.isOnBoardingEdit = editResponse;
                 recyclerView.setLayoutManager(new LinearLayoutManager(this));
                 recyclerView.setAdapter(adapterDailyGHGChallenge);
             } else {
@@ -262,8 +300,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             }
         });
 
-        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
     }
 
@@ -326,20 +363,17 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getResources().getString(R.string.add_another_mode))
-                .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
-                    dialog.dismiss();
-                    showDialog(this, false);
-                })
-                .setNegativeButton("No", (dialog, id) -> {
-                    dialog.dismiss();
-                    if (averageEngagementModels.size() == 0) {
-                        showSnackbar(this, "Please enter atleast one", false);
-                        return;
-                    }
-                    addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
-                });
+        builder.setMessage(getResources().getString(R.string.add_another_mode)).setCancelable(false).setPositiveButton("Yes", (dialog, id) -> {
+            dialog.dismiss();
+            showDialog(this, false);
+        }).setNegativeButton("No", (dialog, id) -> {
+            dialog.dismiss();
+            if (averageEngagementModels.size() == 0) {
+                showSnackbar(this, "Please enter atleast one", false);
+                return;
+            }
+            addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
+        });
         AlertDialog alert = builder.create();
         alert.show();
     }
@@ -355,10 +389,11 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     }
 
     private void showAlertMessage() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        showDialogforOptions(this);
+        /*AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage("Data Source: My Car - Natural Resources Canada\n\nDisclaimer: For Public Transport and Motorcycles, Luta's research included a combination of data sources. If you are interested in knowing more, please contact us at: help@lutaapp.com.");
         AlertDialog alert = builder.create();
-        alert.show();
+        alert.show();*/
     }
 
     @Override
@@ -369,7 +404,9 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     @Override
     public void onBackPressed() {
-
+        if (editResponse){
+            super.onBackPressed();
+        }
     }
 
     public void showInfo() {
@@ -385,5 +422,32 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+
+    public void showDialogforOptions(Activity activity) {
+        final Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_options_response);
+
+        TextView option1 = dialog.findViewById(R.id.option1);
+        TextView option2 = dialog.findViewById(R.id.option2);
+        ImageView cancelImageView = dialog.findViewById(R.id.cancelImageView);
+        View viewLine = dialog.findViewById(R.id.viewLine);
+        View viewLine2 = dialog.findViewById(R.id.viewLine2);
+
+        option1.setText("Data Source: My Car - Natural Resources Canada\n\nDisclaimer: For Public Transport and Motorcycles, Luta's research included a combination of data sources. If you are interested in knowing more, please contact us at: help@lutaapp.com.");
+
+        option2.setVisibility(View.GONE);
+        viewLine.setVisibility(View.GONE);
+        viewLine2.setVisibility(View.GONE);
+
+        cancelImageView.setOnClickListener(view -> {
+            dialog.dismiss();
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 }

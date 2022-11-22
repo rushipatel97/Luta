@@ -12,6 +12,8 @@ public class BranchModel {
     public int id;
     public String name;
     public String code;
+    public int totalpoint;
+    public int rank;
 
     public static ArrayList<BranchModel> getBranches(JsonElement jsonElement) {
         ArrayList<BranchModel> dealsModels = new ArrayList<>();
@@ -30,5 +32,7 @@ public class BranchModel {
         id = Commons.getJsonInt(jsonObject, "id");
         name = Commons.getJsonString(jsonObject, "name");
         code = Commons.getJsonString(jsonObject, "code");
+        totalpoint = Commons.getJsonInt(jsonObject, "totalpoint");
+        rank = Commons.getJsonInt(jsonObject, "rank");
     }
 }

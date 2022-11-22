@@ -10,6 +10,7 @@ import static com.luta.trees.utils.Commons.postDailyChallenge;
 import static com.luta.trees.utils.Commons.showSnackbar;
 import static com.luta.trees.utils.Commons.updateDailyChallenge;
 
+import android.app.Activity;
 import android.app.Dialog;
 import android.content.ComponentName;
 import android.content.Context;
@@ -66,13 +67,13 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.Locale;
 
-public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener,
-        AdapterDailyGHGChallenge.DeleteDailyEntry, AdapterDailyGHGChallenge.EditDailyEntry {
+public class DailyGHGAutomated extends BaseActivity implements ServiceConnection, ResponseInterface, OnChartGestureListener, AdapterDailyGHGChallenge.DeleteDailyEntry, AdapterDailyGHGChallenge.EditDailyEntry {
 
     private BarChart chart;
     private TextView dateText;
     private TextView nodataTextView;
     private ImageView addDataIcon;
+    private ImageView settingsImageView;
     private RecyclerView recyclerView;
     private TextView totalEmissionsAmount;
     private TextView totalTraveledKms;
@@ -114,6 +115,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         textView = findViewById(R.id.textView);
         nodataTextView = findViewById(R.id.nodataTextView);
         addDataIcon = findViewById(R.id.addDataIcon);
+        settingsImageView = findViewById(R.id.settingsImageView);
         ImageView backIcon = findViewById(R.id.backIcon);
 
         nodataTextView.setOnClickListener(view -> {
@@ -121,6 +123,43 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             Uri uri = Uri.fromParts("package", getPackageName(), null);
             intent.setData(uri);
             startActivityForResult(intent, 121);
+        });
+
+        settingsImageView.setOnClickListener(view -> {
+
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            intent.putExtra("editResponse", true);
+            startActivityForResult(intent, 121);
+
+            //showDialogforOptions(this);
+            /*AlertDialog.Builder builder = new AlertDialog.Builder(this);
+
+            String[] titles;
+            if (checkLocationPermission(this)) {
+                titles = new String[]{"Change initial interview response", "Change Permission"};
+            } else {
+                titles = new String[]{"Change initial interview response"};
+            }
+
+            builder.setItems(titles, (dialog, which) -> {
+                Intent intent;
+                switch (which) {
+                    case 0:
+                        intent = new Intent(this, DailyGHGV1.class);
+                        intent.putExtra("editResponse", true);
+                        startActivityForResult(intent, 121);
+                        break;
+                    case 1:
+                        intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                        Uri uri = Uri.fromParts("package", getPackageName(), null);
+                        intent.setData(uri);
+                        startActivity(intent);
+                        break;
+                }
+            });
+
+            AlertDialog dialog = builder.create();
+            dialog.show();*/
         });
 
         backIcon.setOnClickListener(view -> {
@@ -199,6 +238,9 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                     this.userModel.carModel = data.getParcelableExtra("carInfo");
                 }
             }
+        } else if (requestCode == 121 && resultCode == RESULT_OK) {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(this, userId, "getProfile");
         }
 
         super.onActivityResult(requestCode, resultCode, data);
@@ -242,15 +284,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         return c.getTime();
     }
 
-    public static final int[] COLORFUL_COLORS = {
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141),
-            Color.rgb(84, 209, 141)
-    };
+    public static final int[] COLORFUL_COLORS = {Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141)};
 
     public void setDateForChallege(TextView textView, boolean isAdd) {
         java.text.DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
@@ -326,8 +360,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         return df.format(c.getTime());
     }
 
-    public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels,
-                        ArrayList<DailyEngagementModel> last7EngagementModels) {
+    public void setView(ArrayList<DailyEngagementModel> dailyEngagementModels, ArrayList<DailyEngagementModel> last7EngagementModels) {
 
         if (checkLocationPermission(this)) {
             nodataTextView.setVisibility(View.VISIBLE);
@@ -346,7 +379,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         }
 
         if (dailyEngagementModels.size() == 0) {
-
             recyclerView.setVisibility(View.INVISIBLE);
             totalTraveledKms.setText("0km");
             totalEmissionsAmount.setText("0gm");
@@ -636,9 +668,21 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 number = tabsView1.getPosition() + 2;
             }
 
-            DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
-                    userId, entryDate, kms, modeOfTransportation, "",
-                    carType, number, System.currentTimeMillis() / 1000);
+            String dateStringApi = "";
+            try {
+                java.text.DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+                java.text.DateFormat dateFormatApi = new SimpleDateFormat("yyyy-MM-dd");
+
+                Date date = dateFormat.parse(dateText.getText().toString());
+                if (date != null) {
+                    dateStringApi = dateFormatApi.format(date);
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0, userId, dateStringApi, kms, modeOfTransportation, "", carType, number, System.currentTimeMillis() / 1000);
             if (isEdit) {
                 dailyEngagementModel.id = this.dailyEngagementModel.id;
                 updateUserDailyEngagement(this, dailyEngagementModel, this.dailyEngagementModel.id, updateDailyChallenge);
@@ -649,8 +693,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             dialog.dismiss();
         });
 
-        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
     }
 
@@ -728,5 +771,46 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    public void showDialogforOptions(Activity activity) {
+        final Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_options_response);
+
+        TextView option1 = dialog.findViewById(R.id.option1);
+        TextView option2 = dialog.findViewById(R.id.option2);
+        ImageView cancelImageView = dialog.findViewById(R.id.cancelImageView);
+        View viewLine = dialog.findViewById(R.id.viewLine);
+
+        if (!checkLocationPermission(this)) {
+            option2.setVisibility(View.GONE);
+            viewLine.setVisibility(View.GONE);
+        }
+
+        cancelImageView.setOnClickListener(view -> {
+            dialog.dismiss();
+        });
+
+        option1.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            intent.putExtra("editResponse", true);
+            startActivityForResult(intent, 121);
+        });
+
+        option2.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            Uri uri = Uri.fromParts("package", getPackageName(), null);
+            intent.setData(uri);
+            startActivity(intent);
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 }

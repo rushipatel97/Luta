@@ -1,0 +1,488 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/white">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Community Influence"
+            android:textColor="@color/appGreen"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/appGreen" />
+
+        <ImageView
+            android:id="@+id/infoIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/searchIcon"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:src="@drawable/info"
+            app:tint="@color/appGreen" />
+
+        <ImageView
+            android:id="@+id/searchIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:padding="10dp"
+            android:src="@drawable/search_new"
+            app:tint="@color/appGreen" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+
+    </RelativeLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsView"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="15dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="15dp"
+                app:borderColor="@color/white"
+                app:borderWidth="1dp"
+                app:divider="@color/transperent"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@drawable/selected_button">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/allTimeSegmented"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="@string/super_influencers"
+                    app:textColor="#979797"
+                    app:textSize="12dp" />
+
+                <!--<com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/thisWeekSegmented"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="Branches"
+                    app:textColor="#979797"
+                    app:textSize="12dp" />-->
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/thisMonthSegmented"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="Everyone"
+                    app:textColor="#979797"
+                    app:textSize="12dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_marginTop="90dp"
+                android:layout_toStartOf="@+id/two">
+
+                <ImageView
+                    android:id="@+id/rank3bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/thirdserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank3bottom" />
+
+                <TextView
+                    android:id="@+id/thirdScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/thirdserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:textColor="#975D30"
+                    android:textSize="12dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/thirdserImageView"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#FFE1CA"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank3bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/thirdrank" />
+
+                <TextView
+                    android:id="@+id/thirdRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank3bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/two"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="20dp">
+
+                <ImageView
+                    android:id="@+id/rank1bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/oneImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank2bottom" />
+
+                <TextView
+                    android:id="@+id/firstScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/oneImageView"
+                    android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/poppins_bold"
+                    android:gravity="center"
+                    android:textColor="#613B05"
+                    android:textSize="12dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/oneImageView"
+                    android:layout_width="110dp"
+                    android:layout_height="110dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="30dp"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#FFE08D"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank1bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/firstrank" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_centerHorizontal="true"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/crown" />
+
+                <TextView
+                    android:id="@+id/firstRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank1bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsView"
+                android:layout_marginTop="90dp"
+                android:layout_toEndOf="@+id/two">
+
+                <ImageView
+                    android:id="@+id/rank2bottom"
+                    android:layout_width="70dp"
+                    android:layout_height="100dp"
+                    android:layout_below="@+id/secondserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-40dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/rank2bottom" />
+
+                <TextView
+                    android:id="@+id/secondScoreTextView"
+                    android:layout_width="70dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/secondserImageView"
+                    android:layout_centerHorizontal="true"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:textColor="#454A53"
+                    android:textSize="12dp" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/secondserImageView"
+                    android:layout_width="90dp"
+                    android:layout_height="90dp"
+                    android:layout_centerHorizontal="true"
+                    android:src="@drawable/default_user"
+                    app:civ_border_color="#DEE1E8"
+                    app:civ_border_overlay="true"
+                    app:civ_border_width="4dp"
+                    app:civ_circle_background_color="@color/grey" />
+
+                <ImageView
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:layout_below="@+id/rank2bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="-20dp"
+                    android:contentDescription="@string/app_name"
+                    android:src="@drawable/secondrank" />
+
+                <TextView
+                    android:id="@+id/secondRankUserName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/rank2bottom"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:textColor="#353635"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="0.5dp"
+                android:layout_below="@+id/two"
+                android:layout_marginTop="30dp"
+                android:background="@color/grey2" />
+
+            <RelativeLayout
+                android:id="@+id/relativeUser"
+                android:layout_width="match_parent"
+                android:layout_height="110dp"
+                android:layout_below="@+id/two"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="60dp"
+                android:layout_marginBottom="-20dp"
+                android:layout_marginEnd="20dp"
+                android:visibility="gone"
+                android:background="@drawable/impact_rect"
+                android:backgroundTint="@color/appGreen">
+
+                <TextView
+                    android:id="@+id/ranking"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="18dp"
+                    android:layout_marginTop="16dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/your_ranking"
+                    android:textColor="@color/white"
+                    android:textSize="16dp" />
+
+                <TextView
+                    android:id="@+id/noRankingTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@+id/ranking"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="@string/no_ranking"
+                    android:textColor="@color/white"
+                    android:textSize="14dp"
+                    android:visibility="gone" />
+
+                <RelativeLayout
+                    android:id="@+id/nodataRelativeLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_below="@+id/ranking">
+
+                    <ImageView
+                        android:id="@+id/rankingsView"
+                        android:layout_width="26dp"
+                        android:layout_height="30dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="23dp"
+                        android:layout_marginTop="13dp"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/rankingsview" />
+
+                    <TextView
+                        android:id="@+id/rankingsTextView"
+                        android:layout_width="26dp"
+                        android:layout_height="30dp"
+                        android:layout_centerVertical="true"
+                        android:layout_marginStart="23dp"
+                        android:layout_marginTop="13dp"
+                        android:contentDescription="@string/app_name"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:src="@drawable/rankingsview"
+                        android:textColor="@color/appGreen"
+                        android:textSize="14dp" />
+
+                    <de.hdodenhof.circleimageview.CircleImageView
+                        android:id="@+id/userImageView"
+                        android:layout_width="44dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="18dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_toEndOf="@+id/rankingsView"
+                        android:contentDescription="@string/app_name"
+                        android:src="@drawable/default_user"
+                        app:civ_border_overlay="true"
+                        app:civ_circle_background_color="@color/grey" />
+
+                    <TextView
+                        android:id="@id/userNameTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="11dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_toEndOf="@+id/userImageView"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:textColor="@color/white"
+                        android:textSize="16dp" />
+
+                    <TextView
+                        android:id="@+id/followersTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/userNameTextView"
+                        android:layout_marginStart="11dp"
+                        android:layout_marginTop="-5dp"
+                        android:layout_toEndOf="@+id/userImageView"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textColor="#979797"
+                        android:textSize="13dp" />
+
+                    <ImageView
+                        android:layout_width="64dp"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_alignParentEnd="true"
+                        android:layout_marginEnd="15dp"
+                        android:contentDescription="@string/app_name"
+                        android:background="@drawable/squareranking"
+                        android:textColor="#EFEFEF"
+                        android:textSize="13dp" />
+
+                    <TextView
+                        android:id="@+id/rankChangeTextView"
+                        android:layout_width="64dp"
+                        android:layout_height="32dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_alignParentEnd="true"
+                        android:contentDescription="@string/app_name"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:textColor="#353635"
+                        android:textSize="10dp" />
+                </RelativeLayout>
+
+            </RelativeLayout>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/relativeUser"
+                android:layout_marginTop="30dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/recyclerView"
+                android:layout_marginTop="30dp"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

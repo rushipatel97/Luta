@@ -18,6 +18,8 @@ public class LeaderBoardModel {
     public String previous_monthly_rank;
     public String current_weekly_rank;
     public String previous_weekly_rank;
+    public int current_rank;
+    public int previous_rank;
     public long creationTimestamp;
     public UserModel user;
 
@@ -45,6 +47,8 @@ public class LeaderBoardModel {
         previous_monthly_rank = Commons.getJsonString(jsonObject, "previous_monthly_rank");
         current_weekly_rank = Commons.getJsonString(jsonObject, "current_weekly_rank");
         previous_weekly_rank = Commons.getJsonString(jsonObject, "previous_weekly_rank");
+        current_rank = Commons.getJsonInt(jsonObject, "current_rank");
+        previous_rank = Commons.getJsonInt(jsonObject, "previous_rank");
 
         if (current_weekly_rank.equalsIgnoreCase("")){
             current_weekly_rank = "0";

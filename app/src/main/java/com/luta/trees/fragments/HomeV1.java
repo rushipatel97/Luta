@@ -14,6 +14,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.trees.R;
+import com.luta.trees.activities.CampaignsScreen;
+import com.luta.trees.activities.CommunityLeaderboard;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -43,9 +45,11 @@ public class HomeV1 extends Fragment {
     private void setIds() {
 
         RelativeLayout rel1 = view.findViewById(R.id.rel1);
+        RelativeLayout rel22 = view.findViewById(R.id.rel22);
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
-        valueTextView = view.findViewById(R.id.totalImpactTextView);
+        RelativeLayout rel4 = view.findViewById(R.id.rel4);
+        /*valueTextView = view.findViewById(R.id.totalImpactTextView);
         valueTextView1 = view.findViewById(R.id.netImpactTextView);
 
         RelativeLayout rell1 = view.findViewById(R.id.rell1);
@@ -53,10 +57,15 @@ public class HomeV1 extends Fragment {
 
         rell1.setOnClickListener(view -> ((RBCHomeScreen) requireActivity()).showDialogForPopUp());
 
-        rell2.setOnClickListener(view -> ((RBCHomeScreen) requireActivity()).showReducedDialogForPopUp());
+        rell2.setOnClickListener(view -> ((RBCHomeScreen) requireActivity()).showReducedDialogForPopUp());*/
 
         rel1.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+            startActivity(intent);
+        });
+
+        rel22.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), CampaignsScreen.class);
             startActivity(intent);
         });
 
@@ -72,6 +81,11 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
+        rel4.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), CommunityLeaderboard.class);
+            intent.putExtra("userModel", userModel);
+            startActivity(intent);
+        });
     }
 
     public void setData(ArrayList<YeartodateModel> yeartodateModels, UserModel userModel) {
@@ -95,20 +109,20 @@ public class HomeV1 extends Fragment {
     }
 
     private void setData() {
-        double totalImpact = getNetImpact();
+        /*double totalImpact = getNetImpact();
 
         double acSavings = 0;
         double furnaceSavings = 0;
         double treeSavings = 0;
 
         if (yeartodateModel != null) {
-            /*if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
+            *//*if (!yeartodateModel.ac_saving.equalsIgnoreCase("")) {
                 acSavings = Double.parseDouble(yeartodateModel.ac_saving);
             }
 
             if (!yeartodateModel.furnace_saving.equalsIgnoreCase("")) {
                 furnaceSavings = Double.parseDouble(yeartodateModel.furnace_saving);
-            }*/
+            }*//*
 
             if (!yeartodateModel.tree_saving.equalsIgnoreCase("")) {
                 treeSavings = Double.parseDouble(yeartodateModel.tree_saving);
@@ -118,7 +132,7 @@ public class HomeV1 extends Fragment {
         double impactReduced = acSavings + furnaceSavings + treeSavings;
 
         valueTextView.setText((int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg));
-        valueTextView1.setText((int) Math.ceil(impactReduced) + getActivity().getString(R.string.kg));
+        valueTextView1.setText((int) Math.ceil(impactReduced) + getActivity().getString(R.string.kg));*/
     }
 
     private Double getNetImpact() {

@@ -53,12 +53,12 @@ public class Splash extends AppCompatActivity {
                     finish();
                     return;
                 }
-                if (!flightAdded) {
+                /*if (!flightAdded) {
                     Intent intent = new Intent(this, FlightControlV1.class);
                     startActivity(intent);
                     finish();
                     return;
-                }
+                }*/
                 if (!foodAdded) {
                     Intent intent = new Intent(this, FoodControlV1.class);
                     startActivity(intent);
@@ -93,10 +93,10 @@ public class Splash extends AppCompatActivity {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
                 home.putExtra("type", nType);
-            }else{
+            } else {
                 home.putExtra("type", "");
             }
-        }else{
+        } else {
             home.putExtra("type", "");
         }
         home.putExtra("followUser", isFollowUser());
@@ -107,16 +107,8 @@ public class Splash extends AppCompatActivity {
         if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
-                return nType.equalsIgnoreCase("9") ||
-                        nType.equalsIgnoreCase("10") ||
-                        nType.equalsIgnoreCase("11") ||
-                        nType.equalsIgnoreCase("12") ||
-                        nType.equalsIgnoreCase("13") ||
-                        nType.equalsIgnoreCase("17") ||
-                        nType.equalsIgnoreCase("18") ||
-                        nType.equalsIgnoreCase("19") ||
-                        nType.equalsIgnoreCase("20") ||
-                        nType.equalsIgnoreCase("21");
+                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21")
+                        || nType.equalsIgnoreCase("26");
             }
         } else if (getIntent().getExtras().containsKey("notifyType")) {
             return getIntent().getBooleanExtra("notifyType", false);

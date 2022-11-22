@@ -270,6 +270,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void currentcampaign(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("currentcampaign/list", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void readallmessages(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -447,6 +456,15 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void updateFood(Context context, FoodModel furnaceAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postFoodAudit("updatefoodcalculator", furnaceAuditModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void addFood(Context context, FoodModel furnaceAuditModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -470,6 +488,15 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.postFlightAudit("userflightcalculator", furnaceAuditModel, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void updateFlightAudit(Context context, FlightModel furnaceAuditModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postFlightAudit("edituserflightcalculator", furnaceAuditModel, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -1071,6 +1098,57 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void searchCommunityLeaderBoard(Context context, String searchterm, int leaderboardtype, String tag) {
+        if (context != null && !isDestroyed()) {
+
+            if (leaderboardtype == 2){
+                leaderboardtype = 1;
+            }
+
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/searchusercommunityrank?searchterm=" + searchterm + "&page=1&recordsperpage=100&leaderboardtype=" + leaderboardtype, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void searchbranchcommunityrank(Context context, String searchterm, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/searchbranchcommunityrank?searchterm=" + searchterm + "&page=1&recordsperpage=100", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getCommunityUserleaderboardrank(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/usercommunityleaderboardrank", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getIndividuals(Context context, int page, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/individualusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getBranchesLeaderboard(Context context, int page, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/branchcommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void getEveryone(Context context, int page, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("user/allusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page, authToken);
+        servicecall(context, call, tag);
+    }
+
     public void updateQuestion(Context context, int questionId, QuestionModel questionModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1131,6 +1209,20 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.getserviceCall("getyeartodateconsumption", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void userFoodCalculator(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("userfoodcalculator", authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void updateDailyFoodConsumption(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("updatedailyfoodconsumption", authToken);
         servicecall(context, call, tag);
     }
 

@@ -12,31 +12,31 @@
         android:id="@+id/moreImageView"
         android:layout_width="20dp"
         android:layout_height="20dp"
-        android:layout_marginTop="2.5dp"
         android:layout_alignParentEnd="true"
+        android:layout_marginTop="2.5dp"
+        android:contentDescription="@string/app_name"
         android:rotation="90"
-        android:visibility="gone"
-        android:src="@drawable/more"
         android:scaleType="fitCenter"
+        android:src="@drawable/more"
         android:tint="@color/appGreen"
-        android:contentDescription="@string/app_name" />
+        android:visibility="gone" />
 
     <ImageView
         android:id="@+id/imageView"
         android:layout_width="60dp"
         android:layout_height="60dp"
         android:layout_marginEnd="10dp"
+        android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:scaleType="fitCenter"
-        android:tint="@color/appGreen"
-        android:contentDescription="@string/app_name" />
+        android:tint="@color/appGreen" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_toEndOf="@id/imageView"
-        android:weightSum="3"
-        android:baselineAligned="false">
+        android:baselineAligned="false"
+        android:weightSum="3">
 
         <RelativeLayout
             android:layout_width="0dp"
@@ -118,7 +118,16 @@
                 android:textSize="14dp" />
         </RelativeLayout>
 
-
+        <ImageView
+            android:id="@+id/editImageView"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_gravity="center"
+            android:layout_marginEnd="5dp"
+            android:visibility="gone"
+            android:contentDescription="@string/app_name"
+            android:padding="5dp"
+            android:src="@drawable/edit" />
     </LinearLayout>
 
 </RelativeLayout><!--

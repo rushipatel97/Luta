@@ -15,7 +15,6 @@ import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
-import android.text.format.DateUtils;
 import android.text.util.Linkify;
 import android.util.Patterns;
 import android.util.TypedValue;
@@ -188,9 +187,7 @@ public class Commons {
     public static final String dynamicLink = "https://treeCanada.page.link";
     public static final Linkify.TransformFilter filter = (match, url) -> match.group();
     public static final Pattern HASH_TAG_PATTERN = Pattern.compile("(?<![a-zA-Z0-9_])#(?=[0-9_]*[a-zA-Z])[a-zA-Z0-9_]+");
-    public static final Pattern URL_PATTERN = Pattern.compile("(^|[\\s.:;?\\-\\]<\\(])" +
-            "((https?://|www\\.|pic\\.)[-\\w;/?:@&=+$\\|\\_.!~*\\|'()\\[\\]%#,☺]+[\\w/#](\\(\\))?)" +
-            "(?=$|[\\s',\\|\\(\\).:;?\\-\\[\\]>\\)])");
+    public static final Pattern URL_PATTERN = Pattern.compile("(^|[\\s.:;?\\-\\]<\\(])" + "((https?://|www\\.|pic\\.)[-\\w;/?:@&=+$\\|\\_.!~*\\|'()\\[\\]%#,☺]+[\\w/#](\\(\\))?)" + "(?=$|[\\s',\\|\\(\\).:;?\\-\\[\\]>\\)])");
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -379,13 +376,11 @@ public class Commons {
     }
 
     public static boolean readWritePremissionCheck(Context context) {
-        return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
-                ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED;
+        return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || ContextCompat.checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED;
     }
 
     public static void callReadWritePermission(Context context) {
-        ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
+        ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.READ_EXTERNAL_STORAGE}, 1);
     }
 
     public static String getDateString(long timeStamp) {
@@ -644,17 +639,11 @@ public class Commons {
     }
 
     public static boolean galleryPermissionCheck(Context context) {
-        return checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
-                checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED ||
-                checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED;
+        return checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED || checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED;
     }
 
     public static void callGalleryPermission(Context context) {
-        ActivityCompat.requestPermissions((Activity) context,
-                new String[]{Manifest.permission.READ_EXTERNAL_STORAGE,
-                        Manifest.permission.WRITE_EXTERNAL_STORAGE,
-                        Manifest.permission.CAMERA},
-                MY_PERMISSIONS_REQUEST_GALLERY);
+        ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_GALLERY);
     }
 
     public static String store(Bitmap bm, String fileName) {
@@ -734,9 +723,7 @@ public class Commons {
         createNewTrip("");
 
         String carType = "0";
-        DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0,
-                userId, getCurrentDateApi(), String.valueOf(distance), modeOfTransportation, "",
-                carType, 1, System.currentTimeMillis()/1000);
+        DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0, userId, getCurrentDateApi(), String.valueOf(distance), modeOfTransportation, "", carType, 1, System.currentTimeMillis() / 1000);
 
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
@@ -842,8 +829,7 @@ public class Commons {
 
     public static boolean checkActivityPermission(Context context) {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION)
-                    != PackageManager.PERMISSION_GRANTED) {
+            if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) {
                 Intent startIntent = new Intent(context, PermissionRationalActivity.class);
                 ((RBCHomeScreen) context).startActivityForResult(startIntent, 113);
                 return false;
@@ -889,7 +875,10 @@ public class Commons {
         try {
             Date initDate = new SimpleDateFormat("dd-MM-yyyy").parse(date);
             if (initDate != null) {
-                return DateUtils.isToday(initDate.getTime()) || (initDate.getTime() == yesterday().getTime());
+                long difference = initDate.getTime() - (initDate.getTime() - (15 * 24 * 60 * 60 * 1000));
+                int days = (int) (difference / (1000 * 60 * 60 * 24));
+                return days <= 28;
+                //return DateUtils.isToday(initDate.getTime()) || (initDate.getTime() == yesterday().getTime());
             }
         } catch (ParseException e) {
             e.printStackTrace();

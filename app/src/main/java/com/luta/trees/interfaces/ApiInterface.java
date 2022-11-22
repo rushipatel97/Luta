@@ -73,6 +73,9 @@ public interface ApiInterface {
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AutoMobileAuditModel autoMobileAuditModel);
 
     @PUT
+    Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body FlightModel autoMobileAuditModel);
+
+    @PUT
     Call<JsonElement> putserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body UserCarModel userCarModel);
 
     @PUT

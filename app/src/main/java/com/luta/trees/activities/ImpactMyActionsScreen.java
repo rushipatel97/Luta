@@ -118,7 +118,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(6, false, false, sustainabilityModels.get(0).daily_commute_hint));
                 }
 
-                if (!userModel.eat_meat.equalsIgnoreCase("0")) {
+                if (userModel.eat_meat.equalsIgnoreCase("1")) {
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).food_hint));
                 }
 

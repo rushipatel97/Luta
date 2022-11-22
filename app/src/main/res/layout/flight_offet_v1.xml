@@ -31,9 +31,8 @@
             android:rotation="180"
             android:layout_centerVertical="true"
             android:src="@drawable/left_right"
-            android:tint="@color/headertint"
-            app:tint="@color/white"
-            android:contentDescription="@string/app_name" />
+            android:contentDescription="@string/app_name"
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"

@@ -106,7 +106,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 finish();
                 return;
             }
-            Intent intent = new Intent(this, FlightControlV1.class);
+            Intent intent = new Intent(this, FoodControlV1.class);
             startActivity(intent);
         });
 
@@ -250,14 +250,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             if (models == null || models.size() == 0) {
                 isFromKey = true;
                 if (vehicleType == 2) {
-                    getGasolineCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                            carMakeText.getText().toString().trim(), gasolineGetModelApi);
+                    getGasolineCarModel(AddCar.this, carYearText.getText().toString().trim(), carMakeText.getText().toString().trim(), gasolineGetModelApi);
                 } else if (vehicleType == 1) {
-                    getHybridCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                            carMakeText.getText().toString().trim(), pGetModelApi);
+                    getHybridCarModel(AddCar.this, carYearText.getText().toString().trim(), carMakeText.getText().toString().trim(), pGetModelApi);
                 } else {
-                    getElectricalCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                            carMakeText.getText().toString().trim(), eGetModelApi);
+                    getElectricalCarModel(AddCar.this, carYearText.getText().toString().trim(), carMakeText.getText().toString().trim(), eGetModelApi);
                 }
                 return;
             }
@@ -283,7 +280,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 setResult(RESULT_OK);
                 finish();
             } else if (isOnBoarding) {
-                Intent intent = new Intent(this, FlightControlV1.class);
+                Intent intent = new Intent(this, FoodControlV1.class);
                 startActivity(intent);
             } else {
                 Intent intent = new Intent();
@@ -311,8 +308,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model + " " +
-                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
+                models.add(carModels.get(i).car_model + " " + String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
             setSpinner(3);
         } else if (apiTag.equalsIgnoreCase(pGetMakeApi)) {
@@ -345,8 +341,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model + " " +
-                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
+                models.add(carModels.get(i).car_model + " " + String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
             setSpinner(3);
         } else if (apiTag.equalsIgnoreCase(gasolineGetYearApi)) {
@@ -370,8 +365,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
             carModels = CarModel.getCarModels(jsonElement);
             models = new ArrayList<>();
             for (int i = 0; i < carModels.size(); i++) {
-                models.add(carModels.get(i).car_model + " " +
-                        String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
+                models.add(carModels.get(i).car_model + " " + String.format("%.2f", carModels.get(i).engine_size) + " " + carModels.get(i).transmission);
             }
 
             setSpinner(3);
@@ -438,14 +432,11 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                     carMakeText.setText(makes.get(i));
 
                     if (vehicleType == 2) {
-                        getGasolineCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                                makes.get(i), gasolineGetModelApi);
+                        getGasolineCarModel(AddCar.this, carYearText.getText().toString().trim(), makes.get(i), gasolineGetModelApi);
                     } else if (vehicleType == 1) {
-                        getHybridCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                                makes.get(i), pGetModelApi);
+                        getHybridCarModel(AddCar.this, carYearText.getText().toString().trim(), makes.get(i), pGetModelApi);
                     } else {
-                        getElectricalCarModel(AddCar.this, carYearText.getText().toString().trim(),
-                                makes.get(i), eGetModelApi);
+                        getElectricalCarModel(AddCar.this, carYearText.getText().toString().trim(), makes.get(i), eGetModelApi);
                     }
                 }
 

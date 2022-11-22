@@ -338,8 +338,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="32.5dp"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/info"
-                android:tint="@color/appGreen" />
+                android:src="@drawable/right_arrow" />
 
             <RelativeLayout
                 android:id="@+id/rel5"
@@ -413,8 +412,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="32.5dp"
                 android:contentDescription="@string/app_name"
-                android:src="@drawable/info"
-                android:tint="@color/appGreen" />
+                android:src="@drawable/right_arrow" />
 
             <RelativeLayout
                 android:id="@+id/rel1"
@@ -424,6 +422,7 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="20dp"
+                android:layout_marginBottom="20dp"
                 android:background="@drawable/impact_rect"
                 android:gravity="center|start">
 
@@ -483,7 +482,6 @@
                 android:layout_height="94dp"
                 android:layout_below="@+id/rel1"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="80dp"
                 android:background="@drawable/impact_rect"

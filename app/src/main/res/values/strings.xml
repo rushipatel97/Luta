@@ -582,7 +582,7 @@
     <string name="app_tour">App Tour</string>
     <string name="select_all">Select All</string>
     <string name="annual_impact_report">Annual Impact Report</string>
-    <string name="get_ninspired">Get\nInspired</string>
+    <string name="get_ninspired">Inspire\nOthers</string>
     <string name="branch_code">Branch Code</string>
     <string name="my_branch">My Branch</string>
     <string name="search_by_name">Search by name</string>
@@ -601,4 +601,9 @@
     <string name="verify_account_message">Verification email was sent successfully. Please check your email for the verification link. Please also check your spam filter.</string>
     <string name="resend_email">Resend Email</string>
     <string name="send_logs">Send Logs</string>
+    <string name="campaigns">Campaigns</string>
+    <string name="current">Current</string>
+    <string name="super_influencers">Super Influencers</string>
+    <string name="i_don_t_have_an_ac">I don’t have an AC</string>
+    <string name="flight_impact">Flight Impact</string>
 </resources>

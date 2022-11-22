@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Users earn points every time they engage on the RBC Community Hub."
+        android:text="Users earn points every time they engage on the Tree Canada Community Hub."
         android:textColor="@color/black"
         android:textSize="20dp" />
 

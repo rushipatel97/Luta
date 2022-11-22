@@ -162,12 +162,12 @@ public class IntroScreens extends BaseActivity {
                 finish();
                 return;
             }
-            if (!flightAdded) {
+            /*if (!flightAdded) {
                 Intent intent = new Intent(this, FlightControlV1.class);
                 startActivity(intent);
                 finish();
                 return;
-            }
+            }*/
             if (!foodAdded) {
                 Intent intent = new Intent(this, FoodControlV1.class);
                 startActivity(intent);

@@ -43,12 +43,24 @@
             android:id="@+id/addDataIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
             android:contentDescription="@string/app_name"
             android:padding="5dp"
+            android:layout_toStartOf="@+id/settingsImageView"
             android:scaleType="fitCenter"
             android:src="@drawable/ic_baseline_add_24"
+            app:tint="@color/headertint" />
+
+        <ImageView
+            android:id="@+id/settingsImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/settings"
             app:tint="@color/headertint" />
 
     </RelativeLayout>

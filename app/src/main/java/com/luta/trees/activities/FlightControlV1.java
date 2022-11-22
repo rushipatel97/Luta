@@ -19,6 +19,7 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
 
     private int whichIndex = 1;
     private UserModel userModel;
+    private boolean isUpdateBoarding;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -27,6 +28,8 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
+
+        isUpdateBoarding = getIntent().getBooleanExtra("isUpdateBoarding", false);
 
         ImageView oneTo5TextView = findViewById(R.id.oneTo5TextView);
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
@@ -63,6 +66,12 @@ public class FlightControlV1 extends BaseActivity implements ResponseInterface {
                 }
             }*/
         } else if (apiTag.equalsIgnoreCase(Commons.updateUser)) {
+            if (isUpdateBoarding) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
             LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis() - (2 * 60 * 60 * 1000)).apply();
 

@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+
 import static com.luta.trees.utils.Commons.round;
 
 import android.content.Context;
@@ -28,6 +29,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
     private final ArrayList<LeaderBoardModel> models;
     public int which;
     private final boolean showRankImage;
+    public boolean isSearch;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -79,15 +81,23 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
         }
 
-        holder.rankingsTextView.setText(String.valueOf((position + 4)));
+        if (isSearch) {
+            holder.rankingsTextView.setText(String.valueOf((leaderBoardModel.current_rank)));
+        } else {
+            holder.rankingsTextView.setText(String.valueOf((position + 4)));
+        }
 
         int rank;
-        if (which == 1) {
-            rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
-        } else if (which == 2) {
-            rank = Integer.parseInt(leaderBoardModel.current_weekly_rank) - Integer.parseInt(leaderBoardModel.previous_weekly_rank);
+        if (isSearch) {
+            rank = leaderBoardModel.current_rank - leaderBoardModel.previous_rank;
         } else {
-            rank = Integer.parseInt(leaderBoardModel.current_monthly_rank) - Integer.parseInt(leaderBoardModel.previous_monthly_rank);
+            if (which == 1) {
+                rank = Integer.parseInt(leaderBoardModel.current_all_time_rank) - Integer.parseInt(leaderBoardModel.previous_all_time_rank);
+            } else if (which == 2) {
+                rank = Integer.parseInt(leaderBoardModel.current_weekly_rank) - Integer.parseInt(leaderBoardModel.previous_weekly_rank);
+            } else {
+                rank = Integer.parseInt(leaderBoardModel.current_monthly_rank) - Integer.parseInt(leaderBoardModel.previous_monthly_rank);
+            }
         }
 
         holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 1) + context.getString(R.string.kg));
@@ -119,4 +129,3 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         return models.size();
     }
 }
-

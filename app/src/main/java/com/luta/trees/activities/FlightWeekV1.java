@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -11,6 +12,7 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.FlightModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
@@ -29,6 +31,18 @@ public class FlightWeekV1 extends BaseActivity implements ResponseInterface {
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
         TextView nextButton = findViewById(R.id.nextButton);
 
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(view -> finish());
+
+        boolean inAppEdit = getIntent().getBooleanExtra("inAppEdit", false);
+        boolean isEdit = getIntent().getBooleanExtra("isEdit", false);
+
+        if (inAppEdit) {
+            backIcon.setVisibility(View.VISIBLE);
+        } else {
+            backIcon.setVisibility(View.GONE);
+        }
+
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
             setView(oneTo5TextView, sixTo10TextView);
@@ -43,9 +57,15 @@ public class FlightWeekV1 extends BaseActivity implements ResponseInterface {
 
             if (whichIndex == 1) {
                 Intent intent = new Intent(this, FlightOffsetV1.class);
+                intent.putExtra("isEdit", isEdit);
+                intent.putExtra("inAppEdit", inAppEdit);
+                if (isEdit){
+                    FlightModel model = getIntent().getParcelableExtra("model");
+                    intent.putExtra("model", model);
+                }
                 startActivityForResult(intent, 112);
             } else {
-                LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis()/1000).apply();
+                LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis() / 1000).apply();
 
                 setResult(RESULT_OK);
                 finish();

@@ -24,6 +24,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     private ArrayList<DailyEngagementModel> dailyEngagementModels;
     //private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
     public boolean isOnBoarding;
+    public boolean isOnBoardingEdit;
     public boolean isToday;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
@@ -36,6 +37,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         private final TextView ghglabelTextView;
         private final ImageView imageView;
         private final ImageView moreImageView;
+        private final ImageView editImageView;
 
         MyViewHolder(View view) {
             super(view);
@@ -48,6 +50,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             ghglabelTextView = view.findViewById(R.id.ghglabelTextView);
             imageView = view.findViewById(R.id.imageView);
             moreImageView = view.findViewById(R.id.moreImageView);
+            editImageView = view.findViewById(R.id.editImageView);
         }
     }
 
@@ -139,6 +142,16 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             if (isToday || isOnBoarding) {
                 showAlertForactions(dailyEngagementModel, position);
             }
+        });
+
+        if (isOnBoardingEdit){
+            holder.editImageView.setVisibility(View.VISIBLE);
+        }else{
+            holder.editImageView.setVisibility(View.GONE);
+        }
+
+        holder.editImageView.setOnClickListener(view -> {
+            showAlertForactions(dailyEngagementModel, position);
         });
     }
 

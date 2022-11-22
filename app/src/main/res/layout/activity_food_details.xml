@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/headerbackground">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/food_impact"
+            android:textColor="@color/headertint"
+            android:textSize="16dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/headertint" />
+
+        <ImageView
+            android:id="@+id/infoImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_toStartOf="@+id/settingsImageView"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/info"
+            app:tint="@color/headertint" />
+
+        <ImageView
+            android:id="@+id/settingsImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/settings"
+            app:tint="@color/headertint" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+
+    </RelativeLayout>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/linearLayout"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        android:weightSum="2">
+
+        <TextView
+            android:id="@+id/thisWeekTextWeek"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="7.55dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_rounded"
+            android:backgroundTint="@color/edittext_background"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="This Week"
+            android:textSize="22dp" />
+
+        <TextView
+            android:id="@+id/runningTotalTextView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="7.5dp"
+            android:layout_marginEnd="15dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_rounded"
+            android:backgroundTint="@color/graphYellow"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="5dp"
+            android:text="Running Total\n220 kgs"
+            android:textColor="@color/white"
+            android:textSize="22dp" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:id="@+id/linearLayout2"
+        android:layout_width="match_parent"
+        android:layout_height="180dp"
+        android:layout_below="@+id/linearLayout"
+        android:layout_marginTop="20dp"
+        android:visibility="gone"
+        android:weightSum="2">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="7.5dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_rounded"
+            android:backgroundTint="@color/graphBlue"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="Edit Data"
+            android:textColor="@color/white"
+            android:textSize="22dp" />
+
+        <TextView
+            android:id="@+id/changeInitialResponse"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="7.5dp"
+            android:layout_marginEnd="15dp"
+            android:layout_weight="1"
+            android:background="@drawable/background_rounded"
+            android:backgroundTint="@color/lightYellow"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:lineSpacingExtra="5dp"
+            android:text="Change Initial Response"
+            android:textSize="22dp" />
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/thisweekResponseButton"
+        android:layout_below="@+id/linearLayout2"
+        android:layout_marginTop="10dp" />
+
+    <TextView
+        android:visibility="gone"
+        android:id="@+id/nodataTextView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textSize="12dp"
+        android:fontFamily="@font/poppins_regular"
+        android:text="No food impact added"
+        android:layout_above="@+id/thisweekResponseButton"
+        android:layout_below="@+id/linearLayout2" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/thisweekResponseButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginVertical="20dp"
+        android:background="@drawable/selected_button"
+        android:text="This Week"
+        android:textAllCaps="false"
+        android:visibility="gone"
+        android:textSize="14dp"
+        android:textColor="@color/white" />
+</RelativeLayout>

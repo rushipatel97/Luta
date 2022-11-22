@@ -26,6 +26,8 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
     private int whichIndex = 0;
     private int flightOption = 0;
     private boolean isFirst = true;
+    private FlightModel model;
+    private boolean inAppEdit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,6 +40,19 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
         EditText provinceEditText = findViewById(R.id.provinceEditText);
         EditText kmsEditText = findViewById(R.id.kmsEditText);
         NDSpinner citySpinner = findViewById(R.id.citySpinner);
+
+        boolean isEdit = getIntent().getBooleanExtra("isEdit", false);
+        inAppEdit = getIntent().getBooleanExtra("inAppEdit", false);
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+
+        if (inAppEdit) {
+            backIcon.setVisibility(View.VISIBLE);
+        } else {
+            backIcon.setVisibility(View.GONE);
+        }
+
+        backIcon.setOnClickListener(view -> finish());
 
         ArrayList<String> trips = new ArrayList<>();
         trips.add(getResources().getString(R.string.business));
@@ -79,6 +94,30 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             setView(sixTo10TextView, oneTo5TextView);
         });
 
+        if (isEdit) {
+            model = getIntent().getParcelableExtra("model");
+
+            kmsEditText.setText(model.air_distance);
+
+            if (model.flight_option.equalsIgnoreCase("0")) {
+                provinceEditText.setText(getResources().getString(R.string.business));
+            } else if (model.flight_option.equalsIgnoreCase("1")) {
+                provinceEditText.setText(getResources().getString(R.string.firstclass));
+            } else if (model.flight_option.equalsIgnoreCase("2")) {
+                provinceEditText.setText(getResources().getString(R.string.economy));
+            }
+
+            flightOption = Integer.parseInt(model.flight_option);
+
+            whichIndex = Integer.parseInt(model.travel_mode);
+
+            if (whichIndex == 0) {
+                oneTo5TextView.performClick();
+            } else {
+                sixTo10TextView.performClick();
+            }
+        }
+
         nextButton.setOnClickListener(view -> {
 
             String kms = kmsEditText.getText().toString().trim();
@@ -101,7 +140,12 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             flightModel.flight_option = String.valueOf(flightOption);
             flightModel.travel_mode = String.valueOf(whichIndex);
 
-            addFlightAudit(this, flightModel, addFlight);
+            if (isEdit) {
+                flightModel.id = model.id;
+                updateFlightAudit(this, flightModel, addFlight);
+            } else {
+                addFlightAudit(this, flightModel, addFlight);
+            }
         });
     }
 
@@ -120,6 +164,8 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
 
     @Override
     public void onBackPressed() {
-
+        if (inAppEdit) {
+            super.onBackPressed();
+        }
     }
 }
