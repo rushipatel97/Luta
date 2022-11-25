@@ -364,10 +364,10 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (checkLocationPermission(this)) {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You will receive notification every following day in the morning at 11am ET to confirm your carbon impact. You can edit the data by midnight ET.");
+            nodataTextView.setText("You can edit your daily commute impact calculated automatically by location tracking anytime up to past four weeks.");
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You will receive notification every following day in the morning at 11 a.m. ET to confirm your carbon impact. You can edit the data by midnight ET. Should you like to start automated calculation of the impact, provide the App the Location permission with “Always On” in your phone’s Settings.");
+            nodataTextView.setText("You can edit your daily commute impact anytime up to past four weeks. Alternatively, if your mode of commute has changed from your initial interview response you can edit it by using the gear icon on the top right corner of the screen.");
         }
 
         boolean isToday = isToday(dateText.getText().toString());

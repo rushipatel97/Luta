@@ -88,6 +88,7 @@ public class FoodDetailsScreen extends BaseActivity implements ResponseInterface
             if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
                 Intent intent = new Intent(this, FoodEatV1.class);
                 intent.putExtra("isUpdateResponse", true);
+                intent.putExtra("eat_beef_or_lamb", userModel.eat_beef_or_lamb);
                 startActivityForResult(intent, 121);
             }
         });

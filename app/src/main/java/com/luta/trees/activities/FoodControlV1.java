@@ -37,6 +37,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         oneTo5TextView = findViewById(R.id.oneTo5TextView);
         sixTo10TextView = findViewById(R.id.sixTo10TextView);
         sixTo11TextView = findViewById(R.id.sixTo11TextView);
+        TextView titleTextView = findViewById(R.id.titleTextView);
         TextView nextButton = findViewById(R.id.nextButton);
         messageTextView = findViewById(R.id.messageTextView);
         messageTextView2 = findViewById(R.id.messageTextView2);
@@ -75,6 +76,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
 
         if (isUpdateResponse){
             nextButton.setText("Save");
+            titleTextView.setText("Initial Interview Response");
         }
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);

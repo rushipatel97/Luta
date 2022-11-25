@@ -54,7 +54,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="What did you eat mostly this week?"
+        android:text="Did you eat red meat this week?"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -78,7 +78,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Mostly Red Meat (beef and lamb)"
+        android:text="Yes"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -103,7 +103,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Mostly White Meat (chicken, fish)"
+        android:text="No"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

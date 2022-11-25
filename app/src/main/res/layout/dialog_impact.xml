@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Emissions from your daily commute require daily quick confirmation.\n\n\u2022 Emissions from food and flights require weekly quick confirmation.\n\n\u2022 Emissions from furnace and air conditioner are effective January 1st per the initial interview responses."
+        android:text="\u2022 Emissions from your commute, updated on daily basis.\n\n\u2022 Emissions from your food, updated on weekly basis.\n\n\u2022 You can add your air travel impact whenever you fly.\n\n\u2022 Emissions from your furnace and air conditioner are effective January 1st per the initial interview response."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

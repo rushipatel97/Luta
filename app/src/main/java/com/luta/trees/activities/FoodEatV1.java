@@ -54,6 +54,18 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
             nextButton.setText("Save");
         }
 
+        boolean isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
+
+        if (isUpdateResponse) {
+            String eat_beef_or_lamb = getIntent().getStringExtra("eat_beef_or_lamb");
+            if (eat_beef_or_lamb != null && eat_beef_or_lamb.equalsIgnoreCase("0")) {
+                oneTo5TextView.performClick();
+            } else {
+                sixTo10TextView.performClick();
+            }
+        }
+
+
         nextButton.setOnClickListener(view -> {
             if (isEdit) {
                 foodM.eat_meat = "1";
@@ -61,7 +73,6 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                 updateFood(this, foodM, "updateFood");
             } else {
 
-                boolean isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
 
                 if (isUpdateResponse) {
                     userModel.eat_meat = "1";

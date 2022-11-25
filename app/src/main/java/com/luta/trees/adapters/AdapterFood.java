@@ -25,7 +25,7 @@ import java.util.Date;
 
 public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> {
 
-    private Context context;
+    private final Context context;
     private final ArrayList<FoodModel> models;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
@@ -65,14 +65,21 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
             holder.editImageView.setVisibility(View.GONE);
         }
 
-        holder.dateTextView.setText(toDate2(model.creationTimestamp));
+        Date newDate = new Date((model.creationTimestamp) - 604800); // 7 * 24 * 60 * 60 * 1000
+        holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate2(model.creationTimestamp));
 
         double emission = round(model.ghg_emission, 2);
 
         if (model.eat_meat.equalsIgnoreCase("0")) {
             holder.textView.setText("Vegetarian: " + emission + "kgs");
         } else if (model.eat_meat.equalsIgnoreCase("1")) {
-            holder.textView.setText("Non-Vegetarian: " + emission + "kgs");
+            if (model.eat_beef_or_lamb.equalsIgnoreCase("0")) {
+                holder.textView.setText("Non-Vegetarian (Mostly Red Meat): " + emission + "kgs");
+            } else {
+                //holder.textView.setText("Non-Vegetarian (Mostly White Meat): " + emission + "kgs");
+                holder.textView.setText("Non-Vegetarian: " + emission + "kgs");
+            }
+
         } else if (model.eat_meat.equalsIgnoreCase("2")) {
             holder.textView.setText("Vegan: " + emission + "kgs");
         } else {
@@ -83,7 +90,7 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
             Intent intent = new Intent(context, FoodEatV1.class);
             intent.putExtra("model", model);
             intent.putExtra("isEdit", true);
-            ((Activity)context).startActivityForResult(intent, 121);
+            ((Activity) context).startActivityForResult(intent, 121);
         });
     }
 
@@ -96,9 +103,9 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
         Date date = new Date(timestamp * 1000);
         return new SimpleDateFormat("dd-MM-yyyy").format(date);
     }
+
     private String toDate2(long timestamp) {
         Date date = new Date(timestamp * 1000);
         return new SimpleDateFormat("dd MMM, yyyy").format(date);
     }
 }
-
