@@ -108,6 +108,19 @@
         android:textSize="13dp" />
 
     <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/sixTo10TextView"
+        android:layout_marginTop="10dp"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="10dp"
+        android:text="The system uses the white meat carbon impact as your default. If you ate red meat this week, you can change your response."
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <TextView
         android:id="@+id/nextButton"
         android:layout_width="match_parent"
         android:layout_height="45dp"

@@ -72,9 +72,10 @@ public class WebViewActivity extends BaseActivity {
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
-            //myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://carboncalculator.lutaapp.com/public/privacypolicy");
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Privacy%20Policy%20-%20TC%20app%20(17%20May%2022).pdf");
+            myWebView.loadUrl("https://treecanada.lutaapp.com/privacypolicy");
+            //myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Privacy%20Policy%20-%20TC%20app%20(17%20May%2022).pdf");
             /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
