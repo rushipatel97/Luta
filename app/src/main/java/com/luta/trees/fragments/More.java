@@ -32,6 +32,7 @@ import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.UpdateProfile;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.activities.WelcomeScreen;
+import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -148,6 +149,10 @@ public class More extends Fragment {
                     .addOnCompleteListener(task -> {
                         progressDialog.dismiss();
                         if (task.isSuccessful()) {
+
+                            BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://luta-development.s3.ca-central-1.amazonaws.com/images/1680083175social_butterfly.png", "3");
+                            ((RBCHomeScreen)getActivity()).postUserBadges(getActivity(), badgeModel, "badgeModel");
+
                             String shortLink = task.getResult().getShortLink().toString();
 
                             Intent shareIntent = new Intent();

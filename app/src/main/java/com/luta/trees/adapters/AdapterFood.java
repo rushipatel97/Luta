@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.getStringSelectedAns;
 import static com.luta.trees.utils.Commons.isToday;
 import static com.luta.trees.utils.Commons.round;
 
@@ -27,11 +28,15 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
 
     private final Context context;
     private final ArrayList<FoodModel> models;
+    public String eat_beef_or_lamb;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView textView;
         private final TextView dateTextView;
+        private final TextView selectedAnsTextView;
+        private final TextView departureAirportTextView;
+        private final TextView arrivalAirportTextView;
         private final ImageView editImageView;
 
         MyViewHolder(View view) {
@@ -39,6 +44,12 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
             textView = view.findViewById(R.id.textView);
             dateTextView = view.findViewById(R.id.dateTextView);
             editImageView = view.findViewById(R.id.editImageView);
+            selectedAnsTextView = view.findViewById(R.id.selectedAnsTextView);
+            departureAirportTextView = view.findViewById(R.id.departureAirportTextView);
+            arrivalAirportTextView = view.findViewById(R.id.arrivalAirportTextView);
+
+            departureAirportTextView.setVisibility(View.GONE);
+            arrivalAirportTextView.setVisibility(View.GONE);
         }
     }
 
@@ -59,38 +70,49 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
         FoodModel model = models.get(position);
 
         String dateStr = toDate(model.creationTimestamp);
-        if (model.eat_meat.equalsIgnoreCase("1") && isToday(dateStr)) {
+        /*if (model.eat_meat.equalsIgnoreCase("1") && isToday(dateStr)) {
             holder.editImageView.setVisibility(View.VISIBLE);
         } else {
             holder.editImageView.setVisibility(View.GONE);
-        }
+        }*/
 
         Date newDate = new Date((model.creationTimestamp) - 604800); // 7 * 24 * 60 * 60 * 1000
-        holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate2(model.creationTimestamp));
+
+        if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+            holder.dateTextView.setText("This Week");
+            holder.selectedAnsTextView.setVisibility(View.GONE);
+            //holder.editImageView.setVisibility(View.GONE);
+            // holder.selectedAnsTextView.setText(getStringSelectedAns(model.eat_meat, model.eat_beef_or_lamb));
+        } else {
+            holder.selectedAnsTextView.setVisibility(View.GONE);
+            holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate2(model.creationTimestamp));
+        }
 
         double emission = round(model.ghg_emission, 2);
-
         if (model.eat_meat.equalsIgnoreCase("0")) {
-            holder.textView.setText("Vegetarian: " + emission + "kgs");
+            holder.textView.setText("Red Meat Lover: " + emission + "kgs");
         } else if (model.eat_meat.equalsIgnoreCase("1")) {
-            if (model.eat_beef_or_lamb.equalsIgnoreCase("0")) {
-                holder.textView.setText("Non-Vegetarian (Mostly Red Meat): " + emission + "kgs");
-            } else {
-                //holder.textView.setText("Non-Vegetarian (Mostly White Meat): " + emission + "kgs");
-                holder.textView.setText("Non-Vegetarian: " + emission + "kgs");
-            }
-
+            holder.textView.setText("No Red Meat Diet (No beef, lamb): " + emission + "kgs");
         } else if (model.eat_meat.equalsIgnoreCase("2")) {
+            holder.textView.setText("Vegetarian: " + emission + "kgs");
+        } else if (model.eat_meat.equalsIgnoreCase("3")) {
             holder.textView.setText("Vegan: " + emission + "kgs");
         } else {
             holder.textView.setText(emission + "kgs");
         }
 
         holder.editImageView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, FoodEatV1.class);
-            intent.putExtra("model", model);
-            intent.putExtra("isEdit", true);
-            ((Activity) context).startActivityForResult(intent, 121);
+            if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+                Intent intent = new Intent(context, FoodEatV1.class);
+                intent.putExtra("isUpdateResponse", true);
+                intent.putExtra("eat_beef_or_lamb", eat_beef_or_lamb);
+                ((Activity) context).startActivityForResult(intent, 121);
+            }else{
+                Intent intent = new Intent(context, FoodEatV1.class);
+                intent.putExtra("model", model);
+                intent.putExtra("isEdit", true);
+                ((Activity) context).startActivityForResult(intent, 121);
+            }
         });
     }
 

@@ -14,10 +14,13 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.StatesListModel;
 import com.luta.trees.utils.NDSpinner;
 
@@ -34,9 +37,16 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
     private ArrayList<String> country = new ArrayList<>();
     private ArrayList<String> cities = new ArrayList<>();
     private boolean isFirst;
+    boolean isUpdateIntro = false;
+    private AirConditionAuditModel acUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_address_que_v1);
 
@@ -67,7 +77,9 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
                 Intent intent = new Intent(this, CentralAcAuditV1.class);
                 intent.putExtra("stateName", provinceEditText.getText().toString().trim());
                 intent.putExtra("cityName", cityEditText.getText().toString().trim());
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("acUpdateModel", acUpdateModel);
+                startActivityForResult(intent, 121);
             }
         });
 
@@ -138,6 +150,16 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
 
                 }
             });
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 121 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
         }
     }
 }

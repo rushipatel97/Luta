@@ -18,13 +18,16 @@ import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -293,6 +296,26 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             showMessage(getString(R.string.que_deleted_text));
             finish();
         } else if (apiTag.startsWith("imageuploadNew")) {
+
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            if (!msg.equalsIgnoreCase("")){
+                LayoutInflater inflater = getLayoutInflater();
+
+                View layout = inflater.inflate(R.layout.toast_message, (ViewGroup) findViewById(R.id.custom_toast_layout_id));
+                TextView text = (TextView) layout.findViewById(R.id.text);
+                text.setText(msg);
+
+                Toast toast = Toast.makeText(getApplicationContext(), msg, Toast.LENGTH_LONG);
+                toast.setView(layout);
+                toast.show();
+
+                //showMessage(msg);
+                if (!isDestroyed() && progressDialog.isShowing()) {
+                    progressDialog.dismiss();
+                }
+                return;
+            }
+
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
             urls.add(fullImageUrl);
             String[] apiTags = apiTag.split(":");
@@ -478,6 +501,10 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     }
 
     private void setCounter() {
+        if (uris.size() != urls.size()){
+            return;
+        }
+
         apiCounter = apiCounter + 1;
         if (apiCounter == total) {
 

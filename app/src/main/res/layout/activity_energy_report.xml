@@ -13,9 +13,9 @@
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="40.7dp"
+        android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/headerbackground">
+        android:background="@color/appGreen">
 
         <TextView
             android:layout_width="wrap_content"
@@ -24,7 +24,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/annual_impact_report"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="15dp" />
 
         <ImageView
@@ -33,8 +33,9 @@
             android:layout_height="40dp"
             android:padding="11dp"
             android:rotation="180"
+            android:layout_centerVertical="true"
             android:src="@drawable/cancel"
-            app:tint="@color/headertint"
+            app:tint="@color/white"
             android:contentDescription="@string/app_name" />
 
         <ImageView
@@ -77,8 +78,19 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"
-            android:layout_alignParentBottom="true"
-            android:background="@color/grey" />
+            android:layout_alignParentBottom="true"/>
+
+        <ImageView
+            android:id="@+id/settingsImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="9dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/hamburger"
+            app:tint="@color/white" />
 
     </RelativeLayout>
 

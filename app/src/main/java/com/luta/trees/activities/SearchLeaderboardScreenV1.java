@@ -67,7 +67,8 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
                         if(leaderboardType == 1){
                             leaderboardType = 2;
                         }
-                            searchCommunityLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType, "searchUsersCommunity");
+                        int fk_group_id = getIntent().getIntExtra("fk_group_id", 0);
+                            searchCommunityLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType,fk_group_id, "searchUsersCommunity");
                         //}
                     } else {
                         searchLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType, "searchUsers");

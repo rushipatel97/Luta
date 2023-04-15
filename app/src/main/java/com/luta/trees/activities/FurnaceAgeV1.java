@@ -5,18 +5,28 @@ import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.FurnaceAuditModel;
 
 public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
 
     private int furanceAge = 0;
     private ImageView oneTo5TextView, sixTo10TextView, elevenTo15TextView, fifteenPlusText;
+    boolean isUpdateIntro = false;
+    FurnaceAuditModel furnaceUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_age_earn_v1);
 
@@ -40,7 +50,9 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
         nextButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, FurnaceSelectImagesV1.class);
             intent.putExtra("furanceAge", furanceAge);
-            startActivity(intent);
+            intent.putExtra("isUpdateIntro", isUpdateIntro);
+            intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+            startActivityForResult(intent, 122);
         });
 
     }
@@ -66,6 +78,16 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
             elevenTo15TextView.setImageResource(R.drawable.selected_radio_button);
         } else if (i == 3) {
             fifteenPlusText.setImageResource(R.drawable.selected_radio_button);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 122 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
         }
     }
 }

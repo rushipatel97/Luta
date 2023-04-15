@@ -16,6 +16,7 @@ import androidx.fragment.app.Fragment;
 import com.luta.trees.R;
 import com.luta.trees.activities.CampaignsScreen;
 import com.luta.trees.activities.CommunityLeaderboard;
+import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -49,6 +50,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel4 = view.findViewById(R.id.rel4);
+        RelativeLayout rel111 = view.findViewById(R.id.rel111);
         /*valueTextView = view.findViewById(R.id.totalImpactTextView);
         valueTextView1 = view.findViewById(R.id.netImpactTextView);
 
@@ -84,6 +86,11 @@ public class HomeV1 extends Fragment {
         rel4.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), CommunityLeaderboard.class);
             intent.putExtra("userModel", userModel);
+            startActivity(intent);
+        });
+
+        rel111.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ContestsScreen.class);
             startActivity(intent);
         });
     }

@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/headerbackground">
+        android:background="@color/appGreen">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,7 +19,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/profile"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="16.5dp" />
 
         <ImageView
@@ -31,7 +31,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -60,8 +60,8 @@
                 android:layout_marginEnd="16dp"
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitXY"
-                android:tint="@color/appGreen"
-                android:src="@drawable/nobottom_background_border" />
+                android:src="@drawable/nobottom_background_border"
+                android:tint="@color/appGreen" />
 
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/profileImageView"
@@ -88,17 +88,51 @@
                 android:layout_marginEnd="16dp"
                 android:background="#EFEFEF" />
 
+            <RelativeLayout
+                android:id="@+id/privateRelativeLayout"
+                android:background="@drawable/edittext_background"
+                android:backgroundTint="@color/view1"
+                android:layout_width="wrap_content"
+                android:gravity="center"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="130dp"
+                android:layout_marginEnd="30dp"
+                android:layout_height="30dp">
+
+                <TextView
+                    android:id="@+id/privateTextView"
+                    android:layout_width="80dp"
+                    android:layout_height="25dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="Private"
+                    android:textColor="@color/white"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:id="@+id/tickImageView"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:layout_marginStart="-17.5dp"
+                    android:layout_toEndOf="@+id/privateTextView"
+                    android:contentDescription="@string/app_name"
+                    android:padding="7dp"
+                    android:visibility="gone"
+                    android:layout_marginTop="-1.5dp"
+                    android:src="@drawable/tick_new" />
+            </RelativeLayout>
+
             <ImageView
                 android:id="@+id/blockUserImageView"
                 android:layout_width="25dp"
                 android:layout_height="25dp"
+                android:layout_alignParentEnd="true"
                 android:layout_marginTop="130dp"
                 android:layout_marginEnd="25dp"
-                android:tint="@color/red"
-                android:layout_alignParentEnd="true"
                 android:contentDescription="@string/app_name"
                 android:padding="3dp"
-                android:src="@drawable/blockuser" />
+                android:src="@drawable/blockuser"
+                android:tint="@color/red" />
 
             <RelativeLayout
                 android:id="@+id/profileRelativeLayout"
@@ -127,14 +161,30 @@
                         android:textFontWeight="600"
                         android:textSize="18dp" />
 
-                    <TextView
-                        android:id="@+id/designationTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_medium"
-                        android:textColor="#5B5B5B"
-                        android:textFontWeight="400"
-                        android:textSize="12dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:gravity="center"
+                        android:layout_height="wrap_content">
+
+                        <TextView
+                            android:id="@+id/designationTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_medium"
+                            android:textColor="#5B5B5B"
+                            android:textFontWeight="400"
+                            android:textSize="12dp" />
+
+                        <ImageView
+                            android:id="@+id/dialog1"
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:src="@drawable/info"
+                            android:padding="3.5dp"
+                            android:tint="#5B5B5B"
+                            android:contentDescription="@string/app_name" />
+
+                    </LinearLayout>
 
                     <RelativeLayout
                         android:layout_width="wrap_content"
@@ -158,13 +208,37 @@
                     </RelativeLayout>
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/badgeCountTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_medium"
+                    android:layout_below="@+id/nameLinearLayout"
+                    android:textColor="@color/appGreen"
+                    android:gravity="center"
+                    android:layout_marginTop="10dp"
+                    android:layout_centerHorizontal="true"
+                    android:textFontWeight="400"
+                    android:textSize="12dp" />
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/badgesRecyclerView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="10dp"
+                    android:layout_centerHorizontal="true"
+                    android:layout_below="@+id/badgeCountTextView"
+                    android:nestedScrollingEnabled="false"
+                    android:overScrollMode="never" />
+
+                <!--android:layout_marginTop="34dp"-->
                 <LinearLayout
                     android:id="@+id/countsLinearLayout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/nameLinearLayout"
+                    android:layout_below="@+id/badgesRecyclerView"
                     android:layout_marginStart="10dp"
-                    android:layout_marginTop="34dp"
+                    android:layout_marginTop="19dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:baselineAligned="false"
@@ -172,6 +246,7 @@
                     android:weightSum="4">
 
                     <RelativeLayout
+                        android:id="@+id/followerRelativeLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -201,6 +276,7 @@
                     </RelativeLayout>
 
                     <RelativeLayout
+                        android:id="@+id/followRelativeLayout"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -241,24 +317,37 @@
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:textColor="#353635"
                             android:gravity="center"
+                            android:textColor="#353635"
                             android:textFontWeight="600"
                             android:textSize="16dp" />
 
-                        <TextView
-                            android:id="@+id/scoreTextView"
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_below="@+id/count2"
                             android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:text="@string/score"
-                            android:gravity="center"
-                            android:textColor="#979797"
-                            android:textFontWeight="400"
-                            android:textSize="13dp" />
+                            android:gravity="center">
 
+                            <TextView
+                                android:id="@+id/scoreTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="center"
+                                android:text="@string/score"
+                                android:textColor="#979797"
+                                android:textFontWeight="400"
+                                android:textSize="13dp" />
+
+                            <ImageView
+                                android:id="@+id/dialog2"
+                                android:layout_width="20dp"
+                                android:layout_height="20dp"
+                                android:padding="3.5dp"
+                                android:src="@drawable/info"
+                                android:tint="#979797" />
+                        </LinearLayout>
                     </RelativeLayout>
 
                     <RelativeLayout

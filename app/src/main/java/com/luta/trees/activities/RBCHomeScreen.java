@@ -30,6 +30,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -265,7 +266,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 notificationImageView.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText(getString(R.string.luta_community_hub));
+            titleText.setText("Community Hub");
             isEditInterests = true;
             notificationTextView.setVisibility(View.GONE);
             notificationImageView.setVisibility(View.GONE);
@@ -356,6 +357,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
             counter();
+        } else if (apiTag.equalsIgnoreCase("furnaceAudit")) {
+            ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
+            if (furnaceAuditModels.size() > 0) {
+                furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
+            }
+
+            if (impactFrag != null && impactFrag.isAdded()) {
+                impactFrag.setFurnace(furnaceAuditModel);
+            }
         } else if (apiTag.equalsIgnoreCase(Commons.airGetApi)) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
@@ -363,6 +373,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
             counter();
+        }  else if (apiTag.equalsIgnoreCase("acAuditUpdate")) {
+            ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
+            if (airConditionAuditModels.size() > 0) {
+                airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
+            }
+            if (impactFrag != null && impactFrag.isAdded()) {
+                impactFrag.setAc(airConditionAuditModel);
+            }
         } else if (apiTag.equalsIgnoreCase("getAveragedailytravel")) {
             averageEngagementModels = AverageEngagementModel.getAverageEngagements(jsonElement);
 
@@ -541,6 +559,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 setTab(2);
                 setTitleTextAndIcons(2);
+
+                showDialogForFirstTimeVisit();
             } else {
                 lastItem = rewardsTab;
                 setTab(3);
@@ -923,5 +943,16 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 //bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
             }
         });
+    }
+
+    private void showDialogForFirstTimeVisit(){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Thank you for taking the interview. If needed, you can change your initial responses by pressing the edit option available in each module.")
+                .setCancelable(false)
+                .setPositiveButton("Okay", (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

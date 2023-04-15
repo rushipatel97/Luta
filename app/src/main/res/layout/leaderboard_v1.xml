@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/headerbackground">
+        android:background="@color/appGreen">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,7 +19,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/leaderboard"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="15dp" />
 
         <ImageView
@@ -31,7 +31,18 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
+
+        <ImageView
+            android:id="@+id/groupsImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_toEndOf="@+id/backIcon"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="6dp"
+            android:src="@drawable/groups"
+            app:tint="@color/white" />
 
         <ImageView
             android:id="@+id/infoIcon"
@@ -42,19 +53,19 @@
             android:contentDescription="@string/app_name"
             android:padding="11dp"
             android:src="@drawable/info"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
 
         <ImageView
             android:id="@+id/searchIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_alignParentEnd="true"
             android:layout_centerVertical="true"
+            android:layout_alignParentEnd="true"
             android:contentDescription="@string/app_name"
             android:padding="10dp"
             android:layout_marginEnd="10dp"
             android:src="@drawable/search_new"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -429,7 +440,7 @@
                         android:layout_marginTop="-5dp"
                         android:layout_toEndOf="@+id/userImageView"
                         android:fontFamily="@font/poppins_regular"
-                        android:textColor="#979797"
+                        android:textColor="@color/white"
                         android:textSize="13dp" />
 
                     <ImageView
@@ -438,6 +449,7 @@
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="15dp"
                         android:layout_toStartOf="@+id/rankwhite"
+                        android:layout_alignParentEnd="true"
                         android:contentDescription="@string/app_name"
                         android:background="@drawable/squareranking"
                         android:textColor="#EFEFEF"
@@ -449,6 +461,7 @@
                         android:layout_height="32dp"
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="15dp"
+                        android:layout_alignParentEnd="true"
                         android:layout_toStartOf="@+id/rankwhite"
                         android:contentDescription="@string/app_name"
                         android:fontFamily="@font/poppins_regular"
@@ -460,6 +473,7 @@
                         android:id="@+id/rankwhite"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
+                        android:visibility="gone"
                         android:layout_alignParentEnd="true"
                         android:layout_marginTop="16dp"
                         android:layout_marginEnd="15dp"

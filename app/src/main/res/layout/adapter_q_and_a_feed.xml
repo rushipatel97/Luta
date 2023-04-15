@@ -37,22 +37,38 @@
             android:textFontWeight="600"
             android:textSize="15dp" />
 
-        <TextView
-            android:id="@+id/designationTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_below="@+id/userNameTextView"
+        <LinearLayout
             android:layout_marginStart="5dp"
             android:layout_marginTop="-2.5dp"
+            android:layout_width="match_parent"
             android:layout_marginEnd="10dp"
             android:layout_toStartOf="@+id/timeTextView"
             android:layout_toEndOf="@id/userImageview"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="start|center"
-            android:minHeight="40dp"
-            android:textColor="#5B5B5B"
-            android:textFontWeight="400"
-            android:textSize="12dp" />
+            android:layout_below="@+id/userNameTextView"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/designationTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="start|center"
+                android:minHeight="40dp"
+                android:textColor="#5B5B5B"
+                android:textFontWeight="400"
+                android:textSize="12dp" />
+
+            <ImageView
+                android:id="@+id/dialog1"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/info"
+                android:padding="3.5dp"
+                android:tint="#5B5B5B"
+                android:visibility="gone"
+                android:contentDescription="@string/app_name" />
+
+        </LinearLayout>
 
         <TextView
             android:id="@+id/timeTextView"
@@ -375,6 +391,18 @@
             android:textColor="#353635"
             android:textFontWeight="400"
             android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/searchImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="2.5dp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/search"
+            android:contentDescription="@string/app_name"
+            app:tint="@color/appGreen" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"

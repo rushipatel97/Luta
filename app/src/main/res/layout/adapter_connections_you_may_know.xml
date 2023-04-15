@@ -51,11 +51,12 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
+            android:backgroundTint="@color/appGreen"
             android:background="@drawable/edittext_background"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/follow"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/white"
             android:textSize="16dp" />
     </RelativeLayout>
 </RelativeLayout>

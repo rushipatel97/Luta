@@ -6,17 +6,28 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.utils.Commons;
 
 public class FurnaceControlV1 extends BaseActivity {
 
     private int whichIndex = 1;
+    boolean isUpdateIntro = false;
+    FurnaceAuditModel furnaceUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_control_v1);
 
@@ -43,10 +54,14 @@ public class FurnaceControlV1 extends BaseActivity {
 
             if (whichIndex == 1) {
                 Intent intent = new Intent(this, FurnaceAgeV1.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+                startActivityForResult(intent, 122);
             } else {
                 Intent intent = new Intent(this, FurnaceBuildingV1.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+                startActivityForResult(intent, 122);
             }
         });
     }
@@ -58,7 +73,9 @@ public class FurnaceControlV1 extends BaseActivity {
 
     @Override
     public void onBackPressed() {
-
+        if (isUpdateIntro){
+            super.onBackPressed();
+        }
     }
 
     public void showDialogForNo() {
@@ -74,5 +91,15 @@ public class FurnaceControlV1 extends BaseActivity {
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 122 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
+        }
     }
 }

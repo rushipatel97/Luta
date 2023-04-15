@@ -79,7 +79,31 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Non-Vegetarian"
+        android:text="Red Meat Lover"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/noReadMeatImageView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/oneTo5TextView"
+        android:layout_marginStart="15dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:tint="@color/appGreen"
+        android:src="@drawable/unselected_radio_button" />
+
+    <TextView
+        android:id="@+id/noReadMeatTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/oneTo5TextView"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@id/oneTo5TextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="No Red Meat Diet (No beef, lamb)"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -87,7 +111,7 @@
         android:id="@+id/sixTo10TextView"
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:layout_below="@id/oneTo5TextView"
+        android:layout_below="@id/noReadMeatImageView"
         android:layout_marginStart="15dp"
         android:layout_marginTop="5dp"
         android:contentDescription="@string/app_name"
@@ -99,7 +123,7 @@
         android:id="@+id/oneTo6extView"
         android:layout_width="wrap_content"
         android:layout_height="40dp"
-        android:layout_below="@id/oneTo5TextView"
+        android:layout_below="@id/noReadMeatImageView"
         android:layout_marginStart="5dp"
         android:layout_marginTop="5dp"
         android:layout_toEndOf="@id/sixTo10TextView"

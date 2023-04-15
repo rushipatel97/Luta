@@ -32,6 +32,8 @@ public class AdapterFlight extends RecyclerView.Adapter<AdapterFlight.MyViewHold
 
         private final TextView textView;
         private final TextView dateTextView;
+        private final TextView departureAirportTextView;
+        private final TextView arrivalAirportTextView;
         private final ImageView editImageView;
 
         MyViewHolder(View view) {
@@ -39,6 +41,8 @@ public class AdapterFlight extends RecyclerView.Adapter<AdapterFlight.MyViewHold
             textView = view.findViewById(R.id.textView);
             dateTextView = view.findViewById(R.id.dateTextView);
             editImageView = view.findViewById(R.id.editImageView);
+            departureAirportTextView = view.findViewById(R.id.departureAirportTextView);
+            arrivalAirportTextView = view.findViewById(R.id.arrivalAirportTextView);
         }
     }
 
@@ -64,6 +68,9 @@ public class AdapterFlight extends RecyclerView.Adapter<AdapterFlight.MyViewHold
         } else {
             holder.editImageView.setVisibility(View.GONE);
         }
+
+        holder.departureAirportTextView.setText("Departure: " + model.departure_airport);
+        holder.arrivalAirportTextView.setText("Arrival: " + model.arrival_airport);
 
         holder.dateTextView.setText(toDate2(model.creationTimestamp));
 

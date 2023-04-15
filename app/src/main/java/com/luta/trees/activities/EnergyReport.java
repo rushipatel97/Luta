@@ -147,6 +147,23 @@ public class EnergyReport extends AppCompatActivity {
         text3 = findViewById(R.id.text3);
         /*ImageView shareImageView = findViewById(R.id.shareImageView);
         ImageView shareImageView2 = findViewById(R.id.shareImageView2);*/
+        ImageView settingsImageView = findViewById(R.id.settingsImageView);
+
+
+        settingsImageView.setOnClickListener(v -> {
+            boolean isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
+            if (isAirConditionAdded){
+                Intent intent = new Intent(this, ACControlV1.class);
+                intent.putExtra("isUpdateIntro", true);
+                intent.putExtra("acUpdateModel", airConditionAuditModel);
+                startActivityForResult(intent, 134);
+            }else {
+                Intent intent = new Intent(this, FurnaceControlV1.class);
+                intent.putExtra("isUpdateIntro", true);
+                intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+                startActivityForResult(intent, 133);
+            }
+        });
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         youHaveText.setText(getString(R.string.hello) + userName + getString(R.string.here_is_your));

@@ -1,0 +1,262 @@
+package com.luta.trees.activities;
+
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.os.Handler;
+import android.text.Html;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import androidx.appcompat.widget.AppCompatButton;
+
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.gson.JsonElement;
+import com.luta.trees.R;
+import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.ContestModel;
+import com.luta.trees.models.ContestQuestionModel;
+import com.luta.trees.models.PostModel;
+import com.luta.trees.models.PostalModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
+
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+
+public class ContestQuestionScreen extends BaseActivity implements ResponseInterface {
+
+    private ContestModel contestModel;
+    private TextView questionTextView;
+    private TextView answer1TextView;
+    private TextView answer2TextView;
+    private TextView answer3TextView;
+    private TextView answer4TextView;
+    private TextView timerTextView;
+    private AppCompatButton nextButton;
+    private RelativeLayout mainRelativeLayout;
+    private ArrayList<ContestQuestionModel> notAnswered = new ArrayList<>();
+    private int index = 0;
+    private CountDownTimer countDownTimer;
+    private String selectedAnswer = "";
+    private int selectedView = -1;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_contests_question_screen);
+
+        contestModel = getIntent().getParcelableExtra("contestModel");
+
+        setIds();
+    }
+
+    private void setIds() {
+
+        questionTextView = findViewById(R.id.questionTextView);
+        answer1TextView = findViewById(R.id.answer1TextView);
+        answer2TextView = findViewById(R.id.answer2TextView);
+        answer3TextView = findViewById(R.id.answer3TextView);
+        answer4TextView = findViewById(R.id.answer4TextView);
+        timerTextView = findViewById(R.id.timerTextView);
+        nextButton = findViewById(R.id.nextButton);
+        mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
+
+        nextButton.setOnClickListener(v -> {
+            int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            boolean isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer_option);
+            if (isCorrectAns) {
+                showMessage("Correct Answer");
+            } else {
+                showMessage("Wrong Answer");
+            }
+
+            if (selectedView == 1) {
+                answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                } else {
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 2) {
+                answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                } else {
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 3) {
+                answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                } else {
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 4) {
+                answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                } else {
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            }
+
+            if (countDownTimer != null) {
+                countDownTimer.cancel();
+            }
+
+            String correctAns = "0";
+            if (isCorrectAns) {
+                correctAns = "1";
+            }
+
+            PostModel postModel = new PostModel(fkUserId, notAnswered.get(index).fkContestId, notAnswered.get(index).id, selectedAnswer, correctAns);
+            postConstestAnswer(this, postModel, "postConstestAnswer");
+        });
+
+        getContestQuestion(this, contestModel.id, "getContestQuestion");
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+
+        if (apiTag.equalsIgnoreCase("getContestQuestion")) {
+            notAnswered = ContestQuestionModel.getQuestionsNotAnswered(jsonElement);
+
+            if (notAnswered.size() > 0) {
+                index = 0;
+                nextQuestionSet();
+                mainRelativeLayout.setVisibility(View.VISIBLE);
+            } else {
+                /*showMessage("You have answered all the questions for this contest.");
+                finish();*/
+                Intent intent = new Intent(this, ThankYouScreen.class);
+                intent.putExtra("isFromContest", true);
+                startActivity(intent);
+                finish();
+            }
+        } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
+            PostModel postModel = PostModel.getPostal(jsonElement);
+
+            new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point), 1000);
+        }
+    }
+
+    private void nextQuestionSet() {
+
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
+
+        countDownTimer = new CountDownTimer(60000, 1000) {
+            public void onTick(long millisUntilFinished) {
+                // Used for formatting digit to be in 2 digits only
+                NumberFormat f = new DecimalFormat("00");
+                long min = (millisUntilFinished / 60000) % 60;
+                long sec = (millisUntilFinished / 1000) % 60;
+                timerTextView.setText(f.format(min) + ":" + f.format(sec));
+            }
+
+            // When the task is over it will print 00:00:00 there
+            public void onFinish() {
+                timerTextView.setText("00:00");
+                selectedAnswer = "5";
+                answerSelect(5);
+
+                nextButton.performClick();
+            }
+        }.start();
+
+        ContestQuestionModel contestQuestionModel = notAnswered.get(index);
+
+        questionTextView.setText(contestQuestionModel.question_title);
+        answer1TextView.setText("A  |  " + contestQuestionModel.answer_option_1);
+        answer2TextView.setText("B  |  " + contestQuestionModel.answer_option_2);
+        answer3TextView.setText("C  |  " + contestQuestionModel.answer_option_3);
+        answer4TextView.setText("D  |  " + contestQuestionModel.answer_option_4);
+
+        answer1TextView.setOnClickListener(v -> answerSelect(1));
+        answer2TextView.setOnClickListener(v -> answerSelect(2));
+        answer3TextView.setOnClickListener(v -> answerSelect(3));
+        answer4TextView.setOnClickListener(v -> answerSelect(4));
+    }
+
+    private void answerSelect(int whichAns) {
+        answer1TextView.setBackgroundTintList(null);
+        answer2TextView.setBackgroundTintList(null);
+        answer3TextView.setBackgroundTintList(null);
+        answer4TextView.setBackgroundTintList(null);
+
+        answer1TextView.setTextColor(Color.parseColor("#353635"));
+        answer2TextView.setTextColor(Color.parseColor("#353635"));
+        answer3TextView.setTextColor(Color.parseColor("#353635"));
+        answer4TextView.setTextColor(Color.parseColor("#353635"));
+
+        selectedView = whichAns;
+        selectedAnswer = String.valueOf(whichAns);
+        if (whichAns == 1) {
+            answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 2) {
+            answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 3) {
+            answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 4) {
+            answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        }
+    }
+
+    @Override
+    public void onBackPressed() {
+    }
+
+    public void showDescription(String description, String points) {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_contest_question_info, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setOnDismissListener(dialog -> {
+            answerSelect(5);
+
+            index = index + 1;
+            if (notAnswered.size() > index) {
+                nextQuestionSet();
+            } else {
+                /*showMessage("You have answered all the questions for this contest.");
+                finish();*/
+                Intent intent = new Intent(this, ThankYouScreen.class);
+                intent.putExtra("isFromContest", true);
+                startActivity(intent);
+                finish();
+            }
+        });
+
+        descriptionTextView.setText(Html.fromHtml(description + "<br>" + "You earned " + points + " points."));
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (countDownTimer != null) {
+            countDownTimer.cancel();
+        }
+    }
+}

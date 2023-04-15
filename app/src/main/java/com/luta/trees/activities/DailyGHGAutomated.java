@@ -35,6 +35,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -62,6 +63,7 @@ import com.luta.trees.utils.LutaPreferences;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -127,18 +129,18 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         settingsImageView.setOnClickListener(view -> {
 
-            Intent intent = new Intent(this, DailyGHGV1.class);
+            /*Intent intent = new Intent(this, DailyGHGV1.class);
             intent.putExtra("editResponse", true);
-            startActivityForResult(intent, 121);
+            startActivityForResult(intent, 121);*/
 
             //showDialogforOptions(this);
-            /*AlertDialog.Builder builder = new AlertDialog.Builder(this);
+            AlertDialog.Builder builder = new AlertDialog.Builder(this);
 
             String[] titles;
             if (checkLocationPermission(this)) {
-                titles = new String[]{"Change initial interview response", "Change Permission"};
+                titles = new String[]{"Initial Interview", "Disable Location"};
             } else {
-                titles = new String[]{"Change initial interview response"};
+                titles = new String[]{"Initial Interview", "Enable Location"};
             }
 
             builder.setItems(titles, (dialog, which) -> {
@@ -150,16 +152,20 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                         startActivityForResult(intent, 121);
                         break;
                     case 1:
-                        intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
-                        Uri uri = Uri.fromParts("package", getPackageName(), null);
-                        intent.setData(uri);
-                        startActivity(intent);
+                        if (titles[which].equalsIgnoreCase("Enable Location")) {
+                            showlocation();
+                        } else {
+                            intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                            Uri uri = Uri.fromParts("package", getPackageName(), null);
+                            intent.setData(uri);
+                            startActivity(intent);
+                        }
                         break;
                 }
             });
 
             AlertDialog dialog = builder.create();
-            dialog.show();*/
+            dialog.show();
         });
 
         backIcon.setOnClickListener(view -> {
@@ -260,13 +266,13 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         daysList = new ArrayList<>();
 
-        daysList.add("Today");
-        daysList.add(two);
-        daysList.add(three);
-        daysList.add(four);
-        daysList.add(five);
-        daysList.add(six);
         daysList.add(seven);
+        daysList.add(six);
+        daysList.add(five);
+        daysList.add(four);
+        daysList.add(three);
+        daysList.add(two);
+        daysList.add("Today");
     }
 
     public String getCurrentDateApi(int i) {
@@ -284,7 +290,14 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         return c.getTime();
     }
 
-    public static final int[] COLORFUL_COLORS = {Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141), Color.rgb(84, 209, 141)};
+    public static final int[] COLORFUL_COLORS = {
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103)};
 
     public void setDateForChallege(TextView textView, boolean isAdd) {
         java.text.DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
@@ -464,6 +477,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             }
         }
 
+        Collections.reverse(doubles);
+
         XAxis xAxis = chart.getXAxis();
         BarDataSet barDataSet = new BarDataSet(getData(doubles), "");
         barDataSet.setColors(COLORFUL_COLORS);
@@ -474,6 +489,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         for (int i = 0; i < daysList.size(); i++) {
             months[i] = daysList.get(i);
         }
+
         chart.getAxisRight().setEnabled(false);
         IndexAxisValueFormatter formatter1 = new IndexAxisValueFormatter(months);
         xAxis.setGranularity(1f);
@@ -812,5 +828,24 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
+    }
+
+    private void showlocation() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(getString(R.string.confirm_location))
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+                    Uri uri = Uri.fromParts("package", getPackageName(), null);
+                    intent.setData(uri);
+                    startActivity(intent);
+                })
+                .setNegativeButton("No", (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

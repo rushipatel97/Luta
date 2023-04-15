@@ -66,11 +66,14 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private RelativeLayout nodataRelativeLayout;
     private TextView noRankingTextView;
     private RelativeLayout relativeUser;
+    private int groupId = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.community_leaderboard_v1);
+
+        groupId = getIntent().getIntExtra("groupId", 0);
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
@@ -108,10 +111,23 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
 
+        ImageView groupsImageView = findViewById(R.id.groupsImageView);
+
+        groupsImageView.setOnClickListener(view -> {
+            UserModel userModel = getIntent().getParcelableExtra("userModel");
+            Intent intent = new Intent(this, GroupsListingScreen.class);
+            intent.putExtra("isCommunity", true);
+            if (userModel != null) {
+                intent.putExtra("userModel", userModel);
+            }
+            startActivity(intent);
+        });
+
         searchIcon.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchLeaderboardScreenV1.class);
             intent.putExtra("leaderboardType", tabsView.getPosition());
             intent.putExtra("isCommunity", true);
+            intent.putExtra("fk_group_id", groupId);
             startActivity(intent);
         });
 
@@ -449,11 +465,11 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
     private void apicall() {
         if (tabsView.getPosition() == 0) {
-            getIndividuals(this, pageNumber, "alltimeleaderboard");
+            getIndividuals(this, pageNumber, groupId,"alltimeleaderboard");
         }/* else if (tabsView.getPosition() == 1) {
             getBranchesLeaderboard(this, pageNumber, "weeklyleaderboard");
         }*/ else if (tabsView.getPosition() == 1) {
-            getEveryone(this, pageNumber, "monthlyleaderboard");
+            getEveryone(this, pageNumber, groupId, "monthlyleaderboard");
         }
     }
 }

@@ -34,21 +34,25 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private final TextView rankingsTextView;
+        private final TextView userNameTextViewPrivate;
         private final TextView userNameTextView;
         private final TextView followersTextView;
         private final TextView changeTextView;
         private final CircleImageView userImageView;
         private final ImageView rankwhite;
+        private final ImageView whiteBox;
 
         MyViewHolder(View view) {
             super(view);
 
             rankingsTextView = view.findViewById(R.id.rankingsTextView);
             userImageView = view.findViewById(R.id.userImageView);
+            userNameTextViewPrivate = view.findViewById(R.id.userNameTextViewPrivate);
             userNameTextView = view.findViewById(R.id.userNameTextView);
             followersTextView = view.findViewById(R.id.followersTextView);
             changeTextView = view.findViewById(R.id.changeTextView);
             rankwhite = view.findViewById(R.id.rankwhite);
+            whiteBox = view.findViewById(R.id.whiteBox);
         }
     }
 
@@ -75,10 +79,34 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             holder.userNameTextView.setText(leaderBoardModel.user.full_name);
             holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo + " followers");
             Glide.with(context).load(leaderBoardModel.user.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
+
+            if (leaderBoardModel.user.is_private.equalsIgnoreCase("1")) {
+                holder.userNameTextViewPrivate.setVisibility(View.VISIBLE);
+                Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
+
+                holder.userNameTextView.setVisibility(View.GONE);
+                holder.followersTextView.setVisibility(View.GONE);
+                holder.whiteBox.setVisibility(View.GONE);
+                holder.changeTextView.setVisibility(View.GONE);
+
+            } else {
+                holder.userNameTextViewPrivate.setVisibility(View.GONE);
+
+                holder.userNameTextView.setVisibility(View.VISIBLE);
+                holder.followersTextView.setVisibility(View.VISIBLE);
+                holder.whiteBox.setVisibility(View.VISIBLE);
+                holder.changeTextView.setVisibility(View.VISIBLE);
+            }
         } else {
             holder.userNameTextView.setText("");
             holder.followersTextView.setText("0 followers");
             Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
+            holder.userNameTextViewPrivate.setVisibility(View.GONE);
+
+            holder.userNameTextView.setVisibility(View.VISIBLE);
+            holder.followersTextView.setVisibility(View.VISIBLE);
+            holder.whiteBox.setVisibility(View.VISIBLE);
+            holder.changeTextView.setVisibility(View.VISIBLE);
         }
 
         if (isSearch) {
@@ -116,11 +144,13 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         }
 
         holder.itemView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            if (leaderBoardModel.user != null) {
-                intent.putExtra("userId", leaderBoardModel.user.id);
+            if (!leaderBoardModel.user.is_private.equalsIgnoreCase("1")) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                if (leaderBoardModel.user != null) {
+                    intent.putExtra("userId", leaderBoardModel.user.id);
+                }
+                context.startActivity(intent);
             }
-            context.startActivity(intent);
         });
     }
 

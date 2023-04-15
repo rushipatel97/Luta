@@ -20,6 +20,7 @@ public class UserModel implements Parcelable {
     public String email_address;
     public String rbc_email_address;
     public String is_verified;
+    public String is_private;
     public int boarding_step;
     public String password;
     public String profile_image;
@@ -47,6 +48,10 @@ public class UserModel implements Parcelable {
     public int rank;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
+    public String province_territory_livein;
+    public String your_age;
+    public String identify_as;
+    public int ounces;
 
     public UserModel() {
 
@@ -77,13 +82,39 @@ public class UserModel implements Parcelable {
         return userModels;
     }
 
+    public static ArrayList<UserModel> getUsersFollowList(JsonElement jsonElement, int which) {
+        ArrayList<UserModel> userModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            for (int i = 0; i < jsonElement.getAsJsonArray().size(); i++) {
+                UserModel userModel = new UserModel();
+
+                JsonObject jsonObject = jsonElement.getAsJsonArray().get(i).getAsJsonObject();
+                JsonObject userfollow;
+                if (which == 3) {
+                    userfollow = jsonObject;
+                } else if (which == 1) {
+                    userfollow = Commons.getJsonObject(jsonObject, "userfollowing");
+                } else {
+                    userfollow = Commons.getJsonObject(jsonObject, "userfollow");
+                }
+                if (userfollow != null) {
+                    userModel.decodeJson2(userfollow, jsonObject);
+                }
+                userModels.add(userModel);
+            }
+        }
+        return userModels;
+    }
+
     public void decodeJson(JsonObject jsonObject) {
+        ounces = Commons.getJsonInt(jsonObject, "ounces");
         id = Commons.getJsonInt(jsonObject, "id");
         full_name = Commons.getJsonString(jsonObject, "full_name");
         username = Commons.getJsonString(jsonObject, "username");
         email_address = Commons.getJsonString(jsonObject, "email_address");
         rbc_email_address = Commons.getJsonString(jsonObject, "rbc_email_address");
         is_verified = Commons.getJsonString(jsonObject, "is_verified");
+        is_private = Commons.getJsonString(jsonObject, "is_private");
         boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
         password = Commons.getJsonString(jsonObject, "password");
         profile_image = Commons.getJsonString(jsonObject, "profile_image");
@@ -122,6 +153,45 @@ public class UserModel implements Parcelable {
         }
     }
 
+    public void decodeJson2(JsonObject jsonObject, JsonObject mainId) {
+        ounces = Commons.getJsonInt(jsonObject, "ounces");
+        id = Commons.getJsonInt(jsonObject, "id");
+        full_name = Commons.getJsonString(jsonObject, "full_name");
+        username = Commons.getJsonString(jsonObject, "username");
+        email_address = Commons.getJsonString(jsonObject, "email_address");
+        rbc_email_address = Commons.getJsonString(jsonObject, "rbc_email_address");
+        is_verified = Commons.getJsonString(jsonObject, "is_verified");
+        is_private = Commons.getJsonString(jsonObject, "is_private");
+        boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
+        password = Commons.getJsonString(jsonObject, "password");
+        profile_image = Commons.getJsonString(jsonObject, "profile_image");
+        city = Commons.getJsonString(jsonObject, "city");
+        province = Commons.getJsonString(jsonObject, "province");
+        postalcode = Commons.getJsonString(jsonObject, "postalcode");
+        rewards_points = Commons.getJsonInt(jsonObject, "rewards_points");
+        air_mile_collector_number = Commons.getJsonString(jsonObject, "air_mile_collector_number");
+        daily_avarage_ghg = Commons.getJsonInt(jsonObject, "daily_avarage_ghg");
+        number_of_engagement_count = Commons.getJsonInt(jsonObject, "number_of_engagement_count");
+        avg_ghg_emission_per_kilometer = Commons.getJsonInt(jsonObject, "avg_ghg_emission_per_kilometer");
+        total_kilometers = Commons.getJsonInt(jsonObject, "total_kilometers");
+        refer_user_id = Commons.getJsonInt(jsonObject, "refer_user_id");
+        isUserMuteByYou = Commons.getJsonInt(jsonObject, "isUserMuteByYou");
+        isFollowingByYou = Commons.getJsonInt(jsonObject, "isFollowingByYou");
+        UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
+        UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
+        emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
+        branch_code = Commons.getJsonString(jsonObject, "branch_code");
+        eat_meat = Commons.getJsonString(jsonObject, "eat_meat");
+        air_travel_every_year = Commons.getJsonString(jsonObject, "air_travel_every_year");
+        location_permission_give = Commons.getJsonString(jsonObject, "location_permission_give");
+        rank = Commons.getJsonInt(jsonObject, "rank");
+        eat_beef_or_lamb = Commons.getJsonString(jsonObject, "eat_beef_or_lamb");
+        province_territory_livein = Commons.getJsonString(jsonObject, "province_territory_livein");
+        your_age = Commons.getJsonString(jsonObject, "your_age");
+        identify_as = Commons.getJsonString(jsonObject, "identify_as");
+    }
+
     @Override
     public int describeContents() {
         return 0;
@@ -135,6 +205,7 @@ public class UserModel implements Parcelable {
         dest.writeString(this.email_address);
         dest.writeString(this.rbc_email_address);
         dest.writeString(this.is_verified);
+        dest.writeString(this.is_private);
         dest.writeInt(this.boarding_step);
         dest.writeString(this.password);
         dest.writeString(this.profile_image);
@@ -162,6 +233,10 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.rank);
         dest.writeParcelable(this.carModel, flags);
         dest.writeTypedList(this.userCategoryInfo);
+        dest.writeString(this.province_territory_livein);
+        dest.writeString(this.your_age);
+        dest.writeString(this.identify_as);
+        dest.writeInt(this.ounces);
     }
 
     public void readFromParcel(Parcel source) {
@@ -171,6 +246,7 @@ public class UserModel implements Parcelable {
         this.email_address = source.readString();
         this.rbc_email_address = source.readString();
         this.is_verified = source.readString();
+        this.is_private = source.readString();
         this.boarding_step = source.readInt();
         this.password = source.readString();
         this.profile_image = source.readString();
@@ -198,6 +274,10 @@ public class UserModel implements Parcelable {
         this.rank = source.readInt();
         this.carModel = source.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = source.createTypedArrayList(UserCategoryInfoModel.CREATOR);
+        this.province_territory_livein = source.readString();
+        this.your_age = source.readString();
+        this.identify_as = source.readString();
+        this.ounces = source.readInt();
     }
 
     protected UserModel(Parcel in) {
@@ -207,6 +287,7 @@ public class UserModel implements Parcelable {
         this.email_address = in.readString();
         this.rbc_email_address = in.readString();
         this.is_verified = in.readString();
+        this.is_private = in.readString();
         this.boarding_step = in.readInt();
         this.password = in.readString();
         this.profile_image = in.readString();
@@ -234,6 +315,10 @@ public class UserModel implements Parcelable {
         this.rank = in.readInt();
         this.carModel = in.readParcelable(UserCarModel.class.getClassLoader());
         this.userCategoryInfo = in.createTypedArrayList(UserCategoryInfoModel.CREATOR);
+        this.province_territory_livein = in.readString();
+        this.your_age = in.readString();
+        this.identify_as = in.readString();
+        this.ounces = in.readInt();
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

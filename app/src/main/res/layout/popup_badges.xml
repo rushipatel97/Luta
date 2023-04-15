@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/queTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="45dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:gravity="center|start"
+        android:text="Earn badges every time you engage"
+        android:textColor="@color/black"
+        android:textSize="20dp" />
+
+    <ImageView
+        android:id="@+id/closeImageView"
+        android:layout_marginEnd="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_alignParentEnd="true"
+        android:src="@drawable/close"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:contentDescription="@string/app_name" />
+
+    <TextView
+        android:id="@+id/descriptionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/queTextView"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="20dp"
+        android:fontFamily="@font/poppins_regular"
+        android:text="\u2022 Footprint Tracker\n
+Earn this badge by finishing your initial interview.\n
+\u2022 Tree Planter\n
+Earn this badge every time you plant a tree on the app.\n
+\u2022 Thought Leader\n
+Earn this badge when you post for the first time in the Community Hub.\n
+\u2022 Social Butterfly\n
+Earn this badge every time you share a post from the Community Hub on your social media or
+successfully refer a friend to the app.\n
+\u2022 Wise Wanderer\n
+Earn this badge every time your offset a flight trip. Please do fill out the flight information on the app to
+calculate the air travel impact and earn badges.\n
+\u2022 Super Influencer\n
+Earn this badge on achieving the Super Influencer status in the Community Hub.\n
+\u2022 Change Maker\n
+Earn this badge every time you reduce your monthly footprint by 10% from your baseline (set up by your
+initial interview).\n
+\u2022 Amplifier\n
+Earn this badge on “liking” or “commenting” on 5 posts in the Community Hub.\n
+\u2022 Active User\n
+Earn this badge every time you are an active user for a month."
+        android:textColor="@color/black"
+        android:textSize="16dp" />
+
+</RelativeLayout>
+
+    <!--
+    <?xml version="1.0" encoding="utf-8"?>
+    <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10dp"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:background="@drawable/white_box">
+
+        <TextView
+            android:id="@+id/infoText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center|start"
+            android:text="Engagement on the Community Hub such as starting a post, commenting and liking posts and gaining followers earn users points and following badges:"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <View
+            android:id="@+id/line2"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_marginBottom="15dp"
+            android:layout_below="@id/infoText"
+            android:background="@color/grey2" />
+
+        <TextView
+            android:id="@+id/infoText11"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_below="@id/line2"
+            android:layout_marginBottom="10dp"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:text="Engager:  "
+            android:textColor="@color/black"
+            android:textSize="15dp" />
+
+        <TextView
+            android:id="@+id/infoText1"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_below="@id/line2"
+            android:layout_marginBottom="10dp"
+            android:layout_toEndOf="@+id/infoText11"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:paddingTop="2.5dp"
+            android:text="0 – 100 points"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/infoText2"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_below="@id/infoText1"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:fontFamily="@font/poppins_bold"
+            android:text="Influencer:  "
+            android:textColor="@color/black"
+            android:textSize="15dp" />
+
+        <TextView
+            android:id="@+id/infoText22"
+            android:layout_toEndOf="@+id/infoText2"
+            android:layout_height="22dp"
+            android:paddingTop="2.5dp"
+            android:layout_width="wrap_content"
+            android:layout_below="@id/infoText1"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:fontFamily="@font/poppins_regular"
+            android:text="101 – 250 points"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <TextView
+            android:id="@+id/infoText3"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_below="@id/infoText2"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:text="Super Influencer:  "
+            android:textColor="@color/black"
+            android:textSize="15dp" />
+
+        <TextView
+            android:id="@+id/infoText33"
+            android:layout_width="wrap_content"
+            android:layout_toEndOf="@+id/infoText3"
+            android:layout_height="22dp"
+            android:paddingTop="2.5dp"
+            android:layout_below="@id/infoText2"
+            android:layout_marginBottom="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="251 and above"
+            android:textColor="@color/black"
+            android:textSize="14dp" />
+
+        <View
+            android:id="@+id/line"
+            android:layout_width="match_parent"
+            android:layout_height="0.5dp"
+            android:layout_below="@id/infoText3"
+            android:background="@color/grey2" />
+
+        <TextView
+            android:id="@+id/okText"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_below="@id/line"
+            android:layout_centerHorizontal="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:paddingTop="5dp"
+            android:text="@string/okay"
+            android:textColor="@color/blue1"
+            android:textSize="16dp" />
+    </RelativeLayout>-->

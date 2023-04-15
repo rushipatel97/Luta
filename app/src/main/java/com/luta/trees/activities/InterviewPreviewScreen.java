@@ -16,7 +16,7 @@ public class InterviewPreviewScreen extends BaseActivity {
         TextView skipTextView = findViewById(R.id.skipTextView);
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(InterviewPreviewScreen.this, FurnaceControlV1.class);
+            Intent intent = new Intent(InterviewPreviewScreen.this, UserInformationScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

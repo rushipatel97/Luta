@@ -4,15 +4,20 @@ import com.google.gson.JsonElement;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
+import com.luta.trees.models.BadgeModel;
+import com.luta.trees.models.BlockUserModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
+import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.models.GroupModel;
 import com.luta.trees.models.InHomeConsultationModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.NrCanAutoMobileAuditModel;
+import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.QuestionModel;
@@ -134,6 +139,21 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postGroup(@Url String url, @Body GroupModel groupModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> blockUser(@Url String url, @Body BlockUserModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> flagPost(@Url String url, @Body FlagPostModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postBagde(@Url String url, @Body BadgeModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body PostModel postModel, @Header("Accesstoken") String authToken);
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken);

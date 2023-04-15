@@ -64,7 +64,11 @@ public class FlightDetailsScreen extends BaseActivity implements ResponseInterfa
         });
 
         thisweekResponseButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, FlightWeekV1.class);
+            /*Intent intent = new Intent(this, FlightWeekV1.class);
+            intent.putExtra("inAppEdit", true);
+            startActivityForResult(intent, 121);*/
+
+            Intent intent = new Intent(this, FlightSelectV1.class);
             intent.putExtra("inAppEdit", true);
             startActivityForResult(intent, 121);
         });

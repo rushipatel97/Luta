@@ -54,11 +54,37 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="Did you eat red meat this week?"
+        android:text="Select appropriate food consumption from below:"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
-    <ImageView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:overScrollMode="never"
+        android:layout_below="@+id/queTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"/>
+
+    <EditText
+        android:id="@+id/ouncesEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/recyclerView"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="15dp"
+        android:background="@drawable/edittext_background"
+        android:inputType="number"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="Enter the ounces you ate"
+        android:paddingStart="10dp"
+        android:paddingEnd="20dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:visibility="gone"
+        android:textSize="12dp" />
+
+    <!--<ImageView
         android:id="@+id/oneTo5TextView"
         android:layout_width="40dp"
         android:layout_height="40dp"
@@ -118,7 +144,7 @@
         android:layout_marginEnd="10dp"
         android:text="The system uses the white meat carbon impact as your default. If you ate red meat this week, you can change your response."
         android:textColor="@color/textGrey"
-        android:textSize="13dp" />
+        android:textSize="13dp" />-->
 
     <TextView
         android:id="@+id/nextButton"

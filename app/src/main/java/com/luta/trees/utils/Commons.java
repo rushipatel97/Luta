@@ -166,6 +166,7 @@ public class Commons {
     public static final String getFoodRefresh = "getFoodRefresh";
 
     /*Preferences*/
+    public static final String userInfoAdded = "userInfoAdded";
     public static final String furnaceAdded = "furnaceAdded";
     public static final String acAdded = "acAdded";
     public static final String dailyGhgAdded = "dailyGhgAdded";
@@ -942,5 +943,85 @@ public class Commons {
         } else {
             return "";
         }
+    }
+
+    public static ArrayList<String> getStringArrayList(String eat_meat) {
+        ArrayList<String> strings = new ArrayList<>();
+        if (eat_meat.equalsIgnoreCase("0")) {
+            strings.add("My beef consumption this week");
+            strings.add("My Lamb consumption this week");
+            strings.add("I only ate white meat this week");
+            strings.add("I was a vegetarian this week");
+            strings.add("I was Vegan this week");
+        } else if (eat_meat.equalsIgnoreCase("1")) {
+            strings.add("My beef consumption this week");
+            strings.add("My lamb/goat consumption this week");
+            strings.add("I only ate white meat this week");
+            strings.add("I was a vegetarian this week");
+            strings.add("I was Vegan this week");
+        } else if (eat_meat.equalsIgnoreCase("2") || eat_meat.equalsIgnoreCase("3")) {
+            strings.add("I was a vegetarian this week");
+            strings.add("I was Vegan this week");
+        }
+        return strings;
+    }
+
+    public static String getStringSelectedAns(String eat_meat, String whichIndex) {
+        if (eat_meat.equalsIgnoreCase("0")) {
+            if (whichIndex.equalsIgnoreCase("0")) {
+                return "My beef consumption this week";
+            } else if (whichIndex.equalsIgnoreCase("1")) {
+                return "My Lamb consumption this week";
+            } else if (whichIndex.equalsIgnoreCase("2")) {
+                return "I only ate white meat this week";
+            } else if (whichIndex.equalsIgnoreCase("3")) {
+                return "I was a vegetarian this week";
+            } else if (whichIndex.equalsIgnoreCase("4")) {
+                return "I was Vegan this week";
+            }
+        } else if (eat_meat.equalsIgnoreCase("1")) {
+            if (whichIndex.equalsIgnoreCase("0")) {
+                return "My beef consumption this week";
+            } else if (whichIndex.equalsIgnoreCase("1")) {
+                return "My lamb/goat consumption this week";
+            } else if (whichIndex.equalsIgnoreCase("2")) {
+                return "I only ate white meat this week";
+            } else if (whichIndex.equalsIgnoreCase("3")) {
+                return "I was a vegetarian this week";
+            } else if (whichIndex.equalsIgnoreCase("4")) {
+                return "I was Vegan this week";
+            }
+        } else if (eat_meat.equalsIgnoreCase("2") || eat_meat.equalsIgnoreCase("3")) {
+            if (whichIndex.equalsIgnoreCase("0")) {
+                return "I was a vegetarian this week";
+            } else if (whichIndex.equalsIgnoreCase("1")) {
+                return "I was Vegan this week";
+            }
+        }
+
+        return "";
+    }
+
+    public static String getBadgeDescription(int bagde) {
+        if (bagde == 0) {
+            return "Earn this badge by finishing your initial interview.";
+        } else if (bagde == 1) {
+            return "Earn one badge for the first tree planted, a second badge for planting five trees and a third for planting ten or more trees.";
+        } else if (bagde == 2) {
+            return "Earn this badge when you post for the first time in the Community Hub.";
+        } else if (bagde == 3) {
+            return "Earn this badge every time you share a post from the Community Hub on your social media or successfully refer a friend to the app.";
+        } else if (bagde == 4) {
+            return "Earn this badge every time your offset a flight trip. Please do fill out the flight information on the app to calculate the air travel impact and earn badges.";
+        } else if (bagde == 5) {
+            return "Earn this badge on achieving the Super Influencer status in the Community Hub.";
+        } else if (bagde == 6) {
+            return "Earn this badge every time you reduce your monthly footprint by 10% from your baseline (set up by your initial interview).";
+        } else if (bagde == 7) {
+            return "Earn this badge on “liking” or “commenting” on 5 posts in the Community Hub.";
+        } else if (bagde == 8) {
+            return "Earn this badge every time you are an active user for a month.";
+        }
+        return "";
     }
 }

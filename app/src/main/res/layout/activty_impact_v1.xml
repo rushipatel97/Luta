@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/headerbackground">
+        android:background="@color/appGreen">
 
         <TextView
             android:layout_width="wrap_content"
@@ -20,7 +20,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/my_actions"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="16.5dp" />
 
         <ImageView
@@ -32,7 +32,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -73,7 +73,7 @@
                         android:contentDescription="@string/app_name"
                         android:scaleType="fitXY"
                         android:src="@drawable/impact22"
-                        android:tint="#E67B29" />
+                        android:tint="@color/appGreen" />
 
                     <ImageView
                         android:id="@+id/impact2"
@@ -83,7 +83,7 @@
                         android:layout_marginEnd="25dp"
                         android:contentDescription="@string/app_name"
                         android:scaleType="fitXY"
-                        android:tint="#FCEFE6"
+                        android:tint="#E4F1E7"
                         android:src="@drawable/impact2" />
 
                     <TextView
@@ -93,7 +93,7 @@
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
                         android:text="Impact Reduced\nby Planting Trees"
-                        android:textColor="#E67B29"
+                        android:textColor="#000000"
                         android:textSize="20dp" />
 
                     <TextView

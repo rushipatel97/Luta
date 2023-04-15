@@ -11,9 +11,11 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.method.ScrollingMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
@@ -34,11 +36,13 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
+import com.luta.trees.adapters.AdapterBadges;
 import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.BadgeModel;
+import com.luta.trees.models.BlockUserModel;
 import com.luta.trees.models.LikeModel;
-import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
@@ -64,12 +68,20 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private int userId = 0;
     private TextView sortedTextView;
     private NestedScrollView scrollView;
+    private TextView privateTextView;
+    private ImageView tickImageView;
+    private RelativeLayout privateRelativeLayout;
+    private RecyclerView badgesRecyclerView;
+    private TextView badgeCountTextView;
 
     public int pageNumber = 1;
     private AdapterFeedQAndA adapterAskLutaCommunity;
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private boolean isLoading = true;
     private boolean isLastPage = true;
+    private UserModel userModel;
+    int badgeCount = 0;
+    int totalBadgeCount = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -82,6 +94,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         profileImageView = findViewById(R.id.profileImageView);
         userNameTextView = findViewById(R.id.userNameTextView);
         designationTextView = findViewById(R.id.designationTextView);
+        ImageView dialog1 = findViewById(R.id.dialog1);
+        ImageView dialog2 = findViewById(R.id.dialog2);
         sortedTextView = findViewById(R.id.sortedTextView);
         count = findViewById(R.id.count);
         count1 = findViewById(R.id.count1);
@@ -91,10 +105,31 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         followingRelativeLayout = findViewById(R.id.followingRelativeLayout);
         blockUserImageView = findViewById(R.id.blockUserImageView);
         scrollView = findViewById(R.id.scrollView);
+        privateTextView = findViewById(R.id.privateTextView);
+        tickImageView = findViewById(R.id.tickImageView);
+        RelativeLayout followRelativeLayout = findViewById(R.id.followRelativeLayout);
+        RelativeLayout followerRelativeLayout = findViewById(R.id.followerRelativeLayout);
+        privateRelativeLayout = findViewById(R.id.privateRelativeLayout);
+        badgesRecyclerView = findViewById(R.id.badgesRecyclerView);
+        badgeCountTextView = findViewById(R.id.badgeCountTextView);
 
         userId = getIntent().getIntExtra("userId", 0);
 
         backIcon.setOnClickListener(view -> finish());
+
+        followRelativeLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FollowingUnFollowingActivity.class);
+            intent.putExtra("isFollow", true);
+            intent.putExtra("userId", userId);
+            startActivity(intent);
+        });
+
+        followerRelativeLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(this, FollowingUnFollowingActivity.class);
+            intent.putExtra("isFollow", false);
+            intent.putExtra("userId", userId);
+            startActivity(intent);
+        });
 
         followTextView.setOnClickListener(view -> {
             setFollowView(1);
@@ -108,8 +143,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         count2.setOnClickListener(view -> showEngagerDialog());
         scoreTextView.setOnClickListener(view -> showEngagerDialog());
+        dialog2.setOnClickListener(view -> showEngagerDialog());
 
         designationTextView.setOnClickListener(view -> showEngagerDialog2());
+        dialog1.setOnClickListener(view -> showEngagerDialog2());
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
@@ -153,11 +190,34 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 isLoading = false;
             }
 
+
             if (scrollView.getVisibility() == View.GONE) {
                 scrollView.setVisibility(View.VISIBLE);
             }
+        } else if (apiTag.equalsIgnoreCase("userBadges")) {
+            ArrayList<BadgeModel> badgeModels = BadgeModel.getBadges(jsonElement);
+
+            totalBadgeCount = badgeModels.size();
+            for (int i = 0; i < badgeModels.size(); i++) {
+                if (badgeModels.get(i).count > 0) {
+                    badgeCount = badgeCount + 1;
+                }
+            }
+
+            badgeCountTextView.setText(badgeCount + " of " + totalBadgeCount + " badges earned.");
+
+            badgeCountTextView.setOnClickListener(v -> showBadgesDialog());
+
+            AdapterBadges adapterBadges = new AdapterBadges(this, badgeModels);
+            adapterBadges.otherUserId = userId;
+            badgesRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+            badgesRecyclerView.setAdapter(adapterBadges);
+
+            getQuestionByUser(this, userModel.id, whichSelected, pageNumber, getQuestionsByUser);
+        } else if (apiTag.equalsIgnoreCase("privateUser")) {
+            getOtherUser(this, userId, getOtherUser);
         } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
-            UserModel userModel = UserModel.getUserModel(jsonElement);
+            userModel = UserModel.getUserModel(jsonElement);
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
@@ -172,9 +232,29 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             if (userId == userModel.id) {
                 blockUserImageView.setVisibility(View.GONE);
+                privateTextView.setVisibility(View.VISIBLE);
+
+                if (userModel.is_private.equalsIgnoreCase("1")) {
+                    tickImageView.setVisibility(View.VISIBLE);
+                    privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                } else {
+                    privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.view1)));
+                    tickImageView.setVisibility(View.GONE);
+                }
             } else {
                 blockUserImageView.setVisibility(View.VISIBLE);
+                privateTextView.setVisibility(View.GONE);
+                tickImageView.setVisibility(View.GONE);
+                privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.view1)));
             }
+
+            privateTextView.setOnClickListener(v -> {
+                if (userModel.is_private.equalsIgnoreCase("1")) {
+                    privateUser(this, "0", "privateUser");
+                } else {
+                    privateUser(this, "1", "privateUser");
+                }
+            });
 
             blockUserImageView.setOnClickListener(view -> showAlert(userModel.id, userModel.full_name));
 
@@ -195,8 +275,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 setFollowView(userModel.isFollowingByYou);
             }
 
-
-            getQuestionByUser(this, userModel.id, whichSelected, pageNumber, getQuestionsByUser);
+            getUserBadges(this, "userBadges");
+        } else if (apiTag.equalsIgnoreCase("blockUser")) {
+            showMessage("User Blocked");
         }
     }
 
@@ -320,6 +401,22 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         changePwBottomSheet.show();
     }
 
+    public void showBadgesDialog() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_badges, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
+
+        descriptionTextView.setMovementMethod(new ScrollingMovementMethod());
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
     private void showAlert(int otherUserId, String name) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage("Are you sure you want to block " + name + "?")
@@ -328,8 +425,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     dialog.dismiss();
 
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                    MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(otherUserId), "0", "1");
-                    postUserMuteNotification(this, muteNotificationModel, "muteUser");
+                   /* MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(otherUserId), "0", "1");
+                    postUserMuteNotification(this, muteNotificationModel, "muteUser");*/
+
+                    BlockUserModel blockUserModel = new BlockUserModel(0, otherUserId, userId, "1");
+                    blockUser(this, blockUserModel, "blockUser");
                 })
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();

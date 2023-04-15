@@ -25,9 +25,16 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
     private RelativeLayout standardEffeciencyView, midEfficiencyView, hignEfficiencyView;
     private int furanceType = 0;
     private int furanceAge = 0;
+    boolean isUpdateIntro = false;
+    FurnaceAuditModel furnaceUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_select_image_v1);
 
@@ -68,8 +75,11 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
             furnaceAuditModel.user_control_furnace = "1";
             furnaceAuditModel.user_building_livein = "";
 
-            addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
-
+            if (isUpdateIntro) {
+                updateFurnaceAuditById(this, furnaceUpdateModel.id, furnaceAuditModel, Commons.furancePostApi);
+            } else {
+                addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
+            }
         });
 
     }
@@ -118,6 +128,13 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.furancePostApi)) {
+
+            if (isUpdateIntro) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+
             FurnaceAuditModel furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
             LutaPreferences.getInstance().getEditor().putInt(Commons.furanceId, furnaceAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();

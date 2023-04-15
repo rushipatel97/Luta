@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="Current"
+        android:layout_margin="10dp"
+        android:textColor="@color/black"
+        android:textSize="20dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_below="@+id/textView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:overScrollMode="never"
+        android:nestedScrollingEnabled="false"/>
+
+    <TextView
+        android:id="@+id/nodataTextView"
+        android:layout_width="match_parent"
+        android:layout_below="@+id/textView"
+        android:layout_height="80dp"
+        android:text="No Contests"
+        android:gravity="center"
+        android:visibility="gone"
+        android:textSize="14dp"
+        android:fontFamily="@font/poppins_regular"
+        android:textColor="@color/grey"
+        android:overScrollMode="never"
+        android:nestedScrollingEnabled="false"/>
+</RelativeLayout>
+

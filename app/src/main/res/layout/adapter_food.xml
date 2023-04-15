@@ -19,8 +19,50 @@
         android:minHeight="35dp" />
 
     <TextView
-        android:id="@+id/dateTextView"
+        android:id="@+id/selectedAnsTextView"
         android:layout_below="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:background="@color/white"
+        android:gravity="center|start"
+        android:textColor="@color/black"
+        android:textSize="12dp"
+        android:visibility="gone"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/poppins_regular" />
+
+    <TextView
+        android:id="@+id/departureAirportTextView"
+        android:layout_below="@+id/selectedAnsTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:background="@color/white"
+        android:gravity="center|start"
+        android:textColor="@color/black"
+        android:textSize="14dp"
+        android:text="28th jan, 2022"
+        android:fontFamily="@font/poppins_regular" />
+
+    <TextView
+        android:id="@+id/arrivalAirportTextView"
+        android:layout_below="@+id/departureAirportTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:background="@color/white"
+        android:gravity="center|start"
+        android:textColor="@color/black"
+        android:textSize="14dp"
+        android:text="28th jan, 2022"
+        android:layout_marginBottom="5dp"
+        android:fontFamily="@font/poppins_regular" />
+
+    <TextView
+        android:id="@+id/dateTextView"
+        android:layout_below="@+id/arrivalAirportTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginStart="10dp"

@@ -20,6 +20,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.trees.R;
+import com.luta.trees.activities.ACControlV1;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.EnergyReport;
 import com.luta.trees.activities.FlightControlV1;
@@ -27,8 +28,10 @@ import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FoodEatV1;
+import com.luta.trees.activities.FurnaceControlV1;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.UserInformationScreen;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
@@ -184,6 +187,20 @@ public class Impact extends Fragment {
             performClick();
             // }
         });
+
+        /*furnaceImageView.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
+            intent.putExtra("isUpdateIntro", true);
+            intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+            startActivityForResult(intent, 133);
+        });
+
+        acImageView.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), ACControlV1.class);
+            intent.putExtra("isUpdateIntro", true);
+            intent.putExtra("acUpdateModel", airConditionAuditModel);
+            startActivityForResult(intent, 134);
+        });*/
     }
 
     public void setData(ArrayList<YeartodateModel> yeartodateModels) {
@@ -206,7 +223,7 @@ public class Impact extends Fragment {
         } else {
             furnaceImageView.setVisibility(View.GONE);
         }
-
+        //furnaceImageView.setVisibility(View.VISIBLE);
         setData();
     }
 
@@ -229,7 +246,7 @@ public class Impact extends Fragment {
         } else {
             acImageView.setVisibility(View.GONE);
         }
-
+        //acImageView.setVisibility(View.VISIBLE);
         setData();
     }
 
@@ -324,7 +341,13 @@ public class Impact extends Fragment {
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+        if (requestCode == 133 && resultCode == Activity.RESULT_OK) {
+            //Refresh
+
+            ((RBCHomeScreen)getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
+        }else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
+            ((RBCHomeScreen)getActivity()).getFurnaceAudit(getActivity(),"acAuditUpdate");
+        }else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 

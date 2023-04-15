@@ -54,6 +54,7 @@ import com.luta.trees.adapters.AdapterImages;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AnswerModel;
+import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.MediaPostModel;
 import com.luta.trees.models.QuestionModel;
@@ -81,6 +82,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private ImageView dislikeImageView;
     private ImageView likeImageView;
     private ImageView crossImageView;
+    private ImageView dialog1;
     private TextView likeCountTextView;
     private TextView dislikeCountTextView;
     private TextView textViewReply;
@@ -168,6 +170,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         editTextView = findViewById(R.id.editTextView);
+        dialog1 = findViewById(R.id.dialog1);
 
         metaDataView = findViewById(R.id.metaDataView);
         metaImageView = metaDataView.findViewById(R.id.metaImageView);
@@ -186,6 +189,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             fk_answer_id = 0;
             replyRelativeLayout.setVisibility(View.GONE);
         });
+
+        dialog1.setOnClickListener(view -> showEngagerDialog2());
 
         likeImageView.setOnClickListener(view -> {
             //0 Upvote, 1 Unvote, 2 Downvote
@@ -681,8 +686,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     @Override
     public void report(int userId, int post_id) {
-        ReportUserModel reportUserModel = new ReportUserModel(0, "1", post_id, userId, userId);
-        reportpost(this, reportUserModel, "");
+        /*ReportUserModel reportUserModel = new ReportUserModel(0, "1", post_id, userId, userId);
+        reportpost(this, reportUserModel, "");*/
+        FlagPostModel reportUserModel = new FlagPostModel(0,  userId, post_id, "1");
+        flagPost(this, reportUserModel, "");
     }
 
     @Override
@@ -979,4 +986,17 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             Glide.with(AnswersScreen.this).load(imageUrl).into(metaImageView);
         }
     }*/
+
+    private void showEngagerDialog2() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_engager_2);
+
+        TextView okText = dialog.findViewById(R.id.okText);
+
+        okText.setOnClickListener(view -> dialog.dismiss());
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
 }

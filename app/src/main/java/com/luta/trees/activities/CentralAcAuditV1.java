@@ -33,9 +33,16 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
     private String cityName;
     private UserModel userModel;
     boolean notGranted = false;
+    boolean isUpdateIntro = false;
+    private AirConditionAuditModel acUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_audit_age_v1);
 
@@ -68,7 +75,11 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             airConditionAuditModel.user_control_ac = "1";
             airConditionAuditModel.user_building_livein = "";
 
-            addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+            if (isUpdateIntro){
+                updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
+            }else {
+                addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+            }
         });
 
         oneTo5TextView.setOnClickListener(view -> setRadioButtons(0));
@@ -107,18 +118,28 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
         } else if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
+
+            if (isUpdateIntro){
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+
             AirConditionAuditModel airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
 
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            if (!Commons.checkLocationPermission(this)) {
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            startActivity(intent);
+            finish();
+            /*if (!Commons.checkLocationPermission(this)) {
                 showlocation();
             } else {
                 notGranted = false;
                 userModel.location_permission_give = "1";
                 updateUser(this, userModel, "updateUser");
-            }
+            }*/
         } else if (apiTag.equalsIgnoreCase("updateUser")) {
             if (notGranted) {
                 Intent intent = new Intent(this, DailyGHGV1.class);

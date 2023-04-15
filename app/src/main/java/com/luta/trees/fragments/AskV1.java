@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -21,6 +22,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.chip.ChipGroup;
 import com.luta.trees.R;
 import com.luta.trees.activities.AskQuestionScreenV2;
+import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.adapters.AdapterFeedQAndA;
@@ -60,6 +62,12 @@ public class AskV1 extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerView);
         TextView askButton = view.findViewById(R.id.askButton);
         chipGroup = view.findViewById(R.id.chipGroup);
+        RelativeLayout rel22 = view.findViewById(R.id.rel22);
+
+        rel22.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), ContestsScreen.class);
+            startActivity(intent);
+        });
 
         adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
         mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);

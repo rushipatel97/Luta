@@ -54,7 +54,8 @@
             android:contentDescription="@string/app_name"
             android:padding="9dp"
             android:scaleType="fitCenter"
-            android:src="@drawable/settings"
+            android:tint="@color/headertint"
+            android:src="@drawable/hamburger"
             app:tint="@color/headertint" />
 
         <View
@@ -175,7 +176,6 @@
         android:background="@drawable/selected_button"
         android:text="This Week"
         android:textAllCaps="false"
-        android:visibility="gone"
         android:textSize="14dp"
         android:textColor="@color/white" />
 </RelativeLayout>

@@ -25,9 +25,14 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
     private ImageView oneTo5TextView;
     private ImageView sixTo10TextView;
     private ImageView sixTo11TextView;
+    private ImageView noReadMeatImageView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
+        if (isUpdateResponse) {
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.food_control_v1);
 
@@ -37,24 +42,30 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         oneTo5TextView = findViewById(R.id.oneTo5TextView);
         sixTo10TextView = findViewById(R.id.sixTo10TextView);
         sixTo11TextView = findViewById(R.id.sixTo11TextView);
+        noReadMeatImageView = findViewById(R.id.noReadMeatImageView);
         TextView titleTextView = findViewById(R.id.titleTextView);
         TextView nextButton = findViewById(R.id.nextButton);
         messageTextView = findViewById(R.id.messageTextView);
         messageTextView2 = findViewById(R.id.messageTextView2);
 
         oneTo5TextView.setOnClickListener(view -> {
+            whichIndex = 0;
+            setView(oneTo5TextView, sixTo10TextView, sixTo11TextView, noReadMeatImageView);
+        });
+
+        noReadMeatImageView.setOnClickListener(view -> {
             whichIndex = 1;
-            setView(oneTo5TextView, sixTo10TextView, sixTo11TextView);
+            setView(noReadMeatImageView, sixTo11TextView, sixTo10TextView, oneTo5TextView);
         });
 
         sixTo10TextView.setOnClickListener(view -> {
-            whichIndex = 0;
-            setView(sixTo10TextView, oneTo5TextView, sixTo11TextView);
+            whichIndex = 2;
+            setView(sixTo10TextView, oneTo5TextView, sixTo11TextView, noReadMeatImageView);
         });
 
         sixTo11TextView.setOnClickListener(view -> {
-            whichIndex = 2;
-            setView(sixTo11TextView, sixTo10TextView, oneTo5TextView);
+            whichIndex = 3;
+            setView(sixTo11TextView, sixTo10TextView, oneTo5TextView, noReadMeatImageView);
         });
 
         nextButton.setOnClickListener(view -> {
@@ -72,8 +83,6 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             updateUser(this, userModel, Commons.updateUser);
         });
 
-        isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
-
         if (isUpdateResponse){
             nextButton.setText("Save");
             titleTextView.setText("Initial Interview Response");
@@ -90,10 +99,12 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
 
             if (userModel != null && isUpdateResponse) {
                 if (userModel.eat_meat.equalsIgnoreCase("0")) {
-                    sixTo10TextView.performClick();
-                } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
                     oneTo5TextView.performClick();
+                } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                    noReadMeatImageView.performClick();
                 } else if (userModel.eat_meat.equalsIgnoreCase("2")) {
+                    sixTo10TextView.performClick();
+                } else if (userModel.eat_meat.equalsIgnoreCase("3")) {
                     sixTo11TextView.performClick();
                 }
             }
@@ -127,10 +138,11 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         }
     }
 
-    private void setView(ImageView imageView, ImageView unselected, ImageView unselected2) {
+    private void setView(ImageView imageView, ImageView unselected, ImageView unselected2, ImageView unselected3) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
         unselected2.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
+        unselected3.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
 
         int kgs = 1700;
         String message = "Well done! Compared to non-vegetarians your diet saves more than 1 tonne (equivalent to planting 5 trees) of emissions annually.";

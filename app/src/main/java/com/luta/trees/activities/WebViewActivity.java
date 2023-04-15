@@ -95,7 +95,7 @@ public class WebViewActivity extends BaseActivity {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
-            myWebView.loadUrl("https://carboncalculator.lutaapp.com/faq");
+            myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
         } else if (titleTextValue == 5) {
             titleText.setText("Deals & Promotions");
             myWebView.getSettings().setJavaScriptEnabled(true);

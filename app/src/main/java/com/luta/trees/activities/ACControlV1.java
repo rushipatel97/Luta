@@ -32,9 +32,16 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
     private int whichIndex = 1;
     private UserModel userModel;
     boolean notGranted = false;
+    boolean isUpdateIntro = false;
+    private AirConditionAuditModel acUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.ac_control_v1);
 
@@ -79,13 +86,21 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
                 airConditionAuditModel.user_control_ac = "2";
                 airConditionAuditModel.user_building_livein = "";
 
-                addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+                if (isUpdateIntro) {
+                    updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
+                } else {
+                    addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+                }
             } else if (whichIndex == 1) {
                 Intent intent = new Intent(this, ACAddressV1.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("acUpdateModel", acUpdateModel);
+                startActivityForResult(intent, 122);
             } else {
                 Intent intent = new Intent(this, ACBuildingV1.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("acUpdateModel", acUpdateModel);
+                startActivityForResult(intent, 122);
             }
         });
 
@@ -119,17 +134,26 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
         } else if (apiTag.equalsIgnoreCase(Commons.airPostApi)) {
+            if (isUpdateIntro) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
             AirConditionAuditModel airConditionAuditModel = AirConditionAuditModel.airConditionAuditModel(jsonElement);
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, airConditionAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
-            if (!Commons.checkLocationPermission(this)) {
+            Intent intent = new Intent(this, DailyGHGV1.class);
+            startActivity(intent);
+            finish();
+
+            /*if (!Commons.checkLocationPermission(this)) {
                 showlocation();
             } else {
                 notGranted = false;
                 userModel.location_permission_give = "1";
                 updateUser(this, userModel, "updateUser");
-            }
+            }*/
         } else if (apiTag.equalsIgnoreCase("updateUser")) {
             if (notGranted) {
                 Intent intent = new Intent(this, DailyGHGV1.class);
@@ -142,7 +166,9 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
                 startActivity(intent);
             }
         }
-    }@Override
+    }
+
+    @Override
     public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
 
@@ -200,6 +226,9 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
                 userModel.location_permission_give = "1";
                 updateUser(this, userModel, "updateUser");
             }
+        } else if (requestCode == 122 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
         }
     }
 }

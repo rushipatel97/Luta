@@ -40,14 +40,53 @@
 
     </RelativeLayout>
 
-    <EditText
-        android:id="@+id/kmsEditText"
+    <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+        android:id="@+id/fromStationEditText"
         android:layout_width="match_parent"
         android:layout_height="40dp"
         android:layout_below="@id/topLayout"
         android:layout_marginStart="10dp"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="Departure Airport"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12.5dp" />
+
+    <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+        android:id="@+id/toStationEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/fromStationEditText"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="Arrival Airport"
+        android:importantForAutofill="no"
+        android:inputType="textCapSentences"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12.5dp" />
+
+    <EditText
+        android:id="@+id/kmsEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/toStationEditText"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
         android:hint="@string/enter_one_way_air_travel_distance_in_km"
@@ -155,6 +194,71 @@
         android:textSize="13dp" />
 
     <TextView
+        android:id="@+id/queTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/oneto6TextView"
+        android:layout_alignParentStart="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center|start"
+        android:text="Was the flight for Business Travel?"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/yesTextView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="8dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/yesTextTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@id/yesTextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="Yes"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/noTextView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="15dp"
+        android:layout_toEndOf="@+id/yesTextTextView"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/selected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/noTextTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@id/noTextView"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="No"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <TextView
         android:id="@+id/nextButton"
         android:layout_width="match_parent"
         android:layout_height="45dp"
@@ -166,7 +270,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="@string/post"
+        android:text="@string/next"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

@@ -154,7 +154,7 @@ public class LocationService extends Service {
 
         createNewTrip("New Trip");
 
-        String NOTIFICATION_CHANNEL_ID = "CarbonCalculator";
+        String NOTIFICATION_CHANNEL_ID = "TreeCanada";
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, NOTIFICATION_CHANNEL_ID)
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")

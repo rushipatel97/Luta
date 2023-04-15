@@ -21,9 +21,16 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
     private ImageView oneTo5TextView;
     private ImageView sixTo10TextView;
     private ImageView elevenTo15TextView;
+    boolean isUpdateIntro = false;
+    FurnaceAuditModel furnaceUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        if (isUpdateIntro) {
+            furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
+            setTheme(R.style.LoginAppTheme);
+        }
         super.onCreate(savedInstanceState);
         setContentView(R.layout.furnace_building_type_v1);
 
@@ -51,6 +58,7 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
         });
 
         nextButton.setOnClickListener(view -> {
+
             FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
             furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
             furnaceAuditModel.current_furnace_age = "0";
@@ -62,15 +70,23 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
             furnaceAuditModel.user_control_furnace = "0";
             furnaceAuditModel.user_building_livein = String.valueOf(whichIndex);
 
-            addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
+            if (isUpdateIntro) {
+                updateFurnaceAuditById(this, furnaceUpdateModel.id, furnaceAuditModel, Commons.furancePostApi);
+            } else {
+                addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
+            }
         });
-
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
 
         if (apiTag.equalsIgnoreCase(Commons.furancePostApi)) {
+            if (isUpdateIntro) {
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
             FurnaceAuditModel furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
             LutaPreferences.getInstance().getEditor().putInt(Commons.furanceId, furnaceAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();

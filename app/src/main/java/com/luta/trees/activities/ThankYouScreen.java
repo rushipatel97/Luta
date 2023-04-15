@@ -10,6 +10,8 @@ import com.luta.trees.R;
 
 public class ThankYouScreen extends AppCompatActivity {
 
+    private boolean isFromContest;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -22,6 +24,8 @@ public class ThankYouScreen extends AppCompatActivity {
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
         boolean isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
+        isFromContest = getIntent().getBooleanExtra("isFromContest", false);
+
         if (isFromBooking) {
             String s = getString(R.string.your_req_text);
             String s2 = getString(R.string.dont_forget_text);
@@ -37,6 +41,11 @@ public class ThankYouScreen extends AppCompatActivity {
             }
             thanksTextView.setText(s);
             text.setText(s2);
+        } else if (isFromContest) {
+            String s = "Well Done!! You are done with all the questions for now.";
+            String s2 = "Thank you for answerwing the questions. Come back tomorrow morning at 9 am for more questions.";
+            thanksTextView.setText(s);
+            text.setText(s2);
         }
 
         signUpButtonButton.setOnClickListener(view -> onBackPressed());
@@ -44,9 +53,13 @@ public class ThankYouScreen extends AppCompatActivity {
 
     @Override
     public void onBackPressed() {
-        Intent intent = new Intent(this, RBCHomeScreen.class);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-        startActivity(intent);
-        finish();
+        if (isFromContest) {
+            super.onBackPressed();
+        } else {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        }
     }
 }

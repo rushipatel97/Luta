@@ -58,7 +58,7 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/more" />
 
-    <TextView
+   <!-- <TextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -72,6 +72,25 @@
         android:gravity="bottom"
         android:textColor="#353635"
         android:textFontWeight="400"
+        android:textSize="14dp" />-->
+
+    <com.tylersuehr.socialtextview.SocialTextView
+        android:id="@+id/descriptionTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/designationTextView"
+        android:layout_toEndOf="@+id/userImageview"
+        android:layout_marginStart="8dp"
+        android:layout_marginTop="7.5dp"
+        android:layout_marginEnd="10dp"
+        app:hashtagColor="@color/appGreen"
+        app:urlColor="@color/appGreen"
+        app:emailColor="@color/appGreen"
+        app:linkModes="email|hashtag|url"
+        android:ellipsize="end"
+        android:textColor="#353635"
+        android:fontFamily="@font/poppins_light"
+        android:gravity="bottom"
         android:textSize="14dp" />
 
     <com.makeramen.roundedimageview.RoundedImageView

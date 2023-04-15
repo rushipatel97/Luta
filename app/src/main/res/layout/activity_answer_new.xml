@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/headerbackground">
+        android:background="@color/appGreen">
 
         <TextView
             android:layout_width="wrap_content"
@@ -19,7 +19,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Tree Canada Community Hub"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="16dp" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:gravity="center"
             android:padding="10dp"
             android:text="Edit"
-            android:textColor="@color/headertint"
+            android:textColor="@color/white"
             android:textSize="16dp"
             android:visibility="gone" />
 
@@ -45,7 +45,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint" />
+            app:tint="@color/white" />
 
         <View
             android:layout_width="match_parent"
@@ -243,6 +243,7 @@
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingStart="15dp"
+                android:autoLink="all"
                 android:textColor="@color/black"
                 android:textColorHint="#979797"
                 android:textSize="14dp" />

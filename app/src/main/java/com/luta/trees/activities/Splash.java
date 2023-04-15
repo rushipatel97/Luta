@@ -34,6 +34,14 @@ public class Splash extends AppCompatActivity {
                 boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);
                 boolean flightAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.flightAdded, false);
                 boolean foodAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.foodAdded, false);
+                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+
+                if (!userInfoAdded) {
+                    Intent intent = new Intent(this, UserInformationScreen.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
 
                 if (!furnaceAdded) {
                     Intent intent = new Intent(this, FurnaceControlV1.class);
@@ -41,12 +49,14 @@ public class Splash extends AppCompatActivity {
                     finish();
                     return;
                 }
+
                 if (!acAdded) {
                     Intent intent = new Intent(this, ACControlV1.class);
                     startActivity(intent);
                     finish();
                     return;
                 }
+
                 if (!dailyGhgAdded) {
                     Intent intent = new Intent(this, DailyGHGV1.class);
                     startActivity(intent);

@@ -1,8 +1,11 @@
 package com.luta.trees.adapters;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.utils.Commons.getLevel;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -11,6 +14,7 @@ import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -25,9 +29,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
+import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.ReportUserModel;
 import com.luta.trees.models.UserModel;
@@ -68,6 +74,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final RelativeLayout relativeLayout;
         private final RecyclerView recyclerView;
         private final ImageView shareImageView;
+        private final ImageView searchImageView;
         private final ImageView playImageView1;
         private final ImageView playImageView2;
         private final ImageView blockUser;
@@ -78,6 +85,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         private final TextView metaTitleTextView;
         private final TextView metaDescriptionTextView;
         private final TextView metaUrlTextView;
+        private final ImageView dialog1;
         //private boolean isMetaFound;
 
         MyViewHolder(View view) {
@@ -97,6 +105,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             imageView2 = view.findViewById(R.id.imageView2);
             imagesLinear = view.findViewById(R.id.imagesLinear);
             connectionView = view.findViewById(R.id.connectionView);
+            searchImageView = view.findViewById(R.id.searchImageView);
             relativeLayout = view.findViewById(R.id.relativeLayout);
             recyclerView = view.findViewById(R.id.recyclerView);
             shareImageView = view.findViewById(R.id.shareImageView);
@@ -111,6 +120,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
             metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
             metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
+            dialog1 = view.findViewById(R.id.dialog1);
         }
     }
 
@@ -140,6 +150,12 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             holder.connectionView.setVisibility(View.VISIBLE);
             holder.relativeLayout.setVisibility(View.GONE);
 
+            holder.searchImageView.setOnClickListener(v -> {
+                Intent intent = new Intent(context, FollowingUnFollowingActivity.class);
+                intent.putExtra("isSearchPeople", true);
+                context.startActivity(intent);
+            });
+
             AdapterConnections adapterConnections = new AdapterConnections(context, connectionsList);
             holder.recyclerView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
             holder.recyclerView.setAdapter(adapterConnections);
@@ -151,6 +167,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
             holder.userNameTextView.setText(questionModel.userModel.full_name);
             holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
+            holder.dialog1.setOnClickListener(view -> showEngagerDialog2());
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             holder.timeTextView.setText(dateStr);
@@ -367,8 +384,11 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                     dialog.dismiss();
 
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                    ReportUserModel reportUserModel = new ReportUserModel(0, "1", questionModel.id, questionModel.fkUserId, userId);
-                    ((BaseActivity) context).reportpost(context, reportUserModel, "reportPost");
+                    /*ReportUserModel reportUserModel = new ReportUserModel(0, "1", questionModel.id, questionModel.fkUserId, userId);
+                    ((BaseActivity) context).reportpost(context, reportUserModel, "reportPost");*/
+
+                    FlagPostModel flagPostModel = new FlagPostModel(0, userId, questionModel.id, "0");
+                    ((BaseActivity) context).flagPost(context, flagPostModel, "reportPost");
                 })
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
@@ -438,4 +458,17 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             Glide.with(context).load(imageUrl).into(holder.metaImageView);
         }
     }*/
+
+    private void showEngagerDialog2() {
+        Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_engager_2);
+
+        TextView okText = dialog.findViewById(R.id.okText);
+
+        okText.setOnClickListener(view -> dialog.dismiss());
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
 }

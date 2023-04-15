@@ -85,12 +85,12 @@ public class FoodDetailsScreen extends BaseActivity implements ResponseInterface
         });
 
         thisweekResponseButton.setOnClickListener(view -> {
-            if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
+            /*if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {*/
                 Intent intent = new Intent(this, FoodEatV1.class);
                 intent.putExtra("isUpdateResponse", true);
                 intent.putExtra("eat_beef_or_lamb", userModel.eat_beef_or_lamb);
                 startActivityForResult(intent, 121);
-            }
+            //}
         });
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -102,17 +102,18 @@ public class FoodDetailsScreen extends BaseActivity implements ResponseInterface
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            if (userModel.eat_meat.equalsIgnoreCase("1")) {
+            /*if (userModel.eat_meat.equalsIgnoreCase("1")) {
                 thisweekResponseButton.setVisibility(View.VISIBLE);
             } else {
                 thisweekResponseButton.setVisibility(View.GONE);
-            }
+            }*/
 
             userFoodCalculator(this, "foodCalculator");
         } else if (apiTag.equalsIgnoreCase("foodCalculator")) {
             ArrayList<FoodModel> foodModels = FoodModel.getFood(jsonElement);
 
             AdapterFood adapterFood = new AdapterFood(this, foodModels);
+            adapterFood.eat_beef_or_lamb = userModel.eat_beef_or_lamb;
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterFood);
 

@@ -19,6 +19,10 @@ public class FlightModel implements Parcelable {
     public String travel_mode;
     public String ghg_emission;
     public long creationTimestamp;
+    public String business_trip;
+    public String offset;
+    public String departure_airport;
+    public String arrival_airport;
 
     public static ArrayList<FlightModel> getFlight(JsonElement jsonElement) {
         ArrayList<FlightModel> dealsModels = new ArrayList<>();
@@ -41,6 +45,13 @@ public class FlightModel implements Parcelable {
         travel_mode = Commons.getJsonString(jsonObject, "travel_mode");
         ghg_emission = Commons.getJsonString(jsonObject, "ghg_emission");
         creationTimestamp = Commons.getJsonLong(jsonObject, "creationTimestamp");
+        business_trip = Commons.getJsonString(jsonObject, "business_trip");
+        offset = Commons.getJsonString(jsonObject, "offset");
+        departure_airport = Commons.getJsonString(jsonObject, "departure_airport");
+        arrival_airport = Commons.getJsonString(jsonObject, "arrival_airport");
+    }
+
+    public FlightModel() {
     }
 
     @Override
@@ -57,6 +68,10 @@ public class FlightModel implements Parcelable {
         dest.writeString(this.travel_mode);
         dest.writeString(this.ghg_emission);
         dest.writeLong(this.creationTimestamp);
+        dest.writeString(this.business_trip);
+        dest.writeString(this.offset);
+        dest.writeString(this.departure_airport);
+        dest.writeString(this.arrival_airport);
     }
 
     public void readFromParcel(Parcel source) {
@@ -67,9 +82,10 @@ public class FlightModel implements Parcelable {
         this.travel_mode = source.readString();
         this.ghg_emission = source.readString();
         this.creationTimestamp = source.readLong();
-    }
-
-    public FlightModel() {
+        this.business_trip = source.readString();
+        this.offset = source.readString();
+        this.departure_airport = source.readString();
+        this.arrival_airport = source.readString();
     }
 
     protected FlightModel(Parcel in) {
@@ -80,6 +96,10 @@ public class FlightModel implements Parcelable {
         this.travel_mode = in.readString();
         this.ghg_emission = in.readString();
         this.creationTimestamp = in.readLong();
+        this.business_trip = in.readString();
+        this.offset = in.readString();
+        this.departure_airport = in.readString();
+        this.arrival_airport = in.readString();
     }
 
     public static final Creator<FlightModel> CREATOR = new Creator<FlightModel>() {

@@ -1,8 +1,9 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.addFlight;
+
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -20,7 +21,7 @@ import java.util.Calendar;
 
 public class FlightOffsetV1 extends BaseActivity implements ResponseInterface {
 
-    private int whichIndex = 1;
+    private int whichIndex = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,25 +52,55 @@ public class FlightOffsetV1 extends BaseActivity implements ResponseInterface {
 
             if (whichIndex == 1) {
                 LutaPreferences.getInstance().getEditor().putLong(Commons.flighDate, Calendar.getInstance().getTimeInMillis() / 1000).apply();
-
-                setResult(RESULT_OK);
-                finish();
-            } else {
-                Intent intent = new Intent(this, FlightSelectV1.class);
-                intent.putExtra("isEdit", isEdit);
-                intent.putExtra("inAppEdit", inAppEdit);
-                if (isEdit){
-                    FlightModel model = getIntent().getParcelableExtra("model");
-                    intent.putExtra("model", model);
+                boolean isFlightModel = getIntent().getBooleanExtra("isFlightModel", false);
+                if (isFlightModel) {
+                    FlightModel flightModel = getIntent().getParcelableExtra("flightModel");
+                    flightModel.offset = "1";
+                    if (isEdit) {
+                        FlightModel model = getIntent().getParcelableExtra("model");
+                        flightModel.id = model.id;
+                        updateFlightAudit(this, flightModel, addFlight);
+                    } else {
+                        addFlightAudit(this, flightModel, addFlight);
+                    }
                 }
-                startActivityForResult(intent, 112);
+
+                /*setResult(RESULT_OK);
+                finish();*/
+            } else {
+
+                boolean isFlightModel = getIntent().getBooleanExtra("isFlightModel", false);
+
+                if (isFlightModel) {
+                    FlightModel flightModel = getIntent().getParcelableExtra("flightModel");
+                    flightModel.offset = "0";
+                    if (isEdit) {
+                        FlightModel model = getIntent().getParcelableExtra("model");
+                        flightModel.id = model.id;
+                        updateFlightAudit(this, flightModel, addFlight);
+                    } else {
+                        addFlightAudit(this, flightModel, addFlight);
+                    }
+                } else {
+                    Intent intent = new Intent(this, FlightSelectV1.class);
+                    intent.putExtra("isEdit", isEdit);
+                    intent.putExtra("inAppEdit", inAppEdit);
+                    if (isEdit) {
+                        FlightModel model = getIntent().getParcelableExtra("model");
+                        intent.putExtra("model", model);
+                    }
+                    startActivityForResult(intent, 112);
+                }
             }
         });
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-
+        if (apiTag.equalsIgnoreCase(addFlight)) {
+            setResult(RESULT_OK);
+            finish();
+        }
     }
 
     @Override

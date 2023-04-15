@@ -7,6 +7,7 @@ import static com.luta.trees.utils.Commons.getMultipleUsername;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.net.Uri;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
@@ -28,12 +29,14 @@ import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.ReplyScreen;
+import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
+import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -52,7 +55,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         private final TextView userNameTextView;
         private final TextView designationTextView;
-        private final TextView descriptionTextView;
+        private SocialTextView descriptionTextView;
         private final TextView likeCountTextView;
         private final TextView dislikeCountTextView;
         private final TextView commentTextView;
@@ -132,7 +135,21 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             }
             setTextView(holder.descriptionTextView, comment, ss1, ss);
         } else {
-            holder.descriptionTextView.setText(model.answer);
+            //holder.descriptionTextView.setText(model.answer);
+
+            holder.descriptionTextView.setLinkText(model.answer.trim());
+            holder.descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+                if (linkType == 16) {
+                    if (matchedText.startsWith("http")) {
+                        Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
+                        context.startActivity(browserIntent);
+                    }
+                } else if (linkType == 1) {
+                    Intent intent = new Intent(context, TrendingHashTagQuestions.class);
+                    intent.putExtra("hashtag", matchedText);
+                    context.startActivity(intent);
+                }
+            });
         }
 
         holder.likeCountTextView.setText(String.valueOf(model.likeCount));

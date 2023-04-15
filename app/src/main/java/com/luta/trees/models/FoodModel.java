@@ -18,6 +18,7 @@ public class FoodModel implements Parcelable {
     public String eat_beef_or_lamb;
     public double ghg_emission;
     public long creationTimestamp;
+    public int ounces;
 
     public static ArrayList<FoodModel> getFood(JsonElement jsonElement) {
         ArrayList<FoodModel> dealsModels = new ArrayList<>();

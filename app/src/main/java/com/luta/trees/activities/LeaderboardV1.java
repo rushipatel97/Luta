@@ -65,11 +65,14 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private ArrayList<LeaderBoardModel> leaderBoardModelsFinal = new ArrayList<>();
     private AdapterLeaderboardUsers adapterLeaderboardUsers;
     private boolean isChanged = true;
+    private int groupId = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.leaderboard_v1);
+
+        groupId = getIntent().getIntExtra("groupId", 0);
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
@@ -105,8 +108,18 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         ImageView infoIcon = findViewById(R.id.infoIcon);
         ImageView searchIcon = findViewById(R.id.searchIcon);
+        ImageView groupsImageView = findViewById(R.id.groupsImageView);
 
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
+
+        groupsImageView.setOnClickListener(view -> {
+            UserModel userModel = getIntent().getParcelableExtra("userModel");
+            Intent intent = new Intent(this, GroupsListingScreen.class);
+            if (userModel != null) {
+                intent.putExtra("userModel", userModel);
+            }
+            startActivity(intent);
+        });
 
         searchIcon.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchLeaderboardScreenV1.class);
@@ -361,11 +374,11 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
     private void apicall() {
         if (tabsView.getPosition() == 0) {
-            getalltimeleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "alltimeleaderboard");
+            getalltimeleaderboard(this, tabsViewUsers.getPosition(), pageNumber, groupId, "alltimeleaderboard");
         } else if (tabsView.getPosition() == 1) {
-            getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "weeklyleaderboard");
+            getweeklyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, groupId, "weeklyleaderboard");
         } else if (tabsView.getPosition() == 2) {
-            getmonthlyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, "monthlyleaderboard");
+            getmonthlyleaderboard(this, tabsViewUsers.getPosition(), pageNumber, groupId,"monthlyleaderboard");
         }
     }
 }
