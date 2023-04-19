@@ -19,6 +19,15 @@ public class DailyEngagementModel {
     public int number_of_people;
     public long creationTimestamp;
 
+    public String is_travelling_monday = "";
+    public String is_travelling_tuesday = "";
+    public String is_travelling_wednesday = "";
+    public String is_travelling_thursday = "";
+    public String is_travelling_friday = "";
+    public String is_travelling_saturday = "";
+    public String is_travelling_sunday = "";
+    public String travel_type = "0";
+
     public DailyEngagementModel(int id, int fkUserId, String entry_date,
                                 String travel_kilometers, String mode_of_transportation,
                                 String ghg_emission, String car_type, int number_of_people,
@@ -62,5 +71,14 @@ public class DailyEngagementModel {
         car_type = Commons.getJsonString(jsonObject, "car_type");
         number_of_people = Commons.getJsonInt(jsonObject, "number_of_people");
         creationTimestamp = Commons.getJsonLong(jsonObject, "creationTimestamp");
+
+        is_travelling_monday = Commons.getJsonString(jsonObject, "is_travelling_monday");
+        is_travelling_tuesday = Commons.getJsonString(jsonObject, "is_travelling_tuesday");
+        is_travelling_wednesday = Commons.getJsonString(jsonObject, "is_travelling_wednesday");
+        is_travelling_thursday = Commons.getJsonString(jsonObject, "is_travelling_thursday");
+        is_travelling_friday = Commons.getJsonString(jsonObject, "is_travelling_friday");
+        is_travelling_saturday = Commons.getJsonString(jsonObject, "is_travelling_saturday");
+        is_travelling_sunday = Commons.getJsonString(jsonObject, "is_travelling_sunday");
+        travel_type = Commons.getJsonString(jsonObject, "travel_type");
     }
 }

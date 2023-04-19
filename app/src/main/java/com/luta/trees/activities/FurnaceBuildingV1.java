@@ -26,7 +26,7 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -56,6 +56,16 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
             whichIndex = 2;
             setView();
         });
+
+        if (isUpdateIntro) {
+            if (furnaceUpdateModel.user_building_livein.equalsIgnoreCase("0")) {
+                oneTo5TextView.performClick();
+            }else if (furnaceUpdateModel.user_building_livein.equalsIgnoreCase("1")) {
+                sixTo10TextView.performClick();
+            } else {
+                elevenTo15TextView.performClick();
+            }
+        }
 
         nextButton.setOnClickListener(view -> {
 

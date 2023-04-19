@@ -15,6 +15,7 @@ public class SustainabilityModel {
     public String daily_travel_hint;
     public String air_travel_hint;
     public String food_hint;
+    public String no_red_meat_lover_message;
     public String ac_message;
     public String furance_message;
     public String daily_travel_message;
@@ -60,5 +61,6 @@ public class SustainabilityModel {
         public_transport_message = Commons.getJsonString(jsonObject, "public_transport_message");
         plant_trees_message = Commons.getJsonString(jsonObject, "plant_trees_message");
         plant_trees_hint = Commons.getJsonString(jsonObject, "plant_trees_hint");
+        no_red_meat_lover_message = Commons.getJsonString(jsonObject, "no_red_meat_lover_message");
     }
 }

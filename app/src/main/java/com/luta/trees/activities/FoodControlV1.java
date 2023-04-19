@@ -77,13 +77,14 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             }
 
             userModel.eat_meat = String.valueOf(whichIndex);
+            userModel.beef_or_lamb_status = "0";
             if (!isUpdateResponse) {
                 userModel.boarding_step = 1;
             }
             updateUser(this, userModel, Commons.updateUser);
         });
 
-        if (isUpdateResponse){
+        if (isUpdateResponse) {
             nextButton.setText("Save");
             titleTextView.setText("Initial Interview Response");
         }
@@ -144,13 +145,20 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         unselected2.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
         unselected3.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
 
-        int kgs = 1700;
-        String message = "Well done! Compared to non-vegetarians your diet saves more than 1 tonne (equivalent to planting 5 trees) of emissions annually.";
-        if (whichIndex == 1) {
-            kgs = 2900;
-            message = "Did you know that a vegetarian diet can save more than 1 tonne (equivalent to planting 5 trees) of emissions annually?";
+        String kgs = "0";
+        String message = "";
+        if (whichIndex == 0) {
+            kgs = "3,300";
+            message = "Did you know that a vegetarian diet can save more than 1.6 tonnes (equivalent to planting 8 trees) of emissions annually?";
+        } else if (whichIndex == 1) {
+            message = "Did you know that a vegetarian diet has a lower impact compared to a non-vegetarian diet?";
+            kgs = "1,900";
         } else if (whichIndex == 2) {
-            kgs = 1500;
+            message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
+            kgs = "1,700";
+        } else if (whichIndex == 3) {
+            message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
+            kgs = "1,500";
         }
 
         messageTextView.setText("Estimated annual impact based on your diet is " + kgs + " kg.");

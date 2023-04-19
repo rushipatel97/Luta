@@ -33,6 +33,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
     private RecyclerView recyclerView;
     private boolean isEdit;
     private EditText ouncesEditText;
+    private TextView ouncesTextView;
     private boolean enterOunces;
     private boolean check_eat_meat;
 
@@ -52,6 +53,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
         recyclerView = findViewById(R.id.recyclerView);
         backIcon.setOnClickListener(view -> finish());
         ouncesEditText = findViewById(R.id.ouncesEditText);
+        ouncesTextView = findViewById(R.id.ouncesTextView);
 
         isEdit = getIntent().getBooleanExtra("isEdit", false);
         /*oneTo5TextView.setOnClickListener(view -> {
@@ -126,6 +128,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                     //userModel.eat_meat = "1";
                     userModel.eat_beef_or_lamb = String.valueOf(whichIndex);
                     userModel.ounces = Integer.parseInt(ouncesEditTextStr);
+                    userModel.beef_or_lamb_status = "1";
                     updateUser(this, userModel, Commons.updateUser);
                 } else {
                     FoodModel foodModel = new FoodModel();
@@ -176,6 +179,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                 if (selectedIndex == 0 || selectedIndex == 1) {
                     enterOunces = true;
                     ouncesEditText.setVisibility(View.VISIBLE);
+                    ouncesTextView.setVisibility(View.VISIBLE);
 
                     ouncesEditText.setText(userModel.ounces + "");
                 }
@@ -209,6 +213,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
             if (whichIndex == 0 || whichIndex == 1) {
                 enterOunces = true;
                 ouncesEditText.setVisibility(View.VISIBLE);
+                ouncesTextView.setVisibility(View.VISIBLE);
 
                 if (userModel.eat_meat.equalsIgnoreCase("0")) {
                     if (whichIndex == 0) {
@@ -222,10 +227,12 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
             } else {
                 enterOunces = false;
                 ouncesEditText.setVisibility(View.GONE);
+                ouncesTextView.setVisibility(View.GONE);
             }
         } else {
             enterOunces = false;
             ouncesEditText.setVisibility(View.GONE);
+            ouncesTextView.setVisibility(View.GONE);
         }
     }
 }

@@ -86,7 +86,9 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
         holder.badgeImageView.setOnClickListener(v -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == otherUserId) {
-                showSingleBadgesDialog(model);
+                showSingleBadgesDialog(model, false);
+            }else{
+                showSingleBadgesDialog(model, true);
             }
         });
     }
@@ -97,7 +99,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
     }
 
 
-    public void showSingleBadgesDialog(BadgeModel badgeModel) {
+    public void showSingleBadgesDialog(BadgeModel badgeModel, boolean hideShareButton) {
         BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(context, R.style.DialogStyle);
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
@@ -112,7 +114,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
 
         descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type)));
 
-        if (badgeModel.count == 0) {
+        if (badgeModel.count == 0 || hideShareButton) {
             shareButton.setVisibility(View.GONE);
         }
         shareButton.setOnClickListener(v -> shareBagde(badgeModel));

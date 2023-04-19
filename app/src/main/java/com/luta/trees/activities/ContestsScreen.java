@@ -62,9 +62,9 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
 
-        youHaveText.setText("Hey " + userName + ",");
-        currentTextView.setText("Current");
-        futureTextView.setText("Future");
+        youHaveText.setText("Hey " + userName + ", let's play!");
+        currentTextView.setText("Ongoing");
+        futureTextView.setText("Upcoming");
         pastTextView.setText("Past");
 
         progressDialog = ProgressDialog.show(this);

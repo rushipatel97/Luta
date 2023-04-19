@@ -48,6 +48,8 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
         AppCompatButton createGroupButton = findViewById(R.id.createGroupButton);
         EditText searchEditText = findViewById(R.id.searchEditText);
         ImageView searchIcon = findViewById(R.id.searchIcon);
+        TextView textView2 = findViewById(R.id.textView2);
+        textView2.setVisibility(View.GONE);
 
         searchEditText.setVisibility(View.GONE);
         searchIcon.setVisibility(View.GONE);

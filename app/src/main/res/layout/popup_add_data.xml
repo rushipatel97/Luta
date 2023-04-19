@@ -15,11 +15,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
+            android:layout_marginHorizontal="20dp"
             android:layout_marginTop="15dp"
             android:fontFamily="@font/poppins_medium"
-            android:text="@string/add_data"
+            android:gravity="center"
+            android:text="You can add your travel pattern of everyday by following the below steps"
             android:textColor="@color/black"
-            android:textSize="13dp" />
+            android:textSize="14dp" />
 
         <ImageView
             android:id="@+id/infoImageView"
@@ -32,7 +34,8 @@
             android:fontFamily="@font/poppins_medium"
             android:src="@drawable/info"
             android:textSize="20dp"
-            android:tint="@color/appGreen" />
+            android:tint="@color/appGreen"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/cancelIcon"
@@ -43,11 +46,245 @@
             android:src="@drawable/cancel"
             app:tint="@color/black" />
 
+        <TextView
+            android:id="@+id/titleText2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/addDataText"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Select travel type"
+            android:textColor="@color/black"
+            android:textSize="12.5dp" />
+
+        <RadioGroup
+            android:id="@+id/radioGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/titleText2">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="5dp"
+                android:weightSum="2">
+
+                <RadioButton
+                    android:id="@+id/personalRadio"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:checked="true"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Personal"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <RadioButton
+                    android:id="@+id/workRadio"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="25dp"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:checked="false"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Work"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/titleText3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/radioGroup"
+            android:layout_alignParentStart="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:text="Select days of travel"
+            android:textColor="@color/black"
+            android:textSize="12.5dp" />
+
+        <RelativeLayout
+            android:id="@+id/daysRelativeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/titleText3"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="15dp">
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/linearLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:weightSum="3">
+
+                <CheckBox
+                    android:id="@+id/checkbox1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Monday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <CheckBox
+                    android:id="@+id/checkbox2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Tuesday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <CheckBox
+                    android:id="@+id/checkbox3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Wednesday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/linearLayout2"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/linearLayout1"
+                android:weightSum="3">
+
+                <CheckBox
+                    android:id="@+id/checkbox4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Thursday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <CheckBox
+                    android:id="@+id/checkbox5"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Friday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <CheckBox
+                    android:id="@+id/checkbox6"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Saturday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/linearLayout3"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/linearLayout2"
+                android:weightSum="3">
+
+                <CheckBox
+                    android:id="@+id/checkbox7"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Sunday"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:fontFamily="@font/poppins_regular"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
+
+                <!--<CheckBox
+                    android:id="@+id/checkbox8"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:buttonTint="@color/appGreen"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:maxLines="1"
+                    android:text="Weekdays"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />-->
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/weekdaysSelect"
+                    android:layout_width="0dp"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/grey3"
+                    android:background="@drawable/edittext_background"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:maxLines="1"
+                    android:paddingTop="5dp"
+                    android:text="All Weekdays"
+                    android:textAllCaps="false"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+        </RelativeLayout>
+
         <EditText
             android:id="@+id/kmsEditText"
             android:layout_width="match_parent"
             android:layout_height="40dp"
-            android:layout_below="@id/addDataText"
+            android:layout_below="@id/daysRelativeLayout"
             android:layout_marginStart="10dp"
             android:layout_marginTop="20dp"
             android:layout_marginEnd="10dp"
@@ -65,25 +302,41 @@
         <TextView
             android:id="@+id/titleText"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
+            android:layout_height="40dp"
             android:layout_below="@id/kmsEditText"
             android:layout_alignParentStart="true"
             android:layout_marginStart="15dp"
-            android:layout_marginTop="15dp"
+            android:layout_marginTop="5dp"
             android:layout_marginEnd="15dp"
+            android:paddingTop="4dp"
+            android:gravity="center"
             android:fontFamily="@font/poppins_regular"
             android:text="@string/select_mode_of_transport"
             android:textColor="@color/black"
-            android:textSize="12.5dp" />
+            android:textSize="15dp" />
 
-        <LinearLayout
+        <ImageView
+            android:id="@+id/arrow"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_below="@id/kmsEditText"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="5dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="10dp"
+            android:padding="12dp"
+            android:src="@drawable/right_arrow"
+            android:tint="@color/appGreen" />
+
+        <!--<LinearLayout
             android:id="@+id/layOutOne"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/titleText"
             android:layout_marginTop="15dp"
             android:orientation="horizontal"
-            android:weightSum="3">
+            android:weightSum="3"
+            android:baselineAligned="false">
 
             <RelativeLayout
                 android:id="@+id/myCarView"
@@ -103,9 +356,9 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
-                    android:tint="@color/appGreen"
                     android:layout_marginBottom="10dp"
-                    android:src="@drawable/car" />
+                    android:src="@drawable/car"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/myCarText"
@@ -144,8 +397,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:tint="@color/appGreen"
-                    android:src="@drawable/publictransport" />
+                    android:src="@drawable/publictransport"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/publicTransportText"
@@ -183,8 +436,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:tint="@color/appGreen"
-                    android:src="@drawable/carpool" />
+                    android:src="@drawable/carpool"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/carPoolText"
@@ -234,8 +487,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:tint="@color/appGreen"
-                    android:src="@drawable/motorbike" />
+                    android:src="@drawable/motorbike"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/motorBikeText"
@@ -274,8 +527,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:tint="@color/appGreen"
-                    android:src="@drawable/bike" />
+                    android:src="@drawable/bike"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/bikeText"
@@ -315,8 +568,8 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:tint="@color/appGreen"
-                    android:src="@drawable/walk" />
+                    android:src="@drawable/walk"
+                    android:tint="@color/appGreen" />
 
                 <TextView
                     android:id="@+id/walkText"
@@ -335,15 +588,14 @@
 
             </RelativeLayout>
 
-        </LinearLayout>
+        </LinearLayout>-->
 
-        <RelativeLayout
+        <!--<RelativeLayout
             android:id="@+id/carPoolExtraLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:visibility="gone"
-            android:layout_below="@id/layOutTwo">
-
+            android:layout_below="@id/titleText"
+            android:visibility="gone">
 
             <TextView
                 android:id="@+id/selectVehicleTypeText"
@@ -501,13 +753,13 @@
                     app:textSize="11dp" />
 
             </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
-        </RelativeLayout>
+        </RelativeLayout>-->
 
         <TextView
             android:id="@+id/addButton"
             android:layout_width="120dp"
             android:layout_height="40dp"
-            android:layout_below="@id/carPoolExtraLayout"
+            android:layout_below="@id/titleText"
             android:layout_centerHorizontal="true"
             android:layout_marginStart="10dp"
             android:layout_marginTop="15dp"

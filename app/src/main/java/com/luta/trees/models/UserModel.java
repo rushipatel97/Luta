@@ -52,6 +52,7 @@ public class UserModel implements Parcelable {
     public String your_age;
     public String identify_as;
     public int ounces;
+    public String beef_or_lamb_status = "0";
 
     public UserModel() {
 

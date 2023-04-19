@@ -62,6 +62,10 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
 
         hignEfficiencyView.setOnClickListener(view -> setViewBackground(2));
 
+        if (isUpdateIntro) {
+            setViewBackground(furnaceUpdateModel.current_furnace_type.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceUpdateModel.current_furnace_type));
+        }
+
         getReportButton.setOnClickListener(view -> {
 
             FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();

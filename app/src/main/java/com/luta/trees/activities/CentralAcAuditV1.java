@@ -38,7 +38,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -75,9 +75,9 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             airConditionAuditModel.user_control_ac = "1";
             airConditionAuditModel.user_building_livein = "";
 
-            if (isUpdateIntro){
+            if (isUpdateIntro) {
                 updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
-            }else {
+            } else {
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);
             }
         });
@@ -89,6 +89,10 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        if (isUpdateIntro) {
+            setRadioButtons(acUpdateModel.current_furnace_age.equalsIgnoreCase("") ? 0 : Integer.parseInt(acUpdateModel.current_furnace_age));
+        }
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         getUserDetailsById(this, userId, "getProfile");
@@ -119,7 +123,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             userModel = UserModel.getUserModel(jsonElement);
         } else if (apiTag.equalsIgnoreCase(airPostApi) || apiTag.equalsIgnoreCase(airconditionPutApi)) {
 
-            if (isUpdateIntro){
+            if (isUpdateIntro) {
                 setResult(RESULT_OK);
                 finish();
                 return;

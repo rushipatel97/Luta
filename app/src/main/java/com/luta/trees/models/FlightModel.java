@@ -23,6 +23,8 @@ public class FlightModel implements Parcelable {
     public String offset;
     public String departure_airport;
     public String arrival_airport;
+    public int fk_departure_airport_id;
+    public int fk_arrival_airport_id;
 
     public static ArrayList<FlightModel> getFlight(JsonElement jsonElement) {
         ArrayList<FlightModel> dealsModels = new ArrayList<>();
@@ -49,6 +51,8 @@ public class FlightModel implements Parcelable {
         offset = Commons.getJsonString(jsonObject, "offset");
         departure_airport = Commons.getJsonString(jsonObject, "departure_airport");
         arrival_airport = Commons.getJsonString(jsonObject, "arrival_airport");
+        fk_departure_airport_id = Commons.getJsonInt(jsonObject, "fk_departure_airport_id");
+        fk_arrival_airport_id = Commons.getJsonInt(jsonObject, "fk_arrival_airport_id");
     }
 
     public FlightModel() {
@@ -72,6 +76,8 @@ public class FlightModel implements Parcelable {
         dest.writeString(this.offset);
         dest.writeString(this.departure_airport);
         dest.writeString(this.arrival_airport);
+        dest.writeInt(this.fk_departure_airport_id);
+        dest.writeInt(this.fk_arrival_airport_id);
     }
 
     public void readFromParcel(Parcel source) {
@@ -86,6 +92,8 @@ public class FlightModel implements Parcelable {
         this.offset = source.readString();
         this.departure_airport = source.readString();
         this.arrival_airport = source.readString();
+        this.fk_departure_airport_id = source.readInt();
+        this.fk_arrival_airport_id = source.readInt();
     }
 
     protected FlightModel(Parcel in) {
@@ -100,6 +108,8 @@ public class FlightModel implements Parcelable {
         this.offset = in.readString();
         this.departure_airport = in.readString();
         this.arrival_airport = in.readString();
+        this.fk_departure_airport_id = in.readInt();
+        this.fk_arrival_airport_id = in.readInt();
     }
 
     public static final Creator<FlightModel> CREATOR = new Creator<FlightModel>() {

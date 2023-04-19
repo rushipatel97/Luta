@@ -1212,10 +1212,10 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("user/usercommunityleaderboardrank", authToken);
         servicecall(context, call, tag);
     }
-    public void getContestLeaderboard(Context context, String tag) {
+    public void getContestLeaderboard(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("contest/getContestLeaderboard", authToken);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getContestLeaderboard/" + contestId, authToken);
         servicecall(context, call, tag);
     }
 

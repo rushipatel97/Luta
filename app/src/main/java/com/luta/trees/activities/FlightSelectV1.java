@@ -151,6 +151,9 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             toStationEditText.setText(model.arrival_airport);
             kms = Double.parseDouble(model.air_distance);
 
+            fromAirportId = model.fk_departure_airport_id;
+            toAirportId = model.fk_arrival_airport_id;
+
             flightOption = Integer.parseInt(model.flight_option);
 
             whichIndex = Integer.parseInt(model.travel_mode);
@@ -197,6 +200,8 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             flightModel.business_trip = String.valueOf(businessTrip);
             flightModel.departure_airport = fromStationEditText.getText().toString().trim();
             flightModel.arrival_airport = toStationEditText.getText().toString().trim();
+            flightModel.fk_departure_airport_id = fromAirportId;
+            flightModel.fk_arrival_airport_id = toAirportId;
 
             Intent intent = new Intent(this, FlightOffsetV1.class);
             intent.putExtra("isEdit", isEdit);

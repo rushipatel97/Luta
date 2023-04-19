@@ -100,7 +100,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             ArrayList<SustainabilityLocalModel> sustainabilityLocalModels = new ArrayList<>();
 
             if (sustainabilityModels.size() > 0) {
-                if (checkLocationPermission(this)) {
+                /*if (checkLocationPermission(this)) {
                     if (!sustainabilityModels.get(0).daily_travel_message.equalsIgnoreCase("")) {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(4, false, false, sustainabilityModels.get(0).daily_travel_message));
                     }
@@ -108,7 +108,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     if (!sustainabilityModels.get(0).daily_travel_hint.equalsIgnoreCase("")) {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(4, true, false, sustainabilityModels.get(0).daily_travel_hint));
                     }
-                }
+                }*/
 
                 if (!sustainabilityModels.get(0).public_transport_hint.equalsIgnoreCase("")) {
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(5, false, false, sustainabilityModels.get(0).public_transport_hint));
@@ -118,8 +118,12 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(6, false, false, sustainabilityModels.get(0).daily_commute_hint));
                 }
 
-                if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                if (userModel.eat_meat.equalsIgnoreCase("0")) {
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).food_hint));
+                }
+
+                if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).no_red_meat_lover_message));
                 }
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
@@ -304,10 +308,10 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     @Override
     protected void onResume() {
         super.onResume();
-        if (Commons.checkLocationPermission(this) && userModel != null && !userModel.location_permission_give.equalsIgnoreCase("1")) {
-            /*userModel.location_permission_give = "1";
-            updateUser(this, userModel, updateUser);*/
+        /*if (Commons.checkLocationPermission(this) && userModel != null && !userModel.location_permission_give.equalsIgnoreCase("1")) {
+            *//*userModel.location_permission_give = "1";
+            updateUser(this, userModel, updateUser);*//*
             getsustainbilityledger(this, "sustainability");
-        }
+        }*/
     }
 }

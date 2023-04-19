@@ -43,7 +43,7 @@ public class ThankYouScreen extends AppCompatActivity {
             text.setText(s2);
         } else if (isFromContest) {
             String s = "Well Done!! You are done with all the questions for now.";
-            String s2 = "Thank you for answerwing the questions. Come back tomorrow morning at 9 am for more questions.";
+            String s2 = "Come back later to check out more questions.";
             thanksTextView.setText(s);
             text.setText(s2);
         }

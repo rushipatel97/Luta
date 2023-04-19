@@ -23,6 +23,17 @@
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/appGreen" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"

@@ -21,6 +21,14 @@ public class AverageEngagementModel implements Parcelable {
     public int number_of_people;
     public long creationTimestamp;
 
+    public String is_travelling_monday;
+    public String is_travelling_tuesday;
+    public String is_travelling_wednesday;
+    public String is_travelling_thursday;
+    public String is_travelling_friday;
+    public String is_travelling_saturday;
+    public String is_travelling_sunday;
+    public String travel_type = "0";
     public AverageEngagementModel(int id, int fk_user_id, String averagekms, String mode_of_transport, String co2consumption, String car_type, int number_of_people, long creationTimestamp) {
         this.id = id;
         this.fk_user_id = fk_user_id;
@@ -58,6 +66,15 @@ public class AverageEngagementModel implements Parcelable {
         car_type = Commons.getJsonString(jsonObject, "car_type");
         number_of_people = Commons.getJsonInt(jsonObject, "number_of_people");
         creationTimestamp = Commons.getJsonLong(jsonObject, "creationTimestamp");
+
+        is_travelling_monday = Commons.getJsonString(jsonObject, "is_travelling_monday");
+        is_travelling_tuesday = Commons.getJsonString(jsonObject, "is_travelling_tuesday");
+        is_travelling_wednesday = Commons.getJsonString(jsonObject, "is_travelling_wednesday");
+        is_travelling_thursday = Commons.getJsonString(jsonObject, "is_travelling_thursday");
+        is_travelling_friday = Commons.getJsonString(jsonObject, "is_travelling_friday");
+        is_travelling_saturday = Commons.getJsonString(jsonObject, "is_travelling_saturday");
+        is_travelling_sunday = Commons.getJsonString(jsonObject, "is_travelling_sunday");
+        travel_type = Commons.getJsonString(jsonObject, "travel_type");
     }
 
     @Override
@@ -75,6 +92,14 @@ public class AverageEngagementModel implements Parcelable {
         dest.writeString(this.car_type);
         dest.writeInt(this.number_of_people);
         dest.writeLong(this.creationTimestamp);
+        dest.writeString(this.is_travelling_monday);
+        dest.writeString(this.is_travelling_tuesday);
+        dest.writeString(this.is_travelling_wednesday);
+        dest.writeString(this.is_travelling_thursday);
+        dest.writeString(this.is_travelling_friday);
+        dest.writeString(this.is_travelling_saturday);
+        dest.writeString(this.is_travelling_sunday);
+        dest.writeString(this.travel_type);
     }
 
     public void readFromParcel(Parcel source) {
@@ -86,6 +111,14 @@ public class AverageEngagementModel implements Parcelable {
         this.car_type = source.readString();
         this.number_of_people = source.readInt();
         this.creationTimestamp = source.readLong();
+        this.is_travelling_monday = source.readString();
+        this.is_travelling_tuesday = source.readString();
+        this.is_travelling_wednesday = source.readString();
+        this.is_travelling_thursday = source.readString();
+        this.is_travelling_friday = source.readString();
+        this.is_travelling_saturday = source.readString();
+        this.is_travelling_sunday = source.readString();
+        this.travel_type = source.readString();
     }
 
     protected AverageEngagementModel(Parcel in) {
@@ -97,6 +130,14 @@ public class AverageEngagementModel implements Parcelable {
         this.car_type = in.readString();
         this.number_of_people = in.readInt();
         this.creationTimestamp = in.readLong();
+        this.is_travelling_monday = in.readString();
+        this.is_travelling_tuesday = in.readString();
+        this.is_travelling_wednesday = in.readString();
+        this.is_travelling_thursday = in.readString();
+        this.is_travelling_friday = in.readString();
+        this.is_travelling_saturday = in.readString();
+        this.is_travelling_sunday = in.readString();
+        this.travel_type = in.readString();
     }
 
     public static final Creator<AverageEngagementModel> CREATOR = new Creator<AverageEngagementModel>() {

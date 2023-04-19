@@ -68,6 +68,16 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
             setView();
         });
 
+        if (isUpdateIntro) {
+            if (acUpdateModel.user_building_livein.equalsIgnoreCase("2")) {
+                elevenTo15TextView.performClick();
+            }else if (acUpdateModel.user_building_livein.equalsIgnoreCase("1")) {
+                sixTo10TextView.performClick();
+            } else {
+                oneTo5TextView.performClick();
+            }
+        }
+
         nextButton.setOnClickListener(view -> {
             AirConditionAuditModel airConditionAuditModel = new AirConditionAuditModel();
 

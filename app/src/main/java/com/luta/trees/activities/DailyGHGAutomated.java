@@ -16,6 +16,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.ServiceConnection;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
@@ -27,15 +28,20 @@ import android.util.Log;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.RadioButton;
+import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -92,6 +98,18 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     private DailyEngagementModel dailyEngagementModel;
     private boolean pushNotification;
     //private TextView labelTextView;
+    int number = 0;
+    boolean weekdaysSelected = false;
+    private boolean isPersonalRadio = true;
+    private boolean isWorkRadio = false;
+    private boolean radio1 = false;
+    private boolean radio2 = false;
+    private boolean radio3 = false;
+    private boolean radio4 = false;
+    private boolean radio5 = false;
+    private boolean radio6 = false;
+    private boolean radio7 = false;
+    private String kms = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -121,10 +139,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         ImageView backIcon = findViewById(R.id.backIcon);
 
         nodataTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
+            settingsImageView.performClick();
+/*            Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
             Uri uri = Uri.fromParts("package", getPackageName(), null);
             intent.setData(uri);
-            startActivityForResult(intent, 121);
+            startActivityForResult(intent, 121);*/
         });
 
         settingsImageView.setOnClickListener(view -> {
@@ -184,9 +203,9 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         leftIcon.setOnClickListener(view -> setDateForChallege(dateText, false));
 
-        addDataButton.setOnClickListener(view -> showDialog(this, false));
+        addDataButton.setOnClickListener(view -> showDialog(this, false, ""));
 
-        addDataIcon.setOnClickListener(view -> showDialog(this, false));
+        addDataIcon.setOnClickListener(view -> showDialog(this, false, ""));
     }
 
     @Override
@@ -241,6 +260,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         if (requestCode == 111 && resultCode == RESULT_OK) {
             if (data != null) {
                 if (this.userModel != null) {
+                    modeOfTransportation = "0";
                     this.userModel.carModel = data.getParcelableExtra("carInfo");
                 }
             }
@@ -380,7 +400,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             nodataTextView.setText("You can edit your daily commute impact calculated automatically by location tracking anytime up to past four weeks.");
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You can edit your daily commute impact anytime up to past four weeks. Alternatively, if your mode of commute has changed from your initial interview response you can edit it by using the gear icon on the top right corner of the screen.");
+            nodataTextView.setText("You can edit your daily commute impact anytime up to past four weeks. Alternatively, if your mode of commute has changed from your initial interview response you can edit it by using the hamburger icon on the top right corner of the screen.");
         }
 
         boolean isToday = isToday(dateText.getText().toString());
@@ -560,7 +580,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         Log.i("Translate / Move", "dX: " + dX + ", dY: " + dY);
     }
 
-    public void showDialog(Context context, boolean isEdit) {
+    public void showDialog(Context context, boolean isEdit, String transport) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
             showSnackbar(this, "Please login first", false);
@@ -571,10 +591,205 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         dialog.setCancelable(false);
         dialog.setContentView(R.layout.popup_add_data);
 
+        RadioButton personalRadio = dialog.findViewById(R.id.personalRadio);
+        RadioButton workRadio = dialog.findViewById(R.id.workRadio);
+
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
+        TextView titleText = dialog.findViewById(R.id.titleText);
         TextView addButton = dialog.findViewById(R.id.addButton);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
         ImageView infoImageView = dialog.findViewById(R.id.infoImageView);
+
+        CheckBox checkBox1 = dialog.findViewById(R.id.checkbox1);
+        CheckBox checkBox2 = dialog.findViewById(R.id.checkbox2);
+        CheckBox checkBox3 = dialog.findViewById(R.id.checkbox3);
+        CheckBox checkBox4 = dialog.findViewById(R.id.checkbox4);
+        CheckBox checkBox5 = dialog.findViewById(R.id.checkbox5);
+        CheckBox checkBox6 = dialog.findViewById(R.id.checkbox6);
+        CheckBox checkBox7 = dialog.findViewById(R.id.checkbox7);
+        AppCompatButton weekdaysSelect = dialog.findViewById(R.id.weekdaysSelect);
+
+        weekdaysSelect.setOnClickListener(v -> {
+            weekdaysSelected = !weekdaysSelected;
+
+            if (weekdaysSelected) {
+                weekdaysSelect.setTextColor(context.getResources().getColor(R.color.white));
+                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+            } else {
+                weekdaysSelect.setTextColor(context.getResources().getColor(R.color.black));
+                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey3)));
+            }
+
+            checkBox1.setChecked(weekdaysSelected);
+            checkBox2.setChecked(weekdaysSelected);
+            checkBox3.setChecked(weekdaysSelected);
+            checkBox4.setChecked(weekdaysSelected);
+            checkBox5.setChecked(weekdaysSelected);
+        });
+
+        personalRadio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            workRadio.setChecked(!isChecked);
+        });
+
+        workRadio.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            personalRadio.setChecked(!isChecked);
+        });
+
+        infoImageView.setOnClickListener(view -> showInfo());
+
+        titleText.setOnClickListener(view -> {
+            dialog.dismiss();
+            kms = kmsEditText.getText().toString().trim();
+            isPersonalRadio = personalRadio.isChecked();
+            isWorkRadio = workRadio.isChecked();
+            radio1 = checkBox1.isChecked();
+            radio2 = checkBox2.isChecked();
+            radio3 = checkBox3.isChecked();
+            radio4 = checkBox4.isChecked();
+            radio5 = checkBox5.isChecked();
+            radio6 = checkBox6.isChecked();
+            radio7 = checkBox7.isChecked();
+            showDialogForModeSelect(context, isEdit);
+        });
+
+        cancelIcon.setOnClickListener(view -> dialog.cancel());
+
+        if (isEdit) {
+            modeOfTransportation = dailyEngagementModel.mode_of_transportation;
+            if (transport.equalsIgnoreCase("")) {
+                transport = modeOfTransportation;
+            }
+            addButton.setText(getResources().getString(R.string.update));
+            kmsEditText.setText(dailyEngagementModel.travel_kilometers);
+
+            checkBox1.setChecked(dailyEngagementModel.is_travelling_monday.equalsIgnoreCase("1"));
+            checkBox2.setChecked(dailyEngagementModel.is_travelling_tuesday.equalsIgnoreCase("1"));
+            checkBox3.setChecked(dailyEngagementModel.is_travelling_wednesday.equalsIgnoreCase("1"));
+            checkBox4.setChecked(dailyEngagementModel.is_travelling_thursday.equalsIgnoreCase("1"));
+            checkBox5.setChecked(dailyEngagementModel.is_travelling_friday.equalsIgnoreCase("1"));
+            checkBox6.setChecked(dailyEngagementModel.is_travelling_saturday.equalsIgnoreCase("1"));
+            checkBox7.setChecked(dailyEngagementModel.is_travelling_sunday.equalsIgnoreCase("1"));
+
+            kms = kmsEditText.getText().toString().trim();
+            isPersonalRadio = personalRadio.isChecked();
+            isWorkRadio = workRadio.isChecked();
+            radio1 = checkBox1.isChecked();
+            radio2 = checkBox2.isChecked();
+            radio3 = checkBox3.isChecked();
+            radio4 = checkBox4.isChecked();
+            radio5 = checkBox5.isChecked();
+            radio6 = checkBox6.isChecked();
+            radio7 = checkBox7.isChecked();
+        }
+
+        if (transport.equalsIgnoreCase("0")) {
+            titleText.setText(context.getString(R.string.my_car_text));
+        } else if (transport.equalsIgnoreCase("1")) {
+            titleText.setText(context.getString(R.string.public_tran_text));
+        } else if (transport.equalsIgnoreCase("2")) {
+            titleText.setText(context.getString(R.string.car_pool_t));
+        } else if (transport.equalsIgnoreCase("3")) {
+            titleText.setText(context.getString(R.string.motor_bike_t));
+        } else if (transport.equalsIgnoreCase("4")) {
+            titleText.setText(context.getString(R.string.bike_text));
+        } else if (transport.equalsIgnoreCase("5")) {
+            titleText.setText(context.getString(R.string.walking_text));
+        }
+
+        checkBox1.setChecked(radio1);
+        checkBox2.setChecked(radio2);
+        checkBox3.setChecked(radio3);
+        checkBox4.setChecked(radio4);
+        checkBox5.setChecked(radio5);
+        checkBox6.setChecked(radio6);
+        checkBox7.setChecked(radio7);
+        personalRadio.setChecked(isPersonalRadio);
+        workRadio.setChecked(isWorkRadio);
+        kmsEditText.setText(kms);
+
+        addButton.setOnClickListener(view -> {
+            String kmss = kmsEditText.getText().toString().trim();
+            if (kmss.equalsIgnoreCase("")) {
+                showSnackbar(this, getString(R.string.select_how_km), false);
+                return;
+            }
+
+            if (modeOfTransportation.equalsIgnoreCase("")) {
+                showSnackbar(this, "Please select mode of transport", false);
+                return;
+            }
+
+            String dateStringApi = "";
+            try {
+                java.text.DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
+                java.text.DateFormat dateFormatApi = new SimpleDateFormat("yyyy-MM-dd");
+
+                Date date = dateFormat.parse(dateText.getText().toString());
+                if (date != null) {
+                    dateStringApi = dateFormatApi.format(date);
+                }
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0, userId, dateStringApi, kmss, modeOfTransportation, "", carType, number, System.currentTimeMillis() / 1000);
+            dailyEngagementModel.is_travelling_monday = checkBox1.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_tuesday = checkBox2.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_wednesday = checkBox3.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_thursday = checkBox4.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_friday = checkBox5.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_saturday = checkBox6.isChecked() ? "1" : "0";
+            dailyEngagementModel.is_travelling_sunday = checkBox7.isChecked() ? "1" : "0";
+
+            if (personalRadio.isChecked()) {
+                dailyEngagementModel.travel_type = "0";
+            } else {
+                dailyEngagementModel.travel_type = "1";
+            }
+            if (isEdit) {
+                dailyEngagementModel.id = this.dailyEngagementModel.id;
+                updateUserDailyEngagement(this, dailyEngagementModel, this.dailyEngagementModel.id, updateDailyChallenge);
+            } else {
+                addUserDailyEngagement(this, dailyEngagementModel, postDailyChallenge);
+            }
+
+
+            carType = "";
+            modeOfTransportation = "";
+            number = 0;
+            weekdaysSelected = false;
+            isPersonalRadio = true;
+            isWorkRadio = false;
+            radio1 = false;
+            radio2 = false;
+            radio3 = false;
+            radio4 = false;
+            radio5 = false;
+            radio6 = false;
+            radio7 = false;
+            kms = "";
+
+            dialog.dismiss();
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
+    }
+
+    public void showDialogForModeSelect(Context context, boolean isEdit) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            showSnackbar(this, "Please login first", false);
+            return;
+        }
+        final Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_add_data_mode);
+
+        TextView addButton = dialog.findViewById(R.id.addButton);
+        ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
 
         myCarView = dialog.findViewById(R.id.myCarView);
         publicTransportView = dialog.findViewById(R.id.publicTransportView);
@@ -593,8 +808,6 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         RelativeLayout carPoolExtraLayout = dialog.findViewById(R.id.carPoolExtraLayout);
         SegmentedButtonGroup tabsView1 = dialog.findViewById(R.id.tabsView1);
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
-
-        infoImageView.setOnClickListener(view -> showInfo());
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
 
@@ -661,18 +874,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         if (isEdit) {
             modeOfTransportation = dailyEngagementModel.mode_of_transportation;
             addButton.setText(getResources().getString(R.string.update));
-            kmsEditText.setText(dailyEngagementModel.travel_kilometers);
             setPopupBoxBackground(Integer.parseInt(dailyEngagementModel.mode_of_transportation) + 1);
         }
 
         addButton.setOnClickListener(view -> {
-            String kms = kmsEditText.getText().toString().trim();
-            if (kms.equalsIgnoreCase("")) {
-                showSnackbar(this, getString(R.string.select_how_km), false);
-                return;
-            }
 
-            int number = 0;
             if (modeOfTransportation.equalsIgnoreCase("2")) {
                 if (tabsView.getPosition() == 2) {
                     carType = "0";
@@ -684,29 +890,9 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 number = tabsView1.getPosition() + 2;
             }
 
-            String dateStringApi = "";
-            try {
-                java.text.DateFormat dateFormat = new SimpleDateFormat("dd-MM-yyyy");
-                java.text.DateFormat dateFormatApi = new SimpleDateFormat("yyyy-MM-dd");
-
-                Date date = dateFormat.parse(dateText.getText().toString());
-                if (date != null) {
-                    dateStringApi = dateFormatApi.format(date);
-                }
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-
-            DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0, userId, dateStringApi, kms, modeOfTransportation, "", carType, number, System.currentTimeMillis() / 1000);
-            if (isEdit) {
-                dailyEngagementModel.id = this.dailyEngagementModel.id;
-                updateUserDailyEngagement(this, dailyEngagementModel, this.dailyEngagementModel.id, updateDailyChallenge);
-            } else {
-                addUserDailyEngagement(this, dailyEngagementModel, postDailyChallenge);
-            }
-
             dialog.dismiss();
+
+            showDialog(context, isEdit, modeOfTransportation);
         });
 
         dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
@@ -773,7 +959,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     @Override
     public void editDaily(DailyEngagementModel dailyEngagementModel) {
         this.dailyEngagementModel = dailyEngagementModel;
-        showDialog(this, true);
+        showDialog(this, true, dailyEngagementModel.mode_of_transportation);
     }
 
     public void showInfo() {

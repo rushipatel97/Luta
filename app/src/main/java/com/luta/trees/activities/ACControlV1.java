@@ -37,7 +37,7 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -72,6 +72,16 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
         infoTextView.setOnClickListener(view -> {
             showDialogForNo();
         });
+
+        if (isUpdateIntro) {
+            if (acUpdateModel.user_control_ac.equalsIgnoreCase("2")) {
+                sixTo11TextView.performClick();
+            } else if (acUpdateModel.user_control_ac.equalsIgnoreCase("1")) {
+                oneTo5TextView.performClick();
+            } else {
+                sixTo10TextView.performClick();
+            }
+        }
 
         nextButton.setOnClickListener(view -> {
             if (whichIndex == 2) {

@@ -22,7 +22,7 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -46,6 +46,10 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
         elevenTo15TextView.setOnClickListener(view -> setRadioButtons(2));
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
+
+        if (isUpdateIntro) {
+            setRadioButtons(furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceUpdateModel.current_furnace_age));
+        }
 
         nextButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, FurnaceSelectImagesV1.class);

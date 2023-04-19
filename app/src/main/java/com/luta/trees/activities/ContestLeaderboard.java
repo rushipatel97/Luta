@@ -1,7 +1,6 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -12,17 +11,14 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterBranchesLeaderboard;
 import com.luta.trees.adapters.AdapterCommunityLeaderboardUsers;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.BranchModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 
@@ -237,17 +233,17 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
     private void rankingLogic(ArrayList<UserModel> leaderBoardModels) {
 
-        setFirstUser(null, "", "");
-        setSecondUser(null, "", "");
-        setThirdUser(null, "", "");
+        setFirstUser(null, "");
+        setSecondUser(null, "");
+        setThirdUser(null, "");
 
         for (int i = 0; i < leaderBoardModels.size(); i++) {
             if (i == 0) {
-                setFirstUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score), "");
+                setFirstUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
             } else if (i == 1) {
-                setSecondUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score), "");
+                setSecondUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
             } else if (i == 2) {
-                setThirdUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score), "");
+                setThirdUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
             }
             if (i == 2) {
                 break;
@@ -255,27 +251,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
         }
     }
 
-    private void rankingLogicBranch(ArrayList<BranchModel> leaderBoardModels) {
-
-        setFirstUser(null, "", "");
-        setSecondUser(null, "", "");
-        setThirdUser(null, "", "");
-
-        for (int i = 0; i < leaderBoardModels.size(); i++) {
-            if (i == 0) {
-                setFirstUser(null, String.valueOf(leaderBoardModels.get(i).totalpoint), leaderBoardModels.get(i).name);
-            } else if (i == 1) {
-                setSecondUser(null, String.valueOf(leaderBoardModels.get(i).totalpoint), leaderBoardModels.get(i).name);
-            } else if (i == 2) {
-                setThirdUser(null, String.valueOf(leaderBoardModels.get(i).totalpoint), leaderBoardModels.get(i).name);
-            }
-            if (i == 2) {
-                break;
-            }
-        }
-    }
-
-    private void setFirstUser(UserModel userModel, String score, String branchName) {
+    private void setFirstUser(UserModel userModel, String score) {
         this.userModel1 = userModel;
         if (userModel1 != null) {
             firstRankUserName.setText(userModel1.full_name);
@@ -289,12 +265,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
             Glide.with(this).load(userModel1.profile_image).placeholder(R.drawable.default_user).into(oneImageView);
         } else {
             Glide.with(this).load("").placeholder(R.drawable.default_user).into(oneImageView);
-
-            if (!branchName.equalsIgnoreCase("")) {
-                firstRankUserName.setText(branchName);
-            } else {
-                firstRankUserName.setText("");
-            }
+            firstRankUserName.setText("");
             if (!score.equalsIgnoreCase("") && !score.equalsIgnoreCase("0")) {
                 firstScoreTextView.setText(score);
             } else {
@@ -303,7 +274,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
         }
     }
 
-    private void setSecondUser(UserModel userModel, String score, String branchName) {
+    private void setSecondUser(UserModel userModel, String score) {
         this.userModel2 = userModel;
         if (userModel2 != null) {
             secondRankUserName.setText(userModel2.full_name);
@@ -316,11 +287,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
             Glide.with(this).load(userModel2.profile_image).placeholder(R.drawable.default_user).into(secondserImageView);
         } else {
             Glide.with(this).load("").placeholder(R.drawable.default_user).into(secondserImageView);
-            if (!branchName.equalsIgnoreCase("")) {
-                secondRankUserName.setText(branchName);
-            } else {
-                secondRankUserName.setText("");
-            }
+            secondRankUserName.setText("");
             if (!score.equalsIgnoreCase("") && !score.equalsIgnoreCase("0")) {
                 secondScoreTextView.setText(score);
             } else {
@@ -329,7 +296,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
         }
     }
 
-    private void setThirdUser(UserModel userModel, String score, String branchName) {
+    private void setThirdUser(UserModel userModel, String score) {
         this.userModel3 = userModel;
         if (userModel3 != null) {
             thirdRankUserName.setText(userModel3.full_name);
@@ -342,11 +309,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
             Glide.with(this).load(userModel3.profile_image).placeholder(R.drawable.default_user).into(thirdserImageView);
         } else {
             Glide.with(this).load("").placeholder(R.drawable.default_user).into(thirdserImageView);
-            if (!branchName.equalsIgnoreCase("")) {
-                thirdRankUserName.setText(branchName);
-            } else {
-                thirdRankUserName.setText("");
-            }
+            thirdRankUserName.setText("");
             if (!score.equalsIgnoreCase("") && !score.equalsIgnoreCase("0")) {
                 thirdScoreTextView.setText(score);
             } else {
@@ -382,6 +345,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
     }
 
     private void apicall() {
-        getContestLeaderboard(this, "alltimeleaderboard");
+        int contestId = getIntent().getIntExtra("contestId", 0);
+        getContestLeaderboard(this,contestId, "alltimeleaderboard");
     }
 }

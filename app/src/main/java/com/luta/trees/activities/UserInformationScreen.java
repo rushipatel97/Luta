@@ -180,9 +180,8 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
 
             Intent intent = new Intent(UserInformationScreen.this, FurnaceControlV1.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
-            finish();
         }
     }
 }

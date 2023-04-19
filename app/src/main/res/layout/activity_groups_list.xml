@@ -85,13 +85,26 @@
         android:src="@drawable/search"
         app:tint="@color/headertint" />
 
+    <TextView
+        android:id="@+id/textView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_italic"
+        android:gravity="center"
+        android:layout_marginHorizontal="15dp"
+        android:layout_marginTop="5dp"
+        android:layout_below="@+id/searchEditText"
+        android:text="People who follow you in the hub"
+        android:textColor="@color/black"
+        android:textSize="14dp" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         android:layout_above="@+id/createGroupButton"
-        android:layout_below="@+id/searchEditText"
+        android:layout_below="@+id/textView2"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never" />
 

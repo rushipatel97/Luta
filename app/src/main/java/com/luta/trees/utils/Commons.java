@@ -608,6 +608,9 @@ public class Commons {
     }
 
     public static void displayImage(Context context, String url) {
+        if (url == null || url.equalsIgnoreCase("")){
+            return;
+        }
         Intent intent = new Intent(context, ImageScreen.class);
         intent.putExtra("url", url);
         context.startActivity(intent);
@@ -766,6 +769,47 @@ public class Commons {
         Date c = Calendar.getInstance().getTime();
         SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd", Locale.getDefault());
         return df.format(c);
+    }
+
+    public static String getSelectedDays(DailyEngagementModel dailyEngagementModel) {
+
+        StringBuilder stringBuilder = new StringBuilder();
+        stringBuilder.append("Days: ");
+
+        if (dailyEngagementModel.is_travelling_monday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Monday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_tuesday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Tuesday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_wednesday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Wednesday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_thursday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Thursday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_friday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Friday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_saturday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Saturday").append(", ");
+        }
+
+        if (dailyEngagementModel.is_travelling_sunday.equalsIgnoreCase("1")) {
+            stringBuilder.append("Sunday").append(", ");
+        }
+
+        String s = stringBuilder.toString().trim();
+
+        if (s.endsWith(",")) {
+            s = s.substring(0, s.length() - 1);
+        }
+        return s;
     }
 
     public static double round(double value, int places) {

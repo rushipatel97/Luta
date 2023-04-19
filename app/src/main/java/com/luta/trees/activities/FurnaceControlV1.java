@@ -23,7 +23,7 @@ public class FurnaceControlV1 extends BaseActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -35,6 +35,8 @@ public class FurnaceControlV1 extends BaseActivity {
         ImageView sixTo10TextView = findViewById(R.id.sixTo10TextView);
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView infoTextView = findViewById(R.id.infoTextView);
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(v -> finish());
 
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
@@ -49,6 +51,14 @@ public class FurnaceControlV1 extends BaseActivity {
         infoTextView.setOnClickListener(view -> {
             showDialogForNo();
         });
+
+        if (isUpdateIntro) {
+            if (furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("0") || furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("")) {
+                sixTo10TextView.performClick();
+            } else {
+                oneTo5TextView.performClick();
+            }
+        }
 
         nextButton.setOnClickListener(view -> {
 
@@ -66,16 +76,14 @@ public class FurnaceControlV1 extends BaseActivity {
         });
     }
 
-    private void setView(ImageView imageView, ImageView unselected){
+    private void setView(ImageView imageView, ImageView unselected) {
         imageView.setImageDrawable(getResources().getDrawable(R.drawable.selected_radio_button));
         unselected.setImageDrawable(getResources().getDrawable(R.drawable.unselected_radio_button));
     }
 
     @Override
     public void onBackPressed() {
-        if (isUpdateIntro){
-            super.onBackPressed();
-        }
+        super.onBackPressed();
     }
 
     public void showDialogForNo() {

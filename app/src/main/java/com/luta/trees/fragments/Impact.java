@@ -119,7 +119,7 @@ public class Impact extends Fragment {
                     intent.putExtra("isAirConditionAdded", false);
                     intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
                     intent.putExtra("furanceshow", true);
-                    startActivity(intent);
+                    startActivityForResult(intent, 133);
                 }
             }
         });
@@ -132,7 +132,7 @@ public class Impact extends Fragment {
                     intent.putExtra("isAirConditionAdded", true);
                     intent.putExtra("airConditionAuditModel", ((RBCHomeScreen) getActivity()).airConditionAuditModel);
                     intent.putExtra("acaudit", true);
-                    startActivity(intent);
+                    startActivityForResult(intent, 134);
                 }
             }
         });
@@ -346,7 +346,7 @@ public class Impact extends Fragment {
 
             ((RBCHomeScreen)getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
         }else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen)getActivity()).getFurnaceAudit(getActivity(),"acAuditUpdate");
+            ((RBCHomeScreen)getActivity()).getAirConditionAudit(getActivity(),"acAuditUpdate");
         }else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);

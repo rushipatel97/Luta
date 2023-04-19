@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.getSelectedDays;
 import static com.luta.trees.utils.Commons.round;
 
 import android.content.Context;
@@ -7,6 +8,7 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -33,7 +35,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         //private TextView editButton;
         private final TextView gHGAmountTextView;
         private final TextView travelledKmText;
+        private final TextView daysTextView;
         private final TextView typeOfTransportText;
+        private final TextView textView;
         private final TextView ghglabelTextView;
         private final ImageView imageView;
         private final ImageView moreImageView;
@@ -51,6 +55,8 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             imageView = view.findViewById(R.id.imageView);
             moreImageView = view.findViewById(R.id.moreImageView);
             editImageView = view.findViewById(R.id.editImageView);
+            daysTextView = view.findViewById(R.id.daysTextView);
+            textView = view.findViewById(R.id.textView);
         }
     }
 
@@ -84,6 +90,12 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
         //holder.editButton.setVisibility(View.VISIBLE);
 
+        if (dailyEngagementModel.travel_type.equalsIgnoreCase("0")){
+            holder.textView.setText("Personal");
+        }else{
+            holder.textView.setText("Work");
+        }
+
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
             holder.typeOfTransportText.setText(context.getString(R.string.my_car_text));
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.car));
@@ -106,6 +118,8 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             holder.typeOfTransportText.setText(context.getString(R.string.flight));
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.planev1));
         }
+
+        holder.daysTextView.setText(getSelectedDays(dailyEngagementModel));
 
         holder.travelledKmText.setText(round(Double.parseDouble(dailyEngagementModel.travel_kilometers),2) + context.getString(R.string.kms));
 

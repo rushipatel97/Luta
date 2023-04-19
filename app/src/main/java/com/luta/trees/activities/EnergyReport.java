@@ -21,6 +21,7 @@ import android.widget.RelativeLayout;
 import android.widget.Spinner;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.FileProvider;
 
@@ -148,7 +149,6 @@ public class EnergyReport extends AppCompatActivity {
         /*ImageView shareImageView = findViewById(R.id.shareImageView);
         ImageView shareImageView2 = findViewById(R.id.shareImageView2);*/
         ImageView settingsImageView = findViewById(R.id.settingsImageView);
-
 
         settingsImageView.setOnClickListener(v -> {
             boolean isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
@@ -636,6 +636,16 @@ public class EnergyReport extends AppCompatActivity {
             new DownloadFileFromURL().execute(baseUrl + airConditionAuditModel.id + "/1");
         } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.automobile))) {
             new DownloadFileFromURL().execute(baseUrl + autoMobileAuditModel.id + "/2");
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if ((requestCode == 133 || requestCode == 134) && resultCode == RESULT_OK){
+            setResult(RESULT_OK);
+            finish();
         }
     }
 }

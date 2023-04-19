@@ -42,7 +42,7 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", isUpdateIntro);
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
         if (isUpdateIntro) {
             acUpdateModel = getIntent().getParcelableExtra("acUpdateModel");
             setTheme(R.style.LoginAppTheme);
@@ -62,6 +62,11 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         cityEditText.setOnClickListener(view -> citySpinner.performClick());
+
+        if (isUpdateIntro) {
+            provinceEditText.setText(acUpdateModel.state_name);
+            cityEditText.setText(acUpdateModel.city_name);
+        }
 
         nextButton.setOnClickListener(view -> {
             String provinceString = provinceEditText.getText().toString().trim();
