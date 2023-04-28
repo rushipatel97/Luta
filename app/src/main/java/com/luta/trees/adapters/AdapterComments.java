@@ -201,15 +201,19 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         }
 
         holder.userImageview.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", model.userModel.id);
-            context.startActivity(intent);
+            if (model.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", model.userModel.id);
+                context.startActivity(intent);
+            }
         });
 
         holder.userNameTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", model.userModel.id);
-            context.startActivity(intent);
+            if (model.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", model.userModel.id);
+                context.startActivity(intent);
+            }
         });
 
         holder.repliesCountTextView.setOnClickListener(view -> {

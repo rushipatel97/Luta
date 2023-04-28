@@ -275,21 +275,27 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         shareImageView.setOnClickListener(view -> createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
 
         userImageview.setOnClickListener(view -> {
-            Intent intent = new Intent(this, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(this, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                startActivity(intent);
+            }
         });
 
         userNameTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(this, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                startActivity(intent);
+            }
         });
 
         designationTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(this, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                startActivity(intent);
+            }
         });
 
         answerEditText.addTextChangedListener(new TextWatcher() {
@@ -688,7 +694,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     public void report(int userId, int post_id) {
         /*ReportUserModel reportUserModel = new ReportUserModel(0, "1", post_id, userId, userId);
         reportpost(this, reportUserModel, "");*/
-        FlagPostModel reportUserModel = new FlagPostModel(0,  userId, post_id, "1");
+        FlagPostModel reportUserModel = new FlagPostModel(0, userId, post_id, "1");
         flagPost(this, reportUserModel, "");
     }
 

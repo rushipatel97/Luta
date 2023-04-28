@@ -16,7 +16,10 @@ import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodEatV1;
+import com.luta.trees.activities.ImpactMyActionsScreen;
+import com.luta.trees.activities.NotificationScreen;
 import com.luta.trees.activities.OtherUserProfileScreen;
+import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.models.NotificationsModel;
 
 import java.text.ParseException;
@@ -78,6 +81,14 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
             } else if (model.notification_type.equalsIgnoreCase("17")) {
                 Intent intent = new Intent(context, DailyGHGAutomated.class);
                 intent.putExtra("pushNotification", true);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("23")) {
+                Intent intent = new Intent(context, ImpactMyActionsScreen.class);
+                intent.putExtra("yeartodateModel", ((NotificationScreen)context).yeartodateModel);
+                intent.putExtra("furnaceAuditModel", ((NotificationScreen)context).furnaceAuditModel);
+                intent.putExtra("airConditionAuditModel", ((NotificationScreen)context).airConditionAuditModel);
+                intent.putExtra("netImpact", ((NotificationScreen)context).netImpact);
+                intent.putExtra("userModel", ((NotificationScreen)context).userModel);
                 context.startActivity(intent);
             } else if (model.notification_type.equalsIgnoreCase("19") || model.notification_type.equalsIgnoreCase("20")) {
                 Intent intent = new Intent(context, FlightWeekV1.class);

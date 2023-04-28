@@ -39,13 +39,25 @@
             app:tint="@color/white" />
     </RelativeLayout>
 
+    <ImageView
+        android:id="@+id/howToPlayImageView"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/app_name"
+        android:padding="8dp"
+        android:layout_marginEnd="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_alignParentEnd="true"
+        android:src="@drawable/howtoplaystart"
+        app:tint="@color/white" />
+
     <TextView
         android:id="@+id/youHaveText"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
         android:layout_alignParentStart="true"
         android:layout_marginStart="15dp"
-        android:layout_below="@+id/topLayout"
         android:fontFamily="@font/poppins_medium"
         android:gravity="bottom"
         android:text="Hey John, Let's Play"
@@ -56,34 +68,68 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/youHaveText"
-        android:fillViewport="true"
         android:layout_marginTop="20dp"
+        android:fillViewport="true"
         android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-                <include
-                    android:id="@+id/currentContests"
-                    layout="@layout/contests_common"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"/>
+            <androidx.appcompat.widget.LinearLayoutCompat
+                android:id="@+id/howToPlay"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginHorizontal="35dp"
+                android:layout_marginTop="10dp"
+                android:visibility="gone"
+                android:layout_marginBottom="10dp"
+                android:background="@drawable/selected_button"
+                android:gravity="center">
 
-                <include
-                    android:id="@+id/upcomingContests"
-                    layout="@layout/contests_common"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/currentContests" />
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerVertical="true"
+                    android:contentDescription="@string/app_name"
+                    android:padding="8dp"
+                    android:src="@drawable/game"
+                    app:tint="@color/white" />
 
-                <include
-                    android:id="@+id/pastContests"
-                    layout="@layout/contests_common"
-                    android:layout_width="match_parent"
+                <TextView
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/upcomingContests" />
-            </RelativeLayout>
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:paddingTop="5dp"
+                    android:layout_marginStart="5dp"
+                    android:text="How to play!"
+                    android:textColor="@color/white"
+                    android:textSize="18dp" />
+
+            </androidx.appcompat.widget.LinearLayoutCompat>
+
+            <include
+                android:id="@+id/currentContests"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/howToPlay" />
+
+            <include
+                android:id="@+id/upcomingContests"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/currentContests" />
+
+            <include
+                android:id="@+id/pastContests"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/upcomingContests" />
+        </RelativeLayout>
     </ScrollView>
 </RelativeLayout>
 

@@ -82,6 +82,7 @@ public class EnergyReport extends AppCompatActivity {
     private boolean acaudit;
     private ProgressDialog progress;
     private long timeStamp;
+    private ImageView settingsImageView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -148,7 +149,7 @@ public class EnergyReport extends AppCompatActivity {
         text3 = findViewById(R.id.text3);
         /*ImageView shareImageView = findViewById(R.id.shareImageView);
         ImageView shareImageView2 = findViewById(R.id.shareImageView2);*/
-        ImageView settingsImageView = findViewById(R.id.settingsImageView);
+        settingsImageView = findViewById(R.id.settingsImageView);
 
         settingsImageView.setOnClickListener(v -> {
             boolean isAirConditionAdded = getIntent().getBooleanExtra("isAirConditionAdded", false);
@@ -445,6 +446,11 @@ public class EnergyReport extends AppCompatActivity {
             valueCurrent$$$AC = airConditionAuditModel.acAuditReportModel.current_emmissions_cost;
             valueOptimal$$$AC = airConditionAuditModel.acAuditReportModel.new_ac_cost;
             valueEstimated$$$AC = airConditionAuditModel.acAuditReportModel.savings_cost;
+
+            if (valueCurrentGhgAC ==0){
+                settingsImageView.performClick();
+                return;
+            }
 
             numOfTreesValueAC = (int) Math.ceil(valueEstimatedGhgAC / treesValue);
 

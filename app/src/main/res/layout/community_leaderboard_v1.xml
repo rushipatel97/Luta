@@ -106,6 +106,20 @@
                 app:selectedBackground="@drawable/selected_button">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/thisMonthSegmented"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="Everyone"
+                    app:textColor="#979797"
+                    app:textSize="12dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/allTimeSegmented"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -130,20 +144,6 @@
                     app:text="Branches"
                     app:textColor="#979797"
                     app:textSize="12dp" />-->
-
-                <com.addisonelliott.segmentedbutton.SegmentedButton
-                    android:id="@+id/thisMonthSegmented"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/poppins_regular"
-                    android:padding="10dp"
-                    app:selectedTextColor="@color/white"
-                    app:text="Everyone"
-                    app:textColor="#979797"
-                    app:textSize="12dp" />
 
             </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
 
@@ -447,7 +447,7 @@
                         android:layout_marginTop="-5dp"
                         android:layout_toEndOf="@+id/userImageView"
                         android:fontFamily="@font/poppins_regular"
-                        android:textColor="#979797"
+                        android:textColor="@color/white"
                         android:textSize="13dp" />
 
                     <ImageView

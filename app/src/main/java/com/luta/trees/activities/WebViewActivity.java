@@ -72,6 +72,9 @@ public class WebViewActivity extends BaseActivity {
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
+            myWebView.setInitialScale(1);
+            myWebView.getSettings().setLoadWithOverviewMode(true);
+            myWebView.getSettings().setUseWideViewPort(true);
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://carboncalculator.lutaapp.com/public/privacypolicy");
             myWebView.loadUrl("https://treecanada.lutaapp.com/privacypolicy");
@@ -84,7 +87,11 @@ public class WebViewActivity extends BaseActivity {
             }*/
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Terms%20of%20Use%20-%20TC%20app%20(17%20May%2022).pdf");
+            myWebView.setInitialScale(1);
+            myWebView.getSettings().setLoadWithOverviewMode(true);
+            myWebView.getSettings().setUseWideViewPort(true);
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl("https://treecanada.lutaapp.com/termscondition");
             /*try {
                 InputStream input = new URL("https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf").openStream();
                 pdfView.fromStream(input).load();
@@ -102,7 +109,12 @@ public class WebViewActivity extends BaseActivity {
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/rewards_terms_and_conditions_V1.pdf");
+            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://treecanada.lutaapp.com/public/rewards_terms_and_conditions_V1.pdf");
+        } else if (titleTextValue == 24) {
+            titleText.setText(getString(R.string.contest));
+            pdfView.setVisibility(View.VISIBLE);
+            myWebView.setVisibility(View.GONE);
+            pdfView.fromAsset("how_to_play.pdf").load();
         } else if (titleTextValue == 6) {
             titleText.setText("Luta Store");
             myWebView.getSettings().setJavaScriptEnabled(true);

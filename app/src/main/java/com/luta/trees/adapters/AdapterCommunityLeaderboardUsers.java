@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -26,6 +25,7 @@ public class AdapterCommunityLeaderboardUsers extends RecyclerView.Adapter<Adapt
     private final ArrayList<UserModel> models;
     public int which;
     public boolean isSearch;
+    public boolean isContest;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -76,22 +76,34 @@ public class AdapterCommunityLeaderboardUsers extends RecyclerView.Adapter<Adapt
 
         if (isSearch) {
             if (leaderBoardModel != null) {
-                holder.rankingsTextView.setText(String.valueOf((leaderBoardModel.rank)));
-            }else{
+                if (isContest) {
+                    holder.rankingsTextView.setText(String.valueOf((leaderBoardModel.contestrank)));
+                } else {
+                    holder.rankingsTextView.setText(String.valueOf((leaderBoardModel.rank)));
+                }
+            } else {
                 holder.rankingsTextView.setText(String.valueOf((position + 1)));
             }
         } else {
             holder.rankingsTextView.setText(String.valueOf((position + 4)));
         }
 
-        holder.changeTextView.setText(leaderBoardModel.emulative_score + "");
+        if (leaderBoardModel != null) {
+            if (isContest) {
+                holder.changeTextView.setText(leaderBoardModel.userEarnedPoints + "");
+            } else {
+                holder.changeTextView.setText(leaderBoardModel.emulative_score + "");
+            }
+        } else {
+            holder.changeTextView.setText("0");
+        }
 
         holder.itemView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            if (leaderBoardModel != null) {
+            if (leaderBoardModel != null && leaderBoardModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
                 intent.putExtra("userId", leaderBoardModel.id);
+                context.startActivity(intent);
             }
-            context.startActivity(intent);
         });
     }
 

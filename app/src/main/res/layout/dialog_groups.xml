@@ -4,19 +4,6 @@
     android:layout_height="wrap_content"
     android:background="@color/white">
 
-    <TextView
-        android:id="@+id/queTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="45dp"
-        android:layout_marginEnd="15dp"
-        android:fontFamily="@font/poppins_semibold"
-        android:gravity="center|start"
-        android:text="Groups"
-        android:textColor="@color/black"
-        android:textSize="20dp" />
-
     <ImageView
         android:id="@+id/closeImageView"
         android:layout_marginEnd="15dp"
@@ -28,15 +15,15 @@
         android:contentDescription="@string/app_name" />
 
     <TextView
+        android:layout_below="@+id/closeImageView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/queTextView"
         android:layout_marginStart="20dp"
-        android:layout_marginTop="20dp"
+        android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Groups are ....... To be added"
+        android:text="You can create groups with your friends, families and others on the app and compete with them. To add users to your group, make sure they follow you on the app."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

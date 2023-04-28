@@ -1209,7 +1209,13 @@ public class BaseActivity extends AppCompatActivity {
     public void getCommunityUserleaderboardrank(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.getserviceCall("user/usercommunityleaderboardrank", authToken);
+        Call<JsonElement> call = apiService.getserviceCall("usercommunityleaderboardrank", authToken);
+        servicecall(context, call, tag);
+    }
+    public void getContestCount(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getContestCount", authToken);
         servicecall(context, call, tag);
     }
     public void getContestLeaderboard(Context context, int contestId, String tag) {
@@ -1218,7 +1224,12 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestLeaderboard/" + contestId, authToken);
         servicecall(context, call, tag);
     }
-
+    public void getUserContestLeaderboardRank(Context context, int contestId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getUserContestLeaderboardRank/" + contestId, authToken);
+        servicecall(context, call, tag);
+    }
     public void getIndividuals(Context context, int page, int fk_group_id, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1470,7 +1481,7 @@ public class BaseActivity extends AppCompatActivity {
                     }
 
                     if (jsonElement.isSuccessful()) {
-                        if (!tag.equalsIgnoreCase("accesstoken")) {
+                        if (!tag.equalsIgnoreCase("accesstoken") && !tag.equalsIgnoreCase("badgeModel")) {
                             ResponseInterface responseInterface = (ResponseInterface) context;
                             responseInterface.success(jsonElement.body(), tag);
                         }
@@ -1691,6 +1702,10 @@ public class BaseActivity extends AppCompatActivity {
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
+
+                        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        postUserBadges(this, badgeModel, "badgeModel");
 
                         sharePoints(this, questionUserId, "accesstoken");
                         Intent shareIntent = new Intent();

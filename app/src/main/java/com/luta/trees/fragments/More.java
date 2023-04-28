@@ -90,21 +90,27 @@ public class More extends Fragment {
             getActivity().startActivityForResult(intent, 125);*/
 
             //displayImage(getActivity(), userImageView);
-            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
-            intent.putExtra("userId", userModel.id);
-            requireActivity().startActivityForResult(intent, 125);
+            if (userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+                intent.putExtra("userId", userModel.id);
+                requireActivity().startActivityForResult(intent, 125);
+            }
         });
 
         editTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
-            intent.putExtra("userId", userModel.id);
-            requireActivity().startActivityForResult(intent, 125);
+            if (userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+                intent.putExtra("userId", userModel.id);
+                requireActivity().startActivityForResult(intent, 125);
+            }
         });
 
         userNameTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
-            intent.putExtra("userId", userModel.id);
-            requireActivity().startActivityForResult(intent, 125);
+            if (userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+                intent.putExtra("userId", userModel.id);
+                requireActivity().startActivityForResult(intent, 125);
+            }
         });
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -150,7 +156,7 @@ public class More extends Fragment {
                         progressDialog.dismiss();
                         if (task.isSuccessful()) {
 
-                            BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://luta-development.s3.ca-central-1.amazonaws.com/images/1680083175social_butterfly.png", "3");
+                            BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
                             ((RBCHomeScreen)getActivity()).postUserBadges(getActivity(), badgeModel, "badgeModel");
 
                             String shortLink = task.getResult().getShortLink().toString();

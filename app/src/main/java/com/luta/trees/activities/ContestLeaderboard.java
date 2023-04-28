@@ -109,19 +109,19 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
         oneImageView.setOnClickListener(view -> {
             if (userModel1 != null) {
-                goToProfile(userModel1.id);
+                goToProfile(userModel1.id, userModel1.isUserBlockByYou);
             }
         });
 
         secondserImageView.setOnClickListener(view -> {
             if (userModel2 != null) {
-                goToProfile(userModel2.id);
+                goToProfile(userModel2.id, userModel2.isUserBlockByYou);
             }
         });
 
         thirdserImageView.setOnClickListener(view -> {
             if (userModel3 != null) {
-                goToProfile(userModel3.id);
+                goToProfile(userModel3.id, userModel3.isUserBlockByYou);
             }
         });
 
@@ -147,7 +147,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("userRank")) {
+        if (apiTag.equalsIgnoreCase("getUserContestLeaderboardRank")) {
 
             ArrayList<UserModel> userLeaderBoardModels = UserModel.getUserModelList(jsonElement);
 
@@ -157,12 +157,12 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
                 noRankingTextView.setVisibility(View.GONE);
                 nodataRelativeLayout.setVisibility(View.VISIBLE);
 
-                rankingsTextView.setText(userLeaderBoardModel.rank + "");
+                rankingsTextView.setText(userLeaderBoardModel.contestrank + "");
 
                 userNameTextView.setText(userLeaderBoardModel.full_name);
                 Glide.with(this).load(userLeaderBoardModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
                 followersTextView.setText(userLeaderBoardModel.UserFollowersInfo + " followers");
-                rankChangeTextView.setText(userLeaderBoardModel.emulative_score + "");
+                rankChangeTextView.setText(userLeaderBoardModel.userEarnedPoints + "");
 
                 /*int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;
                 rankChangeTextView.setText(round(userLeaderBoardModel.co2consumption, 1) + getString(R.string.kg));
@@ -179,11 +179,15 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
                 noRankingTextView.setVisibility(View.VISIBLE);
                 nodataRelativeLayout.setVisibility(View.GONE);
 
-                userNameTextView.setText("");
+                rankingsTextView.setText("NA");
+                userNameTextView.setText("-");
                 Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText("");
+                followersTextView.setText("-");
+                rankChangeTextView.setText("-");
             }
-            apicall();
+
+            int contestId = getIntent().getIntExtra("contestId", 0);
+            getContestLeaderboard(this,contestId, "alltimeleaderboard");
         } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
 
             relativeUser.setVisibility(View.GONE);
@@ -214,6 +218,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
         if (adapterLeaderboardUsers == null) {
             adapterLeaderboardUsers = new AdapterCommunityLeaderboardUsers(this, leaderBoardModelsFinal, which);
+            adapterLeaderboardUsers.isContest = true;
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterLeaderboardUsers);
         } else {
@@ -239,11 +244,11 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
         for (int i = 0; i < leaderBoardModels.size(); i++) {
             if (i == 0) {
-                setFirstUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
+                setFirstUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).userEarnedPoints));
             } else if (i == 1) {
-                setSecondUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
+                setSecondUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).userEarnedPoints));
             } else if (i == 2) {
-                setThirdUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).emulative_score));
+                setThirdUser(leaderBoardModels.get(i), String.valueOf(leaderBoardModels.get(i).userEarnedPoints));
             }
             if (i == 2) {
                 break;
@@ -338,14 +343,16 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
         changePwBottomSheet.show();
     }
 
-    private void goToProfile(int id) {
-        Intent intent = new Intent(this, OtherUserProfileScreen.class);
-        intent.putExtra("userId", id);
-        startActivity(intent);
+    private void goToProfile(int id, int isUserBlockByYou) {
+        if (isUserBlockByYou != 1) {
+            Intent intent = new Intent(this, OtherUserProfileScreen.class);
+            intent.putExtra("userId", id);
+            startActivity(intent);
+        }
     }
 
     private void apicall() {
         int contestId = getIntent().getIntExtra("contestId", 0);
-        getContestLeaderboard(this,contestId, "alltimeleaderboard");
+        getUserContestLeaderboardRank(this, contestId, "getUserContestLeaderboardRank");
     }
 }

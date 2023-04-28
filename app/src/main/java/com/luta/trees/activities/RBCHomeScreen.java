@@ -90,7 +90,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private AskV1 ask;
     private int apiCounter;
     private int unread = 0;
-    private int totalApiCount = 10;
+    private int totalApiCount = 11;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     private ArrayList<AverageEngagementModel> averageEngagementModels = new ArrayList<>();
@@ -110,6 +110,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private boolean isReached;
     private boolean permissionNotGranted;
     private String shareText = "";
+    private int count = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -147,6 +148,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             unread = 0;
             notificationTextView.setVisibility(View.GONE);
             Intent intent = new Intent(this, NotificationScreen.class);
+            intent.putExtra("yeartodateModel", yeartodateModel);
+            intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+            intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+            intent.putExtra("userModel", userModel);
+            if (impactFrag != null && impactFrag.isAdded()) {
+                intent.putExtra("netImpact", impactFrag.netImpact);
+            }else{
+                intent.putExtra("netImpact", 0.0);
+            }
             startActivity(intent);
         });
 
@@ -385,6 +395,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             averageEngagementModels = AverageEngagementModel.getAverageEngagements(jsonElement);
 
             counter();
+        } else if (apiTag.equalsIgnoreCase("getContestCount")) {
+            count = Commons.getJsonInt(jsonElement.getAsJsonObject(), "count");
+
+            counter();
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
             userModel = UserModel.getUserModel(jsonElement);
 
@@ -605,6 +619,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 if (ask != null && ask.isAdded()) {
                     ask.setTrending(trendingHashTagModels);
                     ask.setAdapter(questionModels, userModel);
+                    ask.setQuizContest(count);
                 } else {
                     Intent intent = new Intent(this, RBCHomeScreen.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -644,6 +659,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     } else if (type != null && (type.equalsIgnoreCase("21") || type.equalsIgnoreCase("18"))) {
                         Intent intent = new Intent(this, FoodEatV1.class);
                         startActivityForResult(intent, 121);
+                    } else if (type != null && (type.equalsIgnoreCase("27") || type.equalsIgnoreCase("28"))) {
+                        Intent intent = new Intent(this, ContestsScreen.class);
+                        startActivity(intent);
                     } else if (getIntent().getBooleanExtra("followUser", false)) {
                         Intent intent = new Intent(RBCHomeScreen.this, OtherUserProfileScreen.class);
                         intent.putExtra("isDynamicLink", true);
@@ -664,6 +682,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     unread = 0;
                     notificationTextView.setVisibility(View.GONE);
                     Intent intent = new Intent(this, NotificationScreen.class);
+                    intent.putExtra("yeartodateModel", yeartodateModel);
+                    intent.putExtra("furnaceAuditModel", furnaceAuditModel);
+                    intent.putExtra("airConditionAuditModel", airConditionAuditModel);
+                    intent.putExtra("userModel", userModel);
+                    if (impactFrag != null && impactFrag.isAdded()) {
+                        intent.putExtra("netImpact", impactFrag.netImpact);
+                    }else{
+                        intent.putExtra("netImpact", 0.0);
+                    }
                     startActivity(intent);
                 } else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("0") && Commons.checkLocationPermission(this)) {
 
@@ -789,6 +816,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         gettrendinghashtag(this, "hashTagsList");
         getyeartodateconsumption(this, "yearTodate");
         getAveragedailytravel(this, "getAveragedailytravel");
+        getContestCount(this, "getContestCount");
 
         FirebaseDynamicLinks.getInstance()
                 .getDynamicLink(getIntent())

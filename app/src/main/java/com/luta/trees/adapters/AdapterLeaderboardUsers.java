@@ -144,7 +144,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
         }
 
         holder.itemView.setOnClickListener(view -> {
-            if (!leaderBoardModel.user.is_private.equalsIgnoreCase("1")) {
+            if (leaderBoardModel.user != null && !leaderBoardModel.user.is_private.equalsIgnoreCase("1") && leaderBoardModel.user.isUserBlockByYou != 1) {
                 Intent intent = new Intent(context, OtherUserProfileScreen.class);
                 if (leaderBoardModel.user != null) {
                     intent.putExtra("userId", leaderBoardModel.user.id);

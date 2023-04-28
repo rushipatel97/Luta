@@ -46,7 +46,9 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
     private int index = 0;
     private CountDownTimer countDownTimer;
     private String selectedAnswer = "";
+    private String correctAnsString = "";
     private int selectedView = -1;
+    private boolean isCorrectAns = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -72,7 +74,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         nextButton.setOnClickListener(v -> {
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
-            boolean isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer_option);
+            isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer_option);
             if (isCorrectAns) {
                 showMessage("Correct Answer");
             } else {
@@ -118,6 +120,17 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 correctAns = "1";
             }
 
+            correctAnsString = "";
+            if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("1")){
+                correctAnsString = notAnswered.get(index).answer_option_1;
+            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("2")){
+                correctAnsString = notAnswered.get(index).answer_option_2;
+            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("3")){
+                correctAnsString = notAnswered.get(index).answer_option_3;
+            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("4")){
+                correctAnsString = notAnswered.get(index).answer_option_4;
+            }
+
             PostModel postModel = new PostModel(fkUserId, notAnswered.get(index).fkContestId, notAnswered.get(index).id, selectedAnswer, correctAns);
             postConstestAnswer(this, postModel, "postConstestAnswer");
         });
@@ -146,7 +159,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
             PostModel postModel = PostModel.getPostal(jsonElement);
 
-            new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point), 1000);
+            new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
         }
     }
 
@@ -217,16 +230,23 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
     public void onBackPressed() {
     }
 
-    public void showDescription(String description, String points) {
+    public void showDescription(String description, String points, boolean wrongAns) {
         BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_contest_question_info, null);
+        ImageView imageView = bottomSheetView.findViewById(R.id.imageView);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
+        TextView queTextView = bottomSheetView.findViewById(R.id.queTextView);
         closeImageView.setOnClickListener(view -> {
             changePwBottomSheet.dismiss();
         });
+
+        if (!wrongAns){
+            queTextView.setText("Nice try! But the right answer is " + correctAnsString);
+            imageView.setImageDrawable(getResources().getDrawable(R.drawable.embarrased));
+        }
 
         changePwBottomSheet.setOnDismissListener(dialog -> {
             answerSelect(5);

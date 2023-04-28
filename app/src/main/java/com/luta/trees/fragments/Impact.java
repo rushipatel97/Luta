@@ -58,7 +58,7 @@ public class Impact extends Fragment {
     private TextView dailyValueTextView;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
-    private double netImpact = 0.0;
+    public double netImpact = 0.0;
     private UserModel userModel;
     private static int IntervalCount = 2;
     private RelativeLayout rel4;
@@ -120,6 +120,11 @@ public class Impact extends Fragment {
                     intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
                     intent.putExtra("furanceshow", true);
                     startActivityForResult(intent, 133);
+                } else {
+                    Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
+                    intent.putExtra("isUpdateIntro", true);
+                    intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+                    startActivityForResult(intent, 133);
                 }
             }
         });
@@ -132,6 +137,11 @@ public class Impact extends Fragment {
                     intent.putExtra("isAirConditionAdded", true);
                     intent.putExtra("airConditionAuditModel", ((RBCHomeScreen) getActivity()).airConditionAuditModel);
                     intent.putExtra("acaudit", true);
+                    startActivityForResult(intent, 134);
+                } else {
+                    Intent intent = new Intent(getActivity(), ACControlV1.class);
+                    intent.putExtra("isUpdateIntro", true);
+                    intent.putExtra("acUpdateModel", airConditionAuditModel);
                     startActivityForResult(intent, 134);
                 }
             }
@@ -218,19 +228,19 @@ public class Impact extends Fragment {
     public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
         this.furnaceAuditModel = furnaceAuditModel;
 
-        if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+        /*if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
             furnaceImageView.setVisibility(View.VISIBLE);
         } else {
             furnaceImageView.setVisibility(View.GONE);
-        }
-        //furnaceImageView.setVisibility(View.VISIBLE);
+        }*/
+        furnaceImageView.setVisibility(View.VISIBLE);
         setData();
     }
 
     public void setAc(AirConditionAuditModel airConditionAuditModel) {
         this.airConditionAuditModel = airConditionAuditModel;
 
-        if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+        /*if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
             acImageView.setVisibility(View.VISIBLE);
         }else if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("2")) {
             rel2.setVisibility(View.GONE);
@@ -245,8 +255,8 @@ public class Impact extends Fragment {
             rel1.requestLayout();
         } else {
             acImageView.setVisibility(View.GONE);
-        }
-        //acImageView.setVisibility(View.VISIBLE);
+        }*/
+        acImageView.setVisibility(View.VISIBLE);
         setData();
     }
 
@@ -344,10 +354,10 @@ public class Impact extends Fragment {
         if (requestCode == 133 && resultCode == Activity.RESULT_OK) {
             //Refresh
 
-            ((RBCHomeScreen)getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
-        }else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen)getActivity()).getAirConditionAudit(getActivity(),"acAuditUpdate");
-        }else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
+            ((RBCHomeScreen) getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
+        } else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
+            ((RBCHomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
+        } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 

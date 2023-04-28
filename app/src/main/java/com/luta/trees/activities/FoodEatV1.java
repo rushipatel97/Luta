@@ -103,7 +103,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
 
         nextButton.setOnClickListener(view -> {
 
-            if (whichIndex == -1){
+            if (whichIndex == -1) {
                 showMessage("Please select option");
                 return;
             }

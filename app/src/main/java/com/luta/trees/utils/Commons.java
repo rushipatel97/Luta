@@ -608,7 +608,7 @@ public class Commons {
     }
 
     public static void displayImage(Context context, String url) {
-        if (url == null || url.equalsIgnoreCase("")){
+        if (url == null || url.equalsIgnoreCase("") || !url.startsWith("http")){
             return;
         }
         Intent intent = new Intent(context, ImageScreen.class);

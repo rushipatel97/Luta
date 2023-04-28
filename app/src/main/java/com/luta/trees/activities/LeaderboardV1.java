@@ -140,19 +140,19 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
 
         oneImageView.setOnClickListener(view -> {
             if (userModel1 != null) {
-                goToProfile(userModel1.id);
+                goToProfile(userModel1.id, userModel1.isUserBlockByYou);
             }
         });
 
         secondserImageView.setOnClickListener(view -> {
             if (userModel2 != null) {
-                goToProfile(userModel2.id);
+                goToProfile(userModel2.id, userModel2.isUserBlockByYou);
             }
         });
 
         thirdserImageView.setOnClickListener(view -> {
             if (userModel3 != null) {
-                goToProfile(userModel3.id);
+                goToProfile(userModel3.id, userModel3.isUserBlockByYou);
             }
         });
 
@@ -366,10 +366,12 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         changePwBottomSheet.show();
     }
 
-    private void goToProfile(int id) {
-        Intent intent = new Intent(this, OtherUserProfileScreen.class);
-        intent.putExtra("userId", id);
-        startActivity(intent);
+    private void goToProfile(int id, int isUserBlockByYou) {
+        if (isUserBlockByYou != 1) {
+            Intent intent = new Intent(this, OtherUserProfileScreen.class);
+            intent.putExtra("userId", id);
+            startActivity(intent);
+        }
     }
 
     private void apicall() {

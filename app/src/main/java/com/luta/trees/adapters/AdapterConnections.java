@@ -68,9 +68,11 @@ public class AdapterConnections extends RecyclerView.Adapter<AdapterConnections.
         });
 
         holder.itemView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", model.id);
-            context.startActivity(intent);
+            if (model.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", model.id);
+                context.startActivity(intent);
+            }
         });
     }
 

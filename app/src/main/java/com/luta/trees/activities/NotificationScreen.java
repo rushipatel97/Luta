@@ -15,7 +15,11 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterNotifications;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.NotificationsModel;
+import com.luta.trees.models.UserModel;
+import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
@@ -24,6 +28,11 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
 
     private RecyclerView recyclerView;
     private TextView text;
+    public YeartodateModel yeartodateModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
+    public UserModel userModel;
+    public double netImpact = 0.0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,6 +44,12 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
 
         recyclerView = findViewById(R.id.recyclerView);
         text = findViewById(R.id.text);
+
+        yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
+        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+        userModel = getIntent().getParcelableExtra("userModel");
+        netImpact = getIntent().getDoubleExtra("netImpact", 0);
 
         listAlert(this, Commons.listAlerts);
         readallmessages(this, "");

@@ -26,6 +26,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.luta.trees.R;
+import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BranchModel;
@@ -154,6 +155,9 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
+
+                        BadgeModel badgeModels = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        ((OtherUserProfileScreen)context).postUserBadges(context, badgeModels, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();
 

@@ -15,11 +15,11 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
-            android:layout_marginHorizontal="20dp"
+            android:layout_marginHorizontal="25dp"
             android:layout_marginTop="15dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="You can add your travel pattern of everyday by following the below steps"
+            android:text="Please add your average weekly commute!"
             android:textColor="@color/black"
             android:textSize="14dp" />
 

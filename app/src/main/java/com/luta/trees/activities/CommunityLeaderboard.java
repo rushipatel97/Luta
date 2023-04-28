@@ -133,7 +133,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
         tabsView.setOnPositionChangedListener(position -> {
             reset();
-            if (position == 2) {
+            if (position == 0) {
                 getCommunityUserleaderboardrank(this, "userRank");
             } else {
                 apicall();
@@ -142,19 +142,19 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
         oneImageView.setOnClickListener(view -> {
             if (userModel1 != null) {
-                goToProfile(userModel1.id);
+                goToProfile(userModel1.id, userModel1.isUserBlockByYou);
             }
         });
 
         secondserImageView.setOnClickListener(view -> {
             if (userModel2 != null) {
-                goToProfile(userModel2.id);
+                goToProfile(userModel2.id, userModel2.isUserBlockByYou);
             }
         });
 
         thirdserImageView.setOnClickListener(view -> {
             if (userModel3 != null) {
-                goToProfile(userModel3.id);
+                goToProfile(userModel3.id, userModel3.isUserBlockByYou);
             }
         });
 
@@ -175,6 +175,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             });
         }
 
+        getCommunityUserleaderboardrank(this, "userRank");
         apicall();
     }
 
@@ -212,9 +213,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
                 noRankingTextView.setVisibility(View.VISIBLE);
                 nodataRelativeLayout.setVisibility(View.GONE);
 
-                userNameTextView.setText("");
+                rankingsTextView.setText("NA");
+                userNameTextView.setText("-");
+                rankChangeTextView.setText( "-");
+
                 Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText("");
+                followersTextView.setText("0 followers");
             }
             apicall();
         } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
@@ -457,19 +461,21 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         changePwBottomSheet.show();
     }
 
-    private void goToProfile(int id) {
-        Intent intent = new Intent(this, OtherUserProfileScreen.class);
-        intent.putExtra("userId", id);
-        startActivity(intent);
+    private void goToProfile(int id, int isUserBlockByYou) {
+        if (isUserBlockByYou != 1) {
+            Intent intent = new Intent(this, OtherUserProfileScreen.class);
+            intent.putExtra("userId", id);
+            startActivity(intent);
+        }
     }
 
     private void apicall() {
         if (tabsView.getPosition() == 0) {
-            getIndividuals(this, pageNumber, groupId,"alltimeleaderboard");
+            getEveryone(this, pageNumber, groupId, "monthlyleaderboard");
         }/* else if (tabsView.getPosition() == 1) {
             getBranchesLeaderboard(this, pageNumber, "weeklyleaderboard");
         }*/ else if (tabsView.getPosition() == 1) {
-            getEveryone(this, pageNumber, groupId, "monthlyleaderboard");
+            getIndividuals(this, pageNumber, groupId,"alltimeleaderboard");
         }
     }
 }

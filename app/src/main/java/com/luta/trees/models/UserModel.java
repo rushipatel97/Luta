@@ -39,6 +39,8 @@ public class UserModel implements Parcelable {
     public int UserFollowersInfo;
     public int UserFollowingsInfo;
     public int emulative_score;
+    public int contestrank;
+    public int userEarnedPoints;
     public int TreePlantedInfo;
     public String branch_code;
     public String eat_meat;
@@ -52,6 +54,7 @@ public class UserModel implements Parcelable {
     public String your_age;
     public String identify_as;
     public int ounces;
+    public int isUserBlockByYou;
     public String beef_or_lamb_status = "0";
 
     public UserModel() {
@@ -108,6 +111,7 @@ public class UserModel implements Parcelable {
     }
 
     public void decodeJson(JsonObject jsonObject) {
+        isUserBlockByYou = Commons.getJsonInt(jsonObject, "isUserBlockByYou");
         ounces = Commons.getJsonInt(jsonObject, "ounces");
         id = Commons.getJsonInt(jsonObject, "id");
         full_name = Commons.getJsonString(jsonObject, "full_name");
@@ -134,6 +138,8 @@ public class UserModel implements Parcelable {
         UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
         UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
         emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        contestrank = Commons.getJsonInt(jsonObject, "contestrank");
+        userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
         branch_code = Commons.getJsonString(jsonObject, "branch_code");
         eat_meat = Commons.getJsonString(jsonObject, "eat_meat");
@@ -155,6 +161,7 @@ public class UserModel implements Parcelable {
     }
 
     public void decodeJson2(JsonObject jsonObject, JsonObject mainId) {
+        isUserBlockByYou = Commons.getJsonInt(jsonObject, "isUserBlockByYou");
         ounces = Commons.getJsonInt(jsonObject, "ounces");
         id = Commons.getJsonInt(jsonObject, "id");
         full_name = Commons.getJsonString(jsonObject, "full_name");
@@ -181,6 +188,8 @@ public class UserModel implements Parcelable {
         UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
         UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
         emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        contestrank = Commons.getJsonInt(jsonObject, "contestrank");
+        userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
         branch_code = Commons.getJsonString(jsonObject, "branch_code");
         eat_meat = Commons.getJsonString(jsonObject, "eat_meat");
@@ -225,6 +234,8 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.UserFollowersInfo);
         dest.writeInt(this.UserFollowingsInfo);
         dest.writeInt(this.emulative_score);
+        dest.writeInt(this.contestrank);
+        dest.writeInt(this.userEarnedPoints);
         dest.writeInt(this.TreePlantedInfo);
         dest.writeString(this.branch_code);
         dest.writeString(this.eat_meat);
@@ -238,6 +249,8 @@ public class UserModel implements Parcelable {
         dest.writeString(this.your_age);
         dest.writeString(this.identify_as);
         dest.writeInt(this.ounces);
+        dest.writeInt(this.isUserBlockByYou);
+        dest.writeString(this.beef_or_lamb_status);
     }
 
     public void readFromParcel(Parcel source) {
@@ -266,6 +279,8 @@ public class UserModel implements Parcelable {
         this.UserFollowersInfo = source.readInt();
         this.UserFollowingsInfo = source.readInt();
         this.emulative_score = source.readInt();
+        this.contestrank = source.readInt();
+        this.userEarnedPoints = source.readInt();
         this.TreePlantedInfo = source.readInt();
         this.branch_code = source.readString();
         this.eat_meat = source.readString();
@@ -279,6 +294,8 @@ public class UserModel implements Parcelable {
         this.your_age = source.readString();
         this.identify_as = source.readString();
         this.ounces = source.readInt();
+        this.isUserBlockByYou = source.readInt();
+        this.beef_or_lamb_status = source.readString();
     }
 
     protected UserModel(Parcel in) {
@@ -307,6 +324,8 @@ public class UserModel implements Parcelable {
         this.UserFollowersInfo = in.readInt();
         this.UserFollowingsInfo = in.readInt();
         this.emulative_score = in.readInt();
+        this.contestrank = in.readInt();
+        this.userEarnedPoints = in.readInt();
         this.TreePlantedInfo = in.readInt();
         this.branch_code = in.readString();
         this.eat_meat = in.readString();
@@ -320,6 +339,8 @@ public class UserModel implements Parcelable {
         this.your_age = in.readString();
         this.identify_as = in.readString();
         this.ounces = in.readInt();
+        this.isUserBlockByYou = in.readInt();
+        this.beef_or_lamb_status = in.readString();
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

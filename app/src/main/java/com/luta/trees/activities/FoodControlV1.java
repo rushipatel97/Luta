@@ -157,7 +157,8 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
             kgs = "1,700";
         } else if (whichIndex == 3) {
-            message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
+            //message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
+            message = "Well done! Compared to red-meat eaters your diet saves more than 1.8 tonne (equivalent to planting 9 trees) of emissions annually.";
             kgs = "1,500";
         }
 

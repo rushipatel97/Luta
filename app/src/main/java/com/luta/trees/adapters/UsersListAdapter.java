@@ -137,12 +137,14 @@ public class UsersListAdapter extends RecyclerView.Adapter<UsersListAdapter.MyVi
             return;
         }
         hideKeyboard((Activity) context);
-        Intent newintent = new Intent(context, OtherUserProfileScreen.class);
-        newintent.putExtra("userId", usersListModel.id);
-        if (isSearch) {
-            ((Activity) context).startActivityForResult(newintent, 111);
-        } else {
-            context.startActivity(newintent);
+        if (usersListModel.isUserBlockByYou != 1) {
+            Intent newintent = new Intent(context, OtherUserProfileScreen.class);
+            newintent.putExtra("userId", usersListModel.id);
+            if (isSearch) {
+                ((Activity) context).startActivityForResult(newintent, 111);
+            } else {
+                context.startActivity(newintent);
+            }
         }
     }
 }

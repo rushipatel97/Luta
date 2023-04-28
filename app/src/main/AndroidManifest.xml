@@ -202,7 +202,7 @@
         <activity
             android:name="com.luta.trees.activities.NotificationScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name="com.luta.trees.activities.Splash"
             android:exported="true"
@@ -290,11 +290,11 @@
         <activity
             android:name="com.luta.trees.activities.WebViewActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name="com.luta.trees.activities.UpdateProfile"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name="com.luta.trees.activities.SelectUploadedImages"
             android:screenOrientation="portrait"
@@ -302,7 +302,7 @@
         <activity
             android:name="com.luta.trees.activities.AddCar"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name="com.luta.trees.activities.EquivalentTreesPlanted"
             android:screenOrientation="portrait"
@@ -321,6 +321,10 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name="com.luta.trees.activities.ContestsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name="com.luta.trees.activities.ContestInstructionsScreen"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity

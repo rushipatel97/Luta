@@ -49,6 +49,7 @@ public class AskV1 extends Fragment {
     public boolean loading = true;
     public int totalitems = 0;
     private AdapterFeedQAndA adapterAskLutaCommunity;
+    private RelativeLayout rel22;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -62,7 +63,7 @@ public class AskV1 extends Fragment {
         recyclerView = view.findViewById(R.id.recyclerView);
         TextView askButton = view.findViewById(R.id.askButton);
         chipGroup = view.findViewById(R.id.chipGroup);
-        RelativeLayout rel22 = view.findViewById(R.id.rel22);
+        rel22 = view.findViewById(R.id.rel22);
 
         rel22.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
@@ -119,6 +120,14 @@ public class AskV1 extends Fragment {
         this.questionModels.addAll(questionModels);
 
         ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
+    }
+
+    public void setQuizContest(int count) {
+        if (count > 0) {
+            rel22.setVisibility(View.VISIBLE);
+        } else {
+            rel22.setVisibility(View.GONE);
+        }
     }
 
     public void setAdapterLoad(ArrayList<QuestionModel> questionModels, UserModel userModel) {

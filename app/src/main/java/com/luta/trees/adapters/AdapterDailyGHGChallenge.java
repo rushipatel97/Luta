@@ -90,9 +90,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
 
         //holder.editButton.setVisibility(View.VISIBLE);
 
-        if (dailyEngagementModel.travel_type.equalsIgnoreCase("0")){
+        if (dailyEngagementModel.travel_type.equalsIgnoreCase("0")) {
             holder.textView.setText("Personal");
-        }else{
+        } else {
             holder.textView.setText("Work");
         }
 
@@ -119,9 +119,15 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             holder.imageView.setImageDrawable(context.getResources().getDrawable(R.drawable.planev1));
         }
 
+        if (isOnBoardingEdit || isOnBoarding) {
+            holder.daysTextView.setVisibility(View.VISIBLE);
+        } else {
+            holder.daysTextView.setVisibility(View.GONE);
+        }
+
         holder.daysTextView.setText(getSelectedDays(dailyEngagementModel));
 
-        holder.travelledKmText.setText(round(Double.parseDouble(dailyEngagementModel.travel_kilometers),2) + context.getString(R.string.kms));
+        holder.travelledKmText.setText(round(Double.parseDouble(dailyEngagementModel.travel_kilometers), 2) + context.getString(R.string.kms));
 
         if (dailyEngagementModel.ghg_emission == null || dailyEngagementModel.ghg_emission.equalsIgnoreCase("")) {
             holder.gHGAmountTextView.setVisibility(View.INVISIBLE);
@@ -158,9 +164,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             }
         });
 
-        if (isOnBoardingEdit){
+        if (isOnBoardingEdit || isOnBoarding) {
             holder.editImageView.setVisibility(View.VISIBLE);
-        }else{
+        } else {
             holder.editImageView.setVisibility(View.GONE);
         }
 
@@ -217,7 +223,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             dialog.dismiss();
 
             if (which == 0) {
-                if (isOnBoarding) {
+                if (isOnBoarding || isOnBoardingEdit) {
                     EditDailyEntryLocal editDailyEntryLocal = (EditDailyEntryLocal) context;
                     editDailyEntryLocal.editLocal(position);
                 } else {

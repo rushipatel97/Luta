@@ -100,6 +100,7 @@
                 android:layout_height="60dp"
                 android:layout_below="@+id/viewLine"
                 android:layout_marginTop="15dp"
+                android:visibility="gone"
                 android:layout_centerHorizontal="true"
                 android:background="@drawable/rect_background"
                 android:backgroundTint="@color/appGreen"

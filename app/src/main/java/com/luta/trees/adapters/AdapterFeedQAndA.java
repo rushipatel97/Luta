@@ -264,21 +264,27 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         }
 
         holder.userImageview.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            context.startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
         });
 
         holder.userNameTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            context.startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
         });
 
         holder.designationTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(context, OtherUserProfileScreen.class);
-            intent.putExtra("userId", questionModel.userModel.id);
-            context.startActivity(intent);
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
         });
 
         holder.itemView.setOnClickListener(view -> {

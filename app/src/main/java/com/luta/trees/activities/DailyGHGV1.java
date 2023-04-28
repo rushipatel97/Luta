@@ -120,6 +120,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
                 dE.is_travelling_friday = averageEngagementModels.get(i).is_travelling_friday;
                 dE.is_travelling_saturday = averageEngagementModels.get(i).is_travelling_saturday;
                 dE.is_travelling_sunday = averageEngagementModels.get(i).is_travelling_sunday;
+                dE.travel_type = averageEngagementModels.get(i).travel_type;
 
                 dailyEngagementModels.add(dE);
             }
@@ -160,6 +161,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         recyclerView = findViewById(R.id.ghgChallengeRecyclerView);
         TextView nextButton = findViewById(R.id.nextButton);
         LinearLayout dataSource = findViewById(R.id.dataSource);
+        ImageView addIcon = findViewById(R.id.addIcon);
+
+        addIcon.setOnClickListener(v -> {
+            reset();
+            showDialog(this, false, "");
+        });
 
         dataSource.setOnClickListener(view -> {
             showAlertMessage();
@@ -200,6 +207,8 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         CheckBox checkBox6 = dialog.findViewById(R.id.checkbox6);
         CheckBox checkBox7 = dialog.findViewById(R.id.checkbox7);
         AppCompatButton weekdaysSelect = dialog.findViewById(R.id.weekdaysSelect);
+
+        kmsEditText.setHint("Average kms travelled");
 
         weekdaysSelect.setOnClickListener(v -> {
             weekdaysSelected = !weekdaysSelected;
@@ -311,7 +320,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
                 return;
             }
 
-            AverageEngagementModel averageEngagementModel = new AverageEngagementModel(0, userId, kms, modeOfTransportation, "", carType, number, System.currentTimeMillis());
+            AverageEngagementModel averageEngagementModel = new AverageEngagementModel(0, userId, kmss, modeOfTransportation, "", carType, number, System.currentTimeMillis());
             averageEngagementModel.is_travelling_monday = checkBox1.isChecked() ? "1" : "0";
             averageEngagementModel.is_travelling_tuesday = checkBox2.isChecked() ? "1" : "0";
             averageEngagementModel.is_travelling_wednesday = checkBox3.isChecked() ? "1" : "0";
@@ -326,6 +335,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             }
 
             if (isEdit) {
+                averageEngagementModel.id = averageEngagementModels.get(editPosition).id;
                 averageEngagementModels.set(editPosition, averageEngagementModel);
             } else {
                 averageEngagementModels.add(averageEngagementModel);
@@ -361,26 +371,30 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
                 adapterDailyGHGChallenge.notifyDataSetChanged();
             }
 
-            carType = "";
-            modeOfTransportation = "";
-            number = 0;
-            weekdaysSelected = false;
-            isPersonalRadio = true;
-            isWorkRadio = false;
-            radio1 = false;
-            radio2 = false;
-            radio3 = false;
-            radio4 = false;
-            radio5 = false;
-            radio6 = false;
-            radio7 = false;
-            kms = "";
+            reset();
 
             dialog.dismiss();
         });
 
         dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
+    }
+
+    private void reset(){
+        carType = "";
+        modeOfTransportation = "";
+        number = 0;
+        weekdaysSelected = false;
+        isPersonalRadio = true;
+        isWorkRadio = false;
+        radio1 = false;
+        radio2 = false;
+        radio3 = false;
+        radio4 = false;
+        radio5 = false;
+        radio6 = false;
+        radio7 = false;
+        kms = "";
     }
 
    /* public void showDialog2(Context context, boolean isEdit, AverageEngagementModel averageEngagementModel, DailyEngagementModel dailyEngagementModel) {
@@ -602,6 +616,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getResources().getString(R.string.add_another_mode)).setCancelable(false).setPositiveButton("Yes", (dialog, id) -> {
             dialog.dismiss();
+            reset();
             showDialog(this, false, "");
         }).setNegativeButton("No", (dialog, id) -> {
             dialog.dismiss();
@@ -635,6 +650,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     @Override
     public void editLocal(int position) {
+        reset();
         this.editPosition = position;
         showDialog(this, true, "");
     }

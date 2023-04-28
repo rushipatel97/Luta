@@ -2,11 +2,14 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.getAllActivityApi;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -59,6 +62,8 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
         futurenodataTextView = upcomingContests.findViewById(R.id.nodataTextView);
         pastnodataTextView = pastContests.findViewById(R.id.nodataTextView);
         activenodataTextView = currentContests.findViewById(R.id.nodataTextView);
+        //LinearLayoutCompat howToPlayButton = findViewById(R.id.howToPlay);
+        ImageView howToPlayImageView = findViewById(R.id.howToPlayImageView);
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
 
@@ -72,6 +77,12 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
         getActiveContest(this, "activeContest");
         getPastContest(this, "pastContest");
         getFutureContest(this, "futureContest");
+
+        howToPlayImageView.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ContestInstructionsScreen.class);
+            intent.putExtra("webview", 24);
+            startActivity(intent);
+        });
     }
 
     @Override
