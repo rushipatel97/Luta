@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
+import com.luta.trees.activities.CampaignsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodEatV1;
@@ -78,7 +79,10 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("userId", model.fk_reference_id);
                 context.startActivity(intent);
-            } else if (model.notification_type.equalsIgnoreCase("17")) {
+            } else if (model.notification_type.equalsIgnoreCase("29")) {
+                Intent intent = new Intent(context, CampaignsScreen.class);
+                context.startActivity(intent);
+            }  else if (model.notification_type.equalsIgnoreCase("17")) {
                 Intent intent = new Intent(context, DailyGHGAutomated.class);
                 intent.putExtra("pushNotification", true);
                 context.startActivity(intent);

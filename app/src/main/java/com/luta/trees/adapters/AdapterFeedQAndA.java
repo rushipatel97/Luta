@@ -366,8 +366,17 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             notifyDataSetChanged();
         });
 
+        if (questionModel.isQuestionFlagByYou == 1) {
+            holder.blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.reportred));
+        } else {
+            holder.blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.report));
+        }
+
         holder.blockUser.setOnClickListener(view -> {
-            showAlert(questionModel);
+
+            if (questionModel.isQuestionFlagByYou == 0) {
+                showAlert(questionModel, holder.getAbsoluteAdapterPosition());
+            }
         });
 
         holder.shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
@@ -382,12 +391,15 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         void likeApi(int status, int post_id, int likeType);
     }
 
-    private void showAlert(QuestionModel questionModel) {
+    private void showAlert(QuestionModel questionModel, int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setMessage("Are you sure you want to report this post as inappropriate?")
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
+
+                    questionModel.isQuestionFlagByYou = 1;
+                    notifyItemChanged(position);
 
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     /*ReportUserModel reportUserModel = new ReportUserModel(0, "1", questionModel.id, questionModel.fkUserId, userId);

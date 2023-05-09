@@ -975,7 +975,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void showDialogForFirstTimeVisit(){
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Thank you for taking the interview. If needed, you can change your initial responses by pressing the edit option available in each module.")
+        builder.setMessage("Thank you for taking the interview. If needed, you can change your initial responses through the carbon trackers.")
                 .setCancelable(false)
                 .setPositiveButton("Okay", (dialog, id) -> {
                     dialog.dismiss();

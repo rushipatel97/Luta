@@ -244,7 +244,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 rankingLogic(leaderBoardModels);
                 leaderBoardModelsFinal.subList(0, 3).clear();
             }else{
-                rankingLogic(new ArrayList<>());
+                rankingLogic(leaderBoardModels);
                 leaderBoardModelsFinal.clear();
             }
         }

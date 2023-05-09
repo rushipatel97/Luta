@@ -82,10 +82,10 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                         ouncesEditText.setText("16");
                     }
                 } else if (foodM.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    ouncesEditText.setText(foodM.ounces);
+                    ouncesEditText.setText(foodM.ounces + "");
                 }
             } else if (foodM.eat_meat.equalsIgnoreCase("1")) {
-                ouncesEditText.setText(foodM.ounces);
+                ouncesEditText.setText(foodM.ounces + "");
             }
 
             nextButton.setText("Save");
@@ -150,45 +150,76 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            ArrayList<String> strings = getStringArrayList(userModel.eat_meat);
+            if (isEdit){
+                ArrayList<String> strings = getStringArrayList(foodM.eat_meat);
 
-            if (userModel.eat_meat.equalsIgnoreCase("0")) {
-                check_eat_meat = true;
-            } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
-                check_eat_meat = true;
-            } else if (userModel.eat_meat.equalsIgnoreCase("2") || userModel.eat_meat.equalsIgnoreCase("3")) {
-                check_eat_meat = false;
-            }
-
-            int selectedIndex = -1;
-            if (isEdit) {
-                foodM = getIntent().getParcelableExtra("model");
-                selectedIndex = Integer.parseInt(foodM.eat_beef_or_lamb);
-            }
-
-            boolean isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
-
-            if (isUpdateResponse) {
-                String selectedIndexStr = getIntent().getStringExtra("eat_beef_or_lamb");
-                if (!selectedIndexStr.equalsIgnoreCase("")) {
-                    selectedIndex = Integer.parseInt(selectedIndexStr);
+                if (foodM.eat_meat.equalsIgnoreCase("0")) {
+                    check_eat_meat = true;
+                } else if (foodM.eat_meat.equalsIgnoreCase("1")) {
+                    check_eat_meat = true;
+                } else if (foodM.eat_meat.equalsIgnoreCase("2") || foodM.eat_meat.equalsIgnoreCase("3")) {
+                    check_eat_meat = false;
                 }
-            }
 
-            if (check_eat_meat) {
-                if (selectedIndex == 0 || selectedIndex == 1) {
-                    enterOunces = true;
-                    ouncesEditText.setVisibility(View.VISIBLE);
-                    ouncesTextView.setVisibility(View.VISIBLE);
-
-                    ouncesEditText.setText(userModel.ounces + "");
+                int selectedIndex = -1;
+                if (isEdit) {
+                    foodM = getIntent().getParcelableExtra("model");
+                    selectedIndex = Integer.parseInt(foodM.eat_beef_or_lamb);
                 }
-            }
 
-            AdapterFoodQuestions adapterFoodQuestions = new AdapterFoodQuestions(this, strings);
-            adapterFoodQuestions.selectedIndex = selectedIndex;
-            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            recyclerView.setAdapter(adapterFoodQuestions);
+                if (check_eat_meat) {
+                    if (selectedIndex == 0 || selectedIndex == 1) {
+                        enterOunces = true;
+                        ouncesEditText.setVisibility(View.VISIBLE);
+                        ouncesTextView.setVisibility(View.VISIBLE);
+
+                        ouncesEditText.setText(foodM.ounces + "");
+                    }
+                }
+                AdapterFoodQuestions adapterFoodQuestions = new AdapterFoodQuestions(this, strings);
+                adapterFoodQuestions.selectedIndex = selectedIndex;
+                recyclerView.setLayoutManager(new LinearLayoutManager(this));
+                recyclerView.setAdapter(adapterFoodQuestions);
+            }else {
+                ArrayList<String> strings = getStringArrayList(userModel.eat_meat);
+
+                if (userModel.eat_meat.equalsIgnoreCase("0")) {
+                    check_eat_meat = true;
+                } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                    check_eat_meat = true;
+                } else if (userModel.eat_meat.equalsIgnoreCase("2") || userModel.eat_meat.equalsIgnoreCase("3")) {
+                    check_eat_meat = false;
+                }
+
+                int selectedIndex = -1;
+                if (isEdit) {
+                    foodM = getIntent().getParcelableExtra("model");
+                    selectedIndex = Integer.parseInt(foodM.eat_beef_or_lamb);
+                }
+
+                boolean isUpdateResponse = getIntent().getBooleanExtra("isUpdateResponse", false);
+
+                if (isUpdateResponse) {
+                    String selectedIndexStr = getIntent().getStringExtra("eat_beef_or_lamb");
+                    if (!selectedIndexStr.equalsIgnoreCase("")) {
+                        selectedIndex = Integer.parseInt(selectedIndexStr);
+                    }
+                }
+
+                if (check_eat_meat) {
+                    if (selectedIndex == 0 || selectedIndex == 1) {
+                        enterOunces = true;
+                        ouncesEditText.setVisibility(View.VISIBLE);
+                        ouncesTextView.setVisibility(View.VISIBLE);
+
+                        ouncesEditText.setText(userModel.ounces + "");
+                    }
+                }
+                AdapterFoodQuestions adapterFoodQuestions = new AdapterFoodQuestions(this, strings);
+                adapterFoodQuestions.selectedIndex = selectedIndex;
+                recyclerView.setLayoutManager(new LinearLayoutManager(this));
+                recyclerView.setAdapter(adapterFoodQuestions);
+            }
 
         } else if (apiTag.equalsIgnoreCase(Commons.updateUser)) {
             setResult(RESULT_OK);

@@ -251,10 +251,8 @@
             android:layout_gravity="center"
             android:layout_marginTop="15dp"
             android:layout_marginEnd="10dp"
-            android:padding="2dp"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/report"
-            app:tint="@color/red2" />
+            android:src="@drawable/report" />
 
         <View
             android:id="@+id/viewLine2"

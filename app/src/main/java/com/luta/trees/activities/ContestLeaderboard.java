@@ -71,7 +71,6 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
         scrollView = findViewById(R.id.scrollView);
 
-
         firstRankUserName = findViewById(R.id.firstRankUserName);
         secondRankUserName = findViewById(R.id.secondRankUserName);
         thirdRankUserName = findViewById(R.id.thirdRankUserName);
@@ -190,9 +189,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
             getContestLeaderboard(this,contestId, "alltimeleaderboard");
         } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {
 
-            relativeUser.setVisibility(View.GONE);
-
-            ArrayList<UserModel> leaderBoardModels = UserModel.getUserModelList(jsonElement);
+            ArrayList<UserModel> leaderBoardModels = UserModel.getUserModelList2(jsonElement);
             setAdapter(leaderBoardModels, 1);
         }
     }

@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
+import com.luta.trees.activities.DonationsScreen;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.SustainabilityLocalModel;
 
@@ -87,8 +88,11 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                 } else if (sustainabilityLocalModels.get(position).type == 2) {
                     showAlert(false, "Are you sure you want to upgrade air conditioner?");
                 } else if (sustainabilityLocalModels.get(position).type == 3) {
-                    Intent intent = new Intent(context, WebViewActivity.class);
+                    /*Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);
+                    context.startActivity(intent);*/
+
+                    Intent intent = new Intent(context, DonationsScreen.class);
                     context.startActivity(intent);
                 }
             }

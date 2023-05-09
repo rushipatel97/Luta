@@ -69,8 +69,8 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         FoodModel model = models.get(position);
 
-        String dateStr = toDate(model.creationTimestamp);
-        /*if (model.eat_meat.equalsIgnoreCase("1") && isToday(dateStr)) {
+        /*String dateStr = toDate(model.creationTimestamp);
+        if (model.eat_meat.equalsIgnoreCase("1") && isToday(dateStr)) {
             holder.editImageView.setVisibility(View.VISIBLE);
         } else {
             holder.editImageView.setVisibility(View.GONE);
@@ -78,19 +78,21 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
 
         Date newDate = new Date((model.creationTimestamp) - 604800); // 7 * 24 * 60 * 60 * 1000
 
-        if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+        //if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+        if (holder.getAbsoluteAdapterPosition() == 0) {
             holder.dateTextView.setText("This Week");
             holder.selectedAnsTextView.setVisibility(View.GONE);
             //holder.editImageView.setVisibility(View.GONE);
             // holder.selectedAnsTextView.setText(getStringSelectedAns(model.eat_meat, model.eat_beef_or_lamb));
         } else {
             holder.selectedAnsTextView.setVisibility(View.GONE);
-            holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate2(model.creationTimestamp));
+            holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate3(model.creationTimestamp));
         }
 
         double emission = round(model.ghg_emission, 2);
 
-        if ((position+1) == (models.size())) {
+        //if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+        if (holder.getAbsoluteAdapterPosition() == 0) {
             if (model.eat_meat.equalsIgnoreCase("0") || model.eat_meat.equalsIgnoreCase("1")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0") || model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
                     holder.textView.setText("Red Meat Lover: " + emission + "kgs");
@@ -125,7 +127,8 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
         }
 
         holder.editImageView.setOnClickListener(view -> {
-            if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+            //if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
+            if (holder.getAbsoluteAdapterPosition() == 0) {
                 Intent intent = new Intent(context, FoodEatV1.class);
                 intent.putExtra("isUpdateResponse", true);
                 intent.putExtra("eat_beef_or_lamb", eat_beef_or_lamb);
@@ -150,6 +153,10 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
     }
 
     private String toDate2(long timestamp) {
+        Date date = new Date(timestamp * 1000);
+        return new SimpleDateFormat("dd MMM").format(date);
+    }
+    private String toDate3(long timestamp) {
         Date date = new Date(timestamp * 1000);
         return new SimpleDateFormat("dd MMM, yyyy").format(date);
     }

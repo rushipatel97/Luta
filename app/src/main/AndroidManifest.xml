@@ -239,6 +239,18 @@
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
+            android:name="com.luta.trees.activities.AddUserInfoScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name="com.luta.trees.activities.AddShippingScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name="com.luta.trees.activities.AddPaymentScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
             android:name="com.luta.trees.activities.IntroScreens"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
@@ -351,6 +363,10 @@
             android:name="com.luta.trees.activities.CentralAcAudit"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />
+        <activity
+            android:name="com.luta.trees.activities.DonationsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name="com.luta.trees.activities.SelectYourCar"
             android:screenOrientation="portrait"

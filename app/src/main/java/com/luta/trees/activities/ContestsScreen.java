@@ -95,7 +95,7 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
                 activenodataTextView.setVisibility(View.VISIBLE);
             }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, true);
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 1);
             activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             activeRecyclerView.setAdapter(adapterContests);
 
@@ -107,7 +107,7 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
                 pastnodataTextView.setVisibility(View.VISIBLE);
             }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, false);
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 2);
             pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             pastRecyclerView.setAdapter(adapterContests);
 
@@ -119,7 +119,7 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
                 futurenodataTextView.setVisibility(View.VISIBLE);
             }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, false);
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 3);
             futureRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             futureRecyclerView.setAdapter(adapterContests);
 

@@ -419,7 +419,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (checkLocationPermission(this)) {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You can edit your daily commute impact calculated automatically by location tracking anytime up to past four weeks.");
+            nodataTextView.setText("You can edit your daily commute impact anytime up to past four weeks.");
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
             nodataTextView.setText("Please consider allowing location permission to calculate emissions automatically and accurately from your daily commute by clicking here. You can edit your daily commute impact anytime up to past four weeks.");

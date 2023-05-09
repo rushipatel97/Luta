@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/headerbackground">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="Enter Credit Card"
+            android:textColor="@color/headertint"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
+            android:rotation="180"
+            android:layout_centerVertical="true"
+            android:src="@drawable/left_right"
+            app:tint="@color/headertint"
+            android:contentDescription="@string/app_name" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+    </RelativeLayout>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:text="Total amount"
+        android:textColor="@color/black"
+        android:textSize="18dp" />
+
+    <TextView
+        android:id="@+id/amountTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="12dp"
+        android:layout_below="@+id/topLayout"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="$xxx"
+        android:textColor="@color/black"
+        android:textSize="18dp" />
+
+    <EditText
+        android:id="@+id/entercardHolderTextView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/amountTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center|start"
+        android:hint="Cardholder Full Name"
+        android:inputType="textCapWords"
+        android:paddingStart="15dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
+
+    <EditText
+        android:id="@+id/enterCardNumberTextView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/entercardHolderTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:digits="0123456789 "
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center|start"
+        android:hint="Card Number"
+        android:inputType="number"
+        android:maxLength="19"
+        android:paddingStart="15dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
+
+    <EditText
+        android:id="@+id/enterexpiryTextView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/enterCardNumberTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:digits="0123456789/"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center|start"
+        android:hint="Expiry Date (MM/YY)"
+        android:inputType="phone"
+        android:maxLength="5"
+        android:paddingStart="15dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
+
+    <EditText
+        android:id="@+id/entercvvTextView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@+id/enterexpiryTextView"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/edittext_background"
+        android:digits="0123456789"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center|start"
+        android:hint="CVV Code"
+        android:inputType="number"
+        android:maxLength="3"
+        android:paddingStart="15dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/saveCardTextView"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="20dp"
+        android:background="@drawable/selected_button"
+        android:backgroundTint="@color/appGreen"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:text="Make Payment"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="16dp" />
+</RelativeLayout>

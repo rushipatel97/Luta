@@ -1,0 +1,129 @@
+package com.luta.trees.activities;
+
+import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextUtils;
+import android.text.TextWatcher;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+import android.widget.Toast;
+
+import androidx.appcompat.widget.AppCompatButton;
+
+import com.google.gson.JsonElement;
+import com.luta.trees.R;
+import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.BuyNowModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.FourDigitCardFormatWatcher;
+
+public class AddPaymentScreen extends BaseActivity implements ResponseInterface {
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_payment_info);
+
+        ImageView backIcon = findViewById(R.id.backIcon);
+        AppCompatButton saveCardTextView = findViewById(R.id.saveCardTextView);
+
+        backIcon.setOnClickListener(v -> finish());
+
+        EditText entercardHolderTextView = findViewById(R.id.entercardHolderTextView);
+        EditText enterCardNumberTextView = findViewById(R.id.enterCardNumberTextView);
+        EditText enterexpiryTextView = findViewById(R.id.enterexpiryTextView);
+        EditText entercvvTextView = findViewById(R.id.entercvvTextView);
+        TextView amountTextView = findViewById(R.id.amountTextView);
+
+        enterCardNumberTextView.addTextChangedListener(new FourDigitCardFormatWatcher());
+
+        enterexpiryTextView.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                if (editable.length() > 0 && (editable.length() % 3) == 0) {
+                    final char c = editable.charAt(editable.length() - 1);
+                    if ('/' == c) {
+                        editable.delete(editable.length() - 1, editable.length());
+                    }
+                }
+                if (editable.length() > 0 && (editable.length() % 3) == 0) {
+                    char c = editable.charAt(editable.length() - 1);
+                    if (Character.isDigit(c) && TextUtils.split(editable.toString(), String.valueOf("/")).length <= 2) {
+                        editable.insert(editable.length() - 1, String.valueOf("/"));
+                    }
+                }
+            }
+        });
+
+        BuyNowModel buyNowModel = getIntent().getParcelableExtra("buyNowModel");
+
+        amountTextView.setText("$" + getIntent().getDoubleExtra("amount", 0.0));
+
+        saveCardTextView.setOnClickListener(v -> {
+
+            String entercardHolderTextViewStr = entercardHolderTextView.getText().toString().trim();
+            String enterCardNumberTextViewStr = enterCardNumberTextView.getText().toString().trim();
+            String enterexpiryTextViewStr = enterexpiryTextView.getText().toString().trim();
+            String entercvvTextViewStr = entercvvTextView.getText().toString().trim();
+
+            enterCardNumberTextViewStr = enterCardNumberTextViewStr.replaceAll(" ", "");
+
+            if (enterCardNumberTextViewStr.equalsIgnoreCase("")) {
+                Toast.makeText(this, "Please enter card number", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (enterexpiryTextViewStr.equalsIgnoreCase("") || enterexpiryTextViewStr.length() < 5) {
+                Toast.makeText(this, "Please enter expiry", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (entercvvTextViewStr.equalsIgnoreCase("")) {
+                Toast.makeText(this, "Please enter security code", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            if (entercardHolderTextViewStr.equalsIgnoreCase("")) {
+                Toast.makeText(this, "Please enter card holder name", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            String month = enterexpiryTextViewStr.split("/")[0];
+
+            if (month.equalsIgnoreCase("")) {
+                month = "0";
+            }
+
+            buyNowModel.card_name = entercardHolderTextViewStr;
+            buyNowModel.card_number = enterCardNumberTextViewStr;
+            buyNowModel.card_exp_month = String.valueOf(Integer.parseInt(month));
+            buyNowModel.card_exp_year = "20" + enterexpiryTextViewStr.split("/")[1];
+            buyNowModel.card_cvv = entercvvTextViewStr;
+
+            buyNow(this, buyNowModel, "buyNow");
+        });
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("buyNow")) {
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
+                showMessage("Thank you! Your payment was submitted successfully.");
+                setResult(RESULT_OK);
+                finish();
+            } else {
+                showMessage(msg);
+            }
+        }
+    }
+}

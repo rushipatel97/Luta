@@ -70,6 +70,7 @@ import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
+import com.luta.trees.models.BuyNowModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
 import com.luta.trees.models.FlagPostModel;
@@ -280,6 +281,24 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("currentcampaign/list", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getAllDonationOptions(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("donation/getAllDonationOptions", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void buyNow(Context context, BuyNowModel buyNowModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postServiceCall("donation/buynow", buyNowModel, authToken);
             servicecall(context, call, tag);
         }
     }

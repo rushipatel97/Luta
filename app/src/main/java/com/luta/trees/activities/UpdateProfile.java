@@ -35,6 +35,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
     private EditText userNameEditText;
     //private EditText postalCodeEditText;
     private EditText branchEditText;
+    private EditText emailEditText;
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
     private boolean isFirst;
     //private NDSpinner branchSpinner;
@@ -56,6 +57,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
         userNameEditText = findViewById(R.id.userNameEditText);
         //postalCodeEditText = findViewById(R.id.postalCodeEditText);
         branchEditText = findViewById(R.id.branchEditText);
+        emailEditText = findViewById(R.id.emailEditText);
         //branchSpinner = findViewById(R.id.branchSpinner);
 
         TextView updateButton = findViewById(R.id.updateButton);
@@ -111,6 +113,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
             userModel = UserModel.getUserModel(jsonElement);
 
             userNameEditText.setText(userModel.full_name);
+            emailEditText.setText(userModel.email_address);
         } else if (apiTag.equalsIgnoreCase(UserPutApi)) {
             showMessage(getString(R.string.updated_txt));
             finish();

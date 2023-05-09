@@ -29,6 +29,7 @@ public class QuestionModel implements Parcelable {
     public String metaImage;
     public String metaTitle;
     public String metaDescription;
+    public int isQuestionFlagByYou;
     public UserModel userModel = new UserModel();
     public ArrayList<MediaPostModel> MediaPostInfo = new ArrayList<>();
 
@@ -77,6 +78,7 @@ public class QuestionModel implements Parcelable {
         metaImage = Commons.getJsonString(jsonObject, "metaImage");
         metaTitle = Commons.getJsonString(jsonObject, "metaTitle");
         metaDescription = Commons.getJsonString(jsonObject, "metaDescription");
+        isQuestionFlagByYou = Commons.getJsonInt(jsonObject, "isFlagPostByYou");
 
         MediaPostInfo = new ArrayList<>();
 
@@ -130,6 +132,7 @@ public class QuestionModel implements Parcelable {
         dest.writeString(this.metaImage);
         dest.writeString(this.metaTitle);
         dest.writeString(this.metaDescription);
+        dest.writeInt(this.isQuestionFlagByYou);
         dest.writeParcelable(this.userModel, flags);
         dest.writeTypedList(this.MediaPostInfo);
     }
@@ -152,6 +155,7 @@ public class QuestionModel implements Parcelable {
         this.metaImage = source.readString();
         this.metaTitle = source.readString();
         this.metaDescription = source.readString();
+        this.isQuestionFlagByYou = source.readInt();
         this.userModel = source.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = source.createTypedArrayList(MediaPostModel.CREATOR);
     }
@@ -174,6 +178,7 @@ public class QuestionModel implements Parcelable {
         this.metaImage = in.readString();
         this.metaTitle = in.readString();
         this.metaDescription = in.readString();
+        this.isQuestionFlagByYou = in.readInt();
         this.userModel = in.readParcelable(UserModel.class.getClassLoader());
         this.MediaPostInfo = in.createTypedArrayList(MediaPostModel.CREATOR);
     }

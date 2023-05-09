@@ -1,14 +1,11 @@
 package com.luta.trees.adapters;
 
-import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
-import android.icu.text.MessageFormat;
-import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,31 +13,20 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.anychart.scales.Linear;
 import com.bumptech.glide.Glide;
-import com.google.android.material.bottomsheet.BottomSheetBehavior;
-import com.google.android.material.bottomsheet.BottomSheetDialog;
-import com.google.firebase.dynamiclinks.DynamicLink;
-import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.luta.trees.R;
-import com.luta.trees.activities.CommunityLeaderboard;
 import com.luta.trees.activities.ContestLeaderboard;
 import com.luta.trees.activities.ContestQuestionScreen;
-import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.ContestModel;
-import com.luta.trees.utils.Commons;
-import com.luta.trees.utils.LutaPreferences;
-import com.luta.trees.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
-import java.util.Locale;
 
 public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyViewHolder> {
 
     private final Context context;
     private final ArrayList<ContestModel> models;
-    private final boolean isActive;
+    private final int isActive;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private RoundedImageView imageView;
@@ -49,8 +35,11 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         private TextView titleTextView3;
         private TextView titleTextView4;
         private TextView titleTextView;
-        private LinearLayoutCompat rankingLinearLayout;
         private AppCompatButton startContestButton;
+        private AppCompatButton viewLeaderBoardButton;
+        private RelativeLayout rankingLinearLayout;
+        private AppCompatButton startBoardButton;
+        private LinearLayoutCompat linearLayoutUpcoming;
 
         MyViewHolder(View view) {
             super(view);
@@ -60,12 +49,15 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
             titleTextView3 = view.findViewById(R.id.titleTextView3);
             titleTextView4 = view.findViewById(R.id.titleTextView4);
             titleTextView = view.findViewById(R.id.titleTextView);
-            rankingLinearLayout = view.findViewById(R.id.rankingLinearLayout);
             startContestButton = view.findViewById(R.id.startContestButton);
+            linearLayoutUpcoming = view.findViewById(R.id.linearLayoutUpcoming);
+            startBoardButton = view.findViewById(R.id.startBoardButton);
+            viewLeaderBoardButton = view.findViewById(R.id.viewLeaderBoardButton);
+            rankingLinearLayout = view.findViewById(R.id.rankingLinearLayout);
         }
     }
 
-    public AdapterContests(Context context, ArrayList<ContestModel> models, boolean isActive) {
+    public AdapterContests(Context context, ArrayList<ContestModel> models, int isActive) {
         this.context = context;
         this.models = models;
         this.isActive = isActive;
@@ -87,38 +79,43 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         holder.titleTextView.setText(contestModel.contest_name);
         holder.titleTextView1.setText(contestModel.prize);
 
-        if (contestModel.rank == 0){
-            holder.titleTextView2.setText("-");
-        }else{
+        if (contestModel.rank == 0) {
+            holder.titleTextView2.setText("N/A");
+        } else {
             holder.titleTextView2.setText(contestModel.rank + getDayOfMonthSuffix(contestModel.rank));
         }
-
 
         holder.titleTextView3.setText(contestModel.start_date);
         holder.titleTextView4.setText(contestModel.end_Date);
 
-        if (isActive) {
+        if (isActive == 1) {
+            holder.startContestButton.setVisibility(View.GONE);
+            holder.linearLayoutUpcoming.setVisibility(View.VISIBLE);
+            holder.rankingLinearLayout.setVisibility(View.VISIBLE);
+        } else if (isActive == 2) {
             holder.startContestButton.setVisibility(View.VISIBLE);
+            holder.rankingLinearLayout.setVisibility(View.VISIBLE);
+            holder.linearLayoutUpcoming.setVisibility(View.GONE);
         } else {
             holder.startContestButton.setVisibility(View.GONE);
+            holder.linearLayoutUpcoming.setVisibility(View.GONE);
+            holder.rankingLinearLayout.setVisibility(View.GONE);
         }
 
-        holder.rankingLinearLayout.setOnClickListener(v -> {
+        holder.viewLeaderBoardButton.setOnClickListener(v -> {
             Intent intent = new Intent(context, ContestLeaderboard.class);
             intent.putExtra("contestId", contestModel.id);
             context.startActivity(intent);
         });
 
-        holder.itemView.setOnClickListener(v -> {
-            if (isActive) {
-                Intent intent = new Intent(context, ContestQuestionScreen.class);
-                intent.putExtra("contestModel", contestModel);
-                context.startActivity(intent);
-            }
+        holder.startContestButton.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ContestLeaderboard.class);
+            intent.putExtra("contestId", contestModel.id);
+            context.startActivity(intent);
         });
 
-        holder.startContestButton.setOnClickListener(v -> {
-            if (isActive) {
+        holder.startBoardButton.setOnClickListener(v -> {
+            if (isActive == 1) {
                 Intent intent = new Intent(context, ContestQuestionScreen.class);
                 intent.putExtra("contestModel", contestModel);
                 context.startActivity(intent);
@@ -136,10 +133,14 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
             return "th";
         }
         switch (n % 10) {
-            case 1:  return "st";
-            case 2:  return "nd";
-            case 3:  return "rd";
-            default: return "th";
+            case 1:
+                return "st";
+            case 2:
+                return "nd";
+            case 3:
+                return "rd";
+            default:
+                return "th";
         }
     }
 }

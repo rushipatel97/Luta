@@ -252,11 +252,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 if (userModel.is_private.equalsIgnoreCase("1")) {
                     privateUser(this, "0", "privateUser");
                 } else {
-                    privateUser(this, "1", "privateUser");
+                    showPrivateAlert();
                 }
             });
 
-            blockUserImageView.setOnClickListener(view -> showAlert(userModel.id, userModel.full_name));
+            blockUserImageView.setOnClickListener(view -> showBlockAlert(userModel.id, userModel.full_name));
 
             profileImageView.setOnClickListener(view -> {
                 if (userId == userModel.id) {
@@ -264,7 +264,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     intent.putExtra("userModel", userModel);
                     startActivityForResult(intent, 125);
                 } else {
-                    if (!userModel.profile_image.equalsIgnoreCase("")){
+                    if (!userModel.profile_image.equalsIgnoreCase("")) {
                         Commons.displayImage(this, userModel.profile_image);
                     }
                 }
@@ -419,7 +419,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         changePwBottomSheet.show();
     }
 
-    private void showAlert(int otherUserId, String name) {
+    /*private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage("Are you sure you want to block " + name + "?")
                 .setCancelable(false)
@@ -427,8 +427,37 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     dialog.dismiss();
 
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                   /* MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(otherUserId), "0", "1");
-                    postUserMuteNotification(this, muteNotificationModel, "muteUser");*/
+                   *//* MuteNotificationModel muteNotificationModel = new MuteNotificationModel(0, userId, String.valueOf(otherUserId), "0", "1");
+                    postUserMuteNotification(this, muteNotificationModel, "muteUser");*//*
+
+                    BlockUserModel blockUserModel = new BlockUserModel(0, otherUserId, userId, "1");
+                    blockUser(this, blockUserModel, "blockUser");
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
+    }*/
+
+    private void showPrivateAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("If you make your profile Private, other users will not be able to see your posts, follow you or make groups with you. Are you sure you want to make your profile Private?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    privateUser(this, "1", "privateUser");
+                })
+                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+
+    private void showBlockAlert(int otherUserId, String name) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("If you block the user, you will not see their posts, follow them, or make groups with them. Do you want to block the user?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
                     BlockUserModel blockUserModel = new BlockUserModel(0, otherUserId, userId, "1");
                     blockUser(this, blockUserModel, "blockUser");

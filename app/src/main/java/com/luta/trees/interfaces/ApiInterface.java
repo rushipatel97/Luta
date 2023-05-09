@@ -29,6 +29,7 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.models.VincentricGasEvCostModel;
 
 import java.util.ArrayList;
+import java.util.Objects;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -151,6 +152,12 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postBagde(@Url String url, @Body BadgeModel answerModel, @Header("Accesstoken") String authToken);
+
+    @POST
+    Call<JsonElement> postServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken);
+
+    @GET
+    Call<JsonElement> getServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken);
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body PostModel postModel, @Header("Accesstoken") String authToken);

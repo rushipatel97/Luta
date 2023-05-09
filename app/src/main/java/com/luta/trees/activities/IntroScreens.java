@@ -63,8 +63,12 @@ public class IntroScreens extends BaseActivity {
                     textView.setText("Plant trees to offset your impact with a click of a button.");
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
-                    skipTextView.setText("Done");
+                    skipTextView.setText(getString(R.string.skip));
                     textView.setText("Share your ideas, pictures or videos and participate in discussions about sustainability in the Community Hub.");
+                } else if (position == 5) {
+                    introPrevious.setVisibility(View.VISIBLE);
+                    skipTextView.setText("Done");
+                    textView.setText("Participate in quizzes to earn rewards, grow your knowledge and compete with your colleagues/friends.");
                 }
             }
 
@@ -85,7 +89,7 @@ public class IntroScreens extends BaseActivity {
         });
 
         introNext.setOnClickListener(view -> {
-            if (viewPager.getCurrentItem() == 4) {
+            if (viewPager.getCurrentItem() == 5) {
                 navigateLogic();
             } else {
                 viewPager.setCurrentItem(viewPager.getCurrentItem() + 1);
@@ -100,7 +104,7 @@ public class IntroScreens extends BaseActivity {
 
         @Override
         public int getCount() {
-            return 5;
+            return 6;
         }
 
         @NonNull
@@ -115,6 +119,8 @@ public class IntroScreens extends BaseActivity {
                     return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
                 case 4:
                     return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
+                case 5:
+                    return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
                 default:
                     return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
             }

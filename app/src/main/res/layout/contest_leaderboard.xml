@@ -69,6 +69,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
+        android:visibility="gone"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/topLayout"
@@ -289,7 +290,6 @@
                 android:layout_marginTop="60dp"
                 android:layout_marginBottom="-20dp"
                 android:layout_marginEnd="20dp"
-                android:visibility="gone"
                 android:background="@drawable/impact_rect"
                 android:backgroundTint="@color/appGreen">
 

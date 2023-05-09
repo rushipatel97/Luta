@@ -948,7 +948,7 @@ public class Commons {
             logFiles.mkdirs();
         }
 
-        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs5.txt");
+        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs6.txt");
         if (!logFile.exists()) {
             try {
                 logFile.createNewFile();

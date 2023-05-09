@@ -7,14 +7,14 @@
     android:layout_marginTop="5dp"
     android:layout_marginEnd="15dp"
     android:layout_marginBottom="10dp"
-    app:cardElevation="5dp"
-    app:cardCornerRadius="23dp"
-    android:minHeight="75dp">
+    android:minHeight="75dp"
+    app:cardBackgroundColor="#E6FBF3"
+    app:cardCornerRadius="15dp"
+    app:cardElevation="5dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@drawable/background_green">
+        android:layout_height="wrap_content">
 
         <com.makeramen.roundedimageview.RoundedImageView
             android:id="@+id/imageView"
@@ -49,25 +49,26 @@
             android:layout_below="@+id/titleTextView"
             android:layout_marginTop="10dp"
             android:layout_toEndOf="@+id/imageView"
+            android:orientation="vertical"
             android:weightSum="2">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.1"
-                android:orientation="vertical">
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/titleTextView1"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="15dp"
-                    android:layout_toEndOf="@+id/imageView"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
                     android:text="Gift Hamper"
                     android:textColor="@color/grey"
-                    android:textSize="14dp" />
+                    android:textSize="16dp" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="wrap_content"
@@ -75,79 +76,75 @@
 
                     <ImageView
                         android:id="@+id/imageView1"
-                        android:layout_width="20dp"
+                        android:layout_width="25dp"
                         android:layout_height="25dp"
                         android:layout_marginStart="15dp"
                         android:layout_toEndOf="@+id/imageView"
+                        android:padding="2dp"
                         android:src="@drawable/prize" />
 
                     <TextView
                         android:id="@+id/textTextView1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginStart="7.5dp"
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="Prize"
                         android:textColor="@color/darkGreen"
-                        android:textSize="16dp" />
+                        android:textSize="18dp" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
-            </androidx.appcompat.widget.LinearLayoutCompat>
+            </RelativeLayout>
 
-            <androidx.appcompat.widget.LinearLayoutCompat
+            <RelativeLayout
                 android:id="@+id/rankingLinearLayout"
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.9"
+                android:layout_marginTop="7.5dp"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/titleTextView2"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toEndOf="@+id/imageView"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
                     android:text="16"
                     android:textColor="@color/grey"
-                    android:textSize="14dp" />
+                    android:textSize="16dp" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp">
 
                     <ImageView
                         android:id="@+id/imageView2"
-                        android:layout_width="20dp"
+                        android:layout_width="25dp"
                         android:layout_height="25dp"
                         android:layout_toEndOf="@+id/imageView"
+                        android:padding="2dp"
                         android:src="@drawable/ranking" />
 
                     <TextView
                         android:id="@+id/textTextView2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginStart="7.5dp"
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
-                        android:text="Ranking"
+                        android:text="Your Rank"
                         android:textColor="@color/darkGreen"
-                        android:textSize="16dp" />
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="25dp"
-                        android:padding="3dp"
-                        android:layout_toEndOf="@+id/imageView"
-                        android:src="@drawable/rank_up_new" />
-
+                        android:textSize="18dp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
-            </androidx.appcompat.widget.LinearLayoutCompat>
+            </RelativeLayout>
 
         </androidx.appcompat.widget.LinearLayoutCompat>
 
@@ -156,28 +153,30 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@+id/linearLayout1"
-            android:layout_marginTop="13.5dp"
             android:layout_marginBottom="10dp"
             android:layout_toEndOf="@+id/imageView"
+            android:orientation="vertical"
             android:weightSum="2">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1.1"
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="7.5dp"
+                android:layout_weight="1"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/titleTextView3"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
                     android:layout_marginStart="15dp"
-                    android:layout_toEndOf="@+id/imageView"
+                    android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
                     android:text="10th April"
                     android:textColor="@color/grey"
-                    android:textSize="14dp" />
+                    android:textSize="16dp" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="wrap_content"
@@ -185,87 +184,143 @@
 
                     <ImageView
                         android:id="@+id/imageView3"
-                        android:layout_width="20dp"
+                        android:layout_width="25dp"
                         android:layout_height="25dp"
                         android:layout_marginStart="15dp"
                         android:layout_toEndOf="@+id/imageView"
                         android:contentDescription="@string/app_name"
+                        android:padding="2dp"
                         android:src="@drawable/starttime" />
 
                     <TextView
                         android:id="@+id/textTextView3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginStart="7.5dp"
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="Start"
                         android:textColor="@color/darkGreen"
-                        android:textSize="16dp" />
+                        android:textSize="18dp" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
-            </androidx.appcompat.widget.LinearLayoutCompat>
+            </RelativeLayout>
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:layout_width="0dp"
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="0.9"
+                android:layout_marginTop="7.5dp"
                 android:orientation="vertical">
 
                 <TextView
                     android:id="@+id/titleTextView4"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_toEndOf="@+id/imageView"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
                     android:text="20th April"
                     android:textColor="@color/grey"
-                    android:textSize="14dp" />
+                    android:textSize="16dp" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content">
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp">
 
                     <ImageView
                         android:id="@+id/imageView4"
-                        android:layout_width="20dp"
+                        android:layout_width="25dp"
                         android:layout_height="25dp"
                         android:layout_toEndOf="@+id/imageView"
+                        android:padding="2dp"
                         android:src="@drawable/endtime" />
 
                     <TextView
                         android:id="@+id/textTextView4"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="5dp"
+                        android:layout_marginStart="7.5dp"
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="End"
                         android:textColor="@color/darkGreen"
-                        android:textSize="16dp" />
+                        android:textSize="18dp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
-            </androidx.appcompat.widget.LinearLayoutCompat>
+            </RelativeLayout>
         </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.appcompat.widget.AppCompatButton
             android:id="@+id/startContestButton"
             android:layout_width="180dp"
             android:layout_height="40dp"
-            android:layout_marginTop="5dp"
-            android:layout_marginBottom="10dp"
-            android:layout_toEndOf="@+id/imageView"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="center"
             android:layout_below="@+id/linearLayout2"
             android:layout_centerHorizontal="true"
-            android:text="Start Contest"
-            android:textAllCaps="false"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="15dp"
+            android:layout_toEndOf="@+id/imageView"
             android:background="@drawable/selected_button"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="View Leaderboard"
+            android:textAllCaps="false"
             android:textColor="@color/white"
-            android:textSize="14dp" />
+            android:textSize="14dp"
+            android:visibility="gone" />
+
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/linearLayoutUpcoming"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="5dp"
+            android:layout_below="@+id/startContestButton"
+            android:weightSum="2">
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/startBoardButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_below="@+id/linearLayout2"
+                android:layout_centerHorizontal="true"
+                android:layout_marginHorizontal="10dp"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_marginBottom="10dp"
+                android:layout_toEndOf="@+id/imageView"
+                android:layout_weight="1"
+                android:background="@drawable/selected_button"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="Start Quiz"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/viewLeaderBoardButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_below="@+id/linearLayout2"
+                android:layout_centerHorizontal="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="5dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="10dp"
+                android:layout_toEndOf="@+id/imageView"
+                android:layout_weight="1"
+                android:background="@drawable/selected_button"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="View Leaderboard"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
+        </androidx.appcompat.widget.LinearLayoutCompat>
     </RelativeLayout>
 </androidx.cardview.widget.CardView>
