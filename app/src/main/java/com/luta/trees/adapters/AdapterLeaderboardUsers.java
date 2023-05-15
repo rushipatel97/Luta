@@ -130,7 +130,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
 
         holder.changeTextView.setText(round(Double.parseDouble(leaderBoardModel.co2consumption), 1) + context.getString(R.string.kg));
 
-        if (showRankImage && which != 1) {
+        if (showRankImage /*&& which != 1*/) {
             holder.rankwhite.setVisibility(View.VISIBLE);
             if (rank > 0) {
                 holder.rankwhite.setImageDrawable(context.getResources().getDrawable(R.drawable.rankup));

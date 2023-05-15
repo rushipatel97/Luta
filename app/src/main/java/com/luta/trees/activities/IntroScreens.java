@@ -60,7 +60,7 @@ public class IntroScreens extends BaseActivity {
                 } else if (position == 3) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Plant trees to offset your impact with a click of a button.");
+                    textView.setText("Plant trees to compensate for your impact with a click of a button.");
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText(getString(R.string.skip));

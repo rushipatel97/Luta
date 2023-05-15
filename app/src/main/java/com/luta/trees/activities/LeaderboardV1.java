@@ -250,7 +250,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         }
 
         if (adapterLeaderboardUsers == null) {
-            adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModelsFinal, which, tabsViewUsers.getPosition() == 0);
+            adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModelsFinal, which, true);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterLeaderboardUsers);
         } else {

@@ -83,9 +83,9 @@ dependencies {
 
     implementation 'com.daasuu:animateHorizontalProgressBar:0.2.4'
     implementation 'com.github.dhaval2404:imagepicker:2.1'
-    implementation 'com.google.android.libraries.places:places:2.7.0'
-    implementation 'com.google.firebase:firebase-messaging:23.1.0'
-    implementation 'com.google.firebase:firebase-crashlytics:18.3.2'
+    implementation 'com.google.android.libraries.places:places:3.1.0'
+    implementation 'com.google.firebase:firebase-messaging:23.1.2'
+    implementation 'com.google.firebase:firebase-crashlytics:18.3.7'
     implementation platform('com.google.firebase:firebase-bom:26.0.0')
     implementation 'com.sun.easysnackbar:easysnackbar:1.0.1'
     implementation 'com.github.AnyChart:AnyChart-Android:1.1.2'

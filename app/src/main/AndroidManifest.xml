@@ -465,23 +465,23 @@
         <service
             android:name="com.luta.trees.services.LocationService"
             android:enabled="true"
-            android:exported="false"
+            android:exported="true"
             android:foregroundServiceType="location"/>
 
-        <!--<receiver
+        <receiver
             android:name=".receivers.TransitionBroadCastReceiver"
-            android:exported="false">
+            android:exported="true">
             <intent-filter>
-                <action android:name="com.lutaTRANSITIONS_RECEIVER_ACTION" />
+                <action android:name="com.luta.trees.TRANSITIONS_RECEIVER_ACTION" />
             </intent-filter>
-        </receiver>-->
+        </receiver>
 
         <meta-data
             android:name="com.google.android.awareness.API_KEY"
             android:value="@string/google_maps_key" />
-        <service
-            android:name="com.luta.trees.logs.DetectedActivitiesIntentService"
-            android:exported="false" />
+<!--        <service-->
+<!--            android:name="com.luta.trees.logs.DetectedActivitiesIntentService"-->
+<!--            android:exported="true" />-->
 
     </application>
 

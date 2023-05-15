@@ -729,6 +729,19 @@ public class Commons {
         String carType = "0";
         DailyEngagementModel dailyEngagementModel = new DailyEngagementModel(0, userId, getCurrentDateApi(), String.valueOf(distance), modeOfTransportation, "", carType, 1, System.currentTimeMillis() / 1000);
 
+        Calendar calendar = Calendar.getInstance();
+        int day = calendar.get(Calendar.DAY_OF_WEEK);
+
+        dailyEngagementModel.is_travelling_sunday = day == 1 ? "1" : "0";
+        dailyEngagementModel.is_travelling_monday = day == 2 ? "1" : "0";
+        dailyEngagementModel.is_travelling_tuesday = day == 3 ? "1" : "0";
+        dailyEngagementModel.is_travelling_wednesday = day == 4 ? "1" : "0";
+        dailyEngagementModel.is_travelling_thursday = day == 5 ? "1" : "0";
+        dailyEngagementModel.is_travelling_friday = day == 6 ? "1" : "0";
+        dailyEngagementModel.is_travelling_saturday = day == 7 ? "1" : "0";
+
+        dailyEngagementModel.travel_type = "1";
+
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -948,7 +961,7 @@ public class Commons {
             logFiles.mkdirs();
         }
 
-        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs6.txt");
+        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs15.txt");
         if (!logFile.exists()) {
             try {
                 logFile.createNewFile();

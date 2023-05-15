@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.application.LutaApplication.getAppContext;
+import static com.luta.trees.services.LocationService.TAG;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
 import static com.luta.trees.utils.Commons.checkActivityPermission;
@@ -13,8 +15,12 @@ import static com.luta.trees.utils.Commons.getQuestionsRefreshApi;
 import static com.luta.trees.utils.Commons.isMyServiceRunning;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
+import android.Manifest;
 import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.Intent;
+import android.content.IntentFilter;
+import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -31,11 +37,17 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
+import com.google.android.gms.location.ActivityRecognition;
+import com.google.android.gms.location.ActivityTransition;
+import com.google.android.gms.location.ActivityTransitionRequest;
+import com.google.android.gms.location.DetectedActivity;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
@@ -61,6 +73,7 @@ import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.TrendingHashTagModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
+import com.luta.trees.receivers.TransitionBroadCastReceiver;
 import com.luta.trees.services.LocationService;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -111,6 +124,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private boolean permissionNotGranted;
     private String shareText = "";
     private int count = 0;
+
+    private PendingIntent mPendingIntent;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -966,6 +981,83 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private void setTripId() {
         AsyncTask.execute(() -> {
             if (!isMyServiceRunning(LocationService.class, this)) {
+
+                List<ActivityTransition> transitions = new ArrayList<>();
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.IN_VEHICLE)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.IN_VEHICLE)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.WALKING)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.WALKING)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.RUNNING)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.RUNNING)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.ON_BICYCLE)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.ON_BICYCLE)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.STILL)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
+                                .build());
+
+                transitions.add(
+                        new ActivityTransition.Builder()
+                                .setActivityType(DetectedActivity.STILL)
+                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
+                                .build());
+
+                ActivityTransitionRequest request = new ActivityTransitionRequest(transitions);
+
+
+                //Intent mIntentService = new Intent(getAppContext(), DetectedActivitiesIntentService.class);
+                //mPendingIntent = PendingIntent.getService(getAppContext(), 1, mIntentService, PendingIntent.FLAG_UPDATE_CURRENT);
+                final String TRANSITIONS_RECEIVER_ACTION ="com.luta.trees.TRANSITIONS_RECEIVER_ACTION";
+
+                Intent mIntentService = new Intent(TRANSITIONS_RECEIVER_ACTION);
+                mPendingIntent = PendingIntent.getBroadcast(this, 2, mIntentService, PendingIntent.FLAG_MUTABLE);
+                requestActivityUpdatesButtonHandler(request, mPendingIntent);
+                TransitionBroadCastReceiver mTransitionsReceiver = new TransitionBroadCastReceiver();
+                registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
+
+
                 Intent serviceIntent = new Intent(this, LocationService.class);
                 startService(serviceIntent);
                 //bindService(serviceIntent, this, Context.BIND_AUTO_CREATE);
@@ -982,5 +1074,27 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 });
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    public void requestActivityUpdatesButtonHandler(ActivityTransitionRequest request, PendingIntent myPendingIntent) {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        Task<Void> task = ActivityRecognition.getClient(getAppContext()).requestActivityTransitionUpdates(request, myPendingIntent);
+        Log.d(TAG, "ENTEREDENTEREDENTERED ");
+
+        task.addOnSuccessListener(
+                result -> {
+                    Log.d(TAG, "ENTEREDENTEREDENTERED " + result);
+                }
+        );
+
+        task.addOnFailureListener(
+                e -> {
+                    Log.d(TAG, e.getLocalizedMessage());
+                    // Handle error
+                }
+        );
+
     }
 }

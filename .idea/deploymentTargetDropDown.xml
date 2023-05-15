@@ -7,11 +7,11 @@
         <deviceKey>
           <Key>
             <type value="SERIAL_NUMBER" />
-            <value value="RZ8NA1S57AW" />
+            <value value="adb-RZ8NA1S57AW-hujeho._adb-tls-connect._tcp." />
           </Key>
         </deviceKey>
       </Target>
     </runningDeviceTargetSelectedWithDropDown>
-    <timeTargetWasSelectedWithDropDown value="2023-05-08T12:19:02.879137Z" />
+    <timeTargetWasSelectedWithDropDown value="2023-05-15T05:08:31.238875Z" />
   </component>
 </project>

@@ -1,5 +1,3 @@
-
-
 package com.luta.trees.services;
 
 import static com.luta.trees.application.LutaApplication.getAppContext;
@@ -12,12 +10,8 @@ import static com.luta.trees.utils.Commons.tripId;
 import android.Manifest;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
-import android.app.PendingIntent;
 import android.app.Service;
-import android.content.BroadcastReceiver;
-import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.location.Location;
 import android.os.AsyncTask;
@@ -25,7 +19,6 @@ import android.os.Binder;
 import android.os.Build;
 import android.os.IBinder;
 import android.os.Looper;
-import android.text.TextUtils;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -33,19 +26,13 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 
-import com.google.android.gms.location.ActivityRecognition;
 import com.google.android.gms.location.ActivityTransition;
-import com.google.android.gms.location.ActivityTransitionEvent;
-import com.google.android.gms.location.ActivityTransitionRequest;
-import com.google.android.gms.location.ActivityTransitionResult;
 import com.google.android.gms.location.DetectedActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
 import com.google.android.gms.location.LocationResult;
 import com.google.android.gms.location.LocationServices;
-import com.google.android.gms.tasks.Task;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.application.LutaApplication;
 import com.luta.trees.database.AppDatabase;
@@ -53,12 +40,11 @@ import com.luta.trees.entities.DetectTrip;
 import com.luta.trees.entities.TripDetails;
 import com.luta.trees.utils.LutaPreferences;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 
 public class LocationService extends Service {
-    private static final String TAG = LocationService.class.getSimpleName();
+    public static final String TAG = "LocationTracking";
 
     private static final long UPDATE_INTERVAL_IN_MILLISECONDS = 5000;
     private FusedLocationProviderClient mFusedLocationClient;
@@ -66,10 +52,7 @@ public class LocationService extends Service {
     public static final int walking = 5;
     public static final int running = 4;
     public static final int car = 0;
-    private PendingIntent mPendingIntent;
-
-    private final String TRANSITIONS_RECEIVER_ACTION =
-            BuildConfig.APPLICATION_ID + "TRANSITIONS_RECEIVER_ACTION";
+    public static final int still = 5;
 
     IBinder mBinder = new LocationService.LocalBinder();
 
@@ -89,69 +72,6 @@ public class LocationService extends Service {
     public void onCreate() {
         super.onCreate();
 
-
-        List<ActivityTransition> transitions = new ArrayList<>();
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.IN_VEHICLE)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.IN_VEHICLE)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.WALKING)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.WALKING)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.RUNNING)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.RUNNING)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.ON_BICYCLE)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                        .build());
-
-        transitions.add(
-                new ActivityTransition.Builder()
-                        .setActivityType(DetectedActivity.ON_BICYCLE)
-                        .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                        .build());
-
-        ActivityTransitionRequest request = new ActivityTransitionRequest(transitions);
-
-
-        //Intent mIntentService = new Intent(getAppContext(), DetectedActivitiesIntentService.class);
-        //mPendingIntent = PendingIntent.getService(getAppContext(), 1, mIntentService, PendingIntent.FLAG_UPDATE_CURRENT);
-
-        Intent mIntentService = new Intent(TRANSITIONS_RECEIVER_ACTION);
-        mPendingIntent = PendingIntent.getBroadcast(getAppContext(), 0, mIntentService, PendingIntent.FLAG_IMMUTABLE);
-        requestActivityUpdatesButtonHandler(request, mPendingIntent);
-        TransitionsReceiver mTransitionsReceiver = new TransitionsReceiver();
-        registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
-
         createNewTrip("New Trip");
 
         String NOTIFICATION_CHANNEL_ID = "TreeCanada";
@@ -160,11 +80,6 @@ public class LocationService extends Service {
                 .setContentTitle("Why are we tracking?")
                 .setContentText("Tracking helps us to detect the impact.")
                 .setSmallIcon(R.drawable.applogofirebase);
-
-        /*Intent yesReceive = new Intent();
-        yesReceive.setAction("STOP_ACTION");
-        PendingIntent pendingIntentYes = PendingIntent.getBroadcast(this, 123, yesReceive, PendingIntent.FLAG_MUTABLE);
-        builder.addAction(R.drawable.common_full_open_on_phone, "Yes", pendingIntentYes);*/
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
@@ -376,99 +291,41 @@ public class LocationService extends Service {
         }
     }*/
 
-    public void requestActivityUpdatesButtonHandler(ActivityTransitionRequest request, PendingIntent myPendingIntent) {
-        Task<Void> task = ActivityRecognition.getClient(getAppContext())
-                .requestActivityTransitionUpdates(request, myPendingIntent);
-
-        task.addOnSuccessListener(
-                result -> {
-                    // Handle success
-                }
-        );
-
-        task.addOnFailureListener(
-                e -> {
-                    // Handle error
-                }
-        );
-
-    }
-
-    /*public void removeActivityUpdatesButtonHandler() {
-        Task<Void> task = mActivityRecognitionClient.removeActivityUpdates(
-                mPendingIntent);
-        task.addOnSuccessListener(result -> Toast.makeText(getApplicationContext(),
-                "Removed activity updates successfully!",
-                Toast.LENGTH_SHORT)
-                .show());
-
-        task.addOnFailureListener(new OnFailureListener() {
-            @Override
-            public void onFailure(@NonNull Exception e) {
-                Toast.makeText(getApplicationContext(), "Failed to remove activity updates!",
-                        Toast.LENGTH_SHORT).show();
-            }
-        });
-    }*/
-
-    public class TransitionsReceiver extends BroadcastReceiver {
-
-        @Override
-        public void onReceive(Context context, Intent intent) {
-
-            if (!TextUtils.equals(TRANSITIONS_RECEIVER_ACTION, intent.getAction())) {
-                return;
-            }
-
-            if (ActivityTransitionResult.hasResult(intent)) {
-                ActivityTransitionResult result = ActivityTransitionResult.extractResult(intent);
-                for (ActivityTransitionEvent event : result.getTransitionEvents()) {
-                    appendLog("Detected activity: " + toActivityString(event.getActivityType()) + ", " + toTransitionType(event.getTransitionType()));
-                    Log.d(TAG, "Detected activity: " + toActivityString(event.getActivityType()) + ", " + toTransitionType(event.getTransitionType()));
-
-                    setTask(event.getActivityType(), event.getTransitionType() == 0);
-
-                }
-            }
-        }
-    }
-
-
-    private void setTask(int activity, boolean isEnter) {
+    /*private void setTask(int activity, boolean isEnter) {
         AsyncTask.execute(() -> {
-                if (activity == DetectedActivity.WALKING) {
-                    DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.walking);
+            if (activity == DetectedActivity.WALKING) {
+                DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.walking);
 
-                    if (!isEnter) {
-                        completeTrip(detectTrip);
-                    } else {
-                        tripDetected(LocationService.walking);
-                    }
-                } else if (activity == DetectedActivity.RUNNING) {
-                    DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.running);
-
-                    if (!isEnter) {
-                        completeTrip(detectTrip);
-                    } else {
-                        tripDetected(LocationService.running);
-                    }
-                } else if (activity == DetectedActivity.IN_VEHICLE) {
-                    DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.car);
-
-                    if (!isEnter) {
-                        completeTrip(detectTrip);
-                    } else {
-                        tripDetected(LocationService.car);
-                    }
-                } else if (activity == DetectedActivity.ON_BICYCLE) {
-                    DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.running);
-
-                    if (!isEnter) {
-                        completeTrip(detectTrip);
-                    } else {
-                        tripDetected(LocationService.running);
-                    }
+                if (!isEnter) {
+                    completeTrip(detectTrip);
+                } else {
+                    tripDetected(LocationService.walking);
                 }
+            } else if (activity == DetectedActivity.RUNNING) {
+                DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.running);
+
+                if (!isEnter) {
+                    completeTrip(detectTrip);
+                } else {
+                    tripDetected(LocationService.running);
+                }
+            } else if (activity == DetectedActivity.IN_VEHICLE) {
+                DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.car);
+
+                if (!isEnter) {
+                    completeTrip(detectTrip);
+                } else {
+                    tripDetected(LocationService.car);
+                }
+            } else if (activity == DetectedActivity.ON_BICYCLE) {
+                DetectTrip detectTrip = AppDatabase.getInstance(getAppContext()).detectTripDao().getLastTripStatus(LocationService.running);
+
+                if (!isEnter) {
+                    completeTrip(detectTrip);
+                } else {
+                    tripDetected(LocationService.running);
+                }
+            }
         });
     }
 
@@ -562,16 +419,5 @@ public class LocationService extends Service {
             default:
                 return "UNKNOWN";
         }
-    }
+    }*/
 }
-/*Timer timer = new Timer();
-        timer.schedule(new TimerTask() {
-            @Override
-            public void run() {
-                AsyncTask.execute(() -> {
-                    GPSTracker gpsTracker = new GPSTracker(LocationService.this);
-
-
-                });
-            }
-        }, 0, 1000);*/

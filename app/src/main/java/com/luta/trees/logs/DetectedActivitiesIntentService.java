@@ -1,3 +1,4 @@
+/*
 package com.luta.trees.logs;
 
 import static com.luta.trees.application.LutaApplication.getAppContext;
@@ -180,4 +181,4 @@ public class DetectedActivitiesIntentService extends IntentService {
                 return "UNKNOWN";
         }
     }
-}
+}*/

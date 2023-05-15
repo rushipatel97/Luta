@@ -805,6 +805,16 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         addButton.setOnClickListener(view -> {
 
             if (modeOfTransportation.equalsIgnoreCase("2")) {
+                if (tabsView.getPosition() == 3){
+                    showSnackbar(this, "Please select your vehicle type", false);
+                    return;
+                }
+
+                if (tabsView1.getPosition() == 3){
+                    showSnackbar(this, "Please select number of people", false);
+                    return;
+                }
+
                 if (tabsView.getPosition() == 2) {
                     carType = "0";
                 } else if (tabsView.getPosition() == 1) {
