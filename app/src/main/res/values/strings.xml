@@ -370,6 +370,7 @@
     <string name="your_req_text">Thanks!! Your request has been successfully placed. Someone will be in touch with you shortly.</string>
     <string name="dont_forget_text">Don\'t forget to claim your GHG coins after you complete your purchase from our partner who will be in touch with you.</string>
     <string name="req_palced">Thank You!! Redemption Request Placed.</string>
+    <string name="req_palced_thankyou">Thank You!!!</string>
     <string name="air_miles_text">Your Air Miles will be credited to your account within 5–7 days.</string>
     <string name="enter_un_t">Please Enter User Name</string>
     <string name="enter_pc_t">Please Enter Postal Code</string>

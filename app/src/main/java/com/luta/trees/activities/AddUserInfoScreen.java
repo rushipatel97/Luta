@@ -69,8 +69,6 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         provinces.add("Quebec");
         provinces.add("Saskatchewan");
         provinces.add("Yukon");
-        provinces.add("I don’t live in Canada");
-        provinces.add("Prefer not to disclose");
 
         stateEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
@@ -148,13 +146,13 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
                 return;
             }*/
 
-            if (stateEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter state");
+            if (cityEditTextStr.equalsIgnoreCase("")) {
+                showMessage("Please enter city");
                 return;
             }
 
-            if (cityEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter city");
+            if (stateEditTextStr.equalsIgnoreCase("")) {
+                showMessage("Please select state");
                 return;
             }
 
@@ -183,6 +181,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             Intent intent = new Intent(this, AddPaymentScreen.class);
             intent.putExtra("buyNowModel", buyNowModel);
             intent.putExtra("amount", getIntent().getDoubleExtra("amount", 0.0));
+            intent.putExtra("number_of_trees", getIntent().getStringExtra("number_of_trees"));
             startActivityForResult(intent, 111);
         });
     }
@@ -197,6 +196,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 111 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
             finish();
         }
     }

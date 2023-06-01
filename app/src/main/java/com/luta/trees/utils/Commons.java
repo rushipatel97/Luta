@@ -745,7 +745,7 @@ public class Commons {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagement", dailyEngagementModel, authToken);
+        retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagementautomated", dailyEngagementModel, authToken);
         try {
             call.execute();
 
@@ -961,7 +961,7 @@ public class Commons {
             logFiles.mkdirs();
         }
 
-        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs15.txt");
+        File logFile = new File(logFiles.getAbsolutePath() + "/locationLogs16.txt");
         if (!logFile.exists()) {
             try {
                 logFile.createNewFile();

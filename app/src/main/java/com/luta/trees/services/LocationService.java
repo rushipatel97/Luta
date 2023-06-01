@@ -94,7 +94,7 @@ public class LocationService extends Service {
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
         initData();
-        return START_STICKY;
+        return START_REDELIVER_INTENT;
     }
 
     private final LocationCallback locationCallback = new LocationCallback() {

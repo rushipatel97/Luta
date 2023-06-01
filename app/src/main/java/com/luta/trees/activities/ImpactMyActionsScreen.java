@@ -1,5 +1,6 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airconditionPutApi;
 import static com.luta.trees.utils.Commons.checkLocationPermission;
 import static com.luta.trees.utils.Commons.furancePutApi;
@@ -28,6 +29,7 @@ import com.luta.trees.models.SustainabilityModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -37,6 +39,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     private AirConditionAuditModel airConditionAuditModel;
     private FurnaceAuditModel furnaceAuditModel;
     private UserModel userModel;
+    private boolean refreshUser;
     private boolean isFurnaceUpdated;
     private boolean isAcUpdated;
     private YeartodateModel yeartodateModel;
@@ -72,15 +75,25 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
         userModel = getIntent().getParcelableExtra("userModel");
+        refreshUser = getIntent().getBooleanExtra("refreshUser", false);
 
         setYearToDate();
 
-        getsustainbilityledger(this, "sustainability");
+        if (refreshUser) {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(this, userId, UsergetApi);
+        } else {
+            getsustainbilityledger(this, "sustainability");
+        }
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("sustainability")) {
+
+        if (apiTag.equalsIgnoreCase(UsergetApi)) {
+            userModel = UserModel.getUserModel(jsonElement);
+            getsustainbilityledger(this, "sustainability");
+        } else if (apiTag.equalsIgnoreCase("sustainability")) {
             ArrayList<SustainabilityModel> sustainabilityModels = SustainabilityModel.getSustainabilityList(jsonElement);
 
             if (sustainabilityModels.size() > 0) {
@@ -309,7 +322,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     protected void onResume() {
         super.onResume();
         /*if (Commons.checkLocationPermission(this) && userModel != null && !userModel.location_permission_give.equalsIgnoreCase("1")) {
-            *//*userModel.location_permission_give = "1";
+         *//*userModel.location_permission_give = "1";
             updateUser(this, userModel, updateUser);*//*
             getsustainbilityledger(this, "sustainability");
         }*/

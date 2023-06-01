@@ -1,5 +1,6 @@
 package com.luta.trees.activities;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -20,6 +21,8 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.FourDigitCardFormatWatcher;
 
 public class AddPaymentScreen extends BaseActivity implements ResponseInterface {
+
+    private BuyNowModel buyNowModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -67,7 +70,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
             }
         });
 
-        BuyNowModel buyNowModel = getIntent().getParcelableExtra("buyNowModel");
+        buyNowModel = getIntent().getParcelableExtra("buyNowModel");
 
         amountTextView.setText("$" + getIntent().getDoubleExtra("amount", 0.0));
 
@@ -118,8 +121,21 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
         if (apiTag.equalsIgnoreCase("buyNow")) {
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
             if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
-                showMessage("Thank you! Your payment was submitted successfully.");
+                showMessage("Thank you! Your payment was successfully processed.");
                 setResult(RESULT_OK);
+
+                String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                if (number_of_trees.equalsIgnoreCase("")){
+                    number_of_trees = "0";
+                }
+
+                int quantity = buyNowModel.quantity * Integer.parseInt(number_of_trees);
+
+                Intent intent = new Intent(this, ThankYouScreen.class);
+                intent.putExtra("isRedeemTrees", true);
+                intent.putExtra("isFromContest", true);
+                intent.putExtra("numberOfTrees", quantity);
+                startActivity(intent);
                 finish();
             } else {
                 showMessage(msg);

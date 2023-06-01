@@ -1,28 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/mainRelativeLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white"
-    android:id="@+id/mainRelativeLayout"
     android:visibility="invisible">
 
     <LinearLayout
-        android:layout_marginTop="25dp"
-        android:layout_marginEnd="20dp"
-        android:layout_alignParentEnd="true"
         android:layout_width="wrap_content"
         android:layout_height="34dp"
-        android:backgroundTint="#E6FBF3"
-        android:paddingHorizontal="15dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="20dp"
         android:background="@drawable/background_rounded"
-        android:gravity="center">
+        android:backgroundTint="#E6FBF3"
+        android:gravity="center"
+        android:paddingHorizontal="15dp">
 
         <ImageView
-            android:src="@drawable/stopwatch"
             android:layout_width="22dp"
             android:layout_height="22dp"
+            android:contentDescription="@string/app_name"
             android:padding="2dp"
-            android:contentDescription="@string/app_name" />
+            android:src="@drawable/stopwatch" />
 
         <TextView
             android:id="@+id/timerTextView"
@@ -39,8 +39,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginTop="100dp"
         android:layout_above="@+id/nextButton"
+        android:layout_marginTop="100dp"
         android:background="@color/transperent"
         android:overScrollMode="never">
 
@@ -62,7 +62,7 @@
             <TextView
                 android:id="@+id/answer1TextView"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/questionTextView"
                 android:layout_alignParentStart="true"
                 android:layout_marginHorizontal="20dp"
@@ -70,14 +70,35 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:paddingHorizontal="15dp"
+                android:paddingVertical="5dp"
+                android:minHeight="50dp"
+                android:paddingStart="55dp"
+                android:paddingEnd="15dp"
+                android:textColor="#353635"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/answer11TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/questionTextView"
+                android:layout_alignTop="@+id/answer1TextView"
+                android:layout_alignBottom="@+id/answer1TextView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:minHeight="50dp"
+                android:paddingVertical="5dp"
+                android:paddingStart="15dp"
+                android:text="A  |  "
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/answer2TextView"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/answer1TextView"
                 android:layout_alignParentStart="true"
                 android:layout_marginHorizontal="20dp"
@@ -85,14 +106,35 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:paddingHorizontal="15dp"
+                android:minHeight="50dp"
+                android:paddingVertical="5dp"
+                android:paddingStart="55dp"
+                android:paddingEnd="15dp"
+                android:textColor="#353635"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/answer22TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/answer1TextView"
+                android:layout_alignTop="@+id/answer2TextView"
+                android:layout_alignBottom="@+id/answer2TextView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:minHeight="50dp"
+                android:paddingVertical="5dp"
+                android:paddingStart="15dp"
+                android:text="B  |  "
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/answer3TextView"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/answer2TextView"
                 android:layout_alignParentStart="true"
                 android:layout_marginHorizontal="20dp"
@@ -100,14 +142,35 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:paddingHorizontal="15dp"
+                android:minHeight="50dp"
+                android:paddingStart="55dp"
+                android:paddingVertical="5dp"
+                android:paddingEnd="15dp"
+                android:textColor="#353635"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/answer33TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/answer2TextView"
+                android:layout_alignTop="@+id/answer3TextView"
+                android:layout_alignBottom="@+id/answer3TextView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:minHeight="50dp"
+                android:paddingVertical="5dp"
+                android:paddingStart="15dp"
+                android:text="C  |  "
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
             <TextView
                 android:id="@+id/answer4TextView"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/answer3TextView"
                 android:layout_alignParentStart="true"
                 android:layout_marginHorizontal="20dp"
@@ -115,7 +178,28 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:paddingHorizontal="15dp"
+                android:minHeight="50dp"
+                android:paddingStart="55dp"
+                android:paddingVertical="5dp"
+                android:paddingEnd="15dp"
+                android:textColor="#353635"
+                android:textSize="16dp" />
+
+            <TextView
+                android:id="@+id/answer44TextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/answer3TextView"
+                android:layout_alignTop="@+id/answer4TextView"
+                android:layout_alignBottom="@+id/answer4TextView"
+                android:layout_alignParentStart="true"
+                android:layout_marginStart="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:minHeight="50dp"
+                android:paddingVertical="5dp"
+                android:paddingStart="15dp"
+                android:text="D  |  "
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -137,14 +221,14 @@
                 android:textSize="16dp" />-->
 
             <ImageView
-                android:layout_alignParentEnd="true"
-                android:src="@drawable/correctans"
-                android:layout_marginTop="27.5dp"
-                android:layout_below="@+id/answer3TextView"
-                android:padding="2dp"
                 android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_below="@+id/answer3TextView"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="27.5dp"
                 android:layout_marginEnd="30dp"
-                android:layout_height="25dp"/>
+                android:padding="2dp"
+                android:src="@drawable/correctans" />
 
         </RelativeLayout>
     </ScrollView>
@@ -158,8 +242,8 @@
         android:layout_marginTop="15dp"
         android:layout_marginEnd="50dp"
         android:layout_marginBottom="15dp"
-        android:backgroundTint="@color/appGreen"
         android:background="@drawable/edittext_background"
+        android:backgroundTint="@color/appGreen"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
         android:text="Next"

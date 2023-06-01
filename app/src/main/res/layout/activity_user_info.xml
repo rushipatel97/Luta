@@ -190,10 +190,27 @@
                 android:textSize="12dp" />
 
             <EditText
-                android:id="@+id/countryEditText"
+                android:id="@+id/cityEditText"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
                 android:layout_below="@+id/line2EditText"
+                android:layout_marginHorizontal="15dp"
+                android:layout_marginTop="15dp"
+                android:background="@drawable/edittext_background"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="City"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:paddingHorizontal="15dp"
+                android:textColor="@color/black"
+                android:textColorHint="@color/hint"
+                android:textSize="12dp" />
+
+            <EditText
+                android:id="@+id/countryEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@+id/cityEditText"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="15dp"
                 android:visibility="gone"
@@ -251,27 +268,10 @@
                 android:src="@drawable/drop_down" />
 
             <EditText
-                android:id="@+id/cityEditText"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_below="@+id/stateEditText"
-                android:layout_marginHorizontal="15dp"
-                android:layout_marginTop="15dp"
-                android:background="@drawable/edittext_background"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="City"
-                android:importantForAutofill="no"
-                android:inputType="textCapSentences"
-                android:paddingHorizontal="15dp"
-                android:textColor="@color/black"
-                android:textColorHint="@color/hint"
-                android:textSize="12dp" />
-
-            <EditText
                 android:id="@+id/postalCodeEditText"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                android:layout_below="@+id/cityEditText"
+                android:layout_below="@+id/stateEditText"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="15dp"
                 android:background="@drawable/edittext_background"

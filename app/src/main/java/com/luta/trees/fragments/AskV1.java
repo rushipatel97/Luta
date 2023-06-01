@@ -115,6 +115,8 @@ public class AskV1 extends Fragment {
 
         if (questionModels.size() > 0) {
             questionModels.add(1, new QuestionModel());
+        } else {
+            questionModels.add(new QuestionModel());
         }
 
         this.questionModels.addAll(questionModels);

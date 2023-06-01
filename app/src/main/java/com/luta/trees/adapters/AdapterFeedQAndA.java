@@ -146,7 +146,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         QuestionModel questionModel = answerModels.get(position);
 
-        if (position == 1 && isFeed) {
+        if (questionModel.id == 0 && isFeed) {
             holder.connectionView.setVisibility(View.VISIBLE);
             holder.relativeLayout.setVisibility(View.GONE);
 

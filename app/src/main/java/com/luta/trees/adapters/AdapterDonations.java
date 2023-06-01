@@ -69,35 +69,41 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
         holder.descriptionTextView.setText(donationsModel.description);
         if (donationsModel.number_of_trees.equalsIgnoreCase("1")) {
             holder.numberofTreesTextView.setText("Plant " + donationsModel.number_of_trees + " tree for $" + String.format("%.0f", donationsModel.amount));
-        }else{
+        } else {
             holder.numberofTreesTextView.setText("Plant " + donationsModel.number_of_trees + " trees for $" + String.format("%.0f", donationsModel.amount));
         }
 
         holder.itemView.setOnClickListener(v -> {
 
-            if (selectedIndex == -1){
-                ((DonationsScreen)context).showMessage("Please select any one");
+            if (selectedIndex == -1) {
+                ((DonationsScreen) context).showMessage("Please select any one");
+                return;
+            }
+
+            if (selectedIndex != holder.getAbsoluteAdapterPosition()) {
+                ((DonationsScreen) context).showMessage("Please select this option to continue");
                 return;
             }
 
             int quantity = 1;
             if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
                 quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
-            }else{
-                ((DonationsScreen)context).showMessage("Please enter quantity");
+            } else {
+                ((DonationsScreen) context).showMessage("Please enter quantity");
                 return;
             }
 
             Intent intent = new Intent(context, AddUserInfoScreen.class);
             intent.putExtra("id", donationsModel.id);
             intent.putExtra("quantity", quantity);
+            intent.putExtra("number_of_trees", donationsModel.number_of_trees);
             intent.putExtra("amount", (quantity * donationsModel.amount));
-            context.startActivity(intent);
+            ((Activity) (context)).startActivityForResult(intent, 121);
         });
 
-        if (selectedIndex == holder.getAbsoluteAdapterPosition()){
+        if (selectedIndex == holder.getAbsoluteAdapterPosition()) {
             holder.radioButton.setChecked(true);
-        }else{
+        } else {
             holder.radioButton.setChecked(false);
         }
 

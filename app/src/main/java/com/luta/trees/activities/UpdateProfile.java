@@ -91,6 +91,7 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
             }*/
             //userModel.postalcode = postalCodeEditText.getText().toString().trim();
             userModel.full_name = userNameEditText.getText().toString().trim();
+            userModel.username = userNameEditText.getText().toString().trim();
             userModel.branch_code = branchCode;
 
             LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();

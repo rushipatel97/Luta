@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.text.format.DateUtils;
@@ -14,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.CampaignsScreen;
+import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodEatV1;
@@ -82,17 +84,17 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
             } else if (model.notification_type.equalsIgnoreCase("29")) {
                 Intent intent = new Intent(context, CampaignsScreen.class);
                 context.startActivity(intent);
-            }  else if (model.notification_type.equalsIgnoreCase("17")) {
+            } else if (model.notification_type.equalsIgnoreCase("17")) {
                 Intent intent = new Intent(context, DailyGHGAutomated.class);
                 intent.putExtra("pushNotification", true);
                 context.startActivity(intent);
             } else if (model.notification_type.equalsIgnoreCase("23")) {
                 Intent intent = new Intent(context, ImpactMyActionsScreen.class);
-                intent.putExtra("yeartodateModel", ((NotificationScreen)context).yeartodateModel);
-                intent.putExtra("furnaceAuditModel", ((NotificationScreen)context).furnaceAuditModel);
-                intent.putExtra("airConditionAuditModel", ((NotificationScreen)context).airConditionAuditModel);
-                intent.putExtra("netImpact", ((NotificationScreen)context).netImpact);
-                intent.putExtra("userModel", ((NotificationScreen)context).userModel);
+                intent.putExtra("yeartodateModel", ((NotificationScreen) context).yeartodateModel);
+                intent.putExtra("furnaceAuditModel", ((NotificationScreen) context).furnaceAuditModel);
+                intent.putExtra("airConditionAuditModel", ((NotificationScreen) context).airConditionAuditModel);
+                intent.putExtra("netImpact", ((NotificationScreen) context).netImpact);
+                intent.putExtra("userModel", ((NotificationScreen) context).userModel);
                 context.startActivity(intent);
             } else if (model.notification_type.equalsIgnoreCase("19") || model.notification_type.equalsIgnoreCase("20")) {
                 Intent intent = new Intent(context, FlightWeekV1.class);
@@ -100,6 +102,17 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
             } else if (model.notification_type.equalsIgnoreCase("18") || model.notification_type.equalsIgnoreCase("21")) {
                 Intent intent = new Intent(context, FoodEatV1.class);
                 context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("27") || model.notification_type.equalsIgnoreCase("28")) {
+                Intent intent = new Intent(context, ContestsScreen.class);
+                context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("25")) {
+                ((Activity) context).setResult(Activity.RESULT_OK);
+                ((Activity) context).finish();
+            } else if (model.notification_type.equalsIgnoreCase("26")) {
+                Intent intent = new Intent();
+                intent.putExtra("checkImpact", true);
+                ((Activity) context).setResult(Activity.RESULT_OK, intent);
+                ((Activity) context).finish();
             }
         });
 

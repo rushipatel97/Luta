@@ -23,7 +23,6 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.ContestModel;
 import com.luta.trees.models.ContestQuestionModel;
 import com.luta.trees.models.PostModel;
-import com.luta.trees.models.PostalModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
@@ -39,6 +38,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
     private TextView answer2TextView;
     private TextView answer3TextView;
     private TextView answer4TextView;
+    private TextView answer11TextView;
+    private TextView answer22TextView;
+    private TextView answer33TextView;
+    private TextView answer44TextView;
     private TextView timerTextView;
     private AppCompatButton nextButton;
     private RelativeLayout mainRelativeLayout;
@@ -67,6 +70,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer2TextView = findViewById(R.id.answer2TextView);
         answer3TextView = findViewById(R.id.answer3TextView);
         answer4TextView = findViewById(R.id.answer4TextView);
+        answer11TextView = findViewById(R.id.answer11TextView);
+        answer22TextView = findViewById(R.id.answer22TextView);
+        answer33TextView = findViewById(R.id.answer33TextView);
+        answer44TextView = findViewById(R.id.answer44TextView);
         timerTextView = findViewById(R.id.timerTextView);
         nextButton = findViewById(R.id.nextButton);
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
@@ -75,14 +82,18 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
             isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer_option);
-            if (isCorrectAns) {
-                showMessage("Correct Answer");
-            } else {
-                showMessage("Wrong Answer");
+
+            if (!selectedAnswer.equalsIgnoreCase("5")) {
+                if (isCorrectAns) {
+                    showMessage("Correct Answer");
+                } else {
+                    showMessage("Wrong Answer");
+                }
             }
 
             if (selectedView == 1) {
                 answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
                     answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 } else {
@@ -90,6 +101,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 }
             } else if (selectedView == 2) {
                 answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
                     answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 } else {
@@ -97,6 +109,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 }
             } else if (selectedView == 3) {
                 answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
                     answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 } else {
@@ -104,6 +117,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 }
             } else if (selectedView == 4) {
                 answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
                     answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 } else {
@@ -121,13 +135,13 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             }
 
             correctAnsString = "";
-            if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("1")){
+            if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("1")) {
                 correctAnsString = notAnswered.get(index).answer_option_1;
-            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("2")){
+            } else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("2")) {
                 correctAnsString = notAnswered.get(index).answer_option_2;
-            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("3")){
+            } else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("3")) {
                 correctAnsString = notAnswered.get(index).answer_option_3;
-            }else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("4")){
+            } else if (notAnswered.get(index).correct_answer_option.equalsIgnoreCase("4")) {
                 correctAnsString = notAnswered.get(index).answer_option_4;
             }
 
@@ -191,10 +205,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         ContestQuestionModel contestQuestionModel = notAnswered.get(index);
 
         questionTextView.setText(contestQuestionModel.question_title);
-        answer1TextView.setText("A  |  " + contestQuestionModel.answer_option_1);
-        answer2TextView.setText("B  |  " + contestQuestionModel.answer_option_2);
-        answer3TextView.setText("C  |  " + contestQuestionModel.answer_option_3);
-        answer4TextView.setText("D  |  " + contestQuestionModel.answer_option_4);
+        answer1TextView.setText(contestQuestionModel.answer_option_1);
+        answer2TextView.setText(contestQuestionModel.answer_option_2);
+        answer3TextView.setText(contestQuestionModel.answer_option_3);
+        answer4TextView.setText(contestQuestionModel.answer_option_4);
 
         answer1TextView.setOnClickListener(v -> answerSelect(1));
         answer2TextView.setOnClickListener(v -> answerSelect(2));
@@ -212,6 +226,11 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer2TextView.setTextColor(Color.parseColor("#353635"));
         answer3TextView.setTextColor(Color.parseColor("#353635"));
         answer4TextView.setTextColor(Color.parseColor("#353635"));
+
+        answer11TextView.setTextColor(Color.parseColor("#353635"));
+        answer22TextView.setTextColor(Color.parseColor("#353635"));
+        answer33TextView.setTextColor(Color.parseColor("#353635"));
+        answer44TextView.setTextColor(Color.parseColor("#353635"));
 
         selectedView = whichAns;
         selectedAnswer = String.valueOf(whichAns);
@@ -243,7 +262,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             changePwBottomSheet.dismiss();
         });
 
-        if (!wrongAns){
+        if (selectedAnswer != null && selectedAnswer.equalsIgnoreCase("5")) {
+            queTextView.setText("Oops, time out! The right answer is  " + correctAnsString);
+            imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));
+        } else if (!wrongAns) {
             queTextView.setText("Nice try! But the right answer is " + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.embarrased));
         }

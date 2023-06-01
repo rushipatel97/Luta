@@ -75,7 +75,7 @@ public class HomeV1 extends Fragment {
 
         rel222.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DonationsScreen.class);
-            startActivity(intent);
+            getActivity().startActivityForResult(intent, 127);
         });
 
         rel2.setOnClickListener(view -> {

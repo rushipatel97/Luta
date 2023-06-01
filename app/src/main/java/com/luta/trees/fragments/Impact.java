@@ -67,6 +67,8 @@ public class Impact extends Fragment {
     private ImageView acImageView;
     private RelativeLayout rel2;
     private RelativeLayout rel1;
+    public ImageView myactions;
+    public boolean refreshUser;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -78,7 +80,7 @@ public class Impact extends Fragment {
     }
 
     private void setIds() {
-        ImageView myactions = view.findViewById(R.id.myactions);
+        myactions = view.findViewById(R.id.myactions);
         rel1 = view.findViewById(R.id.rel1);
         rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
@@ -470,12 +472,16 @@ public class Impact extends Fragment {
     }
 
     private void performClick() {
+
         Intent intent = new Intent(getActivity(), ImpactMyActionsScreen.class);
         intent.putExtra("yeartodateModel", yeartodateModel);
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("netImpact", netImpact);
         intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
+        intent.putExtra("refreshUser", refreshUser);
         startActivityForResult(intent, 128);
+
+        refreshUser = false;
     }
 }

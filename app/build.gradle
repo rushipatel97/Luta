@@ -111,6 +111,8 @@ dependencies {
     implementation 'com.github.MdFarhanRaja:SearchableSpinner:2.0'
     implementation 'com.github.tylersuehr7:social-text-view:1.0.0'
     implementation 'org.jsoup:jsoup:1.13.1'
+    implementation 'com.github.BirjuVachhani:locus-android:3.0.1'
+
 }
 
 apply plugin: 'com.google.gms.google-services'

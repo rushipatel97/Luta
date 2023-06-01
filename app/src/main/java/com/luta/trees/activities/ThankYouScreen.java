@@ -26,7 +26,15 @@ public class ThankYouScreen extends AppCompatActivity {
         boolean isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
         isFromContest = getIntent().getBooleanExtra("isFromContest", false);
 
-        if (isFromBooking) {
+        if (isRedeemTrees) {
+            setResult(RESULT_OK);
+            String s = getString(R.string.req_palced_thankyou);
+            int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
+            String s2 = getString(R.string.your_request) + numberOfTrees + " tree(s) was processed successfully.";
+
+            thanksTextView.setText(s);
+            text.setText(s2);
+        }else if (isFromBooking) {
             String s = getString(R.string.your_req_text);
             String s2 = getString(R.string.dont_forget_text);
             thanksTextView.setText(s);

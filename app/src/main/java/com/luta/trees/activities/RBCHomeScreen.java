@@ -124,6 +124,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private boolean permissionNotGranted;
     private String shareText = "";
     private int count = 0;
+    private boolean isRefreshTrees = false;
 
     private PendingIntent mPendingIntent;
 
@@ -169,10 +170,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             intent.putExtra("userModel", userModel);
             if (impactFrag != null && impactFrag.isAdded()) {
                 intent.putExtra("netImpact", impactFrag.netImpact);
-            }else{
+            } else {
                 intent.putExtra("netImpact", 0.0);
             }
-            startActivity(intent);
+            startActivityForResult(intent, 126);
         });
 
         searchIcon.setOnClickListener(view -> {
@@ -398,7 +399,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
             counter();
-        }  else if (apiTag.equalsIgnoreCase("acAuditUpdate")) {
+        } else if (apiTag.equalsIgnoreCase("acAuditUpdate")) {
             ArrayList<AirConditionAuditModel> airConditionAuditModels = AirConditionAuditModel.airConditionAuditModels(jsonElement);
             if (airConditionAuditModels.size() > 0) {
                 airConditionAuditModel = airConditionAuditModels.get(airConditionAuditModels.size() - 1);
@@ -484,6 +485,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             if (home != null && home.isAdded()) {
                 home.setData(yeartodateModels, userModel);
+            }
+
+            if (isRefreshTrees) {
+                isRefreshTrees = false;
+                if (impactFrag != null) {
+                    impactFrag.refreshUser = true;
+                    impactFrag.myactions.performClick();
+                }
             }
         } else if (apiTag.equalsIgnoreCase("usersuggestion")) {
             usersList = UserModel.getUserModelList(jsonElement);
@@ -664,7 +673,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                         setTab(2);
                         setTitleTextAndIcons(2);
-                    }else if (type != null && type.equalsIgnoreCase("17")) {
+                    } else if (type != null && type.equalsIgnoreCase("17")) {
                         Intent intent = new Intent(this, DailyGHGAutomated.class);
                         intent.putExtra("pushNotification", true);
                         startActivity(intent);
@@ -703,10 +712,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     intent.putExtra("userModel", userModel);
                     if (impactFrag != null && impactFrag.isAdded()) {
                         intent.putExtra("netImpact", impactFrag.netImpact);
-                    }else{
+                    } else {
                         intent.putExtra("netImpact", 0.0);
                     }
-                    startActivity(intent);
+                    startActivityForResult(intent, 126);
                 } else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("0") && Commons.checkLocationPermission(this)) {
 
                     if (userModel.carModel != null) {
@@ -802,6 +811,19 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                 getUserDetailsById(this, userId, UsergetApi);
             }
+        } else if (requestCode == 126 && resultCode == RESULT_OK) {
+            if (data != null && data.getBooleanExtra("checkImpact", false)) {
+                setTab(2);
+                setTitleTextAndIcons(2);
+            } else {
+                setTab(3);
+                setTitleTextAndIcons(3);
+            }
+        } else if (requestCode == 127 && resultCode == RESULT_OK) {
+            setTab(2);
+            setTitleTextAndIcons(2);
+            isRefreshTrees = true;
+            getyeartodateconsumption(this, "yearTodateRefresh");
         }
     }
 
@@ -1049,7 +1071,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 //Intent mIntentService = new Intent(getAppContext(), DetectedActivitiesIntentService.class);
                 //mPendingIntent = PendingIntent.getService(getAppContext(), 1, mIntentService, PendingIntent.FLAG_UPDATE_CURRENT);
-                final String TRANSITIONS_RECEIVER_ACTION ="com.luta.trees.TRANSITIONS_RECEIVER_ACTION";
+                final String TRANSITIONS_RECEIVER_ACTION = "com.luta.trees.TRANSITIONS_RECEIVER_ACTION";
 
                 Intent mIntentService = new Intent(TRANSITIONS_RECEIVER_ACTION);
                 mPendingIntent = PendingIntent.getBroadcast(this, 2, mIntentService, PendingIntent.FLAG_MUTABLE);
@@ -1065,7 +1087,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         });
     }
 
-    private void showDialogForFirstTimeVisit(){
+    private void showDialogForFirstTimeVisit() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage("Thank you for taking the interview. If needed, you can change your initial responses through the carbon trackers.")
                 .setCancelable(false)
