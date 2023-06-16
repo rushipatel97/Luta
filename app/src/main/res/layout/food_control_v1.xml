@@ -79,7 +79,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Red Meat Lover"
+        android:text="Regular Red Meat Eater"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

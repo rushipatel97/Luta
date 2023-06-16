@@ -3,6 +3,8 @@ package com.luta.trees.application;
 import android.app.Application;
 import android.content.Context;
 
+import androidx.appcompat.app.AppCompatDelegate;
+
 import com.luta.trees.utils.LutaPreferences;
 
 public class LutaApplication extends Application {
@@ -17,6 +19,8 @@ public class LutaApplication extends Application {
 
         LutaApplication.context = getApplicationContext();
         LutaPreferences.getInstance().init();
+
+        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
     }
 
     public static Context getAppContext() {

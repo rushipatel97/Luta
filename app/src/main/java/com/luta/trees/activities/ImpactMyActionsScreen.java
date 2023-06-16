@@ -135,18 +135,22 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).food_hint));
                 }
 
-                if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                if (userModel.eat_meat.equalsIgnoreCase("1") && !sustainabilityModels.get(0).no_red_meat_lover_message.equalsIgnoreCase("")) {
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(8, false, false, sustainabilityModels.get(0).no_red_meat_lover_message));
                 }
 
                 if (userModel.air_travel_every_year.equalsIgnoreCase("0")) {
-                    sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_message));
+                    if (!sustainabilityModels.get(0).air_travel_message.equalsIgnoreCase("")) {
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_message));
+                    }
                 } else {
-                    sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_hint));
+                    if (!sustainabilityModels.get(0).air_travel_hint.equalsIgnoreCase("")) {
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(7, false, false, sustainabilityModels.get(0).air_travel_hint));
+                    }
                 }
 
                 if (!sustainabilityModels.get(0).plant_trees_hint.equalsIgnoreCase("")) {
-                    sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
                 }
 
                 if (airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {

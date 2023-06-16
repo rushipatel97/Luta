@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -14,9 +15,11 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.CampaignModel;
 
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyViewHolder> {
 
@@ -61,6 +64,14 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
             if (campaignModel.url.equalsIgnoreCase("")) {
                 return;
             }
+
+            if (campaignModel.title.toLowerCase(Locale.ROOT).contains("Refer a friend".toLowerCase(Locale.ROOT))) {
+                if (!((Activity) context).isDestroyed()) {
+                    ((BaseActivity) context).referAFriend();
+                }
+                return;
+            }
+
             if (!campaignModel.url.startsWith("http")) {
                 return;
             }

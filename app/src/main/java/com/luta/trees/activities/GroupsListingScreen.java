@@ -51,7 +51,7 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
 
         searchEditText.setVisibility(View.GONE);
         searchIcon.setVisibility(View.GONE);
-        createGroupButton.setText("Add Group");
+        createGroupButton.setText("Create Group");
 
         backIcon.setOnClickListener(v -> finish());
 

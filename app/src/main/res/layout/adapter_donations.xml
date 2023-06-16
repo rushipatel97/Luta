@@ -62,6 +62,7 @@
             android:layout_toEndOf="@id/greenImageView"
             android:fontFamily="@font/cera_pro_black_italic"
             android:gravity="center|start"
+            android:visibility="gone"
             android:text="Plant 10 trees for CAD 100"
             android:textColor="@color/appGreen"
             android:textSize="14dp" />

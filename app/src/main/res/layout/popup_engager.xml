@@ -37,12 +37,12 @@
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
         android:text="\u2022 10 Points - For starting a new post.
-\n\u2022 2 Points - For receiving each comment on their post.
-\n\u2022 1 Point - For receiving each like on their post.
 \n\u2022 5 Points - For posts being shared by others.
 \n\u2022 5 Points - For gaining a new follower.
-\n\u2022 1 Point – For following others.
+\n\u2022 2 Points - For receiving each comment on their post.
 \n\u2022 2 Points - For commenting on someone else’s post.
+\n\u2022 1 Point - For receiving each like on their post.
+\n\u2022 1 Point – For following others.
 \n\u2022 1 Point - For liking someone else’s post."
         android:textColor="@color/black"
         android:textSize="16dp" />

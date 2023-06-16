@@ -1964,4 +1964,49 @@ public class BaseActivity extends AppCompatActivity {
                 RelativeLayout.LayoutParams.WRAP_CONTENT);
         dialog.show();
     }
+
+    public void referAFriend(){
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        ProgressDialog progressDialog = ProgressDialog.show(this);
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
+                .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
+                .setSocialMetaTagParameters(
+                        new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setDescription("")
+                                .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
+                                .build())
+                .setAndroidParameters(
+                        new DynamicLink.AndroidParameters.Builder("com.luta.trees")
+                                .setMinimumVersion(1)
+                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta.trees"))
+                                .build())
+                .setIosParameters(
+                        new DynamicLink.IosParameters.Builder("com.luta.calculator")
+                                .setIpadBundleId("com.luta.calculator")
+                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                                .setMinimumVersion("1.0")
+                                .setCustomScheme("https://lutaapp.myshopify.com")
+                                .setAppStoreId("1607156176")
+                                .build())
+                .buildShortDynamicLink()
+                .addOnCompleteListener(task -> {
+                    progressDialog.dismiss();
+                    if (task.isSuccessful()) {
+
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        postUserBadges(this, badgeModel, "badgeModel");
+
+                        String shortLink = task.getResult().getShortLink().toString();
+
+                        Intent shareIntent = new Intent();
+                        shareIntent.setAction(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Tree Canada\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                    }
+                });
+    }
 }

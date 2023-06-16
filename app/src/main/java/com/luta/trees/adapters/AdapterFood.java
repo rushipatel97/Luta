@@ -95,7 +95,7 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
         if (holder.getAbsoluteAdapterPosition() == 0) {
             if (model.eat_meat.equalsIgnoreCase("0") || model.eat_meat.equalsIgnoreCase("1")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0") || model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    holder.textView.setText("Red Meat Lover: " + emission + "kgs");
+                    holder.textView.setText("Regular Red Meat Eater: " + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("2")) {
                     holder.textView.setText("No Red Meat Diet (No beef, lamb): " + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("3")) {
@@ -114,7 +114,7 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
             }
         } else {
             if (model.eat_meat.equalsIgnoreCase("0")) {
-                holder.textView.setText("Red Meat Lover: " + emission + "kgs");
+                holder.textView.setText("Regular Red Meat Eater: " + emission + "kgs");
             } else if (model.eat_meat.equalsIgnoreCase("1")) {
                 holder.textView.setText("No Red Meat Diet (No beef, lamb): " + emission + "kgs");
             } else if (model.eat_meat.equalsIgnoreCase("2")) {
