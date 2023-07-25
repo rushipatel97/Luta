@@ -53,7 +53,7 @@
             android:layout_below="@id/textView1"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Tree Canada"
+            android:text="Carbon Tracker"
             android:textColor="@color/appGreen"
             android:textSize="28dp" />
     </RelativeLayout>

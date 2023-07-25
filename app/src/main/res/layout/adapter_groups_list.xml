@@ -1,61 +1,107 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.chauthai.swipereveallayout.SwipeRevealLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="wrap_content"
-    android:layout_height="wrap_content"
-    android:layout_marginTop="15dp"
-    android:paddingBottom="7.5dp"
-    android:background="@color/white">
+    android:id="@+id/swipeRevealLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    app:dragEdge="right"
+    app:mode="normal">
 
-    <ImageView
-        android:id="@+id/userImageView"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
-        android:layout_marginStart="18dp"
-        android:layout_marginTop="8dp"
-        android:contentDescription="@string/app_name"
-        android:src="@drawable/groups"
-        android:tint="@color/white"
-        android:padding="10dp"
-        android:backgroundTint="@color/appGreen"
-        android:background="@drawable/circle_drawable"/>
-
-    <TextView
-        android:id="@+id/groupNameTextView"
+    <FrameLayout
         android:layout_width="wrap_content"
-        android:layout_height="25dp"
-        android:layout_marginStart="11dp"
-        android:gravity="center"
-        android:layout_marginTop="7.55dp"
-        android:text="WInners"
-        android:layout_toEndOf="@+id/userImageView"
-        android:fontFamily="@font/poppins_semibold"
-        android:textColor="#353635"
-        android:textSize="15dp" />
+        android:layout_height="wrap_content"
+        android:background="@color/transperent">
 
-    <TextView
-        android:id="@+id/membersTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="22dp"
-        android:layout_below="@+id/groupNameTextView"
-        android:layout_marginStart="11dp"
-        android:gravity="center"
-        android:text="2 Members"
-        android:layout_toEndOf="@+id/userImageView"
-        android:fontFamily="@font/poppins_regular"
-        android:textColor="@color/grey_1"
-        android:textSize="13.5dp" />
+        <TextView
+            android:id="@+id/deleteButton"
+            android:layout_width="80dp"
+            android:layout_height="60dp"
+            android:background="@color/errorToastColorRed"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/delete"
+            android:layout_marginTop="15dp"
+            android:textColor="@color/white"
+            android:textSize="12dp" />
+    </FrameLayout>
 
-    <ImageView
-        android:layout_width="30dp"
-        android:layout_height="30dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginEnd="15dp"
-        android:rotation="180"
-        android:padding="5dp"
-        android:layout_alignParentEnd="true"
-        android:src="@drawable/phoenix_arrow_left"
-        android:tint="@color/black"
-        android:contentDescription="@string/app_name"
-        android:textSize="13dp" />
-</RelativeLayout>
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/relativeLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="15dp"
+            android:background="@color/white"
+            android:paddingBottom="7.5dp">
+
+            <ImageView
+                android:id="@+id/userImageView"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/circle_drawable"
+                android:backgroundTint="@color/appGreen"
+                android:contentDescription="@string/app_name"
+                android:padding="10dp"
+                android:src="@drawable/groups"
+                android:tint="@color/white" />
+
+            <TextView
+                android:id="@+id/groupNameTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="25dp"
+                android:layout_marginStart="11dp"
+                android:layout_marginTop="7.55dp"
+                android:layout_toEndOf="@+id/userImageView"
+                android:fontFamily="@font/poppins_semibold"
+                android:gravity="center"
+                android:text="WInners"
+                android:textColor="#353635"
+                android:textSize="15dp" />
+
+            <TextView
+                android:id="@+id/membersTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_below="@+id/groupNameTextView"
+                android:layout_marginStart="11dp"
+                android:layout_toEndOf="@+id/userImageView"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="2 Members"
+                android:textColor="@color/grey_1"
+                android:textSize="13.5dp" />
+
+            <TextView
+                android:id="@+id/addmembersTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="22dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="11dp"
+                android:layout_toStartOf="@+id/rightArrowImageView"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="+ Add Members"
+                android:textColor="@color/grey_1"
+                android:textSize="13.5dp" />
+
+            <ImageView
+                android:id="@+id/rightArrowImageView"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
+                android:contentDescription="@string/app_name"
+                android:padding="5dp"
+                android:rotation="180"
+                android:src="@drawable/phoenix_arrow_left"
+                android:textSize="13dp"
+                android:tint="@color/black" />
+        </RelativeLayout>
+    </FrameLayout>
+</com.chauthai.swipereveallayout.SwipeRevealLayout>

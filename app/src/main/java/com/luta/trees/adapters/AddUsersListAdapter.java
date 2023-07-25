@@ -33,6 +33,7 @@ public class AddUsersListAdapter extends RecyclerView.Adapter<AddUsersListAdapte
     private Context context;
     public boolean isLogin;
     public boolean isSearch;
+    public ArrayList<Integer> userids = new ArrayList<>();
 
     class MyViewHolder extends RecyclerView.ViewHolder {
         private TextView nameTextView;
@@ -73,6 +74,11 @@ public class AddUsersListAdapter extends RecyclerView.Adapter<AddUsersListAdapte
         holder.nameTextView.setText(usersListModel.username);
         holder.followersCountTextView.setText(usersListModel.UserFollowersInfo + " Followers");
 
+        if (userids.contains(usersListModel.id)) {
+            holder.checkedImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.selected_radio_button));
+        } else {
+            holder.checkedImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.unselected_radio_button));
+        }
 
         /*if (usersListModel.is_verified.equalsIgnoreCase("1")) {
             holder.verifiedImageView.setVisibility(View.VISIBLE);

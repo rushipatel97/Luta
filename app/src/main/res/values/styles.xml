@@ -3,11 +3,11 @@
     <!-- Base application theme. -->
     <style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
         <!-- Customize your theme here. -->
-        <item name="colorPrimary">@color/appGreen</item>
-        <item name="colorPrimaryDark">@color/appGreen</item>
-        <item name="colorAccent">@color/colorAccent</item>
-        <item name="android:statusBarColor">@color/appGreen</item>
-        <item name="android:windowLightStatusBar">false</item>
+        <item name="colorPrimary">@color/headerbackground</item>
+        <item name="colorPrimaryDark">@color/headerbackground</item>
+        <item name="colorAccent">@color/appGreen</item>
+        <item name="android:statusBarColor">@color/headerbackground</item>
+        <item name="android:windowLightStatusBar">true</item>
     </style>
 
     <style name="AppTheme.NoActionBar">

@@ -118,7 +118,6 @@ public class AskV1 extends Fragment {
         } else {
             questionModels.add(new QuestionModel());
         }
-
         this.questionModels.addAll(questionModels);
 
         ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");

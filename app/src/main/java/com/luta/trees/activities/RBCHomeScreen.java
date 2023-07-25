@@ -51,6 +51,7 @@ import com.google.android.gms.tasks.Task;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
@@ -185,7 +186,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada User");
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada Carbon Tracker User");
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
@@ -372,7 +373,20 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("hashTagsList")) {
+        if (apiTag.equalsIgnoreCase("deleteAccount")) {
+            try {
+                FirebaseMessaging.getInstance().deleteToken();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+
+            LutaPreferences.getInstance().getEditor().clear().apply();
+
+            Intent intent = new Intent(this, WelcomeScreen.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        } else if (apiTag.equalsIgnoreCase("hashTagsList")) {
             trendingHashTagModels = TrendingHashTagModel.getTrendingHashTags(jsonElement);
 
             counter();
@@ -465,6 +479,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
             questionModels = QuestionModel.getQuestionModels(jsonElement);
             if (ask != null) {
+                ask.questionModels.clear();
                 ask.setAdapter(questionModels, userModel);
             }
         } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {

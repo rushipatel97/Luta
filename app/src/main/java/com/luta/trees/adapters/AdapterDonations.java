@@ -73,6 +73,8 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             holder.numberofTreesTextView.setText("Plant " + donationsModel.number_of_trees + " trees for $" + String.format("%.0f", donationsModel.amount));
         }
 
+        holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
+
         holder.itemView.setOnClickListener(v -> {
 
             if (selectedIndex == -1) {
@@ -115,6 +117,11 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
                 selectedIndex = -1;
                 if (isChecked) {
                     selectedIndex = holder.getAbsoluteAdapterPosition();
+                    int quantity = 1;
+                    if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
+                        quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
+                    }
+                    donations.get(selectedIndex).quantity = quantity;
                 }
                 notifyItemChanged(selectedIndex);
             }

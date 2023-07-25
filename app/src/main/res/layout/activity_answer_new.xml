@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen">
+        android:background="@color/headerbackground">
 
         <TextView
             android:layout_width="wrap_content"
@@ -18,8 +18,8 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Tree Canada Community Hub"
-            android:textColor="@color/white"
+            android:text="Carbon Tracker Community Hub"
+            android:textColor="@color/headertint"
             android:textSize="16dp" />
 
         <TextView
@@ -32,7 +32,7 @@
             android:gravity="center"
             android:padding="10dp"
             android:text="Edit"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="16dp"
             android:visibility="gone" />
 
@@ -45,7 +45,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/white" />
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"

@@ -14,6 +14,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -105,6 +106,12 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
             AdapterGroups adapterGroups = new AdapterGroups(this, groupModels, userModel, isCommunity);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterGroups);
+        } else if (apiTag.equalsIgnoreCase("deleteGroup")) {
+            showMessage("Group Deleted");
+            listgroup(this, "groups");
+        } else if (apiTag.equalsIgnoreCase("groupExited")) {
+            showMessage("Group Deleted");
+            listgroup(this, "groups");
         }
     }
 
@@ -128,5 +135,37 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    public void showDeleteGroup(int groupId) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Are you sure you want to delete this group?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    deleteGroup(this, groupId, "deleteGroup");
+                })
+                .setNegativeButton("No", (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+
+    public void exitGroup(int groupId) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Are you sure you want to exit from this group?")
+                .setCancelable(false)
+                .setPositiveButton("Yes", (dialog, id) -> {
+                    dialog.dismiss();
+
+                    exitGroup(this, groupId, "groupExited");
+                })
+                .setNegativeButton("No", (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

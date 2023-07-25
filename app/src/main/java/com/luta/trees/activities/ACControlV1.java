@@ -107,10 +107,28 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
                 intent.putExtra("acUpdateModel", acUpdateModel);
                 startActivityForResult(intent, 122);
             } else {
-                Intent intent = new Intent(this, ACBuildingV1.class);
-                intent.putExtra("isUpdateIntro", isUpdateIntro);
-                intent.putExtra("acUpdateModel", acUpdateModel);
-                startActivityForResult(intent, 122);
+                boolean furnaceBuilding = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceBuilding, false);
+
+                if (furnaceBuilding && !isUpdateIntro) {
+                    int index = LutaPreferences.getInstance().getPref().getInt(Commons.furnaceBuildingIndex, 0);
+                    AirConditionAuditModel airConditionAuditModel = new AirConditionAuditModel();
+
+                    airConditionAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+                    airConditionAuditModel.current_furnace_age = "";
+                    airConditionAuditModel.state_name = "";
+                    airConditionAuditModel.city_name = "";
+                    airConditionAuditModel.postal_code = "";
+                    airConditionAuditModel.status = "0";
+                    airConditionAuditModel.user_control_ac = "0";
+                    airConditionAuditModel.user_building_livein = String.valueOf(index);
+
+                    addAirConditionAudit(this, airConditionAuditModel, airPostApi);
+                } else {
+                    Intent intent = new Intent(this, ACBuildingV1.class);
+                    intent.putExtra("isUpdateIntro", isUpdateIntro);
+                    intent.putExtra("acUpdateModel", acUpdateModel);
+                    startActivityForResult(intent, 122);
+                }
             }
         });
 

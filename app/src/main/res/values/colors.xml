@@ -2,11 +2,11 @@
 <resources>
     <color name="colorPrimary">#6200EE</color>
     <color name="colorPrimaryDark">#3700B3</color>
-    <color name="colorAccent">#5FAB67</color>
+    <color name="colorAccent">#046A38</color>
     <color name="white">#FFFFFF</color>
     <color name="headerbackground">#FFFFFF</color>
-    <color name="headertint">#5FAB67</color>
-    <color name="appGreen">#5FAB67</color>
+    <color name="headertint">#046A38</color>
+    <color name="appGreen">#046A38</color>
     <color name="darkGreen">#183F19</color>
     <color name="edittext_background">#F1F9FF</color>
     <color name="hint">#A0AFA8</color>

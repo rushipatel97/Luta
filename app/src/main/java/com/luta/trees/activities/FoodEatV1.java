@@ -150,7 +150,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            if (isEdit){
+            if (isEdit) {
                 ArrayList<String> strings = getStringArrayList(foodM.eat_meat);
 
                 if (foodM.eat_meat.equalsIgnoreCase("0")) {
@@ -173,14 +173,18 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                         ouncesEditText.setVisibility(View.VISIBLE);
                         ouncesTextView.setVisibility(View.VISIBLE);
 
-                        ouncesEditText.setText(foodM.ounces + "");
+                        if (foodM.ounces == 0) {
+                            ouncesEditText.setText("16");
+                        } else {
+                            ouncesEditText.setText(foodM.ounces + "");
+                        }
                     }
                 }
                 AdapterFoodQuestions adapterFoodQuestions = new AdapterFoodQuestions(this, strings);
                 adapterFoodQuestions.selectedIndex = selectedIndex;
                 recyclerView.setLayoutManager(new LinearLayoutManager(this));
                 recyclerView.setAdapter(adapterFoodQuestions);
-            }else {
+            } else {
                 ArrayList<String> strings = getStringArrayList(userModel.eat_meat);
 
                 if (userModel.eat_meat.equalsIgnoreCase("0")) {
@@ -245,14 +249,9 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                 enterOunces = true;
                 ouncesEditText.setVisibility(View.VISIBLE);
                 ouncesTextView.setVisibility(View.VISIBLE);
-
-                if (userModel.eat_meat.equalsIgnoreCase("0")) {
-                    if (whichIndex == 0) {
-                        ouncesEditText.setText("16");
-                    } else if (whichIndex == 1) {
-                        ouncesEditText.setText("0");
-                    }
-                } else if (userModel.eat_meat.equalsIgnoreCase("1")) {
+                if (whichIndex == 0) {
+                    ouncesEditText.setText("16");
+                } else if (whichIndex == 1) {
                     ouncesEditText.setText("0");
                 }
             } else {

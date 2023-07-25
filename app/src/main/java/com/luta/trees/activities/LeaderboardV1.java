@@ -1,5 +1,6 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.round;
 
 import android.content.Intent;
@@ -27,6 +28,7 @@ import com.luta.trees.models.LeaderBoardModel;
 import com.luta.trees.models.UserLeaderBoardModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -65,7 +67,9 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private ArrayList<LeaderBoardModel> leaderBoardModelsFinal = new ArrayList<>();
     private AdapterLeaderboardUsers adapterLeaderboardUsers;
     private boolean isChanged = true;
+    private boolean isNotification = true;
     private int groupId = 0;
+    private UserModel userModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +77,8 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         setContentView(R.layout.leaderboard_v1);
 
         groupId = getIntent().getIntExtra("groupId", 0);
+        isNotification = getIntent().getBooleanExtra("isNotification", false);
+        userModel = getIntent().getParcelableExtra("userModel");
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
@@ -113,7 +119,6 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
 
         groupsImageView.setOnClickListener(view -> {
-            UserModel userModel = getIntent().getParcelableExtra("userModel");
             Intent intent = new Intent(this, GroupsListingScreen.class);
             if (userModel != null) {
                 intent.putExtra("userModel", userModel);
@@ -173,12 +178,20 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             });
         }
 
-        getUserleaderboardrank(this, tabsView.getPosition(), "userRank");
+        if (isNotification){
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            getUserDetailsById(this, userId, UsergetApi);
+        }else{
+            getUserleaderboardrank(this, tabsView.getPosition(), "userRank");
+        }
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("userRank")) {
+        if (apiTag.equalsIgnoreCase(UsergetApi)) {
+            userModel = UserModel.getUserModel(jsonElement);
+            getUserleaderboardrank(this, tabsView.getPosition(), "userRank");
+        }else if (apiTag.equalsIgnoreCase("userRank")) {
 
             UserLeaderBoardModel userLeaderBoardModel = UserLeaderBoardModel.getUserLeaderboard(jsonElement);
 
@@ -204,7 +217,6 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
                 nodataRelativeLayout.setVisibility(View.GONE);
             }
 
-            UserModel userModel = getIntent().getParcelableExtra("userModel");
             if (userModel != null) {
                 userNameTextView.setText(userModel.full_name);
                 Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);

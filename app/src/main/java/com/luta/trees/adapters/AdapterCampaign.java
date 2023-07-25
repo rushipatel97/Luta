@@ -56,7 +56,7 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         CampaignModel campaignModel = campaignModels.get(position);
 
-        Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.treecanadalogopadding)).into(holder.imageView);
+        Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.applogofirebase)).into(holder.imageView);
         holder.textView.setText(campaignModel.title);
         holder.textViewDesc.setText(campaignModel.description);
 

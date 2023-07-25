@@ -100,6 +100,8 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
             FurnaceAuditModel furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
             LutaPreferences.getInstance().getEditor().putInt(Commons.furanceId, furnaceAuditModel.id).apply();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceBuilding, true).apply();
+            LutaPreferences.getInstance().getEditor().putInt(Commons.furnaceBuildingIndex, whichIndex).apply();
 
             Intent intent = new Intent(this, ACControlV1.class);
             startActivity(intent);

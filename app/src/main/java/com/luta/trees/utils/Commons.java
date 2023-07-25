@@ -168,6 +168,8 @@ public class Commons {
     /*Preferences*/
     public static final String userInfoAdded = "userInfoAdded";
     public static final String furnaceAdded = "furnaceAdded";
+    public static final String furnaceBuilding = "furnaceBuilding";
+    public static final String furnaceBuildingIndex = "furnaceBuildingIndex";
     public static final String acAdded = "acAdded";
     public static final String dailyGhgAdded = "dailyGhgAdded";
     public static final String flightAdded = "flightAdded";
@@ -184,8 +186,14 @@ public class Commons {
 
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
-    public static final String dynamicLinkShareImageUrl = "https://luta-development.s3.ca-central-1.amazonaws.com/images/1643376124TreeCanada.png";
+    public static final String dynamicLinkShareImageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png";
     public static final String dynamicLink = "https://treeCanada.page.link";
+    public static final String androidPackage = "com.luta.trees";
+    public static final String androidPlayStoreLink = "https://play.google.com/store/apps/details?id=com.luta.trees";
+    public static final String iOSBundleId = "com.tree-canada.ios";
+    public static final String iOSFallBackUrl = "https://apps.apple.com/us/app/tree-canada-carbon-tracker/id1607156176";
+    public static final String iOSStoreId = "1607156176";
+    public static final String dynamicLinkCustomScheme = "https://treecanada.ca/carbon-calculator/app";
     public static final Linkify.TransformFilter filter = (match, url) -> match.group();
     public static final Pattern HASH_TAG_PATTERN = Pattern.compile("(?<![a-zA-Z0-9_])#(?=[0-9_]*[a-zA-Z])[a-zA-Z0-9_]+");
     public static final Pattern URL_PATTERN = Pattern.compile("(^|[\\s.:;?\\-\\]<\\(])" + "((https?://|www\\.|pic\\.)[-\\w;/?:@&=+$\\|\\_.!~*\\|'()\\[\\]%#,☺]+[\\w/#](\\(\\))?)" + "(?=$|[\\s',\\|\\(\\).:;?\\-\\[\\]>\\)])");
@@ -442,25 +450,25 @@ public class Commons {
     public static int categoryIndexRevert(int i) {
         if (i == 0) {
             return 0;
-        } else if (i == 1) {
+        }/* else if (i == 1) {
             return 1;
-        } else if (i == 2) {
-            return 2;
+        }*/ else if (i == 2) {
+            return 1;
         } else if (i == 3) {
-            return 3;
+            return 2;
         } else if (i == 4) {
-            return 4;
+            return 3;
         } else if (i == 5) {
-            return 7;
-        } else if (i == 6) {
-            return 8;
-        } else if (i == 7) {
-            return 9;
-        } else if (i == 8) {
             return 5;
-        } else if (i == 9) {
+        } else if (i == 6) {
             return 6;
-        } else if (i == 10) {
+        } else if (i == 7) {
+            return 8;
+        } else if (i == 8) {
+            return 4;
+        }/* else if (i == 9) {
+            return 6;
+        }*/ else if (i == 10) {
             return 7;
         }
         return 0;
@@ -956,7 +964,7 @@ public class Commons {
     }
 
     public static void appendLog(String text) {
-        File logFiles = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "TreeCanada");
+        /*File logFiles = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "TreeCanada");
         if (!logFiles.exists()) {
             logFiles.mkdirs();
         }
@@ -984,7 +992,7 @@ public class Commons {
             buf.close();
         } catch (IOException e) {
             e.printStackTrace();
-        }
+        }*/
     }
 
     public static String extractLinks(String text) {

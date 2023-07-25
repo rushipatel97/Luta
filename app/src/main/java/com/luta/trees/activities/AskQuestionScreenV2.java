@@ -298,7 +298,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         } else if (apiTag.startsWith("imageuploadNew")) {
 
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
-            if (!msg.equalsIgnoreCase("")){
+            if (!msg.equalsIgnoreCase("")) {
                 LayoutInflater inflater = getLayoutInflater();
 
                 View layout = inflater.inflate(R.layout.toast_message, (ViewGroup) findViewById(R.id.custom_toast_layout_id));
@@ -501,7 +501,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     }
 
     private void setCounter() {
-        if (uris.size() != urls.size()){
+        if (uris.size() != urls.size()) {
             return;
         }
 
@@ -649,6 +649,16 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
     public void removeImage(int position) {
 
+        if (mediaPostModels.get(position).id > 0) {
+            if (isFromEdit) {
+                for (int i = 0; i < editQuestionModel.MediaPostInfo.size(); i++) {
+                    if (editQuestionModel.MediaPostInfo.get(i).id == mediaPostModels.get(position).id) {
+                        editQuestionModel.MediaPostInfo.remove(i);
+                        break;
+                    }
+                }
+            }
+        }
         mediaPostModels.remove(position);
 
         if (adapterMedia != null) {

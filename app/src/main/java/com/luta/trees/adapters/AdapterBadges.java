@@ -1,8 +1,14 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.androidPackage;
+import static com.luta.trees.utils.Commons.androidPlayStoreLink;
+import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.trees.utils.Commons.getBadgeDescription;
 import static com.luta.trees.utils.Commons.getLevel;
+import static com.luta.trees.utils.Commons.iOSBundleId;
+import static com.luta.trees.utils.Commons.iOSFallBackUrl;
+import static com.luta.trees.utils.Commons.iOSStoreId;
 
 import android.app.Activity;
 import android.content.Context;
@@ -130,7 +136,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
 
         ProgressDialog progressDialog = ProgressDialog.show(context);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -138,18 +144,18 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                                 .setImageUrl(Uri.parse(badgeModel.badge_image))
                                 .build())
                 .setAndroidParameters(
-                        new DynamicLink.AndroidParameters.Builder("com.luta.trees")
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
                                 .setMinimumVersion(1)
-                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta.trees"))
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
                                 .build())
                 .setIosParameters(
-                        new DynamicLink.IosParameters.Builder("com.luta.calculator")
-                                .setIpadBundleId("com.luta.calculator")
-                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
-                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://lutaapp.myshopify.com")
-                                .setAppStoreId("1607156176")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
                                 .build())
                 .buildShortDynamicLink()
                 .addOnCompleteListener(task -> {
@@ -164,7 +170,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + badgeModel.badge_name + " badge. Come join me on Tree Canada to get amazing badges.\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + badgeModel.badge_name + " badge. Come join me on Tree Canada Carbon Tracker to get amazing badges.\n" + shortLink);
                         context.startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });

@@ -34,6 +34,7 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
 
     private RecyclerView recyclerView;
     public ArrayList<Integer> userids = new ArrayList<>();
+    private boolean isEdit;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,7 +52,12 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
         backIcon.setOnClickListener(v -> finish());
         addImageView.setVisibility(View.GONE);
 
+        isEdit = getIntent().getBooleanExtra("isEdit", false);
         String groupName = getIntent().getStringExtra("groupName");
+
+        if (isEdit) {
+            createGroupButton.setText("Update Group");
+        }
 
         searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -88,8 +94,16 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
                 }
             }
 
-            GroupModel groupModel = new GroupModel(groupName, stringBuilder.toString());
-            creategroup(this, groupModel, "createGroup");
+            if (isEdit) {
+                GroupModel intentGroupModel = getIntent().getParcelableExtra("groupModel");
+
+                GroupModel groupModel = new GroupModel(groupName, stringBuilder.toString());
+                groupModel.id = intentGroupModel.id;
+                updategroup(this, groupModel, "createGroup");
+            } else {
+                GroupModel groupModel = new GroupModel(groupName, stringBuilder.toString());
+                creategroup(this, groupModel, "createGroup");
+            }
         });
     }
 
@@ -98,7 +112,20 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
         if (apiTag.equalsIgnoreCase("getFollowingSearch")) {
             ArrayList<UserModel> usersListModels = UserModel.getUserModelList(jsonElement);
 
+            if (isEdit) {
+                GroupModel groupModel = getIntent().getParcelableExtra("groupModel");
+                userids = new ArrayList<>();
+
+                String[] numbers = groupModel.fkUsersIds.toString().split(",");//if spaces are uneven, use \\s+ instead of " "
+                for (String number : numbers) {
+                    if (!userids.contains(Integer.valueOf(number))) {
+                        userids.add(Integer.valueOf(number));
+                    }
+                }
+            }
+
             AddUsersListAdapter usersListAdapter = new AddUsersListAdapter(usersListModels, this);
+            usersListAdapter.userids = userids;
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);

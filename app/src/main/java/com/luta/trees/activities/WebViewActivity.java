@@ -15,6 +15,10 @@ import com.github.barteksc.pdfviewer.PDFView;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URL;
+
 public class WebViewActivity extends BaseActivity {
 
     private WebView myWebView;
@@ -72,32 +76,39 @@ public class WebViewActivity extends BaseActivity {
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
-            myWebView.setInitialScale(1);
+            /*myWebView.setInitialScale(1);
             myWebView.getSettings().setLoadWithOverviewMode(true);
             myWebView.getSettings().setUseWideViewPort(true);
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://carboncalculator.lutaapp.com/public/privacypolicy");
-            myWebView.loadUrl("https://treecanada.lutaapp.com/privacypolicy");
-            //myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://dev.weisetechdev.com/luta/public/Privacy%20Policy%20-%20TC%20app%20(17%20May%2022).pdf");
-            /*try {
-                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/privacy_policy_luta_V1.pdf").openStream();
+            myWebView.loadUrl("https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf");*/
+
+            pdfView.setVisibility(View.VISIBLE);
+            myWebView.setVisibility(View.GONE);
+
+            try {
+                InputStream input = new URL("https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
-            }*/
+            }
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
-            myWebView.setInitialScale(1);
+            /*myWebView.setInitialScale(1);
             myWebView.getSettings().setLoadWithOverviewMode(true);
             myWebView.getSettings().setUseWideViewPort(true);
             myWebView.getSettings().setJavaScriptEnabled(true);
-            myWebView.loadUrl("https://treecanada.lutaapp.com/termscondition");
-            /*try {
-                InputStream input = new URL("https://dev.weisetechdev.com/luta/public/Terms_and_conditions_V1.pdf").openStream();
+            myWebView.loadUrl("https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf");*/
+
+            pdfView.setVisibility(View.VISIBLE);
+            myWebView.setVisibility(View.GONE);
+
+            try {
+                InputStream input = new URL("https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf").openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
-            }*/
+            }
         } else if (titleTextValue == 3) {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);

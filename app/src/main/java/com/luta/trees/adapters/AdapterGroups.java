@@ -1,20 +1,28 @@
 package com.luta.trees.adapters;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.chauthai.swipereveallayout.SwipeRevealLayout;
+import com.chauthai.swipereveallayout.ViewBinderHelper;
 import com.luta.trees.R;
+import com.luta.trees.activities.AddUsersGroupScreen;
 import com.luta.trees.activities.CommunityLeaderboard;
+import com.luta.trees.activities.GroupsListingScreen;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.models.GroupModel;
 import com.luta.trees.models.UserModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -25,17 +33,25 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
     public int which;
     private UserModel userModel;
     private boolean isCommunity;
+    private final ViewBinderHelper viewBinderHelper = new ViewBinderHelper();
+    private int userId;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
-
+        private SwipeRevealLayout swipeRevealLayout;
         private final TextView groupNameTextView;
         private final TextView membersTextView;
+        private final TextView addmembersTextView;
+        private TextView deleteButton;
+        private RelativeLayout relativeLayout;
 
         MyViewHolder(View view) {
             super(view);
-
+            swipeRevealLayout = view.findViewById(R.id.swipeRevealLayout);
             groupNameTextView = view.findViewById(R.id.groupNameTextView);
             membersTextView = view.findViewById(R.id.membersTextView);
+            deleteButton = view.findViewById(R.id.deleteButton);
+            addmembersTextView = view.findViewById(R.id.addmembersTextView);
+            relativeLayout = view.findViewById(R.id.relativeLayout);
         }
     }
 
@@ -44,6 +60,10 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
         this.groupModels = groupModels;
         this.userModel = userModel;
         this.isCommunity = isCommunity;
+
+        viewBinderHelper.setOpenOnlyOne(true);
+
+        userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
     }
 
     @NonNull
@@ -57,6 +77,9 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
         GroupModel groupModel = groupModels.get(position);
+
+        viewBinderHelper.bind(holder.swipeRevealLayout, String.valueOf(groupModel.id));
+
         holder.groupNameTextView.setText(groupModel.group_name);
         if (groupModel.count > 1) {
             holder.membersTextView.setText(groupModel.count + " Members");
@@ -64,7 +87,37 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
             holder.membersTextView.setText(groupModel.count + " Member");
         }
 
-        holder.itemView.setOnClickListener(v -> {
+        if (groupModel.fk_user_id == userId) {
+            holder.addmembersTextView.setText("+ Add Members");
+            holder.addmembersTextView.setTextColor(context.getResources().getColor(R.color.grey_1));
+            viewBinderHelper.unlockSwipe(String.valueOf(groupModel.id));
+        } else {
+            holder.addmembersTextView.setText("Exit Group");
+            holder.addmembersTextView.setTextColor(context.getResources().getColor(R.color.red));
+            viewBinderHelper.lockSwipe(String.valueOf(groupModel.id));
+        }
+
+        holder.deleteButton.setOnClickListener(v -> {
+            if (holder.swipeRevealLayout.isOpened()) {
+                ((GroupsListingScreen) context).showDeleteGroup(groupModel.id);
+            }
+        });
+
+        holder.addmembersTextView.setOnClickListener(v -> {
+
+            if (holder.addmembersTextView.getText().toString().trim().equalsIgnoreCase("Exit Group")){
+                ((GroupsListingScreen) context).exitGroup(groupModel.id);
+                return;
+            }
+
+            Intent intent = new Intent(context, AddUsersGroupScreen.class);
+            intent.putExtra("groupName", groupModel.group_name);
+            intent.putExtra("groupModel", groupModel);
+            intent.putExtra("isEdit", true);
+            ((Activity) context).startActivityForResult(intent, 121);
+        });
+
+        holder.relativeLayout.setOnClickListener(v -> {
             Intent intent;
             if (isCommunity) {
                 intent = new Intent(context, CommunityLeaderboard.class);

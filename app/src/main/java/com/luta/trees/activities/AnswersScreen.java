@@ -182,6 +182,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             Intent intent = new Intent(this, AskQuestionScreenV2.class);
             intent.putExtra("isFromEdit", true);
             intent.putExtra("questionModel", questionModel);
+            intent.putExtra("userModel", questionModel.userModel);
             startActivityForResult(intent, 121);
         });
 

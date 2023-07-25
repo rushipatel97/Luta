@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Tree Canada</string>
+    <string name="app_name">Tree Canada Carbon Tracker</string>
+    <string name="app_name2">Carbon Tracker</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -174,7 +175,7 @@
     <string name="cancel">Cancel</string>
     <string name="skip">Skip</string>
     <string name="upload_profile_picture">Upload Profile Picture</string>
-    <string name="luta_community_hub">Tree Canada Community Hub</string>
+    <string name="luta_community_hub">Carbon Tracker Community Hub</string>
     <string name="follow">Follow</string>
     <string name="edit">Edit</string>
     <string name="redeem_ghg_coins">Redeem GHG Coins</string>
@@ -202,7 +203,7 @@
     <string name="upload">Upload</string>
     <string name="_2_605_76">$ 2,605.76</string>
     <string name="select_images">Select Images</string>
-    <string name="welcome_to">Welcome to</string>
+    <string name="welcome_to">Welcome To</string>
     <string name="make_a_difference_every_day">Growing better places to live</string>
     <string name="assess_nimpact">Assess\nImpact</string>
     <string name="take_naction">Take\nAction</string>
@@ -230,7 +231,7 @@
     <string name="total_emissions">Total Emissions</string>
     <string name="_0kms">0kms</string>
     <string name="total_kms_travelled">Total Kms Travelled</string>
-    <string name="luta">Tree Canada</string>
+    <string name="luta">Carbon Tracker</string>
     <string name="community_hub">Community Hub</string>
     <string name="view_your">View Your</string>
     <string name="shop_green">Luta Store</string>
@@ -318,7 +319,7 @@
     <string name="login_first_t">Please login first</string>
     <string name="home_t">Home</string>
     <string name="daily_ghg_t">Daily GHG Challenge</string>
-    <string name="luta_comm_t">Tree Canada Community Hub</string>
+    <string name="luta_comm_t">Carbon Tracker Community Hub</string>
     <string name="shop_g_text">Luta Store</string>
     <string name="shop_green_text">Shop Green</string>
     <string name="more_t">More</string>
@@ -386,7 +387,7 @@
     <string name="delete_entry_text">Are you sure you want to delete this entry?</string>
     <string name="air_miles_t">AIR MILES® Reward Miles</string>
     <string name="one_tree_plan_t">One Tree Planted</string>
-    <string name="tree_canada">Tree Canada</string>
+    <string name="tree_canada">Carbon Tracker</string>
     <string name="start_your_text">Start Your</string>
     <string name="furnace_audit_text">Furnace Audit</string>
     <string name="central_ac_audit_text">Central AC Audit</string>
@@ -476,6 +477,7 @@
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="logout">Are you sure you want to logout?</string>
+    <string name="deleteaccount">Are you sure you want to delete your account?</string>
     <string name="britishcolumbia">British Columbia</string>
     <string name="ontario">Ontario</string>
     <string name="quebec">Quebec</string>
@@ -590,7 +592,7 @@
     <string name="search_by_name">Search by name</string>
     <string name="search_branch">Search branch</string>
     <string name="start_text">Start</string>
-    <string name="confirm_location">Tree Canada app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
+    <string name="confirm_location">Tree Canada Carbon Tracker app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
     <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
     <string name="did_you_buy_offset_for_this_travel">Did you buy offset for this travel?</string>
     <string name="enter_air_dista">Please enter air distance</string>
@@ -598,7 +600,7 @@
     <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
     <string name="rbc_email">Email</string>
     <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your email for the verification link.</string>
-    <string name="my_actions_plant_trees">Tree Canada Wealth Management Canada is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
+    <string name="my_actions_plant_trees">Tree Canada Carbon Tracker is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
     <string name="verify_account">Verify Account</string>
     <string name="verify_account_message">Verification email was sent successfully. Please check your email for the verification link. Please also check your spam filter.</string>
     <string name="resend_email">Resend Email</string>

@@ -20,6 +20,7 @@ import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodEatV1;
 import com.luta.trees.activities.ImpactMyActionsScreen;
+import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.NotificationScreen;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -113,6 +114,11 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 intent.putExtra("checkImpact", true);
                 ((Activity) context).setResult(Activity.RESULT_OK, intent);
                 ((Activity) context).finish();
+            } else if (model.notification_type.equalsIgnoreCase("30")) {
+                Intent intent = new Intent(context, LeaderboardV1.class);
+                intent.putExtra("groupId", model.fk_reference_id);
+                intent.putExtra("isNotification", true);
+                ((Activity) context).startActivity(intent);
             }
         });
 

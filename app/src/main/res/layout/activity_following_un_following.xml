@@ -11,7 +11,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentTop="true"
-        android:background="@color/appGreen"
+        android:background="@color/headerbackground"
         android:minHeight="50dp">
 
         <TextView
@@ -22,7 +22,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="Followers"
-            android:textColor="@color/white"
+            android:textColor="@color/headertint"
             android:textSize="15dp" />
 
         <ImageView
@@ -33,7 +33,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/white"
+            app:tint="@color/headertint"
             android:contentDescription="@string/app_name" />
 
         <View

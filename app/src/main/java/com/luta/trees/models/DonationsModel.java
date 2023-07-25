@@ -15,6 +15,7 @@ public class DonationsModel {
     public String title;
     public String description;
     public long creationTimestamp;
+    public int quantity;
 
     public DonationsModel() {
     }

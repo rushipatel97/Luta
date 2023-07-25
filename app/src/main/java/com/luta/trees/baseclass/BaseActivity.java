@@ -5,13 +5,19 @@ import static com.luta.trees.utils.Commons.GetDailyChallenge;
 import static com.luta.trees.utils.Commons.NoInternetConnection;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airGetApi;
+import static com.luta.trees.utils.Commons.androidPackage;
+import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.automobileGetApi;
+import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getFlight;
 import static com.luta.trees.utils.Commons.getFood;
 import static com.luta.trees.utils.Commons.getNrCanAutomobileAPi;
 import static com.luta.trees.utils.Commons.getQuestionsApi;
+import static com.luta.trees.utils.Commons.iOSBundleId;
+import static com.luta.trees.utils.Commons.iOSFallBackUrl;
+import static com.luta.trees.utils.Commons.iOSStoreId;
 import static com.luta.trees.utils.Commons.listAlerts;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
@@ -975,6 +981,32 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void exitGroup(Context context, int groupId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("removegroupmemberlogin/" + groupId, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void deleteGroup(Context context, int groupId, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.deleteServiceCall("deletegroup/" + groupId, authToken);
+            servicecall(context, call, tag);
+        }
+    }
+    public void updategroup(Context context, GroupModel groupModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.putserviceCall("updategroup/"  + groupModel.id, authToken, groupModel);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void postAnswer(Context context, AnswerModel answerModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1083,6 +1115,15 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("user/badges", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getUserBadges(Context context, int fk_user_id, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/v1/badges?fk_user_id=" + fk_user_id, authToken);
             servicecall(context, call, tag);
         }
     }
@@ -1272,7 +1313,7 @@ public class BaseActivity extends AppCompatActivity {
     public void updateQuestion(Context context, int questionId, QuestionModel questionModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        Call<JsonElement> call = apiService.putQuestion("question/" + questionId, authToken, questionModel);
+        Call<JsonElement> call = apiService.putQuestion("v1/question/" + questionId, authToken, questionModel);
         servicecall(context, call, tag);
     }
 
@@ -1287,6 +1328,13 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         Call<JsonElement> call = apiService.deleteServiceCall("answer/" + answerId, authToken);
+        servicecall(context, call, tag);
+    }
+
+    public void deleteUser(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        Call<JsonElement> call = apiService.deleteServiceCall("user/deleteuser", authToken);
         servicecall(context, call, tag);
     }
 
@@ -1694,7 +1742,7 @@ public class BaseActivity extends AppCompatActivity {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -1704,18 +1752,18 @@ public class BaseActivity extends AppCompatActivity {
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
-                        new DynamicLink.AndroidParameters.Builder("com.luta.trees")
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
                                 .setMinimumVersion(1)
-                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta"))
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
                                 .build())
                 .setIosParameters(
-                        new DynamicLink.IosParameters.Builder("com.luta.calculator")
-                                .setIpadBundleId("com.luta.calculator")
-                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
-                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://treecanada.ca")
-                                .setAppStoreId("1607156176")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
                                 .build())
                 .buildShortDynamicLink()
                 .addOnCompleteListener(task -> {
@@ -1730,7 +1778,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada Carbon Tracker app");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
@@ -1745,7 +1793,7 @@ public class BaseActivity extends AppCompatActivity {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca?&certificate_url=" + pdfUrl))
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app?&certificate_url=" + pdfUrl))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -1755,18 +1803,18 @@ public class BaseActivity extends AppCompatActivity {
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
-                        new DynamicLink.AndroidParameters.Builder("com.luta.trees")
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
                                 .setMinimumVersion(1)
-                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta"))
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
                                 .build())
                 .setIosParameters(
-                        new DynamicLink.IosParameters.Builder("com.luta.calculator")
-                                .setIpadBundleId("com.luta.calculator")
-                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
-                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://treecanada.ca")
-                                .setAppStoreId("1607156176")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
                                 .build())
                 .buildShortDynamicLink()
                 .addOnCompleteListener(task -> {
@@ -1775,7 +1823,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada Carbon Tracker app");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
@@ -1970,7 +2018,7 @@ public class BaseActivity extends AppCompatActivity {
 
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://lutaapp.myshopify.com/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -1978,18 +2026,18 @@ public class BaseActivity extends AppCompatActivity {
                                 .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
                                 .build())
                 .setAndroidParameters(
-                        new DynamicLink.AndroidParameters.Builder("com.luta.trees")
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
                                 .setMinimumVersion(1)
-                                .setFallbackUrl(Uri.parse("https://play.google.com/store/apps/details?id=com.luta.trees"))
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
                                 .build())
                 .setIosParameters(
-                        new DynamicLink.IosParameters.Builder("com.luta.calculator")
-                                .setIpadBundleId("com.luta.calculator")
-                                .setFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
-                                .setIpadFallbackUrl(Uri.parse("https://apps.apple.com/ca/app/luta/id1607156176"))
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
                                 .setMinimumVersion("1.0")
-                                .setCustomScheme("https://lutaapp.myshopify.com")
-                                .setAppStoreId("1607156176")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
                                 .build())
                 .buildShortDynamicLink()
                 .addOnCompleteListener(task -> {
@@ -2004,7 +2052,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Tree Canada\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Tree Canada Carbon Tracker\n" + shortLink);
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });

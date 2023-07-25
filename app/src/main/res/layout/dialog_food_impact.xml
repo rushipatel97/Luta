@@ -33,7 +33,7 @@
         android:layout_below="@+id/queTextView"
         android:layout_margin="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Food impact is calculated by the system every Monday based on your initial interview response. You can edit the weekly calculations for the past four weeks. At any time if your diet has changed you can edit your initial response by using the gear icon on the top right corner of the screen."
+        android:text="\u2022 Food impact is calculated by the system every Monday based on your initial interview response. You can edit the weekly calculations for the past four weeks. At any time if your diet has changed you can edit your initial response by using the hamburger icon on the top right corner of the screen."
         android:textColor="@color/black"
         android:textSize="16dp" />
 

@@ -277,7 +277,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 setFollowView(userModel.isFollowingByYou);
             }
 
-            getUserBadges(this, "userBadges");
+            getUserBadges(this, this.userId, "userBadges");
         } else if (apiTag.equalsIgnoreCase("blockUser")) {
             showMessage("User Blocked");
         }

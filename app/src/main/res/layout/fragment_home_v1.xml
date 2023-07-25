@@ -447,7 +447,7 @@
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:tint="@color/white"
-                    android:src="@drawable/tree" />
+                    android:src="@drawable/planttreelogo" />
 
                 <TextView
                     android:id="@+id/donationsTextView"

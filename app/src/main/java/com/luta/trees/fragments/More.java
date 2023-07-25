@@ -77,7 +77,11 @@ public class More extends Fragment {
         TextView appTourTextView = view.findViewById(R.id.appTourTextView);
         TextView logPermissionText = view.findViewById(R.id.logPermissionText);
 
-        logPermissionText.setOnClickListener(view -> ((RBCHomeScreen) getActivity()).requestGPermission());
+        logPermissionText.setOnClickListener(view -> {
+            //((RBCHomeScreen) getActivity()).requestGPermission()
+
+            showDeleteAccount();
+        });
 
         appTourTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), IntroScreens.class);
@@ -186,7 +190,7 @@ public class More extends Fragment {
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada User");
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada Carbon Tracker User");
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
@@ -222,6 +226,19 @@ public class More extends Fragment {
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                     getActivity().finish();
+                })
+                .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+
+    private void showDeleteAccount() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setMessage(getString(R.string.deleteaccount))
+                .setCancelable(false)
+                .setPositiveButton(getString(R.string.yes), (dialog, id) -> {
+                    dialog.dismiss();
+                    ((BaseActivity)getActivity()).deleteUser(getActivity(), "deleteAccount");
                 })
                 .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();

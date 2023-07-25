@@ -15,7 +15,7 @@
         android:id="@+id/imageView"
         android:src="@drawable/logonew"
         android:layout_width="match_parent"
-        app:srcCompat="@drawable/treecanadalogopadding"
+        app:srcCompat="@drawable/logonew"
         android:layout_height="200dp"/>
 
     <TextView
