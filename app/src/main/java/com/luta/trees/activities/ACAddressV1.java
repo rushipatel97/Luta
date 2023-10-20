@@ -67,6 +67,15 @@ public class ACAddressV1 extends BaseActivity implements ResponseInterface {
             provinceEditText.setText(acUpdateModel.state_name);
             cityEditText.setText(acUpdateModel.city_name);
         }
+        TextView skipTextView = findViewById(R.id.skipTextView);
+
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         nextButton.setOnClickListener(view -> {
             String provinceString = provinceEditText.getText().toString().trim();

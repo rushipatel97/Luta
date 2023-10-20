@@ -22,7 +22,7 @@
         android:layout_marginTop="40dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 You will be able to add data for multiple modes of commute one by one."
+        android:text="@string/str_u2022_you_will_be_able_to_add_data_for_multiple_modes_of_commute_one_by_one"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Users earn badges every time they engage into the application."
+        android:text="@string/str_users_earn_badges_every_time_they_engage_into_the_application"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -52,7 +52,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Share"
+        android:text="@string/str_share"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

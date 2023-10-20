@@ -93,7 +93,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="10,000"
+                    app:text="@string/str_10_000"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -107,7 +107,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="20,000"
+                    app:text="@string/str_20_000"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -122,7 +122,7 @@
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
                     app:selectedTextColor="@color/white"
-                    app:text="30,000"
+                    app:text="@string/str_30_000"
                     app:textColor="@color/black"
                     app:textSize="11dp" />
 
@@ -654,9 +654,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="40dp"
                         android:layout_below="@id/modelLine2"
-                        android:layout_margin="15dp"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="10dp"
+                        android:layout_marginStart="15dp"
+                        android:layout_marginTop="15dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_marginBottom="15dp"
                         android:background="@drawable/selected_button"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
@@ -765,7 +766,7 @@
                        android:layout_height="match_parent"
                        android:gravity="center"
                        android:fontFamily="@font/poppins_medium"
-                       android:text="Annual GHG Emissions"
+                       android:text="@string/str_annual_ghg_emissions"
                        android:textColor="@color/black"
                        android:textSize="9dp" />
                </LinearLayout>
@@ -1165,7 +1166,7 @@
                 android:padding="5dp"
                 android:visibility="gone"
                 android:fontFamily="@font/poppins_medium"
-                android:text="All Values Are Of Annual GHG Emissions"
+                android:text="@string/str_all_values_are_of_annual_ghg_emissions"
                 android:textColor="@color/black"
                 android:textSize="9dp" />
 
@@ -1194,9 +1195,9 @@
                 android:id="@+id/carChoiceOneButton"
                 android:layout_width="35dp"
                 android:layout_height="35dp"
-                android:layout_marginTop="5dp"
                 android:layout_below="@id/planYourChoiceText"
                 android:layout_marginStart="15dp"
+                android:layout_marginTop="5dp"
                 android:padding="9dp"
                 android:src="@drawable/unselected_radio_button" />
 
@@ -1253,7 +1254,10 @@
             android:id="@+id/saveButton"
             android:layout_width="match_parent"
             android:layout_height="45dp"
-            android:layout_margin="15dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="15dp"
             android:layout_weight="1"
             android:background="@drawable/selected_button"
             android:fontFamily="@font/poppins_medium"

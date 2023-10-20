@@ -61,7 +61,15 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
         elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
         fifteenPlusText = findViewById(R.id.fifteenPlusText);
         TextView nextButton = findViewById(R.id.nextButton);
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         nextButton.setOnClickListener(view -> {
 
             AirConditionAuditModel airConditionAuditModel = new AirConditionAuditModel();

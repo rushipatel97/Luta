@@ -67,7 +67,15 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             whichIndex = 3;
             setView(sixTo11TextView, sixTo10TextView, oneTo5TextView, noReadMeatImageView);
         });
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         nextButton.setOnClickListener(view -> {
 
             if (whichIndex == -1) {

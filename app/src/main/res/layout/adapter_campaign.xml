@@ -28,7 +28,7 @@
         android:layout_marginStart="7.5dp"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="This is title"
+        android:text="@string/str_this_is_title"
         android:layout_marginTop="7.5dp"
         android:textColor="@color/black"
         android:textSize="15dp" />
@@ -45,7 +45,7 @@
         android:gravity="center|start"
         android:layout_marginTop="2dp"
         android:layout_marginBottom="5dp"
-        android:text="This is title"
+        android:text="@string/str_this_is_title"
         android:textColor="@color/black"
         android:textSize="14dp" />
 </RelativeLayout>

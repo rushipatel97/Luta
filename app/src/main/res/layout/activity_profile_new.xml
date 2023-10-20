@@ -105,7 +105,7 @@
                     android:layout_height="25dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Private"
+                    android:text="@string/str_private"
                     android:textColor="@color/white"
                     android:textSize="13dp" />
 

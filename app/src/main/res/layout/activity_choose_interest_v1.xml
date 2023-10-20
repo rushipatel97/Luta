@@ -45,7 +45,7 @@
             android:layout_marginTop="20dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="start|center"
-            android:text="Edit Topics"
+            android:text="@string/str_edit_topics"
             android:textColor="#353635"
             android:textFontWeight="600"
             android:textSize="18dp" />
@@ -60,7 +60,7 @@
             android:layout_marginTop="25dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="start|center"
-            android:text="Make sure your question has the right topics:"
+            android:text="@string/str_make_sure_your_question_has_the_right_topics"
             android:textColor="@color/black"
             android:textSize="16dp" />
 
@@ -85,7 +85,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@null"
-                android:hint="Search &amp; Add your topics"
+                android:hint="@string/str_search_amp_add_your_topics"
                 android:importantForAutofill="no"
                 android:inputType="text"
                 android:paddingStart="40dp"
@@ -104,7 +104,7 @@
             android:layout_marginTop="60dp"
             android:fontFamily="@font/poppins_bold"
             android:gravity="start|center"
-            android:text="Choose the relavant topics related to this question"
+            android:text="@string/str_choose_the_relavant_topics_related_to_this_question"
             android:textColor="@color/black"
             android:textSize="16dp" />
 
@@ -364,7 +364,7 @@
             android:background="@drawable/edittext_background_border"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Cancel"
+            android:text="@string/cancel"
             android:textAllCaps="false"
             android:textColor="@color/blackShade1"
             android:textSize="14dp" />

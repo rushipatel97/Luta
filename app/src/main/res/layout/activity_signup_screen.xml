@@ -210,7 +210,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center"
                 android:paddingEnd="10dp"
-                android:text="\@rbc.com"
+                android:text="@string/str_rbc_com"
                 android:visibility="gone"
                 android:textColor="@color/appGreen"
                 android:textSize="13dp" />

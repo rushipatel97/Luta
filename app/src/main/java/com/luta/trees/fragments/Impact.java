@@ -2,12 +2,10 @@ package com.luta.trees.fragments;
 
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.checkTime;
-import static com.luta.trees.utils.Commons.dpToPx;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
-import android.text.format.DateUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,12 +20,11 @@ import androidx.fragment.app.Fragment;
 import com.luta.trees.R;
 import com.luta.trees.activities.ACControlV1;
 import com.luta.trees.activities.DailyGHGAutomated;
+import com.luta.trees.activities.DailyGHGV1;
 import com.luta.trees.activities.EnergyReport;
-import com.luta.trees.activities.FlightControlV1;
 import com.luta.trees.activities.FlightDetailsScreen;
-import com.luta.trees.activities.FlightWeekV1;
+import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
-import com.luta.trees.activities.FoodEatV1;
 import com.luta.trees.activities.FurnaceControlV1;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -115,43 +112,52 @@ public class Impact extends Fragment {
 
         rel1.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
-                if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
-                    Intent intent = new Intent(getActivity(), EnergyReport.class);
-                    intent.putExtra("isFuranceAdded", true);
-                    intent.putExtra("isAirConditionAdded", false);
-                    intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
-                    intent.putExtra("furanceshow", true);
-                    startActivityForResult(intent, 133);
-                } else {
-                    Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
-                    intent.putExtra("isUpdateIntro", true);
-                    intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
-                    startActivityForResult(intent, 133);
+                if (isCompleteInterview()) {
+                    if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+                        Intent intent = new Intent(getActivity(), EnergyReport.class);
+                        intent.putExtra("isFuranceAdded", true);
+                        intent.putExtra("isAirConditionAdded", false);
+                        intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
+                        intent.putExtra("furanceshow", true);
+                        startActivityForResult(intent, 133);
+                    } else {
+                        Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
+                        intent.putExtra("isUpdateIntro", true);
+                        intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+                        startActivityForResult(intent, 133);
+                    }
                 }
+
             }
         });
 
         rel2.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
-                if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
-                    Intent intent = new Intent(getActivity(), EnergyReport.class);
-                    intent.putExtra("isFuranceAdded", false);
-                    intent.putExtra("isAirConditionAdded", true);
-                    intent.putExtra("airConditionAuditModel", ((RBCHomeScreen) getActivity()).airConditionAuditModel);
-                    intent.putExtra("acaudit", true);
-                    startActivityForResult(intent, 134);
-                } else {
-                    Intent intent = new Intent(getActivity(), ACControlV1.class);
-                    intent.putExtra("isUpdateIntro", true);
-                    intent.putExtra("acUpdateModel", airConditionAuditModel);
-                    startActivityForResult(intent, 134);
+                if (isCompleteInterview()) {
+                    if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+                        Intent intent = new Intent(getActivity(), EnergyReport.class);
+                        intent.putExtra("isFuranceAdded", false);
+                        intent.putExtra("isAirConditionAdded", true);
+                        intent.putExtra("airConditionAuditModel", ((RBCHomeScreen) getActivity()).airConditionAuditModel);
+                        intent.putExtra("acaudit", true);
+                        startActivityForResult(intent, 134);
+                    } else {
+                        Intent intent = new Intent(getActivity(), ACControlV1.class);
+                        intent.putExtra("isUpdateIntro", true);
+                        intent.putExtra("acUpdateModel", airConditionAuditModel);
+                        startActivityForResult(intent, 134);
+                    }
                 }
+
             }
         });
 
         rel3.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
-            startActivity(intent);
+            if (isCompleteInterview()) {
+                Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+                startActivity(intent);
+            }
+
         });
 
         rel4.setOnClickListener(view -> {
@@ -161,10 +167,12 @@ public class Impact extends Fragment {
 
                 return;
             }*/
+            if (isCompleteInterview()) {
+                Intent intent = new Intent(getActivity(), FoodDetailsScreen.class);
+                intent.putExtra("foodValue", foodValueTextView.getText().toString().trim());
+                startActivityForResult(intent, 121);
+            }
 
-            Intent intent = new Intent(getActivity(), FoodDetailsScreen.class);
-            intent.putExtra("foodValue", foodValueTextView.getText().toString().trim());
-            startActivityForResult(intent, 121);
         });
 
         rel5.setOnClickListener(view -> {
@@ -172,8 +180,11 @@ public class Impact extends Fragment {
                 Intent intent = new Intent(getActivity(), FlightWeekV1.class);
                 startActivityForResult(intent, 122);
             }*/
-            Intent intent = new Intent(getActivity(), FlightDetailsScreen.class);
-            startActivityForResult(intent, 122);
+            if (isCompleteInterview()) {
+                Intent intent = new Intent(getActivity(), FlightDetailsScreen.class);
+                startActivityForResult(intent, 122);
+            }
+
 
             /*Intent intent = new Intent(getActivity(), FlightControlV1.class);
             intent.putExtra("isUpdateBoarding", true);
@@ -196,7 +207,10 @@ public class Impact extends Fragment {
                 AlertDialog alert = builder.create();
                 alert.show();
             } else {*/
-            performClick();
+            if (isCompleteInterview()) {
+                performClick();
+            }
+
             // }
         });
 
@@ -213,6 +227,46 @@ public class Impact extends Fragment {
             intent.putExtra("acUpdateModel", airConditionAuditModel);
             startActivityForResult(intent, 134);
         });*/
+    }
+
+    private boolean isCompleteInterview() {
+        boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
+        boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
+        boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);
+        boolean flightAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.flightAdded, false);
+        boolean foodAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.foodAdded, false);
+        boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+
+        if (!userInfoAdded) {
+            Intent intent = new Intent(getActivity(), UserInformationScreen.class);
+            startActivity(intent);
+            return false;
+        }
+
+        if (!furnaceAdded) {
+            Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
+            startActivity(intent);
+            return false;
+        }
+
+        if (!acAdded) {
+            Intent intent = new Intent(getActivity(), ACControlV1.class);
+            startActivity(intent);
+            return false;
+        }
+
+        if (!dailyGhgAdded) {
+            Intent intent = new Intent(getActivity(), DailyGHGV1.class);
+            startActivity(intent);
+            return false;
+        }
+
+        if (!foodAdded) {
+            Intent intent = new Intent(getActivity(), FoodControlV1.class);
+            startActivity(intent);
+            return false;
+        }
+        return true;
     }
 
     public void setData(ArrayList<YeartodateModel> yeartodateModels) {

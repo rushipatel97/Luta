@@ -31,6 +31,18 @@
             android:layout_centerVertical="true"
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
+        <TextView
+            android:id="@+id/skipTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/skip"
+            android:textColor="@color/headertint"
+            android:textSize="14dp" />
 
         <View
             android:layout_width="match_parent"
@@ -47,7 +59,10 @@
         android:layout_below="@id/topLayout"
         android:layout_alignParentStart="true"
         android:layout_centerHorizontal="true"
-        android:layout_margin="15dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/what_is_the_approximate_age_of_the_central_ac"
@@ -155,7 +170,10 @@
         android:layout_width="match_parent"
         android:layout_height="45dp"
         android:layout_alignParentBottom="true"
-        android:layout_margin="15dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"

@@ -4,8 +4,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginStart="15dp"
-    android:layout_marginEnd="15dp"
     android:layout_marginTop="5dp"
+    android:layout_marginEnd="15dp"
     android:layout_marginBottom="10dp"
     android:background="@drawable/white_box"
     app:cardCornerRadius="5dp"
@@ -14,8 +14,8 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:minHeight="120dp"
-        android:layout_gravity="center_vertical">
+        android:layout_gravity="center_vertical"
+        android:minHeight="120dp">
 
         <RadioButton
             android:id="@+id/radioButton"
@@ -48,7 +48,7 @@
             android:layout_toEndOf="@id/greenImageView"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
-            android:text="Become a giver"
+            android:text="@string/str_become_a_giver"
             android:textColor="@color/black"
             android:textSize="22dp" />
 
@@ -62,10 +62,10 @@
             android:layout_toEndOf="@id/greenImageView"
             android:fontFamily="@font/cera_pro_black_italic"
             android:gravity="center|start"
-            android:visibility="gone"
-            android:text="Plant 10 trees for CAD 100"
+            android:text="@string/str_plant_10_trees_for_cad_100"
             android:textColor="@color/appGreen"
-            android:textSize="14dp" />
+            android:textSize="14dp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/descriptionTextView"
@@ -79,7 +79,7 @@
             android:layout_toEndOf="@id/greenImageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="Join us in our journey to make the world a better place to live in. With the pollution level decreasing after this cause.	"
+            android:text="@string/str_join_us_in_our_journey_to_make_the_world_a_better_place_to_live_in_with_the_pollution_level_decreasing_after_this_cause"
             android:textColor="@color/grey"
             android:textSize="12dp" />
 
@@ -94,11 +94,11 @@
             android:fontFamily="@font/poppins_regular"
             android:gravity="center"
             android:hint="Qty"
-            android:text="1"
             android:importantForAutofill="no"
             android:inputType="number"
-            android:textColorHint="@color/grey"
+            android:text="@string/str_1"
             android:textColor="@color/black"
+            android:textColorHint="@color/grey"
             android:textSize="12dp" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

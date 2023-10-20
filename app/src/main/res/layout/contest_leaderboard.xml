@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Contest Leaderboard"
+            android:text="@string/str_rankings"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
@@ -69,7 +69,7 @@
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
-        android:visibility="gone"
+        android:visibility="visible"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/topLayout"
@@ -213,6 +213,7 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/rankTwoRelativeLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/tabsView"
@@ -277,7 +278,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
-                android:layout_below="@+id/two"
+                android:layout_below="@+id/rankTwoRelativeLayout"
                 android:layout_marginTop="30dp"
                 android:background="@color/grey2" />
 
@@ -285,7 +286,7 @@
                 android:id="@+id/relativeUser"
                 android:layout_width="match_parent"
                 android:layout_height="110dp"
-                android:layout_below="@+id/two"
+                android:layout_below="@+id/rankTwoRelativeLayout"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="60dp"
                 android:layout_marginBottom="-20dp"

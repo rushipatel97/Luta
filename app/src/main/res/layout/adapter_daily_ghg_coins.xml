@@ -22,7 +22,7 @@
            android:layout_marginVertical="5dp"
            android:fontFamily="@font/poppins_medium"
            android:gravity="bottom"
-           android:text="Work"
+           android:text="@string/str_work"
            android:textColor="@color/black"
            android:textSize="13dp" />
 
@@ -179,7 +179,7 @@
            android:layout_marginVertical="5dp"
            android:fontFamily="@font/poppins_medium"
            android:gravity="bottom"
-           android:text="Personal"
+           android:text="@string/str_personal"
            android:textColor="@color/black"
            android:textSize="13dp" />
 

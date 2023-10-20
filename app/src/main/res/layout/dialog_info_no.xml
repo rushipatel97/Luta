@@ -22,7 +22,7 @@
         android:layout_marginTop="40dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 If you answer No, average footprint will be calculated based on the common building type to be selected on the next screen."
+        android:text="@string/str_u2022_if_you_answer_no_average_footprint_will_be_calculated_based_on_the_common_building_type_to_be_selected_on_the_next_screen"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

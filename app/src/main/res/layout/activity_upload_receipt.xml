@@ -31,6 +31,18 @@
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
+        <TextView
+            android:id="@+id/skipTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/skip"
+            android:textColor="@color/headertint"
+            android:textSize="14dp" />
 
         <View
             android:layout_width="match_parent"

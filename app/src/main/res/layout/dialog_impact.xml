@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Total Impact Includes:"
+        android:text="@string/str_total_impact_includes"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Emissions from your commute, updated on daily basis.\n\n\u2022 Emissions from your food, updated on weekly basis.\n\n\u2022 You can add your air travel impact whenever you fly.\n\n\u2022 Emissions from your furnace and air conditioner are effective January 1st per the initial interview response."
+        android:text="@string/str_u2022_emissions_from_your_commute_updated_on_daily_basis_n_n_u2022_emissions_from_your_food_updated_on_weekly_basis_n_n_u2022_you_can_add_your_air_travel_impact_whenever_you_fly_n_n_u2022_emissions_from_your_furnace_and_air_conditioner_are_effective_january_1st_per_the_initial_interview_response"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

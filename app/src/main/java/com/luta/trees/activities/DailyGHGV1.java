@@ -177,6 +177,15 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         if (!editResponse) {
             showDialog(this, false, "");
         }
+        TextView skipTextView = findViewById(R.id.skipTextView);
+
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
     }
 
     public void showDialog(Context context, boolean isEdit, String transport) {

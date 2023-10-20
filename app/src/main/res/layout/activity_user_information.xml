@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="About You"
+            android:text="@string/str_about_you"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
@@ -30,6 +30,19 @@
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
+
+        <TextView
+            android:id="@+id/skipTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/skip"
+            android:textColor="@color/headertint"
+            android:textSize="14dp" />
 
         <View
             android:layout_width="match_parent"
@@ -51,7 +64,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center"
-        android:text="In which province or territory do you live?"
+        android:text="@string/str_in_which_province_or_territory_do_you_live"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -59,11 +72,11 @@
         android:id="@+id/provinceSpinner"
         android:layout_width="match_parent"
         android:layout_height="40dp"
-        android:dropDownWidth="match_parent"
+        android:layout_below="@id/queTextView"
         android:layout_marginStart="15dp"
         android:layout_marginEnd="15dp"
         android:background="@drawable/grey_box"
-        android:layout_below="@id/queTextView" />
+        android:dropDownWidth="match_parent" />
 
     <EditText
         android:id="@+id/provinceEditText"
@@ -86,17 +99,17 @@
     <ImageView
         android:layout_width="40dp"
         android:layout_height="40dp"
-        android:padding="14dp"
-        android:layout_alignParentEnd="true"
         android:layout_below="@id/queTextView"
+        android:layout_alignParentEnd="true"
         android:layout_marginEnd="15dp"
+        android:padding="14dp"
         android:src="@drawable/drop_down" />
 
     <RelativeLayout
-        android:layout_below="@+id/provinceEditText"
         android:id="@+id/relativeLayoutAge"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/provinceEditText">
 
         <TextView
             android:id="@+id/ageTextView"
@@ -110,7 +123,7 @@
             android:layout_marginBottom="15dp"
             android:fontFamily="@font/poppins_bold"
             android:gravity="center"
-            android:text="What is your age?"
+            android:text="@string/str_what_is_your_age"
             android:textColor="@color/appGreen"
             android:textSize="14dp" />
 
@@ -118,11 +131,11 @@
             android:id="@+id/ageSpinner"
             android:layout_width="match_parent"
             android:layout_height="40dp"
-            android:dropDownWidth="match_parent"
+            android:layout_below="@id/ageTextView"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
             android:background="@drawable/grey_box"
-            android:layout_below="@id/ageTextView" />
+            android:dropDownWidth="match_parent" />
 
         <EditText
             android:id="@+id/ageEditText"
@@ -135,7 +148,7 @@
             android:focusable="false"
             android:focusableInTouchMode="false"
             android:fontFamily="@font/poppins_regular"
-            android:hint="Enter your age"
+            android:hint="@string/str_enter_your_age"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
             android:textColor="@color/black"
@@ -145,18 +158,18 @@
         <ImageView
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="14dp"
-            android:layout_alignParentEnd="true"
             android:layout_below="@id/ageTextView"
+            android:layout_alignParentEnd="true"
             android:layout_marginEnd="15dp"
+            android:padding="14dp"
             android:src="@drawable/drop_down" />
     </RelativeLayout>
 
     <RelativeLayout
         android:id="@+id/identifyRelativeLayout"
-        android:layout_below="@+id/relativeLayoutAge"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/relativeLayoutAge">
 
         <TextView
             android:id="@+id/identifyTextView"
@@ -170,7 +183,7 @@
             android:layout_marginBottom="15dp"
             android:fontFamily="@font/poppins_bold"
             android:gravity="center"
-            android:text="I identify as:"
+            android:text="@string/str_i_identify_as"
             android:textColor="@color/appGreen"
             android:textSize="14dp" />
 
@@ -178,11 +191,11 @@
             android:id="@+id/identifySpinner"
             android:layout_width="match_parent"
             android:layout_height="40dp"
-            android:dropDownWidth="match_parent"
+            android:layout_below="@id/identifyTextView"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="15dp"
             android:background="@drawable/grey_box"
-            android:layout_below="@id/identifyTextView" />
+            android:dropDownWidth="match_parent" />
 
         <EditText
             android:id="@+id/identifyEditText"
@@ -195,7 +208,7 @@
             android:focusable="false"
             android:focusableInTouchMode="false"
             android:fontFamily="@font/poppins_regular"
-            android:hint="Identify as"
+            android:hint="@string/str_identify_as"
             android:paddingStart="10dp"
             android:paddingEnd="20dp"
             android:textColor="@color/black"
@@ -205,22 +218,22 @@
         <ImageView
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="14dp"
-            android:layout_alignParentEnd="true"
             android:layout_below="@id/identifyTextView"
+            android:layout_alignParentEnd="true"
             android:layout_marginEnd="15dp"
+            android:padding="14dp"
             android:src="@drawable/drop_down" />
     </RelativeLayout>
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_italic"
-        android:textSize="12dp"
-        android:layout_marginTop="15dp"
-        android:layout_marginHorizontal="15dp"
         android:layout_below="@+id/identifyRelativeLayout"
-        android:text="This information will help us in making the app more relevant to your needs."/>
+        android:layout_marginHorizontal="15dp"
+        android:layout_marginTop="15dp"
+        android:fontFamily="@font/poppins_italic"
+        android:text="@string/str_this_information_will_help_us_in_making_the_app_more_relevant_to_your_needs"
+        android:textSize="12dp" />
 
     <TextView
         android:id="@+id/nextButton"

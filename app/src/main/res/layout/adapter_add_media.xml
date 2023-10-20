@@ -74,7 +74,7 @@
             android:layout_below="@+id/image1"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="14dp"
-            android:text="Add Media"
+            android:text="@string/str_add_media"
             android:textColor="#5B5B5B"
             android:textSize="14dp" />
     </RelativeLayout>

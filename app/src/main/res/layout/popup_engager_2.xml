@@ -16,7 +16,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
-        android:text="Engagement on the Community Hub such as starting a post, commenting and liking posts and gaining followers earn users points and following badges:"
+        android:text="@string/str_engagement_on_the_community_hub"
         android:textColor="@color/black"
         android:textSize="14dp" />
 
@@ -36,7 +36,7 @@
         android:layout_marginBottom="10dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center"
-        android:text="Engager:  "
+        android:text="@string/str_engager"
         android:textColor="@color/black"
         android:textSize="15dp" />
 
@@ -50,7 +50,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:paddingTop="2.5dp"
-        android:text="0 – 100 points"
+        android:text="@string/str_0_100_points"
         android:textColor="@color/black"
         android:textSize="14dp" />
 
@@ -62,7 +62,7 @@
         android:layout_marginBottom="10dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center"
-        android:text="Influencer:  "
+        android:text="@string/str_influencer"
         android:textColor="@color/black"
         android:textSize="15dp" />
 
@@ -76,7 +76,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:paddingTop="2.5dp"
-        android:text="101 – 250 points"
+        android:text="@string/str_101_250_points"
         android:textColor="@color/black"
         android:textSize="14dp" />
 
@@ -88,7 +88,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center"
-        android:text="Super Influencer:  "
+        android:text="@string/str_super_influencer"
         android:textColor="@color/black"
         android:textSize="15dp" />
 
@@ -102,7 +102,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:paddingTop="2.5dp"
-        android:text="251 and above"
+        android:text="@string/str_251_and_above"
         android:textColor="@color/black"
         android:textSize="14dp" />
 

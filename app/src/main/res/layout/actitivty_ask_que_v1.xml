@@ -25,7 +25,7 @@
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Question &amp; Answer"
+            android:text="@string/str_question_answer"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
@@ -48,20 +48,20 @@
             android:layout_marginTop="7dp"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Please Ask\nyour Question"
+            android:text="@string/str_ask_question"
             android:textColor="@color/headertint"
             android:textSize="26dp" />
 
     </RelativeLayout>
 
     <ScrollView
-        android:paddingTop="15dp"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/submitButton"
         android:layout_marginTop="155dp"
         android:background="@drawable/background"
-        android:overScrollMode="never">
+        android:overScrollMode="never"
+        android:paddingTop="15dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -112,7 +112,7 @@
                     android:layout_toEndOf="@id/dotImage"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Make sure your question has not been asked already"
+                    android:text="@string/str_tips_make_sure_your"
                     android:textColor="@color/black"
                     android:textSize="15dp" />
 
@@ -137,7 +137,7 @@
                     android:layout_toEndOf="@id/dotImage1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Keep your question short and to the point"
+                    android:text="@string/str_tips_keep_your_question"
                     android:textColor="@color/black"
                     android:textSize="15dp" />
 
@@ -163,7 +163,7 @@
                     android:layout_toEndOf="@id/dotImage"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Double check grammer and spelling"
+                    android:text="@string/str_tips_double_check_grammer_and_spelling"
                     android:textColor="@color/black"
                     android:textSize="15dp" />
 
@@ -177,7 +177,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Title of Question"
+                android:text="@string/str_title_of_question"
                 android:textColor="@color/black"
                 android:textFontWeight="400"
                 android:textSize="14dp" />
@@ -193,7 +193,7 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
-                android:hint="Start your question with “What”, “How”, “Why”, etc."
+                android:hint="@string/str_start_your_question_with_what_how_why_etc"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
@@ -209,7 +209,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Description"
+                android:text="@string/str_description"
                 android:textColor="@color/black"
                 android:textFontWeight="400"
                 android:textSize="14dp" />
@@ -225,7 +225,7 @@
                 android:background="@drawable/edittext_background_border"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start|top"
-                android:hint="Enter Description"
+                android:hint="@string/str_enter_description"
                 android:inputType="textCapSentences|textMultiLine"
                 android:minHeight="130dp"
                 android:padding="10dp"
@@ -250,7 +250,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Post"
+        android:text="@string/str_post"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

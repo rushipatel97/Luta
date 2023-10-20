@@ -129,8 +129,8 @@
                 android:layout_marginTop="25dp"
                 android:baselineAligned="false"
                 android:gravity="center"
-                android:visibility="gone"
                 android:orientation="horizontal"
+                android:visibility="gone"
                 android:weightSum="2">
 
                 <RelativeLayout
@@ -158,10 +158,10 @@
                             android:id="@+id/impact1"
                             android:layout_width="match_parent"
                             android:layout_height="100dp"
-                            android:tint="#E7EEF9"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
-                            android:src="@drawable/impact1" />
+                            android:src="@drawable/impact1"
+                            android:tint="#E7EEF9" />
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -204,8 +204,8 @@
                                     android:contentDescription="@string/app_name"
                                     android:fontFamily="@font/poppins_medium"
                                     android:src="@drawable/infoi"
-                                    android:tint="#346ECF"
-                                    android:textSize="20dp" />
+                                    android:textSize="20dp"
+                                    android:tint="#346ECF" />
                             </RelativeLayout>
                         </RelativeLayout>
 
@@ -239,9 +239,9 @@
                             android:layout_marginStart="12.5dp"
                             android:layout_marginTop="40dp"
                             android:layout_marginEnd="12.5dp"
-                            android:tint="#E67B29"
                             android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact22" />
+                            android:src="@drawable/impact22"
+                            android:tint="#E67B29" />
 
                         <ImageView
                             android:id="@+id/impact2"
@@ -249,8 +249,8 @@
                             android:layout_height="100dp"
                             android:contentDescription="@string/app_name"
                             android:scaleType="fitXY"
-                            android:tint="#FCEFE6"
-                            android:src="@drawable/impact2" />
+                            android:src="@drawable/impact2"
+                            android:tint="#FCEFE6" />
 
                         <RelativeLayout
                             android:layout_width="match_parent"
@@ -322,14 +322,13 @@
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
-                android:visibility="gone"
                 android:text="@string/your_activity"
                 android:textColor="@color/black"
-                android:textSize="24dp" />
+                android:textSize="24dp"
+                android:visibility="gone" />
 
             <RelativeLayout
                 android:id="@+id/rel1"
-                android:visibility="gone"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
                 android:layout_below="@+id/yourActivityTextView"
@@ -338,7 +337,8 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
                 android:backgroundTint="@color/appGreen"
-                android:gravity="center|start">
+                android:gravity="center|start"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView1"
@@ -397,8 +397,8 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:tint="@color/white"
-                    android:src="@drawable/contests" />
+                    android:src="@drawable/contests"
+                    android:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/contestsTextView"
@@ -408,7 +408,7 @@
                     android:layout_toEndOf="@+id/imageView111"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Quizzes"
+                    android:text="@string/str_quizzes"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -420,7 +420,7 @@
                     android:layout_toEndOf="@+id/imageView111"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Play &amp; Win"
+                    android:text="@string/str_play_quizzes_amp_win"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -446,8 +446,8 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:tint="@color/white"
-                    android:src="@drawable/planttreelogo" />
+                    android:src="@drawable/planttreelogo"
+                    android:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/donationsTextView"
@@ -457,7 +457,7 @@
                     android:layout_toEndOf="@+id/imageView222"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
-                    android:text="Plant"
+                    android:text="@string/str_plant"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -469,7 +469,7 @@
                     android:layout_toEndOf="@+id/imageView222"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Trees"
+                    android:text="@string/str_trees"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -495,8 +495,8 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
-                    android:tint="@color/white"
-                    android:src="@drawable/megaphone" />
+                    android:src="@drawable/megaphone"
+                    android:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/currentCampaignTextView"
@@ -531,10 +531,10 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
-                android:visibility="gone"
                 android:background="@drawable/rect_background"
                 android:backgroundTint="@color/appGreen"
-                android:gravity="center|start">
+                android:gravity="center|start"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView2"
@@ -615,7 +615,7 @@
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Carbon Impact"
+                    android:text="@string/str_carbon_impact"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>
@@ -653,7 +653,7 @@
                     android:layout_toEndOf="@+id/imageView4"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center|start"
-                    android:text="Leaderboard"
+                    android:text="@string/str_influence"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -665,7 +665,7 @@
                     android:layout_toEndOf="@+id/imageView4"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Community Influence"
+                    android:text="@string/str_community_hub"
                     android:textColor="#5B5B5B"
                     android:textSize="18dp" />
             </RelativeLayout>

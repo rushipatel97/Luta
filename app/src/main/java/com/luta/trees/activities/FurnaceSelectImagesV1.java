@@ -49,7 +49,15 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
         midEfficiencyView = findViewById(R.id.midEfficiencyView);
         hignEfficiencyView = findViewById(R.id.hignEfficiencyView);
         furanceAge = getIntent().getIntExtra("furanceAge", 0);
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         furnaceInfoIconMid.setOnClickListener(view -> showDialog(this, 1));
 
         furnaceInfoIconHigh.setOnClickListener(view -> showDialog(this, 2));

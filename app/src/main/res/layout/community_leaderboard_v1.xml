@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Community Influence"
+            android:text="@string/str_community_hub"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
@@ -37,11 +37,11 @@
             android:id="@+id/groupsImageView"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_toEndOf="@+id/backIcon"
             android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp"
+            android:layout_toEndOf="@+id/backIcon"
             android:contentDescription="@string/app_name"
             android:padding="6dp"
-            android:layout_marginEnd="10dp"
             android:src="@drawable/groups"
             app:tint="@color/headertint" />
 
@@ -148,6 +148,7 @@
             </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
 
             <RelativeLayout
+                android:id="@+id/rankThreeRelativeLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/tabsView"
@@ -281,6 +282,7 @@
             </RelativeLayout>
 
             <RelativeLayout
+                android:id="@+id/rankTwoRelativeLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_below="@+id/tabsView"
@@ -345,22 +347,22 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="0.5dp"
-                android:layout_below="@+id/two"
-                android:layout_marginTop="30dp"
+                android:layout_below="@+id/rankTwoRelativeLayout"
+                android:layout_marginTop="20dp"
                 android:background="@color/grey2" />
 
             <RelativeLayout
                 android:id="@+id/relativeUser"
                 android:layout_width="match_parent"
                 android:layout_height="110dp"
-                android:layout_below="@+id/two"
+                android:layout_below="@+id/rankTwoRelativeLayout"
                 android:layout_marginStart="20dp"
-                android:layout_marginTop="60dp"
-                android:layout_marginBottom="-20dp"
+                android:layout_marginTop="40dp"
                 android:layout_marginEnd="20dp"
-                android:visibility="gone"
+                android:layout_marginBottom="-20dp"
                 android:background="@drawable/impact_rect"
-                android:backgroundTint="@color/appGreen">
+                android:backgroundTint="@color/appGreen"
+                android:visibility="gone">
 
                 <TextView
                     android:id="@+id/ranking"
@@ -453,11 +455,11 @@
                     <ImageView
                         android:layout_width="64dp"
                         android:layout_height="32dp"
-                        android:layout_marginTop="10dp"
                         android:layout_alignParentEnd="true"
+                        android:layout_marginTop="10dp"
                         android:layout_marginEnd="15dp"
-                        android:contentDescription="@string/app_name"
                         android:background="@drawable/squareranking"
+                        android:contentDescription="@string/app_name"
                         android:textColor="#EFEFEF"
                         android:textSize="13dp" />
 
@@ -465,9 +467,9 @@
                         android:id="@+id/rankChangeTextView"
                         android:layout_width="64dp"
                         android:layout_height="32dp"
+                        android:layout_alignParentEnd="true"
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="15dp"
-                        android:layout_alignParentEnd="true"
                         android:contentDescription="@string/app_name"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"

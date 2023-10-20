@@ -91,7 +91,7 @@
                 android:minHeight="50dp"
                 android:paddingVertical="5dp"
                 android:paddingStart="15dp"
-                android:text="A  |  "
+                android:text="@string/str_a"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -127,7 +127,7 @@
                 android:minHeight="50dp"
                 android:paddingVertical="5dp"
                 android:paddingStart="15dp"
-                android:text="B  |  "
+                android:text="@string/str_b"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -163,7 +163,7 @@
                 android:minHeight="50dp"
                 android:paddingVertical="5dp"
                 android:paddingStart="15dp"
-                android:text="C  |  "
+                android:text="@string/str_c"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -199,7 +199,7 @@
                 android:minHeight="50dp"
                 android:paddingVertical="5dp"
                 android:paddingStart="15dp"
-                android:text="D  |  "
+                android:text="@string/str_d"
                 android:textColor="#353635"
                 android:textSize="16dp" />
 
@@ -246,7 +246,7 @@
         android:backgroundTint="@color/appGreen"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="Next"
+        android:text="@string/next"
         android:textColor="@color/white"
         android:textSize="14dp" />
 </RelativeLayout>

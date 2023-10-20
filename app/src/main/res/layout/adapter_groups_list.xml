@@ -59,7 +59,7 @@
                 android:layout_toEndOf="@+id/userImageView"
                 android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
-                android:text="WInners"
+                android:text="@string/str_winners"
                 android:textColor="#353635"
                 android:textSize="15dp" />
 
@@ -72,7 +72,7 @@
                 android:layout_toEndOf="@+id/userImageView"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center"
-                android:text="2 Members"
+                android:text="@string/str_2_members"
                 android:textColor="@color/grey_1"
                 android:textSize="13.5dp" />
 
@@ -85,7 +85,7 @@
                 android:layout_toStartOf="@+id/rightArrowImageView"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center"
-                android:text="+ Add Members"
+                android:text="@string/str_add_members"
                 android:textColor="@color/grey_1"
                 android:textSize="13.5dp" />
 

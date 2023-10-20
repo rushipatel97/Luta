@@ -38,7 +38,7 @@
             android:layout_toEndOf="@+id/imageView"
             android:fontFamily="@font/poppins_bold"
             android:gravity="center|start"
-            android:text="Moody March Quizy"
+            android:text="@string/str_moody_march_quizy"
             android:textColor="@color/appGreen"
             android:textSize="18dp" />
 
@@ -65,7 +65,7 @@
                     android:layout_toEndOf="@+id/imageView"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="Gift Hamper"
+                    android:text="@string/str_gift_hamper"
                     android:textColor="@color/grey"
                     android:textSize="14dp" />
 
@@ -89,7 +89,7 @@
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
-                        android:text="Prize"
+                        android:text="@string/str_prize"
                         android:textColor="@color/darkGreen"
                         android:textSize="16dp" />
 
@@ -111,7 +111,7 @@
                     android:layout_toEndOf="@+id/imageView"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="16"
+                    android:text="@string/str_16"
                     android:textColor="@color/grey"
                     android:textSize="14dp" />
 
@@ -134,7 +134,7 @@
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
-                        android:text="Ranking"
+                        android:text="@string/str_ranking"
                         android:textColor="@color/darkGreen"
                         android:textSize="16dp" />
 
@@ -175,7 +175,7 @@
                     android:layout_toEndOf="@+id/imageView"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="10th April"
+                    android:text="@string/str_10th_april"
                     android:textColor="@color/grey"
                     android:textSize="14dp" />
 
@@ -200,7 +200,7 @@
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
-                        android:text="Start"
+                        android:text="@string/str_start"
                         android:textColor="@color/darkGreen"
                         android:textSize="16dp" />
 
@@ -221,7 +221,7 @@
                     android:layout_toEndOf="@+id/imageView"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="20th April"
+                    android:text="@string/str_20th_april"
                     android:textColor="@color/grey"
                     android:textSize="14dp" />
 
@@ -244,7 +244,7 @@
                         android:layout_toEndOf="@+id/imageView"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
-                        android:text="End"
+                        android:text="@string/str_end"
                         android:textColor="@color/darkGreen"
                         android:textSize="16dp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -262,7 +262,7 @@
             android:gravity="center"
             android:layout_below="@+id/linearLayout2"
             android:layout_centerHorizontal="true"
-            android:text="Start Contest"
+            android:text="@string/str_start_contest"
             android:textAllCaps="false"
             android:background="@drawable/selected_button"
             android:textColor="@color/white"

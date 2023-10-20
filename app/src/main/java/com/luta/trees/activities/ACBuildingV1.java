@@ -52,7 +52,15 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
         sixTo10TextView = findViewById(R.id.sixTo10TextView);
         elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
         TextView nextButton = findViewById(R.id.nextButton);
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 0;
             setView();

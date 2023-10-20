@@ -614,6 +614,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 setTitleTextAndIcons(2);
 
                 showDialogForFirstTimeVisit();
+            } else if (getIntent().getBooleanExtra("isFromSkipInterView", false)) {
+                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                setTab(2);
+                setTitleTextAndIcons(2);
             } else {
                 lastItem = rewardsTab;
                 setTab(3);

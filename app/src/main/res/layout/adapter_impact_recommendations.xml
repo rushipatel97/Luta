@@ -25,7 +25,7 @@
             android:layout_toStartOf="@+id/infoImageView"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
-            android:text="Upgrade your furnace to reduce xxx kg "
+            android:text="@string/str_upgrade_your_furnace_to_reduce_xxx_kg"
             android:textColor="@color/black"
             android:textSize="14dp" />
 

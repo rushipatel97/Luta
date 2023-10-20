@@ -23,7 +23,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Quizzes"
+            android:text="@string/str_quizzes"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 
@@ -61,7 +61,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
         android:gravity="bottom"
-        android:text="Hey John, Let's Play"
+        android:text="@string/str_hey_john_let_s_play"
         android:textColor="@color/white"
         android:textSize="20dp" />
 
@@ -104,7 +104,7 @@
                     android:gravity="center"
                     android:paddingTop="5dp"
                     android:layout_marginStart="5dp"
-                    android:text="How to play!"
+                    android:text="@string/str_how_to_play2"
                     android:textColor="@color/white"
                     android:textSize="18dp" />
 

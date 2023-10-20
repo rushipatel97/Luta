@@ -205,7 +205,7 @@
                             android:layout_height="match_parent"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center"
-                            android:text="+2"
+                            android:text="@string/_2_"
                             android:textColor="#FFFFFF"
                             android:textSize="30dp"
                             android:visibility="gone" />

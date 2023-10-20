@@ -92,7 +92,7 @@
                         android:layout_centerHorizontal="true"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="Impact Reduced By\nPlanting Trees To Date"
+                        android:text="@string/str_impact_reduced_by_nplanting_trees_to_date"
                         android:textColor="#E67B29"
                         android:textSize="20dp" />
 

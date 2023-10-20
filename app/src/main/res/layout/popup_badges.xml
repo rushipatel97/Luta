@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Earn badges every time you engage"
+        android:text="@string/str_earn_badges_every_time_you_engage"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -37,27 +37,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Footprint Tracker\n
-Earn this badge by finishing your initial interview.\n
-\u2022 Tree Planter\n
-Earn this badge every time you plant a tree on the app.\n
-\u2022 Thought Leader\n
-Earn this badge when you post for the first time in the Community Hub.\n
-\u2022 Social Butterfly\n
-Earn this badge every time you share a post from the Community Hub on your social media or
-successfully refer a friend to the app.\n
-\u2022 Wise Wanderer\n
-Earn this badge every time your offset a flight trip. Please do fill out the flight information on the app to
-calculate the air travel impact and earn badges.\n
-\u2022 Super Influencer\n
-Earn this badge on achieving the Super Influencer status in the Community Hub.\n
-\u2022 Change Maker\n
-Earn this badge every time you reduce your monthly footprint by 10% from your baseline (set up by your
-initial interview).\n
-\u2022 Amplifier\n
-Earn this badge on “liking” or “commenting” on 5 posts in the Community Hub.\n
-\u2022 Active User\n
-Earn this badge every time you are an active user for a month."
+        android:text="@string/str_u2022_footprint_tracker_n_earn"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

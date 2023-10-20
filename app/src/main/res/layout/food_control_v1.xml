@@ -33,7 +33,18 @@
             android:src="@drawable/left_right"
             app:tint="@color/headertint"
             android:contentDescription="@string/app_name" />
-
+        <TextView
+            android:id="@+id/skipTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/skip"
+            android:textColor="@color/headertint"
+            android:textSize="14dp" />
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"
@@ -55,7 +66,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="Please choose your diet"
+        android:text="@string/str_please_choose_your_diet"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -79,7 +90,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Regular Red Meat Eater"
+        android:text="@string/str_regular_red_meat_eater"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -103,7 +114,7 @@
         android:layout_toEndOf="@id/oneTo5TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="No Red Meat Diet (No beef, lamb)"
+        android:text="@string/str_no_red_meat_diet_no_beef_lamb"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -129,7 +140,7 @@
         android:layout_toEndOf="@id/sixTo10TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Vegetarian"
+        android:text="@string/str_vegetarian"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 
@@ -154,7 +165,7 @@
         android:layout_toEndOf="@id/sixTo11TextView"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="Vegan"
+        android:text="@string/str_vegan"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

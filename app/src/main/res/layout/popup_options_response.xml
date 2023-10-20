@@ -35,7 +35,7 @@
         android:paddingStart="15dp"
         android:paddingTop="2.5dp"
         android:paddingEnd="15dp"
-        android:text="Change initial interview response"
+        android:text="@string/str_change_initial_interview_response"
         android:textColor="@color/black"
         android:textSize="14dp" />
 
@@ -57,7 +57,7 @@
         android:paddingStart="15dp"
         android:paddingTop="2.5dp"
         android:paddingEnd="15dp"
-        android:text="Change Permission"
+        android:text="@string/str_change_permission"
         android:textColor="@color/black"
         android:textSize="14dp" />
 </RelativeLayout>

@@ -19,7 +19,7 @@
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="All Images"
+            android:text="@string/str_all_images"
             android:textColor="@color/headertint"
             android:textSize="15dp" />
 

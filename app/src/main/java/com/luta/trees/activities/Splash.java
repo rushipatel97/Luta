@@ -29,7 +29,9 @@ public class Splash extends AppCompatActivity {
                 finish();
                 return;
             } else if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
+                // comment by Parth
+
+                /*boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
                 boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
                 boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);
                 boolean flightAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.flightAdded, false);
@@ -63,18 +65,19 @@ public class Splash extends AppCompatActivity {
                     finish();
                     return;
                 }
+
+                if (!foodAdded) {
+                    Intent intent = new Intent(this, FoodControlV1.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }*/
                 /*if (!flightAdded) {
                     Intent intent = new Intent(this, FlightControlV1.class);
                     startActivity(intent);
                     finish();
                     return;
                 }*/
-                if (!foodAdded) {
-                    Intent intent = new Intent(this, FoodControlV1.class);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
 
                 Intent intent = new Intent(this, RBCHomeScreen.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
@@ -118,7 +121,7 @@ public class Splash extends AppCompatActivity {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
                 return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21")
-                        || nType.equalsIgnoreCase("26")|| nType.equalsIgnoreCase("27")|| nType.equalsIgnoreCase("28");
+                        || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
             }
         } else if (getIntent().getExtras().containsKey("notifyType")) {
             return getIntent().getBooleanExtra("notifyType", false);

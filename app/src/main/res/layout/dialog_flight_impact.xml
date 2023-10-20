@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Air Travel Impact"
+        android:text="@string/str_air_travel_impact"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 You can edit your air travel data up to past four weeks."
+        android:text="@string/str_u2022_you_can_edit_your_air_travel_data_up_to_past_four_weeks"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

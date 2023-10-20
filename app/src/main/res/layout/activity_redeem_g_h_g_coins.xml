@@ -95,7 +95,7 @@
                     android:layout_toStartOf="@id/treeImage"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="bottom"
-                    android:text="0"
+                    android:text="@string/str_0"
                     android:textColor="@color/white"
                     android:textSize="15dp" />
 

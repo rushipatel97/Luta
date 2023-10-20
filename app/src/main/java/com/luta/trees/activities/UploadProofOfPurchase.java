@@ -41,9 +41,9 @@ public class UploadProofOfPurchase extends AppCompatActivity {
         isAC = getIntent().getBooleanExtra("isAC", false);
         isOnlyRewards = getIntent().getBooleanExtra("isOnlyRewards", false);
 
-        if (isOnlyRewards){
+        if (isOnlyRewards) {
 
-        }else if (isAC) {
+        } else if (isAC) {
             airId = getIntent().getIntExtra("airConditionId", 0);
         } else if (isFurnace) {
             furanceId = getIntent().getIntExtra("furanceId", 0);
@@ -79,6 +79,15 @@ public class UploadProofOfPurchase extends AppCompatActivity {
         uploadImageView.setOnClickListener(view -> {
             ImagePicker.Companion.with(this).crop()
                     .compress(1024).maxResultSize(1080, 1080).start();
+        });
+        TextView skipTextView = findViewById(R.id.skipTextView);
+
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
         });
 
         backIcon.setOnClickListener(view -> finish());

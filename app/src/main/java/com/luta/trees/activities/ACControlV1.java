@@ -53,7 +53,15 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
         ImageView sixTo11TextView = findViewById(R.id.sixTo11TextView);
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView infoTextView = findViewById(R.id.infoTextView);
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
             setView(oneTo5TextView, sixTo10TextView, sixTo11TextView);

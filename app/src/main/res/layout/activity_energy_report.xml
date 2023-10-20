@@ -301,7 +301,7 @@
                         android:layout_marginEnd="10dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="27kg"
+                        android:text="@string/_27kg"
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
@@ -328,7 +328,7 @@
                         android:layout_marginEnd="10dp"
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="center"
-                        android:text="27kg"
+                        android:text="@string/_27kg"
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
@@ -372,7 +372,7 @@
                             android:layout_toEndOf="@id/equivalentTreePlantedText"
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center|start"
-                            android:text="14"
+                            android:text="@string/str_14"
                             android:textColor="@color/appGreen"
                             android:textSize="13dp" />
 
@@ -419,12 +419,12 @@
                     android:id="@+id/text1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:minHeight="20dp"
                     android:layout_below="@id/airCondiText"
                     android:layout_marginStart="10dp"
                     android:layout_toEndOf="@id/image1"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
+                    android:minHeight="20dp"
                     android:text="@string/current_estimated_annual_energy_cost"
                     android:textColor="@color/textGrey"
                     android:textSize="12dp" />

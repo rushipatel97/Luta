@@ -127,7 +127,7 @@
                     android:gravity="center"
                     android:minHeight="35dp"
                     android:paddingTop="4dp"
-                    android:text="Play Quizzes &amp; Win"
+                    android:text="@string/str_play_quizzes_amp_win"
                     android:textColor="@color/black"
                     android:textSize="16dp" />
             </RelativeLayout>

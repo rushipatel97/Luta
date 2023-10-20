@@ -23,7 +23,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="You can create groups with your friends, families and others on the app and compete with them. To add users to your group, make sure they follow you on the app."
+        android:text="@string/str_you_can_create_groups_with_your_friends_families_and_others_on_the_app_and_compete_with_them_to_add_users_to_your_group_make_sure_they_follow_you_on_the_app"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

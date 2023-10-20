@@ -54,7 +54,7 @@
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
-        android:text="Select appropriate food consumption from below:"
+        android:text="@string/str_select_appropriate_food_consumption_from_below"
         android:textColor="@color/appGreen"
         android:textSize="14dp" />
 
@@ -94,7 +94,7 @@
         android:layout_marginEnd="15dp"
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="ounces"
+        android:text="@string/str_ounces"
         android:gravity="center"
         android:paddingStart="10dp"
         android:paddingEnd="10dp"

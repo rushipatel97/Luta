@@ -13,7 +13,7 @@
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
-        android:text="Leaderboard"
+        android:text="@string/str_leaderboard"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -36,7 +36,7 @@
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="\u2022 Leaderboard is decided by your carbon emissions activities including negative emissions from planting trees. These include:\n\n1) Daily Commute \n2) Food \n3) Air Travel\n\nOne-time activities such as upgrading furnace or air conditioner do not count towards leaderboard ranking."
+        android:text="@string/str_u2022_leaderboard_is_decided_by_your_carbon_emissions_activities_including_negative_emissions_from_planting_trees_these_include_n_n1_daily_commute_n2_food_n3_air_travel_n_none_time_activities_such_as_upgrading_furnace_or_air_conditioner_do_not_count_towards_leaderboard_ranking"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

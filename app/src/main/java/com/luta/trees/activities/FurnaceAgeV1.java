@@ -50,7 +50,15 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
         if (isUpdateIntro) {
             setRadioButtons(furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("") ? 0 : Integer.parseInt(furnaceUpdateModel.current_furnace_age));
         }
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         nextButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, FurnaceSelectImagesV1.class);
             intent.putExtra("furanceAge", furanceAge);

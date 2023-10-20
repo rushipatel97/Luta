@@ -378,7 +378,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="Delete Account"
+                    android:text="@string/str_delete_account"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 

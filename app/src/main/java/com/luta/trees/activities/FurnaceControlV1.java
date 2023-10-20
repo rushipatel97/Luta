@@ -37,7 +37,15 @@ public class FurnaceControlV1 extends BaseActivity {
         ImageView infoTextView = findViewById(R.id.infoTextView);
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(v -> finish());
+        TextView skipTextView = findViewById(R.id.skipTextView);
 
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 1;
             setView(oneTo5TextView, sixTo10TextView);

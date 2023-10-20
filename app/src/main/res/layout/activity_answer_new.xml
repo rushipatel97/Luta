@@ -18,7 +18,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Carbon Tracker Community Hub"
+            android:text="@string/str_carbon_tracker_community_hub"
             android:textColor="@color/headertint"
             android:textSize="16dp" />
 
@@ -31,7 +31,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:padding="10dp"
-            android:text="Edit"
+            android:text="@string/str_edit"
             android:textColor="@color/headertint"
             android:textSize="16dp"
             android:visibility="gone" />
@@ -76,7 +76,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="How often do you change your car?"
+                android:text="@string/str_how_often_do_you_change_your_car"
                 android:textColor="#2F3130"
                 android:textFontWeight="700"
                 android:textSize="18dp" />
@@ -106,7 +106,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="Comments"
+                android:text="@string/str_comments"
                 android:textColor="#353635"
                 android:textFontWeight="700"
                 android:textSize="15dp" />
@@ -121,7 +121,7 @@
                 android:layout_toStartOf="@+id/sortedTextView"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="Sort:"
+                android:text="@string/str_sort"
                 android:textColor="#979797"
                 android:textFontWeight="400"
                 android:textSize="12dp" />
@@ -136,7 +136,7 @@
                 android:layout_marginEnd="-5dp"
                 android:layout_toStartOf="@+id/sortedImageView"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Most Recent"
+                android:text="@string/str_most_recent"
                 android:textColor="#353635"
                 android:textFontWeight="400"
                 android:textSize="14dp" />
@@ -239,7 +239,7 @@
                 android:layout_height="match_parent"
                 android:background="@null"
                 android:fontFamily="@font/poppins_light"
-                android:hint="Leave your comment here..."
+                android:hint="@string/str_leave_your_comment_here"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingStart="15dp"

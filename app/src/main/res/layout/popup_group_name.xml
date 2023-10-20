@@ -14,7 +14,7 @@
         android:layout_marginEnd="15dp"
         android:layout_marginBottom="15dp"
         android:fontFamily="@font/poppins_medium"
-        android:text="Create Group"
+        android:text="@string/str_create_group"
         android:textColor="@color/black"
         android:textSize="16dp" />
 
@@ -27,7 +27,7 @@
         android:layout_marginEnd="10dp"
         android:background="@drawable/edittext_background"
         android:fontFamily="@font/poppins_regular"
-        android:hint="Enter Group Name"
+        android:hint="@string/str_enter_group_name"
         android:importantForAutofill="no"
         android:inputType="textCapSentences"
         android:paddingStart="10dp"
@@ -68,7 +68,7 @@
             android:layout_weight="1"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="Next"
+            android:text="@string/next"
             android:textColor="@color/black"
             android:textSize="13dp" />
     </LinearLayout>

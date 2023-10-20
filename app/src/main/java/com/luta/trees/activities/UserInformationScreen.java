@@ -6,6 +6,7 @@ import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -73,8 +74,18 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         NDSpinner identifySpinner = findViewById(R.id.identifySpinner);
 
         TextView nextButton = findViewById(R.id.nextButton);
-
+        TextView skipTextView = findViewById(R.id.skipTextView);
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(v -> finish());
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
+
+        skipTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(this, RBCHomeScreen.class);
+            intent.putExtra("isFromSkipInterView", true);
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+        });
 
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, provinces);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
