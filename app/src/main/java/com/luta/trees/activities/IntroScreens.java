@@ -144,6 +144,13 @@ public class IntroScreens extends BaseActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
         if (authToken != null && !authToken.equalsIgnoreCase("")) {
+            boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+            if (!userInfoAdded) {
+                Intent intent = new Intent(this, UserInformationScreen.class);
+                startActivity(intent);
+                finish();
+                return;
+            }
            /* boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
             boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
             boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);

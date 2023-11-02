@@ -5,6 +5,7 @@ import static com.luta.trees.services.LocationService.TAG;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
 import static com.luta.trees.utils.Commons.checkActivityPermission;
+import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getFlight;
 import static com.luta.trees.utils.Commons.getFlightRefresh;
 import static com.luta.trees.utils.Commons.getFood;
@@ -65,6 +66,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
+import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -115,7 +117,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     public boolean isResourcesTab = false;
     public boolean isEditInterests = false;
     public boolean isInterestUpdated = false;
+
     private ArrayList<FoodModel> foodModels = new ArrayList<>();
+    private CarbonNeutralModel carbonNeutralModel;
     private ArrayList<FlightModel> flightModels = new ArrayList<>();
     private ArrayList<YeartodateModel> yeartodateModels = new ArrayList<>();
     private ArrayList<UserModel> usersList = new ArrayList<>();
@@ -460,6 +464,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             foodModels = FoodModel.getFood(jsonElement);
 
             counter();
+        } else if (apiTag.equalsIgnoreCase(getCarbonFootPrint)) {
+            carbonNeutralModel = CarbonNeutralModel.getCarbons(jsonElement);
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
             flightModels = FlightModel.getFlight(jsonElement);
 
@@ -654,6 +660,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     impactFrag.setUser(userModel);
 
                     impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
+                    impactFrag.setCarbonNeutral(carbonNeutralModel);
                 }
 
                 if (home != null && home.isAdded()) {
@@ -870,6 +877,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         getUserDetailsById(this, userId, UsergetApi);
         getFood(this, getFood);
         getFlightAudit(this, getFlight);
+        getCarbonFootPrintAudit(this, getCarbonFootPrint);
         gettrendinghashtag(this, "hashTagsList");
         getyeartodateconsumption(this, "yearTodate");
         getAveragedailytravel(this, "getAveragedailytravel");

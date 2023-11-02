@@ -11,6 +11,7 @@ import static com.luta.trees.utils.Commons.automobileGetApi;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.trees.utils.Commons.furanceGetApi;
+import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getFlight;
 import static com.luta.trees.utils.Commons.getFood;
 import static com.luta.trees.utils.Commons.getNrCanAutomobileAPi;
@@ -306,6 +307,7 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.postServiceCall("donation/buynow", buyNowModel, authToken);
             servicecall(context, call, tag);
+
         }
     }
 
@@ -536,6 +538,14 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("userflightcalculator", authToken);
+            servicecall(context, call, tag);
+        }
+    }
+    public void getCarbonFootPrintAudit(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("getloginuserfootprint", authToken);
             servicecall(context, call, tag);
         }
     }
@@ -1485,6 +1495,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(getQuestionsApi) &&
                 !tag.equalsIgnoreCase(getFlight) &&
                 !tag.equalsIgnoreCase(getFood) &&
+                !tag.equalsIgnoreCase(getCarbonFootPrint) &&
                 !tag.equalsIgnoreCase("likeunlike") &&
                 !tag.equalsIgnoreCase("hashTagsList") &&
                 !tag.equalsIgnoreCase("getsearchUsers") &&
@@ -1522,6 +1533,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(Get7DaysChallenge) &&
                             !tag.equalsIgnoreCase(getFlight) &&
                             !tag.equalsIgnoreCase(getFood) &&
+                            !tag.equalsIgnoreCase(getCarbonFootPrint) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("getsearchUsers") &&
                             !tag.equalsIgnoreCase("getFollowers") &&

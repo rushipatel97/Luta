@@ -161,6 +161,7 @@ public class Commons {
     public static final String addFood = "addFood";
     public static final String addFlight = "addFlight";
     public static final String getFlight = "getFlight";
+    public static final String getCarbonFootPrint = "getCarbonFootPrint";
     public static final String getFlightRefresh = "getFlightRefresh";
     public static final String getFood = "getFood";
     public static final String getFoodRefresh = "getFoodRefresh";

@@ -16,15 +16,17 @@ public class InterviewPreviewScreen extends BaseActivity {
         TextView skipTextView = findViewById(R.id.skipTextView);
 
         skipTextView.setOnClickListener(view -> {
-
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+            Intent intent = new Intent(this, FurnaceControlV1.class);
+            startActivity(intent);
+            finish();
+           /* Intent intent = new Intent(this, RBCHomeScreen.class);
             if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                 intent = getHomeIntent(intent);
             } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
                 intent = getHomeIntent(intent);
             }
             startActivity(intent);
-            finish();
+            finish();*/
             return;
             // comment by Parth
            /* Intent intent = new Intent(InterviewPreviewScreen.this, UserInformationScreen.class);

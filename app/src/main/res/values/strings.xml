@@ -30,7 +30,6 @@
     <string name="google_maps_key">AIzaSyDWDrXaum7JMhO6tnwgDgid6xqP1D3Bbec</string>
     <string name="heating_cooling"><![CDATA[Heating & Cooling]]></string>
     <string name="q_a"><![CDATA[Q & A]]></string>
-    <string name="facebook_app_id">508125416890737</string>
     <string name="fb_login_protocol_scheme">fb508125416890737</string>
     <string name="this_feature_is_only_available_for_canadian_residents">Currently available for Canadian residents only.</string>
     <string name="post_question_thought">Post Question/Thought</string>
@@ -544,6 +543,7 @@
     <string name="furnace_upgraded">Furnace Upgraded</string>
     <string name="tips_to_reduce">Tips to Reduce</string>
     <string name="people_to_follow">People to follow</string>
+    <string name="str_carbon_impact_info">The Canadian average footprint is of 14.2 tonne annually.</string>
     <string name="did_you_eat_beef_or_lamb_this_week">Did you eat beef or lamb this week?</string>
     <string name="do_you_eat_meat">Do you eat meat?</string>
     <string name="did_you_take_a_flight_in_this_week">Did you take a flight this past week?</string>
@@ -567,6 +567,8 @@
     <string name="net_impact">Net Impact</string>
     <string name="air_conditioner">Air Conditioner</string>
     <string name="daily_commute">Daily Commute</string>
+    <string name="str_carbon">Carbon</string>
+    <string name="str_carbon_neutral">Carbon Neutral</string>
     <string name="do_you_control_your_furnace">Do you control your furnace?</string>
     <string name="this_week">This Week</string>
     <string name="this_month">This Month</string>
@@ -709,6 +711,8 @@
     <string name="str_2_members">2 Members</string>
     <string name="str_add_members">+ Add Members</string>
     <string name="str_upgrade_your_furnace_to_reduce_xxx_kg">Upgrade your furnace to reduce xxx kg</string>
+    <string name="str_plant_tree_carbon_impact">Plant 18 tree(s) to offset Your Carbon Impact.</string>
+    <string name="str_carbon_impact_info_value">Your Carbon Impact is xxx kg</string>
     <string name="_2_">+2</string>
     <string name="str_private_user">Private User</string>
     <string name="str_no_quizzes">No Quizzes</string>
@@ -799,4 +803,5 @@
     <string name="str_departure_airport">Departure Airport</string>
     <string name="str_arrival_airport">Arrival Airport</string>
     <string name="str_enter_group_name">Enter Group Name</string>
+    <string name="facebook_app_id">508125416890737</string>
 </resources>

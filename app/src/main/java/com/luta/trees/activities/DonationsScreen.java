@@ -18,10 +18,12 @@ import com.luta.trees.models.CampaignModel;
 import com.luta.trees.models.DonationsModel;
 
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class DonationsScreen extends BaseActivity implements ResponseInterface {
 
     private RecyclerView recyclerView;
+    int treeToCarbonNeutral = 1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +32,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
 
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
-
+        treeToCarbonNeutral = getIntent().getIntExtra("treeToCarbonNeutral", 1);
         recyclerView = findViewById(R.id.recyclerView);
     }
 
@@ -39,7 +41,11 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase("getAllDonationOptions")) {
 
             ArrayList<DonationsModel> donations = DonationsModel.getDonations(jsonElement);
-
+            for (DonationsModel donation : donations) {
+                if (donation.quantity == 0) {
+                    donation.quantity = treeToCarbonNeutral;
+                }
+            }
             AdapterDonations adapterCampaign = new AdapterDonations(this, donations);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterCampaign);
@@ -56,7 +62,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if (requestCode == 121 && resultCode ==RESULT_OK) {
+        if (requestCode == 121 && resultCode == RESULT_OK) {
             setResult(RESULT_OK);
             finish();
         }

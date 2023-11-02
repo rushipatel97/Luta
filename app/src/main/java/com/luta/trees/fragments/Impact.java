@@ -19,6 +19,7 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.trees.R;
 import com.luta.trees.activities.ACControlV1;
+import com.luta.trees.activities.CarbonNeutralActivity;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DailyGHGV1;
 import com.luta.trees.activities.EnergyReport;
@@ -27,9 +28,11 @@ import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FurnaceControlV1;
 import com.luta.trees.activities.ImpactMyActionsScreen;
+import com.luta.trees.activities.InterviewPreviewScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.UserInformationScreen;
 import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -38,6 +41,7 @@ import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 public class Impact extends Fragment {
@@ -45,6 +49,7 @@ public class Impact extends Fragment {
     private View view;
     private YeartodateModel yeartodateModel;
     private FurnaceAuditModel furnaceAuditModel;
+    private CarbonNeutralModel carbonNeutralModel;
     private AirConditionAuditModel airConditionAuditModel;
     private TextView addYourFlightTextView;
     private TextView addYourFoodTextView;
@@ -53,6 +58,7 @@ public class Impact extends Fragment {
     private TextView furnaceValueTextView;
     private TextView acValueTextView;
     private TextView dailyValueTextView;
+    private TextView carbonValueTextView;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
     public double netImpact = 0.0;
@@ -66,6 +72,8 @@ public class Impact extends Fragment {
     private RelativeLayout rel1;
     public ImageView myactions;
     public boolean refreshUser;
+    double footPrint = 0;
+    double averageimpact = 0;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -81,6 +89,7 @@ public class Impact extends Fragment {
         rel1 = view.findViewById(R.id.rel1);
         rel2 = view.findViewById(R.id.rel2);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
+        RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
         rel4 = view.findViewById(R.id.rel4);
         rel5 = view.findViewById(R.id.rel5);
@@ -92,6 +101,7 @@ public class Impact extends Fragment {
         furnaceValueTextView = view.findViewById(R.id.furnaceValueTextView);
         acValueTextView = view.findViewById(R.id.acValueTextView);
         dailyValueTextView = view.findViewById(R.id.dailyValueTextView);
+        carbonValueTextView = view.findViewById(R.id.carbonValueTextView);
         foodValueTextView = view.findViewById(R.id.foodValueTextView);
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
         furnaceImageView = view.findViewById(R.id.furnaceImageView);
@@ -155,6 +165,16 @@ public class Impact extends Fragment {
         rel3.setOnClickListener(view -> {
             if (isCompleteInterview()) {
                 Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+                startActivity(intent);
+            }
+
+        });
+        rel6.setOnClickListener(view -> {
+            if (isCompleteInterview() && carbonNeutralModel != null) {
+                Intent intent = new Intent(getActivity(), CarbonNeutralActivity.class);
+                intent.putExtra("footprint", String.valueOf(footPrint));
+                intent.putExtra("treetocarbonneutral", carbonNeutralModel.treetocarbonneutral);
+                intent.putExtra("averageimpact", String.valueOf(averageimpact));
                 startActivity(intent);
             }
 
@@ -244,9 +264,10 @@ public class Impact extends Fragment {
         }
 
         if (!furnaceAdded) {
-            Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
+            Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
             startActivity(intent);
             return false;
+
         }
 
         if (!acAdded) {
@@ -403,6 +424,11 @@ public class Impact extends Fragment {
         setData();
     }
 
+    public void setCarbonNeutral(CarbonNeutralModel carbonNeutralModel) {
+        this.carbonNeutralModel = carbonNeutralModel;
+        setData();
+    }
+
     @Override
     public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -483,6 +509,18 @@ public class Impact extends Fragment {
             netImpactTextView.setText("0.0" + getActivity().getString(R.string.kg));
         }
 
+        if (carbonNeutralModel != null &&
+                carbonNeutralModel.footprint != 0) {
+            footPrint = carbonNeutralModel.footprint;
+            DecimalFormat df = new DecimalFormat("#.##");
+            String formattedValue = df.format(footPrint);
+            footPrint = Double.parseDouble(formattedValue);
+
+            if (carbonNeutralModel.averageimpact != 0) {
+                String averageImpactValue = df.format(carbonNeutralModel.averageimpact);
+                averageimpact = Double.parseDouble(averageImpactValue);
+            }
+        }
         totalImpactTextView.setText((int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg));
 
         furnaceValueTextView.setText((int) Math.ceil(valueEstimatedGhgFurnace) + getActivity().getString(R.string.kg));
@@ -490,6 +528,7 @@ public class Impact extends Fragment {
         foodValueTextView.setText((int) Math.ceil(foodValue) + getActivity().getString(R.string.kg));
         flightValueTextView.setText((int) Math.ceil(flightValue) + getActivity().getString(R.string.kg));
         dailyValueTextView.setText((int) Math.ceil(averageValue) + getActivity().getString(R.string.kg));
+        carbonValueTextView.setText(footPrint + getActivity().getString(R.string.kg));
     }
 
     private Double getNetImpact() {

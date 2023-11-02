@@ -203,12 +203,72 @@
                 </RelativeLayout>
             </LinearLayout>
 
+            <RelativeLayout
+                android:id="@+id/rel6"
+                android:layout_width="match_parent"
+                android:layout_height="94dp"
+                android:layout_below="@+id/linearLayout"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/impact_rect"
+                android:gravity="center|start">
+
+                <ImageView
+                    android:id="@+id/imageView6"
+                    android:layout_width="60dp"
+                    android:layout_height="60dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appGreen"
+                    android:contentDescription="@string/app_name"
+                    android:padding="12dp"
+                    android:src="@drawable/carboncloud"
+                    app:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/carbonTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/imageView6"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_carbon_neutral"
+                    android:textColor="@color/black"
+                    android:textSize="18dp" />
+
+                <TextView
+                    android:id="@+id/carbonValueTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/carbonTextView"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/imageView6"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:textColor="#5B5B5B"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <ImageView
+                android:id="@+id/carbonImageView"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_below="@+id/linearLayout"
+                android:layout_alignBottom="@+id/rel6"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="32.5dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/right_arrow" />
 
             <RelativeLayout
                 android:id="@+id/rel3"
                 android:layout_width="match_parent"
                 android:layout_height="94dp"
-                android:layout_below="@+id/linearLayout"
+                android:layout_below="@+id/rel6"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
@@ -255,7 +315,7 @@
                 android:id="@+id/dailyImageView"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
-                android:layout_below="@+id/linearLayout"
+                android:layout_below="@+id/rel6"
                 android:layout_alignBottom="@+id/rel3"
                 android:layout_alignParentEnd="true"
                 android:layout_centerVertical="true"

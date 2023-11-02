@@ -47,10 +47,16 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, InterviewPreviewScreen.class);
+            boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+            if (!userInfoAdded) {
+                Intent intent = new Intent(this, UserInformationScreen.class);
+                startActivity(intent);
+                finish();
+            }
+            /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
-            finish();
+            finish();*/
 
             /*Intent intent = new Intent(this, ChooseYourInterest.class);
             intent.putExtra("userModel", userModel);
@@ -78,10 +84,16 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             updateUser(this, userModel, "userProfileUpdate");
         } else if (apiTag.equalsIgnoreCase("userProfileUpdate")) {
             if (isSignup) {
-                Intent intent = new Intent(this, InterviewPreviewScreen.class);
+                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+                if (!userInfoAdded) {
+                    Intent intent = new Intent(this, UserInformationScreen.class);
+                    startActivity(intent);
+                    finish();
+                }
+                /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
-                finish();
+                finish();*/
 /*                Intent intent = new Intent(this, ChooseYourInterest.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
