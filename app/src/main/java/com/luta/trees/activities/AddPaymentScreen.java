@@ -25,6 +25,7 @@ import com.luta.trees.utils.FourDigitCardFormatWatcher;
 public class AddPaymentScreen extends BaseActivity implements ResponseInterface {
 
     private BuyNowModel buyNowModel;
+    private Boolean isFromCarbonNeutral;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -43,7 +44,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
         TextView amountTextView = findViewById(R.id.amountTextView);
 
         enterCardNumberTextView.addTextChangedListener(new FourDigitCardFormatWatcher());
-
+        isFromCarbonNeutral = getIntent().getBooleanExtra("isFromCarbonNeutral", false);
         enterexpiryTextView.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -114,7 +115,15 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
             buyNowModel.card_exp_year = "20" + enterexpiryTextViewStr.split("/")[1];
             buyNowModel.card_cvv = entercvvTextViewStr;
 
-            buyNow(this, buyNowModel, "buyNow");
+            if (isFromCarbonNeutral) {
+                Gson gson = new Gson();
+                String json = gson.toJson(buyNowModel);
+                Log.e("buyNowModel", ": " + json);
+                buyNowForCarbonNeutral(this, buyNowModel, "buyNowForCarbonNeutral");
+            } else {
+                buyNow(this, buyNowModel, "buyNow");
+            }
+
         });
     }
 
@@ -127,7 +136,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
                 setResult(RESULT_OK);
 
                 String number_of_trees = getIntent().getStringExtra("number_of_trees");
-                if (number_of_trees.equalsIgnoreCase("")){
+                if (number_of_trees.equalsIgnoreCase("")) {
                     number_of_trees = "0";
                 }
 
@@ -141,6 +150,19 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
                 finish();
             } else {
                 showMessage(msg);
+            }
+        } else if (apiTag.equalsIgnoreCase("buyNowForCarbonNeutral")) {
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
+                String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                showMessage("Thank you! Your payment was successfully processed.");
+                setResult(RESULT_OK);
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                intent.putExtra("isFromCarbonNeutralPayment", true);
+                intent.putExtra("number_of_trees", number_of_trees);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
             }
         }
     }

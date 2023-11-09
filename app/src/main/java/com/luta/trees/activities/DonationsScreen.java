@@ -1,29 +1,40 @@
 package com.luta.trees.activities;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.Window;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterCampaign;
 import com.luta.trees.adapters.AdapterDonations;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.PlanSelectionInterface;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.CampaignModel;
 import com.luta.trees.models.DonationsModel;
+import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
-import java.util.stream.Collectors;
 
-public class DonationsScreen extends BaseActivity implements ResponseInterface {
+public class DonationsScreen extends BaseActivity implements ResponseInterface, PlanSelectionInterface {
 
     private RecyclerView recyclerView;
+    private TextView buyNowTextView;
     int treeToCarbonNeutral = 1;
+    int id, quantity;
+    String number_of_trees;
+    Double amount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -31,9 +42,74 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
         setContentView(R.layout.activity_donations);
 
         ImageView backIcon = findViewById(R.id.backIcon);
+        buyNowTextView = findViewById(R.id.buyNowTextView);
         backIcon.setOnClickListener(view -> finish());
         treeToCarbonNeutral = getIntent().getIntExtra("treeToCarbonNeutral", 1);
         recyclerView = findViewById(R.id.recyclerView);
+        buyNowTextView.setOnClickListener(view -> {
+            if (buyNowTextView.getText().toString().equals(getResources().getString(R.string.str_buy_now))) {
+                openEnterQuantityDialog();
+            }
+
+        });
+    }
+
+    private void openEnterQuantityDialog() {
+        final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_enter_qty_buy_now);
+        ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+        EditText enterQtyEditText = dialog.findViewById(R.id.enterQtyEditText);
+        TextView pricePerQtyTextView = dialog.findViewById(R.id.pricePerQtyTextView);
+        TextView totalPriceTextView = dialog.findViewById(R.id.totalPriceTextView);
+        TextView numberOfTreesTextView = dialog.findViewById(R.id.numberOfTreesTextView);
+        AppCompatButton nextQtyBtn = dialog.findViewById(R.id.nextQtyBtn);
+
+        closeImageView.setOnClickListener(view1 -> {
+            Commons.hideKeyboard(this);
+            dialog.dismiss();
+        });
+        pricePerQtyTextView.setText("$" + amount);
+        numberOfTreesTextView.setText(number_of_trees);
+        enterQtyEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                // This method is not used in this example.
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                // This method is not used in this example.
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                String inputText = s.toString();
+                if (!inputText.isEmpty()) {
+                    quantity = Integer.parseInt(inputText);
+                    double totalAmount = quantity * amount;
+                    totalPriceTextView.setText("$" + totalAmount);
+                }
+            }
+        });
+        enterQtyEditText.setText("1");
+        nextQtyBtn.setOnClickListener(view1 -> {
+            if (!enterQtyEditText.getText().toString().trim().isEmpty()) {
+                String totalNOfTrees = String.valueOf(Integer.valueOf(number_of_trees) * quantity);
+                Intent intent = new Intent(this, AddUserInfoScreen.class);
+                intent.putExtra("id", id);
+                intent.putExtra("quantity", quantity);
+                intent.putExtra("number_of_trees", totalNOfTrees);
+                intent.putExtra("amount", (quantity * amount));
+                startActivityForResult(intent, 121);
+                Commons.hideKeyboard(this);
+                dialog.dismiss();
+            }
+
+        });
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 
     @Override
@@ -49,6 +125,8 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
             AdapterDonations adapterCampaign = new AdapterDonations(this, donations);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterCampaign);
+            buyNowTextView.setText(getResources().getString(R.string.str_select_option));
+            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.grey));
         }
     }
 
@@ -66,5 +144,21 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface {
             setResult(RESULT_OK);
             finish();
         }
+    }
+
+    @Override
+    public void selectedPlanInfo(int selectedIndex, int id, int quantity, String number_of_trees, Double amount) {
+        if (selectedIndex == -1) {
+            buyNowTextView.setText(getResources().getString(R.string.str_select_option));
+            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.grey));
+        } else {
+            buyNowTextView.setText(getResources().getString(R.string.str_buy_now));
+            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.appGreen));
+            this.id = id;
+            this.quantity = quantity;
+            this.number_of_trees = number_of_trees;
+            this.amount = amount;
+        }
+
     }
 }

@@ -97,6 +97,7 @@
             android:importantForAutofill="no"
             android:inputType="number"
             android:text="@string/str_1"
+            android:visibility="gone"
             android:textColor="@color/black"
             android:textColorHint="@color/grey"
             android:textSize="12dp" />

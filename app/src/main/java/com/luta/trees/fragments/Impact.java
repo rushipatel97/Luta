@@ -1,14 +1,24 @@
 package com.luta.trees.fragments;
 
 import static com.luta.trees.utils.Commons.UsergetApi;
+import static com.luta.trees.utils.Commons.androidPackage;
+import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.checkTime;
+import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
+import static com.luta.trees.utils.Commons.iOSBundleId;
+import static com.luta.trees.utils.Commons.iOSFallBackUrl;
+import static com.luta.trees.utils.Commons.iOSStoreId;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Color;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -17,8 +27,20 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.github.mikephil.charting.charts.BarChart;
+import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.components.YAxis;
+import com.github.mikephil.charting.data.BarData;
+import com.github.mikephil.charting.data.BarDataSet;
+import com.github.mikephil.charting.data.BarEntry;
+import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
+import com.github.mikephil.charting.listener.ChartTouchListener;
+import com.github.mikephil.charting.listener.OnChartGestureListener;
+import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.luta.trees.R;
 import com.luta.trees.activities.ACControlV1;
+import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.activities.CarbonNeutralActivity;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DailyGHGV1;
@@ -29,9 +51,12 @@ import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FurnaceControlV1;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
+import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.UserInformationScreen;
+import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
@@ -40,11 +65,12 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.ProgressDialog;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
-public class Impact extends Fragment {
+public class Impact extends Fragment implements OnChartGestureListener {
 
     private View view;
     private YeartodateModel yeartodateModel;
@@ -59,9 +85,13 @@ public class Impact extends Fragment {
     private TextView acValueTextView;
     private TextView dailyValueTextView;
     private TextView carbonValueTextView;
+    private TextView graphActionButton;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
+    private FrameLayout graphFrameLayout;
     public double netImpact = 0.0;
+    public String netImpactValue = "";
+    public String totalImpactValue = "";
     private UserModel userModel;
     private static int IntervalCount = 2;
     private RelativeLayout rel4;
@@ -74,14 +104,106 @@ public class Impact extends Fragment {
     public boolean refreshUser;
     double footPrint = 0;
     double averageimpact = 0;
+    private BarChart chart;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
         view = inflater.inflate(R.layout.fragment_impact_v1, container, false);
 
         setIds();
+        // setChart();
 
         return view;
+    }
+
+    private void setChart() {
+        if (chart != null) {
+            chart.fitScreen();
+            chart.getBarData().clearValues();
+            chart.getXAxis().setValueFormatter(null);
+            chart.getAxisLeft().setValueFormatter(null);
+            chart.notifyDataSetChanged();
+            chart.invalidate();
+        }
+
+        chart = new BarChart(getActivity());
+        chart.getDescription().setEnabled(false);
+        chart.setOnChartGestureListener(this);
+
+        MyMarkerView mv = new MyMarkerView(getActivity(), R.layout.custom_marker_view);
+        mv.setChartView(chart); // For bounds control
+        chart.setMarker(mv);
+
+        chart.setDrawGridBackground(false);
+        chart.setDrawBarShadow(false);
+
+        ArrayList<String> doubles = new ArrayList<>();
+        doubles.add("14.1");
+        doubles.add(String.valueOf(carbonNeutralModel.footprint));
+        doubles.add(String.valueOf(carbonNeutralModel.averageimpact));
+        XAxis xAxis = chart.getXAxis();
+        ArrayList<BarEntry> entries = new ArrayList<>();
+        entries = getData(doubles);
+        for (int i = 0; i < entries.size(); i++) {
+            if (entries.get(i).getY() < 0) {
+                entries.get(i).setY(0.0f);
+            }
+        }
+        BarDataSet barDataSet = new BarDataSet(entries, "Carbon Neutral");
+        barDataSet.setColors(COLORFUL_COLORS);
+        BarData barData = new BarData(barDataSet);
+        barData.setBarWidth(0.2f);
+        barData.setValueTextSize(10f);
+        xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
+        String[] months = new String[3];
+        months[0] = "Canadian";
+        months[1] = "Your";
+        months[2] = "Tree Canada Community";
+
+        chart.getAxisRight().setEnabled(false);
+        IndexAxisValueFormatter formatter1 = new IndexAxisValueFormatter(months);
+        xAxis.setGranularity(1f);
+        xAxis.setValueFormatter(formatter1);
+        xAxis.setDrawGridLines(false);
+        chart.getAxisLeft().setEnabled(false);
+        chart.getAxisLeft().setAxisMinimum(0f);
+        chart.setData(barData);
+        chart.setFitBars(true);
+        chart.getDescription().setEnabled(false);
+        chart.getLegend().setEnabled(false);
+        chart.invalidate();
+
+        // programmatically add the chart
+
+        graphFrameLayout.removeAllViews();
+        graphFrameLayout.addView(chart);
+        if (carbonNeutralModel.treetocarbonneutral > 0) {
+            graphActionButton.setText(getResources().getString(R.string.str_go_to_carbon_neutral));
+        } else {
+            graphActionButton.setText(getResources().getString(R.string.str_carbon_neutral_badge));
+        }
+        if (carbonNeutralModel.footprint != 0 && carbonNeutralModel.averageimpact != 0) {
+            graphActionButton.setVisibility(View.VISIBLE);
+        } else {
+            graphActionButton.setVisibility(View.GONE);
+        }
+    }
+
+    public static final int[] COLORFUL_COLORS = {
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103),
+            Color.rgb(95, 171, 103)};
+
+    private ArrayList<BarEntry> getData(ArrayList<String> strings) {
+        ArrayList<BarEntry> entries = new ArrayList<>();
+        entries.add(new BarEntry(0f, Float.parseFloat(strings.get(0))));
+        entries.add(new BarEntry(1f, Float.parseFloat(strings.get(1))));
+        entries.add(new BarEntry(2f, Float.parseFloat(strings.get(2))));
+        return entries;
     }
 
     private void setIds() {
@@ -97,11 +219,13 @@ public class Impact extends Fragment {
         addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
         addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
+        graphFrameLayout = view.findViewById(R.id.graphFrameLayout);
         netImpactTextView = view.findViewById(R.id.netImpactTextView);
         furnaceValueTextView = view.findViewById(R.id.furnaceValueTextView);
         acValueTextView = view.findViewById(R.id.acValueTextView);
         dailyValueTextView = view.findViewById(R.id.dailyValueTextView);
         carbonValueTextView = view.findViewById(R.id.carbonValueTextView);
+        graphActionButton = view.findViewById(R.id.graphActionButton);
         foodValueTextView = view.findViewById(R.id.foodValueTextView);
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
         furnaceImageView = view.findViewById(R.id.furnaceImageView);
@@ -114,6 +238,23 @@ public class Impact extends Fragment {
 
         rell1.setOnClickListener(view -> {
             ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
+        });
+        graphActionButton.setOnClickListener(view -> {
+            if (isCompleteInterview()) {
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
+                    Intent intent = new Intent(getActivity(), AddUserInfoScreen.class);
+                    // intent.putExtra("id", id);
+                    intent.putExtra("isFromCarbonNeutral", true);
+                    intent.putExtra("quantity", 1);
+                    intent.putExtra("number_of_trees", String.valueOf(carbonNeutralModel.treetocarbonneutral));
+                    intent.putExtra("amount", Double.valueOf(String.valueOf(carbonNeutralModel.treetocarbonneutral * carbonNeutralModel.amount)));
+                    intent.putExtra("originalAmount", Double.valueOf(String.valueOf(carbonNeutralModel.amount)));
+                    startActivityForResult(intent, 121);
+                } else {
+                    shareCarbonNeutral();
+                }
+            }
+
         });
 
         rell2.setOnClickListener(view -> {
@@ -427,6 +568,49 @@ public class Impact extends Fragment {
     public void setCarbonNeutral(CarbonNeutralModel carbonNeutralModel) {
         this.carbonNeutralModel = carbonNeutralModel;
         setData();
+        setChart();
+    }
+
+    public void shareCarbonNeutral() {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        ProgressDialog progressDialog = ProgressDialog.show(getActivity());
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
+                .setSocialMetaTagParameters(
+                        new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setDescription("Carbon Neutral")
+                                .setImageUrl(Uri.parse("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png"))
+                                .build())
+                .setAndroidParameters(
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
+                                .setMinimumVersion(1)
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
+                                .build())
+                .setIosParameters(
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setMinimumVersion("1.0")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
+                                .build())
+                .buildShortDynamicLink()
+                .addOnCompleteListener(task -> {
+                    progressDialog.dismiss();
+                    if (task.isSuccessful()) {
+
+                        String shortLink = task.getResult().getShortLink().toString();
+
+                        Intent shareIntent = new Intent();
+                        shareIntent.setAction(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + "Carbon Neutral" + " badge. Come join me on Tree Canada Carbon Tracker to get amazing badges.\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                    }
+                });
     }
 
     @Override
@@ -505,8 +689,10 @@ public class Impact extends Fragment {
         if (yeartodateModel != null) {
             netImpact = totalImpact - Double.parseDouble(yeartodateModel.tree_saving);
             netImpactTextView.setText((int) Math.ceil((netImpact)) + getActivity().getString(R.string.kg));
+            netImpactValue = (int) Math.ceil((netImpact)) + getActivity().getString(R.string.kg);
         } else {
             netImpactTextView.setText("0.0" + getActivity().getString(R.string.kg));
+            netImpactValue = "0.0" + getActivity().getString(R.string.kg);
         }
 
         if (carbonNeutralModel != null &&
@@ -522,13 +708,14 @@ public class Impact extends Fragment {
             }
         }
         totalImpactTextView.setText((int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg));
-
+        totalImpactValue = (int) Math.ceil((totalImpact)) + getActivity().getString(R.string.kg);
         furnaceValueTextView.setText((int) Math.ceil(valueEstimatedGhgFurnace) + getActivity().getString(R.string.kg));
         acValueTextView.setText((int) Math.ceil(valueEstimatedGhgAC) + getActivity().getString(R.string.kg));
         foodValueTextView.setText((int) Math.ceil(foodValue) + getActivity().getString(R.string.kg));
         flightValueTextView.setText((int) Math.ceil(flightValue) + getActivity().getString(R.string.kg));
         dailyValueTextView.setText((int) Math.ceil(averageValue) + getActivity().getString(R.string.kg));
         carbonValueTextView.setText(footPrint + getActivity().getString(R.string.kg));
+
     }
 
     private Double getNetImpact() {
@@ -573,8 +760,50 @@ public class Impact extends Fragment {
         intent.putExtra("netImpact", netImpact);
         intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
         intent.putExtra("refreshUser", refreshUser);
+        intent.putExtra("totalImpactValue", totalImpactValue);
+        intent.putExtra("netImpactValue", netImpactValue);
         startActivityForResult(intent, 128);
 
         refreshUser = false;
+    }
+
+    @Override
+    public void onChartGestureStart(MotionEvent me, ChartTouchListener.ChartGesture lastPerformedGesture) {
+
+    }
+
+    @Override
+    public void onChartGestureEnd(MotionEvent me, ChartTouchListener.ChartGesture lastPerformedGesture) {
+        chart.highlightValues(null);
+    }
+
+    @Override
+    public void onChartLongPressed(MotionEvent me) {
+
+    }
+
+    @Override
+    public void onChartDoubleTapped(MotionEvent me) {
+
+    }
+
+    @Override
+    public void onChartSingleTapped(MotionEvent me) {
+
+    }
+
+    @Override
+    public void onChartFling(MotionEvent me1, MotionEvent me2, float velocityX, float velocityY) {
+
+    }
+
+    @Override
+    public void onChartScale(MotionEvent me, float scaleX, float scaleY) {
+
+    }
+
+    @Override
+    public void onChartTranslate(MotionEvent me, float dX, float dY) {
+
     }
 }

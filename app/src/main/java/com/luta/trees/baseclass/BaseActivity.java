@@ -310,6 +310,15 @@ public class BaseActivity extends AppCompatActivity {
 
         }
     }
+    public void buyNowForCarbonNeutral(Context context, BuyNowModel buyNowModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postServiceCall("carbonneutral/buynow", buyNowModel, authToken);
+            servicecall(context, call, tag);
+
+        }
+    }
 
     public void readallmessages(Context context, String tag) {
         if (context != null && !isDestroyed()) {

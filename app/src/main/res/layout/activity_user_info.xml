@@ -26,12 +26,12 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:padding="11dp"
             android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint"
-            android:contentDescription="@string/app_name" />
+            app:tint="@color/headertint" />
 
         <View
             android:layout_width="match_parent"
@@ -41,19 +41,69 @@
     </RelativeLayout>
 
     <ScrollView
-        android:fillViewport="true"
-        android:layout_below="@id/topLayout"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:layout_below="@id/topLayout"
+        android:fillViewport="true">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
+            <RelativeLayout
+                android:id="@+id/showPlantInfoRelativeLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:id="@+id/showPlantInfoTextView1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="Your about of 10 plant trees.It cost you about $200"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:id="@+id/showPlantInfoTextView2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/showPlantInfoTextView1"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginTop="15dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:text="Or"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:id="@+id/showPlantInfoTextView3"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_below="@+id/showPlantInfoTextView2"
+                    android:layout_marginHorizontal="15dp"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:background="@drawable/edittext_background"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:paddingHorizontal="15dp"
+                    android:text="Select Your Own Quantity"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+            </RelativeLayout>
+
             <EditText
                 android:id="@+id/nameEditText"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
+                android:layout_below="@+id/showPlantInfoRelativeLayout"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
@@ -97,9 +147,9 @@
                 android:id="@+id/identifyRelativeLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
                 android:layout_below="@+id/relativeLayoutAge"
-                android:layout_marginTop="15dp">
+                android:layout_marginTop="15dp"
+                android:visibility="gone">
 
                 <EditText
                     android:id="@+id/phoneNumEditText"
@@ -123,49 +173,49 @@
                 android:id="@+id/billingDetailsTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:gravity="center"
+                android:layout_below="@+id/identifyRelativeLayout"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="20dp"
-                android:visibility="gone"
-                android:layout_below="@+id/identifyRelativeLayout"
+                android:fontFamily="@font/poppins_bold"
+                android:gravity="center"
                 android:text="@string/str_billing_details"
                 android:textColor="@color/headertint"
-                android:textSize="15dp" />
+                android:textSize="15dp"
+                android:visibility="gone" />
 
             <EditText
                 android:id="@+id/shippingNameEditText"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
+                android:layout_below="@+id/billingDetailsTextView"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="10dp"
-                android:layout_below="@+id/billingDetailsTextView"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:hint="@string/str_billing_name"
-                android:visibility="gone"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <EditText
                 android:id="@+id/line1EditText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="80dp"
+                android:layout_below="@+id/shippingNameEditText"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="15dp"
-                android:padding="10dp"
-                android:layout_below="@+id/shippingNameEditText"
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="@string/str_address"
                 android:gravity="start"
+                android:hint="@string/str_address"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences|textImeMultiLine|textMultiLine"
+                android:minHeight="80dp"
+                android:padding="10dp"
                 android:paddingHorizontal="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
@@ -181,13 +231,13 @@
                 android:background="@drawable/edittext_background"
                 android:fontFamily="@font/poppins_regular"
                 android:hint="@string/str_apt_suite_etc"
-                android:visibility="gone"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <EditText
                 android:id="@+id/cityEditText"
@@ -213,29 +263,29 @@
                 android:layout_below="@+id/cityEditText"
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="15dp"
-                android:visibility="gone"
                 android:background="@drawable/edittext_background"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="@string/str_country"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="@string/str_country"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="15dp"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <com.luta.trees.utils.NDSpinner
                 android:id="@+id/provinceSpinner"
                 android:layout_width="match_parent"
                 android:layout_height="40dp"
-                android:dropDownWidth="match_parent"
+                android:layout_below="@id/countryEditText"
                 android:layout_marginStart="15dp"
-                android:layout_marginEnd="15dp"
                 android:layout_marginTop="15dp"
+                android:layout_marginEnd="15dp"
                 android:background="@drawable/grey_box"
-                android:layout_below="@id/countryEditText" />
+                android:dropDownWidth="match_parent" />
 
             <EditText
                 android:id="@+id/stateEditText"
@@ -245,10 +295,10 @@
                 android:layout_marginHorizontal="15dp"
                 android:layout_marginTop="15dp"
                 android:background="@drawable/edittext_background"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="@string/str_state_province"
                 android:focusable="false"
                 android:focusableInTouchMode="false"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="@string/str_state_province"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingHorizontal="15dp"
@@ -260,11 +310,11 @@
             <ImageView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:padding="14dp"
-                android:layout_marginTop="15dp"
-                android:layout_alignParentEnd="true"
                 android:layout_below="@id/countryEditText"
+                android:layout_alignParentEnd="true"
+                android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
+                android:padding="14dp"
                 android:src="@drawable/drop_down" />
 
             <EditText
@@ -283,6 +333,7 @@
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
+
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/addAddress"

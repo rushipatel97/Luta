@@ -191,6 +191,7 @@
     <string name="signup">Signup</string>
     <string name="full_name">Full Name</string>
     <string name="thank_you_nproof_of_purchase_uploaded">Thank You!\nProof of Purchase Uploaded</string>
+    <string name="str_well_done_desc">You are carbon neutral for this year.</string>
     <string name="got_it">Got it!</string>
     <string name="finance">Finance</string>
     <string name="fuel">Fuel</string>
@@ -233,6 +234,8 @@
     <string name="take_your_daily_ghg_challenge">Take your daily GHG challenge</string>
     <string name="add_data">Add Data</string>
     <string name="total_emissions">Total Emissions</string>
+    <string name="str_total_price">Total Price:</string>
+    <string name="str_total_payable">Total Payable:</string>
     <string name="_0kms">0kms</string>
     <string name="total_kms_travelled">Total Kms Travelled</string>
     <string name="luta">Carbon Tracker</string>
@@ -567,6 +570,9 @@
     <string name="net_impact">Net Impact</string>
     <string name="air_conditioner">Air Conditioner</string>
     <string name="daily_commute">Daily Commute</string>
+    <string name="str_price_per_qty">Price (Per Unit):</string>
+    <string name="str_number_of_trees_per_unit">Number Of Trees (Per Unit):</string>
+    <string name="str_enter_qty">Enter Quantity</string>
     <string name="str_carbon">Carbon</string>
     <string name="str_carbon_neutral">Carbon Neutral</string>
     <string name="do_you_control_your_furnace">Do you control your furnace?</string>
@@ -602,6 +608,7 @@
     <string name="my_branch">My Branch</string>
     <string name="search_by_name">Search by name</string>
     <string name="search_branch">Search branch</string>
+    <string name="str_enter_tree_qty">Enter Tree Quantity</string>
     <string name="start_text">Start</string>
     <string name="confirm_location">Tree Canada Carbon Tracker app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature.\n\nThis app does not capture your location for any purpose other than automating calculation of your carbon emissions.</string>
     <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
@@ -646,6 +653,7 @@
     <string name="str_d">D |</string>
     <string name="str_quizzes">Quizzes</string>
     <string name="str_plant_trees">Plant Trees</string>
+    <string name="str_information">Information</string>
     <string name="str_air_travel_impact">Air Travel Impact</string>
     <string name="str_followers">Followers</string>
     <string name="str_this_week">This Week</string>
@@ -768,6 +776,7 @@
     <string name="str_share">Share</string>
     <string name="str_users_earn_badges_every_time_they_engage_into_the_application">Users earn badges every time they engage into the application.</string>
     <string name="str_well_done">Well Done</string>
+    <string name="str_cheers">Cheers!!!</string>
     <string name="str_lorem_ipsum_has_been_the_industry">Lorem Ipsum has been the industry\'s std asd standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</string>
     <string name="str_users_earn_points_every_time_they_engage">Users earn points every time they engage on the Tree Canada Carbon Tracker Community Hub.</string>
     <string name="str_u2022_10_points_for_starting_a_new_post">• 10 Points - For starting a new post. \n• 5 Points - For posts being shared by others. \n• 5 Points - For gaining a new follower. \n• 2 Points - For receiving each comment on their post. \n• 2 Points - For commenting on someone else’s post. \n• 1 Point - For receiving each like on their post. \n• 1 Point – For following others. \n• 1 Point - For liking someone else’s post.</string>
@@ -804,4 +813,11 @@
     <string name="str_arrival_airport">Arrival Airport</string>
     <string name="str_enter_group_name">Enter Group Name</string>
     <string name="facebook_app_id">508125416890737</string>
+    <string name="str_buy_now">Buy Now</string>
+    <string name="str_select_option">Please Select Your Option</string>
+    <string name="str_go_to_carbon_neutral">Go Carbon Neutral</string>
+    <string name="str_carbon_neutral_badge">Carbon Neutral Badge</string>
+    <string name="str_congratulations">Congratulations!</string>
+    <string name="str_graph_title1">Estimated Average Emission</string>
+    <string name="str_graph_title2">(Tonnes per year)</string>
 </resources>

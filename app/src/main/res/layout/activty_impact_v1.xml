@@ -53,11 +53,202 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+            <LinearLayout
+                android:id="@+id/ytdLinearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="25dp"
+                android:baselineAligned="false"
+                android:gravity="center"
+                android:orientation="horizontal"
+                android:visibility="visible"
+                android:weightSum="2">
+
+                <RelativeLayout
+                    android:id="@+id/rell1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="160dp"
+                        android:layout_height="160dp">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="120dp"
+                            android:layout_marginStart="12.5dp"
+                            android:layout_marginTop="40dp"
+                            android:layout_marginEnd="12.5dp"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/impact11"
+                            android:tint="#346ECF" />
+
+                        <ImageView
+                            android:id="@+id/impact1"
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/impact1"
+                            android:tint="#E7EEF9" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/txt11"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="true"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="center"
+                                android:text="@string/total_impact"
+                                android:textColor="#346ECF"
+                                android:textSize="20dp" />
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/txt11"
+                                android:layout_centerHorizontal="true">
+
+                                <TextView
+                                    android:id="@+id/txt1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins_medium"
+                                    android:gravity="center"
+                                    android:text="@string/ytd"
+                                    android:textColor="#346ECF"
+                                    android:textSize="20dp" />
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginStart="5dp"
+                                    android:layout_marginTop="4dp"
+                                    android:layout_toEndOf="@+id/txt1"
+                                    android:contentDescription="@string/app_name"
+                                    android:fontFamily="@font/poppins_medium"
+                                    android:src="@drawable/infoi"
+                                    android:textSize="20dp"
+                                    app:tint="#346ECF" />
+                            </RelativeLayout>
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/totalImpactTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="45dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="100dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:textColor="@color/white"
+                            android:textSize="20dp" />
+                    </RelativeLayout>
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rell2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <RelativeLayout
+                        android:layout_width="160dp"
+                        android:layout_height="160dp">
+
+                        <ImageView
+                            android:layout_width="wrap_content"
+                            android:layout_height="120dp"
+                            android:layout_marginStart="12.5dp"
+                            android:layout_marginTop="40dp"
+                            android:layout_marginEnd="12.5dp"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/impact22"
+                            android:tint="#E67B29" />
+
+                        <ImageView
+                            android:id="@+id/impact2"
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="fitXY"
+                            android:src="@drawable/impact2"
+                            android:tint="#FCEFE6" />
+
+                        <RelativeLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="100dp"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/txt22"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="true"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="center"
+                                android:text="@string/net_impact"
+                                android:textColor="#E67B29"
+                                android:textSize="20dp" />
+
+                            <RelativeLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/txt22"
+                                android:layout_centerHorizontal="true">
+
+                                <TextView
+                                    android:id="@+id/txt2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins_medium"
+                                    android:gravity="center"
+                                    android:text="@string/ytd"
+                                    android:textColor="#E67B29"
+                                    android:textSize="20dp" />
+
+                                <ImageView
+                                    android:layout_width="20dp"
+                                    android:layout_height="20dp"
+                                    android:layout_marginStart="5dp"
+                                    android:layout_marginTop="4dp"
+                                    android:layout_toEndOf="@+id/txt2"
+                                    android:contentDescription="@string/app_name"
+                                    android:fontFamily="@font/poppins_medium"
+                                    android:src="@drawable/infoi"
+                                    android:textSize="20dp"
+                                    android:tint="#E67B29" />
+                            </RelativeLayout>
+                        </RelativeLayout>
+
+                        <TextView
+                            android:id="@+id/netImpactTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="45dp"
+                            android:layout_centerHorizontal="true"
+                            android:layout_marginTop="100dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:textColor="@color/white"
+                            android:textSize="20dp" />
+                    </RelativeLayout>
+                </RelativeLayout>
+            </LinearLayout>
+
             <RelativeLayout
                 android:id="@+id/linearLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
+                android:layout_below="@+id/ytdLinearLayout"
+                android:layout_marginTop="15dp"
                 android:gravity="center">
 
                 <RelativeLayout
@@ -83,8 +274,8 @@
                         android:layout_marginEnd="25dp"
                         android:contentDescription="@string/app_name"
                         android:scaleType="fitXY"
-                        android:tint="#FCEFE6"
-                        android:src="@drawable/impact2" />
+                        android:src="@drawable/impact2"
+                        android:tint="#FCEFE6" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -163,9 +354,9 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
-                android:visibility="gone"
                 android:background="@drawable/impact_rect"
-                android:gravity="center|start">
+                android:gravity="center|start"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView2"
@@ -212,9 +403,9 @@
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
-                android:visibility="gone"
                 android:background="@drawable/impact_rect"
-                android:gravity="center|start">
+                android:gravity="center|start"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView3"
@@ -245,10 +436,10 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/dailyTravelTextView"
                     android:layout_marginStart="24dp"
+                    android:layout_marginTop="-2dp"
                     android:layout_toEndOf="@+id/imageView3"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:layout_marginTop="-2dp"
                     android:textColor="#5B5B5B"
                     android:textSize="16dp" />
             </RelativeLayout>

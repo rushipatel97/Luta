@@ -18,6 +18,7 @@ import static com.luta.trees.utils.Commons.showSnackbar;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.Dialog;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -30,6 +31,8 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
+import android.view.Window;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -38,6 +41,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -105,6 +109,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private More more;
     private AskV1 ask;
     private int apiCounter;
+    private boolean isCarbonNeutralComplete=false;
     private int unread = 0;
     private int totalApiCount = 11;
     public AutoMobileAuditModel autoMobileAuditModel;
@@ -625,6 +630,17 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
                 setTab(2);
                 setTitleTextAndIcons(2);
+            } else if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
+                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                setTab(2);
+                setTitleTextAndIcons(2);
+                isCarbonNeutralComplete=false;
+                if (carbonNeutralModel != null && carbonNeutralModel.treetocarbonneutral <= 0) {
+                    String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                    isCarbonNeutralComplete=true;
+                    showCarbonNeutralCompleteDialog(number_of_trees);
+                }
             } else {
                 lastItem = rewardsTab;
                 setTab(3);
@@ -729,7 +745,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         intent.putExtra("questionId", Integer.parseInt(notification_id));
                         startActivityForResult(intent, 333);
                     }
-                } else if (unread > 0) {
+                } else if (!isCarbonNeutralComplete && unread > 0) {
                     unread = 0;
                     notificationTextView.setVisibility(View.GONE);
                     Intent intent = new Intent(this, NotificationScreen.class);
@@ -778,6 +794,43 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             }, 200);
         }
+    }
+
+    private void showCarbonNeutralCompleteDialog(String number_of_trees) {
+        BottomSheetDialog carbonNeutralBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        carbonNeutralBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_carbon_neutral_complete, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView shareButton = bottomSheetView.findViewById(R.id.shareButton);
+        TextView carbonNeutralInfoTextView1 = bottomSheetView.findViewById(R.id.carbonNeutralInfoTextView1);
+        carbonNeutralInfoTextView1.setText("You just planted " + number_of_trees + " tree(s) and earned a carbon neutral badge.");
+        closeImageView.setOnClickListener(view1 -> {
+            carbonNeutralBottomSheet.dismiss();
+        });
+        shareButton.setOnClickListener(view1 -> {
+            impactFrag.shareCarbonNeutral();
+            carbonNeutralBottomSheet.dismiss();
+        });
+
+        carbonNeutralBottomSheet.setCancelable(true);
+        carbonNeutralBottomSheet.setContentView(bottomSheetView);
+        carbonNeutralBottomSheet.show();
+        /*final Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_carbon_neutral_complete);
+        ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+        TextView shareButton = dialog.findViewById(R.id.shareButton);
+        closeImageView.setOnClickListener(view1 -> {
+            dialog.dismiss();
+        });
+        shareButton.setOnClickListener(view1 -> {
+            impactFrag.shareCarbonNeutral();
+            dialog.dismiss();
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();*/
     }
 
     @Override

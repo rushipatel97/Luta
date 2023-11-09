@@ -15,6 +15,7 @@ public class CarbonNeutralModel implements Parcelable {
     public double footprint;
     public double averageimpact;
     public int treetocarbonneutral;
+    public int amount;
     public CarbonNeutralModel(){
 
     }
@@ -22,6 +23,7 @@ public class CarbonNeutralModel implements Parcelable {
         this.footprint = in.readInt();
         this.averageimpact = in.readInt();
         this.treetocarbonneutral = in.readInt();
+        this.amount = in.readInt();
     }
 
     public static final Creator<CarbonNeutralModel> CREATOR = new Creator<CarbonNeutralModel>() {
@@ -51,12 +53,14 @@ public class CarbonNeutralModel implements Parcelable {
     private void decodeJson(JsonObject jsonObject) {
         footprint = Commons.getJsonDouble(jsonObject, "footprint");
         treetocarbonneutral = Commons.getJsonInt(jsonObject, "treetocarbonneutral");
+        amount = Commons.getJsonInt(jsonObject, "amount");
         averageimpact = Commons.getJsonDouble(jsonObject, "averageimpact");
     }
 
     @Override
     public void writeToParcel(@NonNull Parcel dest, int i) {
         dest.writeInt(this.treetocarbonneutral);
+        dest.writeInt(this.amount);
         dest.writeDouble(this.footprint);
         dest.writeDouble(this.averageimpact);
     }

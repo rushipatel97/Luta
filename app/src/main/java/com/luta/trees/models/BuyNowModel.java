@@ -38,6 +38,8 @@ public class BuyNowModel implements Parcelable {
     public String card_exp_year;
     public String card_cvv;
     public int quantity;
+    public Double amount;
+    public int number_of_trees;
     public int fk_donation_id;
 
     @Override
@@ -72,6 +74,8 @@ public class BuyNowModel implements Parcelable {
         dest.writeString(this.card_cvv);
         dest.writeInt(this.quantity);
         dest.writeInt(this.fk_donation_id);
+        dest.writeInt(this.number_of_trees);
+        dest.writeDouble(this.amount);
     }
 
     public void readFromParcel(Parcel source) {
@@ -100,6 +104,8 @@ public class BuyNowModel implements Parcelable {
         this.card_cvv = source.readString();
         this.quantity = source.readInt();
         this.fk_donation_id = source.readInt();
+        this.number_of_trees = source.readInt();
+        this.amount = source.readDouble();
     }
 
     public BuyNowModel() {
@@ -131,6 +137,8 @@ public class BuyNowModel implements Parcelable {
         this.card_cvv = in.readString();
         this.quantity = in.readInt();
         this.fk_donation_id = in.readInt();
+        this.number_of_trees = in.readInt();
+        this.amount = in.readDouble();
     }
 
     public static final Creator<BuyNowModel> CREATOR = new Creator<BuyNowModel>() {

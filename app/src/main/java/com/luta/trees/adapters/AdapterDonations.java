@@ -20,6 +20,7 @@ import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.activities.DonationsScreen;
+import com.luta.trees.interfaces.PlanSelectionInterface;
 import com.luta.trees.models.CampaignModel;
 import com.luta.trees.models.DonationsModel;
 
@@ -76,8 +77,28 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
         holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
 
         holder.itemView.setOnClickListener(v -> {
-
-            if (selectedIndex == -1) {
+            Boolean isCheck = holder.radioButton.isChecked();
+            PlanSelectionInterface planSelectionInterface = (PlanSelectionInterface) context;
+            if (!isCheck) {
+                //holder.radioButton.setChecked(true);
+                selectedIndex = holder.getAbsoluteAdapterPosition();
+                int quantity = 1;
+               /* if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
+                    quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
+                } else {
+                    ((DonationsScreen) context).showMessage("Please enter quantity");
+                    return;
+                }*/
+                donations.get(selectedIndex).quantity = quantity;
+                planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, quantity, donationsModel.number_of_trees, (quantity * donationsModel.amount));
+                notifyItemChanged(selectedIndex);
+            } else {
+               // holder.radioButton.setChecked(false);
+                selectedIndex = -1;
+                planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, 0, donationsModel.number_of_trees, 0.0);
+                notifyDataSetChanged();
+            }
+           /* if (selectedIndex == -1) {
                 ((DonationsScreen) context).showMessage("Please select any one");
                 return;
             }
@@ -100,7 +121,7 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             intent.putExtra("quantity", quantity);
             intent.putExtra("number_of_trees", donationsModel.number_of_trees);
             intent.putExtra("amount", (quantity * donationsModel.amount));
-            ((Activity) (context)).startActivityForResult(intent, 121);
+            ((Activity) (context)).startActivityForResult(intent, 121);*/
         });
 
         if (selectedIndex == holder.getAbsoluteAdapterPosition()) {
@@ -118,10 +139,12 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
                 if (isChecked) {
                     selectedIndex = holder.getAbsoluteAdapterPosition();
                     int quantity = 1;
-                    if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
+                    /*if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
                         quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
-                    }
+                    }*/
                     donations.get(selectedIndex).quantity = quantity;
+                    PlanSelectionInterface planSelectionInterface = (PlanSelectionInterface) context;
+                    planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, quantity, donationsModel.number_of_trees, (quantity * donationsModel.amount));
                 }
                 notifyItemChanged(selectedIndex);
             }

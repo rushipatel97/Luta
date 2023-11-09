@@ -48,9 +48,13 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     private TextView acSavingsTextView;
     private TextView plantedTreesSavingsTextView;
     private TextView impactReducedTextView;
+    private TextView totalImpactTextView;
+    private TextView netImpactTextView;
     private RelativeLayout rel1;
     private RelativeLayout rel2;
     private RelativeLayout rel3;
+    private String netImpactValue;
+    private String totalImpactValue;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -65,6 +69,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         acSavingsTextView = findViewById(R.id.acSavingsTextView);
         plantedTreesSavingsTextView = findViewById(R.id.plantedTreesSavingsTextView);
         impactReducedTextView = findViewById(R.id.impactReducedTextView);
+        totalImpactTextView = findViewById(R.id.totalImpactTextView);
+        netImpactTextView = findViewById(R.id.netImpactTextView);
         rel1 = findViewById(R.id.rel1);
         rel2 = findViewById(R.id.rel2);
         rel3 = findViewById(R.id.rel3);
@@ -76,7 +82,10 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
         userModel = getIntent().getParcelableExtra("userModel");
         refreshUser = getIntent().getBooleanExtra("refreshUser", false);
-
+        netImpactValue=getIntent().getStringExtra("netImpactValue");
+        totalImpactValue=getIntent().getStringExtra("totalImpactValue");
+        totalImpactTextView.setText(totalImpactValue);
+        netImpactTextView.setText(netImpactValue);
         setYearToDate();
 
         if (refreshUser) {

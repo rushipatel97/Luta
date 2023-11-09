@@ -1,20 +1,22 @@
 package com.luta.trees.activities;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 
-import com.facebook.common.Common;
 import com.google.gson.JsonElement;
-import com.googlecode.mp4parser.authoring.Edit;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -27,6 +29,10 @@ import java.util.ArrayList;
 
 public class AddUserInfoScreen extends BaseActivity implements ResponseInterface {
     private boolean isFirst = true;
+    private boolean isFromCarbonNeutral = false;
+    RelativeLayout showPlantInfoRelativeLayout;
+    double amountForCarbonNeutral = 0.0;
+    String no_off_trees;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -49,6 +55,10 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         EditText cityEditText = findViewById(R.id.cityEditText);
         EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         NDSpinner provinceSpinner = findViewById(R.id.provinceSpinner);
+        showPlantInfoRelativeLayout = findViewById(R.id.showPlantInfoRelativeLayout);
+        TextView showPlantInfoTextView1 = findViewById(R.id.showPlantInfoTextView1);
+        TextView showPlantInfoTextView3 = findViewById(R.id.showPlantInfoTextView3);
+        TextView showPlantInfoTextView2 = findViewById(R.id.showPlantInfoTextView2);
 
         String fullNameStr = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         String emailStr = LutaPreferences.getInstance().getPref().getString(Commons.email, "");
@@ -75,7 +85,50 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, provinces);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         provinceSpinner.setAdapter(spinnerAdapter);
+        isFromCarbonNeutral = getIntent().getBooleanExtra("isFromCarbonNeutral", false);
 
+        amountForCarbonNeutral = getIntent().getDoubleExtra("amount", 0.0);
+        no_off_trees = getIntent().getStringExtra("number_of_trees");
+
+        if (isFromCarbonNeutral) {
+            showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+            showPlantInfoTextView2.setVisibility(View.VISIBLE);
+            showPlantInfoTextView3.setVisibility(View.VISIBLE);
+        } else {
+            showPlantInfoTextView1.setText("Congratulations you are planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+            showPlantInfoTextView2.setVisibility(View.GONE);
+            showPlantInfoTextView3.setVisibility(View.GONE);
+        }
+        showPlantInfoTextView3.setOnClickListener(view -> {
+            line1EditText.clearFocus();
+            cityEditText.clearFocus();
+            postalCodeEditText.clearFocus();
+            final Dialog dialog = new Dialog(AddUserInfoScreen.this);
+            dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+            dialog.setCancelable(false);
+            dialog.setContentView(R.layout.popup_select_qty_tree);
+            ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+            EditText treeQtyEditText = dialog.findViewById(R.id.treeQtyEditText);
+            AppCompatButton submitQtyBtn = dialog.findViewById(R.id.submitQtyBtn);
+            closeImageView.setOnClickListener(view1 -> {
+                Commons.hideKeyboard(AddUserInfoScreen.this);
+                dialog.dismiss();
+            });
+            submitQtyBtn.setOnClickListener(view1 -> {
+                String noOfTrees = treeQtyEditText.getText().toString().trim();
+                if (!noOfTrees.isEmpty()) {
+                    no_off_trees = noOfTrees;
+                    Double tempAmount = getIntent().getDoubleExtra("originalAmount", 0.0);
+                    amountForCarbonNeutral = tempAmount * Double.valueOf(no_off_trees);
+                    showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+                    setResult(RESULT_OK);
+                    Commons.hideKeyboard(this);
+                    dialog.dismiss();
+                }
+            });
+            dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+            dialog.show();
+        });
         provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
@@ -97,7 +150,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             String nameEditTextStr = nameEditText.getText().toString().trim();
             String emailEditTextStr = emailEditText.getText().toString().trim();
             //String phoneNumEditTextStr = phoneNumEditText.getText().toString().trim();
-           // String shippingNameEditTextStr = shippingNameEditText.getText().toString().trim();
+            // String shippingNameEditTextStr = shippingNameEditText.getText().toString().trim();
             String line1EditTextStr = line1EditText.getText().toString().trim();
             //String line2EditTextStr = line2EditText.getText().toString().trim();
             //String countryEditTextStr = countryEditText.getText().toString().trim();
@@ -177,12 +230,25 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             buyNowModel.billing_postal_code = postalCodeEditTextStr;
             buyNowModel.quantity = quantity;
             buyNowModel.fk_donation_id = id;
+            if (isFromCarbonNeutral) {
+                buyNowModel.number_of_trees = Integer.parseInt(no_off_trees);
+                buyNowModel.amount = amountForCarbonNeutral;
+                Intent intent = new Intent(this, AddPaymentScreen.class);
+                intent.putExtra("buyNowModel", buyNowModel);
+                intent.putExtra("isFromCarbonNeutral", isFromCarbonNeutral);
+                intent.putExtra("amount", amountForCarbonNeutral);
+                intent.putExtra("number_of_trees", no_off_trees);
+                startActivityForResult(intent, 111);
+            } else {
+                buyNowModel.number_of_trees = 0;
+                buyNowModel.amount = 0.0;
+                Intent intent = new Intent(this, AddPaymentScreen.class);
+                intent.putExtra("buyNowModel", buyNowModel);
+                intent.putExtra("amount", getIntent().getDoubleExtra("amount", 0.0));
+                intent.putExtra("number_of_trees", getIntent().getStringExtra("number_of_trees"));
+                startActivityForResult(intent, 111);
+            }
 
-            Intent intent = new Intent(this, AddPaymentScreen.class);
-            intent.putExtra("buyNowModel", buyNowModel);
-            intent.putExtra("amount", getIntent().getDoubleExtra("amount", 0.0));
-            intent.putExtra("number_of_trees", getIntent().getStringExtra("number_of_trees"));
-            startActivityForResult(intent, 111);
         });
     }
 
