@@ -483,6 +483,12 @@
     <string name="other">Other</string>
     <string name="provide_valid_postal">Please provide a valid postal code.</string>
     <string name="yes">Yes</string>
+    <string name="str_netural_gas_furnace">Natural Gas Furnace</string>
+    <string name="str_electric_furnace">Electric Furnace</string>
+    <string name="str_baseboard">Electric Baseboard</string>
+    <string name="str_heat_pump">Heat Pump</string>
+    <string name="str_oil_furnace">Oil Furnace</string>
+    <string name="str_dont_control_heating">I don’t control my heating</string>
     <string name="no">No</string>
     <string name="logout">Are you sure you want to logout?</string>
     <string name="deleteaccount">Are you sure you want to delete your account?</string>
@@ -527,8 +533,11 @@
     <string name="alert_delete">Are you sure you want to delete this question? It is not reversible.</string>
     <string name="do_you_control_your_ac">Do you control your AC?</string>
     <string name="what_type_of_building_you_live_in">What type of building do you live in?</string>
+    <string name="what_type_of_heat_punp_use">What type of heat pump you use?</string>
     <string name="single_family_detached">Single Family Detached</string>
     <string name="single_family_attached">Single Family Attached</string>
+    <string name="str_heat_pump_gas_backup">Heat pump with gas backup</string>
+    <string name="str_heat_pump_electric_backup">Heat pump with electric backup</string>
     <string name="apartment">Apartment/Condo</string>
     <string name="profile">Profile</string>
     <string name="str_rankings">Rankings</string>
@@ -593,6 +602,7 @@
     <string name="air_travel">Air Travel</string>
     <string name="daily_commute_impact">Daily Commute Impact</string>
     <string name="furnace_impact">Furnace Impact</string>
+    <string name="furnace_calculator">Furnace Calculator</string>
     <string name="air_conditioner_impact">Air Conditioner Impact</string>
     <string name="food_impact">Food Impact</string>
     <string name="air_travel_impact">Air Travel Impact</string>
@@ -618,6 +628,7 @@
     <string name="do_you_make_influence_upgrade_furnace">Do you make/influence upgrade decisions regarding your furnace?</string>
     <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
     <string name="rbc_email">Email</string>
+    <string name="str_heat_home_que">How do you heat your home?</string>
     <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your email for the verification link.</string>
     <string name="my_actions_plant_trees">Tree Canada Carbon Tracker is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
     <string name="verify_account">Verify Account</string>
@@ -690,6 +701,7 @@
     <string name="str_in_which_province_or_territory_do_you_live">In which province or territory do you live?</string>
     <string name="str_what_is_your_age">What is your age?</string>
     <string name="str_i_identify_as">I identify as:</string>
+    <string name="str_which_province_in_live">What province do you live in?</string>
     <string name="str_this_information_will_help_us_in_making_the_app_more_relevant_to_your_needs">This information will help us in making the app more relevant to your needs.</string>
     <string name="str_video">Video</string>
     <string name="str_wealth_management_canada">Wealth Management Canada</string>

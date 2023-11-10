@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/headerbackground">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/furnace_impact"
+            android:textColor="@color/headertint"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/appGreen" />
+
+        <TextView
+            android:id="@+id/skipTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/skip"
+            android:textColor="@color/headertint"
+            android:textSize="14dp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/queTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topLayout"
+        android:layout_alignParentStart="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center"
+        android:text="@string/str_which_province_in_live"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp" />
+
+    <com.luta.trees.utils.NDSpinner
+        android:id="@+id/provinceSpinner"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/grey_box"
+        android:dropDownWidth="match_parent" />
+
+    <EditText
+        android:id="@+id/provinceEditText"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:background="@drawable/edittext_background"
+        android:focusable="false"
+        android:focusableInTouchMode="false"
+        android:fontFamily="@font/poppins_regular"
+        android:hint="@string/enter_your_province"
+        android:paddingStart="10dp"
+        android:paddingEnd="20dp"
+        android:textColor="@color/black"
+        android:textColorHint="@color/hint"
+        android:textSize="12dp" />
+
+    <ImageView
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="15dp"
+        android:padding="14dp"
+        android:src="@drawable/drop_down" />
+
+    <TextView
+        android:id="@+id/queTextView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/provinceEditText"
+        android:layout_alignParentStart="true"
+        android:layout_centerHorizontal="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
+        android:fontFamily="@font/poppins_bold"
+        android:gravity="center|start"
+        android:text="@string/str_heat_home_que"
+        android:textColor="@color/appGreen"
+        android:textSize="14dp" />
+
+    <ImageView
+        android:id="@+id/naturalGasFurnaceIV"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView2"
+        android:layout_marginStart="15dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/selected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/naturalGasFurnaceTV"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/queTextView2"
+        android:layout_marginStart="5dp"
+        android:layout_toEndOf="@id/naturalGasFurnaceIV"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_netural_gas_furnace"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/electricFurnaceIv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/naturalGasFurnaceIV"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/electricFurnaceTv"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/naturalGasFurnaceTV"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/electricFurnaceIv"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_electric_furnace"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/electricBaseBoardIv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/electricFurnaceIv"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/electricBaseBoardTv"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/electricFurnaceTv"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/electricBaseBoardIv"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_baseboard"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/heatPumpIv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/electricBaseBoardIv"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/heatPumpTv"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/electricBaseBoardTv"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/heatPumpIv"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_heat_pump"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/oliFurnaceIv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/heatPumpIv"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/oliFurnaceTv"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/heatPumpTv"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/oliFurnaceIv"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_oil_furnace"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <ImageView
+        android:id="@+id/dontControlHeatingIv"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_below="@id/oliFurnaceIv"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="5dp"
+        android:contentDescription="@string/app_name"
+        android:padding="10dp"
+        android:src="@drawable/unselected_radio_button"
+        android:tint="@color/appGreen" />
+
+    <TextView
+        android:id="@+id/dontControlHeatingTv"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_below="@id/oliFurnaceTv"
+        android:layout_marginStart="5dp"
+        android:layout_marginTop="5dp"
+        android:layout_toEndOf="@id/dontControlHeatingIv"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center|start"
+        android:text="@string/str_dont_control_heating"
+        android:textColor="@color/textGrey"
+        android:textSize="13dp" />
+
+    <TextView
+        android:id="@+id/nextButton"
+        android:layout_width="match_parent"
+        android:layout_height="45dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="15dp"
+        android:layout_marginEnd="15dp"
+        android:layout_marginBottom="15dp"
+        android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/next"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+
+</RelativeLayout>
