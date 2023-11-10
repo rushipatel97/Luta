@@ -64,6 +64,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
         TextView pricePerQtyTextView = dialog.findViewById(R.id.pricePerQtyTextView);
         TextView totalPriceTextView = dialog.findViewById(R.id.totalPriceTextView);
         TextView numberOfTreesTextView = dialog.findViewById(R.id.numberOfTreesTextView);
+        TextView totalNumberOfTreesTextView = dialog.findViewById(R.id.totalNumberOfTreesTextView);
         AppCompatButton nextQtyBtn = dialog.findViewById(R.id.nextQtyBtn);
 
         closeImageView.setOnClickListener(view1 -> {
@@ -90,6 +91,8 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
                     quantity = Integer.parseInt(inputText);
                     double totalAmount = quantity * amount;
                     totalPriceTextView.setText("$" + totalAmount);
+                    totalNumberOfTreesTextView.setText("" + quantity * Integer.parseInt(number_of_trees));
+
                 }
             }
         });

@@ -13,6 +13,8 @@ import java.util.ArrayList;
 
 public class CarbonNeutralModel implements Parcelable {
     public double footprint;
+    public double totalimpact;
+    public double treesaving;
     public double averageimpact;
     public int treetocarbonneutral;
     public int amount;
@@ -21,6 +23,8 @@ public class CarbonNeutralModel implements Parcelable {
     }
     protected CarbonNeutralModel(Parcel in) {
         this.footprint = in.readInt();
+        this.totalimpact = in.readInt();
+        this.treesaving = in.readInt();
         this.averageimpact = in.readInt();
         this.treetocarbonneutral = in.readInt();
         this.amount = in.readInt();
@@ -52,6 +56,8 @@ public class CarbonNeutralModel implements Parcelable {
     }
     private void decodeJson(JsonObject jsonObject) {
         footprint = Commons.getJsonDouble(jsonObject, "footprint");
+        totalimpact = Commons.getJsonDouble(jsonObject, "totalimpact");
+        treesaving = Commons.getJsonDouble(jsonObject, "treesaving");
         treetocarbonneutral = Commons.getJsonInt(jsonObject, "treetocarbonneutral");
         amount = Commons.getJsonInt(jsonObject, "amount");
         averageimpact = Commons.getJsonDouble(jsonObject, "averageimpact");
@@ -62,6 +68,8 @@ public class CarbonNeutralModel implements Parcelable {
         dest.writeInt(this.treetocarbonneutral);
         dest.writeInt(this.amount);
         dest.writeDouble(this.footprint);
+        dest.writeDouble(this.totalimpact);
         dest.writeDouble(this.averageimpact);
+        dest.writeDouble(this.treesaving);
     }
 }

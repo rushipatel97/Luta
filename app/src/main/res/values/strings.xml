@@ -572,6 +572,7 @@
     <string name="daily_commute">Daily Commute</string>
     <string name="str_price_per_qty">Price (Per Unit):</string>
     <string name="str_number_of_trees_per_unit">Number Of Trees (Per Unit):</string>
+    <string name="str_total_trees">Total Trees:</string>
     <string name="str_enter_qty">Enter Quantity</string>
     <string name="str_carbon">Carbon</string>
     <string name="str_carbon_neutral">Carbon Neutral</string>
@@ -818,6 +819,6 @@
     <string name="str_go_to_carbon_neutral">Go Carbon Neutral</string>
     <string name="str_carbon_neutral_badge">Carbon Neutral Badge</string>
     <string name="str_congratulations">Congratulations!</string>
-    <string name="str_graph_title1">Estimated Average Emission</string>
-    <string name="str_graph_title2">(Tonnes per year)</string>
+    <string name="str_graph_title1">Estimated Average Emissions</string>
+    <string name="str_graph_title2">(Tons/year)</string>
 </resources>

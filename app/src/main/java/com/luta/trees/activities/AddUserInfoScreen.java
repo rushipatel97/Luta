@@ -92,8 +92,8 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
 
         if (isFromCarbonNeutral) {
             showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
-            showPlantInfoTextView2.setVisibility(View.VISIBLE);
-            showPlantInfoTextView3.setVisibility(View.VISIBLE);
+            showPlantInfoTextView2.setVisibility(View.GONE);
+            showPlantInfoTextView3.setVisibility(View.GONE);
         } else {
             showPlantInfoTextView1.setText("Congratulations you are planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
             showPlantInfoTextView2.setVisibility(View.GONE);

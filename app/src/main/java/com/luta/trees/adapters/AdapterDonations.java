@@ -1,27 +1,18 @@
 package com.luta.trees.adapters;
 
-import android.app.Activity;
 import android.content.Context;
-import android.content.Intent;
-import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.RadioButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatImageView;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.luta.trees.R;
-import com.luta.trees.activities.AddUserInfoScreen;
-import com.luta.trees.activities.DonationsScreen;
 import com.luta.trees.interfaces.PlanSelectionInterface;
-import com.luta.trees.models.CampaignModel;
 import com.luta.trees.models.DonationsModel;
 
 import java.util.ArrayList;
@@ -80,48 +71,16 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             Boolean isCheck = holder.radioButton.isChecked();
             PlanSelectionInterface planSelectionInterface = (PlanSelectionInterface) context;
             if (!isCheck) {
-                //holder.radioButton.setChecked(true);
+                if (selectedIndex > -1) {
+                    notifyItemChanged(selectedIndex);
+                }
                 selectedIndex = holder.getAbsoluteAdapterPosition();
                 int quantity = 1;
-               /* if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
-                    quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
-                } else {
-                    ((DonationsScreen) context).showMessage("Please enter quantity");
-                    return;
-                }*/
+
                 donations.get(selectedIndex).quantity = quantity;
                 planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, quantity, donationsModel.number_of_trees, (quantity * donationsModel.amount));
                 notifyItemChanged(selectedIndex);
-            } else {
-               // holder.radioButton.setChecked(false);
-                selectedIndex = -1;
-                planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, 0, donationsModel.number_of_trees, 0.0);
-                notifyDataSetChanged();
             }
-           /* if (selectedIndex == -1) {
-                ((DonationsScreen) context).showMessage("Please select any one");
-                return;
-            }
-
-            if (selectedIndex != holder.getAbsoluteAdapterPosition()) {
-                ((DonationsScreen) context).showMessage("Please select this option to continue");
-                return;
-            }
-
-            int quantity = 1;
-            if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
-                quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
-            } else {
-                ((DonationsScreen) context).showMessage("Please enter quantity");
-                return;
-            }
-
-            Intent intent = new Intent(context, AddUserInfoScreen.class);
-            intent.putExtra("id", donationsModel.id);
-            intent.putExtra("quantity", quantity);
-            intent.putExtra("number_of_trees", donationsModel.number_of_trees);
-            intent.putExtra("amount", (quantity * donationsModel.amount));
-            ((Activity) (context)).startActivityForResult(intent, 121);*/
         });
 
         if (selectedIndex == holder.getAbsoluteAdapterPosition()) {
@@ -139,9 +98,6 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
                 if (isChecked) {
                     selectedIndex = holder.getAbsoluteAdapterPosition();
                     int quantity = 1;
-                    /*if (!holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("") && !holder.quantityEditText.getText().toString().trim().equalsIgnoreCase("0")) {
-                        quantity = Integer.parseInt(holder.quantityEditText.getText().toString().trim());
-                    }*/
                     donations.get(selectedIndex).quantity = quantity;
                     PlanSelectionInterface planSelectionInterface = (PlanSelectionInterface) context;
                     planSelectionInterface.selectedPlanInfo(selectedIndex, donationsModel.id, quantity, donationsModel.number_of_trees, (quantity * donationsModel.amount));

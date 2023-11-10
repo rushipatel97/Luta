@@ -139,7 +139,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         ArrayList<String> doubles = new ArrayList<>();
         doubles.add("14.1");
-        doubles.add(String.valueOf(carbonNeutralModel.footprint));
+        doubles.add(String.valueOf(carbonNeutralModel.totalimpact));
         doubles.add(String.valueOf(carbonNeutralModel.averageimpact));
         XAxis xAxis = chart.getXAxis();
         ArrayList<BarEntry> entries = new ArrayList<>();

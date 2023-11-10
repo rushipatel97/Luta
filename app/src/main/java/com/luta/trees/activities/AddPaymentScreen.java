@@ -145,7 +145,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
                 Intent intent = new Intent(this, ThankYouScreen.class);
                 intent.putExtra("isRedeemTrees", true);
                 intent.putExtra("isFromContest", true);
-                intent.putExtra("numberOfTrees", quantity);
+                intent.putExtra("numberOfTrees", Integer.parseInt(number_of_trees));
                 startActivity(intent);
                 finish();
             } else {

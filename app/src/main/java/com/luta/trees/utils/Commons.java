@@ -1087,6 +1087,8 @@ public class Commons {
             return "Earn this badge on “liking” or “commenting” on 5 posts in the Community Hub.";
         } else if (bagde == 8) {
             return "Earn this badge every time you are an active user for a month.";
+        }else if (bagde == 9) {
+            return "Earn this badge while plant all trees and complete your carbon neutral.";
         }
         return "";
     }
