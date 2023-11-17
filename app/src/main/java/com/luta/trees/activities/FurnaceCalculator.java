@@ -1,24 +1,24 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.furancePutApi;
+import static com.luta.trees.utils.Commons.userId;
+
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.annotation.Nullable;
 
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.utils.NDSpinner;
-
-import java.util.ArrayList;
+import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class FurnaceCalculator extends BaseActivity implements ResponseInterface {
-    private boolean isFirst = true;
     private int whichIndex = 0;
     ImageView naturalGasFurnaceIV;
     ImageView electricFurnaceIv;
@@ -29,40 +29,25 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
     ImageView dontControlHeatingIv;
     TextView skipTextView;
     TextView nextButton;
-    EditText provinceEditText;
-    NDSpinner provinceSpinner;
+    boolean isUpdateIntro = false;
+    FurnaceAuditModel furnaceUpdateModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_furnace_calculator);
 
-        ArrayList<String> provinces = new ArrayList<>();
-        provinces.add("Alberta");
-        provinces.add("British Columbia");
-        provinces.add("Manitoba");
-        provinces.add("New Brunswick");
-        provinces.add("Newfoundland and Labrador");
-        provinces.add("Northwest Territories");
-        provinces.add("Nova Scotia");
-        provinces.add("Nunavut");
-        provinces.add("Ontario");
-        provinces.add("Prince Edward Island");
-        provinces.add("Quebec");
-        provinces.add("Saskatchewan");
-        provinces.add("Yukon");
-        provinces.add("I don’t live in Canada");
-        provinces.add("Prefer not to disclose");
+        isUpdateIntro = getIntent().getBooleanExtra("isUpdateIntro", false);
+
+        if (isUpdateIntro) {
+            furnaceUpdateModel = getIntent().getParcelableExtra("furnaceUpdateModel");
+        }
 
         setId();
-        setProvinceData(provinces);
         clickListenerOfButtons();
-
     }
 
     private void clickListenerOfButtons() {
-        provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
-
         backIcon.setOnClickListener(v -> finish());
 
         skipTextView.setOnClickListener(view -> {
@@ -77,50 +62,97 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
             whichIndex = 0;
             setView();
         });
+
         electricFurnaceIv.setOnClickListener(view -> {
             whichIndex = 1;
             setView();
         });
+
         electricBaseBoardIv.setOnClickListener(view -> {
             whichIndex = 2;
             setView();
         });
+
         heatPumpIv.setOnClickListener(view -> {
             whichIndex = 3;
             setView();
         });
+
         oliFurnaceIv.setOnClickListener(view -> {
             whichIndex = 4;
             setView();
         });
+
         dontControlHeatingIv.setOnClickListener(view -> {
             whichIndex = 5;
             setView();
         });
-        nextButton.setOnClickListener(view -> {
-            String provinceStr = provinceEditText.getText().toString().trim();
-            if (provinceStr.equalsIgnoreCase("")) {
-                showMessage("Please select province");
-                return;
+
+        if (isUpdateIntro) {
+            if (furnaceUpdateModel != null){
+                if (furnaceUpdateModel.furance_type.equalsIgnoreCase("0")){
+                    naturalGasFurnaceIV.performClick();
+                }else if (furnaceUpdateModel.furance_type.equalsIgnoreCase("1")){
+                    electricFurnaceIv.performClick();
+                }else if (furnaceUpdateModel.furance_type.equalsIgnoreCase("2")){
+                    electricBaseBoardIv.performClick();
+                }else if (furnaceUpdateModel.furance_type.equalsIgnoreCase("3")){
+                    heatPumpIv.performClick();
+                }else if (furnaceUpdateModel.furance_type.equalsIgnoreCase("4")){
+                    oliFurnaceIv.performClick();
+                }else if (furnaceUpdateModel.furance_type.equalsIgnoreCase("5")){
+                    dontControlHeatingIv.performClick();
+                }
             }
+        }
+
+        nextButton.setOnClickListener(view -> {
+
+            String furnaceType = "1";
+
             if (whichIndex == 0) {
                 Intent intent = new Intent(this, FurnaceControlV1.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", true);
+                intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+                startActivityForResult(intent, 122);
+                return;
             } else if (whichIndex == 1) {
-                Intent intent = new Intent(this, ACControlV1.class);
-                startActivity(intent);
+                furnaceType = "1";
             } else if (whichIndex == 2) {
-                Intent intent = new Intent(this, ACControlV1.class);
-                startActivity(intent);
+                furnaceType = "2";
             } else if (whichIndex == 3) {
                 Intent intent = new Intent(this, FurnaceHeatPump.class);
-                startActivity(intent);
+                intent.putExtra("isUpdateIntro", isUpdateIntro);
+                intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+                startActivityForResult(intent, 122);
+                return;
             } else if (whichIndex == 4) {
-                Intent intent = new Intent(this, ACControlV1.class);
-                startActivity(intent);
+                furnaceType = "4";
             } else if (whichIndex == 5) {
-                Intent intent = new Intent(this, FurnaceControlV1.class);
-                startActivity(intent);
+                Intent intent = new Intent(this, FurnaceBuildingV1.class);
+                intent.putExtra("isUpdateIntro", true);
+                intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
+                startActivityForResult(intent, 122);
+                return;
+            }
+
+            FurnaceAuditModel furnaceAuditModel = new FurnaceAuditModel();
+            furnaceAuditModel.fk_user_id = LutaPreferences.getInstance().getPref().getInt(userId, 0);
+            furnaceAuditModel.current_furnace_age = "0";
+            furnaceAuditModel.current_furnace_type = "0";
+            furnaceAuditModel.state_name = "";
+            furnaceAuditModel.city_name = "";
+            furnaceAuditModel.postal_code = "";
+            furnaceAuditModel.status = "0";
+            furnaceAuditModel.user_control_furnace = "1";
+            furnaceAuditModel.user_building_livein = String.valueOf(whichIndex);
+            furnaceAuditModel.furance_type = furnaceType;
+
+            if (isUpdateIntro) {
+                furnaceAuditModel.id = furnaceUpdateModel.id;
+                updateFurnaceAuditById(this, this.furnaceUpdateModel.id, furnaceAuditModel, furancePutApi);
+            }else {
+                addFurnaceAudit(this, furnaceAuditModel, Commons.furancePostApi);
             }
         });
     }
@@ -157,35 +189,38 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
         dontControlHeatingIv = findViewById(R.id.dontControlHeatingIv);
         skipTextView = findViewById(R.id.skipTextView);
         nextButton = findViewById(R.id.nextButton);
-        provinceEditText = findViewById(R.id.provinceEditText);
-        provinceSpinner = findViewById(R.id.provinceSpinner);
         backIcon = findViewById(R.id.backIcon);
-    }
-
-    private void setProvinceData(ArrayList<String> provinces) {
-        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, provinces);
-        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
-        provinceSpinner.setAdapter(spinnerAdapter);
-
-        provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                if (isFirst) {
-                    isFirst = false;
-                    return;
-                }
-                provinceEditText.setText(provinces.get(i));
-            }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
-            }
-        });
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(Commons.furancePostApi) ||
+                apiTag.equalsIgnoreCase(furancePutApi)){
+            FurnaceAuditModel furnaceAuditModel = FurnaceAuditModel.furnaceAuditModel(jsonElement);
+            LutaPreferences.getInstance().getEditor().putInt(Commons.furanceId, furnaceAuditModel.id).apply();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
 
+            LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, -1).apply();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+
+            if (isUpdateIntro){
+                setResult(RESULT_OK);
+                finish();
+                return;
+            }
+
+            Intent intent = new Intent(this, ACControlV1.class);
+            startActivityForResult(intent, 122);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+
+        if (requestCode == 122 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
+        }
     }
 }

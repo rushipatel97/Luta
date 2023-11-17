@@ -59,13 +59,13 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
 
+        holder.furnaceTextView.setText(sustainabilityLocalModels.get(position).message);
+
         if (sustainabilityLocalModels.get(position).isAction) {
             holder.imageView.setImageDrawable(context.getDrawable(R.drawable.rightarr));
         } else {
             holder.imageView.setImageDrawable(context.getDrawable(R.drawable.profile_following_check));
         }
-
-        holder.furnaceTextView.setText(sustainabilityLocalModels.get(position).message);
 
         if (!sustainabilityLocalModels.get(position).isAction && sustainabilityLocalModels.get(position).type == 1) {
             holder.infoImageView.setVisibility(View.VISIBLE);
@@ -84,9 +84,9 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         holder.imageView.setOnClickListener(view -> {
             if (sustainabilityLocalModels.get(position).isAction) {
                 if (sustainabilityLocalModels.get(position).type == 1) {
-                    showAlert(true, "Are you sure you want to upgrade furnace?");
+                    showAlert(true, "Are you sure you want to upgrade heating?");
                 } else if (sustainabilityLocalModels.get(position).type == 2) {
-                    showAlert(false, "Are you sure you want to upgrade air conditioner?");
+                    showAlert(false, "Are you sure you want to upgrade cooling?");
                 } else if (sustainabilityLocalModels.get(position).type == 3) {
                     /*Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);

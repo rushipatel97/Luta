@@ -76,7 +76,7 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
             setView();
         });
 
-        if (isUpdateIntro) {
+        if (isUpdateIntro && acUpdateModel != null) {
             if (acUpdateModel.user_building_livein.equalsIgnoreCase("2")) {
                 elevenTo15TextView.performClick();
             }else if (acUpdateModel.user_building_livein.equalsIgnoreCase("1")) {
@@ -98,7 +98,7 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
             airConditionAuditModel.user_control_ac = "0";
             airConditionAuditModel.user_building_livein = String.valueOf(whichIndex);
 
-            if (isUpdateIntro){
+            if (isUpdateIntro && acUpdateModel != null){
                 updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
             }else {
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);

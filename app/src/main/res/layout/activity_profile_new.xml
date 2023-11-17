@@ -63,6 +63,7 @@
                 android:src="@drawable/nobottom_background_border"
                 android:tint="@color/appGreen" />
 
+
             <de.hdodenhof.circleimageview.CircleImageView
                 android:id="@+id/profileImageView"
                 android:layout_width="124dp"
@@ -72,6 +73,28 @@
                 android:src="@drawable/default_user"
                 app:civ_border_color="#FFFFFF"
                 app:civ_border_width="3dp" />
+
+            <RelativeLayout
+                android:id="@+id/carbonbadgeView"
+                android:layout_alignTop="@+id/profileImageView"
+                android:layout_alignEnd="@+id/profileImageView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                android:layout_marginEnd="-20dp">
+
+                <com.makeramen.roundedimageview.RoundedImageView
+                    android:id="@+id/badgeImageView"
+                    android:layout_width="50dp"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="7dp"
+                    android:layout_marginEnd="3dp"
+                    android:padding="7dp"
+                    android:background="@drawable/badge_gold"
+                    android:contentDescription="@string/app_name"
+                    app:riv_mutate_background="true"
+                    app:riv_oval="true"/>
+            </RelativeLayout>
 
             <View
                 android:layout_width="2dp"

@@ -12,6 +12,7 @@ import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
+import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.getFlight;
 import static com.luta.trees.utils.Commons.getFood;
 import static com.luta.trees.utils.Commons.getNrCanAutomobileAPi;
@@ -1505,6 +1506,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.equalsIgnoreCase(getFlight) &&
                 !tag.equalsIgnoreCase(getFood) &&
                 !tag.equalsIgnoreCase(getCarbonFootPrint) &&
+                !tag.equalsIgnoreCase(getCarbonFootPrintNoProgress) &&
                 !tag.equalsIgnoreCase("likeunlike") &&
                 !tag.equalsIgnoreCase("hashTagsList") &&
                 !tag.equalsIgnoreCase("getsearchUsers") &&
@@ -1543,6 +1545,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase(getFlight) &&
                             !tag.equalsIgnoreCase(getFood) &&
                             !tag.equalsIgnoreCase(getCarbonFootPrint) &&
+                            !tag.equalsIgnoreCase(getCarbonFootPrintNoProgress) &&
                             !tag.equalsIgnoreCase(getQuestionsApi) &&
                             !tag.equalsIgnoreCase("getsearchUsers") &&
                             !tag.equalsIgnoreCase("getFollowers") &&

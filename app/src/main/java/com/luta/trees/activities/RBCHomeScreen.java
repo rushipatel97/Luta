@@ -6,6 +6,7 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
 import static com.luta.trees.utils.Commons.checkActivityPermission;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
+import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.getFlight;
 import static com.luta.trees.utils.Commons.getFlightRefresh;
 import static com.luta.trees.utils.Commons.getFood;
@@ -469,8 +470,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             foodModels = FoodModel.getFood(jsonElement);
 
             counter();
-        } else if (apiTag.equalsIgnoreCase(getCarbonFootPrint)) {
+        } else if (apiTag.equalsIgnoreCase(getCarbonFootPrint) || apiTag.equalsIgnoreCase(getCarbonFootPrintNoProgress)) {
             carbonNeutralModel = CarbonNeutralModel.getCarbons(jsonElement);
+
+            if (apiTag.equalsIgnoreCase(getCarbonFootPrintNoProgress)){
+                if (impactFrag != null && impactFrag.isAdded()) {
+                    impactFrag.setCarbonNeutral(carbonNeutralModel);
+                }
+            }
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
             flightModels = FlightModel.getFlight(jsonElement);
 
@@ -975,6 +982,21 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
         View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_impact, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    public void showDialogForEstimatedPopUp() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_estimated, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         closeImageView.setOnClickListener(view -> {
             changePwBottomSheet.dismiss();

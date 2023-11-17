@@ -81,7 +81,7 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
             showDialogForNo();
         });
 
-        if (isUpdateIntro) {
+        if (isUpdateIntro && acUpdateModel != null) {
             if (acUpdateModel.user_control_ac.equalsIgnoreCase("2")) {
                 sixTo11TextView.performClick();
             } else if (acUpdateModel.user_control_ac.equalsIgnoreCase("1")) {
@@ -104,13 +104,18 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
                 airConditionAuditModel.user_control_ac = "2";
                 airConditionAuditModel.user_building_livein = "";
 
-                if (isUpdateIntro) {
+                if (isUpdateIntro && acUpdateModel != null) {
                     updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
                 } else {
                     addAirConditionAudit(this, airConditionAuditModel, airPostApi);
                 }
             } else if (whichIndex == 1) {
-                Intent intent = new Intent(this, ACAddressV1.class);
+                String province = LutaPreferences.getInstance().getPref().getString(Commons.province, "");
+
+                Intent intent = new Intent(this, CentralAcAuditV1.class);
+                //Intent intent = new Intent(this, ACAddressV1.class);
+                intent.putExtra("stateName", province);
+                intent.putExtra("cityName", "");
                 intent.putExtra("isUpdateIntro", isUpdateIntro);
                 intent.putExtra("acUpdateModel", acUpdateModel);
                 startActivityForResult(intent, 122);

@@ -433,6 +433,7 @@
     <string name="here_is_your">, here is your</string>
     <string name="data_source">Data Source:</string>
     <string name="furnace">Furnace</string>
+    <string name="heating">Heating</string>
     <string name="trees">&#160;Trees</string>
     <string name="tree">&#160;Tree</string>
     <string name="total_space">Total&#160;</string>
@@ -551,7 +552,7 @@
     <string name="my_actions">My Actions</string>
     <string name="impact_nreduced">Impact\nReduced</string>
     <string name="reduced">Reduced</string>
-    <string name="air_conditioner_upgraded">Air Conditioner Upgraded</string>
+    <string name="air_conditioner_upgraded">Cooling Upgraded</string>
     <string name="furnace_upgraded">Furnace Upgraded</string>
     <string name="tips_to_reduce">Tips to Reduce</string>
     <string name="people_to_follow">People to follow</string>
@@ -577,7 +578,7 @@
     <string name="ytd">YTD</string>
     <string name="net_impact_nytd">Net Impact\nYTD</string>
     <string name="net_impact">Net Impact</string>
-    <string name="air_conditioner">Air Conditioner</string>
+    <string name="air_conditioner">Cooling</string>
     <string name="daily_commute">Daily Commute</string>
     <string name="str_price_per_qty">Price (Per Unit):</string>
     <string name="str_number_of_trees_per_unit">Number Of Trees (Per Unit):</string>
@@ -601,9 +602,9 @@
     <string name="enter_desc">Enter Description</string>
     <string name="air_travel">Air Travel</string>
     <string name="daily_commute_impact">Daily Commute Impact</string>
-    <string name="furnace_impact">Furnace Impact</string>
+    <string name="furnace_impact">Heating Impact</string>
     <string name="furnace_calculator">Furnace Calculator</string>
-    <string name="air_conditioner_impact">Air Conditioner Impact</string>
+    <string name="air_conditioner_impact">Cooling Impact</string>
     <string name="food_impact">Food Impact</string>
     <string name="air_travel_impact">Air Travel Impact</string>
     <string name="no_ranking">Not Available</string>
@@ -626,7 +627,7 @@
     <string name="did_you_buy_offset_for_this_travel">Did you buy offset for this travel?</string>
     <string name="enter_air_dista">Please enter air distance</string>
     <string name="do_you_make_influence_upgrade_furnace">Do you make/influence upgrade decisions regarding your furnace?</string>
-    <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your air conditioner?</string>
+    <string name="do_you_make_influence_upgrade_ac">Do you make/influence upgrade decisions regarding your cooling?</string>
     <string name="rbc_email">Email</string>
     <string name="str_heat_home_que">How do you heat your home?</string>
     <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your email for the verification link.</string>
@@ -745,13 +746,13 @@
     <string name="str_you_may_want_to_consider_heat_pump_which_when_combined_with_cooling_needs_can_further_reduce_your_carbon_impact_please_contact_an_hvac_expert_for_further_information">You may want to consider heat pump which when combined with cooling needs can further reduce your carbon impact. Please contact an HVAC expert for further information.</string>
     <string name="str_you_can_create_groups_with_your_friends_families_and_others_on_the_app_and_compete_with_them_to_add_users_to_your_group_make_sure_they_follow_you_on_the_app">You can create groups with your friends, families and others on the app and compete with them. To add users to your group, make sure they follow you on the app.</string>
     <string name="str_total_impact_includes">Total Impact Includes:</string>
-    <string name="str_u2022_emissions_from_your_commute_updated_on_daily_basis_n_n_u2022_emissions_from_your_food_updated_on_weekly_basis_n_n_u2022_you_can_add_your_air_travel_impact_whenever_you_fly_n_n_u2022_emissions_from_your_furnace_and_air_conditioner_are_effective_january_1st_per_the_initial_interview_response">• Emissions from your commute, updated on daily basis.\n\n• Emissions from your food, updated on weekly basis.\n\n• You can add your air travel impact whenever you fly.\n\n• Emissions from your furnace and air conditioner are effective January 1st per the initial interview response.</string>
+    <string name="str_u2022_emissions_from_your_commute_updated_on_daily_basis_n_n_u2022_emissions_from_your_food_updated_on_weekly_basis_n_n_u2022_you_can_add_your_air_travel_impact_whenever_you_fly_n_n_u2022_emissions_from_your_furnace_and_air_conditioner_are_effective_january_1st_per_the_initial_interview_response">• Emissions from your commute, updated on daily basis.\n\n• Emissions from your food, updated on weekly basis.\n\n• You can add your air travel impact whenever you fly.\n\n• Emissions from your heating and cooling are effective January 1st per the initial interview response.</string>
     <string name="str_impact_reduced_includes">Impact Reduced Includes</string>
     <string name="str_u2022_impact_reduced_by_quot_tree_plantation_quot">• Impact Reduced by \"Tree Plantation\".</string>
     <string name="str_u2022_you_will_be_able_to_add_data_for_multiple_modes_of_commute_one_by_one">• You will be able to add data for multiple modes of commute one by one.</string>
     <string name="str_u2022_if_you_answer_no_average_footprint_will_be_calculated_based_on_the_common_building_type_to_be_selected_on_the_next_screen">• If you answer No, average footprint will be calculated based on the common building type to be selected on the next screen.</string>
     <string name="str_leaderboard">Leaderboard</string>
-    <string name="str_u2022_leaderboard_is_decided_by_your_carbon_emissions_activities_including_negative_emissions_from_planting_trees_these_include_n_n1_daily_commute_n2_food_n3_air_travel_n_none_time_activities_such_as_upgrading_furnace_or_air_conditioner_do_not_count_towards_leaderboard_ranking">• Leaderboard is decided by your carbon emissions activities including negative emissions from planting trees. These include:\n\n1) Daily Commute \n2) Food \n3) Air Travel\n\nOne-time activities such as upgrading furnace or air conditioner do not count towards leaderboard ranking.</string>
+    <string name="str_u2022_leaderboard_is_decided_by_your_carbon_emissions_activities_including_negative_emissions_from_planting_trees_these_include_n_n1_daily_commute_n2_food_n3_air_travel_n_none_time_activities_such_as_upgrading_furnace_or_air_conditioner_do_not_count_towards_leaderboard_ranking">• Leaderboard is decided by your carbon emissions activities including negative emissions from planting trees. These include:\n\n1) Daily Commute \n2) Food \n3) Air Travel\n\nOne-time activities such as upgrading heating or cooling do not count towards leaderboard ranking.</string>
     <string name="str_net_impact">Net Impact:</string>
     <string name="str_u2022_total_impact_reduced_by_quot_tree_plantation_quot">• Total Impact reduced by \"Tree Plantation\".</string>
     <string name="str_was_the_flight_for_business_travel">Was the flight for Business Travel?</string>
@@ -772,7 +773,7 @@
     <string name="str_let_s_get_started_n">Let’s get started!\n</string>
     <string name="str_please_answer_a_few_questions_to_get_you_set_up_n_nour_team_has_carefully_developed_a_limited_number_of_non_intrusive_questions_to_help_estimate_your_carbon_footprint_n_nyou_will_be_able_to_edit_your_answers_later_if_required_n_nfyi_the_average_person_in_canada_produces_an_equivalent_of_14_2_tonnes_of_co2_annually">Please answer a few questions to get you set up. \n\nOur team has carefully developed a limited number of non-intrusive questions to help estimate your carbon footprint. \n\nYou will be able to edit your answers later, if required. \n\nFYI - The average person in Canada produces an equivalent of 14.2 tonnes of CO2 annually.</string>
     <string name="str_conveniently_track_the_environmental_impact_of_your_daily_activities_such_as_food_daily_commute_air_travel_and_home_heating_cooling">Conveniently track the environmental impact of your daily activities such as food, daily commute, air travel and home heating/cooling.</string>
-    <string name="str_please_add_your_average_weekly_commute">Please add your average weekly commute!</string>
+    <string name="str_please_add_your_average_weekly_commute">Please estimate your average weekly commute!</string>
     <string name="str_select_travel_type">Select travel type</string>
     <string name="str_select_days_of_travel">Select days of travel</string>
     <string name="str_monday">Monday</string>
@@ -833,4 +834,5 @@
     <string name="str_congratulations">Congratulations!</string>
     <string name="str_graph_title1">Estimated Average Emissions</string>
     <string name="str_graph_title2">(Tons/year)</string>
+    <string name="start_tracking">Start Tracking</string>
 </resources>

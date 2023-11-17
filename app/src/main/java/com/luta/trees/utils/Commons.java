@@ -162,6 +162,7 @@ public class Commons {
     public static final String addFlight = "addFlight";
     public static final String getFlight = "getFlight";
     public static final String getCarbonFootPrint = "getCarbonFootPrint";
+    public static final String getCarbonFootPrintNoProgress = "getCarbonFootPrintNoProgress";
     public static final String getFlightRefresh = "getFlightRefresh";
     public static final String getFood = "getFood";
     public static final String getFoodRefresh = "getFoodRefresh";
@@ -1088,7 +1089,7 @@ public class Commons {
         } else if (bagde == 8) {
             return "Earn this badge every time you are an active user for a month.";
         }else if (bagde == 9) {
-            return "Earn this badge while plant all trees and complete your carbon neutral.";
+            return "Earn this badge by compensating for your estimated annual footprint by planting trees on the app.";
         }
         return "";
     }

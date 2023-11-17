@@ -30,7 +30,8 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/headertint" />
+            app:tint="@color/headertint"
+            android:contentDescription="@string/app_name" />
 
         <TextView
             android:id="@+id/skipTextView"

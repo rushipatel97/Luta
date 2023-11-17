@@ -83,7 +83,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
             airConditionAuditModel.user_control_ac = "1";
             airConditionAuditModel.user_building_livein = "";
 
-            if (isUpdateIntro) {
+            if (isUpdateIntro && acUpdateModel != null) {
                 updateAirConditionAuditById(this, acUpdateModel.id, airConditionAuditModel, airPostApi);
             } else {
                 addAirConditionAudit(this, airConditionAuditModel, airPostApi);
@@ -98,7 +98,7 @@ public class CentralAcAuditV1 extends BaseActivity implements ResponseInterface 
 
         fifteenPlusText.setOnClickListener(view -> setRadioButtons(3));
 
-        if (isUpdateIntro) {
+        if (isUpdateIntro && acUpdateModel != null) {
             setRadioButtons(acUpdateModel.current_furnace_age.equalsIgnoreCase("") ? 0 : Integer.parseInt(acUpdateModel.current_furnace_age));
         }
 

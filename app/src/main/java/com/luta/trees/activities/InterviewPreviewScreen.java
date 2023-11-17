@@ -16,8 +16,8 @@ public class InterviewPreviewScreen extends BaseActivity {
         TextView skipTextView = findViewById(R.id.skipTextView);
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, FurnaceControlV1.class);
-            //Intent intent = new Intent(this, FurnaceCalculator.class);
+            //Intent intent = new Intent(this, FurnaceControlV1.class);
+            Intent intent = new Intent(this, FurnaceCalculator.class);
             startActivity(intent);
             finish();
            /* Intent intent = new Intent(this, RBCHomeScreen.class);

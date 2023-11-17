@@ -3,8 +3,9 @@ package com.luta.trees.fragments;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.androidPackage;
 import static com.luta.trees.utils.Commons.androidPlayStoreLink;
-import static com.luta.trees.utils.Commons.checkTime;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
+import static com.luta.trees.utils.Commons.getCarbonFootPrint;
+import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
@@ -27,9 +28,9 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.bumptech.glide.Glide;
 import com.github.mikephil.charting.charts.BarChart;
 import com.github.mikephil.charting.components.XAxis;
-import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
@@ -44,19 +45,16 @@ import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.activities.CarbonNeutralActivity;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DailyGHGV1;
-import com.luta.trees.activities.EnergyReport;
 import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
-import com.luta.trees.activities.FurnaceControlV1;
+import com.luta.trees.activities.FurnaceCalculator;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
-import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.UserInformationScreen;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
-import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
@@ -77,8 +75,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private FurnaceAuditModel furnaceAuditModel;
     private CarbonNeutralModel carbonNeutralModel;
     private AirConditionAuditModel airConditionAuditModel;
-    private TextView addYourFlightTextView;
-    private TextView addYourFoodTextView;
     private TextView totalImpactTextView;
     private TextView netImpactTextView;
     private TextView furnaceValueTextView;
@@ -92,19 +88,17 @@ public class Impact extends Fragment implements OnChartGestureListener {
     public double netImpact = 0.0;
     public String netImpactValue = "";
     public String totalImpactValue = "";
-    private UserModel userModel;
-    private static int IntervalCount = 2;
-    private RelativeLayout rel4;
-    private RelativeLayout rel5;
     private ImageView furnaceImageView;
     private ImageView acImageView;
-    private RelativeLayout rel2;
-    private RelativeLayout rel1;
     public ImageView myactions;
     public boolean refreshUser;
     double footPrint = 0;
     double averageimpact = 0;
     private BarChart chart;
+    private TextView furnaceTextView;
+    private RelativeLayout rel2;
+    private RelativeLayout carbonbadgeView;
+    private ImageView badgeImageView;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -177,26 +171,40 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         graphFrameLayout.removeAllViews();
         graphFrameLayout.addView(chart);
-        if (carbonNeutralModel.treetocarbonneutral > 0) {
-            graphActionButton.setText(getResources().getString(R.string.str_go_to_carbon_neutral));
-        } else {
-            graphActionButton.setText(getResources().getString(R.string.str_carbon_neutral_badge));
-        }
-        if (carbonNeutralModel.footprint != 0 && carbonNeutralModel.averageimpact != 0) {
+
+        /*if (carbonNeutralModel.footprint != 0 && carbonNeutralModel.averageimpact != 0) {
             graphActionButton.setVisibility(View.VISIBLE);
         } else {
+            graphActionButton.setVisibility(View.VISIBLE);
+            graphActionButton.setText(getResources().getString(R.string.start_tracking));
+        }*/
+
+        if (carbonNeutralModel.footprint == 0) {
+            graphActionButton.setVisibility(View.VISIBLE);
+            carbonbadgeView.setVisibility(View.GONE);
+            graphActionButton.setText(getResources().getString(R.string.start_tracking));
+        }else if (carbonNeutralModel.treetocarbonneutral > 0) {
+            graphActionButton.setVisibility(View.VISIBLE);
+            graphActionButton.setText(getResources().getString(R.string.str_go_to_carbon_neutral));
+            carbonbadgeView.setVisibility(View.GONE);
+        } else {
             graphActionButton.setVisibility(View.GONE);
+            carbonbadgeView.setVisibility(View.VISIBLE);
+
+            Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").into(badgeImageView);
+            carbonbadgeView.setOnClickListener(v -> shareCarbonNeutral());
+            //graphActionButton.setText(getResources().getString(R.string.str_carbon_neutral_badge));
         }
     }
 
     public static final int[] COLORFUL_COLORS = {
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103),
-            Color.rgb(95, 171, 103)};
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134),
+            Color.rgb(132, 134, 134)};
 
     private ArrayList<BarEntry> getData(ArrayList<String> strings) {
         ArrayList<BarEntry> entries = new ArrayList<>();
@@ -208,16 +216,16 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     private void setIds() {
         myactions = view.findViewById(R.id.myactions);
-        rel1 = view.findViewById(R.id.rel1);
+        RelativeLayout rel1 = view.findViewById(R.id.rel1);
         rel2 = view.findViewById(R.id.rel2);
+        carbonbadgeView = view.findViewById(R.id.carbonbadgeView);
+        badgeImageView = view.findViewById(R.id.badgeImageView);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
-        rel4 = view.findViewById(R.id.rel4);
-        rel5 = view.findViewById(R.id.rel5);
+        RelativeLayout rel4 = view.findViewById(R.id.rel4);
+        RelativeLayout rel5 = view.findViewById(R.id.rel5);
 
-        addYourFlightTextView = view.findViewById(R.id.addYourFlightTextView);
-        addYourFoodTextView = view.findViewById(R.id.addYourFoodTextView);
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
         graphFrameLayout = view.findViewById(R.id.graphFrameLayout);
         netImpactTextView = view.findViewById(R.id.netImpactTextView);
@@ -230,15 +238,30 @@ public class Impact extends Fragment implements OnChartGestureListener {
         flightValueTextView = view.findViewById(R.id.flightValueTextView);
         furnaceImageView = view.findViewById(R.id.furnaceImageView);
         acImageView = view.findViewById(R.id.acImageView);
-        ImageView foodImageView = view.findViewById(R.id.foodImageView);
-        ImageView flightImageView = view.findViewById(R.id.flightImageView);
+        furnaceTextView = view.findViewById(R.id.furnaceTextView);
+        ImageView estimatedInfoImageView = view.findViewById(R.id.estimatedInfoImageView);
 
         RelativeLayout rell1 = view.findViewById(R.id.rell1);
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
 
+        int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+
+        if (airId == 0) {
+            furnaceTextView.setText("Heating & Cooling");
+            rel2.setVisibility(View.GONE);
+        } else {
+            furnaceTextView.setText("Heating");
+            rel2.setVisibility(View.VISIBLE);
+        }
+
         rell1.setOnClickListener(view -> {
             ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
         });
+
+        estimatedInfoImageView.setOnClickListener(view -> {
+            ((RBCHomeScreen) requireActivity()).showDialogForEstimatedPopUp();
+        });
+
         graphActionButton.setOnClickListener(view -> {
             if (isCompleteInterview()) {
                 if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
@@ -254,7 +277,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
                     shareCarbonNeutral();
                 }
             }
-
         });
 
         rell2.setOnClickListener(view -> {
@@ -264,42 +286,40 @@ public class Impact extends Fragment implements OnChartGestureListener {
         rel1.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
                 if (isCompleteInterview()) {
-                    if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+                    /*if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
                         Intent intent = new Intent(getActivity(), EnergyReport.class);
                         intent.putExtra("isFuranceAdded", true);
                         intent.putExtra("isAirConditionAdded", false);
                         intent.putExtra("furnaceAuditModel", ((RBCHomeScreen) getActivity()).furnaceAuditModel);
                         intent.putExtra("furanceshow", true);
                         startActivityForResult(intent, 133);
-                    } else {
-                        Intent intent = new Intent(getActivity(), FurnaceControlV1.class);
-                        intent.putExtra("isUpdateIntro", true);
-                        intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
-                        startActivityForResult(intent, 133);
-                    }
+                    } else {*/
+                    Intent intent = new Intent(getActivity(), FurnaceCalculator.class);
+                    intent.putExtra("isUpdateIntro", true);
+                    intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+                    startActivityForResult(intent, 133);
+                    //}
                 }
-
             }
         });
 
         rel2.setOnClickListener(view -> {
             if (getActivity() instanceof RBCHomeScreen) {
                 if (isCompleteInterview()) {
-                    if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+                    /*if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
                         Intent intent = new Intent(getActivity(), EnergyReport.class);
                         intent.putExtra("isFuranceAdded", false);
                         intent.putExtra("isAirConditionAdded", true);
                         intent.putExtra("airConditionAuditModel", ((RBCHomeScreen) getActivity()).airConditionAuditModel);
                         intent.putExtra("acaudit", true);
                         startActivityForResult(intent, 134);
-                    } else {
-                        Intent intent = new Intent(getActivity(), ACControlV1.class);
-                        intent.putExtra("isUpdateIntro", true);
-                        intent.putExtra("acUpdateModel", airConditionAuditModel);
-                        startActivityForResult(intent, 134);
-                    }
+                    } else {*/
+                    Intent intent = new Intent(getActivity(), ACControlV1.class);
+                    intent.putExtra("isUpdateIntro", true);
+                    intent.putExtra("acUpdateModel", airConditionAuditModel);
+                    startActivityForResult(intent, 134);
+                    //}
                 }
-
             }
         });
 
@@ -308,8 +328,8 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
                 startActivity(intent);
             }
-
         });
+
         rel6.setOnClickListener(view -> {
             if (isCompleteInterview() && carbonNeutralModel != null) {
                 Intent intent = new Intent(getActivity(), CarbonNeutralActivity.class);
@@ -318,7 +338,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 intent.putExtra("averageimpact", String.valueOf(averageimpact));
                 startActivity(intent);
             }
-
         });
 
         rel4.setOnClickListener(view -> {
@@ -333,7 +352,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 intent.putExtra("foodValue", foodValueTextView.getText().toString().trim());
                 startActivityForResult(intent, 121);
             }
-
         });
 
         rel5.setOnClickListener(view -> {
@@ -345,7 +363,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 Intent intent = new Intent(getActivity(), FlightDetailsScreen.class);
                 startActivityForResult(intent, 122);
             }
-
 
             /*Intent intent = new Intent(getActivity(), FlightControlV1.class);
             intent.putExtra("isUpdateBoarding", true);
@@ -371,7 +388,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
             if (isCompleteInterview()) {
                 performClick();
             }
-
             // }
         });
 
@@ -408,7 +424,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
             Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
             startActivity(intent);
             return false;
-
         }
 
         if (!acAdded) {
@@ -439,7 +454,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
     }
 
     public void setUser(UserModel userModel) {
-        this.userModel = userModel;
         setData();
     }
 
@@ -452,121 +466,40 @@ public class Impact extends Fragment implements OnChartGestureListener {
             furnaceImageView.setVisibility(View.GONE);
         }*/
         furnaceImageView.setVisibility(View.VISIBLE);
+
+        int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+
+        if (airId == 0) {
+            furnaceTextView.setText("Heating & Cooling");
+            rel2.setVisibility(View.GONE);
+        } else {
+            furnaceTextView.setText("Heating");
+            rel2.setVisibility(View.VISIBLE);
+        }
         setData();
     }
 
     public void setAc(AirConditionAuditModel airConditionAuditModel) {
         this.airConditionAuditModel = airConditionAuditModel;
 
-        /*if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
-            acImageView.setVisibility(View.VISIBLE);
-        }else if (airConditionAuditModel != null && airConditionAuditModel.user_control_ac.equalsIgnoreCase("2")) {
-            rel2.setVisibility(View.GONE);
-            RelativeLayout.LayoutParams linearParams = new RelativeLayout.LayoutParams(
-                    new RelativeLayout.LayoutParams(
-                            RelativeLayout.LayoutParams.MATCH_PARENT,
-                            dpToPx(95, getActivity())));
-            linearParams.setMargins(dpToPx(22, getActivity()), dpToPx(20, getActivity()), dpToPx(22, getActivity()), dpToPx(90, getActivity()));
-            linearParams.addRule(RelativeLayout.BELOW, R.id.rel5);
-
-            rel1.setLayoutParams(linearParams);
-            rel1.requestLayout();
-        } else {
+        int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+        if (airId == 0) {
             acImageView.setVisibility(View.GONE);
-        }*/
-        acImageView.setVisibility(View.VISIBLE);
+        } else {
+            acImageView.setVisibility(View.VISIBLE);
+        }
         setData();
     }
 
-    public void setVisibilityFood(ArrayList<FoodModel> foodModels) {
-        /*if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
-            if (foodModels.size() == 0) {
-                addYourFoodTextView.setVisibility(View.VISIBLE);
-            } else {
-                FoodModel foodModel = foodModels.get(foodModels.size() - 1);
-                if (checkTime(foodModel.creationTimestamp)) {
-                    addYourFoodTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFoodTextView.setVisibility(View.GONE);
-                }
-            }
-        } else {
-            addYourFoodTextView.setVisibility(View.GONE);
-        }*/
-
-        /*if (userModel != null && userModel.eat_meat.equalsIgnoreCase("1")) {
-            if (foodModels.size() == 0) {
-                addYourFoodTextView.setVisibility(View.VISIBLE);
-            } else {
-                FoodModel foodModel = foodModels.get(foodModels.size() - 1);
-                if (DateUtils.isToday(foodModel.creationTimestamp)) {
-                    addYourFoodTextView.setVisibility(View.GONE);
-                } else {
-                    addYourFoodTextView.setVisibility(View.VISIBLE);
-                }
-            }
-        } else {
-            addYourFoodTextView.setVisibility(View.GONE);
-        }*/
-    }
-
-    public void setVisibilityFlight(ArrayList<FlightModel> flightModels) {
-        /*if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
-            if (flightModels.size() == 0) {
-                addYourFlightTextView.setVisibility(View.VISIBLE);
-            } else {
-                FlightModel flightModel = flightModels.get(flightModels.size() - 1);
-                if (checkTime(flightModel.creationTimestamp)) {
-                    addYourFlightTextView.setVisibility(View.VISIBLE);
-                } else {
-                    addYourFlightTextView.setVisibility(View.GONE);
-                }
-            }
-        } else {
-            addYourFlightTextView.setVisibility(View.GONE);
-        }*/
-
-        /*if (userModel != null && userModel.air_travel_every_year.equalsIgnoreCase("1")) {
-
-            long l = LutaPreferences.getInstance().getPref().getLong(Commons.flighDate, 0);
-
-            if (!DateUtils.isToday(l)) {
-                if (flightModels.size() == 0) {
-                    addYourFlightTextView.setVisibility(View.VISIBLE);
-                } else {
-                    FlightModel flightModel = flightModels.get(flightModels.size() - 1);
-                    if (DateUtils.isToday(flightModel.creationTimestamp)) {
-                        addYourFlightTextView.setVisibility(View.GONE);
-                    } else {
-                        addYourFlightTextView.setVisibility(View.VISIBLE);
-                    }
-                }
-            } else {
-                addYourFlightTextView.setVisibility(View.GONE);
-            }
-
-        } else {
-            addYourFlightTextView.setVisibility(View.GONE);
-        }*/
-    }
-
     public void setVisibilityForFoodFLight(ArrayList<FoodModel> foodModels, ArrayList<FlightModel> flightModels) {
-        /*setVisibilityFood(foodModels);
-        setVisibilityFLight(flightModels);*/
-
-        /*if (checkTime()) {
-            setVisibilityFood(foodModels);
-
-            setVisibilityFlight(flightModels);
-        } else {
-            addYourFlightTextView.setVisibility(View.GONE);
-            addYourFoodTextView.setVisibility(View.GONE);
-        }*/
         setData();
     }
 
     public void setCarbonNeutral(CarbonNeutralModel carbonNeutralModel) {
         this.carbonNeutralModel = carbonNeutralModel;
+        if (this.carbonNeutralModel == null){
+            this.carbonNeutralModel = new CarbonNeutralModel();
+        }
         setData();
         setChart();
     }
@@ -619,10 +552,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         if (requestCode == 133 && resultCode == Activity.RESULT_OK) {
             //Refresh
-
             ((RBCHomeScreen) getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
+            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
         } else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
             ((RBCHomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
+            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
         } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -630,10 +564,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
             ((RBCHomeScreen) requireActivity()).getUserDetailsById(getActivity(), userId, UsergetApi);
             ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
             //addYourFlightTextView.setVisibility(View.GONE);
             ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlightRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
         } else if (requestCode == 128 && resultCode == Activity.RESULT_OK) {
             if (data != null) {
                 boolean isFurnace = data.getBooleanExtra("isFurnace", false);

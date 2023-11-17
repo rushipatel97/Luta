@@ -162,7 +162,18 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
                 }
 
-                if (airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
+                if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")){
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "Great job on using the Heat Pump and being eco-friendly!"));
+                }else{
+                    if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "You have an excellent opportunity to potentially lower your emissions and costs by upgrading to an Air-source Heat Pump."));
+                    } else if (airConditionAuditModel != null && (airConditionAuditModel.current_furnace_age.equalsIgnoreCase("2") ||
+                            airConditionAuditModel.current_furnace_age.equalsIgnoreCase("3"))){
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "You have an excellent opportunity to potentially lower your emissions and costs by upgrading to an Air-source Heat Pump."));
+                    }
+                }
+
+                /*if (airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
                     if (sustainabilityModels.get(0).isAcUpgradable) {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(2, true, true, processMessage(sustainabilityModels.get(0).ac_hint)));
                     } else {
@@ -176,7 +187,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                     } else {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(1, false, true, sustainabilityModels.get(0).furance_message));
                     }
-                }
+                }*/
             }
 
             AdapterSustainability adapterSustainability = new AdapterSustainability(this, sustainabilityLocalModels);
@@ -229,7 +240,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     public void upgrade(int pos) {
         if (pos == 0) {
             if (this.furnaceAuditModel != null) {
-                this.furnaceAuditModel.current_furnace_type = "2";
+                this.furnaceAuditModel.furance_type = "3";
                 updateFurnaceAuditById(this, this.furnaceAuditModel.id, this.furnaceAuditModel, furancePutApi);
             }
         } else if (pos == 1) {

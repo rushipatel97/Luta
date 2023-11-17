@@ -2,10 +2,17 @@ package com.luta.trees.activities;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.trees.utils.Commons.androidPackage;
+import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.dpToPx;
+import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
+import static com.luta.trees.utils.Commons.getBadgeDescription;
 import static com.luta.trees.utils.Commons.getLevel;
 import static com.luta.trees.utils.Commons.getOtherUser;
 import static com.luta.trees.utils.Commons.getQuestionsByUser;
+import static com.luta.trees.utils.Commons.iOSBundleId;
+import static com.luta.trees.utils.Commons.iOSFallBackUrl;
+import static com.luta.trees.utils.Commons.iOSStoreId;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -13,6 +20,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.method.ScrollingMovementMethod;
@@ -27,6 +35,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -34,6 +43,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.firebase.dynamiclinks.DynamicLink;
+import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterBadges;
@@ -47,6 +58,7 @@ import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.ProgressDialog;
 
 import java.util.ArrayList;
 
@@ -73,6 +85,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private RelativeLayout privateRelativeLayout;
     private RecyclerView badgesRecyclerView;
     private TextView badgeCountTextView;
+    private RelativeLayout carbonbadgeView;
+    private ImageView badgeImageView;
 
     public int pageNumber = 1;
     private AdapterFeedQAndA adapterAskLutaCommunity;
@@ -112,6 +126,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         privateRelativeLayout = findViewById(R.id.privateRelativeLayout);
         badgesRecyclerView = findViewById(R.id.badgesRecyclerView);
         badgeCountTextView = findViewById(R.id.badgeCountTextView);
+        carbonbadgeView = findViewById(R.id.carbonbadgeView);
+        badgeImageView = findViewById(R.id.badgeImageView);
 
         userId = getIntent().getIntExtra("userId", 0);
 
@@ -197,11 +213,34 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         } else if (apiTag.equalsIgnoreCase("userBadges")) {
             ArrayList<BadgeModel> badgeModels = BadgeModel.getBadges(jsonElement);
 
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
             totalBadgeCount = badgeModels.size();
+            BadgeModel badgeModel = new BadgeModel();
+            int badgePos = 0;
             for (int i = 0; i < badgeModels.size(); i++) {
                 if (badgeModels.get(i).count > 0) {
                     badgeCount = badgeCount + 1;
                 }
+
+                if (badgeModels.get(i).badge_name.equalsIgnoreCase("Carbon Neutral")){
+                    if (userId == userModel.id && badgeModels.get(i).badge_name != null && !badgeModels.get(i).badge_name.equalsIgnoreCase("")) {
+                        badgeModel = badgeModels.get(i);
+                        badgePos = i;
+                        badgeCount = badgeCount - 1;
+                        totalBadgeCount = totalBadgeCount - 1;
+                    }
+                }
+            }
+
+            if (userId == userModel.id && badgeModel.badge_name != null && !badgeModel.badge_name.equalsIgnoreCase("")) {
+                badgeModels.remove(badgePos);
+
+                carbonbadgeView.setVisibility(View.VISIBLE);
+                Glide.with(this).load(badgeModel.badge_image).into(badgeImageView);
+
+                BadgeModel finalBadgeModel = badgeModel;
+                carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, false));
             }
 
             badgeCountTextView.setText(badgeCount + " of " + totalBadgeCount + " badges earned.");
@@ -209,7 +248,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             badgeCountTextView.setOnClickListener(v -> showBadgesDialog());
 
             AdapterBadges adapterBadges = new AdapterBadges(this, badgeModels);
-            adapterBadges.otherUserId = userId;
+            adapterBadges.otherUserId = this.userId;
             badgesRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             badgesRecyclerView.setAdapter(adapterBadges);
 
@@ -465,5 +504,75 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    public void showSingleBadgesDialog(BadgeModel badgeModel, boolean hideShareButton) {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = ((Activity) this).getLayoutInflater().inflate(R.layout.popup_badges_detail, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView queTextView = bottomSheetView.findViewById(R.id.queTextView);
+        AppCompatButton shareButton = bottomSheetView.findViewById(R.id.shareButton);
+        TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
+
+        queTextView.setText(badgeModel.badge_name);
+
+        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type)));
+
+        if (badgeModel.count == 0 || hideShareButton) {
+            shareButton.setVisibility(View.GONE);
+        }
+        shareButton.setOnClickListener(v -> shareBagde(badgeModel));
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    private void shareBagde(BadgeModel badgeModel) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        ProgressDialog progressDialog = ProgressDialog.show(this);
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
+                .setSocialMetaTagParameters(
+                        new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setDescription(badgeModel.badge_name)
+                                .setImageUrl(Uri.parse(badgeModel.badge_image))
+                                .build())
+                .setAndroidParameters(
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
+                                .setMinimumVersion(1)
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
+                                .build())
+                .setIosParameters(
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setMinimumVersion("1.0")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
+                                .build())
+                .buildShortDynamicLink()
+                .addOnCompleteListener(task -> {
+                    progressDialog.dismiss();
+                    if (task.isSuccessful()) {
+
+                        BadgeModel badgeModels = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        postUserBadges(this, badgeModels, "badgeModel");
+
+                        String shortLink = task.getResult().getShortLink().toString();
+
+                        Intent shareIntent = new Intent();
+                        shareIntent.setAction(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + badgeModel.badge_name + " badge. Come join me on Tree Canada Carbon Tracker to get amazing badges.\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                    }
+                });
     }
 }

@@ -87,6 +87,7 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
             furnaceAuditModel.status = "0";
             furnaceAuditModel.user_control_furnace = "0";
             furnaceAuditModel.user_building_livein = String.valueOf(whichIndex);
+            furnaceAuditModel.furance_type = "5";
 
             if (isUpdateIntro) {
                 updateFurnaceAuditById(this, furnaceUpdateModel.id, furnaceAuditModel, Commons.furancePostApi);

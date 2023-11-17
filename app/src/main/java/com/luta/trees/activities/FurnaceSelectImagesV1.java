@@ -86,6 +86,7 @@ public class FurnaceSelectImagesV1 extends BaseActivity implements ResponseInter
             furnaceAuditModel.status = "0";
             furnaceAuditModel.user_control_furnace = "1";
             furnaceAuditModel.user_building_livein = "";
+            furnaceAuditModel.furance_type = "0";
 
             if (isUpdateIntro) {
                 updateFurnaceAuditById(this, furnaceUpdateModel.id, furnaceAuditModel, Commons.furancePostApi);
