@@ -478,6 +478,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     impactFrag.setCarbonNeutral(carbonNeutralModel);
                 }
             }
+            counter();
         } else if (apiTag.equalsIgnoreCase(getFlight)) {
             flightModels = FlightModel.getFlight(jsonElement);
 

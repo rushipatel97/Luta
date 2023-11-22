@@ -35,6 +35,7 @@ import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
 import com.github.mikephil.charting.formatter.IndexAxisValueFormatter;
+import com.github.mikephil.charting.formatter.ValueFormatter;
 import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.google.firebase.dynamiclinks.DynamicLink;
@@ -65,6 +66,7 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 
+import java.math.RoundingMode;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 
@@ -134,7 +136,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         ArrayList<String> doubles = new ArrayList<>();
         doubles.add("14.1");
         DecimalFormat decimalFormat = new DecimalFormat("#.#");
-
+        decimalFormat.setMaximumFractionDigits(1);
         String totalimpactStr = decimalFormat.format(carbonNeutralModel.totalimpact);
         String averageimpactStr = decimalFormat.format(carbonNeutralModel.averageimpact);
 
@@ -149,6 +151,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
             }
         }
         BarDataSet barDataSet = new BarDataSet(entries, "Carbon Neutral");
+        ValueFormatter valueFormatter = new ValueFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                return String.format("%.1f", value);
+            }
+        };
+        barDataSet.setValueFormatter(valueFormatter);
         barDataSet.setColors(COLORFUL_COLORS);
         BarData barData = new BarData(barDataSet);
         barData.setBarWidth(0.2f);
@@ -213,6 +222,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     private ArrayList<BarEntry> getData(ArrayList<String> strings) {
         ArrayList<BarEntry> entries = new ArrayList<>();
+
         entries.add(new BarEntry(0f, Float.parseFloat(strings.get(0))));
         entries.add(new BarEntry(1f, Float.parseFloat(strings.get(1))));
         entries.add(new BarEntry(2f, Float.parseFloat(strings.get(2))));
@@ -557,13 +567,14 @@ public class Impact extends Fragment implements OnChartGestureListener {
             //Refresh
             ((RBCHomeScreen) getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
             ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
             ((RBCHomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
             ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-
             ((RBCHomeScreen) requireActivity()).getUserDetailsById(getActivity(), userId, UsergetApi);
             ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");

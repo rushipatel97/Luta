@@ -74,7 +74,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
         });
 
         DecimalFormat decimalFormat = new DecimalFormat("#.#");
-        String amountStr = decimalFormat.format(amount);
+        String amountStr = decimalFormat.format(amount/Integer.parseInt(number_of_trees));
 
         pricePerQtyTextView.setText("$" + amountStr);
         numberOfTreesTextView.setText(number_of_trees);

@@ -3,8 +3,6 @@ package com.luta.trees.models;
 import android.os.Parcel;
 import android.os.Parcelable;
 
-import androidx.annotation.NonNull;
-
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -17,7 +15,7 @@ public class FurnaceAuditModel implements Parcelable {
     public FurnaceAuditReportModel furnaceAuditReportModel = new FurnaceAuditReportModel();
     public int id;
     public int fk_user_id;
-    public String current_furnace_age;
+    public String current_furnace_age = "";
     public String current_furnace_type;
     public String state_name;
     public String city_name;

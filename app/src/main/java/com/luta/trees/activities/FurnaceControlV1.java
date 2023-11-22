@@ -13,7 +13,6 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.FurnaceAuditModel;
-import com.luta.trees.utils.Commons;
 
 public class FurnaceControlV1 extends BaseActivity {
 
@@ -61,7 +60,7 @@ public class FurnaceControlV1 extends BaseActivity {
         });
 
         if (isUpdateIntro) {
-            if (furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("0") || furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("")) {
+            if (furnaceUpdateModel.current_furnace_age != null && furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("0") || furnaceUpdateModel.current_furnace_age.equalsIgnoreCase("")) {
                 sixTo10TextView.performClick();
             } else {
                 oneTo5TextView.performClick();
