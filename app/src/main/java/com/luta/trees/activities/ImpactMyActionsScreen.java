@@ -275,7 +275,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
             if (userModel != null) {
                 if (netImpact <= 0) {
-                    process = "Well done with tree planting and offsetting your impact to date.";
+                    process = "Great job planting trees and compensating for your impact.";
                 } else {
                     int trees = (int) Math.ceil((netImpact / treesValue) /*- userModel.TreePlantedInfo*/);
 

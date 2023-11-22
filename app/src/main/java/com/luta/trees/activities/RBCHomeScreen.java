@@ -110,9 +110,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private More more;
     private AskV1 ask;
     private int apiCounter;
-    private boolean isCarbonNeutralComplete=false;
+    private boolean isCarbonNeutralComplete = false;
     private int unread = 0;
-    private int totalApiCount = 11;
+    private int totalApiCount = 12;
     public AutoMobileAuditModel autoMobileAuditModel;
     public AirConditionAuditModel airConditionAuditModel;
     private ArrayList<AverageEngagementModel> averageEngagementModels = new ArrayList<>();
@@ -473,7 +473,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         } else if (apiTag.equalsIgnoreCase(getCarbonFootPrint) || apiTag.equalsIgnoreCase(getCarbonFootPrintNoProgress)) {
             carbonNeutralModel = CarbonNeutralModel.getCarbons(jsonElement);
 
-            if (apiTag.equalsIgnoreCase(getCarbonFootPrintNoProgress)){
+            if (apiTag.equalsIgnoreCase(getCarbonFootPrintNoProgress)) {
                 if (impactFrag != null && impactFrag.isAdded()) {
                     impactFrag.setCarbonNeutral(carbonNeutralModel);
                 }
@@ -642,11 +642,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
                 setTab(2);
                 setTitleTextAndIcons(2);
-                isCarbonNeutralComplete=false;
-                if (carbonNeutralModel != null && carbonNeutralModel.treetocarbonneutral <= 0) {
-                    String number_of_trees = getIntent().getStringExtra("number_of_trees");
-                    isCarbonNeutralComplete=true;
-                    showCarbonNeutralCompleteDialog(number_of_trees);
+
+                if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
+                    isCarbonNeutralComplete = false;
+                    if (carbonNeutralModel != null && carbonNeutralModel.treetocarbonneutral <= 0) {
+                        String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                        isCarbonNeutralComplete = true;
+                        showCarbonNeutralCompleteDialog(number_of_trees);
+                    }
                 }
             } else {
                 lastItem = rewardsTab;

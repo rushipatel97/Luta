@@ -25,6 +25,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.DonationsModel;
 import com.luta.trees.utils.Commons;
 
+import java.text.DecimalFormat;
 import java.util.ArrayList;
 
 public class DonationsScreen extends BaseActivity implements ResponseInterface, PlanSelectionInterface {
@@ -71,7 +72,11 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
             Commons.hideKeyboard(this);
             dialog.dismiss();
         });
-        pricePerQtyTextView.setText("$" + amount);
+
+        DecimalFormat decimalFormat = new DecimalFormat("#.#");
+        String amountStr = decimalFormat.format(amount);
+
+        pricePerQtyTextView.setText("$" + amountStr);
         numberOfTreesTextView.setText(number_of_trees);
         enterQtyEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -90,9 +95,12 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
                 if (!inputText.isEmpty()) {
                     quantity = Integer.parseInt(inputText);
                     double totalAmount = quantity * amount;
-                    totalPriceTextView.setText("$" + totalAmount);
-                    totalNumberOfTreesTextView.setText("" + quantity * Integer.parseInt(number_of_trees));
 
+                    String totalAmountStr = decimalFormat.format(totalAmount);
+                    String totalStr = decimalFormat.format(quantity * Integer.parseInt(number_of_trees));
+
+                    totalPriceTextView.setText("$" + totalAmountStr);
+                    totalNumberOfTreesTextView.setText("" + totalStr);
                 }
             }
         });

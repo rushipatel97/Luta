@@ -83,7 +83,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     private int getNotificationIcon(NotificationCompat.Builder notificationBuilder) {
         notificationBuilder.setColor(Color.parseColor("#54D180"));
-        return R.drawable.applogofirebase;
+        return R.drawable.logotcnew;
     }
 
     private boolean isQuestion(String nType) {

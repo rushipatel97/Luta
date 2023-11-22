@@ -1,12 +1,20 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.checkLocationPermission;
+
+import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.provider.Settings;
 import android.view.View;
+import android.view.Window;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
@@ -48,7 +56,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         provinces.add("Saskatchewan");
         provinces.add("Yukon");
         provinces.add("I don’t live in Canada");
-        provinces.add("Prefer not to disclose");
+        /*provinces.add("Prefer not to disclose");*/
 
         ArrayList<String> age = new ArrayList<>();
         age.add("Under 18");
@@ -99,6 +107,10 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
                     return;
                 }
                 provinceEditText.setText(provinces.get(i));
+
+                if (provinces.get(i).equalsIgnoreCase("I don’t live in Canada")){
+                    showDialogForInfo(UserInformationScreen.this);
+                }
             }
 
             @Override
@@ -244,5 +256,21 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             }
         }
         return false;
+    }
+
+    public void showDialogForInfo(Activity activity) {
+        final Dialog dialog = new Dialog(activity);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_info_province);
+
+        ImageView cancelImageView = dialog.findViewById(R.id.cancelImageView);
+
+        cancelImageView.setOnClickListener(view -> {
+            dialog.dismiss();
+        });
+
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 }

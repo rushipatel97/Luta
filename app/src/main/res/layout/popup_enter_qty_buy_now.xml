@@ -82,6 +82,7 @@
             android:layout_marginStart="25dp"
             android:fontFamily="@font/poppins_semibold"
             android:gravity="center"
+            android:visibility="gone"
             android:text="@string/str_number_of_trees_per_unit"
             android:textColor="@color/black"
             android:textSize="14dp" />
@@ -91,6 +92,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_alignParentRight="true"
+            android:visibility="gone"
             android:layout_marginRight="10dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center"

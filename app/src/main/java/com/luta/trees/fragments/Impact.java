@@ -133,8 +133,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         ArrayList<String> doubles = new ArrayList<>();
         doubles.add("14.1");
-        doubles.add(String.valueOf(carbonNeutralModel.totalimpact));
-        doubles.add(String.valueOf(carbonNeutralModel.averageimpact));
+        DecimalFormat decimalFormat = new DecimalFormat("#.#");
+
+        String totalimpactStr = decimalFormat.format(carbonNeutralModel.totalimpact);
+        String averageimpactStr = decimalFormat.format(carbonNeutralModel.averageimpact);
+
+        doubles.add(totalimpactStr);
+        doubles.add(averageimpactStr);
         XAxis xAxis = chart.getXAxis();
         ArrayList<BarEntry> entries = new ArrayList<>();
         entries = getData(doubles);
@@ -152,7 +157,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         String[] months = new String[3];
         months[0] = "Canadian";
         months[1] = "Your";
-        months[2] = "Tree Canada Community";
+        months[2] = "App Community";
 
         chart.getAxisRight().setEnabled(false);
         IndexAxisValueFormatter formatter1 = new IndexAxisValueFormatter(months);
@@ -467,9 +472,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         }*/
         furnaceImageView.setVisibility(View.VISIBLE);
 
-        int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
-
-        if (airId == 0) {
+        if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")) {
             furnaceTextView.setText("Heating & Cooling");
             rel2.setVisibility(View.GONE);
         } else {

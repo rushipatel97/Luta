@@ -11,6 +11,7 @@ import com.luta.trees.R;
 public class ThankYouScreen extends AppCompatActivity {
 
     private boolean isFromContest;
+    private boolean isRedeemTrees;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,7 +24,7 @@ public class ThankYouScreen extends AppCompatActivity {
 
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
-        boolean isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
+        isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
         isFromContest = getIntent().getBooleanExtra("isFromContest", false);
 
         if (isRedeemTrees) {
@@ -65,6 +66,9 @@ public class ThankYouScreen extends AppCompatActivity {
             super.onBackPressed();
         } else {
             Intent intent = new Intent(this, RBCHomeScreen.class);
+            if (isRedeemTrees){
+                intent.putExtra("isFromCarbonNeutralPayment", true);
+            }
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();

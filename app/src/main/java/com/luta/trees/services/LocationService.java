@@ -79,7 +79,7 @@ public class LocationService extends Service {
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")
                 .setContentText("Tracking helps us to detect the impact.")
-                .setSmallIcon(R.drawable.applogofirebase);
+                .setSmallIcon(R.drawable.logotcnew);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);

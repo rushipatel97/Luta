@@ -172,7 +172,18 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             showAlertMessage();
         });
 
-        nextButton.setOnClickListener(view -> showAlert());
+        nextButton.setOnClickListener(view -> {
+            if (averageEngagementModels.size() == 0) {
+                showSnackbar(this, "Please enter atleast one", false);
+                return;
+            }
+            addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
+            //showAlert();
+        });
+
+        if (editResponse) {
+            nextButton.setText("Save");
+        }
 
         if (!editResponse) {
             showDialog(this, false, "");
@@ -268,6 +279,8 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             modeOfTransportation = dailyEngagementModels.get(editPosition).mode_of_transportation;
             if (transport.equalsIgnoreCase("")) {
                 transport = modeOfTransportation;
+            }else{
+                modeOfTransportation = transport;
             }
             addButton.setText(getResources().getString(R.string.update));
             kmsEditText.setText(dailyEngagementModels.get(editPosition).travel_kilometers);
