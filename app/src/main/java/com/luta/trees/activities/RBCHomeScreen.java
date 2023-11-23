@@ -934,6 +934,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         }
         progressDialog = ProgressDialog.show(this);
 
+        getCarbonFootPrintAudit(this, getCarbonFootPrint);
         getQuestionV1(this, 1, getQuestionsApi);
         listAlert(this, Commons.listAlerts);
         getAirConditionAudit(this, Commons.airGetApi);
@@ -941,7 +942,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         getUserDetailsById(this, userId, UsergetApi);
         getFood(this, getFood);
         getFlightAudit(this, getFlight);
-        getCarbonFootPrintAudit(this, getCarbonFootPrint);
         gettrendinghashtag(this, "hashTagsList");
         getyeartodateconsumption(this, "yearTodate");
         getAveragedailytravel(this, "getAveragedailytravel");
