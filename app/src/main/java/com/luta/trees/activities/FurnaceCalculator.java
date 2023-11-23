@@ -132,7 +132,9 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
                 furnaceType = "4";
             } else if (whichIndex == 5) {
                 Intent intent = new Intent(this, FurnaceBuildingV1.class);
-                intent.putExtra("isUpdateIntro", true);
+                if (furnaceUpdateModel != null) {
+                    intent.putExtra("isUpdateIntro", true);
+                }
                 intent.putExtra("furnaceUpdateModel", furnaceUpdateModel);
                 startActivityForResult(intent, 122);
                 return;
@@ -203,7 +205,6 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
 
             LutaPreferences.getInstance().getEditor().putInt(Commons.airConditionId, -1).apply();
-            LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
 
             if (isUpdateIntro){
                 setResult(RESULT_OK);
