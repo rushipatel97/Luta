@@ -350,7 +350,7 @@ public class Commons {
     }
 
     public static boolean getBoolean(String key) {
-        return LutaPreferences.getInstance().getPref().getBoolean(key, false);
+        return LutaPreferences.getInstance().getPref().getBoolean(key, true);
     }
 
     public static void hideKeyboard(Activity activity) {

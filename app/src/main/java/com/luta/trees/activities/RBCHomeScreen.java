@@ -14,6 +14,7 @@ import static com.luta.trees.utils.Commons.getFoodRefresh;
 import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 import static com.luta.trees.utils.Commons.getQuestionsRefreshApi;
+import static com.luta.trees.utils.Commons.isFromCanada;
 import static com.luta.trees.utils.Commons.isMyServiceRunning;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
@@ -239,6 +240,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             setTab(1);
             setTitleTextAndIcons(1);
         });
+
         if (isFromCanada) {
             rewardsView.setVisibility(View.VISIBLE);
         } else {
@@ -450,6 +452,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province_territory_livein).apply();
+
+                if (userModel.province_territory_livein.contains("live in Canada")) {
+                    Commons.setBoolean(Commons.isFromCanada, false);
+                }else{
+                    Commons.setBoolean(Commons.isFromCanada, true);
+                }
             }
 
             if (isInterestUpdated) {

@@ -163,6 +163,9 @@ public class UserModel implements Parcelable {
         location_permission_give = Commons.getJsonString(jsonObject, "location_permission_give");
         rank = Commons.getJsonInt(jsonObject, "rank");
         eat_beef_or_lamb = Commons.getJsonString(jsonObject, "eat_beef_or_lamb");
+        province_territory_livein = Commons.getJsonString(jsonObject, "province_territory_livein");
+        your_age = Commons.getJsonString(jsonObject, "your_age");
+        identify_as = Commons.getJsonString(jsonObject, "identify_as");
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null) {

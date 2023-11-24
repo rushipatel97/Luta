@@ -20,6 +20,7 @@ import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
+import static com.luta.trees.utils.Commons.isFromCanada;
 import static com.luta.trees.utils.Commons.listAlerts;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
@@ -822,7 +823,7 @@ public class BaseActivity extends AppCompatActivity {
     public void loginApiCall(Context context, String email_address, String password, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/login?email_address= " + email_address + "&password=" + password);
+            Call<JsonElement> call = apiService.serviceCall("user/login?email_address=" + email_address + "&password=" + password);
             servicecall(context, call, tag);
         }
     }
@@ -830,7 +831,7 @@ public class BaseActivity extends AppCompatActivity {
     public void resendEmail(Context context, String email_address, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.serviceCall("user/verifyemailaddress?email_address= " + email_address);
+            Call<JsonElement> call = apiService.serviceCall("user/verifyemailaddress?email_address=" + email_address);
             servicecall(context, call, tag);
         }
     }
@@ -1700,14 +1701,20 @@ public class BaseActivity extends AppCompatActivity {
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.profilepic, userModel.profile_image).apply();
-        LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province_territory_livein).apply();
+
+        if (userModel.province_territory_livein.contains("live in Canada")) {
+            Commons.setBoolean(isFromCanada, false);
+        }else{
+            Commons.setBoolean(isFromCanada, true);
+        }
 
         FirebaseMessaging.getInstance().getToken().addOnSuccessListener(this, token -> {
             DeviceTokenModel deviceTokenModel = new DeviceTokenModel(0, userModel.id,
                     authToken, "", "0", token, "1");
             updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
-            if (userModel.boarding_step == 0) {
+            if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
                 Intent intent = new Intent(this, ProfileImageScreen.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
