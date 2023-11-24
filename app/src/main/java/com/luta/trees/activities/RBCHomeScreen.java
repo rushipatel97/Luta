@@ -19,7 +19,6 @@ import static com.luta.trees.utils.Commons.showSnackbar;
 
 import android.Manifest;
 import android.app.Activity;
-import android.app.Dialog;
 import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.IntentFilter;
@@ -32,8 +31,6 @@ import android.os.Handler;
 import android.os.Looper;
 import android.util.Log;
 import android.view.View;
-import android.view.Window;
-import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -42,7 +39,6 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
-import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.app.ActivityCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
@@ -138,6 +134,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private boolean isRefreshTrees = false;
 
     private PendingIntent mPendingIntent;
+    private Boolean isFromCanada = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -167,7 +164,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
-
+        isFromCanada = Commons.getBoolean(Commons.isFromCanada);
         homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
         homeText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
 
@@ -242,7 +239,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             setTab(1);
             setTitleTextAndIcons(1);
         });
-
+        if (isFromCanada) {
+            rewardsView.setVisibility(View.VISIBLE);
+        } else {
+            rewardsView.setVisibility(View.GONE);
+        }
         rewardsView.setOnClickListener(view -> {
             setTab(2);
             setTitleTextAndIcons(2);
@@ -625,7 +626,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             setViewPager(viewPager);
 
-            if (getIntent().getBooleanExtra("isFromOnBoarding", false)) {
+            if (getIntent().getBooleanExtra("isFromOnBoarding", false) && isFromCanada) {
                 rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
 
@@ -633,24 +634,28 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 setTitleTextAndIcons(2);
 
                 showDialogForFirstTimeVisit();
-            } else if (getIntent().getBooleanExtra("isFromSkipInterView", false)) {
+            } else if (getIntent().getBooleanExtra("isFromSkipInterView", false) && isFromCanada) {
                 rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
                 rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
                 setTab(2);
                 setTitleTextAndIcons(2);
             } else if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
-                setTab(2);
-                setTitleTextAndIcons(2);
+                if (isFromCanada) {
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                    setTab(2);
+                    setTitleTextAndIcons(2);
+                } else {
+                    lastItem = rewardsTab;
+                    setTab(3);
+                    setTitleTextAndIcons(3);
+                }
 
-                if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
-                    isCarbonNeutralComplete = false;
-                    if (carbonNeutralModel != null && carbonNeutralModel.treetocarbonneutral <= 0) {
-                        String number_of_trees = getIntent().getStringExtra("number_of_trees");
-                        isCarbonNeutralComplete = true;
-                        showCarbonNeutralCompleteDialog(number_of_trees);
-                    }
+                isCarbonNeutralComplete = false;
+                if (carbonNeutralModel != null && carbonNeutralModel.treetocarbonneutral <= 0) {
+                    String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                    isCarbonNeutralComplete = true;
+                    showCarbonNeutralCompleteDialog(number_of_trees);
                 }
             } else {
                 lastItem = rewardsTab;
@@ -722,11 +727,16 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     String type = getIntent().getStringExtra("type");
 
                     if (type != null && type.equalsIgnoreCase("26")) {
-                        rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                        rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
-
-                        setTab(2);
-                        setTitleTextAndIcons(2);
+                        if (isFromCanada) {
+                            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                            rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                            setTab(2);
+                            setTitleTextAndIcons(2);
+                        } else {
+                            lastItem = rewardsTab;
+                            setTab(3);
+                            setTitleTextAndIcons(3);
+                        }
                     } else if (type != null && type.equalsIgnoreCase("17")) {
                         Intent intent = new Intent(this, DailyGHGAutomated.class);
                         intent.putExtra("pushNotification", true);
@@ -903,7 +913,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 getUserDetailsById(this, userId, UsergetApi);
             }
         } else if (requestCode == 126 && resultCode == RESULT_OK) {
-            if (data != null && data.getBooleanExtra("checkImpact", false)) {
+            if (data != null && data.getBooleanExtra("checkImpact", false) && isFromCanada) {
                 setTab(2);
                 setTitleTextAndIcons(2);
             } else {
@@ -911,10 +921,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 setTitleTextAndIcons(3);
             }
         } else if (requestCode == 127 && resultCode == RESULT_OK) {
-            setTab(2);
-            setTitleTextAndIcons(2);
-            isRefreshTrees = true;
-            getyeartodateconsumption(this, "yearTodateRefresh");
+            if (isFromCanada) {
+                setTab(2);
+                setTitleTextAndIcons(2);
+                isRefreshTrees = true;
+                getyeartodateconsumption(this, "yearTodateRefresh");
+            } else {
+                setTab(3);
+                setTitleTextAndIcons(3);
+            }
         }
     }
 

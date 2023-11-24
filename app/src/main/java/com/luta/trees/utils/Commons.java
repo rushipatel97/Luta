@@ -127,6 +127,7 @@ public class Commons {
     public static final String eGetYearApi = "eGetYearApi";
     public static final String eGetMakeApi = "eGetMakeApi";
     public static final String eGetModelApi = "eGetModelApi";
+    public static final String isFromCanada = "isFromCanada";
     public static final String GetDailyChallenge = "GetDailyChallenge";
     public static final String GetDailyChallengeTab = "GetDailyChallengeTab";
     public static final String Get7DaysChallenge = "Get7DaysChallenge";

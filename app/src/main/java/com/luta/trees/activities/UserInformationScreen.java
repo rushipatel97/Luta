@@ -1,13 +1,12 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.checkLocationPermission;
+import static com.luta.trees.utils.Commons.isFromCanada;
 
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
-import android.net.Uri;
 import android.os.Bundle;
-import android.provider.Settings;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
@@ -27,7 +26,6 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NDSpinner;
 
 import java.util.ArrayList;
-import java.util.Calendar;
 
 public class UserInformationScreen extends BaseActivity implements ResponseInterface {
 
@@ -108,8 +106,11 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
                 }
                 provinceEditText.setText(provinces.get(i));
 
-                if (provinces.get(i).equalsIgnoreCase("I don’t live in Canada")){
+                if (provinces.get(i).equalsIgnoreCase("I don’t live in Canada")) {
+                    Commons.setBoolean(isFromCanada, false);
                     showDialogForInfo(UserInformationScreen.this);
+                } else {
+                    Commons.setBoolean(isFromCanada, true);
                 }
             }
 

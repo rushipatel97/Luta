@@ -233,13 +233,15 @@ public class AddCar extends BaseActivity implements ResponseInterface {
 
         carMakeText.setOnClickListener(view -> {
             if (makes == null || makes.size() == 0) {
-                isFromKey = true;
-                if (vehicleType == 2) {
-                    getGasolineCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), gasolineGetMakeApi);
-                } else if (vehicleType == 1) {
-                    getHybridCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), pGetMakeApi);
-                } else {
-                    getElectricalCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), eGetMakeApi);
+                if (!carYearText.getText().toString().trim().isEmpty()) {
+                    isFromKey = true;
+                    if (vehicleType == 2) {
+                        getGasolineCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), gasolineGetMakeApi);
+                    } else if (vehicleType == 1) {
+                        getHybridCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), pGetMakeApi);
+                    } else {
+                        getElectricalCarMake(AddCar.this, Integer.parseInt(carYearText.getText().toString().trim()), eGetMakeApi);
+                    }
                 }
                 return;
             }
