@@ -17,6 +17,8 @@ import android.widget.TextView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSustainability;
@@ -74,6 +76,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         rel1 = findViewById(R.id.rel1);
         rel2 = findViewById(R.id.rel2);
         rel3 = findViewById(R.id.rel3);
+        RelativeLayout rell2 = findViewById(R.id.rell2);
+        RelativeLayout rell1 = findViewById(R.id.rell1);
 
         backIcon.setOnClickListener(view -> finish());
 
@@ -87,6 +91,14 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         totalImpactTextView.setText(totalImpactValue);
         netImpactTextView.setText(netImpactValue);
         setYearToDate();
+
+        rell2.setOnClickListener(view -> {
+            showNetDialogForPopUp();
+        });
+
+        rell1.setOnClickListener(view -> {
+            showDialogForPopUp();
+        });
 
         if (refreshUser) {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -350,5 +362,35 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             updateUser(this, userModel, updateUser);*//*
             getsustainbilityledger(this, "sustainability");
         }*/
+    }
+
+    public void showNetDialogForPopUp() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_new_impact, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
+    }
+
+    public void showDialogForPopUp() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_impact, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

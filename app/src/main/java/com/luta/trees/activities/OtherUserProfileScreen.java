@@ -213,7 +213,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         } else if (apiTag.equalsIgnoreCase("userBadges")) {
             ArrayList<BadgeModel> badgeModels = BadgeModel.getBadges(jsonElement);
 
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            //int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
             totalBadgeCount = badgeModels.size();
             BadgeModel badgeModel = new BadgeModel();
@@ -224,7 +224,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 }
 
                 if (badgeModels.get(i).badge_name.equalsIgnoreCase("Carbon Neutral") && badgeModels.get(i).count > 0){
-                    if (userId == userModel.id && badgeModels.get(i).badge_name != null && !badgeModels.get(i).badge_name.equalsIgnoreCase("")) {
+                    if (/*userId == userModel.id &&*/ badgeModels.get(i).badge_name != null && !badgeModels.get(i).badge_name.equalsIgnoreCase("")) {
                         badgeModel = badgeModels.get(i);
                         badgePos = i;
                         badgeCount = badgeCount - 1;
@@ -233,14 +233,15 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 }
             }
 
-            if (userId == userModel.id && badgeModel.badge_name != null && !badgeModel.badge_name.equalsIgnoreCase("")) {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (/*userId == userModel.id &&*/ badgeModel.badge_name != null && !badgeModel.badge_name.equalsIgnoreCase("")) {
                 badgeModels.remove(badgePos);
 
                 carbonbadgeView.setVisibility(View.VISIBLE);
                 Glide.with(this).load(badgeModel.badge_image).into(badgeImageView);
 
                 BadgeModel finalBadgeModel = badgeModel;
-                carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, false));
+                carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, userId != userModel.id));
             }
 
             badgeCountTextView.setText(badgeCount + " of " + totalBadgeCount + " badges earned.");
