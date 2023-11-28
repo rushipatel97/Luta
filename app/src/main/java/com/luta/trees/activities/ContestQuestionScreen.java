@@ -45,6 +45,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
     private TextView timerTextView;
     private AppCompatButton nextButton;
     private RelativeLayout mainRelativeLayout;
+    private ImageView cancelImageView;
     private ArrayList<ContestQuestionModel> notAnswered = new ArrayList<>();
     private int index = 0;
     private CountDownTimer countDownTimer;
@@ -52,6 +53,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
     private String correctAnsString = "";
     private int selectedView = -1;
     private boolean isCorrectAns = false;
+    private boolean isQuit = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,6 +79,15 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         timerTextView = findViewById(R.id.timerTextView);
         nextButton = findViewById(R.id.nextButton);
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
+        cancelImageView = findViewById(R.id.cancelImageView);
+
+        cancelImageView.setOnClickListener(v -> {
+            isQuit = true;
+            selectedAnswer = "5";
+            answerSelect(5);
+
+            nextButton.performClick();
+        });
 
         nextButton.setOnClickListener(v -> {
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -262,7 +273,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             changePwBottomSheet.dismiss();
         });
 
-        if (selectedAnswer != null && selectedAnswer.equalsIgnoreCase("5")) {
+        if (isQuit) {
+            queTextView.setText("Sorry to see you go! The right answer is " + correctAnsString);
+            imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));
+        } else if (selectedAnswer != null && selectedAnswer.equalsIgnoreCase("5")) {
             queTextView.setText("Oops, time out! The right answer is  " + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));
         } else if (!wrongAns) {
@@ -271,6 +285,12 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         }
 
         changePwBottomSheet.setOnDismissListener(dialog -> {
+
+            if (isQuit) {
+                finish();
+                return;
+            }
+
             answerSelect(5);
 
             index = index + 1;
