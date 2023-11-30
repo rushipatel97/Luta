@@ -341,7 +341,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         rel3.setOnClickListener(view -> {
             if (isCompleteInterview()) {
                 Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
-                startActivity(intent);
+                startActivityForResult(intent, 125);
             }
         });
 
@@ -570,6 +570,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
             ((RBCHomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
+            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+        } else if (requestCode == 125 && resultCode == Activity.RESULT_OK) {
             ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
             ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {

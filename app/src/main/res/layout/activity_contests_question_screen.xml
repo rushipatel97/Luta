@@ -8,13 +8,12 @@
 
     <ImageView
         android:id="@+id/cancelImageView"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
         android:layout_marginTop="15dp"
-        android:layout_marginEnd="20dp"
+        android:layout_marginStart="20dp"
         android:contentDescription="@string/app_name"
-        android:padding="2dp"
-        android:layout_alignParentEnd="true"
+        android:padding="8dp"
         android:src="@drawable/new_cross" />
 
     <LinearLayout
@@ -23,7 +22,6 @@
         android:layout_alignParentEnd="true"
         android:layout_marginTop="15dp"
         android:layout_marginEnd="20dp"
-        android:layout_below="@+id/cancelImageView"
         android:background="@drawable/background_rounded"
         android:backgroundTint="#E6FBF3"
         android:gravity="center"

@@ -287,6 +287,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 }
             }
         } else if (requestCode == 121 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             getUserDetailsById(this, userId, "getProfile");
         }
