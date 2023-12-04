@@ -30,6 +30,7 @@ import java.util.ArrayList;
 public class AddUserInfoScreen extends BaseActivity implements ResponseInterface {
     private boolean isFirst = true;
     private boolean isFromCarbonNeutral = false;
+    private boolean isFromMyAction = false;
     RelativeLayout showPlantInfoRelativeLayout;
     double amountForCarbonNeutral = 0.0;
     String no_off_trees;
@@ -86,11 +87,12 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         provinceSpinner.setAdapter(spinnerAdapter);
         isFromCarbonNeutral = getIntent().getBooleanExtra("isFromCarbonNeutral", false);
+        isFromMyAction = getIntent().getBooleanExtra("isFromMyAction", false);
 
         amountForCarbonNeutral = getIntent().getDoubleExtra("amount", 0.0);
         no_off_trees = getIntent().getStringExtra("number_of_trees");
 
-        if (isFromCarbonNeutral) {
+        if (isFromCarbonNeutral && !isFromMyAction) {
             showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);

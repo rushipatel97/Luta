@@ -1,6 +1,7 @@
 package com.luta.trees.adapters;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -8,21 +9,28 @@ import android.provider.Settings;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
-import com.luta.trees.activities.DonationsScreen;
-import com.luta.trees.activities.WebViewActivity;
+import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.models.SustainabilityLocalModel;
+import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainability.MyViewHolder> {
 
@@ -91,9 +99,17 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                     /*Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);
                     context.startActivity(intent);*/
+                    int plantTrees = 0;
+                    Pattern pattern = Pattern.compile("\\b\\d+\\b"); // Matches one or more digits
+                    Matcher matcher = pattern.matcher(sustainabilityLocalModels.get(position).message);
 
-                    Intent intent = new Intent(context, DonationsScreen.class);
-                    context.startActivity(intent);
+                    while (matcher.find()) {
+                        plantTrees = Integer.parseInt(matcher.group());
+                        System.out.println("Digit found: " + matcher.group());
+                    }
+                    showEnterQtyDialog(plantTrees);
+                   /* Intent intent = new Intent(context, DonationsScreen.class);
+                    context.startActivity(intent);*/
                 }
             }
         });
@@ -108,6 +124,49 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                 }
             }
         });
+    }
+
+    private void showEnterQtyDialog(int plantTrees) {
+        final Dialog dialog = new Dialog(context);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_enter_qty_buy_now);
+        ImageView closeImageView = dialog.findViewById(R.id.closeImageView);
+        EditText enterQtyEditText = dialog.findViewById(R.id.enterQtyEditText);
+        RelativeLayout linearLayout4 = dialog.findViewById(R.id.linearLayout4);
+        RelativeLayout linearLayout1 = dialog.findViewById(R.id.linearLayout1);
+        RelativeLayout linearLayout2 = dialog.findViewById(R.id.linearLayout2);
+        View view2 = dialog.findViewById(R.id.view2);
+        AppCompatButton nextQtyBtn = dialog.findViewById(R.id.nextQtyBtn);
+        linearLayout4.setVisibility(View.GONE);
+        linearLayout1.setVisibility(View.GONE);
+        linearLayout2.setVisibility(View.GONE);
+        enterQtyEditText.setText("" + plantTrees);
+        view2.setVisibility(View.GONE);
+        closeImageView.setOnClickListener(view1 -> {
+            Commons.hideKeyboard((Activity) context);
+            dialog.dismiss();
+        });
+        nextQtyBtn.setOnClickListener(view1 -> {
+            String no_of_trees = enterQtyEditText.getText().toString();
+            if (!no_of_trees.isEmpty()) {
+                Commons.hideKeyboard((Activity) context);
+                dialog.dismiss();
+                Intent intent = new Intent(context, AddUserInfoScreen.class);
+                intent.putExtra("isFromCarbonNeutral", true);
+                intent.putExtra("isFromMyAction", true);
+                intent.putExtra("quantity", 1);
+                intent.putExtra("number_of_trees", no_of_trees);
+                intent.putExtra("amount", 5.0 * Integer.parseInt(no_of_trees));
+                intent.putExtra("originalAmount", 5.0);
+                ((Activity) context).startActivityForResult(intent, 121);
+            } else {
+                Toast.makeText(context, "Please Enter Quantity", Toast.LENGTH_SHORT).show();
+            }
+
+        });
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 
     @Override
