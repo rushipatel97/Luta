@@ -149,7 +149,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         });
         nextQtyBtn.setOnClickListener(view1 -> {
             String no_of_trees = enterQtyEditText.getText().toString();
-            if (!no_of_trees.isEmpty()) {
+            if (!no_of_trees.isEmpty() && Integer.parseInt(no_of_trees) > 0) {
                 Commons.hideKeyboard((Activity) context);
                 dialog.dismiss();
                 Intent intent = new Intent(context, AddUserInfoScreen.class);
