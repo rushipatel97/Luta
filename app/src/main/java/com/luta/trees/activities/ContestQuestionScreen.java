@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.showSnackbar;
+
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
@@ -91,7 +93,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
 
         nextButton.setOnClickListener(v -> {
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-
+            if (selectedAnswer.isEmpty() || selectedAnswer.equalsIgnoreCase("-1")) {
+                showSnackbar(this, getResources().getString(R.string.str_no_answer_select), false);
+                return;
+            }
             isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer_option);
 
             if (!selectedAnswer.equalsIgnoreCase("5")) {
@@ -185,6 +190,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             PostModel postModel = PostModel.getPostal(jsonElement);
 
             new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
+            selectedAnswer = "";
         }
     }
 
@@ -291,7 +297,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 return;
             }
 
-            answerSelect(5);
+            answerSelect(-1);
 
             index = index + 1;
             if (notAnswered.size() > index) {

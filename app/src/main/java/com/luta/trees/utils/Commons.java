@@ -1082,11 +1082,11 @@ public class Commons {
         } else if (bagde == 4) {
             return "Earn this badge every time your offset a flight trip. Please do fill out the flight information on the app to calculate the air travel impact and earn badges.";
         } else if (bagde == 5) {
-            return "Earn this badge on achieving the Super Influencer status in the Community Hub.";
+            return "Earn this badge when you achieve the Super Influencer status in the Community Hub.";
         } else if (bagde == 6) {
             return "Earn this badge every time you reduce your monthly footprint by 10% from your baseline (set up by your initial interview).";
         } else if (bagde == 7) {
-            return "Earn this badge on “liking” or “commenting” on 5 posts in the Community Hub.";
+            return "Earn this badge each time you leave a like or comment on 5 posts in the Community Hub.";
         } else if (bagde == 8) {
             return "Earn this badge every time you are an active user for a month.";
         }else if (bagde == 9) {

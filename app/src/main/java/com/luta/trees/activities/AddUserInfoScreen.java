@@ -93,11 +93,11 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         no_off_trees = getIntent().getStringExtra("number_of_trees");
 
         if (isFromCarbonNeutral && !isFromMyAction) {
-            showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+            showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $" + (int) Math.round(amountForCarbonNeutral) + ".");
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);
         } else {
-            showPlantInfoTextView1.setText("Congratulations you are planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+            showPlantInfoTextView1.setText("Congratulations you are planting " + no_off_trees + " tree(s). Your card will be charged for $" + (int) Math.round(amountForCarbonNeutral) + ".");
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);
         }
@@ -122,7 +122,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
                     no_off_trees = noOfTrees;
                     Double tempAmount = getIntent().getDoubleExtra("originalAmount", 0.0);
                     amountForCarbonNeutral = tempAmount * Double.valueOf(no_off_trees);
-                    showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " tree(s). Your card will be charged for $" + amountForCarbonNeutral);
+                    showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $" + Integer.parseInt(String.valueOf(amountForCarbonNeutral)));
                     setResult(RESULT_OK);
                     Commons.hideKeyboard(this);
                     dialog.dismiss();

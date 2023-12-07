@@ -331,6 +331,7 @@
     <string name="shop_green_text">Shop Green</string>
     <string name="more_t">More</string>
     <string name="select_how_km">Please select how many kilometers did you travel today</string>
+    <string name="select_how_days">Please select at least one day from the week.</string>
     <string name="select_how_km_average">Please estimate your average daily commute in kms</string>
     <string name="select_one_intrest">Please select atleast one interest</string>
     <string name="interests_update_text">Interests Updated</string>
@@ -545,7 +546,7 @@
     <string name="str_community_influence_leaderboard">Community Hub Leaderboard</string>
     <string name="followers">Followers</string>
     <string name="score">Score</string>
-    <string name="str_community_hub">Community hub</string>
+    <string name="str_community_hub">Community Hub</string>
     <string name="trees_planted_captital">Trees Planted</string>
     <string name="sort">Sort:</string>
     <string name="trending_hashtags">Trending Hashtags</string>
@@ -740,7 +741,7 @@
     <string name="str_no_quizzes">No Quizzes</string>
     <string name="str_data">Data</string>
     <string name="str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community">• This leaderboard is based on your Community Hub points. \n• You can become a Super Influencer after earning 251 points in the Community Hub and be ranked on this leaderboard. \n• “Everyone” toggle shows the Community Hub points and the ranks for the whole community.</string>
-    <string name="str_u2022_you_can_edit_your_air_travel_data_up_to_past_four_weeks">• You can edit your air travel data up to past four weeks.</string>
+    <string name="str_u2022_you_can_edit_your_air_travel_data_up_to_past_four_weeks">You can edit your air travel data up to past four weeks.</string>
     <string name="str_food_impact">Food Impact</string>
     <string name="str_u2022_food_impact_is_calculated_by_the_system_every_monday_based_on_your_initial_interview_response_you_can_edit_the_weekly_calculations_for_the_past_four_weeks_at_any_time_if_your_diet_has_changed_you_can_edit_your_initial_response_by_using_the_hamburger_icon_on_the_top_right_corner_of_the_screen">• Food impact is calculated by the system every Monday based on your initial interview response. You can edit the weekly calculations for the past four weeks. At any time if your diet has changed you can edit your initial response by using the hamburger icon on the top right corner of the screen.</string>
     <string name="str_you_may_want_to_consider_heat_pump_which_when_combined_with_cooling_needs_can_further_reduce_your_carbon_impact_please_contact_an_hvac_expert_for_further_information">You may want to consider heat pump which when combined with cooling needs can further reduce your carbon impact. Please contact an HVAC expert for further information.</string>
@@ -793,13 +794,13 @@
     <string name="str_cheers">Cheers!!!</string>
     <string name="str_lorem_ipsum_has_been_the_industry">Lorem Ipsum has been the industry\'s std asd standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged.</string>
     <string name="str_users_earn_points_every_time_they_engage">Users earn points every time they engage on the Tree Canada Carbon Tracker Community Hub.</string>
-    <string name="str_u2022_10_points_for_starting_a_new_post">• 10 Points - For starting a new post. \n• 5 Points - For posts being shared by others. \n• 5 Points - For gaining a new follower. \n• 2 Points - For receiving each comment on their post. \n• 2 Points - For commenting on someone else’s post. \n• 1 Point - For receiving each like on their post. \n• 1 Point – For following others. \n• 1 Point - For liking someone else’s post.</string>
+    <string name="str_u2022_10_points_for_starting_a_new_post">• 10 Points - For starting a new post. \n• 5 Points - For posts being shared by others. \n• 5 Points - For gaining a new follower. \n• 2 Points - For every comment received. \n• 2 Points - For commenting on someone else’s post. \n• 1 Point - For every like received. \n• 1 Point – For following a new user. \n• 1 Point - For liking someone else’s post.</string>
     <string name="str_engagement_on_the_community_hub">Engagement on the Community Hub such as starting a post, commenting and liking posts and gaining followers earn users points and following badges:</string>
-    <string name="str_engager">Engager:</string>
+    <string name="str_engager">Engager:&#160;</string>
     <string name="str_0_100_points">0 – 100 points</string>
-    <string name="str_influencer">Influencer:</string>
+    <string name="str_influencer">Influencer:&#160;</string>
     <string name="str_101_250_points">101 – 250 points</string>
-    <string name="str_super_influencer">Super Influencer:</string>
+    <string name="str_super_influencer">Super Influencer:&#160;</string>
     <string name="str_251_and_above">251 and above</string>
     <string name="str_select_media">Select Media</string>
     <string name="str_image">Image</string>
@@ -835,4 +836,5 @@
     <string name="str_graph_title1">Estimated Average Emissions</string>
     <string name="str_graph_title2">CO₂ (Tons/year)</string>
     <string name="start_tracking">Start Tracking</string>
+    <string name="str_no_answer_select">Select one answer to proceed!</string>
 </resources>

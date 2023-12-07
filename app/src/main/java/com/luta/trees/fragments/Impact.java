@@ -165,7 +165,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         String[] months = new String[3];
         months[0] = "Canadian";
-        months[1] = "Your";
+        months[1] = "You";
         months[2] = "App Community";
 
         chart.getAxisRight().setEnabled(false);

@@ -44,7 +44,7 @@ public class ContestInstructionsScreen extends BaseActivity implements ResponseI
                 "&nbsp;&nbsp;&nbsp;\u25BA 101 – 250 users - Right Answer - 90 Points for Right answer and 21 points for wrong answer.<br>" +
                 "&nbsp;&nbsp;&nbsp;\u25BA 251 – 500 - 85 Points for Right Answer and 19 points for Wrong answer.<br>" +
                 "&nbsp;&nbsp;&nbsp;\u25BA 501 and above users - 80 Points for right answer and 17 points for wrong answer.<br>" +
-                "\u2022 Winners will be announced after the end of the quiz. The method to choose the winners will be based on the highest points (to break ties for the same points, we will do a draw). You can check the quiz leaderboard by clicking on the ranking.<br>";
+                "\u2022 Winners will be announced after the end of the quiz. The method to choose the winners will be based on the highest points (to break ties for the same points, we will do a draw). You can check the quiz leaderboard by tap on the ranking.<br>";
 
         youHaveText.setText(Html.fromHtml(s));
     }

@@ -12,12 +12,10 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -228,7 +226,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         CheckBox checkBox7 = dialog.findViewById(R.id.checkbox7);
         AppCompatButton weekdaysSelect = dialog.findViewById(R.id.weekdaysSelect);
 
-        kmsEditText.setHint("Average kms travelled");
+        kmsEditText.setHint("Average daily kms travelled");
 
         weekdaysSelect.setOnClickListener(v -> {
             weekdaysSelected = !weekdaysSelected;
@@ -339,6 +337,19 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
             if (modeOfTransportation.equalsIgnoreCase("")) {
                 showSnackbar(this, "Please select mode of transport", false);
+                return;
+            }
+
+            CheckBox[] checkboxes = {checkBox1, checkBox2, checkBox3, checkBox4, checkBox5, checkBox6, checkBox7};
+            boolean isAtLeastOneChecked = false;
+            for (CheckBox checkbox : checkboxes) {
+                if (checkbox.isChecked()) {
+                    isAtLeastOneChecked = true;
+                    break;
+                }
+            }
+            if (!isAtLeastOneChecked) {
+                showSnackbar(this, getString(R.string.select_how_days), false);
                 return;
             }
 

@@ -75,7 +75,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
 
         buyNowModel = getIntent().getParcelableExtra("buyNowModel");
 
-        amountTextView.setText("$" + getIntent().getDoubleExtra("amount", 0.0));
+        amountTextView.setText("$" +(int) Math.round(getIntent().getDoubleExtra("amount", 0.0)));
 
         saveCardTextView.setOnClickListener(v -> {
 
