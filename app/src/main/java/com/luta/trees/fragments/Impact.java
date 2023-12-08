@@ -4,7 +4,6 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.androidPackage;
 import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
-import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
@@ -66,9 +65,10 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 
-import java.math.RoundingMode;
 import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class Impact extends Fragment implements OnChartGestureListener {
 
@@ -135,7 +135,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         ArrayList<String> doubles = new ArrayList<>();
         doubles.add("14.1");
-        DecimalFormat decimalFormat = new DecimalFormat("#.#");
+        DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+        symbols.setDecimalSeparator('.');
+        symbols.setGroupingSeparator('\u0000');
+        DecimalFormat decimalFormat = new DecimalFormat("#.#", symbols);
+
         decimalFormat.setMaximumFractionDigits(1);
         String totalimpactStr = decimalFormat.format(carbonNeutralModel.totalimpact);
         String averageimpactStr = decimalFormat.format(carbonNeutralModel.averageimpact);
@@ -154,7 +158,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         ValueFormatter valueFormatter = new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
-                return String.format("%.1f", value);
+                return String.format(Locale.US, "%.1f", value);
             }
         };
         barDataSet.setValueFormatter(valueFormatter);
@@ -651,8 +655,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         if (carbonNeutralModel != null &&
                 carbonNeutralModel.footprint != 0) {
+            DecimalFormatSymbols symbols = new DecimalFormatSymbols();
+            symbols.setDecimalSeparator('.');
+            symbols.setGroupingSeparator('\u0000');
             footPrint = carbonNeutralModel.footprint;
-            DecimalFormat df = new DecimalFormat("#.##");
+            DecimalFormat df = new DecimalFormat("#.##",symbols);
             String formattedValue = df.format(footPrint);
             footPrint = Double.parseDouble(formattedValue);
 
