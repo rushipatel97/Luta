@@ -82,17 +82,17 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
 
         holder.groupNameTextView.setText(groupModel.group_name);
         if (groupModel.count > 1) {
-            holder.membersTextView.setText(groupModel.count + " Members");
+            holder.membersTextView.setText(groupModel.count + context.getResources().getString(R.string.str_members));
         } else {
-            holder.membersTextView.setText(groupModel.count + " Member");
+            holder.membersTextView.setText(groupModel.count + context.getResources().getString(R.string.str_member));
         }
 
         if (groupModel.fk_user_id == userId) {
-            holder.addmembersTextView.setText("+ Add Members");
+            holder.addmembersTextView.setText(context.getResources().getString(R.string.str_add_members));
             holder.addmembersTextView.setTextColor(context.getResources().getColor(R.color.grey_1));
             viewBinderHelper.unlockSwipe(String.valueOf(groupModel.id));
         } else {
-            holder.addmembersTextView.setText("Exit Group");
+            holder.addmembersTextView.setText(context.getResources().getString(R.string.str_exit_group));
             holder.addmembersTextView.setTextColor(context.getResources().getColor(R.color.red));
             viewBinderHelper.lockSwipe(String.valueOf(groupModel.id));
         }

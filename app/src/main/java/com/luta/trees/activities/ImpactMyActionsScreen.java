@@ -175,13 +175,13 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 }
 
                 if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")){
-                    sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "Great job on using the Heat Pump and being eco-friendly!"));
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_great_job_on_using_the_heat_pump_and_being_eco_friendly)));
                 }else{
                     if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
-                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "You have an excellent opportunity to potentially lower your emissions and costs by upgrading to an Air-source Heat Pump."));
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump)));
                     } else if (airConditionAuditModel != null && (airConditionAuditModel.current_furnace_age.equalsIgnoreCase("2") ||
                             airConditionAuditModel.current_furnace_age.equalsIgnoreCase("3"))){
-                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, "You have an excellent opportunity to potentially lower your emissions and costs by upgrading to an Air-source Heat Pump."));
+                        sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump)));
                     }
                 }
 
@@ -264,7 +264,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     }
 
     private String processMessage(String process) {
-        if (process.contains("furnace_ghg_emission")) {
+        if (process.contains(getString(R.string.str_furnace_ghg_emission))) {
             double valueEstimatedGhgFurnace = 0.0;
             if (furnaceAuditModel != null) {
                 double valueCurrentGhgFurnace = furnaceAuditModel.furnaceAuditReportModel.existing_furance;
@@ -272,8 +272,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 valueEstimatedGhgFurnace = valueCurrentGhgFurnace - valueOptimalGhgFurnace;
             }
 
-            process = process.replace("furnace_ghg_emission", String.valueOf((int) Math.ceil(valueEstimatedGhgFurnace)));
-        } else if (process.contains("ac_ghg_emission")) {
+            process = process.replace(getString(R.string.str_furnace_ghg_emission), String.valueOf((int) Math.ceil(valueEstimatedGhgFurnace)));
+        } else if (process.contains(getString(R.string.str_ac_ghg_emission))) {
             double valueEstimatedGhgAC = 0.0;
 
             if (airConditionAuditModel != null) {
@@ -282,19 +282,19 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 valueEstimatedGhgAC = valueCurrentGhgAC - valueOptimalGhgAc;
             }
 
-            process = process.replace("ac_ghg_emission", String.valueOf((int) Math.ceil((valueEstimatedGhgAC))));
-        } else if (process.contains("plant_trees")) {
+            process = process.replace(getString(R.string.str_ac_ghg_emission), String.valueOf((int) Math.ceil((valueEstimatedGhgAC))));
+        } else if (process.contains(getString(R.string.str_plant_trees2))) {
             double netImpact = getIntent().getDoubleExtra("netImpact", 0);
             if (userModel != null) {
                 if (netImpact <= 0) {
-                    process = "Great job planting trees and compensating for your impact.";
+                    process = getString(R.string.str_great_job_planting_trees_and_compensating_for_your_impact);
                 } else {
                     int trees = (int) Math.ceil((netImpact / treesValue) /*- userModel.TreePlantedInfo*/);
 
                     if (trees <= 0) {
-                        process = process.replace("plant_trees", "1");
+                        process = process.replace(getString(R.string.str_plant_trees2), "1");
                     } else {
-                        process = process.replace("plant_trees", String.valueOf(trees));
+                        process = process.replace(getString(R.string.str_plant_trees2), String.valueOf(trees));
                     }
                 }
             }
@@ -329,9 +329,9 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
 
             int trees = (int) Math.ceil((treeSavings / treesValue));
             if (trees == 1) {
-                furnaceTextView.setText("Planted " + trees + " Tree");
+                furnaceTextView.setText(getString(R.string.str_planted) + trees + getString(R.string.str_tree));
             } else {
-                furnaceTextView.setText("Planted " + trees + " Trees");
+                furnaceTextView.setText(getString(R.string.str_planted)+ trees + getString(R.string.str_tree));
             }
 
             plantedTreesSavingsTextView.setText((int) Math.ceil((treeSavings)) + getString(R.string.kg));

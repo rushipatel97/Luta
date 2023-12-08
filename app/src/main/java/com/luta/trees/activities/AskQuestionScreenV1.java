@@ -87,7 +87,7 @@ public class AskQuestionScreenV1 extends BaseActivity implements ResponseInterfa
             }
 
             if (description.equalsIgnoreCase("")) {
-                showMessage("Please enter description");
+                showMessage(getString(R.string.str_please_enter_description));
                 return;
             }
 

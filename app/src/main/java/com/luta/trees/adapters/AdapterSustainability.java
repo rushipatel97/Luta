@@ -92,9 +92,9 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         holder.imageView.setOnClickListener(view -> {
             if (sustainabilityLocalModels.get(position).isAction) {
                 if (sustainabilityLocalModels.get(position).type == 1) {
-                    showAlert(true, "Are you sure you want to upgrade heating?");
+                    showAlert(true, context.getResources().getString(R.string.str_are_you_sure_you_want_to_upgrade_heating));
                 } else if (sustainabilityLocalModels.get(position).type == 2) {
-                    showAlert(false, "Are you sure you want to upgrade cooling?");
+                    showAlert(false, context.getResources().getString(R.string.str_are_you_sure_you_want_to_upgrade_cooling));
                 } else if (sustainabilityLocalModels.get(position).type == 3) {
                     /*Intent intent = new Intent(context, WebViewActivity.class);
                     intent.putExtra("webview", 21);
@@ -161,7 +161,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                 intent.putExtra("originalAmount", 5.0);
                 ((Activity) context).startActivityForResult(intent, 121);
             } else {
-                Toast.makeText(context, "Please Enter Quantity", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getResources().getString(R.string.str_please_enter_quantity), Toast.LENGTH_SHORT).show();
             }
 
         });

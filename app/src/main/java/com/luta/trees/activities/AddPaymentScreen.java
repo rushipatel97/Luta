@@ -87,19 +87,19 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
             enterCardNumberTextViewStr = enterCardNumberTextViewStr.replaceAll(" ", "");
 
             if (enterCardNumberTextViewStr.equalsIgnoreCase("")) {
-                Toast.makeText(this, "Please enter card number", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getResources().getString(R.string.str_please_enter_card_number), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (enterexpiryTextViewStr.equalsIgnoreCase("") || enterexpiryTextViewStr.length() < 5) {
-                Toast.makeText(this, "Please enter expiry", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getResources().getString(R.string.str_please_enter_expiry), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (entercvvTextViewStr.equalsIgnoreCase("")) {
-                Toast.makeText(this, "Please enter security code", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getResources().getString(R.string.str_please_enter_security_code), Toast.LENGTH_SHORT).show();
                 return;
             }
             if (entercardHolderTextViewStr.equalsIgnoreCase("")) {
-                Toast.makeText(this, "Please enter card holder name", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getResources().getString(R.string.str_please_enter_card_holder_name), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -132,7 +132,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
         if (apiTag.equalsIgnoreCase("buyNow")) {
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
             if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
-                showMessage("Thank you! Your payment was successfully processed.");
+                showMessage(getResources().getString(R.string.str_thank_you_your_payment));
                 setResult(RESULT_OK);
 
                 String number_of_trees = getIntent().getStringExtra("number_of_trees");
@@ -154,7 +154,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
             String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
             if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
                 String number_of_trees = getIntent().getStringExtra("number_of_trees");
-                showMessage("Thank you! Your payment was successfully processed.");
+                showMessage(getResources().getString(R.string.str_thank_you_your_payment));
                 setResult(RESULT_OK);
                 Intent intent = new Intent(this, RBCHomeScreen.class);
                 intent.putExtra("isFromCarbonNeutralPayment", true);

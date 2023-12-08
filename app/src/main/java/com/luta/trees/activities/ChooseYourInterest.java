@@ -52,11 +52,11 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
         }
 
         selectAll.setOnClickListener(view -> {
-            if (selectAll.getText().toString().equalsIgnoreCase("Select All")) {
+            if (selectAll.getText().toString().equalsIgnoreCase(getString(R.string.str_select_all))) {
                 selectAll();
-                selectAll.setText("Deselect All");
+                selectAll.setText(R.string.str_deselect_all);
             } else {
-                selectAll.setText("Select All");
+                selectAll.setText(getString(R.string.str_select_all));
                 deselectAll();
             }
         });
@@ -108,7 +108,7 @@ public class ChooseYourInterest extends BaseActivity implements ResponseInterfac
             }
 
             if (integers.size() == model.size()) {
-                selectAll.setText("Deselect All");
+                selectAll.setText(getString(R.string.str_deselect_all));
             }
         }
 

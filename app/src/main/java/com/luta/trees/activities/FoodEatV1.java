@@ -104,14 +104,14 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
         nextButton.setOnClickListener(view -> {
 
             if (whichIndex == -1) {
-                showMessage("Please select option");
+                showMessage(getString(R.string.str_please_select_option));
                 return;
             }
 
             String ouncesEditTextStr = ouncesEditText.getText().toString().trim();
             if (check_eat_meat && enterOunces) {
                 if (ouncesEditTextStr.equalsIgnoreCase("")) {
-                    showMessage("Please enter the estimated ounces you ate");
+                    showMessage(getString(R.string.str_please_enter_the_estimated_ounces_you_ate));
                     return;
                 }
             } else {
@@ -151,7 +151,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
             userModel = UserModel.getUserModel(jsonElement);
 
             if (isEdit) {
-                ArrayList<String> strings = getStringArrayList(foodM.eat_meat);
+                ArrayList<String> strings = getStringArrayList(foodM.eat_meat,this);
 
                 if (foodM.eat_meat.equalsIgnoreCase("0")) {
                     check_eat_meat = true;
@@ -185,7 +185,7 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
                 recyclerView.setLayoutManager(new LinearLayoutManager(this));
                 recyclerView.setAdapter(adapterFoodQuestions);
             } else {
-                ArrayList<String> strings = getStringArrayList(userModel.eat_meat);
+                ArrayList<String> strings = getStringArrayList(userModel.eat_meat,this);
 
                 if (userModel.eat_meat.equalsIgnoreCase("0")) {
                     check_eat_meat = true;

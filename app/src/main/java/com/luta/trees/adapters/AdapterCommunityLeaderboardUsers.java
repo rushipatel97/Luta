@@ -66,11 +66,11 @@ public class AdapterCommunityLeaderboardUsers extends RecyclerView.Adapter<Adapt
 
         if (leaderBoardModel != null) {
             holder.userNameTextView.setText(leaderBoardModel.full_name);
-            holder.followersTextView.setText(leaderBoardModel.UserFollowersInfo + " followers");
+            holder.followersTextView.setText(leaderBoardModel.UserFollowersInfo + context.getResources().getString(R.string.str_followers3));
             Glide.with(context).load(leaderBoardModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
         } else {
             holder.userNameTextView.setText("");
-            holder.followersTextView.setText("0 followers");
+            holder.followersTextView.setText(context.getResources().getString(R.string.str_0_followers));
             Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
         }
 

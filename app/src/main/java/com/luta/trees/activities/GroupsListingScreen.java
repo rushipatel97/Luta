@@ -76,7 +76,7 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
                 String groupName = groupNameEditText.getText().toString().trim();
 
                 if (groupName.equalsIgnoreCase("")) {
-                    showMessage("Please enter group name");
+                    showMessage(getString(R.string.str_please_enter_group_name));
                     return;
                 }
 
@@ -107,10 +107,10 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterGroups);
         } else if (apiTag.equalsIgnoreCase("deleteGroup")) {
-            showMessage("Group Deleted");
+            showMessage(getString(R.string.str_group_deleted));
             listgroup(this, "groups");
         } else if (apiTag.equalsIgnoreCase("groupExited")) {
-            showMessage("Group Deleted");
+            showMessage(getString(R.string.str_group_deleted));
             listgroup(this, "groups");
         }
     }
@@ -139,7 +139,7 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
 
     public void showDeleteGroup(int groupId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this group?")
+        builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_delete_this_group))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
@@ -155,7 +155,7 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
 
     public void exitGroup(int groupId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to exit from this group?")
+        builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_exit_from_this_group))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

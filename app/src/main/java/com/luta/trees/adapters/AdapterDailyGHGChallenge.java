@@ -91,9 +91,9 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         //holder.editButton.setVisibility(View.VISIBLE);
 
         if (dailyEngagementModel.travel_type.equalsIgnoreCase("0")) {
-            holder.textView.setText("Personal");
+            holder.textView.setText(context.getResources().getString(R.string.str_personal));
         } else {
-            holder.textView.setText("Work");
+            holder.textView.setText(context.getResources().getString(R.string.str_work));
         }
 
         if (dailyEngagementModel.mode_of_transportation.equalsIgnoreCase("0")) {
@@ -216,7 +216,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
     }
 
     private void showAlertForactions(DailyEngagementModel dailyEngagementModel, int position) {
-        String[] actions = {"Edit", "Delete", "Cancel"};
+        String[] actions = {context.getResources().getString(R.string.str_edit), context.getResources().getString(R.string.delete), context.getResources().getString(R.string.cancel)};
 
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setItems(actions, (dialog, which) -> {

@@ -242,7 +242,7 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
 
     private void showAlert(int deleteId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this question? It is not reversible.")
+        builder.setMessage(getResources().getString(R.string.str_are_you_sure_you_want_to_delete_this_question_it_is_not_reversible))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

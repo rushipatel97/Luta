@@ -190,7 +190,7 @@ public class More extends Fragment {
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada Carbon Tracker User");
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.str_from_tree_canada_carbon_tracker_user));
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {

@@ -172,7 +172,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
         nextButton.setOnClickListener(view -> {
             if (averageEngagementModels.size() == 0) {
-                showSnackbar(this, "Please enter atleast one", false);
+                showSnackbar(this, getString(R.string.str_please_enter_atleast_one), false);
                 return;
             }
             addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
@@ -180,7 +180,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         });
 
         if (editResponse) {
-            nextButton.setText("Save");
+            nextButton.setText(getResources().getString(R.string.str_save));
         }
 
         if (!editResponse) {
@@ -200,7 +200,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     public void showDialog(Context context, boolean isEdit, String transport) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            showSnackbar(this, "Please login first", false);
+            showSnackbar(this, getResources().getString(R.string.str_please_login_first), false);
             return;
         }
         final Dialog dialog = new Dialog(context);
@@ -226,7 +226,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         CheckBox checkBox7 = dialog.findViewById(R.id.checkbox7);
         AppCompatButton weekdaysSelect = dialog.findViewById(R.id.weekdaysSelect);
 
-        kmsEditText.setHint("Average daily kms travelled");
+        kmsEditText.setHint(getString(R.string.str_average_daily_kms_travelled));
 
         weekdaysSelect.setOnClickListener(v -> {
             weekdaysSelected = !weekdaysSelected;
@@ -336,7 +336,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             }
 
             if (modeOfTransportation.equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select mode of transport", false);
+                showSnackbar(this, getString(R.string.str_please_select_mode_of_transport), false);
                 return;
             }
 
@@ -654,7 +654,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         }).setNegativeButton("No", (dialog, id) -> {
             dialog.dismiss();
             if (averageEngagementModels.size() == 0) {
-                showSnackbar(this, "Please enter atleast one", false);
+                showSnackbar(this, getString(R.string.str_please_enter_atleast_one), false);
                 return;
             }
             addUserAverageEngagement(this, averageEngagementModels, postDailyChallenge);
@@ -723,7 +723,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         View viewLine = dialog.findViewById(R.id.viewLine);
         View viewLine2 = dialog.findViewById(R.id.viewLine2);
 
-        option1.setText("Data Source: My Car - Natural Resources Canada\n\nDisclaimer: For Public Transport and Motorcycles, Luta's research included a combination of data sources. If you are interested in knowing more, please contact us at: help@lutaapp.com.");
+        option1.setText(getString(R.string.str_data_source_my_car_natural_resources_canada_disclaimer_for_public_transport_and_motorcycles_luta_s_research_included_a_combination_of_data_sources_if_you_are_interested_in_knowing_more_please_contact_us_at_help_lutaapp_com));
 
         option2.setVisibility(View.GONE);
         viewLine.setVisibility(View.GONE);
@@ -738,7 +738,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
     public void showDialogForModeSelect(Context context, boolean isEdit, DailyEngagementModel dailyEngagementModel) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            showSnackbar(this, "Please login first", false);
+            showSnackbar(this, getString(R.string.str_please_login_first), false);
             return;
         }
         final Dialog dialog = new Dialog(context);
@@ -839,12 +839,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
             if (modeOfTransportation.equalsIgnoreCase("2")) {
                 if (tabsView.getPosition() == 3){
-                    showSnackbar(this, "Please select your vehicle type", false);
+                    showSnackbar(this, getString(R.string.str_please_select_your_vehicle_type), false);
                     return;
                 }
 
                 if (tabsView1.getPosition() == 3){
-                    showSnackbar(this, "Please select number of people", false);
+                    showSnackbar(this, getString(R.string.str_please_select_number_of_people), false);
                     return;
                 }
 

@@ -194,11 +194,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, "From Tree Canada Carbon Tracker User");
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.str_from_tree_canada_carbon_tracker_user));
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
-                startActivity(Intent.createChooser(emailIntent, "Send mail"));
+                startActivity(Intent.createChooser(emailIntent, getString(R.string.str_send_mail)));
             } catch (android.content.ActivityNotFoundException ex) {
                 Toast.makeText(this, getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
             }
@@ -1220,9 +1220,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void showDialogForFirstTimeVisit() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Thank you for taking the interview. If needed, you can change your initial responses through the carbon trackers.")
+        builder.setMessage(getString(R.string.str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers))
                 .setCancelable(false)
-                .setPositiveButton("Okay", (dialog, id) -> {
+                .setPositiveButton(getString(R.string.str_okay), (dialog, id) -> {
                     dialog.dismiss();
                 });
         AlertDialog alert = builder.create();

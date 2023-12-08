@@ -275,7 +275,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(addCar)) {
-            Commons.showSnackbar(this, "Car Added", true);
+            Commons.showSnackbar(this, getString(R.string.str_car_added), true);
             UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
 
             if (isOnBoarding && isPermissionChange) {
@@ -291,7 +291,7 @@ public class AddCar extends BaseActivity implements ResponseInterface {
                 finish();
             }
         } else if (apiTag.equalsIgnoreCase(Commons.updateCar)) {
-            Commons.showSnackbar(this, "Car Update", true);
+            Commons.showSnackbar(this, getString(R.string.str_car_update), true);
             UserCarModel userCarModel = UserCarModel.userCarModel(jsonElement);
             Intent intent = new Intent();
             intent.putExtra("carInfo", userCarModel);

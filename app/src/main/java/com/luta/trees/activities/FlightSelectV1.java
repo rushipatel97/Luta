@@ -171,7 +171,7 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
             String province = provinceEditText.getText().toString().trim();
 
             if (fromStationEditText.getText().toString().trim().equalsIgnoreCase("") || toStationEditText.getText().toString().trim().equalsIgnoreCase("")){
-                showMessage("Please select Departure Airport and Arrival airport");
+                showMessage(getString(R.string.str_please_select_departure_airport_and_arrival_airport));
                 return;
             }
 

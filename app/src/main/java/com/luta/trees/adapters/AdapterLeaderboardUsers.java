@@ -77,7 +77,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
 
         if (leaderBoardModel.user != null) {
             holder.userNameTextView.setText(leaderBoardModel.user.full_name);
-            holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo + " followers");
+            holder.followersTextView.setText(leaderBoardModel.user.UserFollowersInfo +context.getResources().getString(R.string.str_followers3));
             Glide.with(context).load(leaderBoardModel.user.profile_image).placeholder(R.drawable.default_user).into(holder.userImageView);
 
             if (leaderBoardModel.user.is_private.equalsIgnoreCase("1")) {
@@ -99,7 +99,7 @@ public class AdapterLeaderboardUsers extends RecyclerView.Adapter<AdapterLeaderb
             }
         } else {
             holder.userNameTextView.setText("");
-            holder.followersTextView.setText("0 followers");
+            holder.followersTextView.setText(context.getResources().getString(R.string.str_0_followers));
             Glide.with(context).load("").placeholder(R.drawable.default_user).into(holder.userImageView);
             holder.userNameTextViewPrivate.setVisibility(View.GONE);
 

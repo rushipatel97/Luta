@@ -162,7 +162,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
         holder.replyText.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(context, "Please login first", false);
+                showSnackbar(context, context.getResources().getString(R.string.str_please_login_first), false);
                 return;
             }
 
@@ -185,7 +185,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
         holder.upvoteRelative.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(context, "Please login first", false);
+                showSnackbar(context, context.getResources().getString(R.string.str_please_login_first), false);
                 return;
             }
             if (answerModel.isLikeByYou == 1) {
@@ -218,7 +218,7 @@ public class AdapterQAndA extends RecyclerView.Adapter<AdapterQAndA.MyViewHolder
 
         holder.editText.setOnClickListener(view -> {
             if (userId == 0) {
-                showSnackbar(context, "Please login first", false);
+                showSnackbar(context, context.getResources().getString(R.string.str_please_login_first), false);
                 return;
             }
             if (isReply) {

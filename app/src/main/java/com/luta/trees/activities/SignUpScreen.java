@@ -11,6 +11,8 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.Html;
 import android.text.TextWatcher;
+import android.text.method.HideReturnsTransformationMethod;
+import android.text.method.PasswordTransformationMethod;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
@@ -61,6 +63,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
     private ArrayList<BranchModel> branchModels = new ArrayList<>();
     private ArrayList<BranchModel> filterBranches;
     private Dialog dialog;
+    private Boolean isShowPassword = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -84,6 +87,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
         EditText rbcemailEditText = findViewById(R.id.rbcemailEditText);
         //EditText postalCodeEditText = findViewById(R.id.postalCodeEditText);
         ImageView backImageView = findViewById(R.id.backImageView);
+        ImageView passwordToggleIV = findViewById(R.id.passwordToggleIV);
         provinceEditText = findViewById(R.id.provinceEditText);
 
         provinceEditText.setOnClickListener(view -> showBranchSelection());
@@ -134,6 +138,18 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             Intent intent = new Intent(this, WebViewActivity.class);
             intent.putExtra("webview", 2);
             startActivity(intent);
+        });
+        passwordToggleIV.setOnClickListener(view -> {
+            if (isShowPassword) {
+                isShowPassword = false;
+                passwordToggleIV.setImageDrawable(getResources().getDrawable(R.drawable.hide_password));
+                passwordEditText.setTransformationMethod(PasswordTransformationMethod.getInstance());
+            } else {
+                isShowPassword = true;
+                passwordToggleIV.setImageDrawable(getResources().getDrawable(R.drawable.show_password));
+                passwordEditText.setTransformationMethod(HideReturnsTransformationMethod.getInstance());
+            }
+            passwordEditText.setSelection(passwordEditText.getText().length());
         });
 
         signUpButtonButton.setOnClickListener(view -> {
@@ -277,7 +293,7 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             branchNames.add(branchModels.get(i).name + " (" + branchModels.get(i).code + ")");
         }
 
-        spinnerDialog = new SpinnerDialog(this, branchNames, "Select Branch"/*, R.style.DialogAnimations_SmileWindow*/, "");// With 	Animation
+        spinnerDialog = new SpinnerDialog(this, branchNames, getString(R.string.str_select_branch)/*, R.style.DialogAnimations_SmileWindow*/, "");// With 	Animation
 
         spinnerDialog.setCancellable(true); // for cancellable
         spinnerDialog.setShowKeyboard(false);// for open keyboard by default

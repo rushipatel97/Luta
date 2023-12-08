@@ -1013,23 +1013,23 @@ public class Commons {
         }
     }
 
-    public static ArrayList<String> getStringArrayList(String eat_meat) {
+    public static ArrayList<String> getStringArrayList(String eat_meat,Context context) {
         ArrayList<String> strings = new ArrayList<>();
         if (eat_meat.equalsIgnoreCase("0")) {
-            strings.add("My beef consumption this week");
-            strings.add("My Lamb consumption this week");
-            strings.add("I only ate white meat this week");
-            strings.add("I was a vegetarian this week");
-            strings.add("I was Vegan this week");
+            strings.add(context.getResources().getString(R.string.str_my_beef_consumption_this_week));
+            strings.add(context.getResources().getString(R.string.str_my_lamb_consumption_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_only_ate_white_meat_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_was_a_vegetarian_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_was_vegan_this_week));
         } else if (eat_meat.equalsIgnoreCase("1")) {
-            strings.add("My beef consumption this week");
-            strings.add("My lamb/goat consumption this week");
-            strings.add("I only ate white meat this week");
-            strings.add("I was a vegetarian this week");
-            strings.add("I was Vegan this week");
+            strings.add(context.getResources().getString(R.string.str_my_beef_consumption_this_week));
+            strings.add(context.getResources().getString(R.string.str_my_lamb_goat_consumption_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_only_ate_white_meat_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_was_a_vegetarian_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_was_vegan_this_week));
         } else if (eat_meat.equalsIgnoreCase("2") || eat_meat.equalsIgnoreCase("3")) {
-            strings.add("I was a vegetarian this week");
-            strings.add("I was Vegan this week");
+            strings.add(context.getResources().getString(R.string.str_i_was_a_vegetarian_this_week));
+            strings.add(context.getResources().getString(R.string.str_i_was_vegan_this_week));
         }
         return strings;
     }
@@ -1070,27 +1070,27 @@ public class Commons {
         return "";
     }
 
-    public static String getBadgeDescription(int bagde) {
+    public static String getBadgeDescription(int bagde,Context context) {
         if (bagde == 0) {
-            return "Earn this badge by finishing your initial interview.";
+            return context.getResources().getString(R.string.str_earn_this_badge_by_finishing_your_initial_interview);
         } else if (bagde == 1) {
-            return "Earn one badge for the first tree planted, a second badge for planting five trees and a third for planting ten or more trees.";
+            return context.getResources().getString(R.string.str_earn_one_badge_for_the_first_tree_planted_a_second_badge_for_planting_five_trees_and_a_third_for_planting_ten_or_more_trees);
         } else if (bagde == 2) {
-            return "Earn this badge when you post for the first time in the Community Hub.";
+            return context.getResources().getString(R.string.str_earn_this_badge_when_you_post_for_the_first_time_in_the_community_hub);
         } else if (bagde == 3) {
-            return "Earn this badge every time you share a post from the Community Hub on your social media or successfully refer a friend to the app.";
+            return context.getResources().getString(R.string.str_earn_this_badge_every_time_you_share_a_post_from_the_community_hub_on_your_social_media_or_successfully_refer_a_friend_to_the_app);
         } else if (bagde == 4) {
-            return "Earn this badge every time your offset a flight trip. Please do fill out the flight information on the app to calculate the air travel impact and earn badges.";
+            return context.getResources().getString(R.string.str_earn_this_badge_every_time_your_offset_a_flight_trip_please_do_fill_out_the_flight_information_on_the_app_to_calculate_the_air_travel_impact_and_earn_badges);
         } else if (bagde == 5) {
-            return "Earn this badge when you achieve the Super Influencer status in the Community Hub.";
+            return context.getResources().getString(R.string.str_earn_this_badge_when_you_achieve_the_super_influencer_status_in_the_community_hub);
         } else if (bagde == 6) {
-            return "Earn this badge every time you reduce your monthly footprint by 10% from your baseline (set up by your initial interview).";
+            return context.getResources().getString(R.string.str_earn_this_badge_every_time_you_reduce_your_monthly_footprint_by_10_from_your_baseline_set_up_by_your_initial_interview);
         } else if (bagde == 7) {
-            return "Earn this badge each time you leave a like or comment on 5 posts in the Community Hub.";
+            return context.getResources().getString(R.string.str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub);
         } else if (bagde == 8) {
-            return "Earn this badge every time you are an active user for a month.";
+            return context.getResources().getString(R.string.str_earn_this_badge_every_time_you_are_an_active_user_for_a_month);
         }else if (bagde == 9) {
-            return "Earn this badge by compensating for your estimated annual footprint by planting trees on the app.";
+            return context.getResources().getString(R.string.str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app);
         }
         return "";
     }

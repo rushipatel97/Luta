@@ -67,19 +67,19 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         emailEditText.setText(emailStr);
 
         ArrayList<String> provinces = new ArrayList<>();
-        provinces.add("Alberta");
-        provinces.add("British Columbia");
-        provinces.add("Manitoba");
-        provinces.add("New Brunswick");
-        provinces.add("Newfoundland and Labrador");
-        provinces.add("Northwest Territories");
-        provinces.add("Nova Scotia");
-        provinces.add("Nunavut");
-        provinces.add("Ontario");
-        provinces.add("Prince Edward Island");
-        provinces.add("Quebec");
-        provinces.add("Saskatchewan");
-        provinces.add("Yukon");
+        provinces.add(getString(R.string.str_alberta));
+        provinces.add(getString(R.string.str_british_columbia));
+        provinces.add(getString(R.string.str_manitoba));
+        provinces.add(getString(R.string.str_new_brunswick));
+        provinces.add(getString(R.string.str_newfoundland_and_labrador));
+        provinces.add(getString(R.string.str_northwest_territories));
+        provinces.add(getString(R.string.str_nova_scotia));
+        provinces.add(getString(R.string.str_nunavut));
+        provinces.add(getString(R.string.str_ontario));
+        provinces.add(getString(R.string.str_prince_edward_island));
+        provinces.add(getString(R.string.str_quebec));
+        provinces.add(getString(R.string.str_saskatchewan));
+        provinces.add(getString(R.string.str_yukon));
 
         stateEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
@@ -93,11 +93,11 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         no_off_trees = getIntent().getStringExtra("number_of_trees");
 
         if (isFromCarbonNeutral && !isFromMyAction) {
-            showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $" + (int) Math.round(amountForCarbonNeutral) + ".");
+            showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);
         } else {
-            showPlantInfoTextView1.setText("Congratulations you are planting " + no_off_trees + " tree(s). Your card will be charged for $" + (int) Math.round(amountForCarbonNeutral) + ".");
+            showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);
         }
@@ -122,7 +122,8 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
                     no_off_trees = noOfTrees;
                     Double tempAmount = getIntent().getDoubleExtra("originalAmount", 0.0);
                     amountForCarbonNeutral = tempAmount * Double.valueOf(no_off_trees);
-                    showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $" + Integer.parseInt(String.valueOf(amountForCarbonNeutral)));
+                    //showPlantInfoTextView1.setText("Congratulations for going carbon neutral by planting " + no_off_trees + " trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $" + Integer.parseInt(String.valueOf(amountForCarbonNeutral)));
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
                     setResult(RESULT_OK);
                     Commons.hideKeyboard(this);
                     dialog.dismiss();
@@ -156,18 +157,18 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             String line1EditTextStr = line1EditText.getText().toString().trim();
             //String line2EditTextStr = line2EditText.getText().toString().trim();
             //String countryEditTextStr = countryEditText.getText().toString().trim();
-            String countryEditTextStr = "Canada";
+            String countryEditTextStr = getString(R.string.str_canada);
             String stateEditTextStr = stateEditText.getText().toString().trim();
             String cityEditTextStr = cityEditText.getText().toString().trim();
             String postalCodeEditTextStr = postalCodeEditText.getText().toString().trim();
 
             if (nameEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter name");
+                showMessage(getString(R.string.str_please_enter_name));
                 return;
             }
 
             if (emailEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter email address");
+                showMessage(getString(R.string.str_please_enter_email_address));
                 return;
             }
 
@@ -192,7 +193,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             }*/
 
             if (line1EditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter address");
+                showMessage(getString(R.string.str_please_enter_address));
                 return;
             }
 
@@ -202,17 +203,17 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             }*/
 
             if (cityEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter city");
+                showMessage(getString(R.string.str_please_enter_city));
                 return;
             }
 
             if (stateEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please select state");
+                showMessage(getString(R.string.str_please_select_state));
                 return;
             }
 
             if (postalCodeEditTextStr.equalsIgnoreCase("")) {
-                showMessage("Please enter Zip Code/Postal Code");
+                showMessage(getString(R.string.str_please_enter_zip_code_postal_code));
                 return;
             }
 

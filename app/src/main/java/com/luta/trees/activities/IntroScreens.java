@@ -48,27 +48,27 @@ public class IntroScreens extends BaseActivity {
                 if (position == 0) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.GONE);
-                    textView.setText("Conveniently track the environmental impact of your daily activities such as food, daily commute, air travel and home heating/cooling.");
+                    textView.setText(getString(R.string.str_conveniently_track_the_environmental_impact_of_your_daily_activities_such_as_food_daily_commute_air_travel_and_home_heating_cooling));
                 } else if (position == 1) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Get easy tips to reduce your impact.");
+                    textView.setText(getString(R.string.str_get_easy_tips_to_reduce_your_impact));
                 } else if (position == 2) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Compete with others and check your progress on the Leaderboard.");
+                    textView.setText(getString(R.string.str_compete_with_others_and_check_your_progress_on_the_leaderboard));
                 } else if (position == 3) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText("Plant trees to compensate for your impact with a tap of a button.");
+                    textView.setText(getString(R.string.str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button));
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText(getString(R.string.skip));
-                    textView.setText("Share your ideas, pictures or videos and participate in discussions about sustainability in the Community Hub.");
+                    textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
                 } else if (position == 5) {
                     introPrevious.setVisibility(View.VISIBLE);
-                    skipTextView.setText("Done");
-                    textView.setText("Participate in quizzes to earn rewards, grow your knowledge and compete with your colleagues/friends.");
+                    skipTextView.setText(getString(R.string.str_done));
+                    textView.setText(getString(R.string.str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends));
                 }
             }
 

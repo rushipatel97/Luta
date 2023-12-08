@@ -423,7 +423,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
 
     private void showAlert(String message, int deleteId) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Are you sure you want to delete this " + message + "?")
+        builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_delete_this) + message + "?")
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

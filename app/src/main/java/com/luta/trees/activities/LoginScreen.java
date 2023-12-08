@@ -161,7 +161,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             //String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
             Commons.showSnackbar(LoginScreen.this, getString(R.string.password_reset), true);
         } else if (apiTag.equalsIgnoreCase("resendEmail")) {
-            Commons.showSnackbar(LoginScreen.this, "Verification email has been resent.", true);
+            Commons.showSnackbar(LoginScreen.this, getString(R.string.str_verification_email_has_been_resent), true);
         }
     }
 }

@@ -48,7 +48,7 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
         EditText searchEditText = findViewById(R.id.searchEditText);
         AppCompatButton createGroupButton = findViewById(R.id.createGroupButton);
 
-        textView.setText("Add Members");
+        textView.setText(getString(R.string.str_add_members2));
         backIcon.setOnClickListener(v -> finish());
         addImageView.setVisibility(View.GONE);
 
@@ -56,7 +56,7 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
         String groupName = getIntent().getStringExtra("groupName");
 
         if (isEdit) {
-            createGroupButton.setText("Update Group");
+            createGroupButton.setText(R.string.str_update_group);
         }
 
         searchEditText.addTextChangedListener(new TextWatcher() {
@@ -81,7 +81,7 @@ public class AddUsersGroupScreen extends BaseActivity implements ResponseInterfa
 
         createGroupButton.setOnClickListener(v -> {
             if (userids.size() == 0) {
-                showMessage("Please add at least one member to group");
+                showMessage(getString(R.string.str_please_add_at_least_one_member_to_group));
                 return;
             }
 

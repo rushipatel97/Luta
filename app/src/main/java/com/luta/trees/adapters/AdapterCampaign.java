@@ -65,7 +65,7 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
                 return;
             }
 
-            if (campaignModel.title.toLowerCase(Locale.ROOT).contains("Refer a friend".toLowerCase(Locale.ROOT))) {
+            if (campaignModel.title.toLowerCase(Locale.ROOT).contains(context.getResources().getString(R.string.str_refer_a_friend).toLowerCase(Locale.ROOT))) {
                 if (!((Activity) context).isDestroyed()) {
                     ((BaseActivity) context).referAFriend();
                 }

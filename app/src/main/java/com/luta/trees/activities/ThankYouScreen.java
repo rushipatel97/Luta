@@ -51,8 +51,8 @@ public class ThankYouScreen extends AppCompatActivity {
             thanksTextView.setText(s);
             text.setText(s2);
         } else if (isFromContest) {
-            String s = "Well Done!! You are done with all the questions for now.";
-            String s2 = "Come back later to check out more questions.";
+            String s = getString(R.string.str_well_done_you_are_done_with_all_the_questions_for_now);
+            String s2 = getString(R.string.str_come_back_later_to_check_out_more_questions);
             thanksTextView.setText(s);
             text.setText(s2);
         }

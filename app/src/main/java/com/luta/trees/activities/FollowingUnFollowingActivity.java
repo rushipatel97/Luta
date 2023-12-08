@@ -47,12 +47,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
         userId = getIntent().getIntExtra("userId", 0);
 
         if (isSearchPeople){
-            labelTextView.setText("Search People");
+            labelTextView.setText(getString(R.string.str_search_people));
         }else if (isFollow) {
-            labelTextView.setText("Following");
+            labelTextView.setText(getString(R.string.str_following));
             listfollowing(this, userId, "getFollowing");
         } else {
-            labelTextView.setText("Followers");
+            labelTextView.setText(getString(R.string.str_followers));
             listFollowers(this, userId, "getFollowers");
         }
 
@@ -135,7 +135,7 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
     @Override
     public void sendId(int id, String text) {
         setResult(RESULT_OK);
-        if (text.equalsIgnoreCase("Follow")) {
+        if (text.equalsIgnoreCase(getString(R.string.str_follow))) {
             deleteFollowing(FollowingUnFollowingActivity.this, id, "followunfollow");
         } else {
             followUser(FollowingUnFollowingActivity.this, id, "followunfollow");

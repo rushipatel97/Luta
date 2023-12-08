@@ -13,11 +13,13 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.github.barteksc.pdfviewer.PDFView;
 import com.luta.trees.R;
+import com.luta.trees.api.ApiClient;
 import com.luta.trees.baseclass.BaseActivity;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
+import java.util.Locale;
 
 public class WebViewActivity extends BaseActivity {
 
@@ -113,9 +115,20 @@ public class WebViewActivity extends BaseActivity {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
-            myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
+            String language = Locale.getDefault().getDisplayLanguage();
+            if (language.equalsIgnoreCase("français")) {
+                if(ApiClient.BASE_URL.contains("betatesting")){
+                    myWebView.loadUrl("https://dev.weisetechdev.com/betatesting/public/faq_french");
+                }else if(ApiClient.BASE_URL.contains("lutatreecanada")) {
+                    myWebView.loadUrl("https://dev.weisetechdev.com/lutatreecanada/public/faq_french");
+                }
+
+            }else {
+                myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
+            }
+
         } else if (titleTextValue == 5) {
-            titleText.setText("Deals & Promotions");
+            titleText.setText(getString(R.string.str_deals_promotions));
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 4) {
@@ -127,11 +140,11 @@ public class WebViewActivity extends BaseActivity {
             myWebView.setVisibility(View.GONE);
             pdfView.fromAsset("how_to_play.pdf").load();
         } else if (titleTextValue == 6) {
-            titleText.setText("Luta Store");
+            titleText.setText(getString(R.string.str_luta_store));
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 21) {
-            titleText.setText("Plant Trees");
+            titleText.setText(getString(R.string.plant_trees));
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
             myWebView.loadUrl("https://shop.lutaapp.com/products/tree-canada-national-greening-program");

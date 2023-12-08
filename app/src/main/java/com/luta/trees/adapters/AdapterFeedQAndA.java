@@ -206,7 +206,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             }
             //}
 
-            holder.viewTextView.setText(questionModel.viewCount + " views");
+            holder.viewTextView.setText(questionModel.viewCount + context.getResources().getString(R.string.str_views));
             holder.likeCountTextView.setText(String.valueOf(questionModel.likeCount));
             holder.dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
             holder.commentTextView.setText(String.valueOf(questionModel.replyCount));
@@ -393,7 +393,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
     private void showAlert(QuestionModel questionModel, int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setMessage("Are you sure you want to report this post as inappropriate?")
+        builder.setMessage(context.getResources().getString(R.string.str_are_you_sure_you_want))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();

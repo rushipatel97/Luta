@@ -101,9 +101,9 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
 
             if (!selectedAnswer.equalsIgnoreCase("5")) {
                 if (isCorrectAns) {
-                    showMessage("Correct Answer");
+                    showMessage(getString(R.string.str_correct_answer));
                 } else {
-                    showMessage("Wrong Answer");
+                    showMessage(getString(R.string.str_wrong_answer));
                 }
             }
 
@@ -280,13 +280,13 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         });
 
         if (isQuit) {
-            queTextView.setText("Sorry to see you go! The right answer is " + correctAnsString);
+            queTextView.setText(getString(R.string.str_sorry_to_see_you_go_the_right_answer_is) + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));
         } else if (selectedAnswer != null && selectedAnswer.equalsIgnoreCase("5")) {
-            queTextView.setText("Oops, time out! The right answer is  " + correctAnsString);
+            queTextView.setText(getString(R.string.str_oops_time_out_the_right_answer_is) + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));
         } else if (!wrongAns) {
-            queTextView.setText("Nice try! But the right answer is " + correctAnsString);
+            queTextView.setText(getString(R.string.str_nice_try_but_the_right_answer_is) + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.embarrased));
         }
 
@@ -312,7 +312,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             }
         });
 
-        descriptionTextView.setText(Html.fromHtml(description + "<br>" + "You earned " + points + " points."));
+        descriptionTextView.setText(Html.fromHtml(description + "<br>" + getString(R.string.str_you_earned) + points + getString(R.string.str_points)));
 
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);

@@ -80,13 +80,13 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
 
         //if ((holder.getAbsoluteAdapterPosition() + 1) == models.size()) {
         if (holder.getAbsoluteAdapterPosition() == 0) {
-            holder.dateTextView.setText("This Week");
+            holder.dateTextView.setText(context.getResources().getString(R.string.str_this_week));
             holder.selectedAnsTextView.setVisibility(View.GONE);
             //holder.editImageView.setVisibility(View.GONE);
             // holder.selectedAnsTextView.setText(getStringSelectedAns(model.eat_meat, model.eat_beef_or_lamb));
         } else {
             holder.selectedAnsTextView.setVisibility(View.GONE);
-            holder.dateTextView.setText("From " + toDate2(newDate.getTime()) + " to " + toDate3(model.creationTimestamp));
+            holder.dateTextView.setText(context.getResources().getString(R.string.str_from) + toDate2(newDate.getTime()) + " to " + toDate3(model.creationTimestamp));
         }
 
         double emission = round(model.ghg_emission, 2);
@@ -95,42 +95,42 @@ public class AdapterFood extends RecyclerView.Adapter<AdapterFood.MyViewHolder> 
         if (holder.getAbsoluteAdapterPosition() == 0) {
             if (model.eat_meat.equalsIgnoreCase("0") || model.eat_meat.equalsIgnoreCase("1")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0") || model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    holder.textView.setText("Regular Red Meat Eater: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_regular_red_meat_eater2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("2")) {
-                    holder.textView.setText("No Red Meat Diet (No beef, lamb): " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_no_red_meat_diet_no_beef_lamb2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("3")) {
-                    holder.textView.setText("Vegetarian: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegetarian2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("4")) {
-                    holder.textView.setText("Vegan: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegan2) + emission + "kgs");
                 }
             } else if (model.eat_meat.equalsIgnoreCase("2") || model.eat_meat.equalsIgnoreCase("3")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0")) {
-                    holder.textView.setText("Vegetarian: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegetarian2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    holder.textView.setText("Vegan: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegan2) + emission + "kgs");
                 }
             } else {
-                holder.textView.setText(emission + "kgs");
+                holder.textView.setText(emission + context.getResources().getString(R.string.str_kgs));
             }
         } else {
             if (model.eat_meat.equalsIgnoreCase("0") || model.eat_meat.equalsIgnoreCase("1")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0") || model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    holder.textView.setText("Regular Red Meat Eater: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_regular_red_meat_eater2)+ emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("2")) {
-                    holder.textView.setText("No Red Meat Diet (No beef, lamb): " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_no_red_meat_diet_no_beef_lamb2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("3")) {
-                    holder.textView.setText("Vegetarian: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegetarian2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("4")) {
-                    holder.textView.setText("Vegan: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegan2) + emission + "kgs");
                 }
             } else if (model.eat_meat.equalsIgnoreCase("2") || model.eat_meat.equalsIgnoreCase("3")) {
                 if (model.eat_beef_or_lamb.equalsIgnoreCase("0")) {
-                    holder.textView.setText("Vegetarian: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegetarian2) + emission + "kgs");
                 } else if (model.eat_beef_or_lamb.equalsIgnoreCase("1")) {
-                    holder.textView.setText("Vegan: " + emission + "kgs");
+                    holder.textView.setText(context.getResources().getString(R.string.str_vegan2) + emission + "kgs");
                 }
             } else {
-                holder.textView.setText(emission + "kgs");
+                holder.textView.setText(emission + context.getResources().getString(R.string.str_kgs));
             }
             /*if (model.eat_meat.equalsIgnoreCase("0")) {
                 holder.textView.setText("Regular Red Meat Eater: " + emission + "kgs");

@@ -72,12 +72,12 @@ public class UsersListAdapter extends RecyclerView.Adapter<UsersListAdapter.MyVi
         final UserModel usersListModel = usersListModels.get(position);
 
         holder.nameTextView.setText(usersListModel.username);
-        holder.followersCountTextView.setText(usersListModel.UserFollowersInfo + " Followers");
+        holder.followersCountTextView.setText(usersListModel.UserFollowersInfo + context.getResources().getString(R.string.str_followers2));
         if (usersListModel.isFollowingByYou == 1) {
-            holder.followUnfollowButton.setText("Following");
+            holder.followUnfollowButton.setText(context.getResources().getString(R.string.str_following));
             holder.followUnfollowButton.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey)));
         } else {
-            holder.followUnfollowButton.setText("Follow");
+            holder.followUnfollowButton.setText(context.getResources().getString(R.string.str_follow));
             holder.followUnfollowButton.setBackgroundTintList(null);
         }
 
@@ -101,17 +101,17 @@ public class UsersListAdapter extends RecyclerView.Adapter<UsersListAdapter.MyVi
 
         holder.followUnfollowButton.setOnClickListener(v -> {
 
-            if (holder.followUnfollowButton.getText().toString().equalsIgnoreCase("Follow")) {
+            if (holder.followUnfollowButton.getText().toString().equalsIgnoreCase(context.getResources().getString(R.string.str_follow))) {
                 usersListModel.isFollowingByYou = 1;
             } else {
                 usersListModel.isFollowingByYou = 0;
             }
 
             if (usersListModel.isFollowingByYou == 1) {
-                holder.followUnfollowButton.setText("Following");
+                holder.followUnfollowButton.setText(context.getResources().getString(R.string.str_following));
                 holder.followUnfollowButton.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey)));
             } else {
-                holder.followUnfollowButton.setText("Follow");
+                holder.followUnfollowButton.setText(context.getResources().getString(R.string.str_follow));
                 holder.followUnfollowButton.setBackgroundTintList(null);
             }
 

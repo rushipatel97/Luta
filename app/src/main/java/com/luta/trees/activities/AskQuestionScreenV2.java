@@ -450,7 +450,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 startTrimActivity(selectedUri);
             } else {
                 if (!isDestroyed()) {
-                    showMessage("Cannot retrieve selected video");
+                    showMessage(getResources().getString(R.string.str_cannot_retrieve_selected_video));
                 }
             }
         } else if (requestCode == ImagePicker.REQUEST_CODE && resultCode == RESULT_OK) {
@@ -622,9 +622,9 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         TextView videoTextView = dialog.findViewById(R.id.videoTextView);
         TextView infoText = dialog.findViewById(R.id.infoText);
 
-        infoText.setText("Video");
-        imageTextView.setText("Capture");
-        videoTextView.setText("Gallery");
+        infoText.setText(getResources().getString(R.string.str_video));
+        imageTextView.setText(getResources().getString(R.string.str_capture));
+        videoTextView.setText(getResources().getString(R.string.str_gallery));
 
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();

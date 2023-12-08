@@ -158,9 +158,9 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             String[] titles;
             if (checkLocationPermission(this)) {
-                titles = new String[]{"Initial Interview", "Disable Location"};
+                titles = new String[]{getString(R.string.str_initial_interview), getString(R.string.str_disable_location)};
             } else {
-                titles = new String[]{"Initial Interview", "Enable Location"};
+                titles = new String[]{getString(R.string.str_initial_interview), getString(R.string.str_enable_location)};
             }
 
             builder.setItems(titles, (dialog, which) -> {
@@ -172,7 +172,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                         startActivityForResult(intent, 121);
                         break;
                     case 1:
-                        if (titles[which].equalsIgnoreCase("Enable Location")) {
+                        if (titles[which].equalsIgnoreCase(getString(R.string.str_enable_location))) {
                             showlocation();
                         } else {
                             intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
@@ -351,7 +351,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             if (isAdd) {
                 date = incrementDateByOne(date);
                 if (date == null) {
-                    showSnackbar(this, "You can not see the future date", false);
+                    showSnackbar(this, getString(R.string.str_you_can_not_see_the_future_date), false);
                     return;
                 }
             } else {
@@ -420,10 +420,10 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (checkLocationPermission(this)) {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("You can edit your daily commute impact anytime up to past four weeks.");
+            nodataTextView.setText(getString(R.string.str_you_can_edit_your_daily_commute_impact_anytime_up_to_past_four_weeks));
         } else {
             nodataTextView.setVisibility(View.VISIBLE);
-            nodataTextView.setText("Please consider allowing location permission to calculate emissions automatically and accurately from your daily commute by tap here. You can edit your daily commute impact anytime up to past four weeks.");
+            nodataTextView.setText(getString(R.string.str_please_consider_allowing_location_permission_to_calculate_emissions_automatically_and_accurately_from_your_daily_commute_by_tap_here_you_can_edit_your_daily_commute_impact_anytime_up_to_past_four_weeks));
         }
 
         boolean isToday = isToday(dateText.getText().toString());
@@ -575,17 +575,17 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     @Override
     public void onChartLongPressed(MotionEvent me) {
-        Log.i("LongPress", "Chart long pressed.");
+        Log.i("LongPress", getString(R.string.str_chart_long_pressed));
     }
 
     @Override
     public void onChartDoubleTapped(MotionEvent me) {
-        Log.i("DoubleTap", "Chart double-tapped.");
+        Log.i("DoubleTap", getString(R.string.str_chart_double_tapped));
     }
 
     @Override
     public void onChartSingleTapped(MotionEvent me) {
-        Log.i("SingleTap", "Chart single-tapped.");
+        Log.i("SingleTap", getString(R.string.str_chart_single_tapped));
     }
 
     @Override
@@ -606,7 +606,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     public void showDialog(Context context, boolean isEdit, String transport) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            showSnackbar(this, "Please login first", false);
+            showSnackbar(this, getString(R.string.str_please_login_first), false);
             return;
         }
         final Dialog dialog = new Dialog(context);
@@ -618,7 +618,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         RadioButton workRadio = dialog.findViewById(R.id.workRadio);
 
         TextView addDataText = dialog.findViewById(R.id.addDataText);
-        addDataText.setText("Please add today’s commute!");
+        addDataText.setText(getString(R.string.str_please_add_today_s_commute));
 
         EditText kmsEditText = dialog.findViewById(R.id.kmsEditText);
         TextView titleText = dialog.findViewById(R.id.titleText);
@@ -746,7 +746,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             }
 
             if (modeOfTransportation.equalsIgnoreCase("")) {
-                showSnackbar(this, "Please select mode of transport", false);
+                showSnackbar(this, getString(R.string.str_please_select_mode_of_transport), false);
                 return;
             }
 
@@ -821,7 +821,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
     public void showDialogForModeSelect(Context context, boolean isEdit) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
-            showSnackbar(this, "Please login first", false);
+            showSnackbar(this, getString(R.string.str_please_login_first), false);
             return;
         }
         final Dialog dialog = new Dialog(context);
@@ -924,12 +924,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             if (modeOfTransportation.equalsIgnoreCase("2")) {
                 if (tabsView.getPosition() == 3){
-                    showSnackbar(this, "Please select your vehicle type", false);
+                    showSnackbar(this, getString(R.string.str_please_select_your_vehicle_type), false);
                     return;
                 }
 
                 if (tabsView1.getPosition() == 3){
-                    showSnackbar(this, "Please select number of people", false);
+                    showSnackbar(this, getString(R.string.str_please_select_number_of_people), false);
                     return;
                 }
 

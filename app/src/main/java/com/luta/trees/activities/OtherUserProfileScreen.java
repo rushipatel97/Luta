@@ -480,7 +480,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
     private void showPrivateAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("If you make your profile Private, other users will not be able to see your posts, follow you or make groups with you. Are you sure you want to make your profile Private?")
+        builder.setMessage(getString(R.string.str_if_you_make_your_profile_private_other_users_will_not_be_able_to_see_your_posts_follow_you_or_make_groups_with_you_are_you_sure_you_want_to_make_your_profile_private))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
@@ -493,7 +493,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
     private void showBlockAlert(int otherUserId, String name) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("If you block the user, you will not see their posts, follow them, or make groups with them. Do you want to block the user?")
+        builder.setMessage(getString(R.string.str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user))
                 .setCancelable(false)
                 .setPositiveButton("Yes", (dialog, id) -> {
                     dialog.dismiss();
@@ -520,7 +520,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         queTextView.setText(badgeModel.badge_name);
 
-        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type)));
+        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type),this));
 
         if (badgeModel.count == 0 || hideShareButton) {
             shareButton.setVisibility(View.GONE);
@@ -563,7 +563,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
 
-                        BadgeModel badgeModels = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModels = new BadgeModel(0, userId, getString(R.string.str_social_butterfly), "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
                         postUserBadges(this, badgeModels, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();
@@ -571,7 +571,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + badgeModel.badge_name + " badge. Come join me on Tree Canada Carbon Tracker to get amazing badges.\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + badgeModel.badge_name + getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });

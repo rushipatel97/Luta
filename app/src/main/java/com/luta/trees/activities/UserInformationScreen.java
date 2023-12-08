@@ -40,20 +40,20 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         setContentView(R.layout.activity_user_information);
 
         ArrayList<String> provinces = new ArrayList<>();
-        provinces.add("Alberta");
-        provinces.add("British Columbia");
-        provinces.add("Manitoba");
-        provinces.add("New Brunswick");
-        provinces.add("Newfoundland and Labrador");
-        provinces.add("Northwest Territories");
-        provinces.add("Nova Scotia");
-        provinces.add("Nunavut");
-        provinces.add("Ontario");
-        provinces.add("Prince Edward Island");
-        provinces.add("Quebec");
-        provinces.add("Saskatchewan");
-        provinces.add("Yukon");
-        provinces.add("I don’t live in Canada");
+        provinces.add(getString(R.string.str_alberta));
+        provinces.add(getString(R.string.str_british_columbia));
+        provinces.add(getString(R.string.str_manitoba));
+        provinces.add(getString(R.string.str_new_brunswick));
+        provinces.add(getString(R.string.str_newfoundland_and_labrador));
+        provinces.add(getString(R.string.str_northwest_territories));
+        provinces.add(getString(R.string.str_nova_scotia));
+        provinces.add(getString(R.string.str_nunavut));
+        provinces.add(getString(R.string.str_ontario));
+        provinces.add(getString(R.string.str_prince_edward_island));
+        provinces.add(getString(R.string.str_quebec));
+        provinces.add(getString(R.string.str_saskatchewan));
+        provinces.add(getString(R.string.str_yukon));
+        provinces.add(getString(R.string.str_i_don_t_live_in_canada));
         /*provinces.add("Prefer not to disclose");*/
 
         ArrayList<String> age = new ArrayList<>();
@@ -64,13 +64,13 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         age.add("45-54");
         age.add("55-64");
         age.add("65+");
-        age.add("Prefer not to disclose");
+        age.add(getString(R.string.str_prefer_not_to_disclose));
 
         ArrayList<String> gender = new ArrayList<>();
-        gender.add("Female");
-        gender.add("Male");
-        gender.add("Other");
-        gender.add("Prefer not to disclose");
+        gender.add(getString(R.string.str_female));
+        gender.add(getString(R.string.str_male));
+        gender.add(getString(R.string.str_other));
+        gender.add(getString(R.string.str_prefer_not_to_disclose));
 
         EditText provinceEditText = findViewById(R.id.provinceEditText);
         EditText ageEditText = findViewById(R.id.ageEditText);
@@ -106,7 +106,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
                 }
                 provinceEditText.setText(provinces.get(i));
 
-                if (provinces.get(i).equalsIgnoreCase("I don’t live in Canada")) {
+                if (provinces.get(i).equalsIgnoreCase(getString(R.string.str_i_don_t_live_in_canada))) {
                     Commons.setBoolean(isFromCanada, false);
                     showDialogForInfo(UserInformationScreen.this);
                 } else {
@@ -171,17 +171,17 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             String identityStr = identifyEditText.getText().toString().trim();
 
             if (provinceStr.equalsIgnoreCase("")) {
-                showMessage("Please select province");
+                showMessage(getString(R.string.str_please_select_province2));
                 return;
             }
 
             if (ageStr.equalsIgnoreCase("")) {
-                showMessage("Please select age");
+                showMessage(getString(R.string.str_please_select_age));
                 return;
             }
 
             if (identityStr.equalsIgnoreCase("")) {
-                showMessage("Please select identity");
+                showMessage(getString(R.string.str_please_select_identity));
                 return;
             }
 

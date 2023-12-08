@@ -85,7 +85,7 @@ public class FurnaceAddress extends BaseActivity implements ResponseInterface {
             }
 
             if (provinceString.equalsIgnoreCase("")) {
-                showSnackbar(FurnaceAddress.this, "Please Select Province", false);
+                showSnackbar(FurnaceAddress.this, getString(R.string.str_please_select_province), false);
             }/* else if (cityString.equalsIgnoreCase("")) {
                 showSnackbar(FurnaceAddress.this, "Please Select City", false);
             }*/ else {

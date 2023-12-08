@@ -327,7 +327,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             String answerStr = answerEditText.getText().toString().trim();
 
             if (answerStr.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, "Please enter answer", false);
+                Commons.showSnackbar(this, getString(R.string.str_please_enter_answer), false);
                 return;
             }
 
@@ -720,7 +720,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             } else {
                 if (!isDestroyed()) {
-                    showMessage("Cannot retrieve selected video");
+                    showMessage(getString(R.string.str_cannot_retrieve_selected_video));
                 }
             }
         } else if (requestCode == ImagePicker.REQUEST_CODE && resultCode == RESULT_OK) {

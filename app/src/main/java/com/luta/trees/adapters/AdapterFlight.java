@@ -69,8 +69,8 @@ public class AdapterFlight extends RecyclerView.Adapter<AdapterFlight.MyViewHold
             holder.editImageView.setVisibility(View.GONE);
         }
 
-        holder.departureAirportTextView.setText("Departure: " + model.departure_airport);
-        holder.arrivalAirportTextView.setText("Arrival: " + model.arrival_airport);
+        holder.departureAirportTextView.setText(context.getResources().getString(R.string.str_departure) + model.departure_airport);
+        holder.arrivalAirportTextView.setText(context.getResources().getString(R.string.str_arrival) + model.arrival_airport);
 
         holder.dateTextView.setText(toDate2(model.creationTimestamp));
 

@@ -30,10 +30,10 @@ public class CarbonNeutralActivity extends AppCompatActivity {
         carbonImpact = getIntent().getStringExtra("footprint");
         treeToCarbonNeutral = getIntent().getIntExtra("treetocarbonneutral", 0);
         averageimpact = getIntent().getStringExtra("averageimpact");
-        carbonFootPrintTextView.setText("Your Carbon Impact is " + carbonImpact + " Kg");
-        treeCountNeutralTextView.setText("Plant " + treeToCarbonNeutral + " tree(s) to offset Your Carbon Impact.");
-        carbonNeutralInfoTv2.setText("Your average footprint is of " + carbonImpact + " kg annually.");
-        carbonNeutralInfoTv3.setText("Community Hub average footprint is of " + averageimpact + " kg annually.");
+        carbonFootPrintTextView.setText(getString(R.string.str_your_carbon_impact_is) + carbonImpact + getString(R.string.str_kg));
+        treeCountNeutralTextView.setText(getString(R.string.str_plant2) + treeToCarbonNeutral + getString(R.string.str_tree_s_to_offset_your_carbon_impact));
+        carbonNeutralInfoTv2.setText(getString(R.string.str_your_average_footprint_is_of) + carbonImpact + getString(R.string.str_kg_annually));
+        carbonNeutralInfoTv3.setText(getString(R.string.str_community_hub_average_footprint_is_of) + averageimpact + getString(R.string.str_kg_annually));
 
         if (treeToCarbonNeutral > 0) {
             carbonNeutralImageView.setVisibility(View.VISIBLE);

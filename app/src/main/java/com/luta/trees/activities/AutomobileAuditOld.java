@@ -383,7 +383,7 @@ public class AutomobileAuditOld extends BaseActivity implements ResponseInterfac
             annualGHGEmissionTextAmount3.setText(Math.round(getss()) + getString(R.string.kg));*/
         } else if (apiTag.equalsIgnoreCase(Commons.updateAutomobileAPi) ||
                 apiTag.equalsIgnoreCase(Commons.postAutomobileAPi)) {
-            showSnackbar(this, "Audit Submitted", true);
+            showSnackbar(this, getString(R.string.str_audit_submitted), true);
             this.autoMobileAuditModel = AutoMobileAuditModel.autoMobileAuditModel(jsonElement);
 
             Intent intent = new Intent(this, EnergyReport.class);

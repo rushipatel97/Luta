@@ -11,6 +11,7 @@
         android:layout_above="@id/termsAndConditionsText"
         android:overScrollMode="never">
 
+
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
@@ -254,6 +255,19 @@
                 android:contentDescription="@string/app_name"
                 android:padding="10dp"
                 android:src="@mipmap/password"
+                app:tint="@color/hint" />
+
+            <ImageView
+                android:id="@+id/passwordToggleIV"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_below="@id/rbcemailEditText"
+                android:layout_alignParentRight="true"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@string/app_name"
+                android:padding="10dp"
+                android:src="@drawable/hide_password"
                 app:tint="@color/hint" />
 
             <!--<EditText

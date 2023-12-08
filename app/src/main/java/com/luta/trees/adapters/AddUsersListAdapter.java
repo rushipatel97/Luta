@@ -72,7 +72,7 @@ public class AddUsersListAdapter extends RecyclerView.Adapter<AddUsersListAdapte
         final UserModel usersListModel = usersListModels.get(position);
 
         holder.nameTextView.setText(usersListModel.username);
-        holder.followersCountTextView.setText(usersListModel.UserFollowersInfo + " Followers");
+        holder.followersCountTextView.setText(usersListModel.UserFollowersInfo + context.getResources().getString(R.string.str_followers2));
 
         if (userids.contains(usersListModel.id)) {
             holder.checkedImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.selected_radio_button));

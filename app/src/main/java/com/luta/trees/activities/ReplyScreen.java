@@ -95,7 +95,7 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
             finish();
         } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
             setResult(RESULT_OK);
-            showMessage("Reply deleted");
+            showMessage(getString(R.string.str_reply_deleted));
             finish();
         }
     }

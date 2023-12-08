@@ -33,18 +33,18 @@ public class ContestInstructionsScreen extends BaseActivity implements ResponseI
 
         TextView youHaveText= findViewById(R.id.youHaveText);
 
-        String s = "\u2022 Every quiz has a start and end date.<br>" +
-                "\u2022 We will release 1-2 questions on a regular basis during the quiz timeline. Please keep your notifications “On” to stay updated of the new questions.<br>" +
-                "\u2022 You can answer all of the questions before the quiz end date. But better to answer them as soon as they are available as users are given higher points based on the order of attempt. See the points system below.<br>" +
-                "\u2022 Every attempt can be done only once, and you will have 1 minute to answer the questions.<br>" +
-                "\u2022 After the attempt, you will be shown the right answer.<br>" +
-                "\u2022 Every user who attempts the question (right or wrong) is given a rank. The ranks are placed in the “ranges” as shown below to calculate their points. Based on the rank their points for “right” and “wrong” answers are calculated.<br>" +
-                "&nbsp;&nbsp;&nbsp;\u25BA 1- 50 users – 100 Points for Right answer and 25 points for wrong answer.<br>" +
-                "&nbsp;&nbsp;&nbsp;\u25BA 51 - 100 users – 95 Points for the Right Answer and 23 points for wrong answer.<br>" +
-                "&nbsp;&nbsp;&nbsp;\u25BA 101 – 250 users - Right Answer - 90 Points for Right answer and 21 points for wrong answer.<br>" +
-                "&nbsp;&nbsp;&nbsp;\u25BA 251 – 500 - 85 Points for Right Answer and 19 points for Wrong answer.<br>" +
-                "&nbsp;&nbsp;&nbsp;\u25BA 501 and above users - 80 Points for right answer and 17 points for wrong answer.<br>" +
-                "\u2022 Winners will be announced after the end of the quiz. The method to choose the winners will be based on the highest points (to break ties for the same points, we will do a draw). You can check the quiz leaderboard by tap on the ranking.<br>";
+        String s = getString(R.string.str_every_quiz_has_a_start_and_end_date_br) +
+                getString(R.string.str_we_will_release_1_2_questions_on_a_regular_basis_during_the_quiz_timeline_please_keep_your_notifications_on_to_stay_updated_of_the_new_questions_br) +
+                getString(R.string.str_you_can_answer_all_of_the_questions_before_the_quiz_end_date_but_better_to_answer_them_as_soon_as_they_are_available_as_users_are_given_higher_points_based_on_the_order_of_attempt_see_the_points_system_below_br) +
+                getString(R.string.str_every_attempt_can_be_done_only_once_and_you_will_have_1_minute_to_answer_the_questions_br) +
+                getString(R.string.str_after_the_attempt_you_will_be_shown_the_right_answer_br) +
+                getString(R.string.str_every_user_who_attempts_the_question_right_or_wrong_is_given_a_rank_the_ranks_are_placed_in_the_ranges_as_shown_below_to_calculate_their_points_based_on_the_rank_their_points_for_right_and_wrong_answers_are_calculated_br) +
+                getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br) +
+                getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br) +
+                getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br) +
+                getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br) +
+                getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br) +
+                getString(R.string.str_winners_will_be_announced_after_the_end_of_the_quiz_the_method_to_choose_the_winners_will_be_based_on_the_highest_points_to_break_ties_for_the_same_points_we_will_do_a_draw_you_can_check_the_quiz_leaderboard_by_tap_on_the_ranking_br);
 
         youHaveText.setText(Html.fromHtml(s));
     }

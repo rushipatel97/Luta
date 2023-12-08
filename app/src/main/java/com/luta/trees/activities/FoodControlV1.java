@@ -80,7 +80,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
 
             if (whichIndex == -1) {
 
-                showMessage("Please select your diet");
+                showMessage(getString(R.string.str_please_select_your_diet));
                 return;
             }
 
@@ -93,8 +93,8 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         });
 
         if (isUpdateResponse) {
-            nextButton.setText("Save");
-            titleTextView.setText("Initial Interview Response");
+            nextButton.setText(getString(R.string.str_save));
+            titleTextView.setText(R.string.str_initial_interview_response);
         }
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -119,7 +119,7 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
             }
         } else if (apiTag.equalsIgnoreCase(Commons.updateUser)) {
             if (isUpdateResponse) {
-                showMessage("Response updated");
+                showMessage(getString(R.string.str_response_updated));
                 setResult(RESULT_OK);
                 finish();
                 return;
@@ -157,20 +157,20 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         String message = "";
         if (whichIndex == 0) {
             kgs = "3,300";
-            message = "Did you know that a vegetarian diet can save more than 1.6 tonnes (equivalent to planting 8 trees) of emissions annually?";
+            message = getString(R.string.str_did_you_know_that_a_vegetarian_diet_can_save_more_than_1_6_tonne_s_equivalent_to_planting_8_trees_of_emissions_annually);
         } else if (whichIndex == 1) {
-            message = "Did you know that a vegetarian diet has a lower impact compared to a non-vegetarian diet?";
+            message = getString(R.string.str_did_you_know_that_a_vegetarian_diet_has_a_lower_impact_compared_to_a_non_vegetarian_diet);
             kgs = "1,900";
         } else if (whichIndex == 2) {
-            message = "Well done! Compared to red meat eaters your diet saves more than 1.6 tonnes (equivalent to planting 8 trees) of emissions annually.";
+            message = getString(R.string.str_well_done_compared_to_red_meat_eaters_your_diet_saves_more_than_1_6_tonne_s_equivalent_to_planting_8_trees_of_emissions_annually);
             kgs = "1,700";
         } else if (whichIndex == 3) {
             //message = "Well done! Compared to red-meat eaters your diet saves more than 1.6 tonne (equivalent to planting 8 trees) of emissions annually?";
-            message = "Well done! Compared to red meat eaters your diet saves more than 1.8 tonnes (equivalent to planting 9 trees) of emissions annually.";
+            message = getString(R.string.str_well_done_compared_to_red_meat_eaters_your_diet_saves_more_than_1_8_tonne_s_equivalent_to_planting_9_trees_of_emissions_annually);
             kgs = "1,500";
         }
 
-        messageTextView.setText("Estimated annual impact based on your diet is " + kgs + " kg.");
+        messageTextView.setText(getString(R.string.str_estimated_annual_impact_based_on_your_diet_is) + kgs + getString(R.string.str_kg2));
         messageTextView2.setText(message);
     }
 }

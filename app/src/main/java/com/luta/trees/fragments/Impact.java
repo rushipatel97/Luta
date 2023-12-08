@@ -150,7 +150,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 entries.get(i).setY(0.0f);
             }
         }
-        BarDataSet barDataSet = new BarDataSet(entries, "Carbon Neutral");
+        BarDataSet barDataSet = new BarDataSet(entries, getString(R.string.str_carbon_neutral));
         ValueFormatter valueFormatter = new ValueFormatter() {
             @Override
             public String getFormattedValue(float value) {
@@ -164,9 +164,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
         barData.setValueTextSize(10f);
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         String[] months = new String[3];
-        months[0] = "Canadian";
-        months[1] = "You";
-        months[2] = "App Community";
+        months[0] = getString(R.string.str_canadian);
+        months[1] = getString(R.string.str_you);
+        months[2] = getString(R.string.str_app_community);
 
         chart.getAxisRight().setEnabled(false);
         IndexAxisValueFormatter formatter1 = new IndexAxisValueFormatter(months);
@@ -262,10 +262,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
         int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
 
         if (airId == 0) {
-            furnaceTextView.setText("Heating & Cooling");
+            furnaceTextView.setText(getString(R.string.str_heating_cooling));
             rel2.setVisibility(View.GONE);
         } else {
-            furnaceTextView.setText("Heating");
+            furnaceTextView.setText(getString(R.string.str_heating));
             rel2.setVisibility(View.VISIBLE);
         }
 
@@ -526,7 +526,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
-                                .setDescription("Carbon Neutral")
+                                .setDescription(getString(R.string.str_carbon_neutral))
                                 .setImageUrl(Uri.parse("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png"))
                                 .build())
                 .setAndroidParameters(
@@ -553,7 +553,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "I earned a " + "Carbon Neutral" + " badge. Come join me on Tree Canada Carbon Tracker to get amazing badges.\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + getString(R.string.str_carbon_neutral) + getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });
