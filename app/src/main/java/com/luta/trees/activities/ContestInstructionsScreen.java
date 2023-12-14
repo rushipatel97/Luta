@@ -44,7 +44,10 @@ public class ContestInstructionsScreen extends BaseActivity implements ResponseI
                 getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br) +
                 getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br) +
                 getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br) +
-                getString(R.string.str_winners_will_be_announced_after_the_end_of_the_quiz_the_method_to_choose_the_winners_will_be_based_on_the_highest_points_to_break_ties_for_the_same_points_we_will_do_a_draw_you_can_check_the_quiz_leaderboard_by_tap_on_the_ranking_br);
+                getString(R.string.str_winners_will_be_announced_after_the_end_of_the_quiz_the_method_to_choose_the_winners_will_be_based_on_the_highest_points_to_break_ties_for_the_same_points_we_will_do_a_draw_you_can_check_the_quiz_leaderboard_by_tap_on_the_ranking_br)+
+                getString(R.string.str_Leaderboard_quiz_End_date_br)+
+                getString(R.string.str_your_rank_in_the_leaderboard_is_determined_by_br)+
+                getString(R.string.str_you_can_check_the_current_or_a_past_br);
 
         youHaveText.setText(Html.fromHtml(s));
     }
