@@ -159,7 +159,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                     isFirst = false;
                     return;
                 }
-                selectedCategory = Commons.categoryIndex(i);
+                selectedCategory = i;
                 selectCategoryEditText.setText(categories.get(i));
             }
 
@@ -257,7 +257,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
                 boolean notInList = true;
                 for (int i = 0; i < userModel.userCategoryInfo.size(); i++) {
-                    if (userModel.userCategoryInfo.get(i).category.equalsIgnoreCase(String.valueOf(selectedCategory))) {
+                    if (userModel.userCategoryInfo.get(i).category.equalsIgnoreCase(String.valueOf(Commons.categoryIndex(selectedCategory)))) {
                         notInList = false;
                         break;
                     }
@@ -370,7 +370,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
-            UserCategoryInfoModel userCategoryInfoModel = new UserCategoryInfoModel(0, userId, String.valueOf(selectedCategory));
+            UserCategoryInfoModel userCategoryInfoModel = new UserCategoryInfoModel(0, userId, String.valueOf(Commons.categoryIndex(selectedCategory)));
             userModel.userCategoryInfo.add(userCategoryInfoModel);
             updateUser(this, userModel, "updateProfile");
         });
@@ -387,7 +387,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             uploadImags();
         } else {
             if (isFromEdit) {
-                editQuestionModel.category = String.valueOf(selectedCategory);
+                editQuestionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 editQuestionModel.title = title;
                 editQuestionModel.description = description;
                 if (!detectedurl.equalsIgnoreCase("")) {
@@ -399,7 +399,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
             } else {
                 QuestionModel questionModel = new QuestionModel();
-                questionModel.category = String.valueOf(selectedCategory);
+                questionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 questionModel.title = title;
                 questionModel.description = description;
                 questionModel.fkUserId = userId;
@@ -544,7 +544,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
             if (isFromEdit) {
                 editQuestionModel.MediaPostInfo.addAll(mediaPostModels);
-                editQuestionModel.category = String.valueOf(selectedCategory);
+                editQuestionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 editQuestionModel.title = title;
                 editQuestionModel.description = description;
                 editQuestionModel.fkUserId = userId;
@@ -558,7 +558,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
             } else {
                 QuestionModel questionModel = new QuestionModel();
-                questionModel.category = String.valueOf(selectedCategory);
+                questionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 questionModel.title = title;
                 questionModel.description = description;
                 questionModel.fkUserId = userId;

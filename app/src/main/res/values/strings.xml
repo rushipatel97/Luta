@@ -331,7 +331,7 @@
     <string name="shop_green_text">Shop Green</string>
     <string name="more_t">More</string>
     <string name="select_how_km">Please select how many kilometers did you travelled today.</string>
-    <string name="select_how_days">Please select at least day of the week.</string>
+    <string name="select_how_days">Please select at least one day of the week.</string>
     <string name="select_how_km_average">Please estimate your average daily commute in kms.</string>
     <string name="select_one_intrest">Please select atleast one interest</string>
     <string name="interests_update_text">Interests Updated</string>
