@@ -331,7 +331,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             if (trees == 1) {
                 furnaceTextView.setText(getString(R.string.str_planted) + trees + getString(R.string.str_tree));
             } else {
-                furnaceTextView.setText(getString(R.string.str_planted)+ trees + getString(R.string.str_tree));
+                furnaceTextView.setText(getString(R.string.str_planted)+ trees + getString(R.string.str_tree2));
             }
 
             plantedTreesSavingsTextView.setText((int) Math.ceil((treeSavings)) + getString(R.string.kg));

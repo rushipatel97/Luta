@@ -962,6 +962,7 @@
     <string name="str_great_job_planting_trees_and_compensating_for_your_impact">Great job planting trees and compensating for your impact.</string>
     <string name="str_planted">"Planted "</string>
     <string name="str_tree">" Tree"</string>
+    <string name="str_tree2">" Trees"</string>
     <string name="str_get_easy_tips_to_reduce_your_impact">Get easy tips to reduce your impact.</string>
     <string name="str_compete_with_others_and_check_your_progress_on_the_leaderboard">Compete with others and check your progress on the Leaderboard.</string>
     <string name="str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button">Plant trees to compensate for your impact with a tap of a button.</string>
@@ -995,6 +996,7 @@
     <string name="str_refer_a_friend">Refer a friend</string>
     <string name="str_0_followers">0 followers</string>
     <string name="str_tree_for">" tree for $"</string>
+    <string name="str_tree_for2">" trees for $"</string>
     <string name="str_views">" views"</string>
     <string name="str_are_you_sure_you_want">"Are you sure you want to report this post as inappropriate?"</string>
     <string name="str_departure">"Departure: "</string>

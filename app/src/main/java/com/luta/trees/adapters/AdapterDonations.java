@@ -62,7 +62,7 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
         if (donationsModel.number_of_trees.equalsIgnoreCase("1")) {
             holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for) + String.format("%.0f", donationsModel.amount));
         } else {
-            holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for) + String.format("%.0f", donationsModel.amount));
+            holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for2) + String.format("%.0f", donationsModel.amount));
         }
 
         holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
