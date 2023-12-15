@@ -216,7 +216,7 @@
     <string name="let_s_start">Let\'s Start</string>
     <string name="existing_user">Existing User</string>
     <string name="automobile_rewards">Automobile Rewards</string>
-    <string name="outside_your_interest">Outside Your Interest!</string>
+    <string name="outside_your_interest">Outside Your Interests!</string>
     <string name="delete">Delete</string>
     <string name="transport">Transport</string>
     <string name="_25kms">25kms</string>
@@ -425,8 +425,8 @@
     <string name="five_years">5 Years</string>
     <string name="seven_years">7 Years</string>
     <string name="the_cate">The category&#160;</string>
-    <string name="is_outside">&#160;is outside your interest. Do you want to add&#160;</string>
-    <string name="to_your_interest">&#160;to your interest?</string>
+    <string name="is_outside">&#160;is outside your interests. Do you want to add&#160;</string>
+    <string name="to_your_interest">&#160;to your interests?</string>
     <string name="benchmarking_for">Benchmarking for:&#160;</string>
     <string name="kg">Kg</string>
     <string name="disclaimer">Disclaimer:</string>
