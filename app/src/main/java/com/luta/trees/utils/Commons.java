@@ -43,10 +43,8 @@ import com.luta.trees.entities.Trip;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.models.DailyEngagementModel;
 
-import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileOutputStream;
-import java.io.FileWriter;
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -754,9 +752,9 @@ public class Commons {
         dailyEngagementModel.travel_type = "1";
 
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-
+        String language = Commons.getSystemLanguage();
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-        retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagementautomated", dailyEngagementModel, authToken);
+        retrofit2.Call<JsonElement> call = apiService.postDailyEngagement("userdailyengagementautomated", dailyEngagementModel, authToken, language);
         try {
             call.execute();
 
@@ -1089,9 +1087,17 @@ public class Commons {
             return context.getResources().getString(R.string.str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub);
         } else if (bagde == 8) {
             return context.getResources().getString(R.string.str_earn_this_badge_every_time_you_are_an_active_user_for_a_month);
-        }else if (bagde == 9) {
+        } else if (bagde == 9) {
             return context.getResources().getString(R.string.str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app);
         }
         return "";
+    }
+
+    public static String getSystemLanguage() {
+        String language = "";
+        if (Locale.getDefault().getDisplayLanguage().equalsIgnoreCase("français")) {
+            language = "fr";
+        }
+        return language;
     }
 }
