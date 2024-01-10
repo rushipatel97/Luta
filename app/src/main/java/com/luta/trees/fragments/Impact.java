@@ -92,7 +92,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
     public String totalImpactValue = "";
     private ImageView furnaceImageView;
     private ImageView acImageView;
-    public ImageView myactions;
+    public RelativeLayout myactions;
     public boolean refreshUser;
     double footPrint = 0;
     double averageimpact = 0;
@@ -487,10 +487,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
         furnaceImageView.setVisibility(View.VISIBLE);
 
         if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")) {
-            furnaceTextView.setText("Heating & Cooling");
+            furnaceTextView.setText(getResources().getString(R.string.heating_cooling_add));
             rel2.setVisibility(View.GONE);
         } else {
-            furnaceTextView.setText("Heating");
+            furnaceTextView.setText(getResources().getString(R.string.heating));
             rel2.setVisibility(View.VISIBLE);
         }
         setData();

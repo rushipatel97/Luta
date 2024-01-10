@@ -315,7 +315,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         daysList.add(four);
         daysList.add(three);
         daysList.add(two);
-        daysList.add("Today");
+        daysList.add(getString(R.string.str_today));
     }
 
     public String getCurrentDateApi(int i) {
@@ -832,7 +832,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         TextView addButton = dialog.findViewById(R.id.addButton);
         ImageView cancelIcon = dialog.findViewById(R.id.cancelIcon);
         TextView addDataText = dialog.findViewById(R.id.addDataText);
-        addDataText.setText("Please add today’s commute!");
+        addDataText.setText(getResources().getString(R.string.str_please_add_today_s_commute));
 
         myCarView = dialog.findViewById(R.id.myCarView);
         publicTransportView = dialog.findViewById(R.id.publicTransportView);
