@@ -244,13 +244,13 @@ public class AskQuestionScreen extends BaseActivity implements ResponseInterface
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getResources().getString(R.string.str_are_you_sure_you_want_to_delete_this_question_it_is_not_reversible))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     setResult(RESULT_OK);
 
                         deleteQuestion(this, deleteId, Commons.deleteQuestions);
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

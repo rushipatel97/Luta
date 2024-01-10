@@ -425,7 +425,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_delete_this) + message + "?")
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     setResult(RESULT_OK);
 
@@ -435,7 +435,7 @@ public class QAndAListing extends BaseActivity implements ResponseInterface, Ada
                         deleteQuestion(this, deleteId, Commons.deleteQuestions);
                     }
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

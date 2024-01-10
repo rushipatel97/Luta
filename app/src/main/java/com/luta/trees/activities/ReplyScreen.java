@@ -104,13 +104,13 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.sure_text))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     setResult(RESULT_OK);
 
                     deleteAnswer(this, deleteId, Commons.deleteAnswers);
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

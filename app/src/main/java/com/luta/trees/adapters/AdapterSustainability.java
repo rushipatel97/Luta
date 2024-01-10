@@ -178,13 +178,13 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setMessage(message)
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(context.getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     UpgradeImpact upgradeImpact = (UpgradeImpact) context;
                     upgradeImpact.upgrade(position ? 0 : 1);
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(context.getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

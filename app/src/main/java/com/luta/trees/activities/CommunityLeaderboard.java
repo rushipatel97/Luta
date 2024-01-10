@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.getSystemLanguage;
+
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
@@ -112,7 +114,13 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
 
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
-
+        String systemLanguage = getSystemLanguage();
+        if (systemLanguage.equalsIgnoreCase("fr")) {
+            int heightInPixels = Commons.dpToPixels(80, this);
+            RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) nodataRelativeLayout.getLayoutParams();
+            layoutParams.height = heightInPixels;
+            nodataRelativeLayout.setLayoutParams(layoutParams);
+        }
         groupsImageView.setOnClickListener(view -> {
             UserModel userModel = getIntent().getParcelableExtra("userModel");
             Intent intent = new Intent(this, GroupsListingScreen.class);
@@ -195,7 +203,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
                 userNameTextView.setText(userLeaderBoardModel.full_name);
                 Glide.with(this).load(userLeaderBoardModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText(userLeaderBoardModel.UserFollowersInfo + " followers");
+                followersTextView.setText(userLeaderBoardModel.UserFollowersInfo + getResources().getString(R.string.str_followers3));
                 rankChangeTextView.setText(userLeaderBoardModel.emulative_score + "");
 
                 /*int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;
@@ -218,7 +226,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
                 rankChangeTextView.setText( "-");
 
                 Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText("0 followers");
+                followersTextView.setText(getResources().getString(R.string.str_0_followers));
             }
             apicall();
         } else if (apiTag.equalsIgnoreCase("alltimeleaderboard")) {

@@ -57,7 +57,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         /*provinces.add("Prefer not to disclose");*/
 
         ArrayList<String> age = new ArrayList<>();
-        age.add("Under 18");
+        age.add(getString(R.string.str_under_18));
         age.add("18-24");
         age.add("25-34");
         age.add("35-44");

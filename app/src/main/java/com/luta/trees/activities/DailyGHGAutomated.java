@@ -1074,7 +1074,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.confirm_location))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     Intent intent = new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS);
@@ -1082,7 +1082,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                     intent.setData(uri);
                     startActivity(intent);
                 })
-                .setNegativeButton("No", (dialog, id) -> {
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> {
                     dialog.dismiss();
                 });
         AlertDialog alert = builder.create();

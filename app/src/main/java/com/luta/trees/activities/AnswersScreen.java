@@ -408,7 +408,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             userImageview.setOnClickListener(view -> Commons.displayImage(this, questionModel.userModel.profile_image));
             questionTextView.setText(questionModel.title);
             userNameTextView.setText(questionModel.userModel.full_name);
-            designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
+            designationTextView.setText(getLevel(questionModel.userModel.emulative_score,this));
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             timeTextView.setText(dateStr);

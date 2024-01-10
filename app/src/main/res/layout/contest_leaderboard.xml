@@ -377,7 +377,8 @@
                         android:layout_below="@id/userNameTextView"
                         android:layout_marginStart="11dp"
                         android:layout_marginTop="-5dp"
-                        android:layout_toEndOf="@+id/userImageView"
+                        android:layout_toLeftOf="@+id/rankChangeTextView"
+                        android:layout_toRightOf="@+id/userImageView"
                         android:fontFamily="@font/poppins_regular"
                         android:textColor="@color/white"
                         android:textSize="13dp" />

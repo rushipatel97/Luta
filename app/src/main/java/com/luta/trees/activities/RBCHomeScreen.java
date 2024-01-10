@@ -306,7 +306,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 notificationImageView.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 3) {
-            titleText.setText("Community Hub");
+            titleText.setText(getString(R.string.str_community_hub));
             isEditInterests = true;
             notificationTextView.setVisibility(View.GONE);
             notificationImageView.setVisibility(View.GONE);

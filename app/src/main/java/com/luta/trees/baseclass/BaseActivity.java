@@ -1841,7 +1841,7 @@ public class BaseActivity extends AppCompatActivity {
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
             builder.setMessage(getString(R.string.signup_verify))
                     .setCancelable(false)
-                    .setPositiveButton("Okay", (dialog, id) -> {
+                    .setPositiveButton(this.getResources().getString(R.string.str_okay), (dialog, id) -> {
                         dialog.dismiss();
                         setResult(RESULT_OK);
 

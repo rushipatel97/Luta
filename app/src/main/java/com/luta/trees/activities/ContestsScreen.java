@@ -1,11 +1,13 @@
 package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.getAllActivityApi;
+import static com.luta.trees.utils.Commons.getSystemLanguage;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.widget.AppCompatButton;
@@ -37,6 +39,7 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
     private TextView activenodataTextView;
     private ProgressDialog progressDialog;
     private int apiCount = 0;
+    private RelativeLayout topRelativeLayout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -48,7 +51,14 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
     private void setIds() {
         ImageView backButton = findViewById(R.id.backIcon);
         backButton.setOnClickListener(view -> finish());
-
+        topRelativeLayout = findViewById(R.id.topRelativeLayout);
+        String systemLanguage = getSystemLanguage();
+        if (systemLanguage.equalsIgnoreCase("fr")) {
+            int heightInPixels = Commons.dpToPixels(125, this);
+            RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) topRelativeLayout.getLayoutParams();
+            layoutParams.height = heightInPixels;
+            topRelativeLayout.setLayoutParams(layoutParams);
+        }
         View currentContests = findViewById(R.id.currentContests);
         View upcomingContests = findViewById(R.id.upcomingContests);
         View pastContests = findViewById(R.id.pastContests);

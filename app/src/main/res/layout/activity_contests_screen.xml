@@ -6,6 +6,7 @@
     android:background="@color/background">
 
     <RelativeLayout
+        android:id="@+id/topRelativeLayout"
         android:layout_width="match_parent"
         android:layout_height="110dp"
         android:background="@color/appGreen" />

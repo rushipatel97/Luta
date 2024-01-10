@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.UsergetApi;
+import static com.luta.trees.utils.Commons.getSystemLanguage;
 import static com.luta.trees.utils.Commons.round;
 
 import android.content.Intent;
@@ -117,6 +118,18 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
 
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
+        String systemLanguage = getSystemLanguage();
+        if (systemLanguage.equalsIgnoreCase("fr")) {
+            int heightInPixels = Commons.dpToPixels(80, this);
+            RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) nodataRelativeLayout.getLayoutParams();
+            layoutParams.height = heightInPixels;
+            nodataRelativeLayout.setLayoutParams(layoutParams);
+
+            int heightInPixels2 = Commons.dpToPixels(50, this);
+            RelativeLayout.LayoutParams layoutParams2 = (RelativeLayout.LayoutParams) tabsView.getLayoutParams();
+            layoutParams2.height = heightInPixels2;
+            tabsView.setLayoutParams(layoutParams2);
+        }
 
         groupsImageView.setOnClickListener(view -> {
             Intent intent = new Intent(this, GroupsListingScreen.class);
@@ -220,7 +233,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
             if (userModel != null) {
                 userNameTextView.setText(userModel.full_name);
                 Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText(userModel.UserFollowersInfo + " followers");
+                followersTextView.setText(userModel.UserFollowersInfo + getResources().getString(R.string.str_followers3));
             } else {
                 userNameTextView.setText("");
                 Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);

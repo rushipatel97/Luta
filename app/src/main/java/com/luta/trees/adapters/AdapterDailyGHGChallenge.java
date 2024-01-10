@@ -200,7 +200,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setMessage(context.getString(R.string.delete_entry_text))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(context.getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     if (!isOnBoarding) {
                         DeleteDailyEntry redeemCoins = (DeleteDailyEntry) context;
@@ -210,7 +210,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
                         deleteLocal.deleteLocal(position);
                     }
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(context.getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

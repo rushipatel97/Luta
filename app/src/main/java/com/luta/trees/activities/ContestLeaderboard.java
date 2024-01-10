@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.getSystemLanguage;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -98,7 +100,13 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
         ImageView searchIcon = findViewById(R.id.searchIcon);
 
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
-
+        String systemLanguage = getSystemLanguage();
+        if (systemLanguage.equalsIgnoreCase("fr")) {
+            int heightInPixels = Commons.dpToPixels(80, this);
+            RelativeLayout.LayoutParams layoutParams = (RelativeLayout.LayoutParams) nodataRelativeLayout.getLayoutParams();
+            layoutParams.height = heightInPixels;
+            nodataRelativeLayout.setLayoutParams(layoutParams);
+        }
         searchIcon.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchLeaderboardScreenV1.class);
             intent.putExtra("isCommunity", true);
@@ -160,7 +168,7 @@ public class ContestLeaderboard extends BaseActivity implements ResponseInterfac
 
                 userNameTextView.setText(userLeaderBoardModel.full_name);
                 Glide.with(this).load(userLeaderBoardModel.profile_image).placeholder(R.drawable.default_user).into(userImageView);
-                followersTextView.setText(userLeaderBoardModel.UserFollowersInfo + " followers");
+                followersTextView.setText(userLeaderBoardModel.UserFollowersInfo + getResources().getString(R.string.str_followers3));
                 rankChangeTextView.setText(userLeaderBoardModel.userEarnedPoints + "");
 
                 /*int rank = userLeaderBoardModel.current_rank - userLeaderBoardModel.previous_rank;

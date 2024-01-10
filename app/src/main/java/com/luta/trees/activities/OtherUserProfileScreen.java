@@ -244,7 +244,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, userId != userModel.id));
             }
 
-            badgeCountTextView.setText(badgeCount + " of " + totalBadgeCount + " badges earned.");
+            badgeCountTextView.setText(badgeCount + getString(R.string.str_of) + totalBadgeCount + getString(R.string.str_badges_earned));
 
             badgeCountTextView.setOnClickListener(v -> showBadgesDialog());
 
@@ -264,7 +264,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             count2.setText(String.valueOf(userModel.emulative_score));
             count3.setText(String.valueOf(userModel.TreePlantedInfo));
 
-            designationTextView.setText(getLevel(userModel.emulative_score));
+            designationTextView.setText(getLevel(userModel.emulative_score,this));
             userNameTextView.setText(userModel.full_name);
             Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(profileImageView);
 
@@ -482,11 +482,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.str_if_you_make_your_profile_private_other_users_will_not_be_able_to_see_your_posts_follow_you_or_make_groups_with_you_are_you_sure_you_want_to_make_your_profile_private))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     privateUser(this, "1", "privateUser");
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }
@@ -495,14 +495,14 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
                     BlockUserModel blockUserModel = new BlockUserModel(0, otherUserId, userId, "1");
                     blockUser(this, blockUserModel, "blockUser");
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

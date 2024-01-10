@@ -17,8 +17,11 @@
             android:layout_width="wrap_content"
             android:layout_height="50dp"
             android:layout_centerInParent="true"
+            android:layout_toLeftOf="@+id/addDataIcon"
+            android:layout_toRightOf="@+id/backIcon"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
+            android:layout_marginLeft="10dp"
             android:text="@string/daily_commute_impact"
             android:textColor="@color/headertint"
             android:textSize="15dp" />

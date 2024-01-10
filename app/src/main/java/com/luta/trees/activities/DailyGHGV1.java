@@ -647,11 +647,11 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
     private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getResources().getString(R.string.add_another_mode)).setCancelable(false).setPositiveButton("Yes", (dialog, id) -> {
+        builder.setMessage(getResources().getString(R.string.add_another_mode)).setCancelable(false).setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
             dialog.dismiss();
             reset();
             showDialog(this, false, "");
-        }).setNegativeButton("No", (dialog, id) -> {
+        }).setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> {
             dialog.dismiss();
             if (averageEngagementModels.size() == 0) {
                 showSnackbar(this, getString(R.string.str_please_enter_atleast_one), false);

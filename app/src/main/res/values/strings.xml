@@ -1034,5 +1034,10 @@
     <string name="str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub">Earn this badge each time you leave a like or comment on 5 posts in the Community Hub.</string>
     <string name="str_earn_this_badge_every_time_you_are_an_active_user_for_a_month">Earn this badge for every month you are an active user.</string>
     <string name="str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app">Earn this badge by compensating for your estimated annual footprint by planting trees through the app.</string>
-
+    <string name="str_of">" of "</string>
+    <string name="str_badges_earned">" badges earned."</string>
+    <string name="str_engager2">Engager</string>
+    <string name="str_influencer2">Influencer</string>
+    <string name="str_super_influencer2">Super Influencer</string>
+    <string name="str_under_18">Under 18</string>
 </resources>

@@ -115,7 +115,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:padding="10dp"
                     app:selectedTextColor="@color/white"
-                    app:text="Everyone"
+                    app:text="@string/everyone"
                     app:textColor="#979797"
                     app:textSize="12dp" />
 
@@ -447,7 +447,9 @@
                         android:layout_below="@id/userNameTextView"
                         android:layout_marginStart="11dp"
                         android:layout_marginTop="-5dp"
-                        android:layout_toEndOf="@+id/userImageView"
+                        android:includeFontPadding="false"
+                        android:layout_toLeftOf="@+id/rankChangeTextView"
+                        android:layout_toRightOf="@+id/userImageView"
                         android:fontFamily="@font/poppins_regular"
                         android:textColor="@color/white"
                         android:textSize="13dp" />

@@ -541,16 +541,19 @@ public class Commons {
         return state;
     }
 
-    public static String getLevel(int score) {
+    public static String getLevel(int score,Context context) {
         if (score < 100) {
-            return "Engager";
+            return context.getResources().getString(R.string.str_engager2);
         } else if (score < 250) {
-            return "Influencer";
+            return context.getResources().getString(R.string.str_influencer2);
         } else {
-            return "Super influencer";
+            return context.getResources().getString(R.string.str_super_influencer2);
         }
     }
-
+    public static int dpToPixels(int dp, Context context) {
+        float density = context.getResources().getDisplayMetrics().density;
+        return (int) (dp * density + 0.5f);
+    }
     public static List<String> getMultipleUsername(String text) {
 
         List<String> strings = new ArrayList<>();

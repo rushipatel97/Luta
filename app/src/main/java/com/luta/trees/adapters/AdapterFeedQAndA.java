@@ -166,7 +166,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             Glide.with(context).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
 
             holder.userNameTextView.setText(questionModel.userModel.full_name);
-            holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score));
+            holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score,context));
             holder.dialog1.setOnClickListener(view -> showEngagerDialog2());
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
@@ -395,7 +395,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setMessage(context.getResources().getString(R.string.str_are_you_sure_you_want))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(context.getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     questionModel.isQuestionFlagByYou = 1;
@@ -408,7 +408,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                     FlagPostModel flagPostModel = new FlagPostModel(0, userId, questionModel.id, "0");
                     ((BaseActivity) context).flagPost(context, flagPostModel, "reportPost");
                 })
-                .setNegativeButton("No", (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(context.getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

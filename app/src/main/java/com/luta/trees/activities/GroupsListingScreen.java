@@ -52,7 +52,7 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
 
         searchEditText.setVisibility(View.GONE);
         searchIcon.setVisibility(View.GONE);
-        createGroupButton.setText("Create Group");
+        createGroupButton.setText(getResources().getString(R.string.str_create_group));
 
         backIcon.setOnClickListener(v -> finish());
 
@@ -141,12 +141,12 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_delete_this_group))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     deleteGroup(this, groupId, "deleteGroup");
                 })
-                .setNegativeButton("No", (dialog, id) -> {
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> {
                     dialog.dismiss();
                 });
         AlertDialog alert = builder.create();
@@ -157,12 +157,12 @@ public class GroupsListingScreen extends BaseActivity implements ResponseInterfa
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.str_are_you_sure_you_want_to_exit_from_this_group))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     exitGroup(this, groupId, "groupExited");
                 })
-                .setNegativeButton("No", (dialog, id) -> {
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> {
                     dialog.dismiss();
                 });
         AlertDialog alert = builder.create();

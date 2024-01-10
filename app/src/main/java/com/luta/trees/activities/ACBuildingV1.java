@@ -191,12 +191,12 @@ public class ACBuildingV1 extends BaseActivity implements ResponseInterface {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(getString(R.string.confirm_location))
                 .setCancelable(false)
-                .setPositiveButton("Yes", (dialog, id) -> {
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
 
                     requestPermission();
                 })
-                .setNegativeButton("No", (dialog, id) -> {
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> {
                     dialog.dismiss();
 
                     notGranted = true;
