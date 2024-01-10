@@ -81,7 +81,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
         TextView textView = findViewById(R.id.textView);
         if (editResponse) {
-            textView.setText("Initial Interview Response");
+            textView.setText(getResources().getString(R.string.str_initial_interview_response));
         }
 
         setId();

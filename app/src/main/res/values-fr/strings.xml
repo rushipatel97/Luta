@@ -902,4 +902,59 @@
     <string name="str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub">Vous recevrez ce badge en aimant ou en commentant 5 publications dans le forum communautaire.</string>
     <string name="str_earn_this_badge_every_time_you_are_an_active_user_for_a_month">Vous recevrez ce badge chaque mois au cours duquel vous avez été actif.</string>
     <string name="str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app">Vous recevrez ce badge lorsque vous compenserez votre empreinte annuelle estimée en plantant des arbres par l’intermédiaire de l’application.</string>
+
+
+    <string name="str_of">" de "</string>
+    <string name="str_badges_earned">" badges gagnés."</string>
+    <string name="str_under_18">Sous 18</string>
+    <string name="str_today">Aujourd\'hui</string>
+    <string name="str_heating_cooling"><![CDATA[Chauffage et Refroidissement]]></string>
+    <string name="str_the_estimated_annual_tions_on_hvac_daily_commuting_and_food_the_air_travel_impact_can_be_added_whenever_you_fly_the_responses_can_be_modified_to_produce_the_new_annual_average_txt">Les émissions moyennes annuelles estimées sont dérivées de vos réponses aux questions sur le CVC, les déplacements quotidiens et la nourriture. L’impact du transport aérien peut s’ajouter à chaque fois que vous prenez l’avion. Les réponses peuvent être modifiées pour produire les nouvelles émissions moyennes annuelles.</string>
+    <string name="str_are_you_sure_you_want_to_upgrade_heating">Êtes-vous sûr de vouloir améliorer le chauffage?</string>
+    <string name="str_are_you_sure_you_want_to_upgrade_cooling">Êtes-vous sûr de vouloir améliorer le refroidissement?</string>
+    <string name="str_tree_for2">" des arbres pour $"</string>
+    <string name="str_deals_promotions"><![CDATA[Offres et promotions]]></string>
+    <string name="str_luta_store">Boutique Luta</string>
+    <string name="str_select_branch">Sélectionnez une succursale</string>
+    <string name="str_furnace_ghg_emission">four_ghg_emission</string>
+    <string name="str_ac_ghg_emission">ac_ghg_emission</string>
+    <string name="str_chart_long_pressed">Graphique pressé longtemps.</string>
+    <string name="str_chart_double_tapped">Graphique appuyé deux fois.</string>
+    <string name="str_chart_single_tapped">Graphique en une seule pression.</string>
+
+    <string name="str_every_quiz_has_a_start_and_end_date_br"><![CDATA[• Gagnez des points et grimpez dans le classement en répondant correctement aux questions!<br>]]></string>
+    <string name="str_we_will_release_1_2_questions_on_a_regular_basis_during_the_quiz_timeline_please_keep_your_notifications_on_to_stay_updated_of_the_new_questions_br"><![CDATA[• Chaque quiz a une date de « Début » et de « Fin ». Les questions sont dévoilées périodiquement pendant cette période, alors gardez vos notifications activées pour rester informé des nouvelles questions.<br>]]></string>
+    <string name="str_you_can_answer_all_of_the_questions_before_the_quiz_end_date_but_better_to_answer_them_as_soon_as_they_are_available_as_users_are_given_higher_points_based_on_the_order_of_attempt_see_the_points_system_below_br"><![CDATA[• Les participants n ont droit qu à une seule tentative pour répondre à chaque question, et la réponse donnée est définitive.<br>]]></string>
+    <string name="str_every_attempt_can_be_done_only_once_and_you_will_have_1_minute_to_answer_the_questions_br"><![CDATA[• Vous aurez 1 minute pour répondre à une question. Le minuteur est visible en haut à droite lors de l affichage d une question. Quitter l application dans ce délai entraîne automatiquement une réponse incorrecte.<br>]]></string>
+    <string name="str_after_the_attempt_you_will_be_shown_the_right_answer_br"><![CDATA[• Après avoir soumis votre réponse, il vous sera montré si vous aviez raison. La bonne réponse sera révélée et des informations supplémentaires sur le sujet seront fournies.<br>]]></string>
+    <string name="str_Leaderboard_quiz_End_date_br"><![CDATA[• Les classements du classement seront finalisés après la date de «Fin» du quiz.<br>]]></string>
+    <string name="str_your_rank_in_the_leaderboard_is_determined_by_br"><![CDATA[• Votre classement dans le classement est déterminé par le nombre de points que vous recevez. Les égalités sont résolues par tirage au sort algorithmique.<br>]]></string>
+    <string name="str_you_can_check_the_current_or_a_past_br"><![CDATA[• Vous pouvez consulter le classement du quiz actuel ou passé en appuyant sur le bouton «Classements».<br>]]></string>
+    <string name="str_every_user_who_attempts_the_question_right_or_wrong_is_given_a_rank_the_ranks_are_placed_in_the_ranges_as_shown_below_to_calculate_their_points_based_on_the_rank_their_points_for_right_and_wrong_answers_are_calculated_br"><![CDATA[• Les points sont accordés en fonction de l\'exactitude et du calendrier de soumission, et moins de points sont attribués à mesure que davantage de participants répondent.<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br"><![CDATA[&nbsp;&nbsp;&nbsp;► Réponses soumises n° 1 à 50: 100 points (correct), 25 points (incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br"><![CDATA[&nbsp;&nbsp;&nbsp;► Réponses soumises n°51-100: 95 points (correct), 23 points (incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br"><![CDATA[&nbsp;&nbsp;&nbsp;► Réponses soumises n° 101-250: 90 points (correct), 21 points (incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br"><![CDATA[&nbsp;&nbsp;&nbsp;► Réponses soumises n° 251-500: 85 points (correct), 19 points (incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br"><![CDATA[&nbsp;&nbsp;&nbsp;► Réponses soumises #501+: 80 points (correct), 17 points (incorrect)<br>]]></string>
+    <string name="str_winners_will_be_announced_after_the_end_of_the_quiz_the_method_to_choose_the_winners_will_be_based_on_the_highest_points_to_break_ties_for_the_same_points_we_will_do_a_draw_you_can_check_the_quiz_leaderboard_by_tap_on_the_ranking_br"><![CDATA[• Vous pouvez répondre à n’importe laquelle des questions publiées à tout moment avant la date de «Fin» du quiz.<br>]]></string>
+    <string name="str_tree_s_to_offset_your_carbon_impact">" arbre(s) pour compenser votre impact carbone."</string>
+    <string name="str_audit_submitted">Vérification soumise</string>
+    <string name="str_lorem_ipsum_has_been_the_industry">Lorem Ipsum est le texte factice standard de l\'industrie depuis les années 1500, lorsqu\'un imprimeur inconnu a pris une galerie de caractères et l\'a brouillée pour en faire un livre de spécimens de caractères. Il a survécu non seulement à cinq siècles, mais aussi au saut vers la composition électronique, restant essentiellement inchangé.</string>
+    <string name="str_you_will_receive_notification_every_following_day_in_the_morning_at_10_a_m_to_confirm_your_carbon_impact_you_can_edit_the_data_by_2_p_m_should_you_like_to_start_automated_calculation_of_the_impact_provide_the_app_the_location_permission_with_always_on_in_your_phone_s_settings">Vous recevrez une notification tous les jours suivants au matin à 10h pour confirmer votre impact carbone. Vous pouvez modifier les données avant 14 heures. Si vous souhaitez démarrer le calcul automatisé de l\'impact, fournissez à l\'application l\'autorisation de localisation avec «Toujours activé» dans les paramètres de votre téléphone.</string>
+    <string name="str_you_may_want_to_consider_heat_pump_which_when_combined_with_cooling_needs_can_further_reduce_your_carbon_impact_please_contact_an_hvac_expert_for_further_information">Vous voudrez peut-être envisager une pompe à chaleur qui, combinée aux besoins de refroidissement, peut réduire davantage votre impact carbone. Veuillez contacter un expert CVC pour plus d’informations.</string>
+    <string name="str_add_members2">Ajouter des membres</string>
+    <string name="str_upgrade_your_furnace_to_reduce_xxx_kg">Améliorez votre fournaise pour réduire xxx kg</string>
+    <string name="str_become_a_giver">Devenez donateur</string>
+    <string name="str_plant_10_trees_for_cad_100">Plantez 10 arbres pour 100 CAD</string>
+    <string name="str_join_us_in_our_journey_to_make_the_world_a_better_place_to_live_in_with_the_pollution_level_decreasing_after_this_cause">Rejoignez-nous dans notre voyage pour rendre le monde meilleur où vivre. Avec le niveau de pollution diminuant après cette cause.</string>
+    <string name="str_moody_march_quizy">Quiz de mauvaise humeur</string>
+    <string name="str_wealth_management_canada">Gestion de patrimoine Canada</string>
+    <string name="str_how_often_do_you_change_your_car">À quelle fréquence changez-vous de voiture ?</string>
+    <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
+    <string name="str_days">Jours: </string>
+
+
+
+
+
 </resources>

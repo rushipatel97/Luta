@@ -796,37 +796,37 @@ public class Commons {
         return df.format(c);
     }
 
-    public static String getSelectedDays(DailyEngagementModel dailyEngagementModel) {
+    public static String getSelectedDays(DailyEngagementModel dailyEngagementModel, Context context) {
 
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append("Days: ");
+        stringBuilder.append(context.getResources().getString(R.string.str_days));
 
         if (dailyEngagementModel.is_travelling_monday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Monday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_monday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_tuesday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Tuesday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_tuesday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_wednesday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Wednesday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_wednesday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_thursday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Thursday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_thursday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_friday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Friday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_friday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_saturday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Saturday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_saturday)).append(", ");
         }
 
         if (dailyEngagementModel.is_travelling_sunday.equalsIgnoreCase("1")) {
-            stringBuilder.append("Sunday").append(", ");
+            stringBuilder.append(context.getResources().getString(R.string.str_sunday)).append(", ");
         }
 
         String s = stringBuilder.toString().trim();

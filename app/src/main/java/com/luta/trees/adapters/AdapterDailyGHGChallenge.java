@@ -8,7 +8,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -125,7 +124,7 @@ public class AdapterDailyGHGChallenge extends RecyclerView.Adapter<AdapterDailyG
             holder.daysTextView.setVisibility(View.GONE);
         }
 
-        holder.daysTextView.setText(getSelectedDays(dailyEngagementModel));
+        holder.daysTextView.setText(getSelectedDays(dailyEngagementModel, context));
 
         holder.travelledKmText.setText(round(Double.parseDouble(dailyEngagementModel.travel_kilometers), 2) + context.getString(R.string.kms));
 
