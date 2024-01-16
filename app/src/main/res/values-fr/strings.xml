@@ -740,9 +740,9 @@
     <string name="str_please_enter_card_holder_name">Entrer le nom du titulaire de la carte</string>
     <string name="str_thank_you_your_payment">Merci! Nous avons bien reçu votre paiement.</string>
     <string name="str_congratulations_for_going_carbon_neutral_by_planting">Félicitations, vous devenez carboneutre en plantant</string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de " $.</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de "$</string>
     <string name="str_congratulations_you_are_planting">"Félicitations, vous plantez "</string>
-    <string name="str_tree_s_your_card_will_be_charged_for">" arbres(s). Votre carte sera débitée d’un montant de " $.</string>
+    <string name="str_tree_s_your_card_will_be_charged_for">" arbres(s). Votre carte sera débitée d’un montant de "$</string>
     <string name="str_alberta">Alberta</string>
     <string name="str_british_columbia">Colombie-Britannique</string>
     <string name="str_manitoba">Manitoba</string>
@@ -952,9 +952,4 @@
     <string name="str_how_often_do_you_change_your_car">À quelle fréquence changez-vous de voiture ?</string>
     <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
     <string name="str_days">Jours: </string>
-
-
-
-
-
 </resources>

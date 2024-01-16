@@ -96,7 +96,7 @@
 
             <RelativeLayout
                 android:id="@+id/rel22"
-                android:layout_width="250dp"
+                android:layout_width="260dp"
                 android:layout_height="60dp"
                 android:layout_below="@+id/viewLine"
                 android:layout_marginTop="15dp"
@@ -114,18 +114,21 @@
                     android:backgroundTint="@color/appGreen"
                     android:contentDescription="@string/app_name"
                     android:padding="9dp"
+                    android:layout_centerVertical="true"
                     android:src="@drawable/contests"
                     android:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/currentCampaignTextView"
                     android:layout_width="wrap_content"
+                    android:maxWidth="190dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="10dp"
                     android:layout_toEndOf="@+id/imageView22"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
                     android:minHeight="35dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_centerVertical="true"
                     android:paddingTop="4dp"
                     android:text="@string/str_play_quizzes_amp_win"
                     android:textColor="@color/black"
