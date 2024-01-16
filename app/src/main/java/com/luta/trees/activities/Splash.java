@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.util.Base64;
 import android.util.Log;
+import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -24,7 +25,10 @@ public class Splash extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_splash);
-
+        ImageView logoIv = findViewById(R.id.logoIv);
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            logoIv.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+        }
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 

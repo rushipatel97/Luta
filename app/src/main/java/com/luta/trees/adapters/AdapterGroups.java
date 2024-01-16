@@ -105,7 +105,7 @@ public class AdapterGroups extends RecyclerView.Adapter<AdapterGroups.MyViewHold
 
         holder.addmembersTextView.setOnClickListener(v -> {
 
-            if (holder.addmembersTextView.getText().toString().trim().equalsIgnoreCase("Exit Group")){
+            if (holder.addmembersTextView.getText().toString().trim().equalsIgnoreCase(context.getResources().getString(R.string.str_exit_group))){
                 ((GroupsListingScreen) context).exitGroup(groupModel.id);
                 return;
             }

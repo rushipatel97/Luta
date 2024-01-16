@@ -7,7 +7,9 @@ import static com.luta.trees.utils.Commons.round;
 import android.content.Intent;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
 import android.view.View;
+import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -16,6 +18,7 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.bumptech.glide.Glide;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
@@ -58,6 +61,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private ImageView rankwhite;
     private NestedScrollView scrollView;
     private SegmentedButtonGroup tabsViewUsers;
+    private SegmentedButton allTimeSegmented;
     private RelativeLayout nodataRelativeLayout;
     private TextView noRankingTextView;
     private SegmentedButtonGroup tabsView;
@@ -111,6 +115,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         tabsView = findViewById(R.id.tabsView);
         tabsViewUsers = findViewById(R.id.tabsViewUsers);
         recyclerView = findViewById(R.id.recyclerView);
+        allTimeSegmented = findViewById(R.id.allTimeSegmented);
         tabsViewUsers.setVisibility(View.GONE);
 
         ImageView infoIcon = findViewById(R.id.infoIcon);

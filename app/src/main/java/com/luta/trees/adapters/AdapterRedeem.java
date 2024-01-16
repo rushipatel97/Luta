@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.trees.R;
 import com.luta.trees.models.RedemOptionModel;
+import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -62,7 +63,12 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
             holder.airMiles25Text.setText(redemOptionModel.third_party_coins + context.getString(R.string.miles));
         } else {
             //holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
-            holder.airMilesImage.setImageResource(R.drawable.applogofirebase);
+            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
+                holder.airMilesImage.setImageResource(R.drawable.logoforfrench);
+            }else {
+                holder.airMilesImage.setImageResource(R.drawable.applogofirebase);
+            }
+
             //holder.airMilesText.setText(context.getString(R.string.one_tree_plan_t));
             holder.airMilesText.setText(context.getString(R.string.tree_canada));
             if (redemOptionModel.third_party_coins > 1) {

@@ -2,10 +2,12 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.utils.Commons;
 
 public class InterviewPreviewScreen extends BaseActivity {
     @Override
@@ -14,7 +16,10 @@ public class InterviewPreviewScreen extends BaseActivity {
         setContentView(R.layout.interview_preview_screens);
 
         TextView skipTextView = findViewById(R.id.skipTextView);
-
+        ImageView imageView = findViewById(R.id.imageView);
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            imageView.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+        }
         skipTextView.setOnClickListener(view -> {
             //Intent intent = new Intent(this, FurnaceControlV1.class);
             Intent intent = new Intent(this, FurnaceCalculator.class);

@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.Html;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -67,11 +68,14 @@ public class WelcomeScreen extends AppCompatActivity {
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
         //DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
+        ImageView lutaText = findViewById(R.id.lutaText);
         //AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
-
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            lutaText.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+        }
         newUserButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);

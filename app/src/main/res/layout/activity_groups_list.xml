@@ -65,7 +65,7 @@
         android:background="@color/edittext_background"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center|start"
-        android:hint="People who follow you in the hub"
+        android:hint="@string/str_people_who_follow_you_in_the_hub"
         android:importantForAutofill="no"
         android:inputType="textCapSentences"
         android:textColor="@color/headertint"

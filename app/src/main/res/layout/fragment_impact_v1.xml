@@ -731,7 +731,7 @@
             android:layout_marginTop="5dp"
             android:layout_marginRight="5dp"
             android:fontFamily="@font/poppins_regular"
-            android:text="@string/my_actions"
+            android:text="Mes action"
             android:textColor="@color/white" />
 
         <ImageView

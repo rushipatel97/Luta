@@ -518,6 +518,7 @@
     <string name="addFlight">Add Your Flight</string>
     <string name="addReportFlight">Add Your Flight</string>
     <string name="post">Post</string>
+    <string name="post1">Post</string>
     <string name="impact">Impact</string>
     <string name="leaderboard">Leaderboard</string>
 
@@ -778,7 +779,7 @@
     <string name="str_please_add_your_average_weekly_commute">Please estimate your average weekly commute!</string>
     <string name="str_select_travel_type">Select travel type</string>
     <string name="str_select_days_of_travel">Select days of travel</string>
-    <string name="str_days">Days: </string>
+    <string name="str_days">Days : </string>
     <string name="str_monday">Monday</string>
     <string name="str_tuesday">Tuesday</string>
     <string name="str_wednesday">Wednesday</string>

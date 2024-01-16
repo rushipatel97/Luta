@@ -120,7 +120,7 @@
         android:background="@drawable/selected_button"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:text="@string/post"
+        android:text="@string/post1"
         android:textAllCaps="false"
         android:textColor="@color/white"
         android:textSize="14dp" />

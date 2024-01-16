@@ -5,15 +5,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.interfaces.PlanSelectionInterface;
 import com.luta.trees.models.DonationsModel;
+import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -29,6 +32,7 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
         private final TextView descriptionTextView;
         private final TextView numberofTreesTextView;
         private final EditText quantityEditText;
+        private final ImageView greenImageView;
         private final RadioButton radioButton;
 
         MyViewHolder(View view) {
@@ -38,6 +42,7 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             numberofTreesTextView = view.findViewById(R.id.numberofTreesTextView);
             quantityEditText = view.findViewById(R.id.quantityEditText);
             radioButton = view.findViewById(R.id.radioButton);
+            greenImageView = view.findViewById(R.id.greenImageView);
         }
     }
 
@@ -64,7 +69,11 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
         } else {
             holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for2) + String.format("%.0f", donationsModel.amount));
         }
-
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.logoforfrench));
+        }else {
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.applogofirebase));
+        }
         holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
 
         holder.itemView.setOnClickListener(v -> {

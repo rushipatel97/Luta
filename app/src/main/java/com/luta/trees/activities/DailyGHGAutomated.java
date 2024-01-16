@@ -437,7 +437,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         if (dailyEngagementModels.size() == 0) {
             recyclerView.setVisibility(View.INVISIBLE);
             totalTraveledKms.setText("0km");
-            totalEmissionsAmount.setText("0gm");
+            totalEmissionsAmount.setText("0"+getResources().getString(R.string.gm));
         } else {
 
             recyclerView.setVisibility(View.VISIBLE);
@@ -455,7 +455,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
             }
 
             totalTraveledKms.setText(km + "km");
-            totalEmissionsAmount.setText(gm + "gm");
+            totalEmissionsAmount.setText(gm + getResources().getString(R.string.gm));
         }
 
         if (last7EngagementModels != null) {

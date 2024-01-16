@@ -57,6 +57,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
     private RelativeLayout rel3;
     private String netImpactValue;
     private String totalImpactValue;
+    private ImageView imageView1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -76,6 +77,7 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         rel1 = findViewById(R.id.rel1);
         rel2 = findViewById(R.id.rel2);
         rel3 = findViewById(R.id.rel3);
+        imageView1 = findViewById(R.id.imageView1);
         RelativeLayout rell2 = findViewById(R.id.rell2);
         RelativeLayout rell1 = findViewById(R.id.rell1);
 
@@ -91,7 +93,9 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         totalImpactTextView.setText(totalImpactValue);
         netImpactTextView.setText(netImpactValue);
         setYearToDate();
-
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            imageView1.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+        }
         rell2.setOnClickListener(view -> {
             showNetDialogForPopUp();
         });

@@ -223,7 +223,7 @@
     <string name="select_how_days">Sélectionnez au moins un jour de la semaine.</string>
     <string name="select_how_km_average">Estimez vos déplacements quotidiens moyens en kms.</string>
     <string name="select_one_intrest">Sélectionnez au moins un intérêt.</string>
-    <string name="interests_update_text">Intérêts jour mis à</string>
+    <string name="interests_update_text">Intérêts mis à jour</string>
     <string name="ent_email_t">Entrer un courriel</string>
     <string name="valid_email_t">Entrer un courriel valide</string>
     <string name="enter_pass_text">Entrer un mot de passe</string>
@@ -296,7 +296,7 @@
     <string name="unmute">Réactiver le fil de discussion</string>
     <string name="mute_user">Désactiver un utilisateur</string>
     <string name="unmute_user">Réactiver un utilisateur</string>
-    <string name="following">Abonné</string>
+    <string name="following">Abonnements</string>
     <string name="ghg_footprint">Empreinte GES</string>
     <string name="already_account">Vous avez déjà un compte? &#160; </string>
     <string name="login_now">Connectez-vous!</string>
@@ -355,6 +355,7 @@
     <string name="addFlight">Ajouter votre vol</string>
     <string name="addReportFlight">Ajouter votre vol</string>
     <string name="post">Publier</string>
+    <string name="post1">Enregistrer</string>
     <string name="impact">Impact</string>
     <string name="leaderboard">Classement</string>
     <string name="title_activity_permission_rational">Motif d’autorisation d’accès à l’activité</string>
@@ -419,7 +420,7 @@
     <string name="stats">Statistiques</string>
     <string name="total_impact_nytd">Impact total (CUM)</string>
     <string name="total_impact">Impact total</string>
-    <string name="ytd">CUM</string>
+    <string name="ytd">CDA</string>
     <string name="net_impact_nytd">Impact net (CUM)</string>
     <string name="net_impact">Impact net</string>
     <string name="air_conditioner">Climatisation</string>
@@ -533,7 +534,7 @@
     <string name="str_edit_data">Modifier les données</string>
     <string name="str_running_total_n220_kgs">Total cumulé : 220 kg</string>
     <string name="str_my_groups">Mes groupes</string>
-    <string name="str_people_who_follow_you_in_the_hub">Personnes qui vous suivent sur le forum :</string>
+    <string name="str_people_who_follow_you_in_the_hub">Vos abonnés dans la Communauté</string>
     <string name="str_create_group">Créer un groupe</string>
     <string name="str_edit">Modifier</string>
     <string name="str_comments">Commentaires</string>
@@ -546,7 +547,7 @@
     <string name="str_total_amount">Montant total</string>
     <string name="str_make_payment">Faire un paiement</string>
     <string name="str_private">Privé</string>
-    <string name="str_play_quizzes_amp_win"><![CDATA[Participez au quiz pour gagner]]></string>
+    <string name="str_play_quizzes_amp_win"><![CDATA[Participez au quiz]]></string>
     <string name="str_add_billing_address">Ajouter une adresse de facturation</string>
     <string name="str_billing_address">Adresse de facturation</string>
     <string name="str_billing_details">Détails de facturation</string>
@@ -583,10 +584,9 @@
     <string name="str_no_quizzes">Aucun quiz</string>
     <string name="str_data">Données</string>
     <string name="str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community">
-    • Votre
-    classement dépend du nombre de points que vous avez accumulés dans l’application. • L’onglet
-    « Tout le monde » affiche les points et le classement de l’ensemble de la communauté. • L’onglet
-    « Super-influenceurs » affiche les points et le classement des personnes portant ce titre. Pour
+    • Votre classement dépend du nombre de points que vous avez accumulés dans l’application.\n• L’onglet
+    « Tout le monde » affiche les points et le classement de l’ensemble de la communauté.\n• L’onglet
+    « Super-influenceurs » affiche les points et le classement des personnes portant ce titre.\nPour
     obtenir ce titre et apparaître dans le tableau des Super-influenceurs, il vous faut accumuler
     251 points dans le forum communautaire.</string>
     <string name="str_u2022_you_can_edit_your_air_travel_data_up_to_past_four_weeks">Vous pouvez
@@ -605,7 +605,7 @@
     <string name="str_u2022_emissions_from_your_commute_updated_on_daily_basis_n_n_u2022_emissions_from_your_food_updated_on_weekly_basis_n_n_u2022_you_can_add_your_air_travel_impact_whenever_you_fly_n_n_u2022_emissions_from_your_furnace_and_air_conditioner_are_effective_january_1st_per_the_initial_interview_response">
     Les émissions liées à vos déplacements quotidiens, à votre alimentation, à votre système de
     chauffage et de climatisation commencent au 1er janvier et sont calculées selon vos réponses
-    initiales.</string>
+    initiales.\nCDA = cumul de l’année à ce jour.</string>
     <string name="str_impact_reduced_includes">La réduction de l’impact inclut :</string>
     <string name="str_u2022_impact_reduced_by_quot_tree_plantation_quot">• Réduction de l’impact par
     \"Plantation d’arbres\".</string>
@@ -625,8 +625,8 @@
     compte pour le classement.</string>
     <string name="str_net_impact">Impact net :</string>
     <string name="str_u2022_total_impact_reduced_by_quot_tree_plantation_quot">• Impact total réduit
-    par \"Plantation d’arbres\".</string>
-    <string name="str_was_the_flight_for_business_travel">S’agissaitil d’un voyage d’affaires?</string>
+    par \"Plantation d’arbres\".\nCDA = cumul de l’année à ce jour.</string>
+    <string name="str_was_the_flight_for_business_travel">S’agissait-t-il d’un voyage d’affaires?</string>
     <string name="str_yes">Oui</string>
     <string name="str_no">Non</string>
     <string name="str_please_choose_your_diet">Sélectionner votre régime alimentaire</string>
@@ -666,28 +666,28 @@
     <string name="str_all_weekdays">Tous les jours de semaine</string>
     <string name="str_done">Terminé</string>
     <string name="str_earn_badges_every_time_you_engage">Remportez des badges à chaque participation.</string>
-    <string name="str_u2022_footprint_tracker_n_earn">a. Suiveur d’empreinte\n Vous recevrez ce badge après avoir terminé le questionnaire initial.
-    b. Planteur d’arbre\n Vous recevrez ce badge chaque fois que vous planterez un arbre par l’intermédiaire de l’application.
-    c. Leader d’opinion\n Vous recevrez ce badge lors de votre première publication.
-    d. Papillon social\n Vous recevrez ce badge chaque fois que vous partagez une publication du forum communautaire sur vos médias sociaux ou si vous recommandez à un ami ou à une amie d’utiliser l’application.
-    e. Voyageur sage\n Vous recevrez ce badge chaque fois que vous enregistrerez les crédits achetés pour compenser un vol. Remplissez précisément les renseignements sur le vol pour calculer l’impact du transport aérien et remporter des badges.
-    f. Super-influenceur\n Vous recevrez ce badge quand vous aurez obtenu le statut de Super-influenceur dans le forum communautaire.
-    g. Acteur de changement\n Vous recevrez ce badge chaque fois que vous réduisez votre empreinte mensuelle de 10 % (par rapport à votre questionnaire initial).
-    h. Amplificateur\n Vous recevrez ce badge après avoir aimé ou commenté 5 publications dans le forum communautaire.
-        i. Utilisateur actif\n Vous recevrez ce badge chaque mois au cours duquel vous avez été actif.</string>
+    <string name="str_u2022_footprint_tracker_n_earn">a. Suiveur d’empreinte\nVous recevrez ce badge après avoir terminé le questionnaire initial.
+    \nb. Planteur d’arbre\nVous recevrez ce badge chaque fois que vous planterez un arbre par l’intermédiaire de l’application.
+    \nc. Leader d’opinion\nVous recevrez ce badge lors de votre première publication.
+    \nd. Papillon social\nVous recevrez ce badge chaque fois que vous partagez une publication du forum communautaire sur vos médias sociaux ou si vous recommandez à un ami ou à une amie d’utiliser l’application.
+    \ne. Voyageur sage\nVous recevrez ce badge chaque fois que vous enregistrerez les crédits achetés pour compenser un vol. Remplissez précisément les renseignements sur le vol pour calculer l’impact du transport aérien et remporter des badges.
+    \nf. Super-influenceur\nVous recevrez ce badge quand vous aurez obtenu le statut de Super-influenceur dans le forum communautaire.
+    \ng. Acteur de changement\nVous recevrez ce badge chaque fois que vous réduisez votre empreinte mensuelle de 10 % (par rapport à votre questionnaire initial).
+    \nh. Amplificateur\nVous recevrez ce badge après avoir aimé ou commenté 5 publications dans le forum communautaire.
+        \ni. Utilisateur actif\nVous recevrez ce badge chaque mois au cours duquel vous avez été actif.</string>
     <string name="str_share">Partager</string>
     <string name="str_users_earn_badges_every_time_they_engage_into_the_application">Les utilisateurs reçoivent des badges lorsqu’ils utilisent l’application.</string>
     <string name="str_well_done">Bien joué</string>
     <string name="str_cheers">Bravo!</string>
     <string name="str_users_earn_points_every_time_they_engage">Gagnez des points chaque fois que vous participez au forum communautaire.</string>
     <string name="str_u2022_10_points_for_starting_a_new_post">10 points : quand vous lancez une nouvelle discussion.
-    b. 5 points : quand vos publications sont partagées par les autres.
-    c. 5 points : quand une nouvelle personne vous suit.
-    d. 2 points : quand vous recevez un commentaire.
-    e. 2 points : quand vous commentez la publication de quelqu’un d’autre.
-    f. 1 point : quand vous recevez une mention J’aime.
-    g. 1 point : quand vous suivez un nouvel utilisateur.
-    h. 1 point : quand vous aimez la publication de quelqu’un d’autre.</string>
+    \nb. 5 points : quand vos publications sont partagées par les autres.
+    \nc. 5 points : quand une nouvelle personne vous suit.
+    \nd. 2 points : quand vous recevez un commentaire.
+    \ne. 2 points : quand vous commentez la publication de quelqu’un d’autre.
+    \nf. 1 point : quand vous recevez une mention J’aime.
+    \ng. 1 point : quand vous suivez un nouvel utilisateur.
+    \nh. 1 point : quand vous aimez la publication de quelqu’un d’autre.</string>
     <string name="str_engagement_on_the_community_hub">Contribuer à la communauté en lançant des discussions, en aimant ou en commentant des publications et en accumulant des abonnés donne droit à des points et aux badges suivants :</string>
     <string name="str_engager">Mobilisateur :&#160;</string>
     <string name="str_engager2">Mobilisateur</string>
@@ -739,10 +739,10 @@
     <string name="str_please_enter_security_code">Entrer un code de sécurité</string>
     <string name="str_please_enter_card_holder_name">Entrer le nom du titulaire de la carte</string>
     <string name="str_thank_you_your_payment">Merci! Nous avons bien reçu votre paiement.</string>
-    <string name="str_congratulations_for_going_carbon_neutral_by_planting">Félicitations, vous devenez carboneutre en plantant</string>
+    <string name="str_congratulations_for_going_carbon_neutral_by_planting">Félicitations, vous devenez carboneutre en plantant </string>
     <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de "$</string>
     <string name="str_congratulations_you_are_planting">"Félicitations, vous plantez "</string>
-    <string name="str_tree_s_your_card_will_be_charged_for">" arbres(s). Votre carte sera débitée d’un montant de "$</string>
+    <string name="str_tree_s_your_card_will_be_charged_for">" arbre(s). Votre carte sera débitée d’un montant de </string>
     <string name="str_alberta">Alberta</string>
     <string name="str_british_columbia">Colombie-Britannique</string>
     <string name="str_manitoba">Manitoba</string>
@@ -809,7 +809,7 @@
     <string name="str_data_source_my_car_natural_resources_canada_disclaimer_for_public_transport_and_motorcycles_luta_s_research_included_a_combination_of_data_sources_if_you_are_interested_in_knowing_more_please_contact_us_at_help_lutaapp_com">Source des données : Ma voiture – Ressources naturelles Canada\n\ nAvis de non-responsabilité : Pour le transport en commun et les motos, les recherches de Luta incluent une combinaison de sources de données. Pour en savoir plus, écrivez à help@lutaapp.com.</string>
     <string name="str_please_select_departure_airport_and_arrival_airport">Sélectionner un aéroport de départ et d’arrivée</string>
     <string name="str_search_people">Rechercher des personnes</string>
-    <string name="str_following">Abonné</string>
+    <string name="str_following">Abonnements</string>
     <string name="str_follow">Suivre</string>
     <string name="str_followers2">" personnes abonnées"</string>
     <string name="str_followers3">" personnes abonnées"</string>
@@ -832,7 +832,7 @@
     <string name="str_great_job_on_using_the_heat_pump_and_being_eco_friendly">Bravo d’utiliser une pompe à chaleur et de respecter l’environnement!</string>
     <string name="str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump">Vous avez
     une excellente occasion de réduire potentiellement vos émissions et vos coûts en installant une pompe à chaleur à air.</string>
-    <string name="str_plant_trees2">planter_arbres</string>
+   <!-- <string name="str_plant_trees2">planter_arbres</string>-->
     <string name="str_great_job_planting_trees_and_compensating_for_your_impact">Bravo d’avoir planté des arbres et de compenser votre impact.</string>
     <string name="str_planted">"planté "</string>
     <string name="str_tree">" arbre"</string>
@@ -882,7 +882,7 @@
     <string name="str_member">" membre"</string>
     <string name="str_exit_group">Sortir du groupe</string>
     <string name="str_please_enter_quantity">Entrer la quantité</string>
-    <string name="str_canadian">Canadien</string>
+    <string name="str_canadian">Canadiens</string>
     <string name="str_you">Vous</string>
     <string name="str_app_community">Communauté de l’application</string>
     <string name="str_heating">Chauffage</string>
@@ -951,5 +951,5 @@
     <string name="str_wealth_management_canada">Gestion de patrimoine Canada</string>
     <string name="str_how_often_do_you_change_your_car">À quelle fréquence changez-vous de voiture ?</string>
     <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
-    <string name="str_days">Jours: </string>
+    <string name="str_days">Jours : </string>
 </resources>

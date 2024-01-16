@@ -541,7 +541,7 @@ public class Commons {
         return state;
     }
 
-    public static String getLevel(int score,Context context) {
+    public static String getLevel(int score, Context context) {
         if (score < 100) {
             return context.getResources().getString(R.string.str_engager2);
         } else if (score < 250) {
@@ -550,10 +550,12 @@ public class Commons {
             return context.getResources().getString(R.string.str_super_influencer2);
         }
     }
+
     public static int dpToPixels(int dp, Context context) {
         float density = context.getResources().getDisplayMetrics().density;
         return (int) (dp * density + 0.5f);
     }
+
     public static List<String> getMultipleUsername(String text) {
 
         List<String> strings = new ArrayList<>();
@@ -620,7 +622,7 @@ public class Commons {
     }
 
     public static void displayImage(Context context, String url) {
-        if (url == null || url.equalsIgnoreCase("") || !url.startsWith("http")){
+        if (url == null || url.equalsIgnoreCase("") || !url.startsWith("http")) {
             return;
         }
         Intent intent = new Intent(context, ImageScreen.class);
@@ -799,7 +801,7 @@ public class Commons {
     public static String getSelectedDays(DailyEngagementModel dailyEngagementModel, Context context) {
 
         StringBuilder stringBuilder = new StringBuilder();
-        stringBuilder.append(context.getResources().getString(R.string.str_days));
+        stringBuilder.append(context.getResources().getString(R.string.str_days) + " ");
 
         if (dailyEngagementModel.is_travelling_monday.equalsIgnoreCase("1")) {
             stringBuilder.append(context.getResources().getString(R.string.str_monday)).append(", ");
@@ -1014,7 +1016,7 @@ public class Commons {
         }
     }
 
-    public static ArrayList<String> getStringArrayList(String eat_meat,Context context) {
+    public static ArrayList<String> getStringArrayList(String eat_meat, Context context) {
         ArrayList<String> strings = new ArrayList<>();
         if (eat_meat.equalsIgnoreCase("0")) {
             strings.add(context.getResources().getString(R.string.str_my_beef_consumption_this_week));
@@ -1071,7 +1073,7 @@ public class Commons {
         return "";
     }
 
-    public static String getBadgeDescription(int bagde,Context context) {
+    public static String getBadgeDescription(int bagde, Context context) {
         if (bagde == 0) {
             return context.getResources().getString(R.string.str_earn_this_badge_by_finishing_your_initial_interview);
         } else if (bagde == 1) {
