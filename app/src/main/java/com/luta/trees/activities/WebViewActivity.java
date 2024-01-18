@@ -15,6 +15,7 @@ import com.github.barteksc.pdfviewer.PDFView;
 import com.luta.trees.R;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.utils.Commons;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -89,8 +90,14 @@ public class WebViewActivity extends BaseActivity {
             myWebView.setVisibility(View.GONE);
 
             try {
-                InputStream input = new URL("https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf").openStream();
+                String language = Commons.getSystemLanguage();
+                String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
+                if (language.equalsIgnoreCase("fr")) {
+                    url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
+                }
+                InputStream input = new URL(url).openStream();
                 pdfView.fromStream(input).load();
+
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -106,7 +113,12 @@ public class WebViewActivity extends BaseActivity {
             myWebView.setVisibility(View.GONE);
 
             try {
-                InputStream input = new URL("https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf").openStream();
+                String language = Commons.getSystemLanguage();
+                String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
+                if (language.equalsIgnoreCase("fr")) {
+                    url = "https://dev.weisetechdev.com/lutatreecanada/public/terms_of_use_TC_app_(14-July-23)_FR.pdf";
+                }
+                InputStream input = new URL(url).openStream();
                 pdfView.fromStream(input).load();
             } catch (IOException e) {
                 e.printStackTrace();
@@ -117,13 +129,13 @@ public class WebViewActivity extends BaseActivity {
             //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
             String language = Locale.getDefault().getDisplayLanguage();
             if (language.equalsIgnoreCase("français")) {
-                if(ApiClient.BASE_URL.contains("betatesting")){
+                if (ApiClient.BASE_URL.contains("betatesting")) {
                     myWebView.loadUrl("https://dev.weisetechdev.com/betatesting/public/faq_french");
-                }else if(ApiClient.BASE_URL.contains("lutatreecanada")) {
+                } else if (ApiClient.BASE_URL.contains("lutatreecanada")) {
                     myWebView.loadUrl("https://dev.weisetechdev.com/lutatreecanada/public/faq_french");
                 }
 
-            }else {
+            } else {
                 myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
             }
 
