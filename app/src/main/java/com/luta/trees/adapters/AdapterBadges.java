@@ -171,7 +171,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, context.getResources().getString(R.string.str_i_earned_a) + badgeModel.badge_name + context.getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
-                        context.startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        context.startActivity(Intent.createChooser(shareIntent, context.getResources().getString(R.string.invite)));
                     }
                 });
     }

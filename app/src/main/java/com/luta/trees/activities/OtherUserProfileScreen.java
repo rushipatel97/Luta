@@ -572,7 +572,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
                         shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + badgeModel.badge_name + getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
-                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
     }

@@ -2,13 +2,15 @@
    <!-- <string name="app_name">Suivi du carbone d’Arbres Canada</string>-->
     <string name="app_name">Suivi du carbone</string>
     <string name="app_name2">Suivi du carbone</string>
+    <string name="app_name_app">Suivi du carbone application</string>
+    <string name="app_name_come">Venez me rejoindre sur Suivi du de carbone</string>
     <string name="start_your">Commencer votre</string>
     <string name="next">Suivant</string>
     <string name="previous">Précédent</string>
     <string name="disclaimer_text_auto">Cotes de consommation de carburant de Ressources naturelles Canada.</string>
     <string name="terms_conditions"><![CDATA[Conditions]]></string>
     <string name="contest">Concours</string>
-    <string name="privacy_policy_title">Politique de confidentialité</string>
+    <string name="privacy_policy_title">Politique de protection des renseignements personnels</string>
     <string name="terms_conditions_title"><![CDATA[Conditions]]></string>
     <string name="faqs_title">FAQ</string>
     <string name="heating_cooling"><![CDATA[Chauffage et climatisation]]></string>
@@ -160,7 +162,7 @@
     <string name="add_my_car">Ajouter ma voiture</string>
     <string name="change_password">Modifier le mot de passe</string>
     <string name="refer_a_friend">Recommander à un ami</string>
-    <string name="privacy_policy">Politique de confidentialité</string>
+    <string name="privacy_policy">Politique de protection des renseignements personnels</string>
     <string name="faqs">FAQ</string>
     <string name="contact_us">Nous contacter</string>
     <string name="log_out">Se déconnecter</string>
@@ -681,7 +683,7 @@
     <string name="str_well_done">Bien joué</string>
     <string name="str_cheers">Bravo!</string>
     <string name="str_users_earn_points_every_time_they_engage">Gagnez des points chaque fois que vous participez au forum communautaire.</string>
-    <string name="str_u2022_10_points_for_starting_a_new_post">10 points : quand vous lancez une nouvelle discussion.
+    <string name="str_u2022_10_points_for_starting_a_new_post">a. 10 points : quand vous lancez une nouvelle discussion.
     \nb. 5 points : quand vos publications sont partagées par les autres.
     \nc. 5 points : quand une nouvelle personne vous suit.
     \nd. 2 points : quand vous recevez un commentaire.
@@ -903,7 +905,22 @@
     <string name="str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub">Vous recevrez ce badge en aimant ou en commentant 5 publications dans le forum communautaire.</string>
     <string name="str_earn_this_badge_every_time_you_are_an_active_user_for_a_month">Vous recevrez ce badge chaque mois au cours duquel vous avez été actif.</string>
     <string name="str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app">Vous recevrez ce badge lorsque vous compenserez votre empreinte annuelle estimée en plantant des arbres par l’intermédiaire de l’application.</string>
+    <string name="your_request">Votre demande de plantation&#160;</string>
 
+    <string name="submitted_successfully">&#160;trees a été soumis avec succès. Vous recevrez dans les 72 heures votre demande par email.</string>
+    <string name="please_enter_kms_drive">Veuillez entrer les kilomètres que vous conduisez par an</string>
+    <string name="trees_planted_luta">Arbres plantés de Luta</string>
+    <string name="with_luta">Avec Luta</string>
+    <string name="view_share_certificate"><![CDATA[Afficher et partager le certificat]]></string>
+    <string name="certificate">Certificat</string>
+    <string name="viewReport">Afficher votre rapport</string>
+    <string name="do_you_travel_by_air_every_year">Voyagez-vous en avion chaque année ?</string>
+    <string name="branch_code">Code de succursale</string>
+    <string name="my_branch">Ma succursale</string>
+    <string name="search_branch">Branche de recherche</string>
+    <string name="str_this_is_title">C\'est le titre</string>
+    <string name="str_gift_hamper">Panier cadeau</string>
+    <string name="processed"> les arbres ont été traités avec succès.</string>
 
     <string name="str_of">" de "</string>
     <string name="str_badges_earned">" badges gagnés."</string>
@@ -953,4 +970,5 @@
     <string name="str_how_often_do_you_change_your_car">À quelle fréquence changez-vous de voiture ?</string>
     <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
     <string name="str_days">Jours : </string>
+    <string name="invite">Inviter</string>
 </resources>

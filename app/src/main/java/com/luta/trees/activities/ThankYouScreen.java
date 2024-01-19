@@ -31,7 +31,7 @@ public class ThankYouScreen extends AppCompatActivity {
             setResult(RESULT_OK);
             String s = getString(R.string.req_palced_thankyou);
             int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
-            String s2 = getString(R.string.your_request) + numberOfTrees + " tree(s) was processed successfully.";
+            String s2 = getString(R.string.your_request) + numberOfTrees + getString(R.string.processed);
 
             thanksTextView.setText(s);
             text.setText(s2);

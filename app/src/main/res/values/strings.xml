@@ -1,6 +1,8 @@
 <resources>
     <string name="app_name">Tree Canada Carbon Tracker</string>
     <string name="app_name2">Carbon Tracker</string>
+    <string name="app_name_app">Tree Canada Carbon Tracker app</string>
+    <string name="app_name_come">Come join me on Tree Canada Carbon Tracker</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -1044,4 +1046,6 @@
     <string name="str_are_you_sure_you_want_to_upgrade_heating">Are you sure you want to upgrade heating?</string>
     <string name="str_are_you_sure_you_want_to_upgrade_cooling">Are you sure you want to upgrade cooling?</string>
     <string name="str_the_estimated_annual_tions_on_hvac_daily_commuting_and_food_the_air_travel_impact_can_be_added_whenever_you_fly_the_responses_can_be_modified_to_produce_the_new_annual_average_txt">The Estimated Annual Average Emissions is derived from your answers to the questions on HVAC, daily commuting, and food. The air travel impact can be added whenever you fly. The responses can be modified to produce the new annual average emissions.</string>
+    <string name="processed"> tree(s) was processed successfully.</string>
+    <string name="invite">Invite</string>
 </resources>

@@ -42,6 +42,8 @@ public class AskV1 extends Fragment {
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
     private ChipGroup chipGroup;
+    private View viewLine;
+    private TextView trendingTextView;
 
     public int pageNumber = 1;
     private LinearLayoutManager mLayoutManager;
@@ -64,6 +66,8 @@ public class AskV1 extends Fragment {
         TextView askButton = view.findViewById(R.id.askButton);
         chipGroup = view.findViewById(R.id.chipGroup);
         rel22 = view.findViewById(R.id.rel22);
+        viewLine = view.findViewById(R.id.viewLine);
+        trendingTextView = view.findViewById(R.id.trendingTextView);
 
         rel22.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
@@ -151,6 +155,16 @@ public class AskV1 extends Fragment {
 
         chipGroup.removeAllViews();
         chipGroup.removeAllViewsInLayout();
+
+        if (trendingHashTagModels.size() == 0) {
+            chipGroup.setVisibility(View.GONE);
+            trendingTextView.setVisibility(View.GONE);
+            viewLine.setVisibility(View.GONE);
+        } else {
+            chipGroup.setVisibility(View.VISIBLE);
+            trendingTextView.setVisibility(View.VISIBLE);
+            viewLine.setVisibility(View.VISIBLE);
+        }
 
         for (int i = 0; i < trendingHashTagModels.size(); i++) {
             TextView textView = new TextView(getActivity());

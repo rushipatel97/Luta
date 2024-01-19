@@ -1970,9 +1970,9 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada Carbon Tracker app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name_app));
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
-                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
     }
@@ -2015,9 +2015,9 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, "Tree Canada Carbon Tracker app");
+                        shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name_app));
                         shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
-                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
     }
@@ -2244,8 +2244,8 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, "Come join me on Tree Canada Carbon Tracker\n" + shortLink);
-                        startActivity(Intent.createChooser(shareIntent, "Invite"));
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name_come) +"\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
     }

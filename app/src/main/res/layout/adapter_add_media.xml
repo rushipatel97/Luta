@@ -48,7 +48,7 @@
         android:layout_marginTop="16dp"
         android:background="@drawable/edittext_background_border"
         android:gravity="center"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <ImageView
             android:id="@+id/image1"
@@ -74,6 +74,7 @@
             android:layout_below="@+id/image1"
             android:layout_centerHorizontal="true"
             android:layout_marginTop="14dp"
+            android:gravity="center"
             android:text="@string/str_add_media"
             android:textColor="#5B5B5B"
             android:textSize="14dp" />
