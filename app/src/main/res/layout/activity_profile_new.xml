@@ -292,6 +292,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:text="@string/followers"
+                            android:gravity="center"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -322,6 +323,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:text="@string/following"
+                            android:gravity="center"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -386,6 +388,7 @@
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
                             android:textColor="#353635"
+                            android:gravity="center"
                             android:textFontWeight="600"
                             android:textSize="16dp" />
 

@@ -65,7 +65,6 @@
                     android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"
-                    android:text="Your about of 10 plant trees.It cost you about $200"
                     android:textColor="@color/black"
                     android:textSize="12dp" />
 

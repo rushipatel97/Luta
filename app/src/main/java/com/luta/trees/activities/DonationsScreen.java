@@ -74,9 +74,14 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
         });
 
         DecimalFormat decimalFormat = new DecimalFormat("#.#");
-        String amountStr = decimalFormat.format(amount/Integer.parseInt(number_of_trees));
+        String amountStr = decimalFormat.format(amount / Integer.parseInt(number_of_trees));
 
-        pricePerQtyTextView.setText("$" + amountStr);
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            pricePerQtyTextView.setText(amountStr + "$");
+        } else {
+            pricePerQtyTextView.setText("$" + amountStr);
+        }
+
         numberOfTreesTextView.setText(number_of_trees);
         enterQtyEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -99,7 +104,11 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
                     String totalAmountStr = decimalFormat.format(totalAmount);
                     String totalStr = decimalFormat.format(quantity * Integer.parseInt(number_of_trees));
 
-                    totalPriceTextView.setText("$" + totalAmountStr);
+                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                        totalPriceTextView.setText(totalAmountStr + "$");
+                    } else {
+                        totalPriceTextView.setText("$" + totalAmountStr);
+                    }
                     totalNumberOfTreesTextView.setText("" + totalStr);
                 }
             }
@@ -107,7 +116,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
         enterQtyEditText.setText("1");
         nextQtyBtn.setOnClickListener(view1 -> {
             if (!enterQtyEditText.getText().toString().trim().isEmpty()) {
-                String totalNOfTrees = String.valueOf(Integer.valueOf(number_of_trees) * quantity);
+                String totalNOfTrees = String.valueOf(Integer.parseInt(number_of_trees) * quantity);
                 Intent intent = new Intent(this, AddUserInfoScreen.class);
                 intent.putExtra("id", id);
                 intent.putExtra("quantity", quantity);
