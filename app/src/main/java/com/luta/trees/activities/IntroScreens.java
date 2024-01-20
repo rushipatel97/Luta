@@ -112,11 +112,19 @@ public class IntroScreens extends BaseActivity {
         public Fragment getItem(int position) {
             switch (position) {
                 case 1:
-                    return new IntroSlidesFragment(R.drawable.intro2_front, R.drawable.intro2_back);
+                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                        return new IntroSlidesFragment(R.drawable.french_intro, R.drawable.intro2_back);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro2_front, R.drawable.intro2_back);
+                    }
                 case 2:
                     return new IntroSlidesFragment(R.drawable.intro3, 0);
                 case 3:
-                    return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
+                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                        return new IntroSlidesFragment(R.drawable.intro4_french, R.drawable.intro4_back);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
+                    }
                 case 4:
                     return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
                 case 5:

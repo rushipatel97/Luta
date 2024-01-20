@@ -201,7 +201,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
             graphActionButton.setVisibility(View.VISIBLE);
             carbonbadgeView.setVisibility(View.GONE);
             graphActionButton.setText(getResources().getString(R.string.start_tracking));
-        }else if (carbonNeutralModel.treetocarbonneutral > 0) {
+        } else if (carbonNeutralModel.treetocarbonneutral > 0) {
             graphActionButton.setVisibility(View.VISIBLE);
             graphActionButton.setText(getResources().getString(R.string.str_go_to_carbon_neutral));
             carbonbadgeView.setVisibility(View.GONE);
@@ -209,7 +209,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
             graphActionButton.setVisibility(View.GONE);
             carbonbadgeView.setVisibility(View.VISIBLE);
 
-            Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").into(badgeImageView);
+            if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(badgeImageView);
+            } else {
+                Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").into(badgeImageView);
+            }
             carbonbadgeView.setOnClickListener(v -> shareCarbonNeutral());
             //graphActionButton.setText(getResources().getString(R.string.str_carbon_neutral_badge));
         }
@@ -514,7 +518,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     public void setCarbonNeutral(CarbonNeutralModel carbonNeutralModel) {
         this.carbonNeutralModel = carbonNeutralModel;
-        if (this.carbonNeutralModel == null){
+        if (this.carbonNeutralModel == null) {
             this.carbonNeutralModel = new CarbonNeutralModel();
         }
         setData();
@@ -659,7 +663,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
             symbols.setDecimalSeparator('.');
             symbols.setGroupingSeparator('\u0000');
             footPrint = carbonNeutralModel.footprint;
-            DecimalFormat df = new DecimalFormat("#.##",symbols);
+            DecimalFormat df = new DecimalFormat("#.##", symbols);
             String formattedValue = df.format(footPrint);
             footPrint = Double.parseDouble(formattedValue);
 

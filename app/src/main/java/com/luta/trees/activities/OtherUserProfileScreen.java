@@ -238,7 +238,12 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 badgeModels.remove(badgePos);
 
                 carbonbadgeView.setVisibility(View.VISIBLE);
-                Glide.with(this).load(badgeModel.badge_image).into(badgeImageView);
+
+                if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                    Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(badgeImageView);
+                }else {
+                    Glide.with(this).load(badgeModel.badge_image).into(badgeImageView);
+                }
 
                 BadgeModel finalBadgeModel = badgeModel;
                 carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, userId != userModel.id));
