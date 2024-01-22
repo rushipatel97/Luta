@@ -93,7 +93,11 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         no_off_trees = getIntent().getStringExtra("number_of_trees");
 
         if (isFromCarbonNeutral && !isFromMyAction) {
-            showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting)+" " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
+            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + " $.");
+            }else{
+                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
+            }
             showPlantInfoTextView2.setVisibility(View.GONE);
             showPlantInfoTextView3.setVisibility(View.GONE);
         } else {

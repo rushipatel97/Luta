@@ -456,7 +456,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 if (userModel.province_territory_livein.contains("live in Canada")) {
                     Commons.setBoolean(Commons.isFromCanada, false);
-                }else{
+                } else {
                     Commons.setBoolean(Commons.isFromCanada, true);
                 }
             }
@@ -833,7 +833,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         TextView shareButton = bottomSheetView.findViewById(R.id.shareButton);
         TextView carbonNeutralInfoTextView1 = bottomSheetView.findViewById(R.id.carbonNeutralInfoTextView1);
-        carbonNeutralInfoTextView1.setText("You just planted " + number_of_trees + " tree(s) and earned a carbon neutral badge.");
+
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            carbonNeutralInfoTextView1.setText("Vous venez de planté " + number_of_trees + " arbres et avez gagné un badge neutre en carbone.");
+        } else {
+            carbonNeutralInfoTextView1.setText("You just planted " + number_of_trees + " tree(s) and earned a carbon neutral badge.");
+        }
         closeImageView.setOnClickListener(view1 -> {
             carbonNeutralBottomSheet.dismiss();
         });

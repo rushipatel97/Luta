@@ -88,8 +88,8 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
         userModel = getIntent().getParcelableExtra("userModel");
         refreshUser = getIntent().getBooleanExtra("refreshUser", false);
-        netImpactValue=getIntent().getStringExtra("netImpactValue");
-        totalImpactValue=getIntent().getStringExtra("totalImpactValue");
+        netImpactValue = getIntent().getStringExtra("netImpactValue");
+        totalImpactValue = getIntent().getStringExtra("totalImpactValue");
         totalImpactTextView.setText(totalImpactValue);
         netImpactTextView.setText(netImpactValue);
         setYearToDate();
@@ -175,16 +175,16 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
                 }
 
                 if (!sustainabilityModels.get(0).plant_trees_hint.equalsIgnoreCase("")) {
-                        sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
+                    sustainabilityLocalModels.add(new SustainabilityLocalModel(3, true, true, processMessage(sustainabilityModels.get(0).plant_trees_hint)));
                 }
 
-                if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")){
+                if (furnaceAuditModel != null && furnaceAuditModel.furance_type.equalsIgnoreCase("3")) {
                     sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_great_job_on_using_the_heat_pump_and_being_eco_friendly)));
-                }else{
+                } else {
                     if (furnaceAuditModel != null && furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump)));
                     } else if (airConditionAuditModel != null && (airConditionAuditModel.current_furnace_age.equalsIgnoreCase("2") ||
-                            airConditionAuditModel.current_furnace_age.equalsIgnoreCase("3"))){
+                            airConditionAuditModel.current_furnace_age.equalsIgnoreCase("3"))) {
                         sustainabilityLocalModels.add(new SustainabilityLocalModel(2, false, false, getString(R.string.str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump)));
                     }
                 }
@@ -335,10 +335,15 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
             if (trees == 1) {
                 furnaceTextView.setText(getString(R.string.str_planted) + trees + getString(R.string.str_tree));
             } else {
-                furnaceTextView.setText(getString(R.string.str_planted)+ trees + getString(R.string.str_tree2));
+                furnaceTextView.setText(getString(R.string.str_planted) + trees + getString(R.string.str_tree2));
             }
 
-            plantedTreesSavingsTextView.setText((int) Math.ceil((treeSavings)) + getString(R.string.kg));
+            int amount = (int) Math.ceil((treeSavings));
+            if (amount > 0) {
+                plantedTreesSavingsTextView.setText("-" + amount + getString(R.string.kg));
+            } else {
+                plantedTreesSavingsTextView.setText(amount + getString(R.string.kg));
+            }
         } else {
             rel1.setVisibility(View.GONE);
         }

@@ -115,7 +115,7 @@ public class IntroScreens extends BaseActivity {
                     if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                         return new IntroSlidesFragment(R.drawable.french_intro, R.drawable.intro2_back);
                     } else {
-                        return new IntroSlidesFragment(R.drawable.intro2_front, R.drawable.intro2_back);
+                        return new IntroSlidesFragment(R.drawable.intro_two, R.drawable.intro2_back);
                     }
                 case 2:
                     return new IntroSlidesFragment(R.drawable.intro3, 0);

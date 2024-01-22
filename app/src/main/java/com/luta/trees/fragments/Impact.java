@@ -207,8 +207,8 @@ public class Impact extends Fragment implements OnChartGestureListener {
             carbonbadgeView.setVisibility(View.GONE);
         } else {
             graphActionButton.setVisibility(View.GONE);
+            graphActionButton.setText("");
             carbonbadgeView.setVisibility(View.VISIBLE);
-
             if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                 Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(badgeImageView);
             } else {
@@ -287,7 +287,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         graphActionButton.setOnClickListener(view -> {
             if (isCompleteInterview()) {
-                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                    Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                    startActivity(intent);
+                } else if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
                     Intent intent = new Intent(getActivity(), AddUserInfoScreen.class);
                     // intent.putExtra("id", id);
                     intent.putExtra("isFromCarbonNeutral", true);
@@ -317,10 +320,15 @@ public class Impact extends Fragment implements OnChartGestureListener {
                         intent.putExtra("furanceshow", true);
                         startActivityForResult(intent, 133);
                     } else {*/
-                    Intent intent = new Intent(getActivity(), FurnaceCalculator.class);
-                    intent.putExtra("isUpdateIntro", true);
-                    intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
-                    startActivityForResult(intent, 133);
+                    if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                        Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                        startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(getActivity(), FurnaceCalculator.class);
+                        intent.putExtra("isUpdateIntro", true);
+                        intent.putExtra("furnaceUpdateModel", furnaceAuditModel);
+                        startActivityForResult(intent, 133);
+                    }
                     //}
                 }
             }
@@ -337,10 +345,15 @@ public class Impact extends Fragment implements OnChartGestureListener {
                         intent.putExtra("acaudit", true);
                         startActivityForResult(intent, 134);
                     } else {*/
-                    Intent intent = new Intent(getActivity(), ACControlV1.class);
-                    intent.putExtra("isUpdateIntro", true);
-                    intent.putExtra("acUpdateModel", airConditionAuditModel);
-                    startActivityForResult(intent, 134);
+                    if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                        Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                        startActivity(intent);
+                    } else {
+                        Intent intent = new Intent(getActivity(), ACControlV1.class);
+                        intent.putExtra("isUpdateIntro", true);
+                        intent.putExtra("acUpdateModel", airConditionAuditModel);
+                        startActivityForResult(intent, 134);
+                    }
                     //}
                 }
             }
@@ -348,18 +361,28 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         rel3.setOnClickListener(view -> {
             if (isCompleteInterview()) {
-                Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
-                startActivityForResult(intent, 125);
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                    Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(getActivity(), DailyGHGAutomated.class);
+                    startActivityForResult(intent, 125);
+                }
             }
         });
 
         rel6.setOnClickListener(view -> {
             if (isCompleteInterview() && carbonNeutralModel != null) {
-                Intent intent = new Intent(getActivity(), CarbonNeutralActivity.class);
-                intent.putExtra("footprint", String.valueOf(footPrint));
-                intent.putExtra("treetocarbonneutral", carbonNeutralModel.treetocarbonneutral);
-                intent.putExtra("averageimpact", String.valueOf(averageimpact));
-                startActivity(intent);
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                    Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(getActivity(), CarbonNeutralActivity.class);
+                    intent.putExtra("footprint", String.valueOf(footPrint));
+                    intent.putExtra("treetocarbonneutral", carbonNeutralModel.treetocarbonneutral);
+                    intent.putExtra("averageimpact", String.valueOf(averageimpact));
+                    startActivity(intent);
+                }
             }
         });
 
@@ -371,9 +394,14 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 return;
             }*/
             if (isCompleteInterview()) {
-                Intent intent = new Intent(getActivity(), FoodDetailsScreen.class);
-                intent.putExtra("foodValue", foodValueTextView.getText().toString().trim());
-                startActivityForResult(intent, 121);
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                    Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(getActivity(), FoodDetailsScreen.class);
+                    intent.putExtra("foodValue", foodValueTextView.getText().toString().trim());
+                    startActivityForResult(intent, 121);
+                }
             }
         });
 
@@ -383,8 +411,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 startActivityForResult(intent, 122);
             }*/
             if (isCompleteInterview()) {
-                Intent intent = new Intent(getActivity(), FlightDetailsScreen.class);
-                startActivityForResult(intent, 122);
+                if (graphActionButton.getText().toString().equals(getResources().getString(R.string.start_tracking))) {
+                    Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(getActivity(), FlightDetailsScreen.class);
+                    startActivityForResult(intent, 122);
+                }
             }
 
             /*Intent intent = new Intent(getActivity(), FlightControlV1.class);
@@ -528,6 +561,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
     public void shareCarbonNeutral() {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
+        String imageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705895767carbon_badge_french.png";
+
+        if (!Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            imageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png";
+        }
+
         ProgressDialog progressDialog = ProgressDialog.show(getActivity());
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
@@ -535,7 +574,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setDescription(getString(R.string.str_carbon_neutral))
-                                .setImageUrl(Uri.parse("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png"))
+                                .setImageUrl(Uri.parse(imageUrl))
                                 .build())
                 .setAndroidParameters(
                         new DynamicLink.AndroidParameters.Builder(androidPackage)

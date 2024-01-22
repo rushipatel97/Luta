@@ -501,11 +501,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     }
 
     private void setCounter() {
+        apiCounter = apiCounter + 1;
+
         if (uris.size() != urls.size()) {
             return;
         }
 
-        apiCounter = apiCounter + 1;
         if (apiCounter == total) {
 
             if (!isDestroyed() && progressDialog.isShowing()) {

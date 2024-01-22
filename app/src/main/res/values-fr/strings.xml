@@ -743,7 +743,7 @@
     <string name="str_please_enter_card_holder_name">Entrer le nom du titulaire de la carte</string>
     <string name="str_thank_you_your_payment">Merci! Nous avons bien reçu votre paiement.</string>
     <string name="str_congratulations_for_going_carbon_neutral_by_planting">Félicitations, vous devenez carboneutre en plantant </string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de "$</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de "</string>
     <string name="str_congratulations_you_are_planting">"Félicitations, vous plantez "</string>
     <string name="str_tree_s_your_card_will_be_charged_for">" arbre(s). Votre carte sera débitée d’un montant de </string>
     <string name="str_alberta">Alberta</string>
@@ -837,9 +837,9 @@
     une excellente occasion de réduire potentiellement vos émissions et vos coûts en installant une pompe à chaleur à air.</string>
    <!-- <string name="str_plant_trees2">planter_arbres</string>-->
     <string name="str_great_job_planting_trees_and_compensating_for_your_impact">Bravo d’avoir planté des arbres et de compenser votre impact.</string>
-    <string name="str_planted">"planté "</string>
+    <string name="str_planted">"Planté "</string>
     <string name="str_tree">" arbre"</string>
-    <string name="str_tree2">" Des arbres"</string>
+    <string name="str_tree2">" arbre(s)"</string>
     <string name="str_get_easy_tips_to_reduce_your_impact">Découvrez des conseils simples pour réduire votre impact.</string>
     <string name="str_compete_with_others_and_check_your_progress_on_the_leaderboard">Affrontez les autres et consultez votre progression dans le classement.</string>
     <string name="str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button">Plantez des arbres pour

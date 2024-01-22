@@ -81,7 +81,6 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
             amountTextView.setText("$" + (int) Math.round(getIntent().getDoubleExtra("amount", 0.0)));
         }
 
-
         saveCardTextView.setOnClickListener(v -> {
 
             String entercardHolderTextViewStr = entercardHolderTextView.getText().toString().trim();
