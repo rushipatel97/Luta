@@ -10,6 +10,7 @@ import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.automobileGetApi;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
+import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrlFrench;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
@@ -1940,7 +1941,7 @@ public class BaseActivity extends AppCompatActivity {
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setTitle(title)
                                 .setDescription(description)
-                                .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
+                                .setImageUrl(Uri.parse(Commons.getSystemLanguage().equalsIgnoreCase("fr") ? dynamicLinkShareImageUrlFrench : dynamicLinkShareImageUrl))
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
                 .setAndroidParameters(
@@ -2215,7 +2216,7 @@ public class BaseActivity extends AppCompatActivity {
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setDescription("")
-                                .setImageUrl(Uri.parse(dynamicLinkShareImageUrl))
+                                .setImageUrl(Uri.parse(Commons.getSystemLanguage().equalsIgnoreCase("fr") ? dynamicLinkShareImageUrlFrench : dynamicLinkShareImageUrl))
                                 .build())
                 .setAndroidParameters(
                         new DynamicLink.AndroidParameters.Builder(androidPackage)

@@ -1,7 +1,5 @@
 package com.luta.trees.fragments;
 
-import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
-
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -21,8 +19,6 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
-import com.google.firebase.dynamiclinks.DynamicLink;
-import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.trees.R;
 import com.luta.trees.activities.AddCar;
@@ -33,11 +29,9 @@ import com.luta.trees.activities.UpdateProfile;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.baseclass.BaseActivity;
-import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
-import com.luta.trees.utils.ProgressDialog;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 

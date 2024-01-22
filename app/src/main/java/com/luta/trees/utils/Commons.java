@@ -188,6 +188,7 @@ public class Commons {
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
     public static final String dynamicLinkShareImageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png";
+    public static final String dynamicLinkShareImageUrlFrench = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705904291treeCanadaFrenchLogo.png";
     public static final String dynamicLink = "https://treeCanada.page.link";
     public static final String androidPackage = "com.luta.trees";
     public static final String androidPlayStoreLink = "https://play.google.com/store/apps/details?id=com.luta.trees";
