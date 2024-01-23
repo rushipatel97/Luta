@@ -37,7 +37,7 @@
            android:scaleType="fitCenter"
            android:src="@drawable/more"
            android:visibility="gone"
-           app:tint="@color/appGreen" />
+           app:tint="@color/appColor" />
 
        <ImageView
            android:id="@+id/imageView"
@@ -48,7 +48,7 @@
            android:contentDescription="@string/app_name"
            android:padding="10dp"
            android:scaleType="fitCenter"
-           android:tint="@color/appGreen" />
+           android:tint="@color/appColor" />
 
        <LinearLayout
            android:id="@+id/linearLayout"
@@ -192,7 +192,7 @@
            android:contentDescription="@string/app_name"
            android:padding="10dp"
            android:scaleType="fitCenter"
-           android:tint="@color/appGreen" />
+           android:tint="@color/appColor" />
 
        <LinearLayout
            android:id="@+id/linearLayout1"

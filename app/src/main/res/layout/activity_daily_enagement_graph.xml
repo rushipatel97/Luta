@@ -97,7 +97,7 @@
         android:layout_marginTop="5dp"
         android:layout_marginEnd="15dp"
         android:background="@drawable/white_box"
-        android:backgroundTint="@color/appGreen"
+        android:backgroundTint="@color/appColor"
         android:gravity="center">
 
         <TextView

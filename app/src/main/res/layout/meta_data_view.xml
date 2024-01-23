@@ -67,7 +67,7 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="start|center"
         android:maxLines="2"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
 </RelativeLayout>

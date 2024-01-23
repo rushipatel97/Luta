@@ -157,13 +157,13 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         holder.commentTextView.setText(String.valueOf(model.replyCount));
 
         if (model.isLikeByYou == 1) {
-            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }
 
         if (model.isDisLikeByYou == 1) {
-            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
         } else {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }
@@ -380,7 +380,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         }
         textView.setText(ss);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        textView.setHighlightColor(context.getResources().getColor(R.color.appGreen));
+        textView.setHighlightColor(context.getResources().getColor(R.color.appColor));
     }
 
     public interface ReportUser {

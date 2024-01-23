@@ -12,7 +12,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/selected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/textView"

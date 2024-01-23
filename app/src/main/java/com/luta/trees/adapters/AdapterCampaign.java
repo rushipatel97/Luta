@@ -14,6 +14,7 @@ import androidx.appcompat.widget.AppCompatImageView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.CampaignModel;
@@ -61,9 +62,13 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
         holder.textView.setText(campaignModel.title);
         holder.textViewDesc.setText(campaignModel.description);
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.logoforfrench)).into(holder.imageView);
+            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+            int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
+            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(imageResourceId)).into(holder.imageView);
         }else {
-            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.applogofirebase)).into(holder.imageView);
+            String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
+            int imageResourceId=Commons.getDrawableResourceId(image, context);
+            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(imageResourceId)).into(holder.imageView);
         }
         holder.itemView.setOnClickListener(v -> {
             if (campaignModel.url.equalsIgnoreCase("")) {

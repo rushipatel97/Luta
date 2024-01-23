@@ -14,7 +14,6 @@ import static com.luta.trees.utils.Commons.getFoodRefresh;
 import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 import static com.luta.trees.utils.Commons.getQuestionsRefreshApi;
-import static com.luta.trees.utils.Commons.isFromCanada;
 import static com.luta.trees.utils.Commons.isMyServiceRunning;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
@@ -194,7 +193,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.str_from_tree_canada_carbon_tracker_user));
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Commons.isRogersEnable() ? getString(R.string.str_from_tree_canada_carbon_tracker_user_rogers) : getString(R.string.str_from_tree_canada_carbon_tracker_user));
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
@@ -358,29 +357,29 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             viewPager.setCurrentItem(0, false);
             position = 0;
             lastItem = homeTab;
-            homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-            homeText.setTextColor(getResources().getColor(R.color.appGreen));
+            homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            homeText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (whichTab == 2) {
             setBottomView(position, lastItem);
             position = 1;
             lastItem = rewardsTab;
             viewPager.setCurrentItem(1, false);
-            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-            rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            rewardsText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (whichTab == 3) {
             setBottomView(position, lastItem);
             position = 2;
             lastItem = resourceTab;
             viewPager.setCurrentItem(2, false);
-            resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-            resourceText.setTextColor(getResources().getColor(R.color.appGreen));
+            resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            resourceText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (whichTab == 4) {
             setBottomView(position, lastItem);
             position = 3;
             lastItem = moreTab;
             viewPager.setCurrentItem(3, false);
-            moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-            moreText.setTextColor(getResources().getColor(R.color.appGreen));
+            moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            moreText.setTextColor(getResources().getColor(R.color.appColor));
         }
     }
 
@@ -636,22 +635,22 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             setViewPager(viewPager);
 
             if (getIntent().getBooleanExtra("isFromOnBoarding", false) && isFromCanada) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
 
                 setTab(2);
                 setTitleTextAndIcons(2);
 
                 showDialogForFirstTimeVisit();
             } else if (getIntent().getBooleanExtra("isFromSkipInterView", false) && isFromCanada) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
                 setTab(2);
                 setTitleTextAndIcons(2);
             } else if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
                 if (isFromCanada) {
-                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                    rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    rewardsText.setTextColor(getResources().getColor(R.color.appColor));
                     setTab(2);
                     setTitleTextAndIcons(2);
                 } else {
@@ -737,8 +736,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                     if (type != null && type.equalsIgnoreCase("26")) {
                         if (isFromCanada) {
-                            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
-                            rewardsText.setTextColor(getResources().getColor(R.color.appGreen));
+                            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                            rewardsText.setTextColor(getResources().getColor(R.color.appColor));
                             setTab(2);
                             setTitleTextAndIcons(2);
                         } else {

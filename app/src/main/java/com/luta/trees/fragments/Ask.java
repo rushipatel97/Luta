@@ -113,21 +113,21 @@ public class Ask extends Fragment {
                 ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
 
                 if (isFirst) {
-                    option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.appColor));
                     option2.setTextColor(getActivity().getResources().getColor(R.color.black));
 
                     option1ImageView.setVisibility(View.VISIBLE);
                     option2ImageView.setVisibility(View.GONE);
                 } else {
                     option1.setTextColor(getActivity().getResources().getColor(R.color.black));
-                    option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.appColor));
 
                     option2ImageView.setVisibility(View.VISIBLE);
                     option1ImageView.setVisibility(View.GONE);
                 }
 
                 option1.setOnClickListener(view -> {
-                    option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option1.setTextColor(getActivity().getResources().getColor(R.color.appColor));
                     option2.setTextColor(getActivity().getResources().getColor(R.color.black));
 
                     option1ImageView.setVisibility(View.VISIBLE);
@@ -141,7 +141,7 @@ public class Ask extends Fragment {
 
                 option2.setOnClickListener(view -> {
                     option1.setTextColor(getActivity().getResources().getColor(R.color.black));
-                    option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getActivity().getResources().getColor(R.color.appColor));
 
                     option2ImageView.setVisibility(View.VISIBLE);
                     option1ImageView.setVisibility(View.GONE);
@@ -183,21 +183,21 @@ public class Ask extends Fragment {
         ImageView option2ImageView = dialog.findViewById(R.id.option2ImageView);
 
         if (isFirst) {
-            option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option1.setTextColor(getActivity().getResources().getColor(R.color.appColor));
             option2.setTextColor(getActivity().getResources().getColor(R.color.black));
 
             option1ImageView.setVisibility(View.VISIBLE);
             option2ImageView.setVisibility(View.GONE);
         } else {
             option1.setTextColor(getActivity().getResources().getColor(R.color.black));
-            option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.appColor));
 
             option2ImageView.setVisibility(View.VISIBLE);
             option1ImageView.setVisibility(View.GONE);
         }
 
         option1.setOnClickListener(view -> {
-            option1.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option1.setTextColor(getActivity().getResources().getColor(R.color.appColor));
             option2.setTextColor(getActivity().getResources().getColor(R.color.black));
 
             option1ImageView.setVisibility(View.VISIBLE);
@@ -211,7 +211,7 @@ public class Ask extends Fragment {
 
         option2.setOnClickListener(view -> {
             option1.setTextColor(getActivity().getResources().getColor(R.color.black));
-            option2.setTextColor(getActivity().getResources().getColor(R.color.appGreen));
+            option2.setTextColor(getActivity().getResources().getColor(R.color.appColor));
 
             option2ImageView.setVisibility(View.VISIBLE);
             option1ImageView.setVisibility(View.GONE);

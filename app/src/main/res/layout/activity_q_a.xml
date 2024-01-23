@@ -73,7 +73,7 @@
                     android:layout_marginEnd="10dp"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/share1"
-                    app:tint="@color/appGreen" />
+                    app:tint="@color/appColor" />
 
                 <ImageView
                     android:id="@+id/notificatnIcon"
@@ -84,7 +84,7 @@
                     android:layout_toStartOf="@id/shareIcon"
                     android:contentDescription="@string/app_name"
                     android:src="@drawable/notification"
-                    app:tint="@color/appGreen" />
+                    app:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/followUnfollow"

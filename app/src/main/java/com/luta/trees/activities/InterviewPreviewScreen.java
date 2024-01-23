@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.utils.Commons;
@@ -17,8 +18,14 @@ public class InterviewPreviewScreen extends BaseActivity {
 
         TextView skipTextView = findViewById(R.id.skipTextView);
         ImageView imageView = findViewById(R.id.imageView);
+
+        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
+        imageView.setImageResource(Commons.getDrawableResourceId(imageName, this));
+
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            imageView.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+            imageView.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
+            //imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         skipTextView.setOnClickListener(view -> {
             //Intent intent = new Intent(this, FurnaceControlV1.class);

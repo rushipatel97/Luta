@@ -5,6 +5,7 @@ import static com.luta.trees.utils.Commons.Get7DaysChallengeTab;
 import static com.luta.trees.utils.Commons.GetDailyChallenge;
 import static com.luta.trees.utils.Commons.GetDailyChallengeTab;
 import static com.luta.trees.utils.Commons.checkLocationPermission;
+import static com.luta.trees.utils.Commons.isRogersEnable;
 import static com.luta.trees.utils.Commons.isToday;
 import static com.luta.trees.utils.Commons.postDailyChallenge;
 import static com.luta.trees.utils.Commons.showSnackbar;
@@ -29,12 +30,10 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.Window;
 import android.widget.CheckBox;
-import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RadioButton;
-import android.widget.RadioGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -69,7 +68,6 @@ import com.luta.trees.utils.LutaPreferences;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -239,7 +237,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 } else {
                     dateText.setText(getCurrentDate());
                 }
-            }else{
+            } else {
                 isLocalUpdate = false;
             }
 
@@ -437,7 +435,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         if (dailyEngagementModels.size() == 0) {
             recyclerView.setVisibility(View.INVISIBLE);
             totalTraveledKms.setText("0km");
-            totalEmissionsAmount.setText("0"+getResources().getString(R.string.gm));
+            totalEmissionsAmount.setText("0" + getResources().getString(R.string.gm));
         } else {
 
             recyclerView.setVisibility(View.VISIBLE);
@@ -645,7 +643,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
             if (weekdaysSelected) {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.white));
-                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
             } else {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.black));
                 weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey3)));
@@ -765,7 +763,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
                 e.printStackTrace();
             }
 
-            if (date == null){
+            if (date == null) {
                 date = new Date();
             }
 
@@ -801,7 +799,7 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         dialog.show();
     }
 
-    private void reset(){
+    private void reset() {
         carType = "";
         modeOfTransportation = "";
         number = 0;
@@ -923,12 +921,12 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
         addButton.setOnClickListener(view -> {
 
             if (modeOfTransportation.equalsIgnoreCase("2")) {
-                if (tabsView.getPosition() == 3){
+                if (tabsView.getPosition() == 3) {
                     showSnackbar(this, getString(R.string.str_please_select_your_vehicle_type), false);
                     return;
                 }
 
-                if (tabsView1.getPosition() == 3){
+                if (tabsView1.getPosition() == 3) {
                     showSnackbar(this, getString(R.string.str_please_select_number_of_people), false);
                     return;
                 }
@@ -969,22 +967,22 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         if (i == 1) {
             myCarView.setBackgroundResource(R.drawable.unselected_button);
-            myCarText.setTextColor(getResources().getColor(R.color.appGreen));
+            myCarText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 2) {
             publicTransportView.setBackgroundResource(R.drawable.unselected_button);
-            publicTransportText.setTextColor(getResources().getColor(R.color.appGreen));
+            publicTransportText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 3) {
             carPoolView.setBackgroundResource(R.drawable.unselected_button);
-            carPoolText.setTextColor(getResources().getColor(R.color.appGreen));
+            carPoolText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 4) {
             motorBikeView.setBackgroundResource(R.drawable.unselected_button);
-            motorBikeText.setTextColor(getResources().getColor(R.color.appGreen));
+            motorBikeText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 5) {
             bikeView.setBackgroundResource(R.drawable.unselected_button);
-            bikeText.setTextColor(getResources().getColor(R.color.appGreen));
+            bikeText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 6) {
             walkView.setBackgroundResource(R.drawable.unselected_button);
-            walkText.setTextColor(getResources().getColor(R.color.appGreen));
+            walkText.setTextColor(getResources().getColor(R.color.appColor));
         }
     }
 
@@ -1072,7 +1070,11 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
     private void showlocation() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getString(R.string.confirm_location))
+        String messgae = getString(R.string.confirm_location);
+        if (isRogersEnable()) {
+            messgae = getString(R.string.confirm_location_rogers);
+        }
+        builder.setMessage(messgae)
                 .setCancelable(false)
                 .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();

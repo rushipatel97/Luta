@@ -111,7 +111,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -119,7 +119,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -127,7 +127,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -135,7 +135,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                 answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }

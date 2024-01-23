@@ -34,7 +34,7 @@
                 app:dotsSpacing="4dp"
                 app:dotsWidthFactor="1"
                 app:progressMode="false"
-                app:selectedDotColor="@color/appGreen" />
+                app:selectedDotColor="@color/appColor" />
 
             <TextView
                 android:id="@+id/welcomeText"
@@ -56,7 +56,7 @@
                 android:layout_marginStart="10dp"
                 android:fontFamily="@font/poppins_bold"
                 android:text="@string/signup"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="20dp"
                 android:textStyle="bold" />
 
@@ -213,7 +213,7 @@
                 android:paddingEnd="10dp"
                 android:text="@string/str_rbc_com"
                 android:visibility="gone"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="13dp" />
 
             <ImageView

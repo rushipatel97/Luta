@@ -12,7 +12,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.interfaces.PlanSelectionInterface;
 import com.luta.trees.models.DonationsModel;
@@ -70,9 +70,13 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for2) + String.format("%.0f", donationsModel.amount));
         }
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.logoforfrench));
+            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+            int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(imageResourceId));
         }else {
-            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.applogofirebase));
+            String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
+            int imageResourceId=Commons.getDrawableResourceId(image, context);
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(imageResourceId));
         }
         holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
 

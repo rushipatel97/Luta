@@ -44,7 +44,7 @@
                 android:layout_marginStart="18dp"
                 android:layout_marginTop="8dp"
                 android:background="@drawable/circle_drawable"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:contentDescription="@string/app_name"
                 android:padding="10dp"
                 android:src="@drawable/groups"

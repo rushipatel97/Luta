@@ -83,9 +83,9 @@
         android:layout_marginStart="8dp"
         android:layout_marginTop="7.5dp"
         android:layout_marginEnd="10dp"
-        app:hashtagColor="@color/appGreen"
-        app:urlColor="@color/appGreen"
-        app:emailColor="@color/appGreen"
+        app:hashtagColor="@color/appColor"
+        app:urlColor="@color/appColor"
+        app:emailColor="@color/appColor"
         app:linkModes="email|hashtag|url"
         android:ellipsize="end"
         android:textColor="#353635"
@@ -125,7 +125,7 @@
         android:padding="10dp"
         android:src="@drawable/playbutton"
         android:visibility="gone"
-        app:tint="@color/appGreen" />
+        app:tint="@color/appColor" />
 
     <ImageView
         android:id="@+id/likeImageView"
@@ -229,7 +229,7 @@
         android:paddingEnd="10dp"
         android:paddingBottom="6dp"
         android:text="@string/view_reply"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="11.5dp"
         android:visibility="gone" />
 

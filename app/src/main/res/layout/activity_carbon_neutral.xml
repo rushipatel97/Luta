@@ -103,7 +103,7 @@
             android:layout_centerVertical="true"
             android:layout_marginEnd="20dp"
             android:background="@drawable/circlegreen"
-            android:backgroundTint="@color/appGreen"
+            android:backgroundTint="@color/appColor"
             android:contentDescription="@string/app_name"
             android:padding="15dp"
             android:src="@drawable/rightarr"

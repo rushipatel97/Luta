@@ -40,7 +40,7 @@
                 android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="@string/str_well_done"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="28dp" />
 
             <ImageView

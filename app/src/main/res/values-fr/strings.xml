@@ -1,9 +1,10 @@
 <resources>
-   <!-- <string name="app_name">Suivi du carbone d’Arbres Canada</string>-->
+    <!-- <string name="app_name">Suivi du carbone d’Arbres Canada</string>-->
     <string name="app_name">Suivi du carbone</string>
     <string name="app_name2">Suivi du carbone</string>
     <string name="app_name_app">Suivi du carbone application</string>
     <string name="app_name_come">Venez me rejoindre sur Suivi du de carbone</string>
+    <string name="app_name_come_rogers">Venez me rejoindre sur Rogers carbone</string>
     <string name="start_your">Commencer votre</string>
     <string name="next">Suivant</string>
     <string name="previous">Précédent</string>
@@ -348,6 +349,7 @@
     <string name="selectcar1">Sélectionner Voiture à essence</string>
     <string name="selectcar2">Sélectionner VE/VHER</string>
     <string name="dynamic_link_planted_trees">Je viens de planter des arbres grâce à l’application Suivi du carbone d’Arbres Canada. C’était rapide, facile et abordable et cela contribuera àfaire changer les choses. Essayez-la!</string>
+    <string name="dynamic_link_planted_trees_rogers">Je viens de planter des arbres grâce à l’application Rogers. C’était rapide, facile et abordable et cela contribuera àfaire changer les choses. Essayez-la!</string>
     <string name="your_current_car">Votre voiture actuelle</string>
     <string name="new_gasoline_car">Nouvelle voiture à essence</string>
     <string name="new_ev_phev_car">Nouveau VE/VHER</string>
@@ -472,6 +474,17 @@
     <string name="str_enter_tree_qty">Entrer la quantité d’arbres</string>
     <string name="start_text">Commencer</string>
     <string name="confirm_location">L’application Suivi du carbone d’Arbres Canada collecte des
+    données de
+    localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
+    de l’utilisateur ou de l’utilisatrice en voiture, en transport en commun, à pied et à vélo
+    lorsque
+    l’application est fermée ou qu’elle n’est pas en cours d’utilisation. Pour valider
+    automatiquement
+    les émissions quotidiennes liées à vos déplacements, vous pouvez autoriser l’application à
+    accéder à votre localisation. Cette application n’enregistre pas votre localisation à d’autres
+    fins
+    que le calcul de vos émissions de carbone.</string>
+    <string name="confirm_location_rogers">L’application Rogers collecte des
     données de
     localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
     de l’utilisateur ou de l’utilisatrice en voiture, en transport en commun, à pied et à vélo
@@ -835,7 +848,7 @@
     <string name="str_great_job_on_using_the_heat_pump_and_being_eco_friendly">Bravo d’utiliser une pompe à chaleur et de respecter l’environnement!</string>
     <string name="str_you_have_an_excellent_opportunity_to_potentially_lower_your_emissions_and_costs_by_upgrading_to_an_air_source_heat_pump">Vous avez
     une excellente occasion de réduire potentiellement vos émissions et vos coûts en installant une pompe à chaleur à air.</string>
-   <!-- <string name="str_plant_trees2">planter_arbres</string>-->
+    <!-- <string name="str_plant_trees2">planter_arbres</string>-->
     <string name="str_great_job_planting_trees_and_compensating_for_your_impact">Bravo d’avoir planté des arbres et de compenser votre impact.</string>
     <string name="str_planted">"Planté "</string>
     <string name="str_tree">" arbre"</string>
@@ -852,8 +865,10 @@
     <string name="str_social_butterfly">Papillon social</string>
     <string name="str_i_earned_a">"J’ai obtenu un "</string>
     <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Joignez-vous à moi sur l’application Suivi du carbone d’Arbres Canada pour recevoir de superbes badges.\n"</string>
+    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Joignez-vous à moi sur l’application Rogers pour recevoir de superbes badges.\n"</string>
     <string name="str_are_you_sure_you_want_to_delete_this">"Voulez-vous vraiment supprimer cet élément? "</string>
     <string name="str_from_tree_canada_carbon_tracker_user">De : Utilisateur de Suivi du carbone d’Arbres Canada</string>
+    <string name="str_from_tree_canada_carbon_tracker_user_rogers">De : Utilisateur Rogers d’Arbres Canada</string>
     <string name="str_send_mail">Envoyer un message</string>
     <string name="str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers">Merci d’avoir répondu au questionnaire initial. Si nécessaire, vous pouvez modifier vos réponses initiales via les indicateurs de suivi du carbone dans l’écran principal Impact.</string>
     <string name="str_okay">OK</string>

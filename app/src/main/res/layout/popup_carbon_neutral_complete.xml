@@ -48,7 +48,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/str_congratulations"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="18dp"
             android:textStyle="bold" />
 

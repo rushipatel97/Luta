@@ -56,7 +56,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/do_you_travel_by_air_every_year"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -67,7 +67,7 @@
         android:layout_marginStart="15dp"
         android:contentDescription="@string/app_name"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/selected_radio_button" />
 
     <TextView
@@ -92,7 +92,7 @@
         android:layout_marginTop="5dp"
         android:contentDescription="@string/app_name"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/unselected_radio_button" />
 
     <TextView

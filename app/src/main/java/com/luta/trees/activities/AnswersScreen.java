@@ -58,7 +58,6 @@ import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.MediaPostModel;
 import com.luta.trees.models.QuestionModel;
-import com.luta.trees.models.ReportUserModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -309,7 +308,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
                 if (charSequence.length() > 0) {
                     sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     sendImageView.setImageTintList(null);
                     sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
@@ -597,13 +596,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
                 if (whichSelected == 0) {
                     option1ImageView.setVisibility(View.VISIBLE);
-                    option1.setTextColor(getResources().getColor(R.color.appGreen));
+                    option1.setTextColor(getResources().getColor(R.color.appColor));
                 } else if (whichSelected == 1) {
                     option2ImageView.setVisibility(View.VISIBLE);
-                    option2.setTextColor(getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getResources().getColor(R.color.appColor));
                 } else if (whichSelected == 2) {
                     option3ImageView.setVisibility(View.VISIBLE);
-                    option3.setTextColor(getResources().getColor(R.color.appGreen));
+                    option3.setTextColor(getResources().getColor(R.color.appColor));
                 }
 
                 option1.setOnClickListener(view -> {
@@ -651,13 +650,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void setLikeDislike() {
         if (questionModel.isLikeByYou == 1) {
-            likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+            likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
         } else {
             likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.textGrey)));
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            dislikeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+            dislikeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
         } else {
             dislikeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.textGrey)));
         }
@@ -679,7 +678,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             answerEditText.requestFocus();
 
             answerEditText.setText("@" + username + " ");
-            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.appGreen))), 0, username.length() + 1,
+            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.appColor))), 0, username.length() + 1,
                     Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
 
             int pos = answerEditText.getText().length();

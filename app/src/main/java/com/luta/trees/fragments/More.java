@@ -126,8 +126,8 @@ public class More extends Fragment {
         }
 
         referFriendTextView.setOnClickListener(view -> {
-            if (getActivity() != null && !getActivity().isDestroyed()){
-                ((BaseActivity)getActivity()).referAFriend();
+            if (getActivity() != null && !getActivity().isDestroyed()) {
+                ((BaseActivity) getActivity()).referAFriend();
             }
         });
 
@@ -184,7 +184,7 @@ public class More extends Fragment {
             String[] address = {"help@lutaapp.com"};
             Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
             emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-            emailIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.str_from_tree_canada_carbon_tracker_user));
+            emailIntent.putExtra(Intent.EXTRA_SUBJECT, Commons.isRogersEnable() ? getString(R.string.str_from_tree_canada_carbon_tracker_user_rogers) : getString(R.string.str_from_tree_canada_carbon_tracker_user));
             emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
             emailIntent.putExtra(Intent.EXTRA_TEXT, "");
             try {
@@ -232,7 +232,7 @@ public class More extends Fragment {
                 .setCancelable(false)
                 .setPositiveButton(getString(R.string.yes), (dialog, id) -> {
                     dialog.dismiss();
-                    ((BaseActivity)getActivity()).deleteUser(getActivity(), "deleteAccount");
+                    ((BaseActivity) getActivity()).deleteUser(getActivity(), "deleteAccount");
                 })
                 .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();

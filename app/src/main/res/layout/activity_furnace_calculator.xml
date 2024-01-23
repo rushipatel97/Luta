@@ -31,7 +31,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
         <TextView
             android:id="@+id/skipTextView"
@@ -68,7 +68,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/str_heat_home_que"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -80,7 +80,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/selected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/naturalGasFurnaceTV"
@@ -105,7 +105,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/electricFurnaceTv"
@@ -131,7 +131,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/electricBaseBoardTv"
@@ -157,7 +157,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/heatPumpTv"
@@ -183,7 +183,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/oliFurnaceTv"
@@ -209,7 +209,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/dontControlHeatingTv"

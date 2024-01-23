@@ -337,7 +337,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start"
                 android:visibility="gone">
 
@@ -347,7 +347,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/dailytravel" />
@@ -386,7 +386,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start">
 
                 <ImageView
@@ -395,7 +395,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/contests"
@@ -435,7 +435,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start">
 
                 <ImageView
@@ -444,7 +444,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/planttreelogo"
@@ -484,7 +484,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start">
 
                 <ImageView
@@ -493,7 +493,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/megaphone"
@@ -533,7 +533,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start"
                 android:visibility="gone">
 
@@ -543,7 +543,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/planttressv1" />
@@ -582,7 +582,7 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start">
 
                 <ImageView
@@ -591,7 +591,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/leaderboardv1" />
@@ -631,7 +631,7 @@
                 android:layout_marginEnd="20dp"
                 android:layout_marginBottom="25dp"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center|start">
 
                 <ImageView
@@ -640,7 +640,7 @@
                     android:layout_height="66dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/influence"

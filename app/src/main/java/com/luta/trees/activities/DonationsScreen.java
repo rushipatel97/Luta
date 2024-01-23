@@ -173,7 +173,7 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
             buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.grey));
         } else {
             buyNowTextView.setText(getResources().getString(R.string.str_buy_now));
-            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.appGreen));
+            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.appColor));
             this.id = id;
             this.quantity = quantity;
             this.number_of_trees = number_of_trees;

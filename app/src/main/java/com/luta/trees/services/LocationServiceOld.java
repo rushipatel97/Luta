@@ -139,7 +139,7 @@ public class LocationServiceOld extends Service {
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")
                 .setContentText("Tracking helps us to get all the data and we can provide you with best results.")
-                .setSmallIcon(R.drawable.applogofirebase);
+                .setSmallIcon(R.drawable.treecanada_logofirebase);
 
         /*Intent yesReceive = new Intent();
         yesReceive.setAction("STOP_ACTION");

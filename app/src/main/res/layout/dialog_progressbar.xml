@@ -8,6 +8,6 @@
         android:id="@+id/progressBar"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:indeterminateTint="@color/appGreen"
+        android:indeterminateTint="@color/appColor"
         android:layout_centerHorizontal="true" />
 </RelativeLayout>

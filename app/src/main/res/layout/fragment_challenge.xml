@@ -58,7 +58,7 @@
                 android:padding="5dp"
                 android:rotation="180"
                 android:src="@drawable/calender"
-                app:tint="@color/appGreen" />
+                app:tint="@color/appColor" />
 
             <TextView
                 android:id="@+id/dateText"
@@ -70,7 +70,7 @@
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
                 android:text="@string/_28_09_2020"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="13dp" />
 
             <ImageView
@@ -201,7 +201,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentBottom="true"
-        android:background="@color/appGreen"
+        android:background="@color/appColor"
         android:weightSum="2">
 
         <RelativeLayout

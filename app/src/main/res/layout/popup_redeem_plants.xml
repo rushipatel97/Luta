@@ -49,7 +49,7 @@
             android:contentDescription="@string/app_name"
             android:padding="9dp"
             android:src="@drawable/minus"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
         <TextView
             android:id="@+id/coinsTextView"
@@ -67,7 +67,7 @@
             android:contentDescription="@string/app_name"
             android:padding="9dp"
             android:src="@drawable/plus"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
     </LinearLayout>
 
@@ -151,9 +151,9 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/redeem"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="13dp"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
         <TextView
             android:id="@+id/cancelTextView"
@@ -163,7 +163,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/cancel"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="13dp" />
     </LinearLayout>
 
@@ -173,5 +173,5 @@
         android:layout_height="45dp"
         android:layout_below="@id/line"
         android:layout_centerHorizontal="true"
-        android:background="@color/appGreen" />
+        android:background="@color/appColor" />
 </RelativeLayout>

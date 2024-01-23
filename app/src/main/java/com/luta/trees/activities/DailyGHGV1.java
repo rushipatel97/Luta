@@ -233,7 +233,7 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
             if (weekdaysSelected) {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.white));
-                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+                weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
             } else {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.black));
                 weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey3)));
@@ -611,22 +611,22 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
 
         if (i == 1) {
             myCarView.setBackgroundResource(R.drawable.unselected_button);
-            myCarText.setTextColor(getResources().getColor(R.color.appGreen));
+            myCarText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 2) {
             publicTransportView.setBackgroundResource(R.drawable.unselected_button);
-            publicTransportText.setTextColor(getResources().getColor(R.color.appGreen));
+            publicTransportText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 3) {
             carPoolView.setBackgroundResource(R.drawable.unselected_button);
-            carPoolText.setTextColor(getResources().getColor(R.color.appGreen));
+            carPoolText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 4) {
             motorBikeView.setBackgroundResource(R.drawable.unselected_button);
-            motorBikeText.setTextColor(getResources().getColor(R.color.appGreen));
+            motorBikeText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 5) {
             bikeView.setBackgroundResource(R.drawable.unselected_button);
-            bikeText.setTextColor(getResources().getColor(R.color.appGreen));
+            bikeText.setTextColor(getResources().getColor(R.color.appColor));
         } else if (i == 6) {
             walkView.setBackgroundResource(R.drawable.unselected_button);
-            walkText.setTextColor(getResources().getColor(R.color.appGreen));
+            walkText.setTextColor(getResources().getColor(R.color.appColor));
         }
     }
 

@@ -81,7 +81,7 @@
                 app:position="0"
                 app:radius="5dp"
                 app:ripple="false"
-                app:selectedBackground="@color/appGreen">
+                app:selectedBackground="@color/appColor">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/text10000"
@@ -161,7 +161,7 @@
                 app:position="0"
                 app:radius="5dp"
                 app:ripple="false"
-                app:selectedBackground="@color/appGreen">
+                app:selectedBackground="@color/appColor">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/text3Years"

@@ -51,7 +51,7 @@
             android:layout_centerHorizontal="true"
             android:layout_marginTop="16dp"
             android:layout_marginBottom="16dp"
-            android:backgroundTint="@color/appGreen"
+            android:backgroundTint="@color/appColor"
             android:background="@drawable/edittext_background"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"

@@ -50,6 +50,7 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+
     flavorDimensions 'Luta'
     productFlavors {
         Rogers {
@@ -59,6 +60,31 @@ android {
             versionName '1.0.1'
             targetSdk 34
             minSdk 21
+            // set String Value
+            resValue "string", "app_name", "Rogers Carbon Tracker"
+            resValue "string", "app_name_app", "Rogers Carbon Tracker app"
+
+            // set colors
+            resValue "color", "colorAccent", "#DA291C"
+            resValue "color", "headertint", "#DA291C"
+            resValue "color", "appColor", "#DA291C"
+            resValue "color", "darkAppColor", "#AC1106"
+            resValue "color", "cardBgColor", "#F8F8C9C6"
+            resValue "color", "blackShade1", "#0d0d0d"
+            resValue "color", "textGrey", "#404040"
+            resValue "color", "hint", "#A0AFA8"
+
+            // set Font
+            resValue "string", "font_regular", "tednext_regular"
+            resValue "string", "font_bold", "tednext_bold"
+            resValue "string", "font_semi_bold", "tednext_semibold"
+            resValue "string", "font_medium", "tednext_medium"
+            resValue "string", "font_light", "tednext_light"
+
+            // Set the base URL for Rogers
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
+            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
+            // buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
         }
         TreeCanada {
             dimension 'Luta'
@@ -67,8 +93,35 @@ android {
             versionName '1.1.2'
             targetSdk 34
             minSdk 21
+
+            // set String Value
+            resValue "string", "app_name", "Tree Canada Carbon Tracker"
+            resValue "string", "app_name_app", "Tree Canada Carbon Tracker app"
+
+            // set colors
+            resValue "color", "colorAccent", "#046A38"
+            resValue "color", "headertint", "#046A38"
+            resValue "color", "appColor", "#046A38"
+            resValue "color", "darkAppColor", "#183F19"
+            resValue "color", "cardBgColor", "#E6FBF3"
+            resValue "color", "blackShade1", "#2F3130"
+            resValue "color", "textGrey", "#525453"
+            resValue "color", "hint", "#A0AFA8"
+
+            // set Font
+            resValue "string", "font_regular", "poppins_regular"
+            resValue "string", "font_bold", "poppins_bold"
+            resValue "string", "font_medium", "poppins_medium"
+            resValue "string", "font_light", "poppins_light"
+            resValue "string", "font_semi_bold", "poppins_semibold"
+
+            // Set the base URL for TreeCanada
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
+            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
+            // buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
         }
     }
+
 
 }
 

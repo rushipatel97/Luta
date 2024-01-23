@@ -67,7 +67,7 @@
             android:layout_marginStart="15dp"
             android:fontFamily="@font/poppins_medium"
             android:text="@string/please_upload_your_proof_of_purchase"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="14dp"
             android:textStyle="bold" />
 

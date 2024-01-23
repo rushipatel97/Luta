@@ -103,7 +103,7 @@
                 android:visibility="gone"
                 android:layout_centerHorizontal="true"
                 android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appGreen"
+                android:backgroundTint="@color/appColor"
                 android:gravity="center">
 
                 <ImageView
@@ -111,7 +111,7 @@
                     android:layout_width="35dp"
                     android:layout_height="35dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="9dp"
                     android:layout_centerVertical="true"

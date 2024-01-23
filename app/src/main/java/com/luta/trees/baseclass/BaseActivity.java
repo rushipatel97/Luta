@@ -22,6 +22,7 @@ import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
 import static com.luta.trees.utils.Commons.isFromCanada;
+import static com.luta.trees.utils.Commons.isRogersEnable;
 import static com.luta.trees.utils.Commons.listAlerts;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
@@ -65,6 +66,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.guoxiaoxing.phoenix.compress.video.VideoCompressor;
 import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.AskQuestionScreenV2;
@@ -335,6 +337,7 @@ public class BaseActivity extends AppCompatActivity {
 
         }
     }
+
     public void buyNowForCarbonNeutral(Context context, BuyNowModel buyNowModel, String tag) {
         if (context != null && !isDestroyed()) {
             String language = Commons.getSystemLanguage();
@@ -604,6 +607,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getCarbonFootPrintAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String language = Commons.getSystemLanguage();
@@ -1124,6 +1128,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void updategroup(Context context, GroupModel groupModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1238,6 +1243,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void postUserBadges(Context context, BadgeModel badgeModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1427,6 +1433,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("usercommunityleaderboardrank", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getContestCount(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1434,6 +1441,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestCount", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getContestLeaderboard(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1441,6 +1449,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestLeaderboard/" + contestId, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getUserContestLeaderboardRank(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1448,6 +1457,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getUserContestLeaderboardRank/" + contestId, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getIndividuals(Context context, int page, int fk_group_id, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1455,6 +1465,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("user/individualusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page + "&fk_group_id=" + fk_group_id, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getBranchesLeaderboard(Context context, int page, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1578,6 +1589,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.serviceCall("user/setupuserpoint?pointtype=0&operation=0&userid=" + userId, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void listgroup(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1593,6 +1605,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.postGroup("creategroup", groupModel, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void searchAirport(Context context, String searchTerm, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1648,6 +1661,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.postAnswer("contest/postAnswer", postModel, authToken, language);
         servicecall(context, call, tag);
     }
+
     private void servicecall(final Context context, Call<JsonElement> call, final String tag) {
 
         if (!isInternetAvailable(context)) {
@@ -1867,7 +1881,7 @@ public class BaseActivity extends AppCompatActivity {
 
         if (userModel.province_territory_livein.contains("live in Canada")) {
             Commons.setBoolean(isFromCanada, false);
-        }else{
+        } else {
             Commons.setBoolean(isFromCanada, true);
         }
 
@@ -1979,12 +1993,17 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void createDynamicLinkCertificates(String pdfUrl) {
-
-        String title = getString(R.string.dynamic_link_planted_trees);
+        String title = "";
+        if (isRogersEnable()) {
+            title = getString(R.string.dynamic_link_planted_trees_rogers);
+        } else {
+            title = getString(R.string.dynamic_link_planted_trees);
+        }
         //String description = "";
 
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
+        String finalTitle = title;
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app?&certificate_url=" + pdfUrl))
                 .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
@@ -2017,7 +2036,7 @@ public class BaseActivity extends AppCompatActivity {
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
                         shareIntent.putExtra(Intent.EXTRA_SUBJECT, getString(R.string.app_name_app));
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, title + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, finalTitle + "\n" + task.getResult().getShortLink().toString() + Html.fromHtml("<br>&nbsp;"));
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
@@ -2206,7 +2225,7 @@ public class BaseActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    public void referAFriend(){
+    public void referAFriend() {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
         ProgressDialog progressDialog = ProgressDialog.show(this);
@@ -2245,7 +2264,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.app_name_come) +"\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, Commons.isRogersEnable() ? getString(R.string.app_name_come_rogers) : getString(R.string.app_name_come) + "\n" + shortLink);
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });

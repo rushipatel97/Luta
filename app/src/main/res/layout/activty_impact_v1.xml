@@ -320,7 +320,7 @@
                     android:background="@drawable/circle_border"
                     android:contentDescription="@string/app_name"
                     android:padding="10dp"
-                    android:src="@drawable/applogofirebase" />
+                    android:src="@drawable/treecanada_logofirebase" />
 
                 <TextView
                     android:id="@+id/furnaceTextView"
@@ -365,7 +365,7 @@
                     android:layout_height="60dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/acimpact" />
@@ -414,7 +414,7 @@
                     android:layout_height="60dp"
                     android:layout_marginStart="20dp"
                     android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="18dp"
                     android:src="@drawable/furnaceimpact" />

@@ -10,6 +10,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.models.RedemOptionModel;
 import com.luta.trees.utils.Commons;
@@ -64,9 +65,13 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
         } else {
             //holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
             if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
-                holder.airMilesImage.setImageResource(R.drawable.logoforfrench);
+                String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+                int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
+                holder.airMilesImage.setImageResource(imageResourceId);
             }else {
-                holder.airMilesImage.setImageResource(R.drawable.applogofirebase);
+                String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
+                int imageResourceId=Commons.getDrawableResourceId(image, context);
+                holder.airMilesImage.setImageResource(imageResourceId);
             }
 
             //holder.airMilesText.setText(context.getString(R.string.one_tree_plan_t));

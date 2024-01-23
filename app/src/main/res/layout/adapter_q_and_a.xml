@@ -162,7 +162,7 @@
             android:contentDescription="@string/app_name"
             android:padding="8dp"
             android:src="@drawable/reply"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
         <TextView
             android:id="@+id/viewReplyText"

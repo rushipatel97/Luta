@@ -66,7 +66,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/what_is_the_approximate_age_of_the_central_ac"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -76,7 +76,7 @@
         android:layout_below="@id/queTextView"
         android:layout_marginStart="15dp"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/selected_radio_button" />
 
     <TextView
@@ -100,7 +100,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="5dp"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/unselected_radio_button" />
 
     <TextView
@@ -124,7 +124,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="5dp"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/unselected_radio_button" />
 
     <TextView
@@ -148,7 +148,7 @@
         android:layout_marginStart="15dp"
         android:layout_marginTop="5dp"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/unselected_radio_button" />
 
     <TextView

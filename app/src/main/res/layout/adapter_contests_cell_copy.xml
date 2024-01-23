@@ -39,7 +39,7 @@
             android:fontFamily="@font/poppins_bold"
             android:gravity="center|start"
             android:text="@string/str_moody_march_quizy"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="18dp" />
 
         <androidx.appcompat.widget.LinearLayoutCompat
@@ -90,7 +90,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="@string/str_prize"
-                        android:textColor="@color/darkGreen"
+                        android:textColor="@color/darkAppColor"
                         android:textSize="16dp" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -135,7 +135,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="@string/str_ranking"
-                        android:textColor="@color/darkGreen"
+                        android:textColor="@color/darkAppColor"
                         android:textSize="16dp" />
 
                     <ImageView
@@ -201,7 +201,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="@string/str_start"
-                        android:textColor="@color/darkGreen"
+                        android:textColor="@color/darkAppColor"
                         android:textSize="16dp" />
 
                 </androidx.appcompat.widget.LinearLayoutCompat>
@@ -245,7 +245,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center|start"
                         android:text="@string/str_end"
-                        android:textColor="@color/darkGreen"
+                        android:textColor="@color/darkAppColor"
                         android:textSize="16dp" />
                 </androidx.appcompat.widget.LinearLayoutCompat>
             </androidx.appcompat.widget.LinearLayoutCompat>

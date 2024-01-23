@@ -8,7 +8,7 @@
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="220dp"
-        android:background="@color/appGreen" />
+        android:background="@color/appColor" />
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -140,7 +140,7 @@
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
-                android:background="@color/appGreen"
+                android:background="@color/appColor"
                 app:borderColor="@color/lightYellow"
                 app:borderWidth="1dp"
                 app:divider="@color/transperent"
@@ -161,7 +161,7 @@
                     android:padding="10dp"
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
-                    app:selectedTextColor="@color/appGreen"
+                    app:selectedTextColor="@color/appColor"
                     app:text="GES"
                     app:textColor="@color/lightYellow"
                     app:textSize="11dp" />
@@ -175,7 +175,7 @@
                     android:padding="10dp"
                     app:drawable="@drawable/selected_button"
                     app:drawableGravity="top"
-                    app:selectedTextColor="@color/appGreen"
+                    app:selectedTextColor="@color/appColor"
                     app:text="$$$"
                     app:textColor="@color/lightYellow"
                     app:textSize="11dp" />
@@ -373,7 +373,7 @@
                             android:fontFamily="@font/poppins_medium"
                             android:gravity="center|start"
                             android:text="@string/str_14"
-                            android:textColor="@color/appGreen"
+                            android:textColor="@color/appColor"
                             android:textSize="13dp" />
 
                         <TextView
@@ -537,7 +537,7 @@
                     android:gravity="center"
                     android:text="@string/take_furnace_audit"
                     android:textAllCaps="false"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp" />
 
                 <TextView
@@ -555,7 +555,7 @@
                     android:gravity="center"
                     android:text="@string/take_ac_audit"
                     android:textAllCaps="false"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp" />
 
                 <TextView
@@ -573,7 +573,7 @@
                     android:gravity="center"
                     android:text="@string/book_a_test_drive"
                     android:textAllCaps="false"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp" />
 
             </RelativeLayout>

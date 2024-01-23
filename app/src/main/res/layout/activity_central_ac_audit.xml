@@ -53,7 +53,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/what_is_the_approximate_age_of_the_central_ac"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView

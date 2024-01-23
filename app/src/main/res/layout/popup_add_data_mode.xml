@@ -62,7 +62,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/car"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/myCarText"
@@ -102,7 +102,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/publictransport"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/publicTransportText"
@@ -141,7 +141,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/carpool"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/carPoolText"
@@ -192,7 +192,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/motorbike"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/motorBikeText"
@@ -232,7 +232,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/bike"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/bikeText"
@@ -273,7 +273,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:src="@drawable/walk"
-                    android:tint="@color/appGreen" />
+                    android:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/walkText"
@@ -312,7 +312,7 @@
                 android:layout_marginEnd="15dp"
                 android:fontFamily="@font/poppins_regular"
                 android:text="@string/select_your_vehicle_type"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="12.5dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
@@ -333,7 +333,7 @@
                 app:position="3"
                 app:radius="5dp"
                 app:ripple="false"
-                app:selectedBackground="@color/appGreen">
+                app:selectedBackground="@color/appColor">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/gasolineText"
@@ -391,7 +391,7 @@
                 android:layout_marginEnd="15dp"
                 android:fontFamily="@font/poppins_regular"
                 android:text="@string/select_number_of_people"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="12.5dp" />
 
             <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
@@ -412,7 +412,7 @@
                 app:position="3"
                 app:radius="5dp"
                 app:ripple="false"
-                app:selectedBackground="@color/appGreen">
+                app:selectedBackground="@color/appColor">
 
                 <com.addisonelliott.segmentedbutton.SegmentedButton
                     android:id="@+id/text2"

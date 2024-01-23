@@ -61,7 +61,7 @@
                 android:contentDescription="@string/app_name"
                 android:scaleType="fitXY"
                 android:src="@drawable/nobottom_background_border"
-                android:tint="@color/appGreen" />
+                android:tint="@color/appColor" />
 
 
             <de.hdodenhof.circleimageview.CircleImageView
@@ -237,7 +237,7 @@
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/poppins_medium"
                     android:layout_below="@+id/nameLinearLayout"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:gravity="center"
                     android:layout_marginTop="10dp"
                     android:layout_centerHorizontal="true"
@@ -415,7 +415,7 @@
                     android:layout_marginTop="10dp"
                     android:layout_marginBottom="25dp"
                     android:background="@drawable/edittext_background"
-                    android:backgroundTint="@color/appGreen"
+                    android:backgroundTint="@color/appColor"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center"
                     android:text="@string/follow"

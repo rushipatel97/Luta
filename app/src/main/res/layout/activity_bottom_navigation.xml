@@ -148,7 +148,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="2dp"
                 android:src="@drawable/home"
-                app:tint="@color/appGreen" />
+                app:tint="@color/appColor" />
 
             <TextView
                 android:id="@+id/homeText"
@@ -158,7 +158,7 @@
                 android:layout_centerHorizontal="true"
                 android:fontFamily="@font/poppins_regular"
                 android:text="@string/home"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="9dp" />
 
         </RelativeLayout>

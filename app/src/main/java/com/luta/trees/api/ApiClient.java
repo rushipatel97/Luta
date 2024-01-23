@@ -1,5 +1,7 @@
 package com.luta.trees.api;
 
+import com.luta.trees.BuildConfig;
+
 import java.util.concurrent.TimeUnit;
 
 import okhttp3.OkHttpClient;
@@ -10,12 +12,13 @@ public class ApiClient {
 
     //public static final String BASE_URL = "https://dev.weisetechdev.com/lutatreecanada/public/api/"; // Local
     // public static final String BASE_URL = "https://dev.weisetechdev.com/betatesting/public/api/"; // BetaSever
-     public static final String BASE_URL = "https://treecanada.lutaapp.com/api/"; // Live
+    public static final String BASE_URL = "https://treecanada.lutaapp.com/api/"; // Live
     //old private static final String BASE_URL = "http://18.222.130.174/api/";
     //public static final String BASE_URL = "https://api.lutaapp.com/api/";
     private static Retrofit retrofit = null;
 
     public static Retrofit getClient() {
+        String baseUrl = BuildConfig.BASE_URL;
         if (retrofit == null) {
             OkHttpClient okHttpClient = new OkHttpClient.Builder()
                     .connectTimeout(120, TimeUnit.SECONDS)
@@ -23,7 +26,7 @@ public class ApiClient {
                     .readTimeout(120, TimeUnit.SECONDS)
                     .build();
             retrofit = new Retrofit.Builder().client(okHttpClient)
-                    .baseUrl(BASE_URL)
+                    .baseUrl(baseUrl)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }

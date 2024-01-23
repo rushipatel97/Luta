@@ -154,7 +154,7 @@
         android:layout_alignParentBottom="true"
         android:layout_margin="20dp"
         android:background="@drawable/selected_button"
-        android:backgroundTint="@color/appGreen"
+        android:backgroundTint="@color/appColor"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:text="@string/str_make_payment"

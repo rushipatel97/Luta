@@ -353,7 +353,7 @@
                 android:layout_marginTop="50dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/impact_rect"
-                android:backgroundTint="@color/appGreen">
+                android:backgroundTint="@color/appColor">
 
                 <TextView
                     android:id="@+id/ranking"
@@ -405,7 +405,7 @@
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="center"
                         android:src="@drawable/rankingsview"
-                        android:textColor="@color/appGreen"
+                        android:textColor="@color/appColor"
                         android:textSize="14dp" />
 
                     <de.hdodenhof.circleimageview.CircleImageView

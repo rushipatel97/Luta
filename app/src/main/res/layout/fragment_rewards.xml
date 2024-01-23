@@ -49,7 +49,7 @@
         android:layout_width="match_parent"
         android:layout_height="80dp"
         android:layout_below="@+id/topLayout"
-        android:background="@color/appGreen" />
+        android:background="@color/appColor" />
 
     <TextView
         android:id="@+id/youHaveText"
@@ -168,7 +168,7 @@
             android:layout_toEndOf="@id/greenImageView"
             android:fontFamily="@font/poppins_medium"
             android:text="@string/green_shopping"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="14dp"
             android:textStyle="bold" />
     </RelativeLayout>
@@ -504,7 +504,7 @@
             android:gravity="center"
             android:text="@string/equivalent_trees_planted"
             android:textAllCaps="false"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="14dp" />
 
         <LinearLayout

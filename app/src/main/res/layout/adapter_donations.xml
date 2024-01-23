@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_centerVertical="true"
             android:layout_marginStart="5dp"
-            android:buttonTint="@color/appGreen"
+            android:buttonTint="@color/appColor"
             android:gravity="center" />
 
         <ImageView
@@ -36,7 +36,7 @@
             android:layout_toEndOf="@+id/radioButton"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
-            android:src="@drawable/applogofirebase" />
+            android:src="@drawable/treecanada_logofirebase" />
 
         <TextView
             android:id="@+id/titleTextView"
@@ -63,7 +63,7 @@
             android:fontFamily="@font/cera_pro_black_italic"
             android:gravity="center|start"
             android:text="@string/str_plant_10_trees_for_cad_100"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="14dp"
             android:visibility="gone" />
 

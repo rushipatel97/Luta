@@ -93,9 +93,9 @@
             android:layout_marginStart="10dp"
             android:layout_marginTop="16dp"
             android:layout_marginEnd="10dp"
-            app:hashtagColor="@color/appGreen"
-            app:urlColor="@color/appGreen"
-            app:emailColor="@color/appGreen"
+            app:hashtagColor="@color/appColor"
+            app:urlColor="@color/appColor"
+            app:emailColor="@color/appColor"
             app:linkModes="email|hashtag|url"
             android:ellipsize="end"
             android:fontFamily="@font/poppins_light"
@@ -165,7 +165,7 @@
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/playbutton"
                             android:visibility="gone"
-                            app:tint="@color/appGreen" />
+                            app:tint="@color/appColor" />
                     </RelativeLayout>
 
                     <RelativeLayout
@@ -197,7 +197,7 @@
                             android:contentDescription="@string/app_name"
                             android:src="@drawable/playbutton"
                             android:visibility="gone"
-                            app:tint="@color/appGreen" />
+                            app:tint="@color/appColor" />
 
                         <TextView
                             android:id="@+id/imagesCountTextView"
@@ -400,7 +400,7 @@
             android:layout_alignParentEnd="true"
             android:src="@drawable/search"
             android:contentDescription="@string/app_name"
-            app:tint="@color/appGreen" />
+            app:tint="@color/appColor" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"

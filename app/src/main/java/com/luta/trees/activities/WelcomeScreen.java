@@ -9,6 +9,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -73,8 +74,14 @@ public class WelcomeScreen extends AppCompatActivity {
 
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
+
+        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
+        lutaText.setImageResource(Commons.getDrawableResourceId(imageName, this));
+
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            lutaText.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+            lutaText.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
+           // lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         newUserButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, SignUpScreen.class);

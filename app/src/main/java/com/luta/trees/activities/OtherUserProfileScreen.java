@@ -13,6 +13,7 @@ import static com.luta.trees.utils.Commons.getQuestionsByUser;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
+import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -224,7 +225,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 }
 
                 if ((badgeModels.get(i).badge_name.equalsIgnoreCase("Carbon Neutral") ||
-                        badgeModels.get(i).badge_name.equalsIgnoreCase("Carboneutre")) && badgeModels.get(i).count > 0){
+                        badgeModels.get(i).badge_name.equalsIgnoreCase("Carboneutre")) && badgeModels.get(i).count > 0) {
                     if (/*userId == userModel.id &&*/ badgeModels.get(i).badge_name != null && !badgeModels.get(i).badge_name.equalsIgnoreCase("")) {
                         badgeModel = badgeModels.get(i);
                         badgePos = i;
@@ -242,7 +243,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
                 if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                     Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(badgeImageView);
-                }else {
+                } else {
                     Glide.with(this).load(badgeModel.badge_image).into(badgeImageView);
                 }
 
@@ -270,7 +271,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             count2.setText(String.valueOf(userModel.emulative_score));
             count3.setText(String.valueOf(userModel.TreePlantedInfo));
 
-            designationTextView.setText(getLevel(userModel.emulative_score,this));
+            designationTextView.setText(getLevel(userModel.emulative_score, this));
             userNameTextView.setText(userModel.full_name);
             Glide.with(this).load(userModel.profile_image).placeholder(R.drawable.default_user).into(profileImageView);
 
@@ -282,7 +283,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
                 if (userModel.is_private.equalsIgnoreCase("1")) {
                     tickImageView.setVisibility(View.VISIBLE);
-                    privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appGreen)));
+                    privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 } else {
                     privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.view1)));
                     tickImageView.setVisibility(View.GONE);
@@ -371,13 +372,13 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
                 if (whichSelected == 0) {
                     option1ImageView.setVisibility(View.VISIBLE);
-                    option1.setTextColor(getResources().getColor(R.color.appGreen));
+                    option1.setTextColor(getResources().getColor(R.color.appColor));
                 } else if (whichSelected == 1) {
                     option2ImageView.setVisibility(View.VISIBLE);
-                    option2.setTextColor(getResources().getColor(R.color.appGreen));
+                    option2.setTextColor(getResources().getColor(R.color.appColor));
                 } else if (whichSelected == 2) {
                     option3ImageView.setVisibility(View.VISIBLE);
-                    option3.setTextColor(getResources().getColor(R.color.appGreen));
+                    option3.setTextColor(getResources().getColor(R.color.appColor));
                 }
 
                 option1.setOnClickListener(view -> {
@@ -526,7 +527,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         queTextView.setText(badgeModel.badge_name);
 
-        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type),this));
+        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type), this));
 
         if (badgeModel.count == 0 || hideShareButton) {
             shareButton.setVisibility(View.GONE);
@@ -568,7 +569,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
-
+                        String message = getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges);
+                        if (isRogersEnable()) {
+                            message = getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers);
+                        }
                         BadgeModel badgeModels = new BadgeModel(0, userId, getString(R.string.str_social_butterfly), "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
                         postUserBadges(this, badgeModels, "badgeModel");
 
@@ -577,7 +581,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + badgeModel.badge_name + getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + badgeModel.badge_name + message + shortLink);
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });

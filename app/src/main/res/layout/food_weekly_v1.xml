@@ -55,7 +55,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/str_select_appropriate_food_consumption_from_below"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <androidx.recyclerview.widget.RecyclerView

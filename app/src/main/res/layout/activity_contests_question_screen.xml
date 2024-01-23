@@ -253,7 +253,7 @@
         android:layout_marginEnd="50dp"
         android:layout_marginBottom="15dp"
         android:background="@drawable/edittext_background"
-        android:backgroundTint="@color/appGreen"
+        android:backgroundTint="@color/appColor"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
         android:text="@string/next"

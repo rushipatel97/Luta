@@ -11,6 +11,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.location.Location;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -28,11 +29,13 @@ import android.widget.TextView;
 
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.ImageScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -371,7 +374,7 @@ public class Commons {
             View snackbarView = snackbar.getView();
             snackbarView.setPadding(0, 0, 0, 0);
             if (isSuccess) {
-                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.appGreen));
+                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.appColor));
             } else {
                 snackbarView.setBackgroundColor(context.getResources().getColor(R.color.errorToastColorRed));
             }
@@ -1117,4 +1120,44 @@ public class Commons {
         }
         return language;
     }
+
+    public static int getDrawableResourceId(String imageName, Context context) {
+        int imageResId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
+        return imageResId;
+    }
+
+    public static Typeface getRegularFontTypeFace(Context context) {
+        String fontFileName = context.getString(R.string.font_regular);
+        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
+        return typeface;
+    }
+
+    public static Typeface getBoldFontTypeFace(Context context) {
+        String fontFileName = context.getString(R.string.font_bold);
+        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
+        return typeface;
+    }
+
+    public static Typeface getSemiBoldFontTypeFace(Context context) {
+        String fontFileName = context.getString(R.string.font_semi_bold);
+        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
+        return typeface;
+    }
+
+    public static Typeface getLightFontTypeFace(Context context) {
+        String fontFileName = context.getString(R.string.font_light);
+        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
+        return typeface;
+    }
+
+    public static Typeface getMediumFontTypeFace(Context context) {
+        String fontFileName = context.getString(R.string.font_medium);
+        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
+        return typeface;
+    }
+
+    public static Boolean isRogersEnable() {
+        return BuildConfig.FLAVOR.contains("Rogers");
+    }
+
 }

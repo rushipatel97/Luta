@@ -9,7 +9,7 @@
         android:id="@+id/topRelativeLayout"
         android:layout_width="match_parent"
         android:layout_height="110dp"
-        android:background="@color/appGreen" />
+        android:background="@color/appColor" />
 
     <RelativeLayout
         android:id="@+id/topLayout"
@@ -50,7 +50,7 @@
         android:layout_marginTop="5dp"
         android:layout_alignParentEnd="true"
         android:src="@drawable/howtoplaystart"
-        app:tint="@color/appGreen" />
+        app:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/youHaveText"

@@ -2,7 +2,6 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airconditionPutApi;
-import static com.luta.trees.utils.Commons.checkLocationPermission;
 import static com.luta.trees.utils.Commons.furancePutApi;
 import static com.luta.trees.utils.Commons.treesValue;
 import static com.luta.trees.utils.Commons.updateUser;
@@ -20,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSustainability;
 import com.luta.trees.baseclass.BaseActivity;
@@ -93,8 +93,13 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         totalImpactTextView.setText(totalImpactValue);
         netImpactTextView.setText(netImpactValue);
         setYearToDate();
+
+        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
+        imageView1.setImageResource(Commons.getDrawableResourceId(imageName, this));
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            imageView1.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
+            imageView1.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
+           // imageView1.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         rell2.setOnClickListener(view -> {
             showNetDialogForPopUp();

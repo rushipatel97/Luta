@@ -35,7 +35,6 @@ import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.QuestionModel;
-import com.luta.trees.models.ReportUserModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -252,13 +251,13 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         }
 
         if (questionModel.isLikeByYou == 1) {
-            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appGreen)));
+            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
         } else {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }

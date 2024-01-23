@@ -48,7 +48,7 @@
         android:layout_marginEnd="25dp"
         android:layout_marginBottom="20dp"
         android:background="@drawable/selected_button"
-        android:backgroundTint="@color/appGreen"
+        android:backgroundTint="@color/appColor"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:text="@string/submit"

@@ -16,7 +16,7 @@
         android:paddingStart="5dp"
         android:paddingEnd="15dp"
         android:text="@string/most_recent"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="13dp" />
 
     <ImageView

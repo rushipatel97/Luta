@@ -30,7 +30,7 @@
             android:gravity="center"
             android:fontFamily="@font/poppins_medium"
             android:text="@string/thank_you_nproof_of_purchase_uploaded"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="18dp"
             android:textStyle="bold" />
 

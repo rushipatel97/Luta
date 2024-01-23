@@ -7,6 +7,7 @@ import static com.luta.trees.utils.Commons.getBadgeDescription;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
+import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
 import android.content.Context;
@@ -88,7 +89,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (userId == otherUserId) {
                 showSingleBadgesDialog(model, false);
-            }else{
+            } else {
                 showSingleBadgesDialog(model, true);
             }
         });
@@ -113,7 +114,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
 
         queTextView.setText(badgeModel.badge_name);
 
-        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type),context));
+        descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type), context));
 
         if (badgeModel.count == 0 || hideShareButton) {
             shareButton.setVisibility(View.GONE);
@@ -155,16 +156,19 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
-
+                        String message = context.getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges);
+                        if (isRogersEnable()) {
+                            message = context.getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers);
+                        }
                         BadgeModel badgeModels = new BadgeModel(0, userId, context.getResources().getString(R.string.str_social_butterfly), "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
-                        ((OtherUserProfileScreen)context).postUserBadges(context, badgeModels, "badgeModel");
+                        ((OtherUserProfileScreen) context).postUserBadges(context, badgeModels, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();
 
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, context.getResources().getString(R.string.str_i_earned_a) + badgeModel.badge_name + context.getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, context.getResources().getString(R.string.str_i_earned_a) + badgeModel.badge_name + message + shortLink);
                         context.startActivity(Intent.createChooser(shareIntent, context.getResources().getString(R.string.invite)));
                     }
                 });

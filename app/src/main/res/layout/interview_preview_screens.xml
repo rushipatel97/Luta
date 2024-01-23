@@ -11,7 +11,7 @@
         android:layout_marginTop="50dp"
         android:layout_centerHorizontal="true"
         android:contentDescription="@string/app_name"
-        android:src="@drawable/logonew" />
+        android:src="@drawable/treecanada_logo" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -31,7 +31,7 @@
                 android:fontFamily="@font/poppins_semibold"
                 android:gravity="center"
                 android:text="@string/str_let_s_get_started_n"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="24dp" />
 
             <TextView
@@ -42,7 +42,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="start|center"
                 android:text="@string/str_please_answer_a_few_questions_to_get_you_set_up_n_nour_team_has_carefully_developed_a_limited_number_of_non_intrusive_questions_to_help_estimate_your_carbon_footprint_n_nyou_will_be_able_to_edit_your_answers_later_if_required_n_nfyi_the_average_person_in_canada_produces_an_equivalent_of_14_2_tonnes_of_co2_annually"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="17dp" />
 
             <!--<TextView

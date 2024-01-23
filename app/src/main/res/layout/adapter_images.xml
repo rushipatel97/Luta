@@ -27,7 +27,7 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/playbutton"
         android:visibility="gone"
-        app:tint="@color/appGreen" />
+        app:tint="@color/appColor" />
 
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/imageView2"
@@ -53,7 +53,7 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/playbutton"
         android:visibility="gone"
-        app:tint="@color/appGreen" />
+        app:tint="@color/appColor" />
 
     <ImageView
         android:id="@+id/removeImageView"

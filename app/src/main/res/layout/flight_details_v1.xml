@@ -152,7 +152,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/selected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/oneto5TextView"
@@ -179,7 +179,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/oneto6TextView"
@@ -208,7 +208,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/str_was_the_flight_for_business_travel"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -220,7 +220,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/yesTextTextView"
@@ -245,7 +245,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/selected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/noTextTextView"

@@ -5,7 +5,7 @@
         <!-- Customize your theme here. -->
         <item name="colorPrimary">@color/headerbackground</item>
         <item name="colorPrimaryDark">@color/headerbackground</item>
-        <item name="colorAccent">@color/appGreen</item>
+        <item name="colorAccent">@color/appColor</item>
         <item name="android:statusBarColor">@color/headerbackground</item>
         <item name="android:windowLightStatusBar">true</item>
     </style>

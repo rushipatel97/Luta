@@ -91,13 +91,13 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
         provinceEditText = findViewById(R.id.provinceEditText);
 
         provinceEditText.setOnClickListener(view -> showBranchSelection());
-
+        int appColor = getResources().getColor(R.color.appColor);
         String textDontHave = "<font color=#C3C3C3>" + getString(R.string.already_account)
-                + "</font><font color=#046A38>" + getString(R.string.login_now) + "</font>";
+                + "</font><font color=" + appColor + ">" + getString(R.string.login_now) + "</font>";
         dontHaveAnAccount.setText(Html.fromHtml(textDontHave));
 
         String termsAndCondi = "<font color=#C3C3C3>" + getString(R.string.agree_to_our)
-                + "</font><font color=#046A38>" + getString(R.string.t_c) + "</font>";
+                + "</font><font color=" + appColor + ">" + getString(R.string.t_c) + "</font>";
         termsAndConditionsText.setText(Html.fromHtml(termsAndCondi));
 
         backImageView.setOnClickListener(view -> onBackPressed());

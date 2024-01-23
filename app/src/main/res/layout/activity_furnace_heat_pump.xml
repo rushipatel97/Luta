@@ -68,7 +68,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/what_type_of_heat_punp_use"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -79,7 +79,7 @@
         android:layout_marginStart="15dp"
         android:padding="10dp"
         android:src="@drawable/selected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/gasBackupTv"
@@ -103,7 +103,7 @@
         android:layout_marginTop="5dp"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:layout_width="wrap_content"

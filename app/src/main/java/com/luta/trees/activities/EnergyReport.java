@@ -28,8 +28,8 @@ import androidx.core.content.FileProvider;
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.daasuu.ahp.AnimateHorizontalProgressBar;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
-import com.luta.trees.api.ApiClient;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -203,7 +203,7 @@ public class EnergyReport extends AppCompatActivity {
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.selected_button));
         } else {
             bookTestDriveButton.setText(getString(R.string.automobile_audit_text));
-            bookTestDriveButton.setTextColor(getResources().getColor(R.color.appGreen));
+            bookTestDriveButton.setTextColor(getResources().getColor(R.color.appColor));
             bookTestDriveButton.setBackground(getResources().getDrawable(R.drawable.unselected_button));
         }
         bookTestDriveButton.setVisibility(View.GONE);
@@ -635,7 +635,8 @@ public class EnergyReport extends AppCompatActivity {
             return;
         }
 
-        String baseUrl = ApiClient.BASE_URL + "downloadauditpdf/";
+        String baseUrl = BuildConfig.BASE_URL + "downloadauditpdf/";
+        //String baseUrl = ApiClient.BASE_URL + "downloadauditpdf/";
         if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.furnace))) {
             new DownloadFileFromURL().execute(baseUrl + furnaceAuditModel.id + "/0");
         } else if (selectionSpinner.getSelectedItem().toString().equalsIgnoreCase(getString(R.string.air_conditioning))) {

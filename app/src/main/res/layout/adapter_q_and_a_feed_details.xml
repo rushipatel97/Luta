@@ -136,7 +136,7 @@
                         android:contentDescription="@string/app_name"
                         android:src="@drawable/playbutton"
                         android:visibility="gone"
-                        app:tint="@color/appGreen" />
+                        app:tint="@color/appColor" />
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -168,7 +168,7 @@
                         android:contentDescription="@string/app_name"
                         android:src="@drawable/playbutton"
                         android:visibility="gone"
-                        app:tint="@color/appGreen" />
+                        app:tint="@color/appColor" />
 
                     <TextView
                         android:id="@+id/imagesCountTextView"
@@ -211,10 +211,10 @@
         android:textColor="#353635"
         android:textFontWeight="700"
         android:textSize="14dp"
-        app:emailColor="@color/appGreen"
-        app:hashtagColor="@color/appGreen"
+        app:emailColor="@color/appColor"
+        app:hashtagColor="@color/appColor"
         app:linkModes="email|hashtag|url"
-        app:urlColor="@color/appGreen" />
+        app:urlColor="@color/appColor" />
 
     <include
         android:id="@+id/metaDataView"

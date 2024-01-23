@@ -56,7 +56,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/qaImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
 
@@ -113,7 +113,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/furnaceImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
 
@@ -171,7 +171,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/centralAcImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
@@ -227,7 +227,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/automobileImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
@@ -276,7 +276,7 @@
                     android:layout_marginEnd="50dp"
                     android:layout_toEndOf="@id/plantTreesImageView"
                     android:fontFamily="@font/poppins_medium"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
@@ -328,7 +328,7 @@
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/shop_green_text"
                     android:gravity="center"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
@@ -377,7 +377,7 @@
                     android:layout_toEndOf="@id/dailyGhgImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/daily_ghg_challenge"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
 
@@ -426,7 +426,7 @@
                     android:layout_toEndOf="@id/viewGHGCoinsImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/ghg_rewards"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
             </RelativeLayout>
@@ -474,7 +474,7 @@
                     android:layout_toEndOf="@id/flighImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/viewReport"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
 
@@ -489,7 +489,7 @@
                     android:layout_toEndOf="@id/flighImageView"
                     android:fontFamily="@font/poppins_regular"
                     android:text="@string/addReportFlight"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp" />
             </RelativeLayout>
 
@@ -537,7 +537,7 @@
                     android:layout_toEndOf="@id/foodImageView"
                     android:fontFamily="@font/poppins_medium"
                     android:text="@string/viewReport"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"
                     android:textStyle="bold" />
 
@@ -552,7 +552,7 @@
                     android:layout_toEndOf="@id/foodImageView"
                     android:fontFamily="@font/poppins_regular"
                     android:text="@string/addReport"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="14dp"/>
             </RelativeLayout>
         </RelativeLayout>

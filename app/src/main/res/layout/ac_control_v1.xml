@@ -20,7 +20,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/air_conditioner_impact"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="15dp" />
 
         <ImageView
@@ -30,7 +30,7 @@
             android:padding="11dp"
             android:rotation="180"
             android:src="@drawable/left_right"
-            app:tint="@color/appGreen"
+            app:tint="@color/appColor"
             android:contentDescription="@string/app_name" />
         <TextView
             android:id="@+id/skipTextView"
@@ -66,7 +66,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/do_you_make_influence_upgrade_ac"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <ImageView
@@ -77,7 +77,7 @@
         android:layout_marginStart="15dp"
         android:contentDescription="@string/app_name"
         android:padding="10dp"
-        android:tint="@color/appGreen"
+        android:tint="@color/appColor"
         android:src="@drawable/selected_radio_button" />
 
     <TextView
@@ -103,7 +103,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <TextView
         android:layout_width="wrap_content"
@@ -132,7 +132,7 @@
         android:fontFamily="@font/poppins_medium"
         android:src="@drawable/info"
         android:textSize="20dp"
-        android:tint="@color/appGreen" />
+        android:tint="@color/appColor" />
 
     <ImageView
         android:id="@+id/sixTo11TextView"
@@ -144,7 +144,7 @@
         android:contentDescription="@string/app_name"
         android:padding="10dp"
         android:src="@drawable/unselected_radio_button"
-        app:tint="@color/appGreen" />
+        app:tint="@color/appColor" />
 
     <TextView
         android:id="@+id/donthaveTextView"

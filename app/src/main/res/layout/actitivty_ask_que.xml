@@ -84,7 +84,7 @@
                     android:fontFamily="@font/poppins_bold"
                     android:gravity="start|center"
                     android:text="@string/tips_on_getting_good_responses_quickly"
-                    android:textColor="@color/appGreen"
+                    android:textColor="@color/appColor"
                     android:textSize="13dp" />
 
                 <ImageView

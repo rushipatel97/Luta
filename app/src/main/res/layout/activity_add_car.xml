@@ -65,7 +65,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
         android:text="@string/select_your_vehicle_type"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp"
         android:textStyle="bold" />
 
@@ -87,7 +87,7 @@
         app:position="0"
         app:radius="5dp"
         app:ripple="false"
-        app:selectedBackground="@color/appGreen">
+        app:selectedBackground="@color/appColor">
 
         <com.addisonelliott.segmentedbutton.SegmentedButton
             android:id="@+id/gasolineText"
@@ -144,7 +144,7 @@
         android:layout_marginTop="15dp"
         android:fontFamily="@font/poppins_medium"
         android:text="@string/select_your_vehicle"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp"
         android:textStyle="bold" />
 

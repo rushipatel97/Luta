@@ -50,7 +50,7 @@
         android:fontFamily="@font/poppins_bold"
         android:gravity="center|start"
         android:text="@string/please_select_the_image_which_represents_your_current_furnace"
-        android:textColor="@color/appGreen"
+        android:textColor="@color/appColor"
         android:textSize="14dp" />
 
     <TextView
@@ -105,7 +105,7 @@
                     android:layout_alignParentEnd="true"
                     android:padding="12dp"
                     android:src="@drawable/info"
-                    app:tint="@color/appGreen" />
+                    app:tint="@color/appColor" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -148,7 +148,7 @@
                     android:layout_alignParentEnd="true"
                     android:padding="12dp"
                     android:src="@drawable/info"
-                    app:tint="@color/appGreen" />
+                    app:tint="@color/appColor" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -191,7 +191,7 @@
                     android:layout_alignParentEnd="true"
                     android:padding="12dp"
                     android:src="@drawable/info"
-                    app:tint="@color/appGreen" />
+                    app:tint="@color/appColor" />
 
                 <TextView
                     android:layout_width="wrap_content"

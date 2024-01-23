@@ -8,6 +8,7 @@ import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.iOSBundleId;
 import static com.luta.trees.utils.Commons.iOSFallBackUrl;
 import static com.luta.trees.utils.Commons.iOSStoreId;
+import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -78,12 +79,15 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private CarbonNeutralModel carbonNeutralModel;
     private AirConditionAuditModel airConditionAuditModel;
     private TextView totalImpactTextView;
+    private TextView graphTitleTextView;
+    private TextView graphTitleTextView2;
     private TextView netImpactTextView;
     private TextView furnaceValueTextView;
     private TextView acValueTextView;
     private TextView dailyValueTextView;
     private TextView carbonValueTextView;
     private TextView graphActionButton;
+    private TextView dailyTravelTextView;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
     private FrameLayout graphFrameLayout;
@@ -107,9 +111,17 @@ public class Impact extends Fragment implements OnChartGestureListener {
         view = inflater.inflate(R.layout.fragment_impact_v1, container, false);
 
         setIds();
+        setFonts();
         // setChart();
 
         return view;
+    }
+
+    private void setFonts() {
+        graphTitleTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));
+        graphTitleTextView2.setTypeface(Commons.getRegularFontTypeFace(getActivity()));
+        graphActionButton.setTypeface(Commons.getMediumFontTypeFace(getActivity()));
+        dailyTravelTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));
     }
 
     private void setChart() {
@@ -250,6 +262,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
 
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
+        dailyTravelTextView = view.findViewById(R.id.dailyTravelTextView);
+        graphTitleTextView = view.findViewById(R.id.graphTitleTextView);
+        graphTitleTextView2 = view.findViewById(R.id.graphTitleTextView2);
         graphFrameLayout = view.findViewById(R.id.graphFrameLayout);
         netImpactTextView = view.findViewById(R.id.netImpactTextView);
         furnaceValueTextView = view.findViewById(R.id.furnaceValueTextView);
@@ -594,13 +609,16 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 .addOnCompleteListener(task -> {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
-
+                        String message = getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges);
+                        if (isRogersEnable()) {
+                            message = getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers);
+                        }
                         String shortLink = task.getResult().getShortLink().toString();
 
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + getString(R.string.str_carbon_neutral) + getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges) + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_i_earned_a) + getString(R.string.str_carbon_neutral) + message + shortLink);
                         startActivity(Intent.createChooser(shareIntent, "Invite"));
                     }
                 });

@@ -33,7 +33,7 @@
                 app:dotsSpacing="4dp"
                 app:dotsWidthFactor="1"
                 app:progressMode="false"
-                app:selectedDotColor="@color/appGreen" />
+                app:selectedDotColor="@color/appColor" />
 
             <TextView
                 android:id="@+id/welcomeText"
@@ -55,7 +55,7 @@
                 android:layout_marginStart="10dp"
                 android:fontFamily="@font/poppins_bold"
                 android:text="@string/login"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="20dp" />
 
             <EditText
@@ -128,7 +128,7 @@
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_mediumitalic"
                 android:text="@string/forgot_password"
-                android:textColor="@color/appGreen"
+                android:textColor="@color/appColor"
                 android:textSize="14dp" />
 
 
@@ -180,7 +180,7 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center|start"
             android:text="@string/register_now"
-            android:textColor="@color/appGreen"
+            android:textColor="@color/appColor"
             android:textSize="10.5dp" />
     </RelativeLayout>
 
