@@ -223,7 +223,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                     badgeCount = badgeCount + 1;
                 }
 
-                if (badgeModels.get(i).badge_name.equalsIgnoreCase("Carbon Neutral") && badgeModels.get(i).count > 0){
+                if ((badgeModels.get(i).badge_name.equalsIgnoreCase("Carbon Neutral") ||
+                        badgeModels.get(i).badge_name.equalsIgnoreCase("Carboneutre")) && badgeModels.get(i).count > 0){
                     if (/*userId == userModel.id &&*/ badgeModels.get(i).badge_name != null && !badgeModels.get(i).badge_name.equalsIgnoreCase("")) {
                         badgeModel = badgeModels.get(i);
                         badgePos = i;

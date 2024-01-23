@@ -259,6 +259,8 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             isChanged = false;
             this.leaderBoardModelsFinal.clear();
         }
+        int oldPos = this.leaderBoardModelsFinal.size() - 1;
+        int newPos = leaderBoardModels.size() - 1;
         this.leaderBoardModelsFinal.addAll(leaderBoardModels);
 
         if (pageNumber == 1) {
@@ -277,7 +279,11 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             recyclerView.setAdapter(adapterLeaderboardUsers);
         } else {
             adapterLeaderboardUsers.which = which;
-            adapterLeaderboardUsers.notifyDataSetChanged();
+            if (oldPos > -1 && newPos > oldPos) {
+                adapterLeaderboardUsers.notifyItemRangeChanged(oldPos, newPos);
+            }else{
+                adapterLeaderboardUsers.notifyDataSetChanged();
+            }
         }
 
         if (leaderBoardModels.size() == Commons.pageRecordSize) {

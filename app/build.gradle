@@ -50,6 +50,25 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
+    flavorDimensions 'Luta'
+    productFlavors {
+        Rogers {
+            dimension 'Luta'
+            applicationId 'com.trees.rogers'
+            versionCode 1
+            versionName '1.0.1'
+            targetSdk 34
+            minSdk 21
+        }
+        TreeCanada {
+            dimension 'Luta'
+            applicationId 'com.luta.trees'
+            versionCode 19
+            versionName '1.1.2'
+            targetSdk 34
+            minSdk 21
+        }
+    }
 
 }
 

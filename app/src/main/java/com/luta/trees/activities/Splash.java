@@ -9,9 +9,11 @@ import android.os.Handler;
 import android.util.Base64;
 import android.util.Log;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -28,6 +30,12 @@ public class Splash extends AppCompatActivity {
         ImageView logoIv = findViewById(R.id.logoIv);
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             logoIv.setImageDrawable(getResources().getDrawable(R.drawable.logoforfrench));
+        }
+
+        if (BuildConfig.FLAVOR.contains("Rogers")){
+            Toast.makeText(this, "Yes", Toast.LENGTH_SHORT).show();
+        }else if (BuildConfig.FLAVOR.contains("TreeCanada")){
+            Toast.makeText(this, "Tree", Toast.LENGTH_SHORT).show();
         }
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
