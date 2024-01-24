@@ -37,5 +37,5 @@
     <color name="grey3">#F5F5F5</color>
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
-    <color name="cardBgColor">#E6FBF3</color>
+    <color name="cardBgColor">#FFE6FBF3</color>
 </resources>

@@ -94,12 +94,9 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         netImpactTextView.setText(netImpactValue);
         setYearToDate();
 
-        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
-        imageView1.setImageResource(Commons.getDrawableResourceId(imageName, this));
+        imageView1.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            imageView1.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
-           // imageView1.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+            imageView1.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         rell2.setOnClickListener(view -> {
             showNetDialogForPopUp();

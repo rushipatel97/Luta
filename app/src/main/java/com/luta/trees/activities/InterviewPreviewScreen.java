@@ -19,14 +19,12 @@ public class InterviewPreviewScreen extends BaseActivity {
         TextView skipTextView = findViewById(R.id.skipTextView);
         ImageView imageView = findViewById(R.id.imageView);
 
-        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
-        imageView.setImageResource(Commons.getDrawableResourceId(imageName, this));
+        imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
 
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            imageView.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
-            //imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+            imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
+
         skipTextView.setOnClickListener(view -> {
             //Intent intent = new Intent(this, FurnaceControlV1.class);
             Intent intent = new Intent(this, FurnaceCalculator.class);

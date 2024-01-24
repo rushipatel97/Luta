@@ -70,13 +70,9 @@ public class AdapterDonations extends RecyclerView.Adapter<AdapterDonations.MyVi
             holder.numberofTreesTextView.setText(context.getResources().getString(R.string.str_plant2) + donationsModel.number_of_trees + context.getResources().getString(R.string.str_tree_for2) + String.format("%.0f", donationsModel.amount));
         }
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
-            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(imageResourceId));
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }else {
-            String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
-            int imageResourceId=Commons.getDrawableResourceId(image, context);
-            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(imageResourceId));
+            holder.greenImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logofirebase));
         }
         holder.quantityEditText.setText(donationsModel.quantity == 0 ? "1" : donationsModel.quantity + "");
 

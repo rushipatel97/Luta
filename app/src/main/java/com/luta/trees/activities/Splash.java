@@ -7,7 +7,6 @@ import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -20,15 +19,10 @@ public class Splash extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
         ImageView logoIv = findViewById(R.id.logoIv);
 
-        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
-        logoIv.setImageResource(Commons.getDrawableResourceId(imageName, this));
-
+        logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            logoIv.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
-            // lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+            logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
-
 
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -156,8 +150,7 @@ public class Splash extends AppCompatActivity {
         if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
-                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21")
-                        || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
+                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21") || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
             }
         } else if (getIntent().getExtras().containsKey("notifyType")) {
             return getIntent().getBooleanExtra("notifyType", false);

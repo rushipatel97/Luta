@@ -1121,7 +1121,7 @@ public class Commons {
         return language;
     }
 
-    public static int getDrawableResourceId(String imageName, Context context) {
+    /*public static int getDrawableResourceId(String imageName, Context context) {
         int imageResId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
         return imageResId;
     }
@@ -1154,7 +1154,7 @@ public class Commons {
         String fontFileName = context.getString(R.string.font_medium);
         Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
         return typeface;
-    }
+    }*/
 
     public static Boolean isRogersEnable() {
         return BuildConfig.FLAVOR.contains("Rogers");

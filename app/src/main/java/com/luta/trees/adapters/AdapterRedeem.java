@@ -66,12 +66,9 @@ public class AdapterRedeem extends RecyclerView.Adapter<AdapterRedeem.MyViewHold
             //holder.airMilesImage.setImageResource(R.drawable.one_tree_planted);
             if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
                 String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-                int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
-                holder.airMilesImage.setImageResource(imageResourceId);
+                holder.airMilesImage.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logoforfrench));
             }else {
-                String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
-                int imageResourceId=Commons.getDrawableResourceId(image, context);
-                holder.airMilesImage.setImageResource(imageResourceId);
+                holder.airMilesImage.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logofirebase));
             }
 
             //holder.airMilesText.setText(context.getString(R.string.one_tree_plan_t));

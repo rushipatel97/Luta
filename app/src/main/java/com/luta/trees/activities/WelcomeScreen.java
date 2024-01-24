@@ -75,13 +75,10 @@ public class WelcomeScreen extends AppCompatActivity {
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
 
-        String imageName = BuildConfig.FLAVOR.toLowerCase() + "_logo";
-        lutaText.setImageResource(Commons.getDrawableResourceId(imageName, this));
+        lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
 
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            lutaText.setImageResource(Commons.getDrawableResourceId(imageFrench, this));
-           // lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+            lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         newUserButton.setOnClickListener(view -> {
             Intent intent = new Intent(this, SignUpScreen.class);

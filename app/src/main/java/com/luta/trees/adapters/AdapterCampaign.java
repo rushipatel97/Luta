@@ -62,13 +62,9 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
         holder.textView.setText(campaignModel.title);
         holder.textViewDesc.setText(campaignModel.description);
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            String imageFrench = BuildConfig.FLAVOR.toLowerCase() + "_logoforfrench";
-            int imageResourceId=Commons.getDrawableResourceId(imageFrench, context);
-            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(imageResourceId)).into(holder.imageView);
+            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.treecanada_logoforfrench)).into(holder.imageView);
         }else {
-            String image = BuildConfig.FLAVOR.toLowerCase() + "_logofirebase";
-            int imageResourceId=Commons.getDrawableResourceId(image, context);
-            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(imageResourceId)).into(holder.imageView);
+            Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.treecanada_logofirebase)).into(holder.imageView);
         }
         holder.itemView.setOnClickListener(v -> {
             if (campaignModel.url.equalsIgnoreCase("")) {

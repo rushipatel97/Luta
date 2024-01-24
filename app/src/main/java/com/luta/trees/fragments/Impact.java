@@ -118,10 +118,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
     }
 
     private void setFonts() {
-        graphTitleTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));
+        /*graphTitleTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));
         graphTitleTextView2.setTypeface(Commons.getRegularFontTypeFace(getActivity()));
         graphActionButton.setTypeface(Commons.getMediumFontTypeFace(getActivity()));
-        dailyTravelTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));
+        dailyTravelTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));*/
     }
 
     private void setChart() {

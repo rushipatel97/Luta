@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -17,7 +18,7 @@
 
     <ImageView
         android:id="@+id/lutaText"
-        android:layout_width="wrap_content"
+        android:layout_width="160dp"
         android:layout_height="160dp"
         android:layout_marginTop="20dp"
         android:layout_below="@id/welcomeText"
@@ -137,7 +138,8 @@
                         android:layout_height="70dp"
                         android:layout_centerHorizontal="true"
                         android:contentDescription="@string/app_name"
-                        android:src="@mipmap/seekinfo" />
+                        android:src="@mipmap/seekinfo"
+                        app:tint="@color/appColor" />
 
                     <TextView
                         android:id="@+id/seekInformationText"
@@ -162,6 +164,7 @@
                         android:id="@+id/takeActionImageView"
                         android:layout_width="70dp"
                         android:layout_height="70dp"
+                        android:tint="@color/appColor"
                         android:layout_centerHorizontal="true"
                         android:contentDescription="@string/app_name"
                         android:src="@mipmap/takeaction" />
@@ -189,6 +192,7 @@
                         android:id="@+id/getRewardsImageView"
                         android:layout_width="70dp"
                         android:layout_height="70dp"
+                        android:tint="@color/appColor"
                         android:layout_centerHorizontal="true"
                         android:contentDescription="@string/app_name"
                         android:src="@mipmap/getrewards" />

@@ -175,7 +175,7 @@ public class AskV1 extends Fragment {
             if (typeface != null) {
                 textView.setTypeface(typeface);
             }
-            textView.setTextColor(Color.parseColor("#046A38"));
+            textView.setTextColor(getResources().getColor(R.color.appColor));
 
             textView.setOnClickListener(view -> {
                 Intent intent = new Intent(getActivity(), TrendingHashTagQuestions.class);
