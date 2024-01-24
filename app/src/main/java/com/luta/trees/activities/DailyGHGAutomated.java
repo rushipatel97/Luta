@@ -522,7 +522,8 @@ public class DailyGHGAutomated extends BaseActivity implements ServiceConnection
 
         XAxis xAxis = chart.getXAxis();
         BarDataSet barDataSet = new BarDataSet(getData(doubles), "");
-        barDataSet.setColors(COLORFUL_COLORS);
+      //  barDataSet.setColors(COLORFUL_COLORS);
+        barDataSet.setColors(getResources().getColor(R.color.appColor));
         BarData barData = new BarData(barDataSet);
         barData.setBarWidth(0.2f);
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);

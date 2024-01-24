@@ -6,7 +6,9 @@
     <color name="white">#FFFFFF</color>
     <color name="headerbackground">#FFFFFF</color>
     <color name="headertint">#046A38</color>
+    <color name="badgeTextColor">#046A38</color>
     <color name="appColor">#046A38</color>
+    <color name="notificationColor">#54D180</color>
     <color name="darkAppColor">#183F19</color>
     <color name="edittext_background">#F1F9FF</color>
     <color name="hint">#A0AFA8</color>

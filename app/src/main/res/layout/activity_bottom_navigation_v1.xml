@@ -91,7 +91,7 @@
             android:backgroundTint="@color/red"
             android:gravity="center"
             android:text="@string/str_2"
-            android:textColor="@color/headertint"
+            android:textColor="@color/badgeTextColor"
             android:textSize="10dp"
             android:visibility="gone" />
 
