@@ -1,0 +1,204 @@
+{
+  "project_info": {
+    "project_number": "291843157338",
+    "firebase_url": "https://luta-2a2c5.firebaseio.com",
+    "project_id": "luta-2a2c5",
+    "storage_bucket": "luta-2a2c5.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:539faa662cea5da12cd763",
+        "android_client_info": {
+          "package_name": "com.trees.beta"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-9fsjto6k2hr32qq0dh5arjjpeuutme72.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.trees.beta",
+            "certificate_hash": "160999e9437076f4313cc725f693a7023a20d34e"
+          }
+        },
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:cdd53d3c5a3f3d422cd763",
+        "android_client_info": {
+          "package_name": "com.luta.carbon.calculator"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:f573f65b60d911b92cd763",
+        "android_client_info": {
+          "package_name": "com.luta.trees"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:f1f67d5780a492f72cd763",
+        "android_client_info": {
+          "package_name": "com.luta.trees.demo"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:2eefede3834a28452cd763",
+        "android_client_info": {
+          "package_name": "com.trees.rogers"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

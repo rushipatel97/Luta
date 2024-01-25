@@ -52,6 +52,18 @@ android {
 
     flavorDimensions 'Luta'
     productFlavors {
+        Beta {
+            dimension 'Luta'
+            applicationId 'com.trees.beta'
+            versionCode 1
+            versionName '1.0.1'
+            targetSdk 34
+            minSdk 21
+
+            // Set the base URL for Beta
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
+        }
         Rogers {
             dimension 'Luta'
             applicationId 'com.trees.rogers'
@@ -79,6 +91,7 @@ android {
             // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
             // buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
         }
+
     }
 }
 
