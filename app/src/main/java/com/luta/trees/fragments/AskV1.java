@@ -4,7 +4,6 @@ import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
 import android.content.Intent;
-import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -123,6 +122,7 @@ public class AskV1 extends Fragment {
             questionModels.add(new QuestionModel());
         }
         this.questionModels.addAll(questionModels);
+        adapterAskLutaCommunity.notifyDataSetChanged();
 
         ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
     }
@@ -190,20 +190,29 @@ public class AskV1 extends Fragment {
     public void onResume() {
         super.onResume();
 
-        if (Commons.isLikeUpdated) {
+        if (Commons.isLikeUpdated || Commons.isCommentUpdated) {
             if (adapterAskLutaCommunity != null && questionModels != null) {
                 for (int i = 0; i < questionModels.size(); i++) {
                     if (questionModels.get(i).id == Commons.postId) {
-                        questionModels.get(i).likeCount = Commons.likeCount;
-                        questionModels.get(i).isLikeByYou = Commons.isLiked;
-                        adapterAskLutaCommunity.notifyItemChanged(i);
+                        if (Commons.isLikeUpdated) {
+                            questionModels.get(i).likeCount = Commons.likeCount;
+                            questionModels.get(i).isLikeByYou = Commons.isLiked;
+                            adapterAskLutaCommunity.notifyItemChanged(i);
+                        }
+                        if (Commons.isCommentUpdated) {
+                            questionModels.get(i).replyCount = Commons.commentCount;
+                            adapterAskLutaCommunity.notifyItemChanged(i);
+                        }
                         break;
+
                     }
                 }
 
                 Commons.likeCount = 0;
+                Commons.commentCount = 0;
                 Commons.postId = 0;
                 Commons.isLikeUpdated = false;
+                Commons.isCommentUpdated = false;
                 Commons.isLiked = 0;
             }
         }

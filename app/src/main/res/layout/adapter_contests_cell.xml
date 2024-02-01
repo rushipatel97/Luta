@@ -65,13 +65,16 @@
                     android:layout_alignParentEnd="true"
                     android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
-                    android:gravity="center|start"
+                    android:gravity="end"
+                    android:layout_marginStart="10dp"
+                    android:layout_toRightOf="@+id/priceTagMainLayout"
                     android:text="@string/str_gift_hamper"
                     android:textColor="@color/grey"
                     android:textSize="16dp" />
 
                 <androidx.appcompat.widget.LinearLayoutCompat
                     android:layout_width="wrap_content"
+                    android:id="@+id/priceTagMainLayout"
                     android:layout_height="wrap_content">
 
                     <ImageView

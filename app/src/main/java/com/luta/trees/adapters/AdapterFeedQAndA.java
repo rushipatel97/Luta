@@ -165,7 +165,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
             Glide.with(context).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
 
             holder.userNameTextView.setText(questionModel.userModel.full_name);
-            holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score,context));
+            holder.designationTextView.setText(getLevel(questionModel.userModel.emulative_score, context));
             holder.dialog1.setOnClickListener(view -> showEngagerDialog2());
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);

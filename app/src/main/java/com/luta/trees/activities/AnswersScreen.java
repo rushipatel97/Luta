@@ -50,8 +50,10 @@ import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterComments;
+import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.adapters.AdapterImages;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.fragments.AskV1;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.FlagPostModel;
@@ -191,7 +193,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         });
 
         dialog1.setOnClickListener(view -> showEngagerDialog2());
-
         likeImageView.setOnClickListener(view -> {
             //0 Upvote, 1 Unvote, 2 Downvote
 
@@ -407,7 +408,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             userImageview.setOnClickListener(view -> Commons.displayImage(this, questionModel.userModel.profile_image));
             questionTextView.setText(questionModel.title);
             userNameTextView.setText(questionModel.userModel.full_name);
-            designationTextView.setText(getLevel(questionModel.userModel.emulative_score,this));
+            designationTextView.setText(getLevel(questionModel.userModel.emulative_score, this));
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             timeTextView.setText(dateStr);
@@ -521,6 +522,12 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             adapterComments = new AdapterComments(this, answerModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterComments);
+            questionModel.replyCount = answerModels.size();
+            commentTextView.setText(String.valueOf(questionModel.replyCount));
+            Commons.commentCount = questionModel.replyCount;
+            Commons.postId = questionModel.id;
+            Commons.isCommentUpdated = true;
+
         } else if (apiTag.equalsIgnoreCase(Commons.getAnswersChild)) {
             ArrayList<AnswerModel> answerModels = AnswerModel.answerModels(jsonElement);
             if (fk_answer_id != 0) {

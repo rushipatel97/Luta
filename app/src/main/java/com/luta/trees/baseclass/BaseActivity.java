@@ -1753,6 +1753,7 @@ public class BaseActivity extends AppCompatActivity {
                             ResponseInterface responseInterface = (ResponseInterface) context;
                             responseInterface.success(jsonElement.body(), tag);
                         }
+                        Log.e("errorCheck", "success: "+jsonElement.body()+"url"+jsonElement.raw() );
                     } else {
                         if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
                             ((RBCHomeScreen) context).counter();
@@ -1773,6 +1774,7 @@ public class BaseActivity extends AppCompatActivity {
                             }
                         } catch (JSONException | IOException e) {
                             e.printStackTrace();
+                            Log.e("errorCheck", "onFailure: "+e.getMessage() +"json: "+jsonElement.body()+"url"+jsonElement.raw());
                         }
                     }
                 }
@@ -1782,6 +1784,7 @@ public class BaseActivity extends AppCompatActivity {
             public void onFailure(@NonNull Call<JsonElement> call, @NonNull Throwable t) {
                 if (!((AppCompatActivity) context).isDestroyed()) {
                     dismissDialog(context);
+                    Log.e("errorCheck", "onFailure: "+t.getMessage()+" call "+call.toString() );
                 }
             }
         });

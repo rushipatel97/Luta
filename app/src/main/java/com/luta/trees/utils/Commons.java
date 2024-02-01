@@ -182,9 +182,11 @@ public class Commons {
     public static final String foodDate = "foodDate";
 
     public static boolean isLikeUpdated = false;
+    public static boolean isCommentUpdated = false;
     public static int isLiked = 0;
     public static int postId = 0;
     public static int likeCount = 0;
+    public static int commentCount = 0;
 
     public static final long DETECTION_INTERVAL_IN_MILLISECONDS = 10 * 1000;
 

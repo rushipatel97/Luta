@@ -902,4 +902,5 @@
     <string name="str_earn_this_badge_each_time_you_leave_a_like_or_comment_on_5_posts_in_the_community_hub">Vous recevrez ce badge en aimant ou en commentant 5 publications dans le forum communautaire.</string>
     <string name="str_earn_this_badge_every_time_you_are_an_active_user_for_a_month">Vous recevrez ce badge chaque mois au cours duquel vous avez été actif.</string>
     <string name="str_earn_this_badge_by_compensating_for_your_estimated_annual_footprint_by_planting_trees_on_the_app">Vous recevrez ce badge lorsque vous compenserez votre empreinte annuelle estimée en plantant des arbres par l’intermédiaire de l’application.</string>
+    <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis parLe nom de votre société pour les dons de 20 $ ou plus.</string>
 </resources>

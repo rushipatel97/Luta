@@ -2,6 +2,7 @@ package com.luta.trees.adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -65,6 +66,7 @@ public class AdapterConnections extends RecyclerView.Adapter<AdapterConnections.
 
             models.remove(position);
             notifyItemRemoved(position);
+            notifyItemRangeChanged(position, models.size());
         });
 
         holder.itemView.setOnClickListener(view -> {

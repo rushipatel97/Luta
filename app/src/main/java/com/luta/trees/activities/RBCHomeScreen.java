@@ -630,6 +630,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     public void counter() {
         apiCounter = apiCounter + 1;
+        Log.e("checkCounter", "apiCounter: " + apiCounter + " totalApiCount " + totalApiCount);
         if (apiCounter == totalApiCount) {
 
             setViewPager(viewPager);

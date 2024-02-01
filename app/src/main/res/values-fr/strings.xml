@@ -986,4 +986,5 @@
     <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
     <string name="str_days">Jours : </string>
     <string name="invite">Inviter</string>
+    <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Arbres Canada pour les dons de 20 $ ou plus.</string>
 </resources>
