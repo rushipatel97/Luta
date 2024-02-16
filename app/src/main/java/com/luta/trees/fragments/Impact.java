@@ -13,6 +13,8 @@ import static com.luta.trees.utils.Commons.isRogersEnable;
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.Paint;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -26,11 +28,14 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
 import com.github.mikephil.charting.charts.BarChart;
+import com.github.mikephil.charting.components.AxisBase;
 import com.github.mikephil.charting.components.XAxis;
+import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
@@ -173,11 +178,14 @@ public class Impact extends Fragment implements OnChartGestureListener {
                 return String.format(Locale.US, "%.1f", value);
             }
         };
+        Typeface typeface = ResourcesCompat.getFont(getActivity(), R.font.poppins_semibold);
+        Typeface typeface2 = ResourcesCompat.getFont(getActivity(), R.font.poppins_regular);
         barDataSet.setValueFormatter(valueFormatter);
         barDataSet.setColors(COLORFUL_COLORS);
         BarData barData = new BarData(barDataSet);
-        barData.setBarWidth(0.2f);
+        barData.setBarWidth(0.35f);
         barData.setValueTextSize(10f);
+        barData.setValueTypeface(typeface);
         xAxis.setPosition(XAxis.XAxisPosition.BOTTOM);
         String[] months = new String[3];
         months[0] = getString(R.string.str_canadian);
@@ -189,12 +197,23 @@ public class Impact extends Fragment implements OnChartGestureListener {
         xAxis.setGranularity(1f);
         xAxis.setValueFormatter(formatter1);
         xAxis.setDrawGridLines(false);
+        xAxis.setDrawAxisLine(false);
+        xAxis.setTypeface(typeface2);
+
         chart.getAxisLeft().setEnabled(false);
         chart.getAxisLeft().setAxisMinimum(0f);
         chart.setData(barData);
         chart.setFitBars(true);
         chart.getDescription().setEnabled(false);
         chart.getLegend().setEnabled(false);
+
+        // set space between bars
+        float groupSpace = 0.1f;
+        float groupWidth = entries.size() + groupSpace;
+        xAxis.setAxisMinimum(1 - groupWidth / 2);
+        xAxis.setAxisMaximum(1 + groupWidth / 2);
+
+        chart.setExtraBottomOffset(10f);
         chart.invalidate();
 
         // programmatically add the chart
@@ -232,13 +251,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
     }
 
     public static final int[] COLORFUL_COLORS = {
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134),
-            Color.rgb(132, 134, 134)};
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192),
+            Color.rgb(192, 192, 192)};
 
     private ArrayList<BarEntry> getData(ArrayList<String> strings) {
         ArrayList<BarEntry> entries = new ArrayList<>();
