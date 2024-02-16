@@ -263,22 +263,19 @@
 
                     <ImageView
                         android:layout_width="match_parent"
-                        android:layout_height="210dp"
+                        android:layout_height="240dp"
                         android:layout_below="@+id/graphTitleTextView2"
                         android:orientation="vertical"
-                        android:src="@drawable/canada_img" />
+                        android:src="@drawable/canadamap" />
 
                     <FrameLayout
                         android:id="@+id/graphFrameLayout"
                         android:layout_width="match_parent"
-                        android:layout_height="180dp"
+                        android:layout_height="210dp"
                         android:layout_below="@+id/graphTitleTextView2"
-                        android:layout_marginStart="5dp"
                         android:layout_marginTop="15dp"
-                        android:layout_marginEnd="5dp"
                         android:layout_marginBottom="10dp"
                         android:orientation="vertical" />
-
 
                     <TextView
                         android:id="@+id/graphActionButton"
@@ -319,10 +316,7 @@
                             app:riv_oval="true" />
                     </RelativeLayout>
                 </RelativeLayout>
-
-
             </androidx.cardview.widget.CardView>
-
 
             <RelativeLayout
                 android:id="@+id/rel6"
