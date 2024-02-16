@@ -67,7 +67,7 @@
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="end"
                     android:layout_marginStart="10dp"
-                    android:layout_toRightOf="@+id/priceTagMainLayout"
+                    android:layout_toEndOf="@+id/priceTagMainLayout"
                     android:text="@string/str_gift_hamper"
                     android:textColor="@color/grey"
                     android:textSize="16dp" />
