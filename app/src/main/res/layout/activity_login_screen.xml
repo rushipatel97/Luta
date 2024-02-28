@@ -108,6 +108,19 @@
                 android:textSize="12.5dp" />
 
             <ImageView
+                android:id="@+id/passwordImageView"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_alignParentEnd="true"
+                android:layout_below="@id/emailEditText"
+                android:layout_marginEnd="10dp"
+                android:layout_marginTop="20dp"
+                android:contentDescription="@string/app_name"
+                android:padding="10dp"
+                android:src="@drawable/hide_password"
+                app:tint="@color/hint" />
+
+            <ImageView
                 android:layout_width="40dp"
                 android:layout_height="40dp"
                 android:layout_below="@id/emailEditText"

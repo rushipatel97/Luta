@@ -427,7 +427,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             });
 
-            if (!questionModel.metaUrl.equalsIgnoreCase("")) {
+            if (!questionModel.metaUrl.equalsIgnoreCase("") &&
+                    !questionModel.metaTitle.equalsIgnoreCase("") &&
+                    !questionModel.metaDescription.equalsIgnoreCase("") &&
+                    !questionModel.metaImage.equalsIgnoreCase("")) {
                 metaTitleTextView.setText(questionModel.metaTitle);
                 metaDescriptionTextView.setText(questionModel.metaDescription);
                 metaUrlTextView.setText(questionModel.metaUrl);
@@ -658,8 +661,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private void setLikeDislike() {
         if (questionModel.isLikeByYou == 1) {
             likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            likeImageView.setImageDrawable(getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.textGrey)));
+            likeImageView.setImageDrawable(getResources().getDrawable(R.drawable.like_new));
         }
 
         if (questionModel.isDisLikeByYou == 1) {

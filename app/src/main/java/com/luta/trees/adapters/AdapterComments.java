@@ -158,8 +158,10 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         if (model.isLikeByYou == 1) {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+            holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
         }
 
         if (model.isDisLikeByYou == 1) {

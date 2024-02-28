@@ -124,7 +124,7 @@ public class AskV1 extends Fragment {
         this.questionModels.addAll(questionModels);
         adapterAskLutaCommunity.notifyDataSetChanged();
 
-        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), "usersuggestion");
+        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
     }
 
     public void setQuizContest(int count) {
@@ -142,7 +142,19 @@ public class AskV1 extends Fragment {
 
     public void setConnections(ArrayList<UserModel> connectionsList) {
         adapterAskLutaCommunity.connectionsList = connectionsList;
+
+        if (adapterAskLutaCommunity.adapterConnections != null) {
+            adapterAskLutaCommunity.adapterConnections.notifyDataSetChanged();
+        }
         adapterAskLutaCommunity.notifyDataSetChanged();
+    }
+
+    public void setConnectionsLoad(ArrayList<UserModel> connectionsList) {
+        adapterAskLutaCommunity.connectionsList.addAll(connectionsList);
+        if (adapterAskLutaCommunity.adapterConnections != null) {
+            adapterAskLutaCommunity.adapterConnections.notifyItemRangeChanged(adapterAskLutaCommunity.connectionsList.size() - connectionsList.size(),
+                    adapterAskLutaCommunity.connectionsList.size());
+        }
     }
 
     public void setTrending(ArrayList<TrendingHashTagModel> trendingHashTagModels) {

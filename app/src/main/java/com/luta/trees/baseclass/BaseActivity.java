@@ -1315,12 +1315,12 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void usersuggestion(Context context, String tag) {
+    public void usersuggestion(Context context, int page, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
-            Call<JsonElement> call = apiService.getserviceCall("user/usersuggestion", authToken, language);
+            Call<JsonElement> call = apiService.getserviceCall("user/usersuggestion?page=" + page + "&recordsperpage="  + Commons.pageRecordSize, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -1405,6 +1405,8 @@ public class BaseActivity extends AppCompatActivity {
         if (context != null && !isDestroyed()) {
 
             if (leaderboardtype == 2) {
+                leaderboardtype = 0;
+            }else{
                 leaderboardtype = 1;
             }
 
@@ -1703,6 +1705,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.startsWith("activeContest") &&
                 !tag.startsWith("pastContest") &&
                 !tag.startsWith("futureContest") &&
+                !tag.startsWith("searchUsers") &&
+                !tag.startsWith("searchUsersCommunity") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -1743,6 +1747,8 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.startsWith("activeContest") &&
                             !tag.startsWith("pastContest") &&
                             !tag.startsWith("futureContest") &&
+                            !tag.startsWith("searchUsersCommunity") &&
+                            !tag.startsWith("searchUsers") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);

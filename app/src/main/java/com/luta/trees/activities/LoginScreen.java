@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.method.PasswordTransformationMethod;
 import android.util.Patterns;
 import android.view.View;
 import android.view.Window;
@@ -54,12 +55,24 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         EditText passwordEditText = findViewById(R.id.passwordEditText);
         RelativeLayout bottomView = findViewById(R.id.bottomView);
         ImageView backImageView = findViewById(R.id.backImageView);
+        ImageView passwordImageView = findViewById(R.id.passwordImageView);
 
         AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
         DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
 
         viewPager.startAutoScroll();
         viewPager.setInterval(4000);
+
+        passwordImageView.setOnClickListener(view -> {
+            if (passwordEditText.getTransformationMethod() == null) {
+                passwordEditText.setTransformationMethod(new PasswordTransformationMethod());
+                passwordImageView.setImageDrawable(getResources().getDrawable(R.drawable.hide_password));
+            } else {
+                passwordEditText.setTransformationMethod(null);
+                passwordImageView.setImageDrawable(getResources().getDrawable(R.drawable.show_password));
+            }
+            passwordEditText.setSelection(passwordEditText.getText().toString().trim().length());
+        });
 
         backImageView.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -97,14 +110,14 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
 
-            if (passwordStr.length() < 6){
+            if (passwordStr.length() < 6) {
                 showSnackbar(LoginScreen.this, getString(R.string.password_validation2), false);
                 return;
             }
 
             Pattern regex = Pattern.compile("[^a-z0-9 ]", Pattern.CASE_INSENSITIVE);
             Matcher matcher = regex.matcher(passwordStr);
-            if(!matcher.find()) {
+            if (!matcher.find()) {
                 showSnackbar(LoginScreen.this, getString(R.string.password_validation), false);
                 return;
             }

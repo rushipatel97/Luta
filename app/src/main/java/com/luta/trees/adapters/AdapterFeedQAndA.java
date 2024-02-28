@@ -3,6 +3,7 @@ package com.luta.trees.adapters;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.utils.Commons.getLevel;
+import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -31,6 +32,7 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
+import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.FlagPostModel;
@@ -51,6 +53,13 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
     public ArrayList<QuestionModel> answerModels;
     public ArrayList<UserModel> connectionsList = new ArrayList<>();
     public boolean isFeed;
+
+    public int pageNumber = 1;
+    private LinearLayoutManager mLayoutManager;
+    public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
+    public  AdapterConnections adapterConnections;
+    public boolean loading = true;
+    public int totalitems = 0;
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -155,9 +164,32 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                 context.startActivity(intent);
             });
 
-            AdapterConnections adapterConnections = new AdapterConnections(context, connectionsList);
-            holder.recyclerView.setLayoutManager(new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false));
-            holder.recyclerView.setAdapter(adapterConnections);
+                adapterConnections = new AdapterConnections(context, connectionsList);
+                mLayoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
+                holder.recyclerView.setLayoutManager(mLayoutManager);
+                holder.recyclerView.setAdapter(adapterConnections);
+                holder.recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                    @Override
+                    public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                        if (dx > 0) {
+                            visibleItemCount = mLayoutManager.getChildCount();
+                            totalItemCount = mLayoutManager.getItemCount();
+                            pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                            loading = totalitems < totalItemCount;
+                            if (loading) {
+                                if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                                    totalitems = totalItemCount;
+                                    loading = false;
+                                    pageNumber = pageNumber + 1;
+
+                                    ((RBCHomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
+
+                                }
+                            }
+                        }
+                    }
+                });
         } else {
             holder.connectionView.setVisibility(View.GONE);
             holder.relativeLayout.setVisibility(View.VISIBLE);
@@ -192,7 +224,10 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                 ((Activity) context).startActivityForResult(intent, 112);
             });
 
-            if (!questionModel.metaUrl.equalsIgnoreCase("")) {
+            if (!questionModel.metaUrl.equalsIgnoreCase("") &&
+                    !questionModel.metaTitle.equalsIgnoreCase("") &&
+                    !questionModel.metaDescription.equalsIgnoreCase("") &&
+                    !questionModel.metaImage.equalsIgnoreCase("")) {
                 holder.metaTitleTextView.setText(questionModel.metaTitle);
                 holder.metaDescriptionTextView.setText(questionModel.metaDescription);
                 holder.metaUrlTextView.setText(questionModel.metaUrl);
@@ -252,8 +287,10 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
 
         if (questionModel.isLikeByYou == 1) {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+            holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
         }
 
         if (questionModel.isDisLikeByYou == 1) {

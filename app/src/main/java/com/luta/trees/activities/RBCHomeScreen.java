@@ -543,6 +543,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (ask != null) {
                 ask.setConnections(usersList);
             }
+        }  else if (apiTag.equalsIgnoreCase("usersuggestionLoadMore")) {
+            usersList = UserModel.getUserModelList(jsonElement);
+
+            if (ask != null) {
+                ask.setConnectionsLoad(usersList);
+            }
         } else if (apiTag.equalsIgnoreCase(changePassword)) {
 
             String message = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
