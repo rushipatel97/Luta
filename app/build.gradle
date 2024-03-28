@@ -80,8 +80,8 @@ android {
         TreeCanada {
             dimension 'Luta'
             applicationId 'com.luta.trees'
-            versionCode 21
-            versionName '1.1.4'
+            versionCode 23
+            versionName '1.1.6'
             targetSdk 34
             minSdk 21
 

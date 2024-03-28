@@ -67,14 +67,15 @@ public class AdapterCampaign extends RecyclerView.Adapter<AdapterCampaign.MyView
             Glide.with(context).load(campaignModel.image).placeholder(context.getResources().getDrawable(R.drawable.treecanada_logofirebase)).into(holder.imageView);
         }
         holder.itemView.setOnClickListener(v -> {
-            if (campaignModel.url.equalsIgnoreCase("")) {
-                return;
-            }
-
-            if (campaignModel.title.toLowerCase(Locale.ROOT).contains(context.getResources().getString(R.string.str_refer_a_friend).toLowerCase(Locale.ROOT))) {
+            if (campaignModel.title.toLowerCase(Locale.ROOT).contains(context.getResources().getString(R.string.str_refer_a_friend).toLowerCase(Locale.ROOT)) ||
+            campaignModel.title.toLowerCase(Locale.ROOT).contains("Concours de recommandation!".toLowerCase(Locale.ROOT))) {
                 if (!((Activity) context).isDestroyed()) {
                     ((BaseActivity) context).referAFriend();
                 }
+                return;
+            }
+
+            if (campaignModel.url.equalsIgnoreCase("")) {
                 return;
             }
 
