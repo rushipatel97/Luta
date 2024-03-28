@@ -987,4 +987,16 @@
     <string name="str_days">Jours : </string>
     <string name="invite">Inviter</string>
     <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Arbres Canada pour les dons de 20 $ ou plus.</string>
+
+    <string name="str_rogers_esg_impact_repor">Rapport ESG/Impact de Rogers</string>
+    <string name="str_rogers_esg_impact_report_highlights">Faits saillants du rapport ESG/Impact de Rogers</string>
+    <string name="str_connect_with_the_esg_team">Connectez-vous avec léquipe ESG</string>
+    <string name="str_ongoing_esg_activities_rogers_tbd">Activités ESG en cours chez Rogers (à déterminer)</string>
+    <string name="str_videos_blogs_company_esg_updates_tbd">Vidéos, blogs et mises à jour ESG de lentreprise (à déterminer)</string>
+    <string name="str_placement">Placement</string>
+    <string name="str_education">Éducation</string>
+    <string name="str_knowledge_test">Test de connaissance</string>
+    <string name="str_ready_next">Je suis prêt/Suivant</string>
+    <string name="str_send_email">Envoyer un e-mail</string>
+    <string name="str_video_info">Bienvenue sur lapplication EcoShift. Une application pour vous aider à en savoir plus sur votre opportunité de transition énergétique.</string>
 </resources>

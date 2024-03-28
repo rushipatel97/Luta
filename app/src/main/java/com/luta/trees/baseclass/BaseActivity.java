@@ -8,6 +8,7 @@ import static com.luta.trees.utils.Commons.airGetApi;
 import static com.luta.trees.utils.Commons.androidPackage;
 import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.automobileGetApi;
+import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrl;
 import static com.luta.trees.utils.Commons.dynamicLinkShareImageUrlFrench;
@@ -73,6 +74,7 @@ import com.luta.trees.activities.AskQuestionScreenV2;
 import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -94,6 +96,7 @@ import com.luta.trees.models.InHomeConsultationModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.NrCanAutoMobileAuditModel;
+import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
@@ -1320,7 +1323,7 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
-            Call<JsonElement> call = apiService.getserviceCall("user/usersuggestion?page=" + page + "&recordsperpage="  + Commons.pageRecordSize, authToken, language);
+            Call<JsonElement> call = apiService.getserviceCall("user/usersuggestion?page=" + page + "&recordsperpage=" + Commons.pageRecordSize, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -1406,7 +1409,7 @@ public class BaseActivity extends AppCompatActivity {
 
             if (leaderboardtype == 2) {
                 leaderboardtype = 0;
-            }else{
+            } else {
                 leaderboardtype = 1;
             }
 
@@ -1656,11 +1659,27 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void getOnBoardingQuestion(Context context, int contestId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("getOnboardingQuestionList?fk_onboarding_question_group=" + contestId, authToken, language);
+        servicecall(context, call, tag);
+    }
+
     public void postConstestAnswer(Context context, PostModel postModel, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.postAnswer("contest/postAnswer", postModel, authToken, language);
+        servicecall(context, call, tag);
+    }
+
+    public void postBoardingAnswer(Context context, OnBoardingPostModel onBoardingPostModel, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.postAnswer("addUserOnboardingQuestionAnswer", onBoardingPostModel, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1759,7 +1778,7 @@ public class BaseActivity extends AppCompatActivity {
                             ResponseInterface responseInterface = (ResponseInterface) context;
                             responseInterface.success(jsonElement.body(), tag);
                         }
-                        Log.e("errorCheck", "success: "+jsonElement.body()+"url"+jsonElement.raw() );
+                        Log.e("errorCheck", "success: " + jsonElement.body() + "url" + jsonElement.raw());
                     } else {
                         if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
                             ((RBCHomeScreen) context).counter();
@@ -1780,7 +1799,7 @@ public class BaseActivity extends AppCompatActivity {
                             }
                         } catch (JSONException | IOException e) {
                             e.printStackTrace();
-                            Log.e("errorCheck", "onFailure: "+e.getMessage() +"json: "+jsonElement.body()+"url"+jsonElement.raw());
+                            Log.e("errorCheck", "onFailure: " + e.getMessage() + "json: " + jsonElement.body() + "url" + jsonElement.raw());
                         }
                     }
                 }
@@ -1790,7 +1809,7 @@ public class BaseActivity extends AppCompatActivity {
             public void onFailure(@NonNull Call<JsonElement> call, @NonNull Throwable t) {
                 if (!((AppCompatActivity) context).isDestroyed()) {
                     dismissDialog(context);
-                    Log.e("errorCheck", "onFailure: "+t.getMessage()+" call "+call.toString() );
+                    Log.e("errorCheck", "onFailure: " + t.getMessage() + " call " + call.toString());
                 }
             }
         });
@@ -1899,13 +1918,25 @@ public class BaseActivity extends AppCompatActivity {
                     authToken, "", "0", token, "1");
             updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
+
             if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
-                Intent intent = new Intent(this, ProfileImageScreen.class);
-                intent.putExtra("userModel", userModel);
-                intent.putExtra("isSignup", true);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                if (BuildConfig.FLAVOR.equals("Rogers")) {
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("url", demoVideoUrl);
+                    intent.putExtra("isFromOnBoarding", true);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+
+                } else {
+                    Intent intent = new Intent(this, ProfileImageScreen.class);
+                    intent.putExtra("userModel", userModel);
+                    intent.putExtra("isSignup", true);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                }
+
             } else {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();

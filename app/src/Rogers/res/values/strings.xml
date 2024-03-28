@@ -45,6 +45,7 @@
     <string name="title">Title</string>
     <string name="type">Type</string>
     <string name="str_post">Post</string>
+    <string name="str_ready_next">I Am Ready/Next</string>
     <string name="question_thought">Question/Thought</string>
     <string name="str_question_answer">Question &amp; Answer</string>
     <string name="str_tips_keep_your_question">Keep your question short and to the point</string>
@@ -672,6 +673,9 @@
     <string name="str_c">C |</string>
     <string name="str_d">D |</string>
     <string name="str_quizzes">Quizzes</string>
+    <string name="str_placement">Placement</string>
+    <string name="str_education">Education</string>
+    <string name="str_knowledge_test">Knowledge Test</string>
     <string name="str_plant_trees">Plant Trees</string>
     <string name="str_information">Information</string>
     <string name="str_air_travel_impact">Air Travel Impact</string>

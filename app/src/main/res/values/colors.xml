@@ -8,6 +8,7 @@
     <color name="headertint">#046A38</color>
     <color name="badgeTextColor">#046A38</color>
     <color name="appColor">#046A38</color>
+    <color name="rightAnswerColor">#046A38</color>
     <color name="notificationColor">#54D180</color>
     <color name="darkAppColor">#183F19</color>
     <color name="edittext_background">#F1F9FF</color>
@@ -40,4 +41,5 @@
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
     <color name="cardBgColor">#FFE6FBF3</color>
+    <color name="videoTextBgColor">#3F4044</color>
 </resources>

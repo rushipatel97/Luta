@@ -14,9 +14,11 @@ import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.ContestLeaderboard;
 import com.luta.trees.activities.ContestQuestionScreen;
+import com.luta.trees.activities.EducationScreen;
 import com.luta.trees.models.ContestModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
@@ -116,9 +118,16 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
 
         holder.startBoardButton.setOnClickListener(v -> {
             if (isActive == 1) {
-                Intent intent = new Intent(context, ContestQuestionScreen.class);
-                intent.putExtra("contestModel", contestModel);
-                context.startActivity(intent);
+                if (BuildConfig.FLAVOR.equals("Rogers")) {
+                    Intent intent = new Intent(context, EducationScreen.class);
+                    intent.putExtra("contestModel", contestModel);
+                    context.startActivity(intent);
+                }else {
+                    Intent intent = new Intent(context, ContestQuestionScreen.class);
+                    intent.putExtra("contestModel", contestModel);
+                    context.startActivity(intent);
+                }
+
             }
         });
     }

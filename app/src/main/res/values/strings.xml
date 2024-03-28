@@ -1054,4 +1054,15 @@
     <string name="processed"> tree(s) was processed successfully.</string>
     <string name="invite">Invite</string>
     <string name="donation_info">An official donation receipt for income tax purposes will be issued by Tree Canada for donations of $20 or more.</string>
+    <string name="str_rogers_esg_impact_repor">Rogers ESG/Impact Repor</string>
+    <string name="str_rogers_esg_impact_report_highlights">Rogers ESG/Impact Report Highlights</string>
+    <string name="str_connect_with_the_esg_team">Connect with the ESG Team</string>
+    <string name="str_ongoing_esg_activities_rogers_tbd">Ongoing ESG Activities @ Rogers (TBD)</string>
+    <string name="str_videos_blogs_company_esg_updates_tbd">Videos, Blogs, Company ESG Updates (TBD)</string>
+    <string name="str_placement">Placement</string>
+    <string name="str_education">Education</string>
+    <string name="str_knowledge_test">Knowledge test</string>
+    <string name="str_ready_next">I Am Ready/Next</string>
+    <string name="str_send_email">Send Email</string>
+    <string name="str_video_info">Welcome to the EcoShift app.An app to help you learn about your energy transition oppertunity.</string>
 </resources>

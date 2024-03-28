@@ -18,6 +18,7 @@ import com.luta.trees.models.InHomeConsultationModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.NrCanAutoMobileAuditModel;
+import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
@@ -163,6 +164,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body PostModel postModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body OnBoardingPostModel onBoardingPostModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

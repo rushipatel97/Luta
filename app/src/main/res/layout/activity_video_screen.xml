@@ -5,6 +5,19 @@
     android:layout_height="wrap_content"
     android:background="@color/white">
 
+    <TextView
+        android:id="@+id/skipTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/skip"
+        android:textColor="@color/headertint"
+        android:textSize="14dp"
+        android:visibility="gone" />
+
     <RelativeLayout
         android:id="@+id/topLayout"
         android:layout_width="match_parent"
@@ -33,6 +46,7 @@
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
 
+
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"
@@ -41,18 +55,55 @@
 
     </RelativeLayout>
 
-   <!-- <VideoView
-        android:layout_below="@+id/topLayout"
-        android:id="@+id/videoView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"/>-->
+    <!-- <VideoView
+         android:layout_below="@+id/topLayout"
+         android:id="@+id/videoView"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"/>-->
 
     <com.devbrackets.android.exomedia.ui.widget.EMVideoView
-        android:layout_below="@+id/topLayout"
         android:id="@+id/videoView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        app:useDefaultControls="true"/>
+        android:layout_above="@+id/videoInfoTextLayout"
+        android:layout_below="@+id/topLayout"
+        app:useDefaultControls="true" />
+
+    <RelativeLayout
+        android:id="@+id/videoInfoTextLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="15dp"
+        android:visibility="gone">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
+            app:cardBackgroundColor="@color/videoTextBgColor"
+            app:cardCornerRadius="12dp">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerInParent="true"
+                    android:layout_margin="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:text="@string/str_video_info"
+                    android:textColor="@color/white"
+                    android:textSize="15dp" />
+
+            </RelativeLayout>
+        </androidx.cardview.widget.CardView>
+    </RelativeLayout>
 
 
 </RelativeLayout>

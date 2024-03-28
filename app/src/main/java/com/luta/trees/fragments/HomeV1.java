@@ -13,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.CampaignsScreen;
 import com.luta.trees.activities.CommunityLeaderboard;
@@ -20,6 +21,7 @@ import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DonationsScreen;
 import com.luta.trees.activities.LeaderboardV1;
+import com.luta.trees.activities.PlacementScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.UserModel;
@@ -34,6 +36,7 @@ public class HomeV1 extends Fragment {
     private TextView valueTextView;
     private TextView valueTextView1;
     private UserModel userModel;
+
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -53,6 +56,14 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel4 = view.findViewById(R.id.rel4);
         RelativeLayout rel111 = view.findViewById(R.id.rel111);
+        RelativeLayout rel5 = view.findViewById(R.id.rel5);
+        if (BuildConfig.FLAVOR.equals("Rogers")) {
+            rel5.setVisibility(View.VISIBLE);
+            rel5.setOnClickListener(v -> {
+                Intent intent = new Intent(getActivity(), PlacementScreen.class);
+                startActivity(intent);
+            });
+        }
         /*valueTextView = view.findViewById(R.id.totalImpactTextView);
         valueTextView1 = view.findViewById(R.id.netImpactTextView);
 

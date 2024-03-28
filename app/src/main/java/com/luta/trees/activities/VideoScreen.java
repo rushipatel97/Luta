@@ -1,17 +1,28 @@
 package com.luta.trees.activities;
 
+import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
 
+import com.devbrackets.android.exomedia.core.video.scale.ScaleType;
 import com.devbrackets.android.exomedia.listener.OnPreparedListener;
 import com.devbrackets.android.exomedia.ui.widget.EMVideoView;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class VideoScreen extends BaseActivity implements OnPreparedListener {
 
     private EMVideoView videoView;
+    private TextView skipTextView;
+    private RelativeLayout videoInfoTextLayout;
+    private RelativeLayout topLayout;
+    Boolean isFromOnBoarding = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -22,8 +33,38 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         backIcon.setOnClickListener(view -> finish());
 
         videoView = findViewById(R.id.videoView);
+        skipTextView = findViewById(R.id.skipTextView);
+        videoInfoTextLayout = findViewById(R.id.videoInfoTextLayout);
+        topLayout = findViewById(R.id.topLayout);
+        isFromOnBoarding = getIntent().getBooleanExtra("isFromOnBoarding", false);
+
+        if (isFromOnBoarding) {
+            setUpOnBoardingVideo();
+        }
 
         setupVideoView();
+    }
+
+    private void setUpOnBoardingVideo() {
+        videoView.setScaleType(ScaleType.CENTER_CROP);
+        topLayout.setVisibility(View.GONE);
+        skipTextView.setVisibility(View.VISIBLE);
+        skipTextView.bringToFront();
+        videoInfoTextLayout.setVisibility(View.VISIBLE);
+        videoView.setOnCompletionListener(() -> {
+            videoView.stopPlayback();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
+            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+            startActivity(intent);
+            finish();
+        });
+        skipTextView.setOnClickListener(v -> {
+            videoView.stopPlayback();
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
+            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void setupVideoView() {

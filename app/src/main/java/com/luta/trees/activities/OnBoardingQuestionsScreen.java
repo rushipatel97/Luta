@@ -1,0 +1,213 @@
+package com.luta.trees.activities;
+
+import static com.luta.trees.utils.Commons.showSnackbar;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
+
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.view.View;
+import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.TextView;
+
+import com.google.gson.JsonElement;
+import com.luta.trees.R;
+import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.ContestQuestionModel;
+import com.luta.trees.models.OnBoardingPostModel;
+import com.luta.trees.models.OnBoardingQuestionModel;
+import com.luta.trees.models.PostModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
+
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
+import java.util.ArrayList;
+
+public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseInterface {
+    private TextView questionTextView;
+    private TextView answer1TextView;
+    private TextView answer2TextView;
+    private TextView answer3TextView;
+    private TextView answer4TextView;
+    private TextView answer11TextView;
+    private TextView answer22TextView;
+    private TextView answer33TextView;
+    private TextView answer44TextView;
+    private AppCompatButton nextButton;
+    private RelativeLayout mainRelativeLayout;
+    private int index = 0;
+    private String selectedAnswer = "";
+    private String correctAnsString = "";
+    private int selectedView = -1;
+    private boolean isCorrectAns = false;
+    private ArrayList<OnBoardingQuestionModel> notAnswered = new ArrayList<>();
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_on_boarding_questions_screen);
+        setIds();
+    }
+
+    private void setIds() {
+
+        questionTextView = findViewById(R.id.questionTextView);
+        answer1TextView = findViewById(R.id.answer1TextView);
+        answer2TextView = findViewById(R.id.answer2TextView);
+        answer3TextView = findViewById(R.id.answer3TextView);
+        answer4TextView = findViewById(R.id.answer4TextView);
+        answer11TextView = findViewById(R.id.answer11TextView);
+        answer22TextView = findViewById(R.id.answer22TextView);
+        answer33TextView = findViewById(R.id.answer33TextView);
+        answer44TextView = findViewById(R.id.answer44TextView);
+        nextButton = findViewById(R.id.nextButton);
+        mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
+
+        nextButton.setOnClickListener(v -> {
+            int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (selectedAnswer.isEmpty() || selectedAnswer.equalsIgnoreCase("-1")) {
+                showSnackbar(this, getResources().getString(R.string.str_no_answer_select), false);
+                return;
+            }
+            isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer);
+
+            if (!selectedAnswer.equalsIgnoreCase("5")) {
+                if (isCorrectAns) {
+                    showMessage(getString(R.string.str_correct_answer));
+                } else {
+                    showMessage(getString(R.string.str_wrong_answer));
+                }
+            }
+
+            if (selectedView == 1) {
+                answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                } else {
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 2) {
+                answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                } else {
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 3) {
+                answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                } else {
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            } else if (selectedView == 4) {
+                answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
+                if (isCorrectAns) {
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                } else {
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+                }
+            }
+
+            String correctAns = "0";
+            if (isCorrectAns) {
+                correctAns = "1";
+            }
+
+            correctAnsString = "";
+            if (notAnswered.get(index).correct_answer.equalsIgnoreCase("1")) {
+                correctAnsString = notAnswered.get(index).answer_option_1;
+            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("2")) {
+                correctAnsString = notAnswered.get(index).answer_option_2;
+            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("3")) {
+                correctAnsString = notAnswered.get(index).answer_option_3;
+            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("4")) {
+                correctAnsString = notAnswered.get(index).answer_option_4;
+            }
+            OnBoardingPostModel postModel = new OnBoardingPostModel(fkUserId, notAnswered.get(index).id, notAnswered.get(index).fk_onboarding_question_group, Integer.parseInt(selectedAnswer), correctAns);
+            postBoardingAnswer(this, postModel, "postBoardingAnswer");
+        });
+        getOnBoardingQuestion(this, 1, "getOnBoardingQuestion");
+
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("getOnBoardingQuestion")) {
+            notAnswered = OnBoardingQuestionModel.getQuestions(jsonElement);
+            if (notAnswered.size() > 0) {
+                index = 0;
+                nextQuestionSet();
+                mainRelativeLayout.setVisibility(View.VISIBLE);
+            }
+        } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
+            answerSelect(-1);
+
+            index = index + 1;
+            if (notAnswered.size() > index) {
+                nextQuestionSet();
+            } else {
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                startActivity(intent);
+                finish();
+            }
+        }
+    }
+
+    private void nextQuestionSet() {
+
+        OnBoardingQuestionModel contestQuestionModel = notAnswered.get(index);
+
+        questionTextView.setText(contestQuestionModel.question_text);
+        answer1TextView.setText(contestQuestionModel.answer_option_1);
+        answer2TextView.setText(contestQuestionModel.answer_option_2);
+        answer3TextView.setText(contestQuestionModel.answer_option_3);
+        answer4TextView.setText(contestQuestionModel.answer_option_4);
+
+        answer1TextView.setOnClickListener(v -> answerSelect(1));
+        answer2TextView.setOnClickListener(v -> answerSelect(2));
+        answer3TextView.setOnClickListener(v -> answerSelect(3));
+        answer4TextView.setOnClickListener(v -> answerSelect(4));
+    }
+
+    private void answerSelect(int whichAns) {
+        answer1TextView.setBackgroundTintList(null);
+        answer2TextView.setBackgroundTintList(null);
+        answer3TextView.setBackgroundTintList(null);
+        answer4TextView.setBackgroundTintList(null);
+
+        answer1TextView.setTextColor(Color.parseColor("#353635"));
+        answer2TextView.setTextColor(Color.parseColor("#353635"));
+        answer3TextView.setTextColor(Color.parseColor("#353635"));
+        answer4TextView.setTextColor(Color.parseColor("#353635"));
+
+        answer11TextView.setTextColor(Color.parseColor("#353635"));
+        answer22TextView.setTextColor(Color.parseColor("#353635"));
+        answer33TextView.setTextColor(Color.parseColor("#353635"));
+        answer44TextView.setTextColor(Color.parseColor("#353635"));
+
+        selectedView = whichAns;
+        selectedAnswer = String.valueOf(whichAns);
+        if (whichAns == 1) {
+            answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 2) {
+            answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 3) {
+            answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        } else if (whichAns == 4) {
+            answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
+        }
+    }
+}

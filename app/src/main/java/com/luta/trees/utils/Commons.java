@@ -171,6 +171,8 @@ public class Commons {
 
     /*Preferences*/
     public static final String userInfoAdded = "userInfoAdded";
+    public static final String isOnBoardingQuestionComplete = "isOnBoardingQuestionComplete";
+    public static final String isOnBoardingVideoComplete = "isOnBoardingVideoComplete";
     public static final String furnaceAdded = "furnaceAdded";
     public static final String furnaceBuilding = "furnaceBuilding";
     public static final String furnaceBuildingIndex = "furnaceBuildingIndex";
@@ -197,6 +199,8 @@ public class Commons {
     public static final String dynamicLink = "https://treeCanada.page.link";
     public static final String androidPackage = "com.luta.trees";
     public static final String androidPlayStoreLink = "https://play.google.com/store/apps/details?id=com.luta.trees";
+
+    public static final String demoVideoUrl = "https://videos.pexels.com/video-files/3959544/3959544-hd_1080_2048_25fps.mp4";
     public static final String iOSBundleId = "com.tree-canada.ios";
     public static final String iOSFallBackUrl = "https://apps.apple.com/us/app/tree-canada-carbon-tracker/id1607156176";
     public static final String iOSStoreId = "1607156176";

@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.demoVideoUrl;
+
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -7,6 +9,7 @@ import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -36,13 +39,34 @@ public class Splash extends AppCompatActivity {
                 finish();
                 return;
             } else if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
-                if (!userInfoAdded) {
-                    Intent intent = new Intent(this, UserInformationScreen.class);
-                    startActivity(intent);
-                    finish();
-                    return;
+                if (BuildConfig.FLAVOR.equals("Rogers")) {
+                    boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                    if (!isOnBoardingVideoComplete) {
+                        Intent intent = new Intent(this, VideoScreen.class);
+                        intent.putExtra("url", demoVideoUrl);
+                        intent.putExtra("isFromOnBoarding", true);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    }
+
+                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                    if (!isOnBoardingQuestionComplete) {
+                        Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    }
+                } else {
+                    boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+                    if (!userInfoAdded) {
+                        Intent intent = new Intent(this, UserInformationScreen.class);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    }
                 }
+
                 // comment by Parth
 
                 /*boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
