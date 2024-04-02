@@ -1920,7 +1920,7 @@ public class BaseActivity extends AppCompatActivity {
 
 
             if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
-                if (BuildConfig.FLAVOR.equals("Rogers")) {
+                /*if (BuildConfig.FLAVOR.equals("Rogers")) {
                     Intent intent = new Intent(this, VideoScreen.class);
                     intent.putExtra("url", demoVideoUrl);
                     intent.putExtra("isFromOnBoarding", true);
@@ -1928,14 +1928,14 @@ public class BaseActivity extends AppCompatActivity {
                     startActivity(intent);
                     finish();
 
-                } else {
+                } else {*/
                     Intent intent = new Intent(this, ProfileImageScreen.class);
                     intent.putExtra("userModel", userModel);
                     intent.putExtra("isSignup", true);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                     finish();
-                }
+                //}
 
             } else {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();

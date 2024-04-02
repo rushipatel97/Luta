@@ -1,5 +1,6 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.isFromCanada;
 
 import android.app.Activity;
@@ -206,14 +207,21 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
            /* Intent intent = new Intent(UserInformationScreen.this, FurnaceControlV1.class);
             //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);*/
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+
+            Intent intent = new Intent(this, VideoScreen.class);
+            intent.putExtra("url", demoVideoUrl);
+            intent.putExtra("isFromOnBoarding", true);
+            startActivity(intent);
+            finish();
+
+            /*Intent intent = new Intent(this, RBCHomeScreen.class);
             if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                 intent = getHomeIntent(intent);
             } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
                 intent = getHomeIntent(intent);
             }
             startActivity(intent);
-            finish();
+            finish();*/
         }
     }
     private Intent getHomeIntent(Intent home) {

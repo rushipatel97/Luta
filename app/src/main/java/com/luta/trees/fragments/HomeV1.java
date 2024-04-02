@@ -57,13 +57,13 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel4 = view.findViewById(R.id.rel4);
         RelativeLayout rel111 = view.findViewById(R.id.rel111);
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
-        if (BuildConfig.FLAVOR.equals("Rogers")) {
+        /*if (BuildConfig.FLAVOR.equals("Rogers")) {
             rel5.setVisibility(View.VISIBLE);
             rel5.setOnClickListener(v -> {
                 Intent intent = new Intent(getActivity(), PlacementScreen.class);
                 startActivity(intent);
             });
-        }
+        }*/
         /*valueTextView = view.findViewById(R.id.totalImpactTextView);
         valueTextView1 = view.findViewById(R.id.netImpactTextView);
 

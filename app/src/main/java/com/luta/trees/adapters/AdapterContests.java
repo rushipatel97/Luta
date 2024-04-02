@@ -118,16 +118,15 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
 
         holder.startBoardButton.setOnClickListener(v -> {
             if (isActive == 1) {
-                if (BuildConfig.FLAVOR.equals("Rogers")) {
+                /*if (BuildConfig.FLAVOR.equals("Rogers")) {
                     Intent intent = new Intent(context, EducationScreen.class);
                     intent.putExtra("contestModel", contestModel);
                     context.startActivity(intent);
-                }else {
+                } else {*/
                     Intent intent = new Intent(context, ContestQuestionScreen.class);
                     intent.putExtra("contestModel", contestModel);
                     context.startActivity(intent);
-                }
-
+                //}
             }
         });
     }

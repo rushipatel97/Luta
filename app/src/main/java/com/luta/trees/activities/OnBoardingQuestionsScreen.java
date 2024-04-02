@@ -2,32 +2,25 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.showSnackbar;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.appcompat.widget.AppCompatButton;
-
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.os.CountDownTimer;
 import android.view.View;
-import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+
+import androidx.appcompat.widget.AppCompatButton;
 
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.ContestQuestionModel;
 import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.OnBoardingQuestionModel;
-import com.luta.trees.models.PostModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 
 public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseInterface {
@@ -40,7 +33,6 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
     private TextView answer22TextView;
     private TextView answer33TextView;
     private TextView answer44TextView;
-    private AppCompatButton nextButton;
     private RelativeLayout mainRelativeLayout;
     private int index = 0;
     private String selectedAnswer = "";
@@ -67,7 +59,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         answer22TextView = findViewById(R.id.answer22TextView);
         answer33TextView = findViewById(R.id.answer33TextView);
         answer44TextView = findViewById(R.id.answer44TextView);
-        nextButton = findViewById(R.id.nextButton);
+        AppCompatButton nextButton = findViewById(R.id.nextButton);
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
 
         nextButton.setOnClickListener(v -> {
