@@ -1,0 +1,107 @@
+package com.luta.trees.models;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+
+import com.google.gson.JsonArray;
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.luta.trees.utils.Commons;
+
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Date;
+
+public class ChallengesModel implements Parcelable {
+
+    public int id;
+    public String challenge_name;
+    public String challenge_description;
+    public String challenge_cover_image;
+    public long challenge_start_date;
+    public long challenge_end_date;
+
+    public String start_date;
+    public String end_Date;
+    public ChallengesModel() {
+    }
+
+    public ChallengesModel( String challenge_name, String challenge_description, String challenge_cover_image, String start_date, String end_Date) {
+        this.challenge_name = challenge_name;
+        this.challenge_description = challenge_description;
+        this.challenge_cover_image = challenge_cover_image;
+        this.start_date = start_date;
+        this.end_Date = end_Date;
+    }
+
+    public static ArrayList<ChallengesModel> getChallenges(JsonElement jsonElement) {
+        ArrayList<ChallengesModel> dealsModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            JsonArray jsonArray = jsonElement.getAsJsonArray();
+            for (int i = 0; i < jsonArray.size(); i++) {
+                ChallengesModel dealsModel = new ChallengesModel();
+                dealsModel.decodeJson(jsonArray.get(i).getAsJsonObject());
+                dealsModels.add(dealsModel);
+            }
+        }
+        return dealsModels;
+    }
+
+    private void decodeJson(JsonObject jsonObject) {
+        id = Commons.getJsonInt(jsonObject, "id");
+        challenge_name = Commons.getJsonString(jsonObject, "challenge_name");
+        challenge_description = Commons.getJsonString(jsonObject, "challenge_description");
+        challenge_cover_image = Commons.getJsonString(jsonObject, "challenge_cover_image");
+        challenge_start_date = Commons.getJsonLong(jsonObject, "challenge_start_date");
+        challenge_end_date = Commons.getJsonLong(jsonObject, "challenge_end_date");
+
+        SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
+        start_date = formatter.format(new Date(challenge_start_date * 1000));
+        end_Date = formatter.format(new Date(challenge_end_date * 1000));
+    }
+
+    @Override
+    public int describeContents() {
+        return 0;
+    }
+
+    @Override
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeInt(this.id);
+        dest.writeString(this.challenge_name);
+        dest.writeString(this.challenge_description);
+        dest.writeString(this.challenge_cover_image);
+        dest.writeLong(this.challenge_start_date);
+        dest.writeLong(this.challenge_end_date);
+    }
+
+    public void readFromParcel(Parcel source) {
+        this.id = source.readInt();
+        this.challenge_name = source.readString();
+        this.challenge_description = source.readString();
+        this.challenge_cover_image = source.readString();
+        this.challenge_start_date = source.readLong();
+        this.challenge_end_date = source.readLong();
+    }
+
+    protected ChallengesModel(Parcel in) {
+        this.id = in.readInt();
+        this.challenge_name = in.readString();
+        this.challenge_description = in.readString();
+        this.challenge_cover_image = in.readString();
+        this.challenge_start_date = in.readLong();
+        this.challenge_end_date = in.readLong();
+    }
+
+    public static final Creator<ChallengesModel> CREATOR = new Creator<ChallengesModel>() {
+        @Override
+        public ChallengesModel createFromParcel(Parcel source) {
+            return new ChallengesModel(source);
+        }
+
+        @Override
+        public ChallengesModel[] newArray(int size) {
+            return new ChallengesModel[size];
+        }
+    };
+}

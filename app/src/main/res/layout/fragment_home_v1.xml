@@ -383,12 +383,12 @@
                 android:layout_height="120dp"
                 android:layout_below="@+id/rel1"
                 android:layout_marginStart="20dp"
-                android:visibility="gone"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/rect_background"
                 android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
+                android:gravity="center|start"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView5"
@@ -526,10 +526,60 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:id="@+id/rel22"
+                android:id="@+id/rel6"
                 android:layout_width="match_parent"
                 android:layout_height="120dp"
                 android:layout_below="@+id/rel111"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:visibility="gone"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/rect_background"
+                android:backgroundTint="@color/appColor"
+                android:gravity="center|start">
+
+                <ImageView
+                    android:id="@+id/imageView6"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appColor"
+                    android:contentDescription="@string/app_name"
+                    android:padding="18dp"
+                    android:src="@drawable/ic_challenges"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/challengesTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/imageView6"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_challenges"
+                    android:textColor="@color/black"
+                    android:textSize="20dp" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/challengesTextView"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/imageView6"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center"
+                    android:text="@string/str_challenges"
+                    android:textColor="#5B5B5B"
+                    android:textSize="18dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rel22"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_below="@+id/rel6"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"

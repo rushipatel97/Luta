@@ -1065,4 +1065,6 @@
     <string name="str_ready_next">I Am Ready/Next</string>
     <string name="str_send_email">Send Email</string>
     <string name="str_video_info">Welcome to the EcoShift app.An app to help you learn about your energy transition oppertunity.</string>
+    <string name="str_join">Join</string>
+    <string name="str_challenges">Challenges</string>
 </resources>
