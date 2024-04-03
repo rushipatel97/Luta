@@ -78,6 +78,7 @@ import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.AddChallengesModel;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.AutoMobileAuditModel;
@@ -1364,6 +1365,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void addChallenges(Context context, AddChallengesModel addChallengesModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.serviceCall("addUserChallengeEntry", authToken, addChallengesModel, language);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void addQuestionV1(Context context, QuestionModel questionModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1651,11 +1662,27 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void getChallenge(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getChallenge", authToken, language);
+        servicecall(context, call, tag);
+    }
+
+
     public void getContestQuestion(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestQuestion?contestId=" + contestId, authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void getParticipants(Context context, int challengeId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getparticipantslist?fk_challenge_id=" + challengeId, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1929,12 +1956,12 @@ public class BaseActivity extends AppCompatActivity {
                     finish();
 
                 } else {*/
-                    Intent intent = new Intent(this, ProfileImageScreen.class);
-                    intent.putExtra("userModel", userModel);
-                    intent.putExtra("isSignup", true);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                    finish();
+                Intent intent = new Intent(this, ProfileImageScreen.class);
+                intent.putExtra("userModel", userModel);
+                intent.putExtra("isSignup", true);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
                 //}
 
             } else {

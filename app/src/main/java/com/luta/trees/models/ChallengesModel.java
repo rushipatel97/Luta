@@ -23,6 +23,8 @@ public class ChallengesModel implements Parcelable {
 
     public String start_date;
     public String end_Date;
+
+    public String status;
     public ChallengesModel() {
     }
 
@@ -52,6 +54,7 @@ public class ChallengesModel implements Parcelable {
         challenge_name = Commons.getJsonString(jsonObject, "challenge_name");
         challenge_description = Commons.getJsonString(jsonObject, "challenge_description");
         challenge_cover_image = Commons.getJsonString(jsonObject, "challenge_cover_image");
+        status = Commons.getJsonString(jsonObject, "userstatus");
         challenge_start_date = Commons.getJsonLong(jsonObject, "challenge_start_date");
         challenge_end_date = Commons.getJsonLong(jsonObject, "challenge_end_date");
 
@@ -71,6 +74,7 @@ public class ChallengesModel implements Parcelable {
         dest.writeString(this.challenge_name);
         dest.writeString(this.challenge_description);
         dest.writeString(this.challenge_cover_image);
+        dest.writeString(this.status);
         dest.writeLong(this.challenge_start_date);
         dest.writeLong(this.challenge_end_date);
     }
@@ -80,6 +84,7 @@ public class ChallengesModel implements Parcelable {
         this.challenge_name = source.readString();
         this.challenge_description = source.readString();
         this.challenge_cover_image = source.readString();
+        this.status = source.readString();
         this.challenge_start_date = source.readLong();
         this.challenge_end_date = source.readLong();
     }
@@ -89,6 +94,7 @@ public class ChallengesModel implements Parcelable {
         this.challenge_name = in.readString();
         this.challenge_description = in.readString();
         this.challenge_cover_image = in.readString();
+        this.status = in.readString();
         this.challenge_start_date = in.readLong();
         this.challenge_end_date = in.readLong();
     }

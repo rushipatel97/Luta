@@ -1,6 +1,7 @@
 package com.luta.trees.interfaces;
 
 import com.google.gson.JsonElement;
+import com.luta.trees.models.AddChallengesModel;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.AutoMobileAuditModel;
@@ -59,6 +60,8 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel, @Header("applanguage") String applanguage);
+    @POST
+    Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AddChallengesModel addChallengesModel, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> signUpApiCall(@Url String url, @Body UserModel userModel, @Header("applanguage") String applanguage);

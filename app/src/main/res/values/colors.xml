@@ -41,5 +41,6 @@
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
     <color name="cardBgColor">#FFE6FBF3</color>
+    <color name="challengeCardBgColor">#FFE6FBF3</color>
     <color name="videoTextBgColor">#3F4044</color>
 </resources>

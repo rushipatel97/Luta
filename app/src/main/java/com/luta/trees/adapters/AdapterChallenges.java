@@ -1,26 +1,22 @@
 package com.luta.trees.adapters;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatButton;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
-import com.luta.trees.activities.ContestLeaderboard;
-import com.luta.trees.activities.ContestQuestionScreen;
-import com.luta.trees.interfaces.FollowUnfollowInterface;
+import com.luta.trees.activities.ParticipantsScreen;
 import com.luta.trees.interfaces.JoinChallenge;
 import com.luta.trees.models.ChallengesModel;
-import com.luta.trees.models.ContestModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -28,7 +24,7 @@ import java.util.ArrayList;
 public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.MyViewHolder> {
 
     private final Context context;
-    private final ArrayList<ChallengesModel> models;
+    private ArrayList<ChallengesModel> models;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private RoundedImageView imageView;
@@ -37,6 +33,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         private TextView endDateTextView;
         private TextView descriptionTextView;
         private AppCompatButton joinButton;
+        private AppCompatButton participantsButton;
 
         MyViewHolder(View view) {
             super(view);
@@ -46,6 +43,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             endDateTextView = view.findViewById(R.id.endDateTextView);
             descriptionTextView = view.findViewById(R.id.descriptionTextView);
             joinButton = view.findViewById(R.id.joinButton);
+            participantsButton = view.findViewById(R.id.participantsButton);
         }
     }
 
@@ -65,15 +63,29 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ChallengesModel challengesModel = models.get(position);
 
-       // Glide.with(context).load(challengesModel.challenge_cover_image).into(holder.imageView);
+        Glide.with(context).load(challengesModel.challenge_cover_image).into(holder.imageView);
 
         holder.titleTextView.setText(challengesModel.challenge_name);
         holder.startDateTextView.setText(challengesModel.start_date);
         holder.endDateTextView.setText(challengesModel.end_Date);
         holder.descriptionTextView.setText(challengesModel.challenge_description);
+        if (challengesModel.status.equalsIgnoreCase("0")) {
+            holder.joinButton.setVisibility(View.VISIBLE);
+            holder.joinButton.setText(context.getResources().getString(R.string.str_join));
+        } else if (challengesModel.status.equalsIgnoreCase("1")) {
+            holder.joinButton.setVisibility(View.VISIBLE);
+            holder.joinButton.setText(context.getResources().getString(R.string.str_forfeit));
+        } else {
+            holder.joinButton.setVisibility(View.GONE);
+        }
         holder.joinButton.setOnClickListener(v -> {
             JoinChallenge joinChallenge = (JoinChallenge) context;
-            joinChallenge.joinChallenges();
+            joinChallenge.joinChallenges(challengesModel.id, challengesModel.status);
+        });
+        holder.participantsButton.setOnClickListener(v -> {
+            Intent intent = new Intent(context, ParticipantsScreen.class);
+            intent.putExtra("challengeId", challengesModel.id);
+            context.startActivity(intent);
         });
 
     }
@@ -82,5 +94,12 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     public int getItemCount() {
         return models.size();
     }
+
+    @SuppressLint("NotifyDataSetChanged")
+    public void updateView(ArrayList<ChallengesModel> models) {
+        this.models = models;
+        notifyDataSetChanged();
+    }
+
 
 }

@@ -1001,4 +1001,8 @@
     <string name="str_video_info">Bienvenue sur lapplication EcoShift. Une application pour vous aider à en savoir plus sur votre opportunité de transition énergétique.</string>
     <string name="str_join">Rejoindre</string>
     <string name="str_challenges">Défis</string>
+    <string name="str_forfeit">Déclarer forfait</string>
+    <string name="str_participants">Participantes</string>
+    <string name="str_no_challenges">Aucun défi disponible!</string>
+    <string name="str_no_participants">Aucun participant disponible!</string>
 </resources>

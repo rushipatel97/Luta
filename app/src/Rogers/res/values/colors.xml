@@ -39,6 +39,7 @@
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
     <color name="cardBgColor">#F8F8C9C6</color>
+    <color name="challengeCardBgColor">#F8F8E5E5</color>
     <color name="notificationColor">#DA291C</color>
     <color name="videoTextBgColor">#3F4044</color>
     <color name="badgeTextColor">#FFFFFF</color>

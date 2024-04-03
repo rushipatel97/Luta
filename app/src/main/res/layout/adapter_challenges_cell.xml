@@ -8,7 +8,7 @@
     android:layout_marginEnd="15dp"
     android:layout_marginBottom="10dp"
     android:minHeight="75dp"
-    app:cardBackgroundColor="@color/cardBgColor"
+    app:cardBackgroundColor="@color/challengeCardBgColor"
     app:cardCornerRadius="15dp"
     app:cardElevation="5dp">
 
@@ -26,12 +26,11 @@
                 android:id="@+id/imageView"
                 android:layout_width="50dp"
                 android:layout_height="50dp"
+                android:layout_centerVertical="true"
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:background="@color/grey3"
-                android:layout_centerVertical="true"
                 android:scaleType="centerCrop"
-                android:src="@drawable/embarrased"
                 android:visibility="visible"
                 app:riv_mutate_background="true"
                 app:riv_oval="true" />
@@ -165,6 +164,7 @@
             android:layout_below="@+id/linearLayout2"
             android:layout_centerVertical="true"
             android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
             android:text="@string/str_moody_march_quizy"
@@ -175,10 +175,11 @@
             android:id="@+id/linearLayoutUpcoming"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
             android:layout_below="@+id/descriptionTextView"
-            android:layout_marginTop="10dp"
-            android:layout_marginBottom="5dp"
-            android:weightSum="1">
+            android:layout_marginBottom="5dp">
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/joinButton"
@@ -187,9 +188,8 @@
                 android:layout_below="@+id/linearLayout2"
                 android:layout_centerHorizontal="true"
                 android:layout_marginHorizontal="10dp"
-                android:layout_marginStart="20dp"
                 android:layout_marginTop="5dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginEnd="10dp"
                 android:layout_marginBottom="10dp"
                 android:layout_toEndOf="@+id/imageView"
                 android:layout_weight="1"
@@ -201,6 +201,24 @@
                 android:textColor="@color/white"
                 android:textSize="14dp" />
 
+
+            <androidx.appcompat.widget.AppCompatButton
+                android:id="@+id/participantsButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_below="@+id/linearLayout2"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="5dp"
+                android:layout_marginBottom="10dp"
+                android:layout_toEndOf="@+id/imageView"
+                android:layout_weight="1"
+                android:background="@drawable/selected_button"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center"
+                android:text="@string/str_participants"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="14dp" />
         </androidx.appcompat.widget.LinearLayoutCompat>
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

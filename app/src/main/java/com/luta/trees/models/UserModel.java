@@ -102,6 +102,18 @@ public class UserModel implements Parcelable {
         return userModels;
     }
 
+    public static ArrayList<UserModel> getUserModelList3(JsonElement jsonElement) {
+        ArrayList<UserModel> userModels = new ArrayList<>();
+        if (jsonElement instanceof JsonArray) {
+            for (int i = 0; i < jsonElement.getAsJsonArray().size(); i++) {
+                UserModel userModel = new UserModel();
+                userModel.decodeJson(jsonElement.getAsJsonArray().get(i).getAsJsonObject());
+                userModels.add(userModel);
+            }
+        }
+        return userModels;
+    }
+
     public static ArrayList<UserModel> getUsersFollowList(JsonElement jsonElement, int which) {
         ArrayList<UserModel> userModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {

@@ -19,6 +19,7 @@ import androidx.appcompat.widget.AppCompatButton;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -188,8 +189,31 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             }
         } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
             PostModel postModel = PostModel.getPostal(jsonElement);
+            if (BuildConfig.FLAVOR.equalsIgnoreCase("Rogers")) {
+                if (notAnswered.get(index).question_knowledge_text.isEmpty() || notAnswered.get(index).question_knowledge_text.isBlank()) {
+                    if (isQuit) {
+                        finish();
+                        return;
+                    }
 
-            new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
+                    answerSelect(-1);
+
+                    index = index + 1;
+                    if (notAnswered.size() > index) {
+                        nextQuestionSet();
+                    } else {
+                        Intent intent = new Intent(this, ThankYouScreen.class);
+                        intent.putExtra("isFromContest", true);
+                        startActivity(intent);
+                        finish();
+                    }
+                } else {
+                    new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
+                }
+            } else {
+                new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
+            }
+
             selectedAnswer = "";
         }
     }

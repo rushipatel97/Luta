@@ -53,10 +53,24 @@
             android:id="@+id/challengesRv"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp"
             android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
+            android:overScrollMode="never"
+            android:paddingTop="10dp"
+            android:paddingBottom="10dp" />
+
+        <TextView
+            android:id="@+id/noDataTextView"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never"
+            android:text="@string/str_no_challenges"
+            android:textColor="@color/grey"
+            android:textSize="14dp"
+            android:visibility="gone" />
     </RelativeLayout>
 
 </RelativeLayout>

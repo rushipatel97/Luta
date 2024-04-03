@@ -1066,5 +1066,9 @@
     <string name="str_send_email">Send Email</string>
     <string name="str_video_info">Welcome to the EcoShift app.An app to help you learn about your energy transition oppertunity.</string>
     <string name="str_join">Join</string>
+    <string name="str_forfeit">Forfeit</string>
+    <string name="str_participants">Participants</string>
     <string name="str_challenges">Challenges</string>
+    <string name="str_no_challenges">No Challenges Available!</string>
+    <string name="str_no_participants">No Participants Available!</string>
 </resources>
