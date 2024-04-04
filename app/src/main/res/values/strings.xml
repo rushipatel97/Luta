@@ -700,7 +700,7 @@
     <string name="str_xxx">$xxx</string>
     <string name="str_make_payment">Make Payment</string>
     <string name="str_private">Private</string>
-    <string name="str_play_quizzes_amp_win"><![CDATA[Play Quizzes & Win]]></string>
+    <string name="str_play_quizzes_amp_win"><![CDATA[Play & Win]]></string>
     <string name="str_add_billing_address">Add Billing Address</string>
     <string name="str_rbc_com">\@rbc.com</string>
     <string name="str_billing_address">Billing Address</string>
@@ -1068,7 +1068,11 @@
     <string name="str_join">Join</string>
     <string name="str_forfeit">Forfeit</string>
     <string name="str_participants">Participants</string>
+    <string name="str_ongoing_challenges">Ongoing Challenges</string>
     <string name="str_challenges">Challenges</string>
     <string name="str_no_challenges">No Challenges Available!</string>
     <string name="str_no_participants">No Participants Available!</string>
+    <string name="str_dynamic_link">https://treeCanada.page.link</string>
+    <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png</string>
+
 </resources>

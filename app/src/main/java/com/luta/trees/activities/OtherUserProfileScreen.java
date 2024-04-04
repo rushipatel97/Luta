@@ -545,7 +545,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
-                .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
+                .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setDescription(badgeModel.badge_name)

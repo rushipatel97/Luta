@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.Handler;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -144,17 +145,23 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 mainRelativeLayout.setVisibility(View.VISIBLE);
             }
         } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
-            answerSelect(-1);
+            new Handler().postDelayed(new Runnable() {
+                @Override
+                public void run() {
+                    answerSelect(-1);
 
-            index = index + 1;
-            if (notAnswered.size() > index) {
-                nextQuestionSet();
-            } else {
-                LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
-                Intent intent = new Intent(this, RBCHomeScreen.class);
-                startActivity(intent);
-                finish();
-            }
+                    index = index + 1;
+                    if (notAnswered.size() > index) {
+                        nextQuestionSet();
+                    } else {
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                        startActivity(intent);
+                        finish();
+                    }
+                }
+            }, 1000);
+
         }
     }
 

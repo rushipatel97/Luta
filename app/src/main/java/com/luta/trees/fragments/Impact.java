@@ -604,7 +604,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         ProgressDialog progressDialog = ProgressDialog.show(getActivity());
         FirebaseDynamicLinks.getInstance().createDynamicLink()
                 .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
-                .setDomainUriPrefix(Commons.dynamicLink) // Set parameters
+                .setDomainUriPrefix(getActivity().getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setDescription(getString(R.string.str_carbon_neutral))

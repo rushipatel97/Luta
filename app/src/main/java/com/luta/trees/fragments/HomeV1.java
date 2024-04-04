@@ -27,6 +27,7 @@ import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
+import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -60,7 +61,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
-        if (BuildConfig.FLAVOR.equals("Rogers")) {
+        if (Commons.isRogersEnable()) {
             rel6.setVisibility(View.VISIBLE);
             rel6.setOnClickListener(v -> {
                 Intent intent = new Intent(getActivity(), ChallengesScreen.class);

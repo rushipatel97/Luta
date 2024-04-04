@@ -162,7 +162,7 @@ public class IntroScreens extends BaseActivity {
                 finish();
                 return;
             }
-            if (BuildConfig.FLAVOR.equals("Rogers")) {
+            if (Commons.isRogersEnable()) {
                 boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                 if (!isOnBoardingVideoComplete) {
                     Intent intent = new Intent(this, VideoScreen.class);

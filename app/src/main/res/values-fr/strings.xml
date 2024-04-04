@@ -563,7 +563,7 @@
     <string name="str_total_amount">Montant total</string>
     <string name="str_make_payment">Faire un paiement</string>
     <string name="str_private">Privé</string>
-    <string name="str_play_quizzes_amp_win"><![CDATA[Participez au quiz]]></string>
+    <string name="str_play_quizzes_amp_win"><![CDATA[Jouez et gagnez]]></string>
     <string name="str_add_billing_address">Ajouter une adresse de facturation</string>
     <string name="str_billing_address">Adresse de facturation</string>
     <string name="str_billing_details">Détails de facturation</string>
@@ -1000,9 +1000,11 @@
     <string name="str_send_email">Envoyer un e-mail</string>
     <string name="str_video_info">Bienvenue sur lapplication EcoShift. Une application pour vous aider à en savoir plus sur votre opportunité de transition énergétique.</string>
     <string name="str_join">Rejoindre</string>
+    <string name="str_ongoing_challenges">Défis permanents</string>
     <string name="str_challenges">Défis</string>
     <string name="str_forfeit">Déclarer forfait</string>
     <string name="str_participants">Participantes</string>
     <string name="str_no_challenges">Aucun défi disponible!</string>
     <string name="str_no_participants">Aucun participant disponible!</string>
+    <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705904291treeCanadaFrenchLogo.png</string>
 </resources>

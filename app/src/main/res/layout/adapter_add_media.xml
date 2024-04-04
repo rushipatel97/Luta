@@ -56,7 +56,8 @@
             android:layout_height="35dp"
             android:layout_centerHorizontal="true"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/addimage1" />
+            android:src="@drawable/addimage1"
+            android:tint="@color/add_media_icon"/>
 
         <ImageView
             android:layout_width="23dp"
@@ -66,7 +67,8 @@
             android:layout_marginEnd="-5dp"
             android:layout_marginBottom="-5dp"
             android:contentDescription="@string/app_name"
-            android:src="@drawable/addimage2" />
+            android:src="@drawable/addimage2"
+            android:tint="@color/add_media_icon"/>
 
         <TextView
             android:layout_width="wrap_content"

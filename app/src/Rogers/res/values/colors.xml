@@ -38,9 +38,15 @@
     <color name="grey3">#F5F5F5</color>
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
-    <color name="cardBgColor">#F8F8C9C6</color>
-    <color name="challengeCardBgColor">#F8F8E5E5</color>
+    <color name="cardBgColor">#F8E1DE</color>
+    <color name="challengeCardBgColor">#F8E1DE</color>
     <color name="notificationColor">#DA291C</color>
     <color name="videoTextBgColor">#3F4044</color>
     <color name="badgeTextColor">#FFFFFF</color>
+    <color name="total_imp_ytd">#DA291C</color>
+    <color name="total_imp_ytd_top_bg">#F8E1DE</color>
+    <color name="net_imp_ytd">#DA291C</color>
+    <color name="total_net_ytd_top_bg">#F8E1DE</color>
+    <color name="add_media_icon">#DA291C</color>
+    <color name="add_post_bg">#F8E1DE</color>
 </resources>

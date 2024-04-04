@@ -555,10 +555,11 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
                     android:layout_toEndOf="@+id/imageView6"
                     android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/str_challenges"
+                    android:gravity="left"
+                    android:text="@string/str_ongoing_challenges"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 
@@ -567,6 +568,7 @@
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/challengesTextView"
                     android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
                     android:layout_toEndOf="@+id/imageView6"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center"

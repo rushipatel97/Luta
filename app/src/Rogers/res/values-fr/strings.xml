@@ -162,7 +162,7 @@
     <string name="login_signup">Se connecter/S’inscrire</string>
     <string name="add_my_car">Ajouter ma voiture</string>
     <string name="change_password">Modifier le mot de passe</string>
-    <string name="refer_a_friend">Recommander à un ami</string>
+    <string name="refer_a_friend">Recommander à collègues</string>
     <string name="privacy_policy">Politique de protection des renseignements personnels</string>
     <string name="faqs">FAQ</string>
     <string name="contact_us">Nous contacter</string>
@@ -563,7 +563,7 @@
     <string name="str_total_amount">Montant total</string>
     <string name="str_make_payment">Faire un paiement</string>
     <string name="str_private">Privé</string>
-    <string name="str_play_quizzes_amp_win"><![CDATA[Participez au quiz]]></string>
+    <string name="str_play_quizzes_amp_win"><![CDATA[Jouez et gagnez]]></string>
     <string name="str_add_billing_address">Ajouter une adresse de facturation</string>
     <string name="str_billing_address">Adresse de facturation</string>
     <string name="str_billing_details">Détails de facturation</string>
@@ -858,7 +858,7 @@
     <string name="str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button">Plantez des arbres pour
     compenser votre impact en appuyant sur un simple bouton.</string>
     <string name="str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub">Partagez vos idées, vos photos ou vos vidéos et participez à des conversations sur la durabilité dans le forum communautaire.</string>
-    <string name="str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends">Participez à des quiz pour remporter des récompenses, améliorer vos connaissances et défier vos amis, votre famille ou vos collègues.</string>
+    <string name="str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends">Participez à des quiz pour remporter des récompenses, améliorer vos connaissances et défier vos amis, collègues.</string>
     <string name="str_verification_email_has_been_resent">Le courriel de vérification a été envoyé.</string>
     <string name="str_if_you_make_your_profile_private_other_users_will_not_be_able_to_see_your_posts_follow_you_or_make_groups_with_you_are_you_sure_you_want_to_make_your_profile_private">Si vous marquez votre profil comme privé, les autres utilisateurs ne pourront pas voir vos publications, vous suivre ou vous ajouter à des groupes. Voulez-vous vraiment marquer votre profil comme privé?</string>
     <string name="str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user">Si vous bloquez cette personne, vous ne pourrez plus voir ses publications, la suivre ou l’ajouter à des groupes. Voulez-vous bloquer cette personne?</string>
@@ -987,4 +987,5 @@
     <string name="str_days">Jours : </string>
     <string name="invite">Inviter</string>
     <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Rogers pour les dons de 20 $ ou plus.</string>
+    <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/17122375751024.png</string>
 </resources>
