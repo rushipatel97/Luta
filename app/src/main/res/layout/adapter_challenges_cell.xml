@@ -47,8 +47,129 @@
                 android:text="@string/str_moody_march_quizy"
                 android:textColor="@color/appColor"
                 android:textSize="18dp" />
+
+            <ImageView
+                android:id="@+id/shareIv"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:padding="2dp"
+                android:src="@drawable/share1" />
         </RelativeLayout>
 
+        <androidx.appcompat.widget.LinearLayoutCompat
+            android:id="@+id/linearLayout1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/linearLayout2"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical"
+            android:weightSum="2">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/noOfDaysTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@+id/priceTagMainLayout"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="end"
+                    android:text="@string/str_gift_hamper"
+                    android:textColor="@color/grey"
+                    android:textSize="16dp" />
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/priceTagMainLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/imageView1"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_marginStart="15dp"
+                        android:layout_toEndOf="@+id/imageView"
+                        android:padding="2dp"
+                        android:src="@drawable/daily"
+                        android:tint="@color/add_media_icon" />
+
+                    <TextView
+                        android:id="@+id/textTextView1"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7.5dp"
+                        android:layout_toEndOf="@+id/imageView"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|start"
+                        android:text="@string/str_no_of_days"
+                        android:textColor="@color/darkAppColor"
+                        android:textSize="18dp" />
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/rankingLinearLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7.5dp"
+                android:orientation="vertical">
+
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/incentiveLayout"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp">
+
+                    <ImageView
+                        android:id="@+id/imageView2"
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:layout_toEndOf="@+id/imageView"
+                        android:padding="2dp"
+                        android:src="@drawable/prize" />
+
+                    <TextView
+                        android:id="@+id/textTextView2"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="7.5dp"
+                        android:layout_toEndOf="@+id/imageView"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center|start"
+                        android:text="@string/str_incentives"
+                        android:textColor="@color/darkAppColor"
+                        android:textSize="18dp" />
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <TextView
+                    android:id="@+id/incentivesTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/incentiveLayout"
+                    android:layout_marginStart="48dp"
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="left"
+                    android:text="@string/str_16"
+                    android:textColor="@color/grey"
+                    android:textSize="16dp" />
+
+            </RelativeLayout>
+
+        </androidx.appcompat.widget.LinearLayoutCompat>
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/linearLayout2"
@@ -161,9 +282,10 @@
             android:id="@+id/descriptionTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/linearLayout2"
+            android:layout_below="@+id/linearLayout1"
             android:layout_centerVertical="true"
             android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="15dp"
             android:fontFamily="@font/poppins_regular"
             android:gravity="center|start"
@@ -171,30 +293,44 @@
             android:textColor="@color/grey"
             android:textSize="14dp" />
 
+        <TextView
+            android:id="@+id/daysCountTextView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/descriptionTextView"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="15dp"
+            android:visibility="visible"
+            android:fontFamily="@font/poppins_bold"
+            android:gravity="center"
+            android:text="@string/str_moody_march_quizy"
+            android:textColor="@color/appColor"
+            android:textSize="14dp" />
+
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/linearLayoutUpcoming"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="5dp"
+            android:layout_below="@+id/daysCountTextView"
             android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
             android:layout_marginEnd="15dp"
-            android:layout_below="@+id/descriptionTextView"
-            android:layout_marginBottom="5dp">
+            android:layout_marginBottom="10dp">
 
             <androidx.appcompat.widget.AppCompatButton
-                android:id="@+id/joinButton"
+                android:id="@+id/forfeitButton"
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_below="@+id/linearLayout2"
-                android:layout_marginTop="5dp"
                 android:layout_marginEnd="10dp"
-                android:layout_marginBottom="10dp"
                 android:layout_toEndOf="@+id/imageView"
                 android:layout_weight="1"
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center"
-                android:text="@string/str_join"
+                android:text="@string/str_forfeit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp" />
@@ -205,8 +341,6 @@
                 android:layout_width="0dp"
                 android:layout_height="40dp"
                 android:layout_below="@+id/linearLayout2"
-                android:layout_marginTop="5dp"
-                android:layout_marginBottom="10dp"
                 android:layout_toEndOf="@+id/imageView"
                 android:layout_weight="1"
                 android:background="@drawable/selected_button"
@@ -217,5 +351,21 @@
                 android:textColor="@color/white"
                 android:textSize="14dp" />
         </androidx.appcompat.widget.LinearLayoutCompat>
+
+        <androidx.appcompat.widget.AppCompatButton
+            android:id="@+id/joinButton"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_below="@+id/linearLayoutUpcoming"
+            android:layout_marginStart="15dp"
+            android:layout_marginEnd="15dp"
+            android:layout_marginBottom="15dp"
+            android:background="@drawable/selected_button"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="@string/str_start_challenges"
+            android:textAllCaps="false"
+            android:textColor="@color/white"
+            android:textSize="14dp" />
     </RelativeLayout>
 </androidx.cardview.widget.CardView>

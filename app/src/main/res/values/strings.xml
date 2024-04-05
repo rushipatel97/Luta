@@ -1073,6 +1073,10 @@
     <string name="str_no_challenges">No Challenges Available!</string>
     <string name="str_no_participants">No Participants Available!</string>
     <string name="str_dynamic_link">https://treeCanada.page.link</string>
+    <string name="str_incentives">Incentives</string>
+    <string name="str_no_of_days">Number of days</string>
+    <string name="str_challenge_day">Day %s of my challenge</string>
+    <string name="str_start_challenges">Start the Challenge</string>
     <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png</string>
-
+    <string name="str_challenges_share_msg">I am taking this challenge. Join me!</string>
 </resources>

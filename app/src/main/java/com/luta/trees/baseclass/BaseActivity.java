@@ -2338,4 +2338,48 @@ public class BaseActivity extends AppCompatActivity {
                     }
                 });
     }
+    public void createLinkForChallengesShare() {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        ProgressDialog progressDialog = ProgressDialog.show(this);
+        FirebaseDynamicLinks.getInstance().createDynamicLink()
+                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
+                .setSocialMetaTagParameters(
+                        new DynamicLink.SocialMetaTagParameters.Builder()
+                                .setDescription("")
+                                .setImageUrl(Uri.parse(this.getResources().getString(R.string.str_dynamic_link_share_img)))
+                                .build())
+                .setAndroidParameters(
+                        new DynamicLink.AndroidParameters.Builder(androidPackage)
+                                .setMinimumVersion(1)
+                                .setFallbackUrl(Uri.parse(androidPlayStoreLink))
+                                .build())
+                .setIosParameters(
+                        new DynamicLink.IosParameters.Builder(iOSBundleId)
+                                .setIpadBundleId(iOSBundleId)
+                                .setFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setIpadFallbackUrl(Uri.parse(iOSFallBackUrl))
+                                .setMinimumVersion("1.0")
+                                .setCustomScheme(dynamicLinkCustomScheme)
+                                .setAppStoreId(iOSStoreId)
+                                .build())
+                .buildShortDynamicLink()
+                .addOnCompleteListener(task -> {
+                    progressDialog.dismiss();
+                    if (task.isSuccessful()) {
+
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        postUserBadges(this, badgeModel, "badgeModel");
+
+                        String shortLink = task.getResult().getShortLink().toString();
+
+                        Intent shareIntent = new Intent();
+                        shareIntent.setAction(Intent.ACTION_SEND);
+                        shareIntent.setType("text/plain");
+                        shareIntent.putExtra(Intent.EXTRA_TEXT,getString(R.string.str_challenges_share_msg) + "\n" + shortLink);
+                        startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
+                    }
+                });
+    }
 }

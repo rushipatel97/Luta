@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -16,6 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.ParticipantsScreen;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.JoinChallenge;
 import com.luta.trees.models.ChallengesModel;
 import com.makeramen.roundedimageview.RoundedImageView;
@@ -33,8 +35,13 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         private TextView startDateTextView;
         private TextView endDateTextView;
         private TextView descriptionTextView;
+        private TextView noOfDaysTextView;
+        private TextView incentivesTextView;
+        private TextView daysCountTextView;
         private AppCompatButton joinButton;
+        private AppCompatButton forfeitButton;
         private AppCompatButton participantsButton;
+        private ImageView shareIv;
 
         MyViewHolder(View view) {
             super(view);
@@ -44,7 +51,12 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             endDateTextView = view.findViewById(R.id.endDateTextView);
             descriptionTextView = view.findViewById(R.id.descriptionTextView);
             joinButton = view.findViewById(R.id.joinButton);
+            forfeitButton = view.findViewById(R.id.forfeitButton);
             participantsButton = view.findViewById(R.id.participantsButton);
+            noOfDaysTextView = view.findViewById(R.id.noOfDaysTextView);
+            incentivesTextView = view.findViewById(R.id.incentivesTextView);
+            daysCountTextView = view.findViewById(R.id.daysCountTextView);
+            shareIv = view.findViewById(R.id.shareIv);
         }
     }
 
@@ -70,16 +82,30 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         holder.startDateTextView.setText(challengesModel.start_date);
         holder.endDateTextView.setText(challengesModel.end_Date);
         holder.descriptionTextView.setText(challengesModel.challenge_description);
+        holder.noOfDaysTextView.setText(challengesModel.number_of_days);
+        holder.incentivesTextView.setText(challengesModel.incentives);
         if (challengesModel.status.equalsIgnoreCase("0")) {
-            holder.joinButton.setVisibility(View.VISIBLE);
-            holder.joinButton.setText(context.getResources().getString(R.string.str_join));
+            holder.forfeitButton.setVisibility(View.GONE);
+            holder.joinButton.setText(context.getResources().getString(R.string.str_start_challenges));
         } else if (challengesModel.status.equalsIgnoreCase("1")) {
-            holder.joinButton.setVisibility(View.VISIBLE);
-            holder.joinButton.setText(context.getResources().getString(R.string.str_forfeit));
-        } else {
+            holder.forfeitButton.setVisibility(View.VISIBLE);
+            holder.daysCountTextView.setVisibility(View.VISIBLE);
             holder.joinButton.setVisibility(View.GONE);
+            String message = context.getResources().getString(R.string.str_challenge_day, String.valueOf(challengesModel.currentChallengeDay));
+            holder.daysCountTextView.setText(message);
+        } else {
+            holder.forfeitButton.setVisibility(View.GONE);
+            holder.joinButton.setVisibility(View.GONE);
+            holder.daysCountTextView.setVisibility(View.GONE);
         }
         holder.joinButton.setOnClickListener(v -> {
+            if (challengesModel.status.equalsIgnoreCase("0")) {
+                JoinChallenge joinChallenge = (JoinChallenge) context;
+                joinChallenge.joinChallenges(challengesModel.id, challengesModel.status);
+            }
+
+        });
+        holder.forfeitButton.setOnClickListener(v -> {
             JoinChallenge joinChallenge = (JoinChallenge) context;
             joinChallenge.joinChallenges(challengesModel.id, challengesModel.status);
         });
@@ -87,6 +113,9 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             Intent intent = new Intent(context, ParticipantsScreen.class);
             intent.putExtra("challengeId", challengesModel.id);
             context.startActivity(intent);
+        });
+        holder.shareIv.setOnClickListener(v -> {
+            ((BaseActivity) context).createLinkForChallengesShare();
         });
 
     }

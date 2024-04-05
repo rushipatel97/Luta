@@ -63,6 +63,7 @@ public class HomeV1 extends Fragment {
 
         if (Commons.isRogersEnable()) {
             rel6.setVisibility(View.VISIBLE);
+            rel22.setVisibility(View.GONE);
             rel6.setOnClickListener(v -> {
                 Intent intent = new Intent(getActivity(), ChallengesScreen.class);
                 startActivity(intent);

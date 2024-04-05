@@ -1007,4 +1007,9 @@
     <string name="str_no_challenges">Aucun défi disponible!</string>
     <string name="str_no_participants">Aucun participant disponible!</string>
     <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705904291treeCanadaFrenchLogo.png</string>
+    <string name="str_incentives">Des incitations</string>
+    <string name="str_no_of_days">Nombre de jours</string>
+    <string name="str_challenge_day">Jour %s de mon défi</string>
+    <string name="str_start_challenges">Commencez le défi</string>
+    <string name="str_challenges_share_msg">Je relève ce défi. Rejoins moi!</string>
 </resources>

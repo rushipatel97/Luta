@@ -64,6 +64,8 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface,
             if (challengesModelArrayList.isEmpty()) {
                 noDataTextView.setVisibility(View.VISIBLE);
             } else {
+                challengesModelArrayList.get(0).incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
+                challengesModelArrayList.get(0).number_of_days = "7 days";
                 adapterChallenges = new AdapterChallenges(this, challengesModelArrayList);
                 challengesRv.setLayoutManager(new LinearLayoutManager(this, RecyclerView.VERTICAL, false));
                 challengesRv.setAdapter(adapterChallenges);
@@ -75,6 +77,9 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface,
                 for (ChallengesModel challengesModel : challengesModelArrayList) {
                     if (challengesModel.id == addChallengesModel.fk_challenge_id) {
                         challengesModel.status = addChallengesModel.status;
+                        if (addChallengesModel.status.equalsIgnoreCase("1")) {
+                            challengesModel.currentChallengeDay = "1";
+                        }
                     }
                 }
                 adapterChallenges.updateView(challengesModelArrayList);
