@@ -25,6 +25,8 @@ import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.adapters.AdapterFeedQAndA;
+import com.luta.trees.adapters.AdapterMainFeedQAndA;
+import com.luta.trees.models.MainFeedModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.TrendingHashTagModel;
 import com.luta.trees.models.UserModel;
@@ -39,6 +41,7 @@ public class AskV1 extends Fragment {
     private RecyclerView recyclerView;
     private UserModel userModel;
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
+    public ArrayList<MainFeedModel> mainFeedModels = new ArrayList<>();
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
     private ChipGroup chipGroup;
     private View viewLine;
@@ -50,6 +53,7 @@ public class AskV1 extends Fragment {
     public boolean loading = true;
     public int totalitems = 0;
     private AdapterFeedQAndA adapterAskLutaCommunity;
+    private AdapterMainFeedQAndA adapterMainFeedQAndA;
     private RelativeLayout rel22;
 
     @Override
@@ -72,11 +76,18 @@ public class AskV1 extends Fragment {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
             startActivity(intent);
         });
+        if (Commons.isRogersEnable()) {
+            adapterMainFeedQAndA = new AdapterMainFeedQAndA(getActivity(), mainFeedModels, true);
+            mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
+            recyclerView.setLayoutManager(mLayoutManager);
+            recyclerView.setAdapter(adapterMainFeedQAndA);
+        } else {
+            adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
+            mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
+            recyclerView.setLayoutManager(mLayoutManager);
+            recyclerView.setAdapter(adapterAskLutaCommunity);
+        }
 
-        adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
-        mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
-        recyclerView.setLayoutManager(mLayoutManager);
-        recyclerView.setAdapter(adapterAskLutaCommunity);
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
@@ -91,8 +102,12 @@ public class AskV1 extends Fragment {
                             totalitems = totalItemCount;
                             loading = false;
                             pageNumber = pageNumber + 1;
+                            if (Commons.isRogersEnable()) {
+                                ((RBCHomeScreen) getActivity()).getMainFeed(getActivity(), pageNumber, getQuestionsLoadApi);
+                            } else {
+                                ((RBCHomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
+                            }
 
-                            ((RBCHomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
 
                         }
                     }
@@ -127,6 +142,20 @@ public class AskV1 extends Fragment {
         ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
     }
 
+    public void setMainFeedAdapter(ArrayList<MainFeedModel> mainFeedModels, UserModel userModel) {
+        this.userModel = userModel;
+
+        if (mainFeedModels.size() > 0) {
+            mainFeedModels.add(1, new MainFeedModel());
+        } else {
+            mainFeedModels.add(new MainFeedModel());
+        }
+        this.mainFeedModels.addAll(mainFeedModels);
+        adapterMainFeedQAndA.notifyDataSetChanged();
+
+        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
+    }
+
     public void setQuizContest(int count) {
         if (count > 0) {
             rel22.setVisibility(View.VISIBLE);
@@ -140,21 +169,45 @@ public class AskV1 extends Fragment {
         adapterAskLutaCommunity.notifyDataSetChanged();
     }
 
-    public void setConnections(ArrayList<UserModel> connectionsList) {
-        adapterAskLutaCommunity.connectionsList = connectionsList;
+    public void setMainFeedAdapterLoad(ArrayList<MainFeedModel> mainFeedModels, UserModel userModel) {
+        this.mainFeedModels.addAll(mainFeedModels);
+        adapterMainFeedQAndA.notifyDataSetChanged();
+    }
 
-        if (adapterAskLutaCommunity.adapterConnections != null) {
-            adapterAskLutaCommunity.adapterConnections.notifyDataSetChanged();
+    public void setConnections(ArrayList<UserModel> connectionsList) {
+        if (Commons.isRogersEnable()) {
+            adapterMainFeedQAndA.connectionsList = connectionsList;
+
+            if (adapterMainFeedQAndA.adapterConnections != null) {
+                adapterMainFeedQAndA.adapterConnections.notifyDataSetChanged();
+            }
+            adapterMainFeedQAndA.notifyDataSetChanged();
+        } else {
+            adapterAskLutaCommunity.connectionsList = connectionsList;
+
+            if (adapterAskLutaCommunity.adapterConnections != null) {
+                adapterAskLutaCommunity.adapterConnections.notifyDataSetChanged();
+            }
+            adapterAskLutaCommunity.notifyDataSetChanged();
         }
-        adapterAskLutaCommunity.notifyDataSetChanged();
+
     }
 
     public void setConnectionsLoad(ArrayList<UserModel> connectionsList) {
-        adapterAskLutaCommunity.connectionsList.addAll(connectionsList);
-        if (adapterAskLutaCommunity.adapterConnections != null) {
-            adapterAskLutaCommunity.adapterConnections.notifyItemRangeChanged(adapterAskLutaCommunity.connectionsList.size() - connectionsList.size(),
-                    adapterAskLutaCommunity.connectionsList.size());
+        if (Commons.isRogersEnable()) {
+            adapterMainFeedQAndA.connectionsList.addAll(connectionsList);
+            if (adapterMainFeedQAndA.adapterConnections != null) {
+                adapterMainFeedQAndA.adapterConnections.notifyItemRangeChanged(adapterMainFeedQAndA.connectionsList.size() - connectionsList.size(),
+                        adapterMainFeedQAndA.connectionsList.size());
+            }
+        } else {
+            adapterAskLutaCommunity.connectionsList.addAll(connectionsList);
+            if (adapterAskLutaCommunity.adapterConnections != null) {
+                adapterAskLutaCommunity.adapterConnections.notifyItemRangeChanged(adapterAskLutaCommunity.connectionsList.size() - connectionsList.size(),
+                        adapterAskLutaCommunity.connectionsList.size());
+            }
         }
+
     }
 
     public void setTrending(ArrayList<TrendingHashTagModel> trendingHashTagModels) {
@@ -203,30 +256,58 @@ public class AskV1 extends Fragment {
         super.onResume();
 
         if (Commons.isLikeUpdated || Commons.isCommentUpdated) {
-            if (adapterAskLutaCommunity != null && questionModels != null) {
-                for (int i = 0; i < questionModels.size(); i++) {
-                    if (questionModels.get(i).id == Commons.postId) {
-                        if (Commons.isLikeUpdated) {
-                            questionModels.get(i).likeCount = Commons.likeCount;
-                            questionModels.get(i).isLikeByYou = Commons.isLiked;
-                            adapterAskLutaCommunity.notifyItemChanged(i);
-                        }
-                        if (Commons.isCommentUpdated) {
-                            questionModels.get(i).replyCount = Commons.commentCount;
-                            adapterAskLutaCommunity.notifyItemChanged(i);
-                        }
-                        break;
+            if (Commons.isRogersEnable()) {
+                if (adapterMainFeedQAndA != null && mainFeedModels != null) {
+                    for (int i = 0; i < mainFeedModels.size(); i++) {
+                        if (mainFeedModels.get(i).questioninfo.id == Commons.postId) {
+                            if (Commons.isLikeUpdated) {
+                                mainFeedModels.get(i).questioninfo.likeCount = Commons.likeCount;
+                                mainFeedModels.get(i).questioninfo.isLikeByYou = Commons.isLiked;
+                                adapterMainFeedQAndA.notifyItemChanged(i);
+                            }
+                            if (Commons.isCommentUpdated) {
+                                mainFeedModels.get(i).questioninfo.replyCount = Commons.commentCount;
+                                adapterMainFeedQAndA.notifyItemChanged(i);
+                            }
+                            break;
 
+                        }
                     }
-                }
 
-                Commons.likeCount = 0;
-                Commons.commentCount = 0;
-                Commons.postId = 0;
-                Commons.isLikeUpdated = false;
-                Commons.isCommentUpdated = false;
-                Commons.isLiked = 0;
+                    Commons.likeCount = 0;
+                    Commons.commentCount = 0;
+                    Commons.postId = 0;
+                    Commons.isLikeUpdated = false;
+                    Commons.isCommentUpdated = false;
+                    Commons.isLiked = 0;
+                }
+            } else {
+                if (adapterAskLutaCommunity != null && questionModels != null) {
+                    for (int i = 0; i < questionModels.size(); i++) {
+                        if (questionModels.get(i).id == Commons.postId) {
+                            if (Commons.isLikeUpdated) {
+                                questionModels.get(i).likeCount = Commons.likeCount;
+                                questionModels.get(i).isLikeByYou = Commons.isLiked;
+                                adapterAskLutaCommunity.notifyItemChanged(i);
+                            }
+                            if (Commons.isCommentUpdated) {
+                                questionModels.get(i).replyCount = Commons.commentCount;
+                                adapterAskLutaCommunity.notifyItemChanged(i);
+                            }
+                            break;
+
+                        }
+                    }
+
+                    Commons.likeCount = 0;
+                    Commons.commentCount = 0;
+                    Commons.postId = 0;
+                    Commons.isLikeUpdated = false;
+                    Commons.isCommentUpdated = false;
+                    Commons.isLiked = 0;
+                }
             }
+
         }
     }
 }

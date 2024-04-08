@@ -72,6 +72,7 @@ import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.LikeModel;
+import com.luta.trees.models.MainFeedModel;
 import com.luta.trees.models.NotificationsModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.TrendingHashTagModel;
@@ -116,6 +117,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     public YeartodateModel yeartodateModel;
     public UserModel userModel;
     private ArrayList<QuestionModel> questionModels = new ArrayList<>();
+    private ArrayList<MainFeedModel> mainFeedModels = new ArrayList<>();
     public boolean isResourcesTab = false;
     public boolean isEditInterests = false;
     public boolean isInterestUpdated = false;
@@ -471,7 +473,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.loading = true;
                     ask.questionModels.clear();
                 }
-                getQuestionV1(this, 1, getQuestionsRefreshApi);
+                if (Commons.isRogersEnable()) {
+                    getMainFeed(this, 1, getQuestionsRefreshApi);
+                } else {
+                    getQuestionV1(this, 1, getQuestionsRefreshApi);
+                }
+
             } else {
                 counter();
             }
@@ -501,20 +508,40 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
-            questionModels = QuestionModel.getQuestionModels(jsonElement);
-
+            if (Commons.isRogersEnable()) {
+                mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
+            } else {
+                questionModels = QuestionModel.getQuestionModels(jsonElement);
+            }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
-            questionModels = QuestionModel.getQuestionModels(jsonElement);
-            if (ask != null) {
-                ask.questionModels.clear();
-                ask.setAdapter(questionModels, userModel);
+            if (Commons.isRogersEnable()) {
+                mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
+                if (ask != null) {
+                    ask.questionModels.clear();
+                    ask.setMainFeedAdapter(mainFeedModels, userModel);
+                }
+            } else {
+                questionModels = QuestionModel.getQuestionModels(jsonElement);
+                if (ask != null) {
+                    ask.questionModels.clear();
+                    ask.setAdapter(questionModels, userModel);
+                }
             }
+
         } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {
-            questionModels = QuestionModel.getQuestionModels(jsonElement);
-            if (ask != null) {
-                ask.setAdapterLoad(questionModels, userModel);
+            if (Commons.isRogersEnable()) {
+                mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
+                if (ask != null) {
+                    ask.setMainFeedAdapterLoad(mainFeedModels, userModel);
+                }
+            } else {
+                questionModels = QuestionModel.getQuestionModels(jsonElement);
+                if (ask != null) {
+                    ask.setAdapterLoad(questionModels, userModel);
+                }
             }
+
         } else if (apiTag.equalsIgnoreCase("yearTodate")) {
             yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
 
@@ -543,7 +570,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (ask != null) {
                 ask.setConnections(usersList);
             }
-        }  else if (apiTag.equalsIgnoreCase("usersuggestionLoadMore")) {
+        } else if (apiTag.equalsIgnoreCase("usersuggestionLoadMore")) {
             usersList = UserModel.getUserModelList(jsonElement);
 
             if (ask != null) {
@@ -685,7 +712,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 }
 
                 if (ask != null) {
-                    ask.setAdapter(questionModels, userModel);
+                    if (Commons.isRogersEnable()) {
+                        ask.setMainFeedAdapter(mainFeedModels, userModel);
+                    } else {
+                        ask.setAdapter(questionModels, userModel);
+                    }
+
                 }
                 return;
             }
@@ -716,7 +748,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 if (ask != null && ask.isAdded()) {
                     ask.setTrending(trendingHashTagModels);
-                    ask.setAdapter(questionModels, userModel);
+                    if (Commons.isRogersEnable()) {
+                        ask.setMainFeedAdapter(mainFeedModels, userModel);
+                    } else {
+                        ask.setAdapter(questionModels, userModel);
+                    }
                     ask.setQuizContest(count);
                 } else {
                     Intent intent = new Intent(this, RBCHomeScreen.class);
@@ -921,7 +957,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.loading = true;
                     ask.questionModels.clear();
                 }
-                getQuestionV1(this, 1, getQuestionsRefreshApi);
+                if (Commons.isRogersEnable()) {
+                    getMainFeed(this, 1, getQuestionsRefreshApi);
+                } else {
+                    getQuestionV1(this, 1, getQuestionsRefreshApi);
+                }
+
             }
         } else if (requestCode == 125 && resultCode == RESULT_OK) {
             if (data != null && data.getBooleanExtra("notSelected", false)) {
@@ -964,13 +1005,23 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            getQuestionV1(this, 1, getQuestionsApi);
+            if (Commons.isRogersEnable()) {
+                getMainFeed(this, 1, getQuestionsApi);
+            } else {
+                getQuestionV1(this, 1, getQuestionsApi);
+            }
+
             return;
         }
         progressDialog = ProgressDialog.show(this);
 
         getCarbonFootPrintAudit(this, getCarbonFootPrint);
-        getQuestionV1(this, 1, getQuestionsApi);
+        if (Commons.isRogersEnable()) {
+            getMainFeed(this, 1, getQuestionsApi);
+        } else {
+            getQuestionV1(this, 1, getQuestionsApi);
+        }
+
         listAlert(this, Commons.listAlerts);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);

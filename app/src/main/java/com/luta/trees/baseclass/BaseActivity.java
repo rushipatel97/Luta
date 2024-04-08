@@ -1345,6 +1345,22 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getMainFeed(Context context, int page, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call;
+            if (authToken == null || authToken.equalsIgnoreCase("")) {
+                call = apiService.getStatesServiceCall("getMainFeed" + "?page=" + page + "&recordsperpage=" + Commons.pageRecordSize, language);
+            } else {
+                call = apiService.getserviceCall("getMainFeed" + "?page=" + page + "&recordsperpage=" + Commons.pageRecordSize, authToken, language);
+            }
+
+            servicecall(context, call, tag);
+        }
+    }
+
     public void getQuestionById(Context context, int questionid, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1678,6 +1694,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestQuestion?contestId=" + contestId, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getParticipants(Context context, int challengeId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -2022,7 +2039,7 @@ public class BaseActivity extends AppCompatActivity {
                         new DynamicLink.SocialMetaTagParameters.Builder()
                                 .setTitle(title)
                                 .setDescription(description)
-                              //  .setImageUrl(Uri.parse(Commons.getSystemLanguage().equalsIgnoreCase("fr") ? dynamicLinkShareImageUrlFrench : dynamicLinkShareImageUrl))
+                                //  .setImageUrl(Uri.parse(Commons.getSystemLanguage().equalsIgnoreCase("fr") ? dynamicLinkShareImageUrlFrench : dynamicLinkShareImageUrl))
                                 .setImageUrl(Uri.parse(this.getResources().getString(R.string.str_dynamic_link_share_img)))
                                 .build())
                 .setNavigationInfoParameters(new DynamicLink.NavigationInfoParameters.Builder().setForcedRedirectEnabled(false).build())
@@ -2338,6 +2355,7 @@ public class BaseActivity extends AppCompatActivity {
                     }
                 });
     }
+
     public void createLinkForChallengesShare() {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
@@ -2377,7 +2395,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT,getString(R.string.str_challenges_share_msg) + "\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, getString(R.string.str_challenges_share_msg) + "\n" + shortLink);
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
