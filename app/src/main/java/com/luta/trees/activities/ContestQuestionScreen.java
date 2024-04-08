@@ -189,7 +189,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             }
         } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
             PostModel postModel = PostModel.getPostal(jsonElement);
-            if (BuildConfig.FLAVOR.equalsIgnoreCase("Rogers")) {
+            if (Commons.isRogersEnable()) {
                 if (notAnswered.get(index).question_knowledge_text.isEmpty() || notAnswered.get(index).question_knowledge_text.isBlank()) {
                     if (isQuit) {
                         finish();
@@ -251,10 +251,23 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer3TextView.setText(contestQuestionModel.answer_option_3);
         answer4TextView.setText(contestQuestionModel.answer_option_4);
 
+        if (Commons.isRogersEnable()) {
+            hideEmptyTextView(answer1TextView, contestQuestionModel.answer_option_1);
+            hideEmptyTextView(answer2TextView, contestQuestionModel.answer_option_2);
+            hideEmptyTextView(answer3TextView, contestQuestionModel.answer_option_3);
+            hideEmptyTextView(answer4TextView, contestQuestionModel.answer_option_4);
+        }
+
         answer1TextView.setOnClickListener(v -> answerSelect(1));
         answer2TextView.setOnClickListener(v -> answerSelect(2));
         answer3TextView.setOnClickListener(v -> answerSelect(3));
         answer4TextView.setOnClickListener(v -> answerSelect(4));
+    }
+
+    private void hideEmptyTextView(TextView textView, String answerOption) {
+        if (answerOption.isEmpty() || answerOption.isBlank()) {
+            textView.setVisibility(View.GONE);
+        }
     }
 
     private void answerSelect(int whichAns) {

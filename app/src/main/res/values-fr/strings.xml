@@ -1012,4 +1012,9 @@
     <string name="str_challenge_day">Jour %s de mon défi</string>
     <string name="str_start_challenges">Commencez le défi</string>
     <string name="str_challenges_share_msg">Je relève ce défi. Rejoins moi!</string>
+    <string name="str_iam_interested">Je suis intéressé</string>
+    <string name="str_view_details">Voir les détails</string>
+    <string name="str_my_departments">Mon département</string>
+    <string name="str_all">Tout</string>
+    <string name="str_no_data_found">Aucune donnée disponible</string>
 </resources>

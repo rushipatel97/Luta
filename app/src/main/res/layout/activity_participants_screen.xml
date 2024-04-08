@@ -44,10 +44,58 @@
 
     </RelativeLayout>
 
+    <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+        android:id="@+id/tabsView"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_below="@id/topLayout"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginStart="15dp"
+        android:layout_marginTop="25dp"
+        android:layout_marginEnd="15dp"
+        app:borderColor="@color/white"
+        app:borderWidth="1dp"
+        app:divider="@color/transperent"
+        app:dividerPadding="5dp"
+        app:dividerWidth="1dp"
+        app:position="0"
+        app:radius="5dp"
+        app:ripple="false"
+        app:selectedBackground="@drawable/selected_button">
+
+        <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:id="@+id/myDepartmentSegmented"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
+            android:layout_marginEnd="5dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:padding="10dp"
+            app:selectedTextColor="@color/white"
+            app:text="@string/str_my_departments"
+            app:textColor="#979797"
+            app:textSize="12dp" />
+
+        <com.addisonelliott.segmentedbutton.SegmentedButton
+            android:id="@+id/allSegmented"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginStart="5dp"
+            android:layout_weight="1"
+            android:fontFamily="@font/poppins_regular"
+            android:padding="10dp"
+            app:selectedTextColor="@color/white"
+            app:text="@string/str_all"
+            app:textColor="#979797"
+            app:textSize="12dp" />
+
+    </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/topLayout">
+        android:layout_below="@id/tabsView">
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/participantsRv"

@@ -1,6 +1,5 @@
 package com.luta.trees.adapters;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,15 +7,11 @@ import android.view.ViewGroup;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatButton;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
-import com.luta.trees.interfaces.JoinChallenge;
-import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.UserModel;
-import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
 

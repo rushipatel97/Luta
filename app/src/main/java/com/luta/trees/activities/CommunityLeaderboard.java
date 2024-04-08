@@ -223,7 +223,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
                 rankingsTextView.setText("NA");
                 userNameTextView.setText("-");
-                rankChangeTextView.setText( "-");
+                rankChangeTextView.setText("-");
 
                 Glide.with(this).load("").placeholder(R.drawable.default_user).into(userImageView);
                 followersTextView.setText(getResources().getString(R.string.str_0_followers));
@@ -281,7 +281,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             adapterLeaderboardUsers.which = which;
             if (oldPos > -1 && newPos > oldPos) {
                 adapterLeaderboardUsers.notifyItemRangeChanged(oldPos, newPos);
-            }else{
+            } else {
                 adapterLeaderboardUsers.notifyDataSetChanged();
             }
         }
@@ -489,7 +489,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         }/* else if (tabsView.getPosition() == 1) {
             getBranchesLeaderboard(this, pageNumber, "weeklyleaderboard");
         }*/ else if (tabsView.getPosition() == 1) {
-            getIndividuals(this, pageNumber, groupId,"alltimeleaderboard");
+            getIndividuals(this, pageNumber, groupId, "alltimeleaderboard");
         }
     }
 }

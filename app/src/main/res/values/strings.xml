@@ -1079,4 +1079,11 @@
     <string name="str_start_challenges">Start the Challenge</string>
     <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png</string>
     <string name="str_challenges_share_msg">I am taking this challenge. Join me!</string>
+    <string name="str_iam_interested">I Am Interested</string>
+    <string name="str_view_details">View Details</string>
+    <string name="str_my_departments">My Department</string>
+    <string name="str_all">All</string>
+    <string name="str_no_data_found">No Data Found</string>
+    <string name="str_start_date">Start Date</string>
+    <string name="str_end_date">End Date</string>
 </resources>

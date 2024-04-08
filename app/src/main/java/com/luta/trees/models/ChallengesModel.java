@@ -22,7 +22,6 @@ public class ChallengesModel implements Parcelable {
     public long challenge_start_date;
     public long challenge_end_date;
     public long challengeJoinedTimestamp;
-
     public String start_date;
     public String currentChallengeDay;
     public String end_Date;
@@ -55,7 +54,7 @@ public class ChallengesModel implements Parcelable {
         return dealsModels;
     }
 
-    private void decodeJson(JsonObject jsonObject) {
+    public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         challenge_name = Commons.getJsonString(jsonObject, "challenge_name");
         challenge_description = Commons.getJsonString(jsonObject, "challenge_description");
@@ -94,6 +93,9 @@ public class ChallengesModel implements Parcelable {
         dest.writeString(this.number_of_days);
         dest.writeString(this.status);
         dest.writeString(this.incentives);
+        dest.writeString(this.start_date);
+        dest.writeString(this.end_Date);
+        dest.writeString(this.currentChallengeDay);
         dest.writeLong(this.challenge_start_date);
         dest.writeLong(this.challenge_end_date);
         dest.writeLong(this.challengeJoinedTimestamp);
@@ -106,6 +108,9 @@ public class ChallengesModel implements Parcelable {
         this.challenge_cover_image = source.readString();
         this.status = source.readString();
         this.incentives = source.readString();
+        this.start_date = source.readString();
+        this.end_Date = source.readString();
+        this.currentChallengeDay = source.readString();
         this.number_of_days = source.readString();
         this.challenge_start_date = source.readLong();
         this.challenge_end_date = source.readLong();
@@ -119,7 +124,10 @@ public class ChallengesModel implements Parcelable {
         this.challenge_cover_image = in.readString();
         this.status = in.readString();
         this.incentives = in.readString();
+        this.start_date = in.readString();
+        this.end_Date = in.readString();
         this.number_of_days = in.readString();
+        this.currentChallengeDay = in.readString();
         this.challenge_start_date = in.readLong();
         this.challenge_end_date = in.readLong();
         this.challengeJoinedTimestamp = in.readLong();
@@ -137,7 +145,7 @@ public class ChallengesModel implements Parcelable {
         }
     };
 
-    private String addDaySuffix(String date) {
+    public String addDaySuffix(String date) {
         if (date != null && !date.isEmpty()) {
             String[] parts = date.split(" ");
             if (parts.length >= 2) {
