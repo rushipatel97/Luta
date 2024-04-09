@@ -13,6 +13,7 @@
     <color name="hint">#A0AFA8</color>
     <color name="black">#000000</color>
     <color name="blackShade1">#0d0d0d</color>
+    <color name="blackShade2">#464646</color>
     <color name="forgotPassword">#000100</color>
     <color name="grey">#7A7B7B</color>
     <color name="transperent">#00000000</color>

@@ -102,7 +102,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(mainFeedModel.challengeinfo.challenge_name + " " + context.getResources().getString(R.string.str_joined_challenge));
+            String message = context.getResources().getString(R.string.str_joined_challenge, String.valueOf(mainFeedModel.challengeinfo.challenge_name));
+            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
@@ -135,7 +136,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(mainFeedModel.challengeinfo.challenge_name + " "+context.getResources().getString(R.string.str_new_challenge));
+            String message = context.getResources().getString(R.string.str_new_challenge, String.valueOf(mainFeedModel.challengeinfo.challenge_name));
+            ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(message);
             ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
                 Intent intent = new Intent(context, ChallengesScreen.class);
                 context.startActivity(intent);
