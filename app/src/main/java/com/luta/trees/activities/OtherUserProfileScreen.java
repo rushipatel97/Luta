@@ -51,6 +51,7 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterBadges;
 import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.LikeApi;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
@@ -65,7 +66,7 @@ import java.util.ArrayList;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
-public class OtherUserProfileScreen extends BaseActivity implements ResponseInterface, AdapterFeedQAndA.LikeApi {
+public class OtherUserProfileScreen extends BaseActivity implements ResponseInterface, /*AdapterFeedQAndA.*/LikeApi {
 
     private TextView userNameTextView;
     private TextView designationTextView;

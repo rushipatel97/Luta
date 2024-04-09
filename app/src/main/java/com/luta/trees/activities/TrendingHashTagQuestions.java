@@ -13,6 +13,7 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.LikeApi;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.QuestionModel;
@@ -21,7 +22,7 @@ import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
-public class TrendingHashTagQuestions extends BaseActivity implements ResponseInterface, AdapterFeedQAndA.LikeApi {
+public class TrendingHashTagQuestions extends BaseActivity implements ResponseInterface, /*AdapterFeedQAndA.*/LikeApi {
 
     private RecyclerView recyclerView;
 

@@ -58,11 +58,13 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
 import com.luta.trees.adapters.AdapterFeedQAndA;
+import com.luta.trees.adapters.AdapterMainFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.AskV1;
 import com.luta.trees.fragments.HomeV1;
 import com.luta.trees.fragments.Impact;
 import com.luta.trees.fragments.More;
+import com.luta.trees.interfaces.LikeApi;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
@@ -89,8 +91,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
-        AdapterFeedQAndA.LikeApi {
-
+        LikeApi {
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
     private int position = 1;
@@ -472,6 +473,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.totalitems = 0;
                     ask.loading = true;
                     ask.questionModels.clear();
+                    ask.mainFeedModels.clear();
                 }
                 if (Commons.isRogersEnable()) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
@@ -518,7 +520,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (Commons.isRogersEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
-                    ask.questionModels.clear();
+                    ask.mainFeedModels.clear();
                     ask.setMainFeedAdapter(mainFeedModels, userModel);
                 }
             } else {
@@ -956,6 +958,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.totalitems = 0;
                     ask.loading = true;
                     ask.questionModels.clear();
+                    ask.mainFeedModels.clear();
                 }
                 if (Commons.isRogersEnable()) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);

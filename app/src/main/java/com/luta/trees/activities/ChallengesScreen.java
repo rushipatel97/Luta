@@ -16,6 +16,7 @@ import com.luta.trees.adapters.AdapterChallenges;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AddChallengesModel;
+import com.luta.trees.models.ChallengeInfoModel;
 import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.utils.LutaPreferences;
 
@@ -52,10 +53,10 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
             if (challengesModelArrayList.isEmpty()) {
                 noDataTextView.setVisibility(View.VISIBLE);
             } else {
-                challengesModelArrayList.get(0).incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                challengesModelArrayList.get(1).incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                challengesModelArrayList.get(0).number_of_days = "7 days";
-                challengesModelArrayList.get(1).number_of_days = "7 days";
+                for (ChallengesModel infoModel : challengesModelArrayList) {
+                    infoModel.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
+                    infoModel.number_of_days = "7 days";
+                }
                 adapterChallenges = new AdapterChallenges(this, challengesModelArrayList);
                 challengesRv.setLayoutManager(new LinearLayoutManager(this, RecyclerView.VERTICAL, false));
                 challengesRv.setAdapter(adapterChallenges);

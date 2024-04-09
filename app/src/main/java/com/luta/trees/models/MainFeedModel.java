@@ -1,5 +1,8 @@
 package com.luta.trees.models;
 
+import static com.luta.trees.models.ChallengeInfoModel.getChallengesInfo;
+import static com.luta.trees.models.UserCategoryInfoModel.userCategoryInfoModels;
+
 import android.os.Parcel;
 import android.os.Parcelable;
 
@@ -15,11 +18,16 @@ public class MainFeedModel implements Parcelable {
     public int fk_user_id1;
     public int fk_group_id;
     public int fk_reference_id;
+    public int isLikeByYou;
+    public int isDisLikeByYou;
     public String feed_type;
     public QuestionModel questioninfo = new QuestionModel();
     public ChallengesModel challengeinfo = new ChallengesModel();
+    public ChallengeInfoModel challengeentryinfo = new ChallengeInfoModel();
+    public ArrayList<ChallengeInfoModel> challengeentrywinnerinfo = new ArrayList<>();
 
     public UserModel user = new UserModel();
+    public long createdtimestamp;
 
     public MainFeedModel() {
     }
@@ -42,13 +50,24 @@ public class MainFeedModel implements Parcelable {
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
         fk_user_id1 = Commons.getJsonInt(jsonObject, "fk_user_id1");
         fk_group_id = Commons.getJsonInt(jsonObject, "fk_group_id");
+        isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
+        isDisLikeByYou = Commons.getJsonInt(jsonObject, "isDisLikeByYou");
         fk_reference_id = Commons.getJsonInt(jsonObject, "fk_reference_id");
         feed_type = Commons.getJsonString(jsonObject, "feed_type");
+        createdtimestamp = Commons.getJsonLong(jsonObject, "createdtimestamp");
         if (jsonObject.get("questioninfo") != null && !jsonObject.get("questioninfo").isJsonNull()) {
             questioninfo.decodeJson(jsonObject.get("questioninfo").getAsJsonObject());
         }
         if (jsonObject.get("challengeinfo") != null && !jsonObject.get("challengeinfo").isJsonNull()) {
             challengeinfo.decodeJson(jsonObject.get("challengeinfo").getAsJsonObject());
+        }
+        if (jsonObject.get("challengeentryinfo") != null && !jsonObject.get("challengeentryinfo").isJsonNull()) {
+            challengeentryinfo.decodeJson(jsonObject.get("challengeentryinfo").getAsJsonObject());
+        }
+        JsonArray jsonArrayUserCategory = Commons.getJsonArray(jsonObject, "challengeentrywinnerinfo");
+        challengeentrywinnerinfo = new ArrayList<>();
+        if (jsonArrayUserCategory != null) {
+            challengeentrywinnerinfo = getChallengesInfo(jsonArrayUserCategory);
         }
         if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
             user.decodeJson(jsonObject.get("user").getAsJsonObject());
@@ -77,10 +96,15 @@ public class MainFeedModel implements Parcelable {
         dest.writeInt(this.fk_user_id1);
         dest.writeInt(this.fk_group_id);
         dest.writeInt(this.fk_reference_id);
+        dest.writeInt(this.isLikeByYou);
+        dest.writeInt(this.isDisLikeByYou);
         dest.writeString(this.feed_type);
+        dest.writeLong(this.createdtimestamp);
         dest.writeParcelable(questioninfo, flags);
         dest.writeParcelable(challengeinfo, flags);
+        dest.writeParcelable(challengeentryinfo, flags);
         dest.writeParcelable(user, flags);
+        dest.writeTypedList(this.challengeentrywinnerinfo);
     }
 
     public void readFromParcel(Parcel source) {
@@ -88,10 +112,15 @@ public class MainFeedModel implements Parcelable {
         this.fk_user_id1 = source.readInt();
         this.fk_group_id = source.readInt();
         this.fk_reference_id = source.readInt();
+        this.isLikeByYou = source.readInt();
+        this.isDisLikeByYou = source.readInt();
         this.feed_type = source.readString();
+        this.createdtimestamp = source.readLong();
         this.questioninfo = source.readParcelable(QuestionModel.class.getClassLoader());
         this.challengeinfo = source.readParcelable(ChallengesModel.class.getClassLoader());
         this.user = source.readParcelable(UserModel.class.getClassLoader());
+        this.challengeentryinfo = source.readParcelable(ChallengeInfoModel.class.getClassLoader());
+        this.challengeentrywinnerinfo = source.createTypedArrayList(ChallengeInfoModel.CREATOR);
     }
 
     protected MainFeedModel(Parcel in) {
@@ -99,9 +128,14 @@ public class MainFeedModel implements Parcelable {
         this.fk_user_id1 = in.readInt();
         this.fk_group_id = in.readInt();
         this.fk_reference_id = in.readInt();
+        this.isLikeByYou = in.readInt();
+        this.isDisLikeByYou = in.readInt();
         this.feed_type = in.readString();
+        this.createdtimestamp = in.readLong();
         this.questioninfo = in.readParcelable(QuestionModel.class.getClassLoader());
         this.challengeinfo = in.readParcelable(ChallengesModel.class.getClassLoader());
         this.user = in.readParcelable(UserModel.class.getClassLoader());
+        this.challengeentryinfo = in.readParcelable(ChallengeInfoModel.class.getClassLoader());
+        this.challengeentrywinnerinfo = in.createTypedArrayList(ChallengeInfoModel.CREATOR);
     }
 }

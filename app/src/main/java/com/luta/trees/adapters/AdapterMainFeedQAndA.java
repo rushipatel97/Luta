@@ -29,11 +29,14 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
+import com.luta.trees.activities.ChallengesScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.LikeApi;
+import com.luta.trees.models.ChallengeInfoModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.MainFeedModel;
 import com.luta.trees.models.QuestionModel;
@@ -84,280 +87,421 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             view = LayoutInflater.from(context).inflate(R.layout.adapter_winner_challenge_feed, parent, false);
             return new ChallengeWinnerViewHolder(view);
         }
-       /* View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.adapter_q_and_a_feed, parent, false);
-        return new MyViewHolder(itemView);*/
     }
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         MainFeedModel mainFeedModel = answerModels.get(position);
         if (holder instanceof QuestionViewHolder) {
-            QuestionModel questionModel = mainFeedModel.questioninfo;
+            setQuestionViewHolderData(((QuestionViewHolder) holder), position, mainFeedModel);
+        } else if (holder instanceof ChallengeJoinedViewHolder) {
+            Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).userImageview);
 
-            if (questionModel.id == 0 && isFeed) {
-                ((QuestionViewHolder) holder).connectionView.setVisibility(View.VISIBLE);
-                ((QuestionViewHolder) holder).relativeLayout.setVisibility(View.GONE);
+            ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
+            ((ChallengeJoinedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-                ((QuestionViewHolder) holder).searchImageView.setOnClickListener(v -> {
-                    Intent intent = new Intent(context, FollowingUnFollowingActivity.class);
-                    intent.putExtra("isSearchPeople", true);
+            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
+            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(mainFeedModel.challengeinfo.challenge_name + " " + context.getResources().getString(R.string.str_joined_challenge));
+
+            ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
                     context.startActivity(intent);
-                });
+                }
+            });
 
-                adapterConnections = new AdapterConnections(context, connectionsList);
-                mLayoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
-                ((QuestionViewHolder) holder).recyclerView.setLayoutManager(mLayoutManager);
-                ((QuestionViewHolder) holder).recyclerView.setAdapter(adapterConnections);
-                ((QuestionViewHolder) holder).recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
-                    @Override
-                    public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                        if (dx > 0) {
-                            visibleItemCount = mLayoutManager.getChildCount();
-                            totalItemCount = mLayoutManager.getItemCount();
-                            pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+            ((ChallengeJoinedViewHolder) holder).userNameTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
 
-                            loading = totalitems < totalItemCount;
-                            if (loading) {
-                                if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
-                                    totalitems = totalItemCount;
-                                    loading = false;
-                                    pageNumber = pageNumber + 1;
+            ((ChallengeJoinedViewHolder) holder).designationTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+        } else if (holder instanceof ChallengeAddedViewHolder) {
+            Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeAddedViewHolder) holder).userImageview);
 
-                                    ((RBCHomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
+            ((ChallengeAddedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
+            ((ChallengeAddedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-                                }
+            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
+            ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(mainFeedModel.challengeinfo.challenge_name + " "+context.getResources().getString(R.string.str_new_challenge));
+            ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
+                Intent intent = new Intent(context, ChallengesScreen.class);
+                context.startActivity(intent);
+            });
+
+            ((ChallengeAddedViewHolder) holder).userImageview.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+
+            ((ChallengeAddedViewHolder) holder).userNameTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+
+            ((ChallengeAddedViewHolder) holder).designationTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+
+        } else if (holder instanceof ChallengeWinnerViewHolder) {
+            Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeWinnerViewHolder) holder).userImageview);
+
+            ((ChallengeWinnerViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
+            ((ChallengeWinnerViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
+
+            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            ((ChallengeWinnerViewHolder) holder).timeTextView.setText(dateStr);
+            ((ChallengeWinnerViewHolder) holder).titleTextView.setText(mainFeedModel.challengeinfo.challenge_name + " "+context.getResources().getString(R.string.str_winner_challenge));
+            ArrayList<ChallengeInfoModel> winnerArrayList = mainFeedModel.challengeentrywinnerinfo;
+            for (ChallengeInfoModel infoModel : winnerArrayList) {
+                int rank = infoModel.rank;
+                Glide.with(context)
+                        .load(infoModel.user.profile_image)
+                        .placeholder(R.drawable.default_user)
+                        .into(getImageViewForRank(rank, (ChallengeWinnerViewHolder) holder));
+                getUserNameTextViewForRank(rank, (ChallengeWinnerViewHolder) holder).setText(infoModel.user.full_name);
+            }
+            ((ChallengeWinnerViewHolder) holder).userImageview.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+
+            ((ChallengeWinnerViewHolder) holder).userNameTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+
+            ((ChallengeWinnerViewHolder) holder).designationTextView.setOnClickListener(view -> {
+                if (mainFeedModel.user.isUserBlockByYou != 1) {
+                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                    intent.putExtra("userId", mainFeedModel.user.id);
+                    context.startActivity(intent);
+                }
+            });
+        }
+    }
+
+    private ImageView getImageViewForRank(int rank, RecyclerView.ViewHolder holder) {
+        switch (rank) {
+            case 1:
+                return ((ChallengeWinnerViewHolder) holder).oneImageView;
+            case 2:
+                return ((ChallengeWinnerViewHolder) holder).secondserImageView;
+            case 3:
+                return ((ChallengeWinnerViewHolder) holder).thirdserImageView;
+            default:
+                return null;
+        }
+    }
+
+    private TextView getUserNameTextViewForRank(int rank, RecyclerView.ViewHolder holder) {
+        switch (rank) {
+            case 1:
+                return ((ChallengeWinnerViewHolder) holder).firstRankUserName;
+            case 2:
+                return ((ChallengeWinnerViewHolder) holder).secondRankUserName;
+            case 3:
+                return ((ChallengeWinnerViewHolder) holder).thirdRankUserName;
+            default:
+                return null;
+        }
+    }
+
+    private void setQuestionViewHolderData(QuestionViewHolder holder, int position, MainFeedModel mainFeedModel) {
+        QuestionModel questionModel = mainFeedModel.questioninfo;
+        questionModel.userModel = mainFeedModel.user;
+        if (questionModel.id == 0 && isFeed) {
+            ((QuestionViewHolder) holder).connectionView.setVisibility(View.VISIBLE);
+            ((QuestionViewHolder) holder).relativeLayout.setVisibility(View.GONE);
+
+            ((QuestionViewHolder) holder).searchImageView.setOnClickListener(v -> {
+                Intent intent = new Intent(context, FollowingUnFollowingActivity.class);
+                intent.putExtra("isSearchPeople", true);
+                context.startActivity(intent);
+            });
+
+            adapterConnections = new AdapterConnections(context, connectionsList);
+            mLayoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
+            ((QuestionViewHolder) holder).recyclerView.setLayoutManager(mLayoutManager);
+            ((QuestionViewHolder) holder).recyclerView.setAdapter(adapterConnections);
+            ((QuestionViewHolder) holder).recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                    if (dx > 0) {
+                        visibleItemCount = mLayoutManager.getChildCount();
+                        totalItemCount = mLayoutManager.getItemCount();
+                        pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                        loading = totalitems < totalItemCount;
+                        if (loading) {
+                            if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                                totalitems = totalItemCount;
+                                loading = false;
+                                pageNumber = pageNumber + 1;
+
+                                ((RBCHomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
+
                             }
                         }
                     }
-                });
-            } else {
-                ((QuestionViewHolder) holder).connectionView.setVisibility(View.GONE);
-                ((QuestionViewHolder) holder).relativeLayout.setVisibility(View.VISIBLE);
-
-                Glide.with(context).load(questionModel.userModel.profile_image).placeholder(R.drawable.default_user).into(((QuestionViewHolder) holder).userImageview);
-
-                ((QuestionViewHolder) holder).userNameTextView.setText(questionModel.userModel.full_name);
-                ((QuestionViewHolder) holder).designationTextView.setText(getLevel(questionModel.userModel.emulative_score, context));
-                ((QuestionViewHolder) holder).dialog1.setOnClickListener(view -> showEngagerDialog2());
-
-                CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
-                ((QuestionViewHolder) holder).timeTextView.setText(dateStr);
-
-                String text = questionModel.title + "\n" + questionModel.description;
-                ((QuestionViewHolder) holder).descriptionTextView.setLinkText(text.trim());
-
-                ((QuestionViewHolder) holder).descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
-                    if (linkType == 16) {
-                        Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
-                        context.startActivity(browserIntent);
-                    } else if (linkType == 1) {
-                        Intent intent = new Intent(context, TrendingHashTagQuestions.class);
-                        intent.putExtra("hashtag", matchedText);
-                        context.startActivity(intent);
-                    }
-                });
-
-                ((QuestionViewHolder) holder).descriptionTextView.setOnClickListener(view -> {
-                    Intent intent = new Intent(context, AnswersScreen.class);
-                    intent.putExtra("questionModel", questionModel);
-                    intent.putExtra("questionId", questionModel.id);
-                    ((Activity) context).startActivityForResult(intent, 112);
-                });
-
-                if (!questionModel.metaUrl.equalsIgnoreCase("") &&
-                        !questionModel.metaTitle.equalsIgnoreCase("") &&
-                        !questionModel.metaDescription.equalsIgnoreCase("") &&
-                        !questionModel.metaImage.equalsIgnoreCase("")) {
-                    ((QuestionViewHolder) holder).metaTitleTextView.setText(questionModel.metaTitle);
-                    ((QuestionViewHolder) holder).metaDescriptionTextView.setText(questionModel.metaDescription);
-                    ((QuestionViewHolder) holder).metaUrlTextView.setText(questionModel.metaUrl);
-                    Glide.with(context).load(questionModel.metaImage).into(((QuestionViewHolder) holder).metaImageView);
-
-                    ((QuestionViewHolder) holder).metaDataView.setVisibility(View.VISIBLE);
-                    //new displayMetaData(holder, url).execute();
-                } else {
-                    ((QuestionViewHolder) holder).metaDataView.setVisibility(View.GONE);
                 }
-                //}
+            });
+        } else {
+            ((QuestionViewHolder) holder).connectionView.setVisibility(View.GONE);
+            ((QuestionViewHolder) holder).relativeLayout.setVisibility(View.VISIBLE);
 
-                ((QuestionViewHolder) holder).viewTextView.setText(questionModel.viewCount + context.getResources().getString(R.string.str_views));
-                ((QuestionViewHolder) holder).likeCountTextView.setText(String.valueOf(questionModel.likeCount));
-                ((QuestionViewHolder) holder).dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
-                ((QuestionViewHolder) holder).commentTextView.setText(String.valueOf(questionModel.replyCount));
+            Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((QuestionViewHolder) holder).userImageview);
 
-                if (questionModel.MediaPostInfo.size() > 0) {
-                    ((QuestionViewHolder) holder).constraint.setVisibility(View.VISIBLE);
-                    ((QuestionViewHolder) holder).imagesLinear.setVisibility(View.VISIBLE);
-                    Glide.with(context).load(questionModel.MediaPostInfo.get(0).media_url).into(((QuestionViewHolder) holder).imageView1);
+            ((QuestionViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
+            ((QuestionViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
+            ((QuestionViewHolder) holder).dialog1.setOnClickListener(view -> showEngagerDialog2());
 
-                    if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
-                        ((QuestionViewHolder) holder).playImageView1.setVisibility(View.VISIBLE);
-                    } else {
-                        ((QuestionViewHolder) holder).playImageView1.setVisibility(View.GONE);
-                    }
+            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            ((QuestionViewHolder) holder).timeTextView.setText(dateStr);
 
-                    ((QuestionViewHolder) holder).imageView2.setVisibility(View.VISIBLE);
+            String text = questionModel.title + "\n" + questionModel.description;
+            ((QuestionViewHolder) holder).descriptionTextView.setLinkText(text.trim());
 
-                    if (questionModel.MediaPostInfo.size() > 1) {
-                        Glide.with(context).load(questionModel.MediaPostInfo.get(1).media_url).into(((QuestionViewHolder) holder).imageView2);
-                        if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")) {
-                            ((QuestionViewHolder) holder).playImageView2.setVisibility(View.VISIBLE);
-                        } else {
-                            ((QuestionViewHolder) holder).playImageView2.setVisibility(View.GONE);
-                        }
-                    } else {
-                        ((QuestionViewHolder) holder).imagesLinear.setWeightSum(1);
-                        ((QuestionViewHolder) holder).imagesLinear.invalidate();
-                        ((QuestionViewHolder) holder).imageView2.setVisibility(View.GONE);
-                    }
-
-                    if (questionModel.MediaPostInfo.size() > 2) {
-                        ((QuestionViewHolder) holder).textCountView.setVisibility(View.VISIBLE);
-                        ((QuestionViewHolder) holder).imagesCountTextView.setVisibility(View.VISIBLE);
-                        ((QuestionViewHolder) holder).imagesCountTextView.setText("+" + (questionModel.MediaPostInfo.size() - 2));
-                    } else {
-                        ((QuestionViewHolder) holder).textCountView.setVisibility(View.GONE);
-                        ((QuestionViewHolder) holder).imagesCountTextView.setVisibility(View.GONE);
-                    }
-                } else {
-                    ((QuestionViewHolder) holder).constraint.setVisibility(View.GONE);
-                    ((QuestionViewHolder) holder).imagesLinear.setVisibility(View.GONE);
-                }
-            }
-
-
-            if (questionModel.isLikeByYou == 1) {
-                ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
-                ((QuestionViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
-            } else {
-                ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
-                ((QuestionViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
-            }
-
-            if (questionModel.isDisLikeByYou == 1) {
-                ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
-            } else {
-                ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
-            }
-
-            ((QuestionViewHolder) holder).userImageview.setOnClickListener(view -> {
-                if (questionModel.userModel.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", questionModel.userModel.id);
+            ((QuestionViewHolder) holder).descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+                if (linkType == 16) {
+                    Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
+                    context.startActivity(browserIntent);
+                } else if (linkType == 1) {
+                    Intent intent = new Intent(context, TrendingHashTagQuestions.class);
+                    intent.putExtra("hashtag", matchedText);
                     context.startActivity(intent);
                 }
             });
 
-            ((QuestionViewHolder) holder).userNameTextView.setOnClickListener(view -> {
-                if (questionModel.userModel.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", questionModel.userModel.id);
-                    context.startActivity(intent);
-                }
-            });
-
-            ((QuestionViewHolder) holder).designationTextView.setOnClickListener(view -> {
-                if (questionModel.userModel.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", questionModel.userModel.id);
-                    context.startActivity(intent);
-                }
-            });
-
-            ((QuestionViewHolder) holder).itemView.setOnClickListener(view -> {
+            ((QuestionViewHolder) holder).descriptionTextView.setOnClickListener(view -> {
                 Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("questionModel", questionModel);
                 intent.putExtra("questionId", questionModel.id);
                 ((Activity) context).startActivityForResult(intent, 112);
             });
 
-            ((QuestionViewHolder) holder).likeImageView.setOnClickListener(view -> {
-                //0 Upvote, 1 Unvote, 2 Downvote
+            if (!questionModel.metaUrl.equalsIgnoreCase("") &&
+                    !questionModel.metaTitle.equalsIgnoreCase("") &&
+                    !questionModel.metaDescription.equalsIgnoreCase("") &&
+                    !questionModel.metaImage.equalsIgnoreCase("")) {
+                ((QuestionViewHolder) holder).metaTitleTextView.setText(questionModel.metaTitle);
+                ((QuestionViewHolder) holder).metaDescriptionTextView.setText(questionModel.metaDescription);
+                ((QuestionViewHolder) holder).metaUrlTextView.setText(questionModel.metaUrl);
+                Glide.with(context).load(questionModel.metaImage).into(((QuestionViewHolder) holder).metaImageView);
 
-                int status = 0;
-                if (questionModel.isLikeByYou == 1) {
-                    status = 1;
-                    answerModels.get(position).questioninfo.isLikeByYou = 0;
-                    answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
-                } else {
-                    answerModels.get(position).questioninfo.isLikeByYou = 1;
-                    answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount + 1;
-                }
-
-                if (questionModel.isDisLikeByYou == 1) {
-                    answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
-                    answerModels.get(position).questioninfo.isDisLikeByYou = 0;
-                }
-
-                LikeApi likeApi = (LikeApi) context;
-                likeApi.likeApi(status, questionModel.id, 0);
-
-                notifyDataSetChanged();
-            });
-
-            ((QuestionViewHolder) holder).likeCountTextView.setOnClickListener(view -> {
-                //0 Upvote, 1 Unvote, 2 Downvote
-
-                int status = 0;
-                if (questionModel.isLikeByYou == 1) {
-                    status = 1;
-                    answerModels.get(position).questioninfo.isLikeByYou = 0;
-                    answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
-                } else {
-                    answerModels.get(position).questioninfo.isLikeByYou = 1;
-                    answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount + 1;
-                }
-
-                if (questionModel.isDisLikeByYou == 1) {
-                    answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
-                    answerModels.get(position).questioninfo.isDisLikeByYou = 0;
-                }
-
-                LikeApi likeApi = (LikeApi) context;
-                likeApi.likeApi(status, questionModel.id, 0);
-
-                notifyDataSetChanged();
-            });
-
-            ((QuestionViewHolder) holder).dislikeImageView.setOnClickListener(view -> {
-                //0 Upvote, 1 Unvote, 2 Downvote
-
-                int status = 2;
-                if (questionModel.isDisLikeByYou == 1) {
-                    status = 1;
-                    answerModels.get(position).questioninfo.isDisLikeByYou = 0;
-                    answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
-                } else {
-                    answerModels.get(position).questioninfo.isDisLikeByYou = 1;
-                    answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount + 1;
-                }
-
-                if (questionModel.isLikeByYou == 1) {
-                    answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
-                    answerModels.get(position).questioninfo.isLikeByYou = 0;
-                }
-
-                LikeApi likeApi = (LikeApi) context;
-                likeApi.likeApi(status, questionModel.id, 0);
-
-                notifyDataSetChanged();
-            });
-
-            if (questionModel.isQuestionFlagByYou == 1) {
-                ((QuestionViewHolder) holder).blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.reportred));
+                ((QuestionViewHolder) holder).metaDataView.setVisibility(View.VISIBLE);
+                //new displayMetaData(holder, url).execute();
             } else {
-                ((QuestionViewHolder) holder).blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.report));
+                ((QuestionViewHolder) holder).metaDataView.setVisibility(View.GONE);
+            }
+            //}
+
+            ((QuestionViewHolder) holder).viewTextView.setText(questionModel.viewCount + context.getResources().getString(R.string.str_views));
+            ((QuestionViewHolder) holder).likeCountTextView.setText(String.valueOf(questionModel.likeCount));
+            ((QuestionViewHolder) holder).dislikeCountTextView.setText(String.valueOf(questionModel.dislikeCount));
+            ((QuestionViewHolder) holder).commentTextView.setText(String.valueOf(questionModel.replyCount));
+
+            if (questionModel.MediaPostInfo.size() > 0) {
+                ((QuestionViewHolder) holder).constraint.setVisibility(View.VISIBLE);
+                ((QuestionViewHolder) holder).imagesLinear.setVisibility(View.VISIBLE);
+                Glide.with(context).load(questionModel.MediaPostInfo.get(0).media_url).into(((QuestionViewHolder) holder).imageView1);
+
+                if (questionModel.MediaPostInfo.get(0).media_type.equalsIgnoreCase("1")) {
+                    ((QuestionViewHolder) holder).playImageView1.setVisibility(View.VISIBLE);
+                } else {
+                    ((QuestionViewHolder) holder).playImageView1.setVisibility(View.GONE);
+                }
+
+                ((QuestionViewHolder) holder).imageView2.setVisibility(View.VISIBLE);
+
+                if (questionModel.MediaPostInfo.size() > 1) {
+                    Glide.with(context).load(questionModel.MediaPostInfo.get(1).media_url).into(((QuestionViewHolder) holder).imageView2);
+                    if (questionModel.MediaPostInfo.get(1).media_type.equalsIgnoreCase("1")) {
+                        ((QuestionViewHolder) holder).playImageView2.setVisibility(View.VISIBLE);
+                    } else {
+                        ((QuestionViewHolder) holder).playImageView2.setVisibility(View.GONE);
+                    }
+                } else {
+                    ((QuestionViewHolder) holder).imagesLinear.setWeightSum(1);
+                    ((QuestionViewHolder) holder).imagesLinear.invalidate();
+                    ((QuestionViewHolder) holder).imageView2.setVisibility(View.GONE);
+                }
+
+                if (questionModel.MediaPostInfo.size() > 2) {
+                    ((QuestionViewHolder) holder).textCountView.setVisibility(View.VISIBLE);
+                    ((QuestionViewHolder) holder).imagesCountTextView.setVisibility(View.VISIBLE);
+                    ((QuestionViewHolder) holder).imagesCountTextView.setText("+" + (questionModel.MediaPostInfo.size() - 2));
+                } else {
+                    ((QuestionViewHolder) holder).textCountView.setVisibility(View.GONE);
+                    ((QuestionViewHolder) holder).imagesCountTextView.setVisibility(View.GONE);
+                }
+            } else {
+                ((QuestionViewHolder) holder).constraint.setVisibility(View.GONE);
+                ((QuestionViewHolder) holder).imagesLinear.setVisibility(View.GONE);
+            }
+        }
+
+
+        if (questionModel.isLikeByYou == 1) {
+            ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            ((QuestionViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
+        } else {
+            ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+            ((QuestionViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
+        }
+
+        if (questionModel.isDisLikeByYou == 1) {
+            ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+        } else {
+            ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+        }
+
+        ((QuestionViewHolder) holder).userImageview.setOnClickListener(view -> {
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
+        });
+
+        ((QuestionViewHolder) holder).userNameTextView.setOnClickListener(view -> {
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
+        });
+
+        ((QuestionViewHolder) holder).designationTextView.setOnClickListener(view -> {
+            if (questionModel.userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(context, OtherUserProfileScreen.class);
+                intent.putExtra("userId", questionModel.userModel.id);
+                context.startActivity(intent);
+            }
+        });
+
+        ((QuestionViewHolder) holder).itemView.setOnClickListener(view -> {
+            Intent intent = new Intent(context, AnswersScreen.class);
+            intent.putExtra("questionModel", questionModel);
+            intent.putExtra("questionId", questionModel.id);
+            ((Activity) context).startActivityForResult(intent, 112);
+        });
+
+        ((QuestionViewHolder) holder).likeImageView.setOnClickListener(view -> {
+            //0 Upvote, 1 Unvote, 2 Downvote
+
+            int status = 0;
+            if (questionModel.isLikeByYou == 1) {
+                status = 1;
+                answerModels.get(position).questioninfo.isLikeByYou = 0;
+                answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
+            } else {
+                answerModels.get(position).questioninfo.isLikeByYou = 1;
+                answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount + 1;
             }
 
-            ((QuestionViewHolder) holder).blockUser.setOnClickListener(view -> {
+            if (questionModel.isDisLikeByYou == 1) {
+                answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
+                answerModels.get(position).questioninfo.isDisLikeByYou = 0;
+            }
 
-                if (questionModel.isQuestionFlagByYou == 0) {
-                    showAlert(questionModel, ((QuestionViewHolder) holder).getAbsoluteAdapterPosition());
-                }
-            });
+            LikeApi likeApi = (LikeApi) context;
+            likeApi.likeApi(status, questionModel.id, 0);
 
-            ((QuestionViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
+            notifyDataSetChanged();
+        });
+
+        ((QuestionViewHolder) holder).likeCountTextView.setOnClickListener(view -> {
+            //0 Upvote, 1 Unvote, 2 Downvote
+
+            int status = 0;
+            if (questionModel.isLikeByYou == 1) {
+                status = 1;
+                answerModels.get(position).questioninfo.isLikeByYou = 0;
+                answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
+            } else {
+                answerModels.get(position).questioninfo.isLikeByYou = 1;
+                answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount + 1;
+            }
+
+            if (questionModel.isDisLikeByYou == 1) {
+                answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
+                answerModels.get(position).questioninfo.isDisLikeByYou = 0;
+            }
+
+            LikeApi likeApi = (LikeApi) context;
+            likeApi.likeApi(status, questionModel.id, 0);
+
+            notifyDataSetChanged();
+        });
+
+        ((QuestionViewHolder) holder).dislikeImageView.setOnClickListener(view -> {
+            //0 Upvote, 1 Unvote, 2 Downvote
+
+            int status = 2;
+            if (questionModel.isDisLikeByYou == 1) {
+                status = 1;
+                answerModels.get(position).questioninfo.isDisLikeByYou = 0;
+                answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount - 1;
+            } else {
+                answerModels.get(position).questioninfo.isDisLikeByYou = 1;
+                answerModels.get(position).questioninfo.dislikeCount = answerModels.get(position).questioninfo.dislikeCount + 1;
+            }
+
+            if (questionModel.isLikeByYou == 1) {
+                answerModels.get(position).questioninfo.likeCount = answerModels.get(position).questioninfo.likeCount - 1;
+                answerModels.get(position).questioninfo.isLikeByYou = 0;
+            }
+
+            LikeApi likeApi = (LikeApi) context;
+            likeApi.likeApi(status, questionModel.id, 0);
+
+            notifyDataSetChanged();
+        });
+
+        if (questionModel.isQuestionFlagByYou == 1) {
+            ((QuestionViewHolder) holder).blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.reportred));
+        } else {
+            ((QuestionViewHolder) holder).blockUser.setImageDrawable(context.getResources().getDrawable(R.drawable.report));
         }
+
+        ((QuestionViewHolder) holder).blockUser.setOnClickListener(view -> {
+
+            if (questionModel.isQuestionFlagByYou == 0) {
+                showAlert(questionModel, ((QuestionViewHolder) holder).getAbsoluteAdapterPosition());
+            }
+        });
+
+        ((QuestionViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(questionModel.id, 0, 0, questionModel.title, questionModel.description, questionModel.fkUserId));
+
     }
 
     @Override
@@ -365,9 +509,9 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         return answerModels.size();
     }
 
-    public interface LikeApi {
+    /*public interface LikeApi {
         void likeApi(int status, int post_id, int likeType);
-    }
+    }*/
 
     private void showAlert(QuestionModel questionModel, int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
@@ -469,23 +613,67 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
     }
 
     static class ChallengeJoinedViewHolder extends RecyclerView.ViewHolder {
+        private final CircleImageView userImageview;
+        private final TextView userNameTextView;
+        private final TextView descriptionTextView;
+        private final TextView timeTextView;
+        private final TextView designationTextView;
 
         ChallengeJoinedViewHolder(View itemView) {
             super(itemView);
+            userImageview = itemView.findViewById(R.id.userImageview);
+            userNameTextView = itemView.findViewById(R.id.userNameTextView);
+            descriptionTextView = itemView.findViewById(R.id.descriptionTextView);
+            timeTextView = itemView.findViewById(R.id.timeTextView);
+            designationTextView = itemView.findViewById(R.id.designationTextView);
         }
     }
 
     static class ChallengeAddedViewHolder extends RecyclerView.ViewHolder {
+        private final CircleImageView userImageview;
+        private final TextView userNameTextView;
+        private final TextView descriptionTextView;
+        private final TextView timeTextView;
+        private final TextView designationTextView;
+        private final TextView gotoChallengeButton;
 
         ChallengeAddedViewHolder(View itemView) {
             super(itemView);
+            userImageview = itemView.findViewById(R.id.userImageview);
+            userNameTextView = itemView.findViewById(R.id.userNameTextView);
+            descriptionTextView = itemView.findViewById(R.id.descriptionTextView);
+            timeTextView = itemView.findViewById(R.id.timeTextView);
+            designationTextView = itemView.findViewById(R.id.designationTextView);
+            gotoChallengeButton = itemView.findViewById(R.id.gotoChallengeButton);
         }
     }
 
     static class ChallengeWinnerViewHolder extends RecyclerView.ViewHolder {
+        private final CircleImageView thirdserImageView;
+        private final CircleImageView oneImageView;
+        private final CircleImageView secondserImageView;
+        private final TextView thirdRankUserName;
+        private final TextView firstRankUserName;
+        private final TextView secondRankUserName;
+        private final TextView titleTextView;
+        private final CircleImageView userImageview;
+        private final TextView userNameTextView;
+        private final TextView timeTextView;
+        private final TextView designationTextView;
 
         ChallengeWinnerViewHolder(View itemView) {
             super(itemView);
+            thirdserImageView = itemView.findViewById(R.id.thirdserImageView);
+            thirdRankUserName = itemView.findViewById(R.id.thirdRankUserName);
+            oneImageView = itemView.findViewById(R.id.oneImageView);
+            firstRankUserName = itemView.findViewById(R.id.firstRankUserName);
+            secondserImageView = itemView.findViewById(R.id.secondserImageView);
+            secondRankUserName = itemView.findViewById(R.id.secondRankUserName);
+            titleTextView = itemView.findViewById(R.id.titleTextView);
+            userImageview = itemView.findViewById(R.id.userImageview);
+            userNameTextView = itemView.findViewById(R.id.userNameTextView);
+            timeTextView = itemView.findViewById(R.id.timeTextView);
+            designationTextView = itemView.findViewById(R.id.designationTextView);
         }
     }
 

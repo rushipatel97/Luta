@@ -207,12 +207,23 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
            /* Intent intent = new Intent(UserInformationScreen.this, FurnaceControlV1.class);
             //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);*/
+            if (Commons.isRogersEnable()) {
+                Intent intent = new Intent(this, VideoScreen.class);
+                intent.putExtra("url", demoVideoUrl);
+                intent.putExtra("isFromOnBoarding", true);
+                startActivity(intent);
+                finish();
+            } else {
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
+                    intent = getHomeIntent(intent);
+                } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
+                    intent = getHomeIntent(intent);
+                }
+                startActivity(intent);
+                finish();
+            }
 
-            Intent intent = new Intent(this, VideoScreen.class);
-            intent.putExtra("url", demoVideoUrl);
-            intent.putExtra("isFromOnBoarding", true);
-            startActivity(intent);
-            finish();
 
             /*Intent intent = new Intent(this, RBCHomeScreen.class);
             if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
@@ -224,6 +235,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             finish();*/
         }
     }
+
     private Intent getHomeIntent(Intent home) {
         home.putExtra("fromNotification", true);
         home.putExtra("notification_id", getIntent().getExtras().get("notification_id").toString());
@@ -244,6 +256,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         home.putExtra("followUser", isFollowUser());
         return home;
     }
+
     private boolean isQuestion() {
         if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
             String nType = getIntent().getExtras().getString("notification_type");

@@ -35,6 +35,7 @@ import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.LikeApi;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
@@ -423,9 +424,9 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         return answerModels.size();
     }
 
-    public interface LikeApi {
+    /*public interface LikeApi {
         void likeApi(int status, int post_id, int likeType);
-    }
+    }*/
 
     private void showAlert(QuestionModel questionModel, int position) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
