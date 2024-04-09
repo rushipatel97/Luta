@@ -7,13 +7,18 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.NestedScrollView;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -39,6 +44,7 @@ public class AskV1 extends Fragment {
 
     private View view;
     private RecyclerView recyclerView;
+    private NestedScrollView scrollView;
     private UserModel userModel;
     public ArrayList<QuestionModel> questionModels = new ArrayList<>();
     public ArrayList<MainFeedModel> mainFeedModels = new ArrayList<>();
@@ -69,6 +75,7 @@ public class AskV1 extends Fragment {
         TextView askButton = view.findViewById(R.id.askButton);
         chipGroup = view.findViewById(R.id.chipGroup);
         rel22 = view.findViewById(R.id.rel22);
+        scrollView = view.findViewById(R.id.scrollView);
         viewLine = view.findViewById(R.id.viewLine);
         trendingTextView = view.findViewById(R.id.trendingTextView);
 
@@ -87,8 +94,39 @@ public class AskV1 extends Fragment {
             recyclerView.setLayoutManager(mLayoutManager);
             recyclerView.setAdapter(adapterAskLutaCommunity);
         }
+        scrollView.getViewTreeObserver().addOnScrollChangedListener(new ViewTreeObserver.OnScrollChangedListener() {
+            @Override
+            public void onScrollChanged() {
+                View view = (View) scrollView.getChildAt(scrollView.getChildCount() - 1);
 
-        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                int diff = (view.getBottom() - (scrollView.getHeight() + scrollView
+                        .getScrollY()));
+
+                if (diff == 0) {
+                    visibleItemCount = mLayoutManager.getChildCount();
+                    totalItemCount = mLayoutManager.getItemCount();
+                    pastVisiblesItems = mLayoutManager.findFirstVisibleItemPosition();
+
+                    loading = totalitems < totalItemCount;
+                    if (loading) {
+                        if ((visibleItemCount + pastVisiblesItems) >= totalItemCount) {
+                            totalitems = totalItemCount;
+                            loading = false;
+                            pageNumber = pageNumber + 1;
+                            if (Commons.isRogersEnable()) {
+                                ((RBCHomeScreen) getActivity()).getMainFeed(getActivity(), pageNumber, getQuestionsLoadApi);
+                            } else {
+                                ((RBCHomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
+                            }
+
+
+                        }
+                    }
+                }
+            }
+        });
+
+       /* recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
                 if (dy > 0) {
@@ -113,7 +151,7 @@ public class AskV1 extends Fragment {
                     }
                 }
             }
-        });
+        });*/
 
         askButton.setOnClickListener(view -> {
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
