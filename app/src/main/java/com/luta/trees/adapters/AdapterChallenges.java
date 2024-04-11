@@ -27,10 +27,10 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     private ArrayList<ChallengesModel> models;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
-        private RoundedImageView imageView;
-        private TextView titleTextView;
-        private TextView descriptionTextView;
-        private AppCompatButton interestedButton;
+        private final RoundedImageView imageView;
+        private final TextView titleTextView;
+        private final TextView descriptionTextView;
+        private final AppCompatButton interestedButton;
 
         MyViewHolder(View view) {
             super(view);
@@ -87,6 +87,4 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         this.models = models;
         notifyDataSetChanged();
     }
-
-
 }
