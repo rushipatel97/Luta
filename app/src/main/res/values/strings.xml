@@ -1073,6 +1073,11 @@
     <string name="str_no_challenges">No Challenges Available!</string>
     <string name="str_no_participants">No Participants Available!</string>
     <string name="str_dynamic_link">https://treeCanada.page.link</string>
+    <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.luta.trees</string>
+    <string name="str_android_package_name">com.luta.trees</string>
+    <string name="str_ios_bundle_id">com.tree-canada.ios</string>
+    <string name="str_ios_store_id">1607156176</string>
+    <string name="str_ios_fallback_url">https://apps.apple.com/us/app/tree-canada-carbon-tracker/id1607156176</string>
     <string name="str_incentives">Incentives</string>
     <string name="str_no_of_days">Number of days</string>
     <string name="str_challenge_day">Day %s of my challenge</string>

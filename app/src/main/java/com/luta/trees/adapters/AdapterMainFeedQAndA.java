@@ -27,8 +27,10 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.gson.Gson;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
+import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.ChallengesScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
@@ -136,8 +138,14 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_new_challenge) + " " + mainFeedModel.challengeinfo.challenge_name);
+
             ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
-                Intent intent = new Intent(context, ChallengesScreen.class);
+                mainFeedModel.challengeinfo.incentives="$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
+                mainFeedModel.challengeinfo.number_of_days="7 days";
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
                 context.startActivity(intent);
             });
 
