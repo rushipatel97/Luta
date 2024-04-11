@@ -11,6 +11,7 @@ import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
 
 import com.google.gson.JsonElement;
@@ -145,20 +146,54 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 mainRelativeLayout.setVisibility(View.VISIBLE);
             }
         } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
-            new Handler().postDelayed(new Runnable() {
-                @Override
-                public void run() {
-                    answerSelect(-1);
+            new Handler().postDelayed(() -> {
+                index = index + 1;
+                if (notAnswered.size() > index) {
+                    if (!selectedAnswer.equalsIgnoreCase("5")) {
+                        if (!isCorrectAns) {
 
-                    index = index + 1;
-                    if (notAnswered.size() > index) {
-                        nextQuestionSet();
-                    } else {
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
-                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
-                        startActivity(intent);
-                        finish();
+                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index-1);
+
+                            String answer = "";
+                            if (selectedAnswer.equalsIgnoreCase("1")){
+                                answer = onBoardingQuestionModel.answer_option_1;
+                            }else if (selectedAnswer.equalsIgnoreCase("2")){
+                                answer = onBoardingQuestionModel.answer_option_2;
+                            }else if (selectedAnswer.equalsIgnoreCase("3")){
+                                answer = onBoardingQuestionModel.answer_option_3;
+                            }else {
+                                answer = onBoardingQuestionModel.answer_option_4;
+                            }
+                            showAlert(answer, false);
+                            return;
+                        }
                     }
+                    answerSelect(-1);
+                    nextQuestionSet();
+                } else {
+                    if (!selectedAnswer.equalsIgnoreCase("5")) {
+                        if (!isCorrectAns) {
+
+                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index-1);
+
+                            String answer = "";
+                            if (selectedAnswer.equalsIgnoreCase("1")){
+                                answer = onBoardingQuestionModel.answer_option_1;
+                            }else if (selectedAnswer.equalsIgnoreCase("2")){
+                                answer = onBoardingQuestionModel.answer_option_2;
+                            }else if (selectedAnswer.equalsIgnoreCase("3")){
+                                answer = onBoardingQuestionModel.answer_option_3;
+                            }else {
+                                answer = onBoardingQuestionModel.answer_option_4;
+                            }
+                            showAlert(answer, true);
+                            return;
+                        }
+                    }
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+                    Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                    startActivity(intent);
+                    finish();
                 }
             }, 1000);
 
@@ -208,5 +243,26 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         } else if (whichAns == 4) {
             answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.light_gray)));
         }
+    }
+
+    private void showAlert(String answer, boolean isLast) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("Correct answer for this is: " + answer)
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
+                    dialog.dismiss();
+
+                    if (isLast){
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                        startActivity(intent);
+                        finish();
+                    }else {
+                        answerSelect(-1);
+                        nextQuestionSet();
+                    }
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

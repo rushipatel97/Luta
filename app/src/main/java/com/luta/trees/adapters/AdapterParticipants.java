@@ -1,6 +1,7 @@
 package com.luta.trees.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
+import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.models.UserModel;
 
 import java.util.ArrayList;
@@ -56,6 +58,11 @@ public class AdapterParticipants extends RecyclerView.Adapter<AdapterParticipant
         holder.nameTextView.setText(challengesModel.full_name);
         holder.followersCountTextView.setText(challengesModel.UserFollowersInfo + context.getResources().getString(R.string.str_followers3));
 
+        holder.itemView.setOnClickListener(view -> {
+            Intent intent= new Intent(context, OtherUserProfileScreen.class);
+            intent.putExtra("userId", challengesModel.id);
+            context.startActivity(intent);
+        });
     }
 
     @Override

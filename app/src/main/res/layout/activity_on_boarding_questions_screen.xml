@@ -33,8 +33,8 @@
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_below="@+id/topLayout"
         android:layout_above="@+id/nextButton"
-        android:layout_marginTop="100dp"
         android:background="@color/transperent"
         android:overScrollMode="never">
 
@@ -43,6 +43,7 @@
             android:layout_height="wrap_content">
 
             <TextView
+                android:layout_marginTop="10dp"
                 android:id="@+id/questionTextView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"

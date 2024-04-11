@@ -151,7 +151,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         chart.setDrawBarShadow(false);
 
         ArrayList<String> doubles = new ArrayList<>();
-        doubles.add("14.1");
+        doubles.add("14.2");
         DecimalFormatSymbols symbols = new DecimalFormatSymbols();
         symbols.setDecimalSeparator('.');
         symbols.setGroupingSeparator('\u0000');

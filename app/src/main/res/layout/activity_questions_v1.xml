@@ -131,7 +131,7 @@
                     android:layout_marginStart="10dp"
                     android:layout_centerVertical="true"
                     android:paddingTop="4dp"
-                    android:text="@string/str_play_quizzes_amp_win"
+                    android:text="@string/str_quizzes"
                     android:textColor="@color/black"
                     android:textSize="16dp" />
             </RelativeLayout>

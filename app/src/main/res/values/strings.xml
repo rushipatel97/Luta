@@ -1066,7 +1066,7 @@
     <string name="str_send_email">Send Email</string>
     <string name="str_video_info">Welcome to the EcoShift app.An app to help you learn about your energy transition oppertunity.</string>
     <string name="str_join">Join</string>
-    <string name="str_forfeit">Forfeit</string>
+    <string name="str_forfeit">Withdraw</string>
     <string name="str_participants">Participants</string>
     <string name="str_ongoing_challenges">Ongoing</string>
     <string name="str_challenges">Challenges</string>
@@ -1095,4 +1095,5 @@
     <string name="str_joined_challenge">Joined challenge</string>
     <string name="str_new_challenge">A new challenge has been created</string>
     <string name="str_winner_challenge">Winner announced for</string>
+    <string name="heat_pump_with_gas_propane_backup">Heat Pump with Gas/Propane backup</string>
 </resources>

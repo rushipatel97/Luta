@@ -169,7 +169,7 @@
         android:layout_toEndOf="@id/heatPumpIv"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center|start"
-        android:text="@string/str_heat_pump"
+        android:text="@string/heat_pump_with_gas_propane_backup"
         android:textColor="@color/textGrey"
         android:textSize="13dp" />
 

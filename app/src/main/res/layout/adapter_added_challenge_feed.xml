@@ -92,12 +92,12 @@
 
         <TextView
             android:id="@+id/gotoChallengeButton"
-            android:layout_width="match_parent"
+            android:layout_width="wrap_content"
             android:layout_height="40dp"
+            android:paddingHorizontal="25dp"
+            android:layout_centerHorizontal="true"
             android:layout_below="@+id/descriptionTextView"
-            android:layout_marginStart="50dp"
             android:layout_marginTop="15dp"
-            android:layout_marginEnd="50dp"
             android:layout_marginBottom="15dp"
             android:background="@drawable/selected_button"
             android:fontFamily="@font/poppins_medium"

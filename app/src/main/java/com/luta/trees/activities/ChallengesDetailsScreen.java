@@ -8,6 +8,7 @@ import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
 
 import com.google.gson.Gson;
@@ -68,7 +69,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             createLinkForChallengesShare();
         });
         forfeitButton.setOnClickListener(v -> {
-            addChallengeApiCall();
+            showAlert();
         });
         joinButton.setOnClickListener(v -> {
             addChallengeApiCall();
@@ -165,5 +166,19 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             setUI();
         }
 
+    }
+
+    private void showAlert() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage("We'll miss you in the challenge! Are you sure you want to withdraw?")
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
+                    dialog.dismiss();
+
+                    addChallengeApiCall();
+                })
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 }

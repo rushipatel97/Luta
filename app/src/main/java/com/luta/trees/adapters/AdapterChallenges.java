@@ -61,20 +61,20 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
 
         holder.titleTextView.setText(challengesModel.challenge_name);
         holder.descriptionTextView.setText(challengesModel.challenge_description);
+
         if (challengesModel.status.equalsIgnoreCase("0")) {
-            holder.interestedButton.setText(context.getResources().getString(R.string.str_iam_interested));
+            holder.interestedButton.setText("See More");
         } else {
-            holder.interestedButton.setText(context.getResources().getString(R.string.str_view_details));
+            holder.interestedButton.setText("See More");
         }
+
         holder.interestedButton.setOnClickListener(v -> {
             Gson gson = new Gson();
             String challengesModelJson = gson.toJson(challengesModel);
             Intent intent = new Intent(context, ChallengesDetailsScreen.class);
             intent.putExtra("challengesModel", challengesModelJson);
             context.startActivity(intent);
-
         });
-
     }
 
     @Override

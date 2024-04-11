@@ -181,7 +181,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeWinnerViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeWinnerViewHolder) holder).titleTextView.setText(context.getResources().getString(R.string.str_winner_challenge) + " " + mainFeedModel.challengeinfo.challenge_name);
+            ((ChallengeWinnerViewHolder) holder).titleTextView.setText("A huge round of applause to the winners of the " + mainFeedModel.challengeinfo.challenge_name
+                    + ". For everyone who participated, thank you for your creativity and dedication. Every action counts, and together we're making a difference. Stay tuned for more challenges coming soon!");
 
             ArrayList<ChallengeInfoModel> winnerArrayList = mainFeedModel.challengeentrywinnerinfo;
             for (ChallengeInfoModel infoModel : winnerArrayList) {

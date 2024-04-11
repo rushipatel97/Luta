@@ -252,10 +252,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer4TextView.setText(contestQuestionModel.answer_option_4);
 
         if (Commons.isRogersEnable()) {
-            hideEmptyTextView(answer1TextView, contestQuestionModel.answer_option_1);
-            hideEmptyTextView(answer2TextView, contestQuestionModel.answer_option_2);
-            hideEmptyTextView(answer3TextView, contestQuestionModel.answer_option_3);
-            hideEmptyTextView(answer4TextView, contestQuestionModel.answer_option_4);
+            hideEmptyTextView(answer1TextView, answer11TextView, contestQuestionModel.answer_option_1);
+            hideEmptyTextView(answer2TextView, answer22TextView, contestQuestionModel.answer_option_2);
+            hideEmptyTextView(answer3TextView, answer33TextView, contestQuestionModel.answer_option_3);
+            hideEmptyTextView(answer4TextView, answer44TextView, contestQuestionModel.answer_option_4);
         }
 
         answer1TextView.setOnClickListener(v -> answerSelect(1));
@@ -264,9 +264,10 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer4TextView.setOnClickListener(v -> answerSelect(4));
     }
 
-    private void hideEmptyTextView(TextView textView, String answerOption) {
+    private void hideEmptyTextView(TextView textView, TextView textView2, String answerOption) {
         if (answerOption.isEmpty() || answerOption.isBlank()) {
             textView.setVisibility(View.GONE);
+            textView2.setVisibility(View.GONE);
         }
     }
 

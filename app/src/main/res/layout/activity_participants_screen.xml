@@ -73,7 +73,7 @@
             android:fontFamily="@font/poppins_regular"
             android:padding="10dp"
             app:selectedTextColor="@color/white"
-            app:text="@string/str_my_departments"
+            app:text="@string/everyone"
             app:textColor="#979797"
             app:textSize="12dp" />
 
@@ -86,7 +86,7 @@
             android:fontFamily="@font/poppins_regular"
             android:padding="10dp"
             app:selectedTextColor="@color/white"
-            app:text="@string/str_all"
+            app:text="@string/str_my_departments"
             app:textColor="#979797"
             app:textSize="12dp" />
 

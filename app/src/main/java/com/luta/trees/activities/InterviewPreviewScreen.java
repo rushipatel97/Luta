@@ -16,6 +16,7 @@ public class InterviewPreviewScreen extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.interview_preview_screens);
 
+        TextView startTextView = findViewById(R.id.startTextView);
         TextView skipTextView = findViewById(R.id.skipTextView);
         ImageView imageView = findViewById(R.id.imageView);
 
@@ -25,7 +26,10 @@ public class InterviewPreviewScreen extends BaseActivity {
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
 
-        skipTextView.setOnClickListener(view -> {
+        skipTextView.setOnClickListener(view ->
+                finish());
+
+        startTextView.setOnClickListener(view -> {
             //Intent intent = new Intent(this, FurnaceControlV1.class);
             Intent intent = new Intent(this, FurnaceCalculator.class);
             startActivity(intent);

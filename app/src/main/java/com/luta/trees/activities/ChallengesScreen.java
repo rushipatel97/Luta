@@ -61,7 +61,6 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
                 challengesRv.setLayoutManager(new LinearLayoutManager(this, RecyclerView.VERTICAL, false));
                 challengesRv.setAdapter(adapterChallenges);
             }
-
         }
     }
 }

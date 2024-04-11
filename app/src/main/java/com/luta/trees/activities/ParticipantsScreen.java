@@ -40,14 +40,16 @@ public class ParticipantsScreen extends BaseActivity implements ResponseInterfac
         tabsView = findViewById(R.id.tabsView);
         tabsView.setPosition(0, true);
         tabsView.setOnPositionChangedListener(position -> {
+            int challengeId = getIntent().getIntExtra("challengeId", 0);
+
             if (position == 0) {
-                noDataTextView.setVisibility(View.VISIBLE);
-                participantsRv.setVisibility(View.GONE);
-                noDataTextView.setText(getString(R.string.str_no_data_found));
+                noDataTextView.setVisibility(View.GONE);
+                participantsRv.setVisibility(View.VISIBLE);
+
+                getParticipants(this, challengeId, "getParticipants");
             } else {
                 noDataTextView.setVisibility(View.GONE);
                 participantsRv.setVisibility(View.VISIBLE);
-                int challengeId = getIntent().getIntExtra("challengeId", 0);
 
                 getParticipants(this, challengeId, "getParticipants");
             }

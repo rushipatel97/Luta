@@ -158,7 +158,7 @@
                             android:layout_toEndOf="@+id/imageView"
                             android:fontFamily="@font/poppins_semibold"
                             android:gravity="center|start"
-                            android:text="@string/str_incentives"
+                            android:text="@string/str_prize"
                             android:textColor="@color/appColor"
                             android:textSize="16dp" />
                     </androidx.appcompat.widget.LinearLayoutCompat>
