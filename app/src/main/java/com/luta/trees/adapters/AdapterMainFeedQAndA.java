@@ -140,8 +140,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_new_challenge) + " " + mainFeedModel.challengeinfo.challenge_name);
 
             ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
-                mainFeedModel.challengeinfo.incentives="$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                mainFeedModel.challengeinfo.number_of_days="7 days";
+                mainFeedModel.challengeinfo.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
+                mainFeedModel.challengeinfo.number_of_days = "7 days";
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
@@ -181,8 +181,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeWinnerViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeWinnerViewHolder) holder).titleTextView.setText("A huge round of applause to the winners of the " + mainFeedModel.challengeinfo.challenge_name
-                    + ". For everyone who participated, thank you for your creativity and dedication. Every action counts, and together we're making a difference. Stay tuned for more challenges coming soon!");
+            String message = context.getResources().getString(R.string.str_a_huge_round_of_applause_to_the_winners_of_the, mainFeedModel.challengeinfo.challenge_name);
+            ((ChallengeWinnerViewHolder) holder).titleTextView.setText(message);
 
             ArrayList<ChallengeInfoModel> winnerArrayList = mainFeedModel.challengeentrywinnerinfo;
             for (ChallengeInfoModel infoModel : winnerArrayList) {

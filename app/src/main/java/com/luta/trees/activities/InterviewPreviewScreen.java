@@ -25,15 +25,15 @@ public class InterviewPreviewScreen extends BaseActivity {
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
+        if (Commons.isRogersEnable()) {
+            skipTextView.setOnClickListener(view ->
+                    finish());
 
-        skipTextView.setOnClickListener(view ->
-                finish());
-
-        startTextView.setOnClickListener(view -> {
-            //Intent intent = new Intent(this, FurnaceControlV1.class);
-            Intent intent = new Intent(this, FurnaceCalculator.class);
-            startActivity(intent);
-            finish();
+            startTextView.setOnClickListener(view -> {
+                //Intent intent = new Intent(this, FurnaceControlV1.class);
+                Intent intent = new Intent(this, FurnaceCalculator.class);
+                startActivity(intent);
+                finish();
            /* Intent intent = new Intent(this, RBCHomeScreen.class);
             if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                 intent = getHomeIntent(intent);
@@ -42,13 +42,21 @@ public class InterviewPreviewScreen extends BaseActivity {
             }
             startActivity(intent);
             finish();*/
-            return;
-            // comment by Parth
+                return;
+                // comment by Parth
            /* Intent intent = new Intent(InterviewPreviewScreen.this, UserInformationScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
             finish();*/
-        });
+            });
+        } else {
+            skipTextView.setOnClickListener(view -> {
+                Intent intent = new Intent(this, FurnaceCalculator.class);
+                startActivity(intent);
+                finish();
+            });
+        }
+
 
     }
 

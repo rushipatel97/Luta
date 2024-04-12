@@ -247,7 +247,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
 
     private void showAlert(String answer, boolean isLast) {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("Correct answer for this is: " + answer)
+        builder.setMessage(getResources().getString(R.string.str_correct_answer_for_this_is) + answer)
                 .setCancelable(false)
                 .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
                     dialog.dismiss();

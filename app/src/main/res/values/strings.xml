@@ -1096,4 +1096,8 @@
     <string name="str_new_challenge">A new challenge has been created</string>
     <string name="str_winner_challenge">Winner announced for</string>
     <string name="heat_pump_with_gas_propane_backup">Heat Pump with Gas/Propane backup</string>
+    <string name="str_a_huge_round_of_applause_to_the_winners_of_the">"A huge round of applause to the winners of the %s . For everyone who participated, thank you for your creativity and dedication. Every action counts, and together we're making a difference. Stay tuned for more challenges coming soon!"</string>
+    <string name="str_we_ll_miss_you_in_the_challenge_are_you_sure_you_want_to_withdraw">We\'ll miss you in the challenge! Are you sure you want to withdraw?</string>
+    <string name="str_correct_answer_for_this_is">"Correct answer for this is: "</string>
+    <string name="str_see_more">See More</string>
 </resources>

@@ -170,7 +170,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
     private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage("We'll miss you in the challenge! Are you sure you want to withdraw?")
+        builder.setMessage(getResources().getString(R.string.str_we_ll_miss_you_in_the_challenge_are_you_sure_you_want_to_withdraw))
                 .setCancelable(false)
                 .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();

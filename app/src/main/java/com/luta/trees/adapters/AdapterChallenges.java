@@ -63,9 +63,9 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         holder.descriptionTextView.setText(challengesModel.challenge_description);
 
         if (challengesModel.status.equalsIgnoreCase("0")) {
-            holder.interestedButton.setText("See More");
+            holder.interestedButton.setText(context.getResources().getString(R.string.str_see_more));
         } else {
-            holder.interestedButton.setText("See More");
+            holder.interestedButton.setText(context.getResources().getString(R.string.str_see_more));
         }
 
         holder.interestedButton.setOnClickListener(v -> {
