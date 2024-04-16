@@ -11,6 +11,7 @@ import com.luta.trees.utils.Commons;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Locale;
 import java.util.concurrent.TimeUnit;
 
 public class ChallengesModel implements Parcelable {
@@ -65,12 +66,15 @@ public class ChallengesModel implements Parcelable {
         challengeJoinedTimestamp = Commons.getJsonLong(jsonObject, "challengeJoinedTimestamp");
 
         //  SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
-        SimpleDateFormat formatter = new SimpleDateFormat("EEEE, d MMMM yyyy");
+        Locale locale;
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            locale = Locale.FRENCH;
+        } else {
+            locale = Locale.US;
+        }
+        SimpleDateFormat formatter = new SimpleDateFormat("EEEE, dd MMM, yyyy, hh:mm a zzz", locale);
         start_date = formatter.format(new Date(challenge_start_date * 1000));
         end_Date = formatter.format(new Date(challenge_end_date * 1000));
-
-        start_date = addDaySuffix(start_date);
-        end_Date = addDaySuffix(end_Date);
 
         long currentTimeStamp = System.currentTimeMillis();
         long differentTimeStamp = (currentTimeStamp) - (challengeJoinedTimestamp * 1000);
@@ -144,35 +148,4 @@ public class ChallengesModel implements Parcelable {
             return new ChallengesModel[size];
         }
     };
-
-    public String addDaySuffix(String date) {
-        if (date != null && !date.isEmpty()) {
-            String[] parts = date.split(" ");
-            if (parts.length >= 2) {
-                String day = parts[1];
-                int dayInt = Integer.parseInt(day);
-                switch (dayInt) {
-                    case 1:
-                    case 21:
-                    case 31:
-                        day += "st";
-                        break;
-                    case 2:
-                    case 22:
-                        day += "nd";
-                        break;
-                    case 3:
-                    case 23:
-                        day += "rd";
-                        break;
-                    default:
-                        day += "th";
-                        break;
-                }
-                parts[1] = day;
-                return String.join(" ", parts);
-            }
-        }
-        return date;
-    }
 }

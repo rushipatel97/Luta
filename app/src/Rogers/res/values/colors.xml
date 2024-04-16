@@ -8,6 +8,7 @@
     <color name="headertint">#DA291C</color>
     <color name="appColor">#DA291C</color>
     <color name="rightAnswerColor">#046A38</color>
+    <color name="rightKnowledgeTestAnswerColor">#60AB68</color>
     <color name="darkAppColor">#AC1106</color>
     <color name="edittext_background">#F1F9FF</color>
     <color name="hint">#A0AFA8</color>

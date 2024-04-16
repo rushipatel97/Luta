@@ -84,7 +84,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
                 } else {
                     answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -92,7 +92,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
                 } else {
                     answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -100,7 +100,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
                 } else {
                     answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }
@@ -108,7 +108,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
                 if (isCorrectAns) {
-                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightAnswerColor)));
+                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
                 } else {
                     answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
                 }

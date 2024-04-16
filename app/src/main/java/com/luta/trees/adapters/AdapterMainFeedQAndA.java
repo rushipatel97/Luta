@@ -104,7 +104,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_joined_challenge) + " " + mainFeedModel.challengeinfo.challenge_name);
+            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_joined_challenge) + " " + mainFeedModel.challengeinfo.challenge_name + ".");
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
@@ -137,7 +137,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_new_challenge) + " " + mainFeedModel.challengeinfo.challenge_name);
+            String message = String.format(context.getResources().getString(R.string.str_new_challenge), mainFeedModel.challengeinfo.challenge_name);
+            ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
                 mainFeedModel.challengeinfo.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
