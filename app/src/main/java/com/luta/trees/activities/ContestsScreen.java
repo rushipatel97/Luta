@@ -38,6 +38,9 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
     private TextView pastnodataTextView;
     private TextView activenodataTextView;
     private ProgressDialog progressDialog;
+    private ImageView currentRightArrowIv;
+    private ImageView pastRightArrowIv;
+    private ImageView futureRightArrowIv;
     private int apiCount = 0;
     private RelativeLayout topRelativeLayout;
 
@@ -74,6 +77,9 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
         activenodataTextView = currentContests.findViewById(R.id.nodataTextView);
         //LinearLayoutCompat howToPlayButton = findViewById(R.id.howToPlay);
         ImageView howToPlayImageView = findViewById(R.id.howToPlayImageView);
+        currentRightArrowIv = currentContests.findViewById(R.id.rightArrowIv);
+        futureRightArrowIv = upcomingContests.findViewById(R.id.rightArrowIv);
+        pastRightArrowIv = pastContests.findViewById(R.id.rightArrowIv);
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
 
@@ -109,6 +115,10 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             activeRecyclerView.setAdapter(adapterContests);
 
+            if (contestModels.size() > 1) {
+                currentRightArrowIv.setVisibility(View.VISIBLE);
+            }
+
             dismissDialog();
         } else if (apiTag.equalsIgnoreCase("pastContest")) {
             ArrayList<ContestModel> contestModels = ContestModel.getContests(jsonElement);
@@ -121,6 +131,10 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             pastRecyclerView.setAdapter(adapterContests);
 
+            if (contestModels.size() > 1) {
+                pastRightArrowIv.setVisibility(View.VISIBLE);
+            }
+
             dismissDialog();
         } else if (apiTag.equalsIgnoreCase("futureContest")) {
             ArrayList<ContestModel> contestModels = ContestModel.getContests(jsonElement);
@@ -132,6 +146,10 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             AdapterContests adapterContests = new AdapterContests(this, contestModels, 3);
             futureRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             futureRecyclerView.setAdapter(adapterContests);
+
+            if (contestModels.size() > 1) {
+                futureRightArrowIv.setVisibility(View.VISIBLE);
+            }
 
             dismissDialog();
         }

@@ -20,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="@string/str_ongoing_challenges"
+            android:text="@string/str_challenges"
             android:textColor="@color/headertint"
             android:textSize="16dp" />
 
@@ -44,33 +44,38 @@
 
     </RelativeLayout>
 
-    <RelativeLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_below="@id/topLayout">
+        android:layout_below="@id/topLayout"
+        android:overScrollMode="never">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/challengesRv"
+        <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never"
-            android:paddingTop="10dp"
-            android:paddingBottom="10dp" />
+            android:layout_height="wrap_content">
 
-        <TextView
-            android:id="@+id/noDataTextView"
-            android:layout_width="match_parent"
-            android:layout_height="80dp"
-            android:layout_centerInParent="true"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="center"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never"
-            android:text="@string/str_no_challenges"
-            android:textColor="@color/grey"
-            android:textSize="14dp"
-            android:visibility="gone" />
-    </RelativeLayout>
+            <include
+                android:id="@+id/currentChallenge"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+            <include
+                android:id="@+id/upcomingChallenge"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/currentChallenge" />
+
+            <include
+                android:id="@+id/pastChallenge"
+                layout="@layout/contests_common"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/upcomingChallenge" />
+
+        </RelativeLayout>
+    </androidx.core.widget.NestedScrollView>
+
 
 </RelativeLayout>

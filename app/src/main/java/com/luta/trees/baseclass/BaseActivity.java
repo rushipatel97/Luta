@@ -1678,11 +1678,25 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getChallenge(Context context, String tag) {
+    public void getActiveChallenge(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("challenge/getChallenge", authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getActiveChallenge", authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void getPastChallenge(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getPastChallenge", authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void getFutureChallenge(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getFutureChallenge", authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1768,6 +1782,9 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.startsWith("activeContest") &&
                 !tag.startsWith("pastContest") &&
                 !tag.startsWith("futureContest") &&
+                !tag.startsWith("getActiveChallenge") &&
+                !tag.startsWith("getPastChallenge") &&
+                !tag.startsWith("getFutureChallenge") &&
                 !tag.startsWith("searchUsers") &&
                 !tag.startsWith("searchUsersCommunity") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
@@ -1810,6 +1827,9 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.startsWith("activeContest") &&
                             !tag.startsWith("pastContest") &&
                             !tag.startsWith("futureContest") &&
+                            !tag.startsWith("getActiveChallenge") &&
+                            !tag.startsWith("getPastChallenge") &&
+                            !tag.startsWith("getFutureChallenge") &&
                             !tag.startsWith("searchUsersCommunity") &&
                             !tag.startsWith("searchUsers") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&

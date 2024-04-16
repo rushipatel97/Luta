@@ -559,7 +559,7 @@
                     android:layout_toEndOf="@+id/imageView6"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="left"
-                    android:text="@string/str_ongoing_challenges"
+                    android:text="@string/str_challenges"
                     android:textColor="@color/black"
                     android:textSize="20dp" />
 

@@ -17,26 +17,37 @@
         android:textColor="@color/black"
         android:textSize="20dp" />
 
+    <ImageView
+        android:id="@+id/rightArrowIv"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_alignParentEnd="true"
+        android:padding="10dp"
+        android:layout_marginEnd="10dp"
+        android:visibility="gone"
+        android:src="@drawable/exomedia_ic_play_arrow_white"
+        android:tint="@color/black" />
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
-        android:layout_below="@+id/textView"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:overScrollMode="never"
-        android:nestedScrollingEnabled="false"/>
+        android:layout_below="@+id/textView"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never" />
 
     <TextView
         android:id="@+id/nodataTextView"
         android:layout_width="match_parent"
-        android:layout_below="@+id/textView"
         android:layout_height="80dp"
-        android:text="@string/str_no_quizzes"
-        android:gravity="center"
-        android:visibility="gone"
-        android:textSize="14dp"
+        android:layout_below="@+id/textView"
         android:fontFamily="@font/poppins_regular"
-        android:textColor="@color/grey"
+        android:gravity="center"
+        android:nestedScrollingEnabled="false"
         android:overScrollMode="never"
-        android:nestedScrollingEnabled="false"/>
+        android:text="@string/str_no_quizzes"
+        android:textColor="@color/grey"
+        android:textSize="14dp"
+        android:visibility="gone" />
 </RelativeLayout>
 
