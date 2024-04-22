@@ -12,7 +12,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 public class ChallengesModel implements Parcelable {
 
@@ -64,6 +63,8 @@ public class ChallengesModel implements Parcelable {
         challenge_start_date = Commons.getJsonLong(jsonObject, "challenge_start_date");
         challenge_end_date = Commons.getJsonLong(jsonObject, "challenge_end_date");
         challengeJoinedTimestamp = Commons.getJsonLong(jsonObject, "challengeJoinedTimestamp");
+        number_of_days = String.valueOf(Commons.getJsonInt(jsonObject, "days"));
+        incentives = Commons.getJsonString(jsonObject, "prize");
 
         //  SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
         Locale locale;

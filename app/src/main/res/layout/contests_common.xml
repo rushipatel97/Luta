@@ -22,10 +22,10 @@
         android:layout_width="50dp"
         android:layout_height="50dp"
         android:layout_alignParentEnd="true"
-        android:padding="10dp"
-        android:layout_marginEnd="10dp"
+        android:padding="15dp"
         android:visibility="gone"
-        android:src="@drawable/exomedia_ic_play_arrow_white"
+        android:layout_marginEnd="10dp"
+        android:src="@drawable/left_right"
         android:tint="@color/black" />
 
     <androidx.recyclerview.widget.RecyclerView
@@ -39,7 +39,7 @@
     <TextView
         android:id="@+id/nodataTextView"
         android:layout_width="match_parent"
-        android:layout_height="80dp"
+        android:layout_height="120dp"
         android:layout_below="@+id/textView"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"

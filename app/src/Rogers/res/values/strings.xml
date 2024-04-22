@@ -212,7 +212,7 @@
     <string name="upload">Upload</string>
     <string name="_2_605_76">$ 2,605.76</string>
     <string name="select_images">Select Images</string>
-    <string name="welcome_to">Welcome to</string>
+    <string name="welcome_to">Welcome To</string>
     <string name="make_a_difference_every_day">Growing better places to live</string>
     <string name="assess_nimpact">Assess\nImpact</string>
     <string name="take_naction">Take\nAction</string>
@@ -489,7 +489,7 @@
     <string name="other">Other</string>
     <string name="provide_valid_postal">Please provide a valid postal code.</string>
     <string name="yes">Yes</string>
-    <string name="str_netural_gas_furnace">Natural Gas Furnace</string>
+    <string name="str_netural_gas_furnace">Natural Gas/Propane Furnace</string>
     <string name="str_electric_furnace">Electric Furnace</string>
     <string name="str_baseboard">Electric Baseboard</string>
     <string name="str_heat_pump">Heat Pump</string>
@@ -1065,4 +1065,8 @@
     <string name="str_ios_store_id">6480523715</string>
     <string name="str_ios_fallback_url">https://apps.apple.com/us/app/rogers-esg-engager/id6480523715</string>
     <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/17122375751024.png</string>
+
+    <string name="availabletojoin">Available To Participate</string>
+    <string name="playandparticipate">Participate &amp; Win</string>
+    <string name="no_challenges">No Challenges</string>
 </resources>

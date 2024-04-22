@@ -26,6 +26,19 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/treecanada_logo" />
 
+    <TextView
+        android:id="@+id/esgEngager"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="-57.5dp"
+        android:paddingStart="52.5dp"
+        android:layout_below="@+id/lutaText"
+        android:fontFamily="@font/poppins_medium"
+        android:text="ESG Engager"
+        android:textColor="@color/appColor"
+        android:textSize="26dp" />
+
     <RelativeLayout
         android:id="@+id/relativeLayoutTexts"
         android:layout_width="match_parent"

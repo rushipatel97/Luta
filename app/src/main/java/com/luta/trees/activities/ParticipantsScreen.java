@@ -1,18 +1,16 @@
 package com.luta.trees.activities;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterChallenges;
 import com.luta.trees.adapters.AdapterParticipants;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -23,7 +21,6 @@ import java.util.ArrayList;
 public class ParticipantsScreen extends BaseActivity implements ResponseInterface {
     private RecyclerView participantsRv;
     TextView noDataTextView;
-    private SegmentedButtonGroup tabsView;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,26 +34,18 @@ public class ParticipantsScreen extends BaseActivity implements ResponseInterfac
         ImageView backIcon = findViewById(R.id.backIcon);
         participantsRv = findViewById(R.id.participantsRv);
         noDataTextView = findViewById(R.id.noDataTextView);
-        tabsView = findViewById(R.id.tabsView);
+        SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
         tabsView.setPosition(0, true);
         tabsView.setOnPositionChangedListener(position -> {
             int challengeId = getIntent().getIntExtra("challengeId", 0);
 
             if (position == 0) {
-                noDataTextView.setVisibility(View.GONE);
-                participantsRv.setVisibility(View.VISIBLE);
-
                 getParticipants(this, challengeId, "getParticipants");
             } else {
-                noDataTextView.setVisibility(View.GONE);
-                participantsRv.setVisibility(View.VISIBLE);
-
                 getParticipants(this, challengeId, "getParticipants");
             }
         });
-        backIcon.setOnClickListener(v -> {
-            finish();
-        });
+        backIcon.setOnClickListener(v -> finish());
     }
 
     @Override
@@ -65,8 +54,13 @@ public class ParticipantsScreen extends BaseActivity implements ResponseInterfac
             ArrayList<UserModel> participantListModel = UserModel.getUserModelList3(jsonElement);
             if (participantListModel.isEmpty()) {
                 noDataTextView.setVisibility(View.VISIBLE);
+                participantsRv.setVisibility(View.GONE);
+
                 noDataTextView.setText(getString(R.string.str_no_participants));
             } else {
+                noDataTextView.setVisibility(View.GONE);
+                participantsRv.setVisibility(View.VISIBLE);
+
                 AdapterParticipants adapterParticipants = new AdapterParticipants(this, participantListModel);
                 participantsRv.setLayoutManager(new LinearLayoutManager(this, RecyclerView.VERTICAL, false));
                 participantsRv.setAdapter(adapterParticipants);

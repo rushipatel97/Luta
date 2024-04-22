@@ -988,4 +988,8 @@
     <string name="invite">Inviter</string>
     <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Rogers pour les dons de 20 $ ou plus.</string>
     <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/17122375751024.png</string>
+
+    <string name="availabletojoin">Disponible pour participer</string>
+    <string name="playandparticipate">Participez et gagnez</string>
+    <string name="no_challenges">Aucun défi</string>
 </resources>

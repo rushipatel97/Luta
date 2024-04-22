@@ -7,6 +7,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -152,48 +153,55 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                     if (!selectedAnswer.equalsIgnoreCase("5")) {
                         if (!isCorrectAns) {
 
-                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index-1);
+                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index - 1);
 
                             String answer = "";
-                            if (selectedAnswer.equalsIgnoreCase("1")){
+                            if (selectedAnswer.equalsIgnoreCase("1")) {
                                 answer = onBoardingQuestionModel.answer_option_1;
-                            }else if (selectedAnswer.equalsIgnoreCase("2")){
+                            } else if (selectedAnswer.equalsIgnoreCase("2")) {
                                 answer = onBoardingQuestionModel.answer_option_2;
-                            }else if (selectedAnswer.equalsIgnoreCase("3")){
+                            } else if (selectedAnswer.equalsIgnoreCase("3")) {
                                 answer = onBoardingQuestionModel.answer_option_3;
-                            }else {
+                            } else {
                                 answer = onBoardingQuestionModel.answer_option_4;
                             }
                             showAlert(answer, false);
                             return;
                         }
                     }
-                    answerSelect(-1);
-                    nextQuestionSet();
+
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        answerSelect(-1);
+                        nextQuestionSet();
+                    }, 2500);
                 } else {
                     if (!selectedAnswer.equalsIgnoreCase("5")) {
                         if (!isCorrectAns) {
 
-                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index-1);
+                            OnBoardingQuestionModel onBoardingQuestionModel = notAnswered.get(index - 1);
 
                             String answer = "";
-                            if (selectedAnswer.equalsIgnoreCase("1")){
+                            if (selectedAnswer.equalsIgnoreCase("1")) {
                                 answer = onBoardingQuestionModel.answer_option_1;
-                            }else if (selectedAnswer.equalsIgnoreCase("2")){
+                            } else if (selectedAnswer.equalsIgnoreCase("2")) {
                                 answer = onBoardingQuestionModel.answer_option_2;
-                            }else if (selectedAnswer.equalsIgnoreCase("3")){
+                            } else if (selectedAnswer.equalsIgnoreCase("3")) {
                                 answer = onBoardingQuestionModel.answer_option_3;
-                            }else {
+                            } else {
                                 answer = onBoardingQuestionModel.answer_option_4;
                             }
                             showAlert(answer, true);
                             return;
                         }
                     }
+
                     LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
-                    Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
-                    startActivity(intent);
-                    finish();
+
+                    new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                        startActivity(intent);
+                        finish();
+                    }, 2500);
                 }
             }, 1000);
 
@@ -209,6 +217,37 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         answer2TextView.setText(contestQuestionModel.answer_option_2);
         answer3TextView.setText(contestQuestionModel.answer_option_3);
         answer4TextView.setText(contestQuestionModel.answer_option_4);
+
+        ArrayList<Integer> positions = new ArrayList<>();
+        positions.add(1);
+        positions.add(2);
+        positions.add(3);
+        positions.add(4);
+
+        if (contestQuestionModel.answer_option_1.equalsIgnoreCase("")) {
+            positions.remove((Integer) 1);
+        }
+        if (contestQuestionModel.answer_option_2.equalsIgnoreCase("")) {
+            positions.remove((Integer) 2);
+        }
+        if (contestQuestionModel.answer_option_3.equalsIgnoreCase("")) {
+            positions.remove((Integer) 3);
+        }
+        if (contestQuestionModel.answer_option_4.equalsIgnoreCase("")) {
+            positions.remove((Integer) 4);
+        }
+
+        if (positions.size() != 4){
+            if (positions.size() == 2){
+                answer3TextView.setVisibility(View.GONE);
+                answer33TextView.setVisibility(View.GONE);
+                answer44TextView.setVisibility(View.GONE);
+                answer4TextView.setVisibility(View.GONE);
+            }else if (positions.size() == 3){
+                answer44TextView.setVisibility(View.GONE);
+                answer4TextView.setVisibility(View.GONE);
+            }
+        }
 
         answer1TextView.setOnClickListener(v -> answerSelect(1));
         answer2TextView.setOnClickListener(v -> answerSelect(2));
@@ -252,12 +291,12 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
                     dialog.dismiss();
 
-                    if (isLast){
+                    if (isLast) {
                         LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
                         Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
                         startActivity(intent);
                         finish();
-                    }else {
+                    } else {
                         answerSelect(-1);
                         nextQuestionSet();
                     }

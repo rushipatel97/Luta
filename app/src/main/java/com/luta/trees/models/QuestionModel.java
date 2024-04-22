@@ -80,6 +80,10 @@ public class QuestionModel implements Parcelable {
         metaDescription = Commons.getJsonString(jsonObject, "metaDescription");
         isQuestionFlagByYou = Commons.getJsonInt(jsonObject, "isFlagPostByYou");
 
+        if (description.equalsIgnoreCase("0")){
+            description = "";
+        }
+
         MediaPostInfo = new ArrayList<>();
 
         JsonArray MediaPostInfoJs = Commons.getJsonArray(jsonObject, "MediaPostInfo");

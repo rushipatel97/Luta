@@ -23,7 +23,6 @@ import com.luta.trees.utils.LutaPreferences;
 import java.util.concurrent.TimeUnit;
 
 public class ChallengesDetailsScreen extends BaseActivity implements ResponseInterface {
-    private ImageView backIcon;
     private ImageView shareIv;
     private TextView challengesNameTv;
     private TextView startDateTextView;
@@ -33,7 +32,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private TextView descriptionTextView;
     private TextView daysCountTextView;
     private AppCompatButton forfeitButton;
-    private AppCompatButton participantsButton;
     private AppCompatButton joinButton;
     private ChallengesModel challengesModel;
 
@@ -45,7 +43,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     }
 
     private void init() {
-        backIcon = findViewById(R.id.backIcon);
+        ImageView backIcon = findViewById(R.id.backIcon);
         shareIv = findViewById(R.id.shareIv);
         challengesNameTv = findViewById(R.id.challengesNameTv);
         startDateTextView = findViewById(R.id.startDateTextView);
@@ -55,25 +53,21 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         descriptionTextView = findViewById(R.id.descriptionTextView);
         daysCountTextView = findViewById(R.id.daysCountTextView);
         forfeitButton = findViewById(R.id.forfeitButton);
-        participantsButton = findViewById(R.id.participantsButton);
+        AppCompatButton participantsButton = findViewById(R.id.participantsButton);
         joinButton = findViewById(R.id.joinButton);
         Gson gson = new Gson();
         challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
 
         setUI();
 
-        backIcon.setOnClickListener(v -> {
-            finish();
-        });
-        shareIv.setOnClickListener(v -> {
-            createLinkForChallengesShare();
-        });
-        forfeitButton.setOnClickListener(v -> {
-            showAlert();
-        });
-        joinButton.setOnClickListener(v -> {
-            addChallengeApiCall();
-        });
+        backIcon.setOnClickListener(v -> finish());
+
+        shareIv.setOnClickListener(v -> createLinkForChallengesShare());
+
+        forfeitButton.setOnClickListener(v -> showAlert());
+
+        joinButton.setOnClickListener(v -> addChallengeApiCall());
+
         participantsButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, ParticipantsScreen.class);
             intent.putExtra("challengeId", challengesModel.id);
@@ -96,8 +90,10 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         noOfDaysTextView.setText(challengesModel.number_of_days);
         incentivesTextView.setText(challengesModel.incentives);
         descriptionTextView.setText(challengesModel.challenge_description);
+
         String message = getResources().getString(R.string.str_challenge_day, String.valueOf(challengesModel.currentChallengeDay));
         daysCountTextView.setText(message);
+
         if (challengesModel.status.equalsIgnoreCase("0")) {
             forfeitButton.setVisibility(View.GONE);
             daysCountTextView.setVisibility(View.GONE);

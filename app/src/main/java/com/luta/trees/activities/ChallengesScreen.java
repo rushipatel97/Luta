@@ -35,7 +35,9 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_challenges_screen);
+
         init();
+
         getActiveChallenge(this, "getActiveChallenge");
         getPastChallenge(this, "getPastChallenge");
         getFutureChallenge(this, "getFutureChallenge");
@@ -59,15 +61,17 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
         pastnodataTextView = pastChallenge.findViewById(R.id.nodataTextView);
         activenodataTextView = currentChallenge.findViewById(R.id.nodataTextView);
 
+        futurenodataTextView.setText(getString(R.string.no_challenges));
+        pastnodataTextView.setText(getString(R.string.no_challenges));
+        activenodataTextView.setText(getString(R.string.no_challenges));
+
         currentTextView.setText(getString(R.string.str_ongoing));
-        futureTextView.setText(getString(R.string.str_upcoming));
+        futureTextView.setText(getString(R.string.availabletojoin));
         pastTextView.setText(getString(R.string.str_past));
 
         progressDialog = ProgressDialog.show(this);
 
-        backIcon.setOnClickListener(v -> {
-            finish();
-        });
+        backIcon.setOnClickListener(v -> finish());
     }
 
     @Override
@@ -77,10 +81,6 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
             if (challengeList.isEmpty()) {
                 activenodataTextView.setVisibility(View.VISIBLE);
             } else {
-                for (ChallengesModel infoModel : challengeList) {
-                    infoModel.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                    infoModel.number_of_days = "7 days";
-                }
                 AdapterChallenges adapterChallenges = new AdapterChallenges(this, challengeList);
                 activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 activeRecyclerView.setAdapter(adapterChallenges);
@@ -95,10 +95,6 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
             if (challengeList.isEmpty()) {
                 pastnodataTextView.setVisibility(View.VISIBLE);
             } else {
-                for (ChallengesModel infoModel : challengeList) {
-                    infoModel.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                    infoModel.number_of_days = "7 days";
-                }
                 AdapterChallenges adapterChallenges = new AdapterChallenges(this, challengeList);
                 pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 pastRecyclerView.setAdapter(adapterChallenges);
@@ -113,10 +109,6 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
             if (challengeList.isEmpty()) {
                 futurenodataTextView.setVisibility(View.VISIBLE);
             } else {
-                for (ChallengesModel infoModel : challengeList) {
-                    infoModel.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                    infoModel.number_of_days = "7 days";
-                }
                 AdapterChallenges adapterChallenges = new AdapterChallenges(this, challengeList);
                 futureRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 futureRecyclerView.setAdapter(adapterChallenges);

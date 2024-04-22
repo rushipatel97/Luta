@@ -208,7 +208,8 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);*/
             if (Commons.isRogersEnable()) {
-                Intent intent = new Intent(this, VideoScreen.class);
+                Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                //Intent intent = new Intent(this, VideoScreen.class);
                 intent.putExtra("url", demoVideoUrl);
                 intent.putExtra("isFromOnBoarding", true);
                 startActivity(intent);

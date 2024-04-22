@@ -55,24 +55,24 @@
             android:layout_height="wrap_content">
 
             <include
-                android:id="@+id/currentChallenge"
+                android:id="@+id/upcomingChallenge"
                 layout="@layout/contests_common"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content" />
 
             <include
-                android:id="@+id/upcomingChallenge"
+                android:id="@+id/currentChallenge"
                 layout="@layout/contests_common"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/currentChallenge" />
+                android:layout_below="@+id/upcomingChallenge" />
 
             <include
                 android:id="@+id/pastChallenge"
                 layout="@layout/contests_common"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/upcomingChallenge" />
+                android:layout_below="@+id/currentChallenge" />
 
         </RelativeLayout>
     </androidx.core.widget.NestedScrollView>

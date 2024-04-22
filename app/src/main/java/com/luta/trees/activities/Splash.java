@@ -22,6 +22,8 @@ public class Splash extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
         ImageView logoIv = findViewById(R.id.logoIv);
 
+        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true);
+
         logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));

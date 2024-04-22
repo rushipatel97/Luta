@@ -31,7 +31,6 @@ import com.google.gson.Gson;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.ChallengesDetailsScreen;
-import com.luta.trees.activities.ChallengesScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -104,7 +103,9 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
-            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(context.getResources().getString(R.string.str_joined_challenge) + " " + mainFeedModel.challengeinfo.challenge_name + ".");
+
+            String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name  +"! Come join me and let's have some fun together!";
+            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
@@ -137,12 +138,10 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
-            String message = String.format(context.getResources().getString(R.string.str_new_challenge), mainFeedModel.challengeinfo.challenge_name);
+            String message = "Join the latest " + mainFeedModel.challengeinfo.challenge_name;
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeAddedViewHolder) holder).gotoChallengeButton.setOnClickListener(v -> {
-                mainFeedModel.challengeinfo.incentives = "$500 Apple Gift card. 3 Winners will be chosen by a random draw on 30th October 2024.";
-                mainFeedModel.challengeinfo.number_of_days = "7 days";
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
