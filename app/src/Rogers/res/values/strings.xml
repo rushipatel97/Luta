@@ -3,7 +3,7 @@
     <string name="app_name2">Carbon Tracker</string>
     <string name="app_name_app">Rogers ESG Engager app</string>
     <string name="app_name_come">Come join me on Rogers ESG Engager</string>
-    <string name="app_name_come_rogers">Come join me on Rogers ESG Engager</string>
+    <string name="app_name_come_rogers">Fun way to learn about climate action and win prizes! Join me on Rogers ESG Engager app</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -857,9 +857,9 @@
     <string name="str_please_enter_card_holder_name">Please enter card holder name</string>
     <string name="str_thank_you_your_payment">Thank you! Your payment was successfully processed.</string>
     <string name="str_congratulations_for_going_carbon_neutral_by_planting">"Congratulations for going carbon neutral by planting "</string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced. Your card will be charged for $"</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" trees. Planting trees is one way to help compensate for carbon emissions that cannot be reduced."</string>
     <string name="str_congratulations_you_are_planting">"Congratulations you are planting "</string>
-    <string name="str_tree_s_your_card_will_be_charged_for">" tree(s). Your card will be charged for $"</string>
+    <string name="str_tree_s_your_card_will_be_charged_for">" tree(s)."</string>
     <string name="str_alberta">Alberta</string>
     <string name="str_british_columbia">British Columbia</string>
     <string name="str_manitoba">Manitoba</string>

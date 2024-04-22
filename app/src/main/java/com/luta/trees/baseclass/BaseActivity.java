@@ -2360,7 +2360,7 @@ public class BaseActivity extends AppCompatActivity {
                         Intent shareIntent = new Intent();
                         shareIntent.setAction(Intent.ACTION_SEND);
                         shareIntent.setType("text/plain");
-                        shareIntent.putExtra(Intent.EXTRA_TEXT, Commons.isRogersEnable() ? getString(R.string.app_name_come_rogers) : getString(R.string.app_name_come) + "\n" + shortLink);
+                        shareIntent.putExtra(Intent.EXTRA_TEXT, (Commons.isRogersEnable() ? getString(R.string.app_name_come_rogers) : getString(R.string.app_name_come)) + "\n" + shortLink);
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });

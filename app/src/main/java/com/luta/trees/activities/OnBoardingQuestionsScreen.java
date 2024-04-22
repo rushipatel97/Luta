@@ -8,13 +8,17 @@ import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.Html;
 import android.view.View;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
@@ -236,7 +240,10 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         if (contestQuestionModel.answer_option_4.equalsIgnoreCase("")) {
             positions.remove((Integer) 4);
         }
-
+        answer3TextView.setVisibility(View.VISIBLE);
+        answer33TextView.setVisibility(View.VISIBLE);
+        answer44TextView.setVisibility(View.VISIBLE);
+        answer4TextView.setVisibility(View.VISIBLE);
         if (positions.size() != 4){
             if (positions.size() == 2){
                 answer3TextView.setVisibility(View.GONE);
@@ -285,23 +292,36 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
     }
 
     private void showAlert(String answer, boolean isLast) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getResources().getString(R.string.str_correct_answer_for_this_is) + answer)
-                .setCancelable(false)
-                .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
-                    dialog.dismiss();
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
 
-                    if (isLast) {
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
-                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
-                        startActivity(intent);
-                        finish();
-                    } else {
-                        answerSelect(-1);
-                        nextQuestionSet();
-                    }
-                });
-        AlertDialog alert = builder.create();
-        alert.show();
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_contest_question_info, null);
+        ImageView imageView = bottomSheetView.findViewById(R.id.imageView);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
+        TextView queTextView = bottomSheetView.findViewById(R.id.queTextView);
+        closeImageView.setOnClickListener(view -> {
+            changePwBottomSheet.dismiss();
+        });
+        descriptionTextView.setVisibility(View.GONE);
+
+        queTextView.setText(getString(R.string.str_nice_try_but_the_right_answer_is) + answer);
+        imageView.setImageDrawable(getResources().getDrawable(R.drawable.embarrased));
+
+        changePwBottomSheet.setOnDismissListener(dialog -> {
+            if (isLast) {
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+                Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                startActivity(intent);
+                finish();
+            } else {
+                answerSelect(-1);
+                nextQuestionSet();
+            }
+        });
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 }

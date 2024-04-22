@@ -1,12 +1,16 @@
 package com.luta.trees.activities;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.LinearSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SnapHelper;
 
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
@@ -85,8 +89,16 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
                 activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 activeRecyclerView.setAdapter(adapterChallenges);
 
+                SnapHelper snapHelper = new LinearSnapHelper();
+                snapHelper.attachToRecyclerView(activeRecyclerView);
+
                 if (challengeList.size() > 1) {
                     currentRightArrowIv.setVisibility(View.VISIBLE);
+                    getCurrentVisibleItem(activeRecyclerView, (LinearLayoutManager) activeRecyclerView.getLayoutManager(), currentRightArrowIv, challengeList.size());
+                    currentRightArrowIv.setOnClickListener(v -> {
+                        int itemPosition = ((LinearLayoutManager) activeRecyclerView.getLayoutManager()).findFirstVisibleItemPosition();
+                        activeRecyclerView.smoothScrollToPosition(itemPosition + 1);
+                    });
                 }
             }
             dismissDialog();
@@ -99,8 +111,16 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
                 pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 pastRecyclerView.setAdapter(adapterChallenges);
 
+                SnapHelper snapHelper = new LinearSnapHelper();
+                snapHelper.attachToRecyclerView(pastRecyclerView);
+
                 if (challengeList.size() > 1) {
                     pastRightArrowIv.setVisibility(View.VISIBLE);
+                    getCurrentVisibleItem(pastRecyclerView, (LinearLayoutManager) pastRecyclerView.getLayoutManager(), pastRightArrowIv, challengeList.size());
+                    pastRightArrowIv.setOnClickListener(v -> {
+                        int itemPosition = ((LinearLayoutManager) pastRecyclerView.getLayoutManager()).findFirstVisibleItemPosition();
+                        pastRecyclerView.smoothScrollToPosition(itemPosition + 1);
+                    });
                 }
             }
             dismissDialog();
@@ -113,8 +133,16 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
                 futureRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
                 futureRecyclerView.setAdapter(adapterChallenges);
 
+                SnapHelper snapHelper = new LinearSnapHelper();
+                snapHelper.attachToRecyclerView(futureRecyclerView);
+
                 if (challengeList.size() > 1) {
                     futureRightArrowIv.setVisibility(View.VISIBLE);
+                    getCurrentVisibleItem(futureRecyclerView, (LinearLayoutManager) futureRecyclerView.getLayoutManager(), futureRightArrowIv, challengeList.size());
+                    futureRightArrowIv.setOnClickListener(v -> {
+                        int itemPosition = ((LinearLayoutManager) futureRecyclerView.getLayoutManager()).findFirstVisibleItemPosition();
+                        futureRecyclerView.smoothScrollToPosition(itemPosition + 1);
+                    });
                 }
             }
             dismissDialog();
@@ -128,5 +156,48 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
                 progressDialog.dismiss();
             }
         }
+    }
+
+    public void getCurrentVisibleItem(RecyclerView recyclerView, LinearLayoutManager layoutManager, ImageView arrowIcon, int size) {
+        final int[] lastDisplayedItemPosition = {RecyclerView.NO_POSITION, RecyclerView.NO_POSITION};
+        ArrayList<Integer> displayItemList = new ArrayList<>();
+        final int[] lastDx = {0};
+
+        recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
+            @Override
+            public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
+                super.onScrolled(recyclerView, dx, dy);
+                int firstVisibleItemPosition = layoutManager.findFirstVisibleItemPosition();
+                int lastVisibleItemPosition = layoutManager.findLastVisibleItemPosition();
+
+                if (firstVisibleItemPosition != RecyclerView.NO_POSITION && lastVisibleItemPosition != RecyclerView.NO_POSITION) {
+                    int totalVisibleItems = lastVisibleItemPosition - firstVisibleItemPosition + 1;
+                    int currentDisplayedItemPosition = 0;
+                    if (firstVisibleItemPosition <= 1) {
+                        currentDisplayedItemPosition = (firstVisibleItemPosition + lastVisibleItemPosition) / 2;
+                    } else {
+                        currentDisplayedItemPosition = firstVisibleItemPosition + (totalVisibleItems / 2);
+                    }
+                    if (currentDisplayedItemPosition != lastDisplayedItemPosition[0]) {
+                        lastDisplayedItemPosition[0] = currentDisplayedItemPosition;
+                        if (currentDisplayedItemPosition == size - 1) {
+                            arrowIcon.setVisibility(View.GONE);
+                        } else {
+                            arrowIcon.setVisibility(View.VISIBLE);
+                        }
+                        if (dx > 0 && lastDx[0] <= 0) {
+                            displayItemList.clear();
+                        } else if (dx < 0 && lastDx[0] >= 0) {
+                            displayItemList.clear();
+                        }
+
+                        lastDx[0] = dx;
+
+                    }
+
+                }
+
+            }
+        });
     }
 }

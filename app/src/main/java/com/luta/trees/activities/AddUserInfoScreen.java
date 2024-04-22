@@ -92,24 +92,42 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         amountForCarbonNeutral = getIntent().getDoubleExtra("amount", 0.0);
         no_off_trees = getIntent().getStringExtra("number_of_trees");
 
-        if (isFromCarbonNeutral && !isFromMyAction) {
-            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + " $.");
-            }else{
-                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
-            }
-            showPlantInfoTextView2.setVisibility(View.GONE);
-            showPlantInfoTextView3.setVisibility(View.GONE);
-        } else {
-            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
-                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + " $.");
-            }else {
-                showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
-            }
+        showPlantInfoTextView2.setVisibility(View.GONE);
+        showPlantInfoTextView3.setVisibility(View.GONE);
 
-            showPlantInfoTextView2.setVisibility(View.GONE);
-            showPlantInfoTextView3.setVisibility(View.GONE);
+        if (Commons.isRogersEnable()) {
+            if (isFromCarbonNeutral && !isFromMyAction) {
+                if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for));
+                } else {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for));
+                }
+
+            } else {
+                if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for));
+                } else {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for));
+                }
+
+            }
+        } else {
+            if (isFromCarbonNeutral && !isFromMyAction) {
+                if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + " $.");
+                } else {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
+                }
+            } else {
+                if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + " $.");
+                } else {
+                    showPlantInfoTextView1.setText(getString(R.string.str_congratulations_you_are_planting) + no_off_trees + getString(R.string.str_tree_s_your_card_will_be_charged_for) + (int) Math.round(amountForCarbonNeutral) + ".");
+                }
+            }
         }
+
+
         showPlantInfoTextView3.setOnClickListener(view -> {
             line1EditText.clearFocus();
             cityEditText.clearFocus();
@@ -242,31 +260,85 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             buyNowModel.billing_postal_code = postalCodeEditTextStr;
             buyNowModel.quantity = quantity;
             buyNowModel.fk_donation_id = id;
-            if (isFromCarbonNeutral) {
-                buyNowModel.number_of_trees = Integer.parseInt(no_off_trees);
-                buyNowModel.amount = amountForCarbonNeutral;
-                Intent intent = new Intent(this, AddPaymentScreen.class);
-                intent.putExtra("buyNowModel", buyNowModel);
-                intent.putExtra("isFromCarbonNeutral", isFromCarbonNeutral);
-                intent.putExtra("amount", amountForCarbonNeutral);
-                intent.putExtra("number_of_trees", no_off_trees);
-                startActivityForResult(intent, 111);
+
+            if (Commons.isRogersEnable()) {
+
+                buyNowModel.card_name = "";
+                buyNowModel.card_number = "";
+                buyNowModel.card_exp_month = "";
+                buyNowModel.card_exp_year = "";
+                buyNowModel.card_cvv = "";
+
+                if (isFromCarbonNeutral) {
+                    buyNowModel.number_of_trees = Integer.parseInt(no_off_trees);
+                    buyNowModel.amount = amountForCarbonNeutral;
+                    buyNowForCarbonNeutral(this, buyNowModel, "buyNowForCarbonNeutral");
+                } else {
+                    buyNowModel.number_of_trees = 0;
+                    buyNowModel.amount = 0.0;
+                    buyNow(this, buyNowModel, "buyNow");
+                }
             } else {
-                buyNowModel.number_of_trees = 0;
-                buyNowModel.amount = 0.0;
-                Intent intent = new Intent(this, AddPaymentScreen.class);
-                intent.putExtra("buyNowModel", buyNowModel);
-                intent.putExtra("amount", getIntent().getDoubleExtra("amount", 0.0));
-                intent.putExtra("number_of_trees", getIntent().getStringExtra("number_of_trees"));
-                startActivityForResult(intent, 111);
+                if (isFromCarbonNeutral) {
+                    buyNowModel.number_of_trees = Integer.parseInt(no_off_trees);
+                    buyNowModel.amount = amountForCarbonNeutral;
+                    Intent intent = new Intent(this, AddPaymentScreen.class);
+                    intent.putExtra("buyNowModel", buyNowModel);
+                    intent.putExtra("isFromCarbonNeutral", isFromCarbonNeutral);
+                    intent.putExtra("amount", amountForCarbonNeutral);
+                    intent.putExtra("number_of_trees", no_off_trees);
+                    startActivityForResult(intent, 111);
+                } else {
+                    buyNowModel.number_of_trees = 0;
+                    buyNowModel.amount = 0.0;
+                    Intent intent = new Intent(this, AddPaymentScreen.class);
+                    intent.putExtra("buyNowModel", buyNowModel);
+                    intent.putExtra("amount", getIntent().getDoubleExtra("amount", 0.0));
+                    intent.putExtra("number_of_trees", getIntent().getStringExtra("number_of_trees"));
+                    startActivityForResult(intent, 111);
+                }
             }
+
 
         });
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("buyNow")) {
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
+                showMessage(getResources().getString(R.string.str_thank_you_your_payment));
+                setResult(RESULT_OK);
 
+                String number_of_trees = getIntent().getStringExtra("number_of_trees");
+                if (number_of_trees.equalsIgnoreCase("")) {
+                    number_of_trees = "0";
+                }
+
+                Intent intent = new Intent(this, ThankYouScreen.class);
+                intent.putExtra("isRedeemTrees", true);
+                intent.putExtra("numberOfTrees", Integer.parseInt(number_of_trees));
+                startActivity(intent);
+                finish();
+            } else {
+                showMessage(msg);
+            }
+        } else if (apiTag.equalsIgnoreCase("buyNowForCarbonNeutral")) {
+            String msg = Commons.getJsonString(jsonElement.getAsJsonObject(), "msg");
+            if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
+                showMessage(getResources().getString(R.string.str_thank_you_your_payment));
+                setResult(RESULT_OK);
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                intent.putExtra("isFromCarbonNeutralPayment", true);
+                intent.putExtra("number_of_trees", no_off_trees);
+                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                startActivity(intent);
+                finish();
+            } else {
+                showMessage(msg);
+            }
+        }
     }
 
     @Override

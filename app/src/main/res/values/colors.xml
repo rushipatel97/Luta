@@ -48,6 +48,7 @@
     <color name="total_imp_ytd_top_bg">#E7EEF9</color>
     <color name="total_net_ytd_top_bg">#FCEFE6</color>
     <color name="add_media_icon">#00D385</color>
+    <color name="rightKnowledgeTestAnswerColor">#60AB68</color>
     <color name="add_post_bg">#ECFEFA</color>
     <color name="blackShade2">#464646</color>
 </resources>

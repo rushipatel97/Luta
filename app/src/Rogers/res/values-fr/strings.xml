@@ -4,7 +4,7 @@
     <string name="app_name2">Rogers acteur ESG</string>
     <string name="app_name_app">Suivi du carbone application</string>
     <string name="app_name_come">Venez me rejoindre sur Suivi du de carbone</string>
-    <string name="app_name_come_rogers">Venez me rejoindre sur Rogers carbone</string>
+    <string name="app_name_come_rogers">Une façon amusante d’en apprendre davantage sur l’action climatique et de gagner des prix ! Rejoignez-moi sur Rogers ESG Engager app</string>
     <string name="start_your">Commencer votre</string>
     <string name="next">Suivant</string>
     <string name="previous">Précédent</string>
@@ -756,9 +756,9 @@
     <string name="str_please_enter_card_holder_name">Entrer le nom du titulaire de la carte</string>
     <string name="str_thank_you_your_payment">Merci! Nous avons bien reçu votre paiement.</string>
     <string name="str_congratulations_for_going_carbon_neutral_by_planting">Félicitations, vous devenez carboneutre en plantant </string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites. Votre carte sera débitée d’un montant de "</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for">" arbres. Planter des arbres est un moyen de contribuer à compenser les émissions de carbone qui ne peuvent pas être réduites."</string>
     <string name="str_congratulations_you_are_planting">"Félicitations, vous plantez "</string>
-    <string name="str_tree_s_your_card_will_be_charged_for">" arbre(s). Votre carte sera débitée d’un montant de </string>
+    <string name="str_tree_s_your_card_will_be_charged_for">" arbre(s).</string>
     <string name="str_alberta">Alberta</string>
     <string name="str_british_columbia">Colombie-Britannique</string>
     <string name="str_manitoba">Manitoba</string>

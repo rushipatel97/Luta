@@ -1101,4 +1101,6 @@
     <string name="str_correct_answer_for_this_is">"Correct answer for this is: "</string>
     <string name="str_see_more">See More</string>
     <string name="no_challenges">No Challenges</string>
+    <string name="playandparticipate">Participate &amp; Win</string>
+    <string name="availabletojoin">Available To Participate</string>
 </resources>
