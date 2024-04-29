@@ -10,7 +10,6 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -86,8 +85,13 @@ public class WelcomeScreen extends AppCompatActivity {
             lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         newUserButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, SignUpScreen.class);
+
+            Intent intent = new Intent(this, WebViewActivity.class);
+            intent.putExtra("isSSOLogin", true);
             startActivity(intent);
+
+            /*Intent intent = new Intent(this, SignUpScreen.class);
+            startActivity(intent);*/
         });
 
         exitingUserButton.setOnClickListener(view -> {

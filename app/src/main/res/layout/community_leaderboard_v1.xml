@@ -481,11 +481,59 @@
 
             </RelativeLayout>
 
+            <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+                android:id="@+id/tabsViewUsers"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@+id/relativeUser"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginStart="25dp"
+                android:layout_marginTop="25dp"
+                android:layout_marginEnd="25dp"
+                app:borderColor="@color/white"
+                app:borderWidth="1dp"
+                app:divider="@color/transperent"
+                app:dividerPadding="5dp"
+                app:dividerWidth="1dp"
+                app:position="0"
+                app:radius="5dp"
+                app:ripple="false"
+                app:selectedBackground="@drawable/selected_button">
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/everyOne"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:drawableGravity="top"
+                    app:selectedTextColor="@color/white"
+                    app:text="@string/everyone"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
+
+                <com.addisonelliott.segmentedbutton.SegmentedButton
+                    android:id="@+id/myTeam"
+                    android:layout_width="60dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="5dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_regular"
+                    android:padding="10dp"
+                    app:selectedTextColor="@color/white"
+                    app:text="@string/str_my_departments"
+                    app:textColor="#979797"
+                    app:textSize="15dp" />
+
+            </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
+
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/relativeUser"
+                android:layout_below="@+id/tabsViewUsers"
                 android:layout_marginTop="30dp"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />

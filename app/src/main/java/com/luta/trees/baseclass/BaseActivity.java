@@ -925,6 +925,13 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void signUpNewApiCall(Context context, UserModel userModel, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.signUpApiCall("user/signin", userModel, language);
+        servicecall(context, call, tag);
+    }
+
     public void forgotPasswordApiCall(Context context, String email_address, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1480,11 +1487,12 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getIndividuals(Context context, int page, int fk_group_id, String tag) {
+    public void getIndividuals(Context context, int page, int fk_group_id, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("user/individualusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page + "&fk_group_id=" + fk_group_id, authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("user/individualusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page + "&fk_group_id=" + fk_group_id
+                + "&filter=" + filter, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1496,11 +1504,12 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getEveryone(Context context, int page, int fk_group_id, String tag) {
+    public void getEveryone(Context context, int page, int fk_group_id, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("user/allusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page + "&fk_group_id=" + fk_group_id, authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("user/allusercommunityrank?recordsperpage=" + Commons.pageRecordSize + "&page=" + page + "&fk_group_id=" + fk_group_id
+                + "&filter=" + filter, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1699,11 +1708,11 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void getParticipants(Context context, int challengeId, String tag) {
+    public void getParticipants(Context context, int challengeId, int filter, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("challenge/getparticipantslist?fk_challenge_id=" + challengeId, authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getparticipantslist?fk_challenge_id=" + challengeId + "&filter=" + filter, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1973,7 +1982,7 @@ public class BaseActivity extends AppCompatActivity {
             updateDeviceToken(this, deviceTokenModel, "accesstoken");
 
 
-            if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
+            if (userModel.isUserCompletedOnBoardingQuestions == 0) {
                 /*if (BuildConfig.FLAVOR.equals("Rogers")) {
                     Intent intent = new Intent(this, VideoScreen.class);
                     intent.putExtra("url", demoVideoUrl);
@@ -1998,6 +2007,7 @@ public class BaseActivity extends AppCompatActivity {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
+                LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
 
                 Intent intent = new Intent(this, RBCHomeScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -2409,5 +2419,49 @@ public class BaseActivity extends AppCompatActivity {
                         startActivity(Intent.createChooser(shareIntent, getString(R.string.invite)));
                     }
                 });
+    }
+
+    public Intent getHomeIntent(Intent home) {
+        home.putExtra("fromNotification", true);
+        home.putExtra("notification_id", getIntent().getExtras().get("notification_id").toString());
+        if (getIntent().getExtras().get("alert_id") != null) {
+            home.putExtra("alert_id", getIntent().getExtras().get("alert_id").toString());
+        }
+        home.putExtra("notifyType", isQuestion());
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
+            String nType = getIntent().getExtras().getString("notification_type");
+            if (nType != null) {
+                home.putExtra("type", nType);
+            } else {
+                home.putExtra("type", "");
+            }
+        } else {
+            home.putExtra("type", "");
+        }
+        home.putExtra("followUser", isFollowUser());
+        return home;
+    }
+
+    private boolean isQuestion() {
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
+            String nType = getIntent().getExtras().getString("notification_type");
+            if (nType != null) {
+                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21")
+                        || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
+            }
+        } else if (getIntent().getExtras().containsKey("notifyType")) {
+            return getIntent().getBooleanExtra("notifyType", false);
+        }
+        return false;
+    }
+
+    private boolean isFollowUser() {
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
+            String nType = getIntent().getExtras().getString("notification_type");
+            if (nType != null) {
+                return nType.equalsIgnoreCase("13");
+            }
+        }
+        return false;
     }
 }

@@ -40,9 +40,9 @@ public class ParticipantsScreen extends BaseActivity implements ResponseInterfac
             int challengeId = getIntent().getIntExtra("challengeId", 0);
 
             if (position == 0) {
-                getParticipants(this, challengeId, "getParticipants");
+                getParticipants(this, challengeId, 0, "getParticipants");
             } else {
-                getParticipants(this, challengeId, "getParticipants");
+                getParticipants(this, challengeId, 1, "getParticipants");
             }
         });
         backIcon.setOnClickListener(v -> finish());

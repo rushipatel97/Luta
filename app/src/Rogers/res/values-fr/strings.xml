@@ -1,7 +1,7 @@
 <resources>
     <!-- <string name="app_name">Suivi du carbone d’Rogers</string>-->
-    <string name="app_name">Rogers acteur ESG</string>
-    <string name="app_name2">Rogers acteur ESG</string>
+    <string name="app_name">Rogers redonne | Écologique</string>
+    <string name="app_name2">Rogers redonne | Écologique</string>
     <string name="app_name_app">Suivi du carbone application</string>
     <string name="app_name_come">Venez me rejoindre sur Suivi du de carbone</string>
     <string name="app_name_come_rogers">Une façon amusante d’en apprendre davantage sur l’action climatique et de gagner des prix ! Rejoignez-moi sur Rogers ESG Engager app</string>
@@ -992,4 +992,5 @@
     <string name="availabletojoin">Disponible pour participer</string>
     <string name="playandparticipate">Participez et gagnez</string>
     <string name="no_challenges">Aucun défi</string>
+    <string name="loginwithRogers">Connectez-vous avec Rogers</string>
 </resources>

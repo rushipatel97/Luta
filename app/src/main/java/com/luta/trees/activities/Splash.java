@@ -41,16 +41,16 @@ public class Splash extends AppCompatActivity {
                 finish();
                 return;
             } else if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+                /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
                 if (!userInfoAdded) {
                     Intent intent = new Intent(this, UserInformationScreen.class);
                     startActivity(intent);
                     finish();
                     return;
-                }
+                }*/
 
                 if (Commons.isRogersEnable()) {
-                    boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                   /* boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                     if (!isOnBoardingVideoComplete) {
                         Intent intent = new Intent(this, VideoScreen.class);
                         intent.putExtra("url", demoVideoUrl);
@@ -58,7 +58,7 @@ public class Splash extends AppCompatActivity {
                         startActivity(intent);
                         finish();
                         return;
-                    }
+                    }*/
 
                     boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                     if (!isOnBoardingQuestionComplete) {

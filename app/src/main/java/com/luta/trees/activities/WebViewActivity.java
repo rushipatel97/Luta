@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.StrictMode;
 import android.view.KeyEvent;
@@ -12,17 +13,18 @@ import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
 import com.github.barteksc.pdfviewer.PDFView;
+import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.api.ApiClient;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URL;
-import java.util.Locale;
 
-public class WebViewActivity extends BaseActivity {
+public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
     private WebView myWebView;
 
@@ -50,7 +52,66 @@ public class WebViewActivity extends BaseActivity {
         Intent intent = getIntent();
         int titleTextValue = intent.getIntExtra("webview", 0);
 
-        if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 21) {
+        boolean isSSOLogin = getIntent().getBooleanExtra("isSSOLogin", false);
+
+        if (isSSOLogin){
+            pdfView.setVisibility(View.GONE);
+            myWebView.setVisibility(View.VISIBLE);
+
+            titleText.setText(getString(R.string.loginwithRogers ));
+
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.setWebViewClient(new WebViewClient() {
+
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    super.onPageStarted(view, url, favicon);
+                }
+
+                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+
+                    if (url.contains("https://rogersapp.lutaapp.com/sso/ssoredirect.php?emailaddress=")) {
+
+                        String[] department = url.split("department=");
+
+                        String[] split = url.split("emailaddress=");
+                        String emailAddress = split[1].split("&displayname=", 2)[0];
+                        String displayname = url.split("&displayname=")[1].split("&department=")[0];
+                        String[] departmentArr = department[1].split("&officelocation=");
+                        String[] officeLocation = url.split("officelocation=");
+
+                        String departmentStr = "";
+                        if (departmentArr.length != 0){
+                            departmentStr = departmentArr[0];
+                        }
+                        String officeLocationStr = "";
+                        if (officeLocation.length > 1){
+                            officeLocationStr = officeLocation[1];
+                        }
+
+                        UserModel userModel = new UserModel();
+                        userModel.username = displayname;
+                        userModel.full_name = displayname;
+                        userModel.profile_image = "";
+                        userModel.email_address = emailAddress;
+                        userModel.rbc_email_address = emailAddress;
+                        userModel.branch_code = departmentStr;
+                        userModel.password = String.valueOf(Math.random());
+                        userModel.city = officeLocationStr;
+                        userModel.province = officeLocationStr;
+                        userModel.province_territory_livein = officeLocationStr;
+                        userModel.refer_user_id = 0;
+                        userModel.is_verified = "1";
+
+                        signUpNewApiCall(WebViewActivity.this, userModel, "SignupApiCall");
+                    }
+                }
+            });
+            myWebView.loadUrl("https://rogersapp.lutaapp.com/sso/login.php");
+        }else if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
@@ -198,5 +259,18 @@ public class WebViewActivity extends BaseActivity {
             }
         }
         return super.onKeyDown(keyCode, event);
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("SignupApiCall")){
+
+            parseLoginSignup(this, jsonElement, true);
+
+          /*  Intent intent = new Intent(WebViewActivity.this, OnBoardingQuestionsScreen.class);
+            intent.putExtra("isFromOnBoarding", true);
+            startActivity(intent);
+            finishAffinity();*/
+        }
     }
 }

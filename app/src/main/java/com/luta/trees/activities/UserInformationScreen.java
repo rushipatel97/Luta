@@ -7,7 +7,6 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.AdapterView;
@@ -235,50 +234,6 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
             startActivity(intent);
             finish();*/
         }
-    }
-
-    private Intent getHomeIntent(Intent home) {
-        home.putExtra("fromNotification", true);
-        home.putExtra("notification_id", getIntent().getExtras().get("notification_id").toString());
-        if (getIntent().getExtras().get("alert_id") != null) {
-            home.putExtra("alert_id", getIntent().getExtras().get("alert_id").toString());
-        }
-        home.putExtra("notifyType", isQuestion());
-        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
-            String nType = getIntent().getExtras().getString("notification_type");
-            if (nType != null) {
-                home.putExtra("type", nType);
-            } else {
-                home.putExtra("type", "");
-            }
-        } else {
-            home.putExtra("type", "");
-        }
-        home.putExtra("followUser", isFollowUser());
-        return home;
-    }
-
-    private boolean isQuestion() {
-        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
-            String nType = getIntent().getExtras().getString("notification_type");
-            if (nType != null) {
-                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21")
-                        || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
-            }
-        } else if (getIntent().getExtras().containsKey("notifyType")) {
-            return getIntent().getBooleanExtra("notifyType", false);
-        }
-        return false;
-    }
-
-    private boolean isFollowUser() {
-        if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
-            String nType = getIntent().getExtras().getString("notification_type");
-            if (nType != null) {
-                return nType.equalsIgnoreCase("13");
-            }
-        }
-        return false;
     }
 
     public void showDialogForInfo(Activity activity) {

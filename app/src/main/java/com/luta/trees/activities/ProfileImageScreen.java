@@ -47,9 +47,11 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
-            if (!userInfoAdded) {
-                Intent intent = new Intent(this, UserInformationScreen.class);
+            /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+            if (!userInfoAdded) {*/
+            boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+            if (!isOnBoardingQuestionComplete) {
+                Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 startActivity(intent);
                 finish();
             }
@@ -84,9 +86,11 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             updateUser(this, userModel, "userProfileUpdate");
         } else if (apiTag.equalsIgnoreCase("userProfileUpdate")) {
             if (isSignup) {
-                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
-                if (!userInfoAdded) {
-                    Intent intent = new Intent(this, UserInformationScreen.class);
+                /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+                if (!userInfoAdded) {*/
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+                    Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                     startActivity(intent);
                     finish();
                 }

@@ -22,6 +22,7 @@ public class UserModel implements Parcelable {
     public String is_verified;
     public String is_private;
     public int boarding_step;
+    public int isUserCompletedOnBoardingQuestions;
     public String password;
     public String profile_image;
     public String city;
@@ -149,6 +150,7 @@ public class UserModel implements Parcelable {
         is_verified = Commons.getJsonString(jsonObject, "is_verified");
         is_private = Commons.getJsonString(jsonObject, "is_private");
         boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
+        isUserCompletedOnBoardingQuestions = Commons.getJsonInt(jsonObject, "isUserCompletedOnBoardingQuestions");
         password = Commons.getJsonString(jsonObject, "password");
         profile_image = Commons.getJsonString(jsonObject, "profile_image");
         city = Commons.getJsonString(jsonObject, "city");
@@ -202,6 +204,7 @@ public class UserModel implements Parcelable {
         is_verified = Commons.getJsonString(jsonObject, "is_verified");
         is_private = Commons.getJsonString(jsonObject, "is_private");
         boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
+        isUserCompletedOnBoardingQuestions = Commons.getJsonInt(jsonObject, "isUserCompletedOnBoardingQuestions");
         password = Commons.getJsonString(jsonObject, "password");
         profile_image = Commons.getJsonString(jsonObject, "profile_image");
         city = Commons.getJsonString(jsonObject, "city");
@@ -248,6 +251,7 @@ public class UserModel implements Parcelable {
         dest.writeString(this.is_verified);
         dest.writeString(this.is_private);
         dest.writeInt(this.boarding_step);
+        dest.writeInt(this.isUserCompletedOnBoardingQuestions);
         dest.writeString(this.password);
         dest.writeString(this.profile_image);
         dest.writeString(this.city);
@@ -293,6 +297,7 @@ public class UserModel implements Parcelable {
         this.is_verified = source.readString();
         this.is_private = source.readString();
         this.boarding_step = source.readInt();
+        this.isUserCompletedOnBoardingQuestions = source.readInt();
         this.password = source.readString();
         this.profile_image = source.readString();
         this.city = source.readString();
@@ -338,6 +343,7 @@ public class UserModel implements Parcelable {
         this.is_verified = in.readString();
         this.is_private = in.readString();
         this.boarding_step = in.readInt();
+        this.isUserCompletedOnBoardingQuestions = in.readInt();
         this.password = in.readString();
         this.profile_image = in.readString();
         this.city = in.readString();

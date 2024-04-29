@@ -1,19 +1,13 @@
 package com.luta.trees.fragments;
 
 import static com.luta.trees.utils.Commons.UsergetApi;
-import static com.luta.trees.utils.Commons.androidPackage;
-import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
-import static com.luta.trees.utils.Commons.iOSBundleId;
-import static com.luta.trees.utils.Commons.iOSFallBackUrl;
-import static com.luta.trees.utils.Commons.iOSStoreId;
 import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Color;
-import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
@@ -33,9 +27,7 @@ import androidx.fragment.app.Fragment;
 
 import com.bumptech.glide.Glide;
 import com.github.mikephil.charting.charts.BarChart;
-import com.github.mikephil.charting.components.AxisBase;
 import com.github.mikephil.charting.components.XAxis;
-import com.github.mikephil.charting.components.YAxis;
 import com.github.mikephil.charting.data.BarData;
 import com.github.mikephil.charting.data.BarDataSet;
 import com.github.mikephil.charting.data.BarEntry;
@@ -58,7 +50,6 @@ import com.luta.trees.activities.FurnaceCalculator;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
 import com.luta.trees.activities.RBCHomeScreen;
-import com.luta.trees.activities.UserInformationScreen;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.CarbonNeutralModel;
@@ -502,13 +493,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
         boolean dailyGhgAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.dailyGhgAdded, false);
         boolean flightAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.flightAdded, false);
         boolean foodAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.foodAdded, false);
-        boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+        /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
 
         if (!userInfoAdded) {
             Intent intent = new Intent(getActivity(), UserInformationScreen.class);
             startActivity(intent);
             return false;
-        }
+        }*/
 
         if (!furnaceAdded) {
             Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);

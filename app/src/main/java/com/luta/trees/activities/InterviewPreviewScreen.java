@@ -56,11 +56,9 @@ public class InterviewPreviewScreen extends BaseActivity {
                 finish();
             });
         }
-
-
     }
 
-    private Intent getHomeIntent(Intent home) {
+    public Intent getHomeIntent(Intent home) {
         home.putExtra("fromNotification", true);
         home.putExtra("notification_id", getIntent().getExtras().get("notification_id").toString());
         if (getIntent().getExtras().get("alert_id") != null) {

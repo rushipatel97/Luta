@@ -50,6 +50,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private CircleImageView secondserImageView;
     private NestedScrollView scrollView;
     private SegmentedButtonGroup tabsView;
+    private SegmentedButtonGroup tabsViewUsers;
 
     public int pageNumber = 1;
     private boolean isLoading = true;
@@ -82,7 +83,6 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
         scrollView = findViewById(R.id.scrollView);
 
-
         firstRankUserName = findViewById(R.id.firstRankUserName);
         secondRankUserName = findViewById(R.id.secondRankUserName);
         thirdRankUserName = findViewById(R.id.thirdRankUserName);
@@ -98,6 +98,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         tabsView = findViewById(R.id.tabsView);
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView2 = findViewById(R.id.recyclerView2);
+        tabsViewUsers = findViewById(R.id.tabsViewUsers);
 
         relativeUser = findViewById(R.id.relativeUser);
         userImageView = findViewById(R.id.userImageView);
@@ -146,6 +147,11 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             } else {
                 apicall();
             }
+        });
+
+        tabsViewUsers.setOnPositionChangedListener(position -> {
+            reset();
+            apicall();
         });
 
         oneImageView.setOnClickListener(view -> {
@@ -485,11 +491,11 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
     private void apicall() {
         if (tabsView.getPosition() == 0) {
-            getEveryone(this, pageNumber, groupId, "monthlyleaderboard");
+            getEveryone(this, pageNumber, groupId, tabsViewUsers.getPosition(), "monthlyleaderboard");
         }/* else if (tabsView.getPosition() == 1) {
             getBranchesLeaderboard(this, pageNumber, "weeklyleaderboard");
         }*/ else if (tabsView.getPosition() == 1) {
-            getIndividuals(this, pageNumber, groupId, "alltimeleaderboard");
+            getIndividuals(this, pageNumber, groupId, tabsViewUsers.getPosition(), "alltimeleaderboard");
         }
     }
 }
