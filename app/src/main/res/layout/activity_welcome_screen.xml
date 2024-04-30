@@ -32,12 +32,12 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="-57.5dp"
-        android:paddingStart="52.5dp"
+        android:paddingStart="52dp"
         android:layout_below="@+id/lutaText"
         android:fontFamily="@font/poppins_medium"
-        android:text="ESG Engager"
+        android:text="Gives Back | Eco"
         android:textColor="@color/appColor"
-        android:textSize="26dp" />
+        android:textSize="21dp" />
 
     <RelativeLayout
         android:id="@+id/relativeLayoutTexts"
