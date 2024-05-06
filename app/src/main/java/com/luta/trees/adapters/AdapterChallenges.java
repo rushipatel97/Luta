@@ -3,6 +3,7 @@ package com.luta.trees.adapters;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,8 +17,10 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.luta.trees.R;
 import com.luta.trees.activities.ChallengesDetailsScreen;
+import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.models.ChallengesModel;
 import com.makeramen.roundedimageview.RoundedImageView;
+import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.ArrayList;
 
@@ -29,7 +32,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private final RoundedImageView imageView;
         private final TextView titleTextView;
-        private final TextView descriptionTextView;
+        private final SocialTextView descriptionTextView;
         private final AppCompatButton interestedButton;
 
         MyViewHolder(View view) {
@@ -61,6 +64,12 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
 
         holder.titleTextView.setText(challengesModel.challenge_name);
         holder.descriptionTextView.setText(challengesModel.challenge_description);
+        holder.descriptionTextView.setLinkText(challengesModel.challenge_description);
+
+        holder.descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
+                context.startActivity(browserIntent);
+        });
 
         if (challengesModel.status.equalsIgnoreCase("0")) {
             holder.interestedButton.setText(context.getResources().getString(R.string.str_see_more));

@@ -75,8 +75,8 @@ android {
 
             // Set the base URL for Rogers
             //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
-            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
-            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
+           // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
+            buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
 
         TreeCanada {

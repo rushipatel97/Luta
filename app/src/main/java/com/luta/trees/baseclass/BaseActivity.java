@@ -2053,7 +2053,7 @@ public class BaseActivity extends AppCompatActivity {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
+                .setLink(Uri.parse("https://www.rogers.com/app?questionId=" + questionId + "&answerId=" + answerId + "&subAnswerId=" + subAnswerId + "&fkUserId=" + fkUserId))
                 .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -2110,7 +2110,7 @@ public class BaseActivity extends AppCompatActivity {
         ProgressDialog progressDialog = ProgressDialog.show(this);
         String finalTitle = title;
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app?&certificate_url=" + pdfUrl))
+                .setLink(Uri.parse("https://www.rogers.com/app?&certificate_url=" + pdfUrl))
                 .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -2335,7 +2335,7 @@ public class BaseActivity extends AppCompatActivity {
 
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://www.rogers.com/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -2381,7 +2381,7 @@ public class BaseActivity extends AppCompatActivity {
 
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://www.rogers.com/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()

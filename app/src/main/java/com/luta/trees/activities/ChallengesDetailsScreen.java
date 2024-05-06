@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.userId;
 
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -19,6 +20,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AddChallengesModel;
 import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.utils.LutaPreferences;
+import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.concurrent.TimeUnit;
 
@@ -29,7 +31,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private TextView endDateTextView;
     private TextView noOfDaysTextView;
     private TextView incentivesTextView;
-    private TextView descriptionTextView;
+    private SocialTextView descriptionTextView;
     private TextView daysCountTextView;
     private AppCompatButton forfeitButton;
     private AppCompatButton joinButton;
@@ -90,6 +92,13 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         noOfDaysTextView.setText(challengesModel.number_of_days);
         incentivesTextView.setText(challengesModel.incentives);
         descriptionTextView.setText(challengesModel.challenge_description);
+        descriptionTextView.setLinkText(challengesModel.challenge_description);
+
+        descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
+            startActivity(browserIntent);
+        });
+
 
         String message = getResources().getString(R.string.str_challenge_day, String.valueOf(challengesModel.currentChallengeDay));
         daysCountTextView.setText(message);

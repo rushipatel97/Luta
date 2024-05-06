@@ -293,7 +293,7 @@
                 </RelativeLayout>
             </androidx.appcompat.widget.LinearLayoutCompat>
 
-            <TextView
+            <com.tylersuehr.socialtextview.SocialTextView
                 android:id="@+id/descriptionTextView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -301,6 +301,10 @@
                 android:layout_marginStart="17dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="15dp"
+                app:hashtagColor="@color/appColor"
+                app:urlColor="@color/appColor"
+                app:emailColor="@color/appColor"
+                app:linkModes="email|hashtag|url"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="@string/str_moody_march_quizy"
