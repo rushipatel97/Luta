@@ -120,6 +120,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         ImageView infoIcon = findViewById(R.id.infoIcon);
         ImageView searchIcon = findViewById(R.id.searchIcon);
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
+        groupsImageView.setVisibility(View.GONE);
 
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
         String systemLanguage = getSystemLanguage();

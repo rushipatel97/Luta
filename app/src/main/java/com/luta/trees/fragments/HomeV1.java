@@ -62,6 +62,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
         if (Commons.isRogersEnable()) {
+            rel3.setVisibility(View.GONE);
             rel6.setVisibility(View.VISIBLE);
             //rel22.setVisibility(View.GONE);
             rel6.setOnClickListener(v -> {

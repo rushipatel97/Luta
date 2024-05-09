@@ -190,7 +190,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
             PostModel postModel = PostModel.getPostal(jsonElement);
             if (Commons.isRogersEnable()) {
-                if (notAnswered.get(index).question_knowledge_text.isEmpty() || notAnswered.get(index).question_knowledge_text.isBlank()) {
+              /*  if (notAnswered.get(index).question_knowledge_text.isEmpty() || notAnswered.get(index).question_knowledge_text.isBlank()) {
                     if (isQuit) {
                         finish();
                         return;
@@ -207,9 +207,9 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                         startActivity(intent);
                         finish();
                     }
-                } else {
+                } else {*/
                     new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
-                }
+              //  }
             } else {
                 new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
             }

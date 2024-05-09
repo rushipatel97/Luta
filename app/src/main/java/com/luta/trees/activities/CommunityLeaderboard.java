@@ -115,6 +115,8 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
 
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
+        groupsImageView.setVisibility(View.GONE);
+
         String systemLanguage = getSystemLanguage();
         if (systemLanguage.equalsIgnoreCase("fr")) {
             int heightInPixels = Commons.dpToPixels(80, this);
