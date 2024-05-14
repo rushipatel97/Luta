@@ -51,4 +51,6 @@
     <color name="rightKnowledgeTestAnswerColor">#60AB68</color>
     <color name="add_post_bg">#ECFEFA</color>
     <color name="blackShade2">#464646</color>
+    <color name="splash_bg">#BD2025</color>
+    <color name="stroke_color">#DCDCDC</color>
 </resources>

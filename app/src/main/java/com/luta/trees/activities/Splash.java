@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.demoVideoUrl;
 
 import android.content.Intent;
+import android.content.res.Resources;
 import android.os.Bundle;
 import android.os.Handler;
 import android.widget.ImageView;
@@ -24,10 +25,13 @@ public class Splash extends AppCompatActivity {
 
         LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true);
 
-        logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
-        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+        if (!Commons.isEcoShiftEnable()) {
+            logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
+            if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
+            }
         }
+
 
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -49,7 +53,7 @@ public class Splash extends AppCompatActivity {
                     return;
                 }*/
 
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                    /* boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                     if (!isOnBoardingVideoComplete) {
                         Intent intent = new Intent(this, VideoScreen.class);

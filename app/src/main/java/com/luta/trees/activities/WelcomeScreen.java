@@ -11,11 +11,15 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.luta.trees.R;
+import com.luta.trees.adapters.SlidingImage_Adapter;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+
+import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class WelcomeScreen extends AppCompatActivity {
 
@@ -67,11 +71,11 @@ public class WelcomeScreen extends AppCompatActivity {
     private void setIds() {
         TextView newUserButton = findViewById(R.id.newUserButton);
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
-        //DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
+        DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
         TextView esgEngager = findViewById(R.id.esgEngager);
         ImageView lutaText = findViewById(R.id.lutaText);
-        //AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
+        AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
@@ -99,12 +103,16 @@ public class WelcomeScreen extends AppCompatActivity {
             startActivity(intent);
         });
 
-        /*viewPager.startAutoScroll();
-        viewPager.setInterval(4000);*/
+        if (Commons.isEcoShiftEnable()) {
+            viewPager.startAutoScroll();
+            viewPager.setInterval(4000);
 
-        ImagesArray.addAll(Arrays.asList(IMAGES));
+            ImagesArray.addAll(Arrays.asList(IMAGES));
 
-        /*viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
-        dotsIndicator.setViewPager(viewPager);*/
+            viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
+            dotsIndicator.setViewPager(viewPager);
+        }
+
+
     }
 }

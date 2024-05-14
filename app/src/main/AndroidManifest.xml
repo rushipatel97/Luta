@@ -255,7 +255,7 @@
             android:name=".activities.Splash"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme">
+            android:theme="@style/FullViewTheme">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

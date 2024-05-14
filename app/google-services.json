@@ -198,6 +198,43 @@
           ]
         }
       }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:291843157338:android:2eefede3834a28452cd763",
+        "android_client_info": {
+          "package_name": "com.trees.ecoshift"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCCZRFcd4XaMN5x7ixW0OQWG1hg9Qu8elE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "291843157338-v9tuh9bqo7q5o4m48r7iuoldvj76tjne.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "291843157338-ac8pd5e4t89l6gicas1rqt19rbt4qvdm.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.luta.carbon.calculator",
+                "app_store_id": "1617566907"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
   "configuration_version": "1"

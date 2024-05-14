@@ -78,6 +78,19 @@ android {
            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
             buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
+        Ecoshift {
+            dimension 'Luta'
+            applicationId 'com.trees.ecoshift'
+            versionCode 1
+            versionName '1.0.1'
+            targetSdk 34
+            minSdk 21
+
+            // Set the base URL for Rogers
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
+             buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
+            //buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+        }
 
         TreeCanada {
             dimension 'Luta'
