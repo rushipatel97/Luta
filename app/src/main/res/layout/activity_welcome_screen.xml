@@ -93,8 +93,7 @@
          android:layout_below="@id/topImageView"
          app:dotsWidthFactor="1"
          app:selectedDotColor="@color/appGreen"
-         app:progressMode="false"
-         />
+         app:progressMode="false" />
 
     <ScrollView
         android:layout_width="match_parent"

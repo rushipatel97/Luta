@@ -54,16 +54,34 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         videoView.setOnCompletionListener(() -> {
             videoView.stopPlayback();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
-            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-            startActivity(intent);
-            finish();
+            if (Commons.isRogersEnable()) {
+                Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                startActivity(intent);
+                finish();
+            } else if (Commons.isEcoShiftEnable()) {
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }
         });
         skipTextView.setOnClickListener(v -> {
             videoView.stopPlayback();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
-            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-            startActivity(intent);
-            finish();
+            if (Commons.isRogersEnable()) {
+                Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                startActivity(intent);
+                finish();
+            } else if (Commons.isEcoShiftEnable()) {
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                    startActivity(intent);
+                    finish();
+                }
+            }
         });
     }
 

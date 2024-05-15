@@ -4,8 +4,8 @@
     <color name="colorPrimaryDark">#3700B3</color>
     <color name="colorAccent">#BD2025</color>
     <color name="white">#FFFFFF</color>
-    <color name="headerbackground">#FFFFFF</color>
-    <color name="headertint">#BD2025</color>
+    <color name="headerbackground">#BD2025</color>
+    <color name="headertint">#FFFFFF</color>
     <color name="appColor">#BD2025</color>
     <color name="rightAnswerColor">#046A38</color>
     <color name="rightKnowledgeTestAnswerColor">#60AB68</color>

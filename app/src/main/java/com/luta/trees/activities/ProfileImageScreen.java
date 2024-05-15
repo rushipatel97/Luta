@@ -49,11 +49,22 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         skipTextView.setOnClickListener(view -> {
             /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
             if (!userInfoAdded) {*/
-            boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-            if (!isOnBoardingQuestionComplete) {
-                Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-                startActivity(intent);
-                finish();
+            if (Commons.isRogersEnable()) {
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+                    Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                    startActivity(intent);
+                    finish();
+                }
+            } else if (Commons.isEcoShiftEnable()) {
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+
+                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
             }
             /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -88,11 +99,22 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             if (isSignup) {
                 /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
                 if (!userInfoAdded) {*/
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-                    Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-                    startActivity(intent);
-                    finish();
+                if (Commons.isRogersEnable()) {
+                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                    if (!isOnBoardingQuestionComplete) {
+                        Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                        startActivity(intent);
+                        finish();
+                    }
+                } else if (Commons.isEcoShiftEnable()) {
+                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                    if (!isOnBoardingQuestionComplete) {
+
+                        Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    }
                 }
                 /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

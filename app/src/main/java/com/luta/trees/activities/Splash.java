@@ -63,13 +63,23 @@ public class Splash extends AppCompatActivity {
                         finish();
                         return;
                     }*/
+                    if (Commons.isRogersEnable()) {
+                        boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                        if (!isOnBoardingQuestionComplete) {
+                            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                            startActivity(intent);
+                            finish();
+                            return;
+                        }
+                    } else if (Commons.isEcoShiftEnable()) {
+                        boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                        if (!isOnBoardingQuestionComplete) {
 
-                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                    if (!isOnBoardingQuestionComplete) {
-                        Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-                        startActivity(intent);
-                        finish();
-                        return;
+                            Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                            startActivity(intent);
+                            finish();
+                            return;
+                        }
                     }
                 }
 

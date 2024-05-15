@@ -175,7 +175,17 @@ public class IntroScreens extends BaseActivity {
 
                 boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
+
                     Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
+            } else if (Commons.isEcoShiftEnable()) {
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+
+                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
                     startActivity(intent);
                     finish();
                     return;

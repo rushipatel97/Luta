@@ -89,11 +89,15 @@ public class WelcomeScreen extends AppCompatActivity {
             lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         newUserButton.setOnClickListener(view -> {
-
-            Intent intent = new Intent(this, WebViewActivity.class);
-            intent.putExtra("isSSOLogin", true);
-            startActivity(intent);
-
+            if (Commons.isRogersEnable()) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("isSSOLogin", true);
+                startActivity(intent);
+            } else if (Commons.isEcoShiftEnable()) {
+                LutaPreferences.getInstance().getEditor().putString(Commons.authToken, "7d3d756ea1b107aace2618eae2750e98").apply();
+                Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                startActivity(intent);
+            }
             /*Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);*/
         });
