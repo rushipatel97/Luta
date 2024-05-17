@@ -38,6 +38,7 @@ import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.LikeApi;
 import com.luta.trees.models.ChallengeInfoModel;
+import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.MainFeedModel;
 import com.luta.trees.models.QuestionModel;
@@ -96,6 +97,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         if (holder instanceof QuestionViewHolder) {
             setQuestionViewHolderData(((QuestionViewHolder) holder), position, mainFeedModel);
         } else if (holder instanceof ChallengeJoinedViewHolder) {
+
             Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).userImageview);
 
             ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
@@ -104,7 +106,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
 
-            String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name  +"! Come join me and let's have some fun together!";
+            String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Come join me and let's have some fun together!";
             ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeJoinedViewHolder) holder).descriptionTextView.setOnClickListener(v -> {
@@ -138,6 +140,59 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
+            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+
+            ((ChallengeJoinedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
+            ((ChallengeJoinedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
+
+            if (challengeInfoModel.isLikeByYou == 1) {
+                ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                ((ChallengeJoinedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
+            } else {
+                ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+                ((ChallengeJoinedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
+            }
+
+            ((ChallengeJoinedViewHolder) holder).likeImageView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeJoinedViewHolder) holder).likeCountTextView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeJoinedViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(challengeInfoModel.id, 0, 0, challengeInfoModel.challenge_name, challengeInfoModel.challenge_description, challengeInfoModel.fk_user_id));
+
         } else if (holder instanceof ChallengeAddedViewHolder) {
             Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeAddedViewHolder) holder).userImageview);
 
@@ -189,6 +244,59 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 }
             });
 
+            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+
+            ((ChallengeAddedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
+            ((ChallengeAddedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
+
+            if (challengeInfoModel.isLikeByYou == 1) {
+                ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                ((ChallengeAddedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
+            } else {
+                ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+                ((ChallengeAddedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
+            }
+
+            ((ChallengeAddedViewHolder) holder).likeImageView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeAddedViewHolder) holder).likeCountTextView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeAddedViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(challengeInfoModel.id, 0, 0, challengeInfoModel.challenge_name, challengeInfoModel.challenge_description, challengeInfoModel.fk_user_id));
+
         } else if (holder instanceof ChallengeWinnerViewHolder) {
             Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeWinnerViewHolder) holder).userImageview);
 
@@ -233,6 +341,58 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
+            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+
+            ((ChallengeWinnerViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
+            ((ChallengeWinnerViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
+
+            if (challengeInfoModel.isLikeByYou == 1) {
+                ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                ((ChallengeWinnerViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
+            } else {
+                ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
+                ((ChallengeWinnerViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new));
+            }
+
+            ((ChallengeWinnerViewHolder) holder).likeImageView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeWinnerViewHolder) holder).likeCountTextView.setOnClickListener(view -> {
+                //0 Upvote, 1 Unvote, 2 Downvote
+
+                int status = 0;
+                if (challengeInfoModel.isLikeByYou == 1) {
+                    status = 1;
+                    answerModels.get(position).challengeinfo.isLikeByYou = 0;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount - 1;
+                } else {
+                    answerModels.get(position).challengeinfo.isLikeByYou = 1;
+                    answerModels.get(position).challengeinfo.likeCount = answerModels.get(position).challengeinfo.likeCount + 1;
+                }
+
+                LikeApi likeApi = (LikeApi) context;
+                likeApi.likeApi(status, challengeInfoModel.id, 4);
+
+                notifyDataSetChanged();
+            });
+
+            ((ChallengeWinnerViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(challengeInfoModel.id, 0, 0, challengeInfoModel.challenge_name, challengeInfoModel.challenge_description, challengeInfoModel.fk_user_id));
         }
     }
 
@@ -645,6 +805,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final TextView descriptionTextView;
         private final TextView timeTextView;
         private final TextView designationTextView;
+        private final TextView likeCountTextView;
+        private final TextView commentTextView;
+        private final ImageView likeImageView;
+        private final ImageView commentImageView;
+        private final ImageView shareImageView;
 
         ChallengeJoinedViewHolder(View itemView) {
             super(itemView);
@@ -653,6 +818,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             descriptionTextView = itemView.findViewById(R.id.descriptionTextView);
             timeTextView = itemView.findViewById(R.id.timeTextView);
             designationTextView = itemView.findViewById(R.id.designationTextView);
+            likeImageView = itemView.findViewById(R.id.likeImageView);
+            likeCountTextView = itemView.findViewById(R.id.likeCountTextView);
+            commentImageView = itemView.findViewById(R.id.commentImageView);
+            commentTextView = itemView.findViewById(R.id.commentTextView);
+            shareImageView = itemView.findViewById(R.id.shareImageView);
         }
     }
 
@@ -663,6 +833,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final TextView timeTextView;
         private final TextView designationTextView;
         private final TextView gotoChallengeButton;
+        private final TextView likeCountTextView;
+        private final TextView commentTextView;
+        private final ImageView likeImageView;
+        private final ImageView commentImageView;
+        private final ImageView shareImageView;
 
         ChallengeAddedViewHolder(View itemView) {
             super(itemView);
@@ -672,6 +847,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             timeTextView = itemView.findViewById(R.id.timeTextView);
             designationTextView = itemView.findViewById(R.id.designationTextView);
             gotoChallengeButton = itemView.findViewById(R.id.gotoChallengeButton);
+            likeImageView = itemView.findViewById(R.id.likeImageView);
+            likeCountTextView = itemView.findViewById(R.id.likeCountTextView);
+            commentImageView = itemView.findViewById(R.id.commentImageView);
+            commentTextView = itemView.findViewById(R.id.commentTextView);
+            shareImageView = itemView.findViewById(R.id.shareImageView);
         }
     }
 
@@ -687,6 +867,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final TextView userNameTextView;
         private final TextView timeTextView;
         private final TextView designationTextView;
+        private final TextView likeCountTextView;
+        private final TextView commentTextView;
+        private final ImageView likeImageView;
+        private final ImageView commentImageView;
+        private final ImageView shareImageView;
 
         ChallengeWinnerViewHolder(View itemView) {
             super(itemView);
@@ -701,6 +886,11 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             userNameTextView = itemView.findViewById(R.id.userNameTextView);
             timeTextView = itemView.findViewById(R.id.timeTextView);
             designationTextView = itemView.findViewById(R.id.designationTextView);
+            likeImageView = itemView.findViewById(R.id.likeImageView);
+            likeCountTextView = itemView.findViewById(R.id.likeCountTextView);
+            commentImageView = itemView.findViewById(R.id.commentImageView);
+            commentTextView = itemView.findViewById(R.id.commentTextView);
+            shareImageView = itemView.findViewById(R.id.shareImageView);
         }
     }
 

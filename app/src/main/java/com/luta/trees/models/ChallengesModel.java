@@ -30,6 +30,12 @@ public class ChallengesModel implements Parcelable {
     public String number_of_days;
     public String incentives;
 
+    public int likeCount;
+    public int dislikeCount;
+    public int commentCount;
+    public int isLikeByYou;
+    public int fk_user_id;
+
     public ChallengesModel() {
     }
 
@@ -65,6 +71,11 @@ public class ChallengesModel implements Parcelable {
         challengeJoinedTimestamp = Commons.getJsonLong(jsonObject, "challengeJoinedTimestamp");
         number_of_days = String.valueOf(Commons.getJsonInt(jsonObject, "days"));
         incentives = Commons.getJsonString(jsonObject, "prize");
+        likeCount = Commons.getJsonInt(jsonObject, "likeCount");
+        dislikeCount = Commons.getJsonInt(jsonObject, "dislikeCount");
+        commentCount = Commons.getJsonInt(jsonObject, "commentCount");
+        isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
+        fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
 
         //  SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
         Locale locale;
@@ -104,6 +115,11 @@ public class ChallengesModel implements Parcelable {
         dest.writeLong(this.challenge_start_date);
         dest.writeLong(this.challenge_end_date);
         dest.writeLong(this.challengeJoinedTimestamp);
+        dest.writeInt(this.likeCount);
+        dest.writeInt(this.dislikeCount);
+        dest.writeInt(this.commentCount);
+        dest.writeInt(this.isLikeByYou);
+        dest.writeInt(this.fk_user_id);
     }
 
     public void readFromParcel(Parcel source) {
@@ -120,6 +136,11 @@ public class ChallengesModel implements Parcelable {
         this.challenge_start_date = source.readLong();
         this.challenge_end_date = source.readLong();
         this.challengeJoinedTimestamp = source.readLong();
+        this.likeCount = source.readInt();
+        this.dislikeCount = source.readInt();
+        this.commentCount = source.readInt();
+        this.isLikeByYou = source.readInt();
+        this.fk_user_id = source.readInt();
     }
 
     protected ChallengesModel(Parcel in) {
@@ -136,6 +157,11 @@ public class ChallengesModel implements Parcelable {
         this.challenge_start_date = in.readLong();
         this.challenge_end_date = in.readLong();
         this.challengeJoinedTimestamp = in.readLong();
+        this.likeCount = in.readInt();
+        this.dislikeCount = in.readInt();
+        this.commentCount = in.readInt();
+        this.isLikeByYou = in.readInt();
+        this.fk_user_id = in.readInt();
     }
 
     public static final Creator<ChallengesModel> CREATOR = new Creator<ChallengesModel>() {

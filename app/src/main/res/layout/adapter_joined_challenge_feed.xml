@@ -88,11 +88,80 @@
             android:gravity="start"
             android:textColor="@color/blackShade2"
             android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/likeImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_gravity="center"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/like_new"
+            app:tint="@color/textGrey" />
+
+        <TextView
+            android:id="@+id/likeCountTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@+id/likeImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="14dp" />
+
+        <ImageView
+            android:id="@+id/commentImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_toStartOf="@+id/commentTextView"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/comment_new" />
+
+        <TextView
+            android:id="@+id/commentTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@+id/shareImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="14dp" />
+
+        <ImageView
+            android:id="@+id/shareImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/share_new" />
+
         <View
             android:id="@+id/viewLine1"
             android:layout_width="wrap_content"
             android:layout_height="5dp"
-            android:layout_below="@id/descriptionTextView"
+            android:layout_below="@id/likeImageView"
             android:layout_marginTop="15dp"
             android:background="#EFEFEF" />
 
