@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.os.Bundle;
+import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Html;
@@ -16,6 +17,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.cardview.widget.CardView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
@@ -28,6 +30,8 @@ import com.luta.trees.models.OnBoardingQuestionModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
+import java.text.DecimalFormat;
+import java.text.NumberFormat;
 import java.util.ArrayList;
 
 public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseInterface {
@@ -40,12 +44,19 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
     private TextView answer22TextView;
     private TextView answer33TextView;
     private TextView answer44TextView;
+    private TextView timerTextView;
+    private TextView questionCountTv;
     private RelativeLayout mainRelativeLayout;
+    private RelativeLayout subHeaderLayout;
+    private AppCompatButton nextButton;
+    private CardView correctAnswerLayout;
     private int index = 0;
     private String selectedAnswer = "";
     private String correctAnsString = "";
     private int selectedView = -1;
     private boolean isCorrectAns = false;
+
+    private CountDownTimer countDownTimer;
     private ArrayList<OnBoardingQuestionModel> notAnswered = new ArrayList<>();
 
     @Override
@@ -66,8 +77,16 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         answer22TextView = findViewById(R.id.answer22TextView);
         answer33TextView = findViewById(R.id.answer33TextView);
         answer44TextView = findViewById(R.id.answer44TextView);
-        AppCompatButton nextButton = findViewById(R.id.nextButton);
+        questionCountTv = findViewById(R.id.questionCountTv);
+        timerTextView = findViewById(R.id.timerTextView);
+        subHeaderLayout = findViewById(R.id.subHeaderLayout);
+        nextButton = findViewById(R.id.nextButton);
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
+        correctAnswerLayout = findViewById(R.id.correctAnswerLayout);
+
+        if (Commons.isEcoShiftEnable()) {
+            subHeaderLayout.setVisibility(View.VISIBLE);
+        }
 
         nextButton.setOnClickListener(v -> {
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -122,6 +141,15 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
             String correctAns = "0";
             if (isCorrectAns) {
                 correctAns = "1";
+                if (Commons.isEcoShiftEnable()) {
+                    correctAnswerLayout.setVisibility(View.VISIBLE);
+                }
+            }
+
+            if (Commons.isEcoShiftEnable()) {
+                if (countDownTimer != null) {
+                    countDownTimer.cancel();
+                }
             }
 
             correctAnsString = "";
@@ -213,6 +241,37 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
     }
 
     private void nextQuestionSet() {
+        if (Commons.isEcoShiftEnable()) {
+            if (countDownTimer != null) {
+                countDownTimer.cancel();
+            }
+
+            countDownTimer = new CountDownTimer(60000, 1000) {
+                public void onTick(long millisUntilFinished) {
+                    // Used for formatting digit to be in 2 digits only
+                    NumberFormat f = new DecimalFormat("00");
+                    long min = (millisUntilFinished / 60000) % 60;
+                    long sec = (millisUntilFinished / 1000) % 60;
+                    timerTextView.setText(f.format(min) + ":" + f.format(sec));
+                }
+
+                // When the task is over it will print 00:00:00 there
+                public void onFinish() {
+                    timerTextView.setText("00:00");
+                    selectedAnswer = "5";
+                    answerSelect(5);
+
+                    nextButton.performClick();
+                }
+            }.start();
+
+            int currentQuestionCount = index + 1;
+
+            questionCountTv.setText(getResources().getString(R.string.str_questions) + " " + currentQuestionCount);
+
+            correctAnswerLayout.setVisibility(View.GONE);
+        }
+
 
         OnBoardingQuestionModel contestQuestionModel = notAnswered.get(index);
 
@@ -244,13 +303,13 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         answer33TextView.setVisibility(View.VISIBLE);
         answer44TextView.setVisibility(View.VISIBLE);
         answer4TextView.setVisibility(View.VISIBLE);
-        if (positions.size() != 4){
-            if (positions.size() == 2){
+        if (positions.size() != 4) {
+            if (positions.size() == 2) {
                 answer3TextView.setVisibility(View.GONE);
                 answer33TextView.setVisibility(View.GONE);
                 answer44TextView.setVisibility(View.GONE);
                 answer4TextView.setVisibility(View.GONE);
-            }else if (positions.size() == 3){
+            } else if (positions.size() == 3) {
                 answer44TextView.setVisibility(View.GONE);
                 answer4TextView.setVisibility(View.GONE);
             }
@@ -323,5 +382,16 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        if (Commons.isEcoShiftEnable()) {
+            if (countDownTimer != null) {
+                countDownTimer.cancel();
+            }
+        }
+
     }
 }

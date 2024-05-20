@@ -89,7 +89,7 @@
                         android:fontFamily="@font/poppins_medium"
                         android:gravity="bottom"
                         android:paddingTop="2.5dp"
-                        android:textColor="#353635"
+                        android:textColor="@color/white"
                         android:textSize="15dp" />
                 </LinearLayout>
             </RelativeLayout>

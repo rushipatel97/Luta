@@ -50,7 +50,7 @@
         <activity
             android:name=".activities.OnBoardingIntroActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name=".activities.ChallengesDetailsScreen"
             android:screenOrientation="portrait"

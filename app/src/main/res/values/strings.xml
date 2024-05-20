@@ -1106,4 +1106,11 @@
     <string name="loginwithRogers">Let\'s Start</string>
     <string name="str_power_up_your_future">Power up your future!</string>
     <string name="str_start_now">Start Now</string>
+    <string name="str_questions">Questions</string>
+    <string name="str_my_energy_transition_opportunities">My Energy Transition Opportunities</string>
+    <string name="str_solar">Solar</string>
+    <string name="str_electric_vehicals">Electric\nVehicles</string>
+    <string name="str_oakville_hydro">Oakville Hydro</string>
+    <string name="str_connect_green_button_data">Connect green button data</string>
+    <string name="str_enbridge">Enbridge</string>
 </resources>

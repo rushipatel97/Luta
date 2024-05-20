@@ -1164,9 +1164,11 @@ public class Commons {
 
     public static Boolean isRogersEnable() {
         return BuildConfig.FLAVOR.contains("Rogers");
+       // return true;
     }
     public static Boolean isEcoShiftEnable() {
         return BuildConfig.FLAVOR.contains("Ecoshift");
+       // return false;
     }
 
 }

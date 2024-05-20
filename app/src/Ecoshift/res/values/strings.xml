@@ -525,7 +525,7 @@
     <string name="addReportFlight">Add Your Flight</string>
     <string name="post">Post</string>
     <string name="post1">Post</string>
-    <string name="impact">Impact</string>
+    <string name="impact">Energy</string>
     <string name="leaderboard">Leaderboard</string>
 
     <string name="title_activity_permission_rational">PermissionRationalActivity</string>

@@ -18,6 +18,7 @@ import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -101,6 +102,8 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private RelativeLayout rel2;
     private RelativeLayout carbonbadgeView;
     private ImageView badgeImageView;
+    private ScrollView energyMainScrollLayout;
+    private ScrollView mainImpactScrollLayout;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -265,6 +268,8 @@ public class Impact extends Fragment implements OnChartGestureListener {
         rel2 = view.findViewById(R.id.rel2);
         carbonbadgeView = view.findViewById(R.id.carbonbadgeView);
         badgeImageView = view.findViewById(R.id.badgeImageView);
+        mainImpactScrollLayout = view.findViewById(R.id.mainImpactScrollLayout);
+        energyMainScrollLayout = view.findViewById(R.id.energyMainScrollLayout);
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
@@ -293,6 +298,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
 
         int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
+
+        if(Commons.isEcoShiftEnable()){
+            mainImpactScrollLayout.setVisibility(View.GONE);
+            energyMainScrollLayout.setVisibility(View.VISIBLE);
+        }
 
         if (airId == 0) {
             furnaceTextView.setText(getString(R.string.str_heating_cooling));
