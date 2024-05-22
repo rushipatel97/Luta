@@ -152,6 +152,7 @@ public class Commons {
     public static final String addQuestions = "addQuestions";
     public static final String updateQuestions = "updateQuestions";
     public static final String getAnswers = "getAnswers";
+    public static final String getListComments = "getListComments";
     public static final String getAnswersChild = "getAnswersChildgetAnswersChild";
     public static final String getAnswersReply = "getAnswersReply";
     public static final String postAnswers = "postAnswers";

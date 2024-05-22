@@ -55,6 +55,19 @@
             app:tint="@color/headertint" />
 
         <ImageView
+            android:id="@+id/searchIcon2"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:layout_toStartOf="@+id/notificationImageView"
+            android:contentDescription="@string/app_name"
+            android:padding="10dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/search"
+            android:visibility="gone"
+            app:tint="@color/headertint" />
+
+        <ImageView
             android:id="@+id/addDataIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
@@ -168,7 +181,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="2dp"
                 android:src="@drawable/energy_img"
-                android:tint="@color/iconInactiveColor"/>
+                android:tint="@color/iconInactiveColor" />
 
             <TextView
                 android:id="@+id/rewardsText"
@@ -181,6 +194,37 @@
                 android:text="@string/impact"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="12dp" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/resourcesView"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center">
+
+
+            <ImageView
+                android:id="@+id/resourcesTab"
+                android:layout_width="25dp"
+                android:layout_height="25dp"
+                android:layout_centerHorizontal="true"
+                android:contentDescription="@string/app_name"
+                android:padding="2dp"
+                android:src="@drawable/community" />
+
+            <TextView
+                android:id="@+id/resourceText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/resourcesTab"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="2.5dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="@string/community"
+                android:textColor="@color/iconInactiveColor"
+                android:textSize="12dp" />
+
         </RelativeLayout>
 
         <RelativeLayout
@@ -213,37 +257,6 @@
 
         </RelativeLayout>
 
-
-        <RelativeLayout
-            android:id="@+id/resourcesView"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:gravity="center">
-
-
-            <ImageView
-                android:id="@+id/resourcesTab"
-                android:layout_width="25dp"
-                android:layout_height="25dp"
-                android:layout_centerHorizontal="true"
-                android:contentDescription="@string/app_name"
-                android:padding="2dp"
-                android:src="@drawable/community" />
-
-            <TextView
-                android:id="@+id/resourceText"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@id/resourcesTab"
-                android:layout_centerHorizontal="true"
-                android:layout_marginTop="2.5dp"
-                android:fontFamily="@font/poppins_regular"
-                android:text="@string/community"
-                android:textColor="@color/iconInactiveColor"
-                android:textSize="12dp" />
-
-        </RelativeLayout>
 
         <RelativeLayout
             android:id="@+id/moreView"

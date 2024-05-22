@@ -62,6 +62,7 @@ import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.AskQuestionScreenV2;
+import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -1040,6 +1041,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getListComments(Context context, String fk_post_id, String comment_type, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("listcomment?fk_post_id=" + fk_post_id + "&comment_type=" + comment_type, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void privateUser(Context context, String is_private, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1684,6 +1695,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("challenge/getActiveChallenge", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getPastChallenge(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1691,6 +1703,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("challenge/getPastChallenge", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getFutureChallenge(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -2263,6 +2276,8 @@ public class BaseActivity extends AppCompatActivity {
                 ((AskQuestionScreenV2) context).dismissProgressDialog();
             } else if (context instanceof AnswersScreen) {
                 ((AnswersScreen) context).dismissProgressDialog();
+            }else if (context instanceof ChallengesDetailsScreen) {
+                ((ChallengesDetailsScreen) context).dismissProgressDialog();
             }
 
             Toast.makeText(this, "File size is larger. Maximum size to. upload a file is 25 MB.", Toast.LENGTH_SHORT).show();
@@ -2276,6 +2291,8 @@ public class BaseActivity extends AppCompatActivity {
             ((AskQuestionScreenV2) context).videoSet(videoImage, videoPath);
         } else if (context instanceof AnswersScreen) {
             ((AnswersScreen) context).videoSet(videoImage, videoPath);
+        } else if (context instanceof ChallengesDetailsScreen) {
+            ((ChallengesDetailsScreen) context).videoSet(videoImage, videoPath);
         }
     }
 

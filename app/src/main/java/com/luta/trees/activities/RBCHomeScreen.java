@@ -98,7 +98,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private int prevPosition = 1;
     private ImageView lastItem;
     private ImageView homeTab, rewardsTab, resourceTab, moreTab;
-    private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon;
+    private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon, searchIcon2;
     private TextView homeText, rewardsText, resourceText, moreText;
     private ImageView helpIcon;
     private TextView titleText;
@@ -164,6 +164,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         notificationImageView = findViewById(R.id.notificationImageView);
         helpIcon = findViewById(R.id.helpIcon);
         searchIcon = findViewById(R.id.searchIcon);
+        searchIcon2 = findViewById(R.id.searchIcon2);
         graphIcon = findViewById(R.id.graphIcon);
         titleText = findViewById(R.id.titleText);
         notificationTextView = findViewById(R.id.notificationTextView);
@@ -188,6 +189,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         });
 
         searchIcon.setOnClickListener(view -> {
+            Intent intent = new Intent(this, SearchQuestionScreenV1.class);
+            startActivity(intent);
+        });
+        searchIcon2.setOnClickListener(view -> {
             Intent intent = new Intent(this, SearchQuestionScreenV1.class);
             startActivity(intent);
         });
@@ -286,6 +291,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         if (searchIcon.getVisibility() != View.GONE) {
             searchIcon.setVisibility(View.GONE);
         }
+        if (searchIcon2.getVisibility() != View.GONE) {
+            searchIcon2.setVisibility(View.GONE);
+        }
         if (helpIcon.getVisibility() != View.VISIBLE) {
             helpIcon.setVisibility(View.VISIBLE);
         }
@@ -317,9 +325,21 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
-            if (searchIcon.getVisibility() != View.VISIBLE) {
-                searchIcon.setVisibility(View.VISIBLE);
+            if (Commons.isEcoShiftEnable()) {
+                if (searchIcon2.getVisibility() != View.VISIBLE) {
+                    searchIcon2.setVisibility(View.VISIBLE);
+                }
+            } else {
+                if (searchIcon.getVisibility() != View.VISIBLE) {
+                    searchIcon.setVisibility(View.VISIBLE);
+                }
             }
+            if (Commons.isEcoShiftEnable()) {
+                if (notificationImageView.getVisibility() != View.VISIBLE) {
+                    notificationImageView.setVisibility(View.VISIBLE);
+                }
+            }
+
 
             if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
                 Intent intent = new Intent(this, ChooseYourInterest.class);

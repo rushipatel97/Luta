@@ -33,7 +33,9 @@ public class ChallengesModel implements Parcelable {
     public int likeCount;
     public int dislikeCount;
     public int commentCount;
+
     public int isLikeByYou;
+
     public int fk_user_id;
 
     public ChallengesModel() {

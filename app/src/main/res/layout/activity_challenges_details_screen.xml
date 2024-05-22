@@ -301,15 +301,15 @@
                 android:layout_marginStart="17dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="15dp"
-                app:hashtagColor="@color/appColor"
-                app:urlColor="@color/appColor"
-                app:emailColor="@color/appColor"
-                app:linkModes="email|hashtag|url"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="@string/str_moody_march_quizy"
                 android:textColor="@color/black"
-                android:textSize="16dp" />
+                android:textSize="16dp"
+                app:emailColor="@color/appColor"
+                app:hashtagColor="@color/appColor"
+                app:linkModes="email|hashtag|url"
+                app:urlColor="@color/appColor" />
 
             <TextView
                 android:id="@+id/daysCountTextView"
@@ -326,6 +326,113 @@
                 android:textSize="16dp"
                 android:visibility="visible" />
 
+            <View
+                android:id="@+id/viewLine2"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:layout_below="@id/daysCountTextView"
+                android:layout_marginTop="15dp"
+                android:layout_marginBottom="8dp"
+                android:background="#EFEFEF" />
+
+            <ImageView
+                android:id="@+id/likeImageView"
+                android:layout_width="22.8dp"
+                android:layout_height="24dp"
+                android:layout_below="@id/viewLine2"
+                android:layout_gravity="center"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/like_new"
+                android:tint="@color/appColor"/>
+
+            <TextView
+                android:id="@+id/likeCountTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_below="@id/viewLine2"
+                android:layout_marginTop="8dp"
+                android:layout_toEndOf="@+id/likeImageView"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="bottom"
+                android:paddingStart="5dp"
+                android:paddingEnd="5dp"
+                android:textColor="#353635"
+                android:textFontWeight="400"
+                android:textSize="14dp" />
+
+
+            <ImageView
+                android:id="@+id/commentImageView"
+                android:layout_width="22.8dp"
+                android:layout_height="24dp"
+                android:layout_below="@id/viewLine2"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_toStartOf="@+id/commentTextView"
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/comment_new" />
+
+            <TextView
+                android:id="@+id/commentTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="24dp"
+                android:layout_below="@id/viewLine2"
+                android:layout_marginStart="5dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/shareImageView"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="bottom"
+                android:textColor="#353635"
+                android:textFontWeight="400"
+                android:textSize="14dp" />
+
+            <ImageView
+                android:id="@+id/shareImageView"
+                android:layout_width="22.8dp"
+                android:layout_height="24dp"
+                android:layout_below="@id/viewLine2"
+                android:layout_alignParentEnd="true"
+                android:layout_gravity="center"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="10dp"
+                android:contentDescription="@string/app_name"
+                android:padding="3dp"
+                android:src="@drawable/share_new" />
+
+            <View
+                android:id="@+id/viewLine3"
+                android:layout_width="wrap_content"
+                android:layout_height="1dp"
+                android:layout_below="@id/likeImageView"
+                android:layout_marginTop="15dp"
+                android:background="#EFEFEF" />
+
+            <TextView
+                android:id="@+id/commentsTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/viewLine3"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:text="@string/str_comments"
+                android:textColor="#353635"
+                android:textFontWeight="700"
+                android:textSize="15dp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewForComments"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/commentsTextView"
+                android:nestedScrollingEnabled="false"
+                android:overScrollMode="never" />
 
         </RelativeLayout>
     </ScrollView>
@@ -334,9 +441,9 @@
         android:id="@+id/bottomOptionLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
+        android:layout_above="@+id/replyRelativeLayout"
         android:layout_marginTop="12.5dp"
-        android:layout_marginBottom="25dp"
+        android:layout_marginBottom="15dp"
         android:orientation="vertical">
 
         <androidx.appcompat.widget.LinearLayoutCompat
@@ -393,4 +500,114 @@
             android:textColor="@color/white"
             android:textSize="14dp" />
     </LinearLayout>
+
+    <RelativeLayout
+        android:id="@+id/replyRelativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="30dp"
+        android:layout_above="@+id/imagesRecyclerView"
+        android:visibility="gone">
+
+        <View
+            android:id="@+id/view1"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/newgrayColor" />
+
+        <TextView
+            android:id="@+id/textViewReply"
+            android:layout_width="match_parent"
+            android:layout_height="30dp"
+            android:layout_below="@+id/view1"
+            android:gravity="center|start"
+            android:paddingStart="10dp"
+            android:textColor="@color/newversusBackground"
+            android:textSize="12dp" />
+
+        <ImageView
+            android:id="@+id/crossImageView"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_below="@+id/view1"
+            android:layout_alignParentEnd="true"
+            android:contentDescription="@string/app_name"
+            android:padding="10dp"
+            android:paddingStart="10dp"
+            android:src="@drawable/new_cross"
+            app:tint="@color/newversusBackground" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_below="@+id/textViewReply"
+            android:background="@color/newgrayColor" />
+
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/imagesRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/commentView"
+        android:overScrollMode="never"
+        android:visibility="gone" />
+
+    <RelativeLayout
+        android:id="@+id/commentView"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true">
+
+        <View
+            android:id="@+id/viewLines"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:background="#E6E6E6" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/viewLines">
+
+            <EditText
+                android:id="@+id/answerEditText"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:autoLink="all"
+                android:background="@null"
+                android:fontFamily="@font/poppins_light"
+                android:hint="@string/str_leave_your_comment_here"
+                android:importantForAutofill="no"
+                android:inputType="textCapSentences"
+                android:paddingStart="15dp"
+                android:textColor="@color/black"
+                android:textColorHint="#979797"
+                android:textSize="14dp" />
+
+            <ImageView
+                android:id="@+id/imageUploadImageView"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="7.5dp"
+                android:layout_toStartOf="@+id/sendImageView"
+                android:contentDescription="@string/app_name"
+                android:padding="10dp"
+                android:src="@drawable/camera_new" />
+
+            <ImageView
+                android:id="@+id/sendImageView"
+                android:layout_width="35dp"
+                android:layout_height="35dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:background="@drawable/circle_drawable"
+                android:backgroundTint="#EFEFEF"
+                android:contentDescription="@string/app_name"
+                android:padding="8dp"
+                android:src="@drawable/comment_send_new" />
+
+        </RelativeLayout>
+    </RelativeLayout>
 </RelativeLayout>

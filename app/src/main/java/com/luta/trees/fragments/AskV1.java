@@ -309,6 +309,17 @@ public class AskV1 extends Fragment {
                             }
                             break;
 
+                        } else if ((mainFeedModels.get(i).challengeinfo.id == Commons.postId)) {
+                            if (Commons.isLikeUpdated) {
+                                mainFeedModels.get(i).challengeinfo.likeCount = Commons.likeCount;
+                                mainFeedModels.get(i).challengeinfo.isLikeByYou = Commons.isLiked;
+                                adapterMainFeedQAndA.notifyItemChanged(i);
+                            }
+                            if (Commons.isCommentUpdated) {
+                                mainFeedModels.get(i).challengeinfo.commentCount = Commons.commentCount;
+                                adapterMainFeedQAndA.notifyItemChanged(i);
+                            }
+                            break;
                         }
                     }
 
