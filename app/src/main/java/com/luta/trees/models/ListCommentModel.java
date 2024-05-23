@@ -14,6 +14,7 @@ public class ListCommentModel implements Parcelable {
 
     public int id;
     public int fk_post_id;
+    public int fk_comment_id;
 
     public int isLikeByYou;
 
@@ -73,6 +74,7 @@ public class ListCommentModel implements Parcelable {
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         fk_post_id = Commons.getJsonInt(jsonObject, "fk_post_id");
+        fk_comment_id = Commons.getJsonInt(jsonObject, "fk_comment_id");
         comment = Commons.getJsonString(jsonObject, "comment");
         comment_type = Commons.getJsonString(jsonObject, "comment_type");
         comment_status = Commons.getJsonString(jsonObject, "comment_status");
@@ -105,6 +107,7 @@ public class ListCommentModel implements Parcelable {
         dest.writeInt(this.fk_post_id);
         dest.writeInt(this.isLikeByYou);
         dest.writeInt(this.fkUserId);
+        dest.writeInt(this.fk_comment_id);
         dest.writeString(this.comment);
         dest.writeString(this.comment_type);
         dest.writeString(this.comment_status);
@@ -121,6 +124,7 @@ public class ListCommentModel implements Parcelable {
         this.fk_post_id = source.readInt();
         this.isLikeByYou = source.readInt();
         this.fkUserId = source.readInt();
+        this.fk_comment_id = source.readInt();
         this.comment = source.readString();
         this.comment_type = source.readString();
         this.comment_status = source.readString();
@@ -137,6 +141,7 @@ public class ListCommentModel implements Parcelable {
         this.fk_post_id = in.readInt();
         this.isLikeByYou = in.readInt();
         this.fkUserId = in.readInt();
+        this.fk_comment_id = in.readInt();
         this.comment = in.readString();
         this.comment_type = in.readString();
         this.comment_status = in.readString();

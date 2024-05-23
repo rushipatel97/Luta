@@ -48,6 +48,10 @@
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
         <activity
+            android:name=".activities.ReplyScreenForChallenges"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
             android:name=".activities.OnBoardingIntroActivity"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />

@@ -11,11 +11,14 @@ import static com.luta.trees.utils.Commons.userId;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
+import android.text.Editable;
 import android.text.Spanned;
+import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
 import android.view.View;
 import android.view.Window;
@@ -35,6 +38,7 @@ import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
+import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterChallengesComments;
 import com.luta.trees.adapters.AdapterComments;
@@ -57,7 +61,10 @@ import com.tylersuehr.socialtextview.SocialTextView;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.concurrent.TimeUnit;
+
+import okhttp3.MultipartBody;
 
 public class ChallengesDetailsScreen extends BaseActivity implements ResponseInterface, AdapterChallengesComments.LikeApiAnswer, AdapterChallengesComments.ReplyComment,
         AdapterChallengesComments.ReportUser, AdapterChallengesComments.DeleteAnswer {
@@ -79,9 +86,11 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ImageView likeImageView;
     private ImageView commentImageView;
     private ImageView shareImageView;
+    private AdapterChallengesComments adapterComments;
     private ImageView crossImageView;
     private ImageView imageUploadImageView;
     private ImageView sendImageView;
+    private int apiCounter = 0;
     private ArrayList<Uri> uris = new ArrayList<>();
     private HashMap<Uri, String> urisVideo = new HashMap<>();
     private RecyclerView recyclerViewForComments;
@@ -94,6 +103,10 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ArrayList<MediaPostModel> imageModels = new ArrayList<>();
     private AdapterChallengesComments.MyViewHolder holder;
     private ArrayList<UserModel> sendUsersToComment = new ArrayList<>();
+    private ListCommentModel answerModel;
+    private int total = 0;
+    private HashMap<String, String> hashurls = new HashMap<>();
+    private HashMap<String, String> fullurls = new HashMap<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -204,14 +217,130 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         imageUploadImageView.setOnClickListener(view -> {
             showMediaDialog();
         });
+
         crossImageView.setOnClickListener(v -> {
             fk_answer_id = 0;
             replyRelativeLayout.setVisibility(View.GONE);
+        });
+        answerEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+                if (charSequence.length() > 0) {
+                    sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                } else {
+                    sendImageView.setImageTintList(null);
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+
+            }
+        });
+
+        sendImageView.setOnClickListener(view -> {
+
+            String answerStr = answerEditText.getText().toString().trim();
+
+            if (answerStr.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.str_please_enter_answer), false);
+                return;
+            }
+
+            String commentText;
+            StringBuilder sb = new StringBuilder();
+            if (sendUsersToComment.size() > 0) {
+                ArrayList<UserModel> users;
+                users = sendUsersToComment;
+                for (int j = 0; j < sendUsersToComment.size(); j++) {
+                    boolean truefalse = false;
+                    for (int k = 0; k < sendUsersToComment.size(); k++) {
+                        if (sendUsersToComment.get(k).full_name.equalsIgnoreCase(sendUsersToComment.get(j).full_name)) {
+                            if (truefalse) {
+                                users.remove(sendUsersToComment.get(k));
+                            }
+                            truefalse = true;
+                        }
+                    }
+                }
+                sendUsersToComment = users;
+
+                commentText = answerEditText.getText().toString().trim();
+                for (int i = 0; i < sendUsersToComment.size(); i++) {
+                    if (commentText.contains(sendUsersToComment.get(i).full_name)) {
+                        commentText = commentText.replaceAll("@\\b" + sendUsersToComment.get(i).full_name.trim() + "\\b", "<u username=\"" + sendUsersToComment.get(i).full_name + "\">" + "@" + sendUsersToComment.get(i).full_name + "</u>");
+                        if ((i + 1) == sendUsersToComment.size()) {
+                            sb.append(sendUsersToComment.get(i).id);
+                        } else {
+                            sb.append(sendUsersToComment.get(i).id).append(",");
+                        }
+                    }
+                }
+            } else {
+                commentText = answerEditText.getText().toString().trim();
+            }
+
+            answerModel = new ListCommentModel();
+            answerModel.comment = commentText;
+            answerModel.fk_post_id = challengesModel.id;
+            answerModel.comment_type = "1";
+
+            if (uris.size() == 0) {
+                answerModel.MediaPostInfo = new ArrayList<>();
+
+                answerEditText.setText("");
+                answerEditText.clearFocus();
+                if (replyRelativeLayout.getVisibility() == View.VISIBLE) {
+                    answerModel.fk_comment_id = fk_answer_id;
+                    postReplayComments(this, answerModel, "postanswer");
+                } else {
+                    postComments(this, answerModel, "postanswer");
+                }
+
+
+            } else {
+                uploadImags();
+            }
         });
 
         getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
 
     }
+
+    private void uploadImags() {
+        total = uris.size();
+        progressDialog = ProgressDialog.show(this);
+
+        for (int i = 0; i < uris.size(); i++) {
+            if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
+                total = total + 1;
+            }
+        }
+
+        for (int i = 0; i < uris.size(); i++) {
+            MultipartBody.Part part;
+            if (uris.get(i).getPath().contains(".mp4") || uris.get(i).getPath().contains(".MOV") || uris.get(i).getPath().contains(".mov") || uris.get(i).getPath().contains(".mkv")) {
+                part = prepareFilePart(uris.get(i).getPath());
+
+                String path = urisVideo.get(uris.get(i));
+                MultipartBody.Part thumbImage = prepareFilePart(path);
+                uploadImage(this, "iimageuploadNew" + ":" + path + ":" + uris.get(i).getPath(), thumbImage);
+            } else {
+                String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
+                part = prepareFilePart(filePath);
+
+            }
+            uploadImage(this, "imageuploadNew" + ":" + uris.get(i).getPath(), part);
+        }
+    }
+
     private void showMediaDialog() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -233,6 +362,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
     }
+
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -266,6 +396,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
     }
+
     private void pickFromGallery() {
         if (galleryPermissionCheck(this)) {
             callGalleryPermission(this);
@@ -383,14 +514,14 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 challengesModel.currentChallengeDay = "1";
             }
             setUI();
-        }else if (apiTag.equalsIgnoreCase(Commons.getListComments)) {
+        } else if (apiTag.equalsIgnoreCase(Commons.getListComments)) {
             ArrayList<ListCommentModel> answerModels = ListCommentModel.listCommentModels(jsonElement);
 
             if (fk_answer_id != 0) {
                 crossImageView.performClick();
             }
 
-            AdapterChallengesComments adapterComments = new AdapterChallengesComments(this, answerModels);
+            adapterComments = new AdapterChallengesComments(this, answerModels);
             recyclerViewForComments.setLayoutManager(new LinearLayoutManager(this));
             recyclerViewForComments.setAdapter(adapterComments);
 
@@ -401,8 +532,109 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             Commons.isCommentUpdated = true;
         } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
             getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+        } else if (apiTag.equalsIgnoreCase(Commons.getAnswersChild)) {
+            ArrayList<ListCommentModel> answerModels = ListCommentModel.listCommentModels(jsonElement);
+            if (fk_answer_id != 0) {
+                if (adapterComments != null) {
+                    adapterComments.setAdapter(answerModels, fk_answer_id, challengesModel.id, holder);
+                }
+                crossImageView.performClick();
+            }
+        } else if (apiTag.equalsIgnoreCase("postanswer")) {
+            removeImage();
+            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+        } else if (apiTag.startsWith("imageuploadNew")) {
+            String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
+            urls.add(fullImageUrl);
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 1) {
+                String uri = apiTags[1];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        fullurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
+            setCounter();
+        } else if (apiTag.startsWith("iimageuploadNew")) {
+            String[] apiTags = apiTag.split(":");
+            if (apiTags.length > 2) {
+                String uri = apiTags[2];
+                for (int i = 0; i < uris.size(); i++) {
+                    if (uris.get(i).getPath().equalsIgnoreCase(uri)) {
+                        String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
+                        hashurls.put(uri, fullImageUrl);
+                        break;
+                    }
+                }
+            }
+            setCounter();
         }
 
+    }
+
+    private void setCounter() {
+        apiCounter = apiCounter + 1;
+
+        if (apiCounter == total) {
+
+            if (!isDestroyed() && progressDialog.isShowing()) {
+                progressDialog.dismiss();
+            }
+
+            StringBuilder stringBuilder = new StringBuilder();
+            for (int i = 0; i < urls.size(); i++) {
+                if (urls.size() == (i + 1)) {
+                    stringBuilder.append(urls.get(i));
+                } else {
+                    stringBuilder.append(urls.get(i)).append(",");
+                }
+            }
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            ArrayList<MediaPostModel> mediaPostModels = new ArrayList<>();
+
+            for (int i = 0; i < urls.size(); i++) {
+                if (urls.get(i).contains(".mp4") || urls.get(i).contains(".MOV") || urls.get(i).contains(".mov") || urls.get(i).contains(".mkv")) {
+                    for (Map.Entry<String, String> e : fullurls.entrySet()) {
+                        String key = e.getKey();
+                        String value = e.getValue();
+
+                        if (value.equalsIgnoreCase(urls.get(i))) {
+                            String finalThumbUrl = hashurls.get(key);
+                            mediaPostModels.add(new MediaPostModel("0", urls.get(i), finalThumbUrl, "1"));
+                            break;
+                        }
+                    }
+                } else {
+                    mediaPostModels.add(new MediaPostModel("0", urls.get(i), urls.get(i), "0"));
+                }
+            }
+
+            answerModel.MediaPostInfo = mediaPostModels;
+
+            answerEditText.setText("");
+            answerEditText.clearFocus();
+
+            if (replyRelativeLayout.getVisibility() == View.VISIBLE) {
+                answerModel.fk_comment_id = fk_answer_id;
+                postReplayComments(this, answerModel, "postanswer");
+            } else {
+                postComments(this, answerModel, "postanswer");
+            }
+        }
+
+    }
+
+    public void removeImage() {
+        imageModels = new ArrayList<>();
+        uris = new ArrayList<>();
+        urls = new ArrayList<>();
+
+        imagesRecyclerView.setVisibility(View.GONE);
+        imageUploadImageView.setVisibility(View.VISIBLE);
     }
 
     private void showAlert() {
@@ -418,6 +650,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         AlertDialog alert = builder.create();
         alert.show();
     }
+
     @Override
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -462,6 +695,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             }
         }
     }
+
     private void startTrimActivity(@NonNull Uri uri) {
         progressDialog = ProgressDialog.show(this);
         finalVideoCompression(FileUtils.getPath(this, uri), FileUtils.getPath(this, uri), ChallengesDetailsScreen.this);
@@ -488,11 +722,13 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         imagesRecyclerView.setVisibility(View.VISIBLE);
         imageUploadImageView.setVisibility(View.GONE);
     }
+
     public void dismissProgressDialog() {
         if (!isDestroyed() && progressDialog.isShowing()) {
             progressDialog.dismiss();
         }
     }
+
     @Override
     public void likeApi(int status, int post_id, int likeType) {
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -501,8 +737,13 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     }
 
     @Override
-    public void deleteAnswe(int id) {
-        deleteAnswer(this, id, Commons.deleteAnswers);
+    public void deleteAnswe(int id,boolean isReplay) {
+        if (isReplay) {
+            deleteCommentReplay(this, String.valueOf(id), Commons.deleteAnswers);
+        } else {
+            deleteComment(this, String.valueOf(id), Commons.deleteAnswers);
+        }
+
     }
 
     @Override
@@ -531,7 +772,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
             showKeyboard(this);
         } else {
-            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+            getListCommentsReplay(this, String.valueOf(fk_answer_id), Commons.getAnswersChild);
         }
     }
 }

@@ -29,6 +29,7 @@ import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.ReplyScreen;
+import com.luta.trees.activities.ReplyScreenForChallenges;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.AnswerModel;
@@ -227,7 +228,11 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
             }
 
             LikeApiAnswer likeApi = (LikeApiAnswer) context;
-            likeApi.likeApi(status, model.id, 4);
+            if (fk_answer_id > 0) {
+                likeApi.likeApi(status, model.id, 3);
+            } else {
+                likeApi.likeApi(status, model.id, 2);
+            }
 
             notifyDataSetChanged();
         });
@@ -242,22 +247,28 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
             ReplyComment replyComment = (ReplyComment) context;
             replyComment.commentReply(fk_answer_id > 0 ? fk_answer_id : model.id, model.userModel.full_name, position, model.userModel, holder.commentTextView, holder, true);
         });
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+        if (model.fkUserId == userId) {
+            holder.moreImageView.setVisibility(View.VISIBLE);
+        } else {
+            holder.moreImageView.setVisibility(View.GONE);
+        }
+
 
         holder.moreImageView.setOnClickListener(view -> {
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
             PopupMenu popup = new PopupMenu(context, holder.moreImageView);
             if (model.fkUserId == userId) {
                 popup.getMenuInflater().inflate(R.menu.popup_report_mine, popup.getMenu());
-            } else {
+            } /*else {
                 popup.getMenuInflater().inflate(R.menu.popup_report, popup.getMenu());
-            }
+            }*/
 
             popup.setOnMenuItemClickListener(item -> {
 
                 if (item.getItemId() == R.id.edit) {
-
-                    Intent intent = new Intent(context, ReplyScreen.class);
+                    Intent intent = new Intent(context, ReplyScreenForChallenges.class);
                     intent.putExtra("answerModel", model);
                     intent.putExtra("isEdit", true);
                     intent.putExtra("isReply", fk_answer_id > 0);
@@ -270,7 +281,12 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
 
                 } else if (item.getItemId() == R.id.delete) {
                     DeleteAnswer deleteAnswer = (DeleteAnswer) context;
-                    deleteAnswer.deleteAnswe(model.id);
+                    if (fk_answer_id > 0) {
+                        deleteAnswer.deleteAnswe(model.id, true);
+                    } else {
+                        deleteAnswer.deleteAnswe(model.id, false);
+                    }
+
                 } else {
                     ReportUser reportUser = (ReportUser) context;
                     reportUser.report(model.userModel.id, model.id);
@@ -295,7 +311,7 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
     }
 
     public interface DeleteAnswer {
-        void deleteAnswe(int id);
+        void deleteAnswe(int id, boolean isReply);
     }
 
     private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {

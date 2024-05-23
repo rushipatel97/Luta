@@ -52,7 +52,7 @@
             android:layout_centerVertical="true"
             android:layout_toStartOf="@+id/searchIcon"
             android:contentDescription="@string/app_name"
-            android:padding="11dp"
+            android:padding="10dp"
             android:src="@drawable/info"
             app:tint="@color/headertint" />
 

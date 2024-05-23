@@ -58,40 +58,40 @@
         android:contentDescription="@string/app_name"
         android:src="@drawable/more" />
 
-   <!-- <TextView
-        android:id="@+id/descriptionTextView"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/designationTextView"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="7.5dp"
-        android:layout_marginEnd="10dp"
-        android:layout_toEndOf="@+id/userImageview"
-        android:ellipsize="end"
-        android:fontFamily="@font/poppins_light"
-        android:gravity="bottom"
-        android:textColor="#353635"
-        android:textFontWeight="400"
-        android:textSize="14dp" />-->
+    <!-- <TextView
+         android:id="@+id/descriptionTextView"
+         android:layout_width="wrap_content"
+         android:layout_height="wrap_content"
+         android:layout_below="@id/designationTextView"
+         android:layout_marginStart="8dp"
+         android:layout_marginTop="7.5dp"
+         android:layout_marginEnd="10dp"
+         android:layout_toEndOf="@+id/userImageview"
+         android:ellipsize="end"
+         android:fontFamily="@font/poppins_light"
+         android:gravity="bottom"
+         android:textColor="#353635"
+         android:textFontWeight="400"
+         android:textSize="14dp" />-->
 
     <com.tylersuehr.socialtextview.SocialTextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_below="@id/designationTextView"
-        android:layout_toEndOf="@+id/userImageview"
         android:layout_marginStart="8dp"
         android:layout_marginTop="7.5dp"
         android:layout_marginEnd="10dp"
-        app:hashtagColor="@color/appColor"
-        app:urlColor="@color/appColor"
-        app:emailColor="@color/appColor"
-        app:linkModes="email|hashtag|url"
+        android:layout_toEndOf="@+id/userImageview"
         android:ellipsize="end"
-        android:textColor="#353635"
         android:fontFamily="@font/poppins_light"
         android:gravity="bottom"
-        android:textSize="14dp" />
+        android:textColor="#353635"
+        android:textSize="14dp"
+        app:emailColor="@color/appColor"
+        app:hashtagColor="@color/appColor"
+        app:linkModes="email|hashtag|url"
+        app:urlColor="@color/appColor" />
 
     <com.makeramen.roundedimageview.RoundedImageView
         android:id="@+id/mediaImageView"

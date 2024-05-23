@@ -151,14 +151,26 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.setVisibility(View.GONE);
 
             try {
-                String language = Commons.getSystemLanguage();
-                String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
-                if (language.equalsIgnoreCase("fr")) {
-                    //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                    url = "https://treecanada.lutaapp.com/privacy_policy_TC_app_(14-July-23)_FR.pdf";
+                if(Commons.isRogersEnable()){
+                    String language = Commons.getSystemLanguage();
+                    String url = "https://rogersapp.lutaapp.com/Privacy_Policy_Rogers_Gives_Back_Eco_(9th_May_24).pdf";
+                    if (language.equalsIgnoreCase("fr")) {
+                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
+                        url = "https://rogersapp.lutaapp.com/Privacy_Policy_Rogers_Gives_Back_Eco_(9th_May_24).pdf";
+                    }
+                    InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();
+                }else {
+                    String language = Commons.getSystemLanguage();
+                    String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
+                    if (language.equalsIgnoreCase("fr")) {
+                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
+                        url = "https://treecanada.lutaapp.com/privacy_policy_TC_app_(14-July-23)_FR.pdf";
+                    }
+                    InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();
                 }
-                InputStream input = new URL(url).openStream();
-                pdfView.fromStream(input).load();
+
 
             } catch (IOException e) {
                 e.printStackTrace();
@@ -175,13 +187,24 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.setVisibility(View.GONE);
 
             try {
-                String language = Commons.getSystemLanguage();
-                String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
-                if (language.equalsIgnoreCase("fr")) {
-                    url = "https://treecanada.lutaapp.com/terms_of_use_TC_app_(14-July-23)_FR.pdf";
+                if(Commons.isRogersEnable()){
+                    String language = Commons.getSystemLanguage();
+                    String url = "https://rogersapp.lutaapp.com/Terms_Conditions_Rogers_Gives_Back_Eco_(May_09_2024).pdf";
+                    if (language.equalsIgnoreCase("fr")) {
+                        url = "https://rogersapp.lutaapp.com/Terms_Conditions_Rogers_Gives_Back_Eco_(May_09_2024).pdf";
+                    }
+                    InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();
+                }else {
+                    String language = Commons.getSystemLanguage();
+                    String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
+                    if (language.equalsIgnoreCase("fr")) {
+                        url = "https://treecanada.lutaapp.com/terms_of_use_TC_app_(14-July-23)_FR.pdf";
+                    }
+                    InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();
                 }
-                InputStream input = new URL(url).openStream();
-                pdfView.fromStream(input).load();
+
             } catch (IOException e) {
                 e.printStackTrace();
             }

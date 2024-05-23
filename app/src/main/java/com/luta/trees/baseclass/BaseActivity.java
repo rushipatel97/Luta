@@ -86,6 +86,7 @@ import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.GroupModel;
 import com.luta.trees.models.InHomeConsultationModel;
 import com.luta.trees.models.LikeModel;
+import com.luta.trees.models.ListCommentModel;
 import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.NrCanAutoMobileAuditModel;
 import com.luta.trees.models.OnBoardingPostModel;
@@ -1051,6 +1052,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void getListCommentsReplay(Context context, String fk_comment_id, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("listcommentreplies?fk_comment_id=" + fk_comment_id, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void privateUser(Context context, String is_private, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1171,6 +1182,26 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void postComments(Context context, ListCommentModel answerModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postAnswer("addcomment", answerModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void postReplayComments(Context context, ListCommentModel answerModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postAnswer("addcommentreplies", answerModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
     public void blockUser(Context context, BlockUserModel answerModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1206,6 +1237,22 @@ public class BaseActivity extends AppCompatActivity {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.putAnswer("answer/" + answerId, authToken, answerModel, language);
+        servicecall(context, call, tag);
+    }
+
+    public void updateComment(Context context, String answerId, ListCommentModel answerModel, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.putAnswer("updatecomment/" + answerId, authToken, answerModel, language);
+        servicecall(context, call, tag);
+    }
+
+    public void updateCommentReply(Context context, String answerId, ListCommentModel answerModel, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.putAnswer("comment/updatecommentreplies/" + answerId, authToken, answerModel, language);
         servicecall(context, call, tag);
     }
 
@@ -1545,6 +1592,21 @@ public class BaseActivity extends AppCompatActivity {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.deleteServiceCall("answer/" + answerId, authToken, language);
+        servicecall(context, call, tag);
+    }
+
+    public void deleteComment(Context context, String answerId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.deleteServiceCall("deletecomment/" + answerId, authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void deleteCommentReplay(Context context, String answerId, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.deleteServiceCall("comment/deletecommentreplies/" + answerId, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -2276,7 +2338,7 @@ public class BaseActivity extends AppCompatActivity {
                 ((AskQuestionScreenV2) context).dismissProgressDialog();
             } else if (context instanceof AnswersScreen) {
                 ((AnswersScreen) context).dismissProgressDialog();
-            }else if (context instanceof ChallengesDetailsScreen) {
+            } else if (context instanceof ChallengesDetailsScreen) {
                 ((ChallengesDetailsScreen) context).dismissProgressDialog();
             }
 

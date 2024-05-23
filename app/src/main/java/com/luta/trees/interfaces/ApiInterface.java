@@ -17,6 +17,7 @@ import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.GroupModel;
 import com.luta.trees.models.InHomeConsultationModel;
 import com.luta.trees.models.LikeModel;
+import com.luta.trees.models.ListCommentModel;
 import com.luta.trees.models.MuteNotificationModel;
 import com.luta.trees.models.NrCanAutoMobileAuditModel;
 import com.luta.trees.models.OnBoardingPostModel;
@@ -173,12 +174,16 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body ListCommentModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body ReportUserModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @PUT
     Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body AnswerModel answerModel, @Header("applanguage") String applanguage);
+    @PUT
+    Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body ListCommentModel answerModel, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postMuteNotification(@Url String url, @Body MuteNotificationModel muteNotificationModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
