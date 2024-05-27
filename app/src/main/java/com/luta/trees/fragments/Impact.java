@@ -17,6 +17,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -48,6 +49,7 @@ import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FurnaceCalculator;
+import com.luta.trees.activities.HeatingAndCoolingActivity;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -104,6 +106,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private ImageView badgeImageView;
     private ScrollView energyMainScrollLayout;
     private ScrollView mainImpactScrollLayout;
+    private LinearLayout eVehiclesEnergyLayout;
+    private LinearLayout solarEnergyLayout;
+    private LinearLayout heatingAndCoolingEnergyLayout;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -270,6 +275,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
         badgeImageView = view.findViewById(R.id.badgeImageView);
         mainImpactScrollLayout = view.findViewById(R.id.mainImpactScrollLayout);
         energyMainScrollLayout = view.findViewById(R.id.energyMainScrollLayout);
+        eVehiclesEnergyLayout = view.findViewById(R.id.eVehiclesEnergyLayout);
+        solarEnergyLayout = view.findViewById(R.id.solarEnergyLayout);
+        heatingAndCoolingEnergyLayout = view.findViewById(R.id.heatingAndCoolingEnergyLayout);
+
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
 
@@ -299,7 +308,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
 
-        if(Commons.isEcoShiftEnable()){
+        if (Commons.isEcoShiftEnable()) {
             mainImpactScrollLayout.setVisibility(View.GONE);
             energyMainScrollLayout.setVisibility(View.VISIBLE);
         }
@@ -314,6 +323,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         rell1.setOnClickListener(view -> {
             ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
+        });
+        heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
+            startActivity(intent);
         });
 
         estimatedInfoImageView.setOnClickListener(view -> {

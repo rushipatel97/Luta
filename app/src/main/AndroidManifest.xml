@@ -48,6 +48,26 @@
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
         <activity
+            android:name=".activities.ResourcesHeatCoolActivity1"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme"  />
+        <activity
+            android:name=".activities.SurveyHeatCoolActivity1"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name=".activities.CreateHeatCoolActivity2"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name=".activities.CreateHeatCoolActivity1"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name=".activities.HeatingAndCoolingActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
             android:name=".activities.ReplyScreenForChallenges"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />

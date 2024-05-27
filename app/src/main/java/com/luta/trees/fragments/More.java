@@ -111,19 +111,21 @@ public class More extends Fragment {
                 requireActivity().startActivityForResult(intent, 125);
             }
         });
-
-        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-        if (userId == 0) {
-            loginSignUpView.setVisibility(View.VISIBLE);
-            view2.setVisibility(View.GONE);
-            view4.setVisibility(View.GONE);
-            userInfoView.setVisibility(View.GONE);
-        } else {
-            loginSignUpView.setVisibility(View.GONE);
-            view2.setVisibility(View.VISIBLE);
-            view4.setVisibility(View.VISIBLE);
-            userInfoView.setVisibility(View.VISIBLE);
+        if (!Commons.isEcoShiftEnable()) {
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+            if (userId == 0) {
+                loginSignUpView.setVisibility(View.VISIBLE);
+                view2.setVisibility(View.GONE);
+                view4.setVisibility(View.GONE);
+                userInfoView.setVisibility(View.GONE);
+            } else {
+                loginSignUpView.setVisibility(View.GONE);
+                view2.setVisibility(View.VISIBLE);
+                view4.setVisibility(View.VISIBLE);
+                userInfoView.setVisibility(View.VISIBLE);
+            }
         }
+
 
         referFriendTextView.setOnClickListener(view -> {
             if (getActivity() != null && !getActivity().isDestroyed()) {

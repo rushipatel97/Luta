@@ -38,7 +38,9 @@
     <color name="blue1">#1076F6</color>
     <color name="grey2">#E8E8E8</color>
     <color name="grey3">#F5F5F5</color>
+    <color name="white2">#F1F1F1</color>
     <color name="grey4">#5F5F5F</color>
+    <color name="black2">#1C1C1C</color>
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
     <color name="cardBgColor">#FFE6FBF3</color>
@@ -58,4 +60,6 @@
     <color name="white_bg_ecoshift">#F8F8F8</color>
     <color name="light_green">#DAFFF6</color>
     <color name="green_ecoshift">#00CC8F</color>
+    <color name="green_title">#00B140</color>
+    <color name="brown_title">#6A374D</color>
 </resources>

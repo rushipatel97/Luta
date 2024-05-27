@@ -725,8 +725,8 @@
         android:layout_height="match_parent"
         android:background="@color/white_bg_ecoshift"
         android:fillViewport="true"
-        android:visibility="gone"
-        android:overScrollMode="never">
+        android:overScrollMode="never"
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -753,6 +753,7 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
+                    android:id="@+id/heatingAndCoolingEnergyLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
                     android:layout_marginEnd="10dp"
@@ -784,6 +785,7 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/solarEnergyLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
                     android:layout_marginStart="10dp"
@@ -824,6 +826,7 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
+                    android:id="@+id/eVehiclesEnergyLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
                     android:layout_marginEnd="10dp"

@@ -60,7 +60,16 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel111 = view.findViewById(R.id.rel111);
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
+        RelativeLayout mainHomeScreen = view.findViewById(R.id.mainHomeScreen);
+        RelativeLayout ecoShiftDailyScreenMain = view.findViewById(R.id.ecoShiftDailyScreenMain);
 
+        if (Commons.isEcoShiftEnable()) {
+            mainHomeScreen.setVisibility(View.GONE);
+            ecoShiftDailyScreenMain.setVisibility(View.VISIBLE);
+        } else {
+            mainHomeScreen.setVisibility(View.VISIBLE);
+            ecoShiftDailyScreenMain.setVisibility(View.GONE);
+        }
         if (Commons.isRogersEnable()) {
             rel3.setVisibility(View.GONE);
             rel6.setVisibility(View.VISIBLE);

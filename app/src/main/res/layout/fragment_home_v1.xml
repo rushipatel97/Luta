@@ -7,773 +7,1126 @@
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:nestedScrollingEnabled="false"
         android:overScrollMode="never">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <!--<LinearLayout
-                android:id="@+id/linearLayout"
+            <RelativeLayout
+                android:id="@+id/mainHomeScreen"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:baselineAligned="false"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:weightSum="2">
+                android:visibility="gone">
 
-                <RelativeLayout
-                    android:layout_width="0dp"
+                <!--<LinearLayout
+                    android:id="@+id/linearLayout"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
+                    android:layout_marginTop="25dp"
+                    android:baselineAligned="false"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
 
                     <RelativeLayout
-                        android:layout_width="160dp"
-                        android:layout_height="160dp"
-                        android:layout_gravity="center"
-                        android:background="@drawable/circle_gradeint_1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
                         android:gravity="center">
-
-                        <TextView
-                            android:id="@+id/annualImpactTextView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="center"
-                            android:text="@string/my_annual_nimpact"
-                            android:textColor="#FD3939"
-                            android:textSize="18dp" />
-
-                        <View
-                            android:id="@+id/view1"
-                            android:layout_width="match_parent"
-                            android:layout_height="0.5dp"
-                            android:layout_below="@+id/annualImpactTextView"
-                            android:layout_marginStart="30dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginEnd="30dp"
-                            android:background="#FD3939" />
-
-                        <TextView
-                            android:id="@+id/valueTextView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@+id/view1"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="10dp"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
-                            android:textColor="#FD3939"
-                            android:textSize="18dp" />
-
-                    </RelativeLayout>
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
-
-                    <RelativeLayout
-                        android:layout_width="160dp"
-                        android:layout_height="160dp"
-                        android:background="@drawable/circle_gradeint_2"
-                        android:gravity="center">
-
-                        <TextView
-                            android:id="@+id/annualImpactTextView1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_centerHorizontal="true"
-                            android:fontFamily="@font/poppins_medium"
-                            android:gravity="center"
-                            android:text="@string/my_actions_nytd"
-                            android:textColor="#F59416"
-                            android:textSize="18dp" />
-
-                        <View
-                            android:id="@+id/view2"
-                            android:layout_width="match_parent"
-                            android:layout_height="0.5dp"
-                            android:layout_below="@+id/annualImpactTextView1"
-                            android:layout_marginStart="30dp"
-                            android:layout_marginTop="10dp"
-                            android:layout_marginEnd="30dp"
-                            android:background="#F59416" />
-
-                        <TextView
-                            android:id="@+id/valueTextView1"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_below="@+id/view2"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="10dp"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
-                            android:textColor="#F59416"
-                            android:textSize="18dp" />
-
-                    </RelativeLayout>
-                </RelativeLayout>
-
-            </LinearLayout>-->
-
-            <LinearLayout
-                android:id="@+id/linearLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="25dp"
-                android:baselineAligned="false"
-                android:gravity="center"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                android:weightSum="2">
-
-                <RelativeLayout
-                    android:id="@+id/rell1"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
-
-                    <RelativeLayout
-                        android:layout_width="160dp"
-                        android:layout_height="160dp">
-
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="120dp"
-                            android:layout_marginStart="12.5dp"
-                            android:layout_marginTop="40dp"
-                            android:layout_marginEnd="12.5dp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact11"
-                            android:tint="#346ECF" />
-
-                        <ImageView
-                            android:id="@+id/impact1"
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
-                            android:contentDescription="@string/app_name"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/impact1"
-                            android:tint="#E7EEF9" />
 
                         <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/circle_gradeint_1"
                             android:gravity="center">
 
                             <TextView
-                                android:id="@+id/txt11"
+                                android:id="@+id/annualImpactTextView"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerHorizontal="true"
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
-                                android:text="@string/total_impact"
-                                android:textColor="#346ECF"
-                                android:textSize="20dp" />
+                                android:text="@string/my_annual_nimpact"
+                                android:textColor="#FD3939"
+                                android:textSize="18dp" />
 
-                            <RelativeLayout
+                            <View
+                                android:id="@+id/view1"
+                                android:layout_width="match_parent"
+                                android:layout_height="0.5dp"
+                                android:layout_below="@+id/annualImpactTextView"
+                                android:layout_marginStart="30dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="30dp"
+                                android:background="#FD3939" />
+
+                            <TextView
+                                android:id="@+id/valueTextView"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_below="@+id/txt11"
-                                android:layout_centerHorizontal="true">
+                                android:layout_below="@+id/view1"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/poppins_regular"
+                                android:gravity="center"
+                                android:textColor="#FD3939"
+                                android:textSize="18dp" />
+
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <RelativeLayout
+                            android:layout_width="160dp"
+                            android:layout_height="160dp"
+                            android:background="@drawable/circle_gradeint_2"
+                            android:gravity="center">
+
+                            <TextView
+                                android:id="@+id/annualImpactTextView1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_centerHorizontal="true"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="center"
+                                android:text="@string/my_actions_nytd"
+                                android:textColor="#F59416"
+                                android:textSize="18dp" />
+
+                            <View
+                                android:id="@+id/view2"
+                                android:layout_width="match_parent"
+                                android:layout_height="0.5dp"
+                                android:layout_below="@+id/annualImpactTextView1"
+                                android:layout_marginStart="30dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="30dp"
+                                android:background="#F59416" />
+
+                            <TextView
+                                android:id="@+id/valueTextView1"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_below="@+id/view2"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="10dp"
+                                android:fontFamily="@font/poppins_regular"
+                                android:gravity="center"
+                                android:textColor="#F59416"
+                                android:textSize="18dp" />
+
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                </LinearLayout>-->
+
+                <LinearLayout
+                    android:id="@+id/linearLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="25dp"
+                    android:baselineAligned="false"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    android:weightSum="2">
+
+                    <RelativeLayout
+                        android:id="@+id/rell1"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <RelativeLayout
+                            android:layout_width="160dp"
+                            android:layout_height="160dp">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="120dp"
+                                android:layout_marginStart="12.5dp"
+                                android:layout_marginTop="40dp"
+                                android:layout_marginEnd="12.5dp"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/impact11"
+                                android:tint="#346ECF" />
+
+                            <ImageView
+                                android:id="@+id/impact1"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:contentDescription="@string/app_name"
+                                android:scaleType="fitXY"
+                                android:src="@drawable/impact1"
+                                android:tint="#E7EEF9" />
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:gravity="center">
 
                                 <TextView
-                                    android:id="@+id/txt1"
+                                    android:id="@+id/txt11"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
-                                    android:text="@string/ytd"
+                                    android:text="@string/total_impact"
                                     android:textColor="#346ECF"
                                     android:textSize="20dp" />
 
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_marginStart="5dp"
-                                    android:layout_marginTop="4dp"
-                                    android:layout_toEndOf="@+id/txt1"
-                                    android:contentDescription="@string/app_name"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:src="@drawable/infoi"
-                                    android:textSize="20dp"
-                                    android:tint="#346ECF" />
-                            </RelativeLayout>
-                        </RelativeLayout>
-
-                        <TextView
-                            android:id="@+id/totalImpactTextView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="45dp"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="100dp"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
-                            android:textColor="@color/white"
-                            android:textSize="20dp" />
-                    </RelativeLayout>
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/rell2"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:gravity="center">
-
-                    <RelativeLayout
-                        android:layout_width="160dp"
-                        android:layout_height="160dp">
-
-                        <ImageView
-                            android:layout_width="wrap_content"
-                            android:layout_height="120dp"
-                            android:layout_marginStart="12.5dp"
-                            android:layout_marginTop="40dp"
-                            android:layout_marginEnd="12.5dp"
-                            android:contentDescription="@string/app_name"
-                            android:src="@drawable/impact22"
-                            android:tint="#E67B29" />
-
-                        <ImageView
-                            android:id="@+id/impact2"
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
-                            android:contentDescription="@string/app_name"
-                            android:scaleType="fitXY"
-                            android:src="@drawable/impact2"
-                            android:tint="#FCEFE6" />
-
-                        <RelativeLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="100dp"
-                            android:gravity="center">
-
-                            <TextView
-                                android:id="@+id/txt22"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_centerHorizontal="true"
-                                android:fontFamily="@font/poppins_medium"
-                                android:gravity="center"
-                                android:text="@string/impact"
-                                android:textColor="#E67B29"
-                                android:textSize="20dp" />
-
-                            <RelativeLayout
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_below="@+id/txt22"
-                                android:layout_centerHorizontal="true">
-
-                                <TextView
-                                    android:id="@+id/txt2"
+                                <RelativeLayout
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txt11"
+                                    android:layout_centerHorizontal="true">
+
+                                    <TextView
+                                        android:id="@+id/txt1"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:gravity="center"
+                                        android:text="@string/ytd"
+                                        android:textColor="#346ECF"
+                                        android:textSize="20dp" />
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_marginStart="5dp"
+                                        android:layout_marginTop="4dp"
+                                        android:layout_toEndOf="@+id/txt1"
+                                        android:contentDescription="@string/app_name"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:src="@drawable/infoi"
+                                        android:textSize="20dp"
+                                        android:tint="#346ECF" />
+                                </RelativeLayout>
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/totalImpactTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="100dp"
+                                android:fontFamily="@font/poppins_regular"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:textSize="20dp" />
+                        </RelativeLayout>
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rell2"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="center">
+
+                        <RelativeLayout
+                            android:layout_width="160dp"
+                            android:layout_height="160dp">
+
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="120dp"
+                                android:layout_marginStart="12.5dp"
+                                android:layout_marginTop="40dp"
+                                android:layout_marginEnd="12.5dp"
+                                android:contentDescription="@string/app_name"
+                                android:src="@drawable/impact22"
+                                android:tint="#E67B29" />
+
+                            <ImageView
+                                android:id="@+id/impact2"
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:contentDescription="@string/app_name"
+                                android:scaleType="fitXY"
+                                android:src="@drawable/impact2"
+                                android:tint="#FCEFE6" />
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="100dp"
+                                android:gravity="center">
+
+                                <TextView
+                                    android:id="@+id/txt22"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_centerHorizontal="true"
                                     android:fontFamily="@font/poppins_medium"
                                     android:gravity="center"
-                                    android:text="@string/reduced"
+                                    android:text="@string/impact"
                                     android:textColor="#E67B29"
                                     android:textSize="20dp" />
 
-                                <ImageView
-                                    android:layout_width="20dp"
-                                    android:layout_height="20dp"
-                                    android:layout_marginStart="5dp"
-                                    android:layout_marginTop="4dp"
-                                    android:layout_toEndOf="@+id/txt2"
-                                    android:contentDescription="@string/app_name"
-                                    android:fontFamily="@font/poppins_medium"
-                                    android:src="@drawable/infoi"
-                                    android:textSize="20dp"
-                                    android:tint="#E67B29" />
-                            </RelativeLayout>
-                        </RelativeLayout>
+                                <RelativeLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_below="@+id/txt22"
+                                    android:layout_centerHorizontal="true">
 
-                        <TextView
-                            android:id="@+id/netImpactTextView"
-                            android:layout_width="wrap_content"
-                            android:layout_height="45dp"
-                            android:layout_centerHorizontal="true"
-                            android:layout_marginTop="100dp"
-                            android:fontFamily="@font/poppins_regular"
-                            android:gravity="center"
-                            android:textColor="@color/white"
-                            android:textSize="20dp" />
+                                    <TextView
+                                        android:id="@+id/txt2"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:gravity="center"
+                                        android:text="@string/reduced"
+                                        android:textColor="#E67B29"
+                                        android:textSize="20dp" />
+
+                                    <ImageView
+                                        android:layout_width="20dp"
+                                        android:layout_height="20dp"
+                                        android:layout_marginStart="5dp"
+                                        android:layout_marginTop="4dp"
+                                        android:layout_toEndOf="@+id/txt2"
+                                        android:contentDescription="@string/app_name"
+                                        android:fontFamily="@font/poppins_medium"
+                                        android:src="@drawable/infoi"
+                                        android:textSize="20dp"
+                                        android:tint="#E67B29" />
+                                </RelativeLayout>
+                            </RelativeLayout>
+
+                            <TextView
+                                android:id="@+id/netImpactTextView"
+                                android:layout_width="wrap_content"
+                                android:layout_height="45dp"
+                                android:layout_centerHorizontal="true"
+                                android:layout_marginTop="100dp"
+                                android:fontFamily="@font/poppins_regular"
+                                android:gravity="center"
+                                android:textColor="@color/white"
+                                android:textSize="20dp" />
+                        </RelativeLayout>
                     </RelativeLayout>
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/yourActivityTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/linearLayout"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/your_activity"
+                    android:textColor="@color/black"
+                    android:textSize="24dp"
+                    android:visibility="gone" />
+
+                <RelativeLayout
+                    android:id="@+id/rel1"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/yourActivityTextView"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/imageView1"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/dailytravel" />
+
+                    <TextView
+                        android:id="@+id/dailyTravelTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView1"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/daily_commute"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/dailyTravelTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView1"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/impact"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
                 </RelativeLayout>
 
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/yourActivityTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/linearLayout"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:gravity="center"
-                android:text="@string/your_activity"
-                android:textColor="@color/black"
-                android:textSize="24dp"
-                android:visibility="gone" />
-
-            <RelativeLayout
-                android:id="@+id/rel1"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/yourActivityTextView"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/imageView1"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
+                <RelativeLayout
+                    android:id="@+id/rel5"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel1"
                     android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
                     android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/dailytravel" />
-
-                <TextView
-                    android:id="@+id/dailyTravelTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView1"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/daily_commute"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/dailyTravelTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView1"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/impact"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel5"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel1"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/imageView5"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/placement_img"
-                    android:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/placemnetTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView5"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/str_placement"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/placemnetTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView5"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="left"
-                    android:text="@string/str_placement"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel111"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel5"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView111"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/contests"
-                    android:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/contestsTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView111"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/str_quizzes"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/contestsTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView111"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="left"
-                    android:text="@string/str_play_quizzes_amp_win"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel222"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel22"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView222"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/planttreelogo"
-                    android:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/donationsTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView222"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/str_plant"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/donationsTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView222"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/str_trees"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel6"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel111"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:visibility="gone"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView6"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/ic_challenges"
-                    android:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/challengesTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toEndOf="@+id/imageView6"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="start"
-                    android:text="@string/str_challenges"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/challengesTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginEnd="15dp"
-                    android:layout_toEndOf="@+id/imageView6"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/playandparticipate"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel22"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel6"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:visibility="gone"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView22"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/megaphone"
-                    android:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/currentCampaignTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView22"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/current"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/currentCampaignTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView22"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/campaigns"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel2"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel222"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start"
-                android:visibility="gone">
-
-                <ImageView
-                    android:id="@+id/imageView2"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/planttressv1" />
-
-                <TextView
-                    android:id="@+id/plantTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView2"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/plant"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/plantTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView2"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/treesss"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel3"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel2"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView3"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/leaderboardv1" />
-
-                <TextView
-                    android:id="@+id/leaderboardTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView3"
-                    android:fontFamily="@font/poppins_semibold"
-                    android:gravity="center"
-                    android:text="@string/leaderboard"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/leaderboardTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView3"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/str_carbon_impact"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:id="@+id/rel4"
-                android:layout_width="match_parent"
-                android:layout_height="120dp"
-                android:layout_below="@+id/rel3"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:layout_marginBottom="25dp"
-                android:background="@drawable/rect_background"
-                android:backgroundTint="@color/appColor"
-                android:gravity="center|start">
-
-                <ImageView
-                    android:id="@+id/imageView4"
-                    android:layout_width="66dp"
-                    android:layout_height="66dp"
-                    android:layout_marginStart="20dp"
-                    android:background="@drawable/circlegreen"
-                    android:backgroundTint="@color/appColor"
-                    android:contentDescription="@string/app_name"
-                    android:padding="18dp"
-                    android:src="@drawable/influence"
-                    app:tint="@color/white" />
-
-                <TextView
-                    android:id="@+id/communityLeaderboardTextView"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="24dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_toEndOf="@+id/imageView4"
-                    android:fontFamily="@font/poppins_semibold"
                     android:gravity="center|start"
-                    android:text="@string/str_influence"
-                    android:textColor="@color/black"
-                    android:textSize="20dp" />
+                    android:visibility="gone">
 
-                <TextView
-                    android:layout_width="wrap_content"
+                    <ImageView
+                        android:id="@+id/imageView5"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/placement_img"
+                        android:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/placemnetTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView5"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/str_placement"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/placemnetTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView5"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="left"
+                        android:text="@string/str_placement"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel111"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel5"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start">
+
+                    <ImageView
+                        android:id="@+id/imageView111"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/contests"
+                        android:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/contestsTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView111"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/str_quizzes"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/contestsTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView111"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="left"
+                        android:text="@string/str_play_quizzes_amp_win"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel222"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel22"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start">
+
+                    <ImageView
+                        android:id="@+id/imageView222"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/planttreelogo"
+                        android:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/donationsTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView222"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/str_plant"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/donationsTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView222"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/str_trees"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel6"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel111"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/imageView6"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/ic_challenges"
+                        android:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/challengesTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_toEndOf="@+id/imageView6"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="start"
+                        android:text="@string/str_challenges"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/challengesTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="15dp"
+                        android:layout_toEndOf="@+id/imageView6"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/playandparticipate"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel22"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel6"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/imageView22"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/megaphone"
+                        android:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/currentCampaignTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView22"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/current"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/currentCampaignTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView22"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/campaigns"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel2"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel222"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:id="@+id/imageView2"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/planttressv1" />
+
+                    <TextView
+                        android:id="@+id/plantTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView2"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/plant"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/plantTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView2"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/treesss"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel3"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel2"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start">
+
+                    <ImageView
+                        android:id="@+id/imageView3"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/leaderboardv1" />
+
+                    <TextView
+                        android:id="@+id/leaderboardTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView3"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center"
+                        android:text="@string/leaderboard"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/leaderboardTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView3"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/str_carbon_impact"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/rel4"
+                    android:layout_width="match_parent"
+                    android:layout_height="120dp"
+                    android:layout_below="@+id/rel3"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="20dp"
+                    android:layout_marginBottom="25dp"
+                    android:background="@drawable/rect_background"
+                    android:backgroundTint="@color/appColor"
+                    android:gravity="center|start">
+
+                    <ImageView
+                        android:id="@+id/imageView4"
+                        android:layout_width="66dp"
+                        android:layout_height="66dp"
+                        android:layout_marginStart="20dp"
+                        android:background="@drawable/circlegreen"
+                        android:backgroundTint="@color/appColor"
+                        android:contentDescription="@string/app_name"
+                        android:padding="18dp"
+                        android:src="@drawable/influence"
+                        app:tint="@color/white" />
+
+                    <TextView
+                        android:id="@+id/communityLeaderboardTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="24dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_toEndOf="@+id/imageView4"
+                        android:fontFamily="@font/poppins_semibold"
+                        android:gravity="center|start"
+                        android:text="@string/str_influence"
+                        android:textColor="@color/black"
+                        android:textSize="20dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/communityLeaderboardTextView"
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageView4"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="center"
+                        android:text="@string/str_community_hub"
+                        android:textColor="#5B5B5B"
+                        android:textSize="18dp" />
+                </RelativeLayout>
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/ecoShiftDailyScreenMain"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@color/white_bg_ecoshift">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/communityLeaderboardTextView"
-                    android:layout_marginStart="24dp"
-                    android:layout_toEndOf="@+id/imageView4"
-                    android:fontFamily="@font/poppins_regular"
-                    android:gravity="center"
-                    android:text="@string/str_community_hub"
-                    android:textColor="#5B5B5B"
-                    android:textSize="18dp" />
+                    android:layout_marginStart="15dp"
+                    android:layout_marginEnd="15dp">
+
+                    <LinearLayout
+                        android:id="@+id/firstOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="15dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/quizzesImageView1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/quizzes_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/quizzesTextView1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/quizzesTextView2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_quizzes"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/quizzesTextView2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_play_quizzes_amp_win"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/campImageView1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/campaigns_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/cmpTextView1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/cmpTextView2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/current"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/cmpTextView2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/campaigns"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/secondOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/firstOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="15dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/communityHubIv1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/community_hub_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/communityHubTv1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/communityHubTv2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/community_hub"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/communityHubTv2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_leaderboard"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/resourcesIv1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/campaigns_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/resourcesTv1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/resourcesTv2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_resources"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/resourcesTv2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_videos_blogs"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/thirdOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/secondOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginEnd="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="15dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/incentiveIv1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/community_hub_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/incentiveTv1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/incentiveTv2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_incentives"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/incentiveTv2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:singleLine="true"
+                                    android:text="@string/str_government_for_energy"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/homeConsulationIv1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/campaigns_symbole_img" />
+
+                                <TextView
+                                    android:id="@+id/homeConsulationTv2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="20dp"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_free_home_consultation"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+                </RelativeLayout>
+
             </RelativeLayout>
         </RelativeLayout>
+
+
     </ScrollView>
 </RelativeLayout>

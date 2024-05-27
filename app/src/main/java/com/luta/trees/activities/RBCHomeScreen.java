@@ -495,7 +495,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.questionModels.clear();
                     ask.mainFeedModels.clear();
                 }
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
                 } else {
                     getQuestionV1(this, 1, getQuestionsRefreshApi);
@@ -530,14 +530,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
             } else {
                 questionModels = QuestionModel.getQuestionModels(jsonElement);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.mainFeedModels.clear();
@@ -552,7 +552,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
         } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.setMainFeedAdapterLoad(mainFeedModels, userModel);
@@ -734,7 +734,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 }
 
                 if (ask != null) {
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
@@ -770,7 +770,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 if (ask != null && ask.isAdded()) {
                     ask.setTrending(trendingHashTagModels);
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
@@ -980,7 +980,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.questionModels.clear();
                     ask.mainFeedModels.clear();
                 }
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
                 } else {
                     getQuestionV1(this, 1, getQuestionsRefreshApi);
@@ -1028,7 +1028,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 getMainFeed(this, 1, getQuestionsApi);
             } else {
                 getQuestionV1(this, 1, getQuestionsApi);
@@ -1039,7 +1039,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         progressDialog = ProgressDialog.show(this);
 
         getCarbonFootPrintAudit(this, getCarbonFootPrint);
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
             getMainFeed(this, 1, getQuestionsApi);
         } else {
             getQuestionV1(this, 1, getQuestionsApi);
