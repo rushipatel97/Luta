@@ -24,6 +24,7 @@ import com.luta.trees.activities.DonationsScreen;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.PlacementScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.ResourcesHeatCoolActivity1;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
@@ -62,6 +63,11 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
         RelativeLayout mainHomeScreen = view.findViewById(R.id.mainHomeScreen);
         RelativeLayout ecoShiftDailyScreenMain = view.findViewById(R.id.ecoShiftDailyScreenMain);
+        RelativeLayout currentCampaignsLayout = view.findViewById(R.id.currentCampaignsLayout);
+        RelativeLayout communityHubLayout = view.findViewById(R.id.communityHubLayout);
+        RelativeLayout resourcesLayout = view.findViewById(R.id.resourcesLayout);
+        RelativeLayout quizesLayout = view.findViewById(R.id.quizesLayout);
+        RelativeLayout incentivesLayout = view.findViewById(R.id.incentivesLayout);
 
         if (Commons.isEcoShiftEnable()) {
             mainHomeScreen.setVisibility(View.GONE);
@@ -106,6 +112,11 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
+        currentCampaignsLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), CampaignsScreen.class);
+            startActivity(intent);
+        });
+
         rel222.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DonationsScreen.class);
             getActivity().startActivityForResult(intent, 127);
@@ -129,8 +140,31 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
+        communityHubLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), CommunityLeaderboard.class);
+            intent.putExtra("userModel", userModel);
+            startActivity(intent);
+        });
+
         rel111.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
+            startActivity(intent);
+        });
+
+        quizesLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ContestsScreen.class);
+            startActivity(intent);
+        });
+
+        resourcesLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ResourcesHeatCoolActivity1.class);
+            intent.putExtra("isFromResources", true);
+            startActivity(intent);
+        });
+
+        incentivesLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), ResourcesHeatCoolActivity1.class);
+            intent.putExtra("isFromResources", false);
             startActivity(intent);
         });
     }

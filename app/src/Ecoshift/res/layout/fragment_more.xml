@@ -245,7 +245,6 @@
                     android:background="@color/hint" />
 
                 <TextView
-                    android:id="@+id/appTourTextView"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
                     android:layout_below="@id/linecccc"
@@ -329,7 +328,7 @@
                     app:tint="@color/iconInactiveColor" />
 
                 <TextView
-                    android:id="@+id/appTourText"
+                    android:id="@+id/appTourTextView"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
                     android:layout_below="@id/linkToOhAppText"

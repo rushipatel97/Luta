@@ -26,8 +26,9 @@
                     android:id="@+id/itemImageView"
                     android:layout_width="match_parent"
                     android:layout_height="190dp"
+                    android:layout_margin="3dp"
                     android:scaleType="centerCrop"
-                    app:riv_corner_radius="6dp" />
+                    app:riv_corner_radius="2dp" />
 
                 <ImageView
                     android:id="@+id/videoPlayButton"
@@ -48,6 +49,7 @@
                 android:fontFamily="@font/poppins_regular"
                 android:text="Trees &amp; Nature"
                 android:textColor="@color/green_title"
+                android:visibility="gone"
                 android:textSize="16dp" />
 
             <TextView
@@ -68,7 +70,7 @@
                 android:id="@+id/subTitleOneTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/titleTv"
+                android:layout_below="@id/dateTv"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="10dp"

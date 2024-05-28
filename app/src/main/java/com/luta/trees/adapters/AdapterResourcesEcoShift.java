@@ -14,7 +14,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.WebViewActivity;
-import com.luta.trees.models.DealsModel;
 import com.luta.trees.models.ResourcesItemModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
@@ -23,6 +22,7 @@ import java.util.ArrayList;
 public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResourcesEcoShift.MyViewHolder> {
 
     private Context context;
+    private boolean isFromResources;
     private ArrayList<ResourcesItemModel> newsLetterModels;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
@@ -43,9 +43,10 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
         }
     }
 
-    public AdapterResourcesEcoShift(Context context, ArrayList<ResourcesItemModel> newsLetterModels) {
+    public AdapterResourcesEcoShift(Context context, ArrayList<ResourcesItemModel> newsLetterModels, boolean isFromResources) {
         this.context = context;
         this.newsLetterModels = newsLetterModels;
+        this.isFromResources = isFromResources;
     }
 
     @NonNull
@@ -61,33 +62,37 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
 
         ResourcesItemModel newsLetterModel = newsLetterModels.get(position);
 
-        Glide.with(context).load(newsLetterModel.imageUrl).into(holder.itemImageView);
-        holder.titleTv.setText(newsLetterModel.title);
+        Glide.with(context).load(newsLetterModel.cover_image).placeholder(R.drawable.treecanada_logo).into(holder.itemImageView);
+
         holder.dateTv.setText(newsLetterModel.date);
-        holder.subTitleOneTv.setText(newsLetterModel.subTitleOne);
+        holder.subTitleOneTv.setText(newsLetterModel.title);
 
 
-        if (newsLetterModel.isVideoAvailable) {
-            holder.videoPlayButton.setVisibility(View.VISIBLE);
-            holder.subTitleTwoTv.setVisibility(View.GONE);
-            holder.continueReadingTv.setVisibility(View.GONE);
-            holder.titleTv.setTextColor(context.getResources().getColor(R.color.brown_title));
+        holder.videoPlayButton.setVisibility(View.GONE);
+        holder.subTitleTwoTv.setVisibility(View.VISIBLE);
+        holder.continueReadingTv.setVisibility(View.VISIBLE);
+        holder.subTitleTwoTv.setText(newsLetterModel.short_description);
+
+        if (isFromResources) {
+            holder.titleTv.setVisibility(View.GONE);
         } else {
-            holder.videoPlayButton.setVisibility(View.GONE);
-            holder.subTitleTwoTv.setVisibility(View.VISIBLE);
-            holder.continueReadingTv.setVisibility(View.VISIBLE);
-            holder.subTitleTwoTv.setText(newsLetterModel.subTitleTwo);
-            holder.titleTv.setTextColor(context.getResources().getColor(R.color.green_title));
+            holder.titleTv.setVisibility(View.VISIBLE);
+
+            if (newsLetterModel.category.equals("0")) {
+                holder.titleTv.setTextColor(context.getResources().getColor(R.color.green_title));
+                holder.titleTv.setText(context.getResources().getString(R.string.str_provincial));
+            } else {
+                holder.titleTv.setTextColor(context.getResources().getColor(R.color.brown_title));
+                holder.titleTv.setText(context.getResources().getString(R.string.str_fedaral));
+            }
+
         }
 
         holder.itemImageView.setOnClickListener(view -> {
-            if (newsLetterModel.isVideoAvailable) {
-                Intent intent = new Intent(context, WebViewActivity.class);
-                intent.putExtra("url", newsLetterModel.videoUrl);
-                intent.putExtra("webview", 5);
-                context.startActivity(intent);
-            }
-
+            Intent intent = new Intent(context, WebViewActivity.class);
+            intent.putExtra("url", newsLetterModel.web_page_url);
+            intent.putExtra("webview", 7);
+            context.startActivity(intent);
         });
     }
 

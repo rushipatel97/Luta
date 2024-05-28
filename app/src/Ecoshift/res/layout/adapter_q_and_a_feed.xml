@@ -6,7 +6,7 @@
     android:layout_marginTop="10dp"
     android:background="@color/white">
 
-    <RelativeLayout
+    <!--<RelativeLayout
         android:id="@+id/relativeLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
@@ -498,6 +498,409 @@
             android:contentDescription="@string/app_name"
             android:padding="10dp"
             android:src="@drawable/search"
+            app:tint="@color/appColor" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/connectionsTextView"
+            android:overScrollMode="never" />
+    </RelativeLayout>-->
+    <RelativeLayout
+        android:id="@+id/relativeLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <de.hdodenhof.circleimageview.CircleImageView
+            android:id="@+id/userImageview"
+            android:layout_width="42dp"
+            android:layout_height="42dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:src="@drawable/default_profile"
+            app:civ_border_width="0dp"
+            app:civ_circle_background_color="@color/grey2" />
+
+        <TextView
+            android:id="@+id/userNameTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="22dp"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@+id/timeTextView"
+            android:layout_toEndOf="@id/userImageview"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="start|center"
+            android:minHeight="40dp"
+            android:textColor="@color/blackShade1"
+            android:textFontWeight="600"
+            android:textSize="15dp" />
+
+        <LinearLayout
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="-2.5dp"
+            android:layout_width="match_parent"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@+id/timeTextView"
+            android:layout_toEndOf="@id/userImageview"
+            android:layout_below="@+id/userNameTextView"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/designationTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="start|center"
+                android:minHeight="40dp"
+                android:textColor="#5B5B5B"
+                android:textFontWeight="400"
+                android:textSize="12dp" />
+
+            <ImageView
+                android:id="@+id/dialog1"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/info"
+                android:padding="3.5dp"
+                android:tint="#5B5B5B"
+                android:visibility="gone"
+                android:contentDescription="@string/app_name" />
+
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/timeTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="20dp"
+            android:layout_below="@+id/userNameTextView"
+            android:layout_alignParentEnd="true"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="-3dp"
+            android:layout_marginEnd="10dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="start|center"
+            android:textColor="#979797"
+            android:textFontWeight="400"
+            android:textSize="12dp" />
+
+        <com.tylersuehr.socialtextview.SocialTextView
+            android:id="@+id/descriptionTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/timeTextView"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="10dp"
+            app:hashtagColor="@color/appColor"
+            app:urlColor="@color/appColor"
+            app:emailColor="@color/appColor"
+            app:linkModes="email|hashtag|url"
+            android:ellipsize="end"
+            android:fontFamily="@font/poppins_light"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textSize="14dp" />
+
+        <include
+            android:id="@+id/metaDataView"
+            android:layout_width="match_parent"
+            android:layout_below="@+id/descriptionTextView"
+            layout="@layout/meta_data_view"
+            android:layout_margin="10dp"
+            android:visibility="gone"
+            android:layout_height="wrap_content" />
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:id="@+id/constraint"
+            android:layout_below="@+id/metaDataView">
+
+            <FrameLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintDimensionRatio="W,3:4"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <LinearLayout
+                    android:id="@+id/imagesLinear"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginEnd="10dp"
+                    android:baselineAligned="false"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginEnd="5dp"
+                        android:layout_weight="1">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/imageView1"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/background"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="centerCrop"
+                            app:riv_border_color="#000000"
+                            app:riv_corner_radius="10dp"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="false" />
+
+                        <ImageView
+                            android:id="@+id/playImageView1"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_alignStart="@+id/imageView1"
+                            android:layout_alignEnd="@+id/imageView1"
+                            android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/playbutton"
+                            android:visibility="gone"
+                            app:tint="@color/appColor" />
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="5dp"
+                        android:layout_weight="1">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/imageView2"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@color/background"
+                            android:contentDescription="@string/app_name"
+                            android:overScrollMode="never"
+                            android:scaleType="centerCrop"
+                            app:riv_border_color="#000000"
+                            app:riv_corner_radius="10dp"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="false" />
+
+                        <ImageView
+                            android:id="@+id/playImageView2"
+                            android:layout_width="50dp"
+                            android:layout_height="50dp"
+                            android:layout_alignStart="@+id/imageView2"
+                            android:layout_alignEnd="@+id/imageView2"
+                            android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
+                            android:src="@drawable/playbutton"
+                            android:visibility="gone"
+                            app:tint="@color/appColor" />
+
+                        <TextView
+                            android:id="@+id/imagesCountTextView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center"
+                            android:text="@string/_2_"
+                            android:textColor="#FFFFFF"
+                            android:textSize="30dp"
+                            android:visibility="gone" />
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/textCountView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:alpha="0.2"
+                            android:background="@color/black"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone"
+                            app:riv_border_color="#000000"
+                            app:riv_corner_radius="10dp"
+                            app:riv_mutate_background="true"
+                            app:riv_oval="false" />
+                    </RelativeLayout>
+
+                </LinearLayout>
+            </FrameLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <TextView
+            android:id="@+id/viewTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/constraint"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="17dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="12dp" />
+
+
+        <ImageView
+            android:id="@+id/blockUser"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_below="@id/constraint"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="center"
+            android:layout_marginTop="15dp"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:src="@drawable/report" />
+
+        <View
+            android:id="@+id/viewLine2"
+            android:layout_width="wrap_content"
+            android:layout_height="1dp"
+            android:layout_below="@id/viewTextView"
+            android:layout_marginTop="15dp"
+            android:layout_marginBottom="8dp"
+            android:background="#EFEFEF"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/likeImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_gravity="center"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="8dp"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/like_new"
+            app:tint="@color/textGrey" />
+
+        <TextView
+            android:id="@+id/likeCountTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:paddingStart="5dp"
+            android:paddingEnd="5dp"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@+id/likeImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="14dp" />
+
+        <ImageView
+            android:id="@+id/dislikeImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_gravity="center"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@+id/likeCountTextView"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/dislike_new"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/dislikeCountTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="8dp"
+            android:layout_toEndOf="@+id/dislikeImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="14dp"
+            android:visibility="gone" />
+
+
+        <ImageView
+            android:id="@+id/commentImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_toStartOf="@+id/commentTextView"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/comment_new" />
+
+        <TextView
+            android:id="@+id/commentTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_marginStart="5dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:layout_toStartOf="@+id/shareImageView"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="bottom"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="14dp" />
+
+        <ImageView
+            android:id="@+id/shareImageView"
+            android:layout_width="22.8dp"
+            android:layout_height="24dp"
+            android:layout_below="@id/viewLine2"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="center"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:padding="3dp"
+            android:src="@drawable/share_new" />
+
+        <View
+            android:id="@+id/viewLine1"
+            android:layout_width="wrap_content"
+            android:layout_height="5dp"
+            android:layout_below="@id/likeImageView"
+            android:layout_marginTop="15dp"
+            android:background="#EFEFEF" />
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/connectionView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/relativeLayout"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/connectionsTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppins_medium"
+            android:text="@string/people_to_follow"
+            android:textColor="#353635"
+            android:textFontWeight="400"
+            android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/searchImageView"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="2.5dp"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/search"
+            android:contentDescription="@string/app_name"
             app:tint="@color/appColor" />
 
         <androidx.recyclerview.widget.RecyclerView

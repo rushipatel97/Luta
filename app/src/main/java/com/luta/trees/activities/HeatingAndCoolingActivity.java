@@ -24,6 +24,7 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         RelativeLayout createlayout = findViewById(R.id.createlayout);
         RelativeLayout surveyLayout = findViewById(R.id.surveyLayout);
         RelativeLayout resourcesLayout = findViewById(R.id.resourcesLayout);
+        RelativeLayout incentivesLayout = findViewById(R.id.incentivesLayout);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -38,6 +39,12 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         });
         resourcesLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, ResourcesHeatCoolActivity1.class);
+            intent.putExtra("isFromResources", true);
+            startActivity(intent);
+        });
+        incentivesLayout.setOnClickListener(v -> {
+            Intent intent = new Intent(this, ResourcesHeatCoolActivity1.class);
+            intent.putExtra("isFromResources", false);
             startActivity(intent);
         });
     }

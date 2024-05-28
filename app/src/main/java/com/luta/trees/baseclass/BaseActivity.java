@@ -1041,6 +1041,16 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+    public void getResources(Context context, int filterIncentive, int filter, String tag) {
+        if (context != null && !isDestroyed()) {
+            //0 to 3 (0 for most latest,1 for more like,2 for most discussed
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("resource/getResource?filter=" + filter + "&filterIncentive=" + filterIncentive, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
 
     public void getListComments(Context context, String fk_post_id, String comment_type, String tag) {
         if (context != null && !isDestroyed()) {

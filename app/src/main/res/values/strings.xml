@@ -1146,4 +1146,6 @@
     <string name="str_latest">Latest</string>
     <string name="str_oldest">Oldest</string>
     <string name="str_recommended">Recommended</string>
+    <string name="str_provincial">Provincial</string>
+    <string name="str_fedaral">Fedaral</string>
 </resources>

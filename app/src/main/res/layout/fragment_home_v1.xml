@@ -811,6 +811,7 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/quizesLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"
@@ -863,6 +864,7 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/currentCampaignsLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"
@@ -924,6 +926,7 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/communityHubLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"
@@ -976,6 +979,7 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/resourcesLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"
@@ -1041,6 +1045,7 @@
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"
                                 android:layout_marginTop="10dp"
+                                android:id="@+id/incentivesLayout"
                                 android:layout_marginEnd="15dp"
                                 android:orientation="vertical">
 

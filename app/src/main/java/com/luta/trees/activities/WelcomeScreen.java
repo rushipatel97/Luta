@@ -94,8 +94,10 @@ public class WelcomeScreen extends AppCompatActivity {
                 intent.putExtra("isSSOLogin", true);
                 startActivity(intent);
             } else if (Commons.isEcoShiftEnable()) {
-                LutaPreferences.getInstance().getEditor().putString(Commons.authToken, "7d3d756ea1b107aace2618eae2750e98").apply();
+               /* LutaPreferences.getInstance().getEditor().putString(Commons.authToken, "7d3d756ea1b107aace2618eae2750e98").apply();
                 Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                startActivity(intent);*/
+                Intent intent = new Intent(this, LoginScreen.class);
                 startActivity(intent);
             }
             /*Intent intent = new Intent(this, SignUpScreen.class);
@@ -103,8 +105,10 @@ public class WelcomeScreen extends AppCompatActivity {
         });
 
         exitingUserButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, LoginScreen.class);
+            Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);
+           /* Intent intent = new Intent(this, LoginScreen.class);
+            startActivity(intent);*/
         });
 
         if (Commons.isEcoShiftEnable()) {

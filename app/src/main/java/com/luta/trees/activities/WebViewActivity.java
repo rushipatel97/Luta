@@ -54,11 +54,11 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
         boolean isSSOLogin = getIntent().getBooleanExtra("isSSOLogin", false);
 
-        if (isSSOLogin){
+        if (isSSOLogin) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
-            titleText.setText(getString(R.string.loginwithRogers ));
+            titleText.setText(getString(R.string.loginwithRogers));
 
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.setWebViewClient(new WebViewClient() {
@@ -84,11 +84,11 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         String[] officeLocation = url.split("officelocation=");
 
                         String departmentStr = "";
-                        if (departmentArr.length != 0){
+                        if (departmentArr.length != 0) {
                             departmentStr = departmentArr[0];
                         }
                         String officeLocationStr = "";
-                        if (officeLocation.length > 1){
+                        if (officeLocation.length > 1) {
                             officeLocationStr = officeLocation[1];
                         }
 
@@ -111,7 +111,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 }
             });
             myWebView.loadUrl("https://rogersapp.lutaapp.com/sso/login.php");
-        }else if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 21) {
+        } else if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 7 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
@@ -151,7 +151,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.setVisibility(View.GONE);
 
             try {
-                if(Commons.isRogersEnable()){
+                if (Commons.isRogersEnable()) {
                     String language = Commons.getSystemLanguage();
                     String url = "https://rogersapp.lutaapp.com/Privacy_Policy_Rogers_Gives_Back_Eco_(9th_May_24).pdf";
                     if (language.equalsIgnoreCase("fr")) {
@@ -160,7 +160,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     }
                     InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();
-                }else {
+                } else {
                     String language = Commons.getSystemLanguage();
                     String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
                     if (language.equalsIgnoreCase("fr")) {
@@ -187,7 +187,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.setVisibility(View.GONE);
 
             try {
-                if(Commons.isRogersEnable()){
+                if (Commons.isRogersEnable()) {
                     String language = Commons.getSystemLanguage();
                     String url = "https://rogersapp.lutaapp.com/Terms_Conditions_Rogers_Gives_Back_Eco_(May_09_2024).pdf";
                     if (language.equalsIgnoreCase("fr")) {
@@ -195,7 +195,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     }
                     InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();
-                }else {
+                } else {
                     String language = Commons.getSystemLanguage();
                     String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
                     if (language.equalsIgnoreCase("fr")) {
@@ -238,6 +238,10 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             pdfView.fromAsset("how_to_play.pdf").load();
         } else if (titleTextValue == 6) {
             titleText.setText(getString(R.string.str_luta_store));
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl(getIntent().getStringExtra("url"));
+        } else if (titleTextValue == 7) {
+            titleText.setText(getString(R.string.str_resources));
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 21) {
@@ -286,7 +290,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("SignupApiCall")){
+        if (apiTag.equalsIgnoreCase("SignupApiCall")) {
 
             parseLoginSignup(this, jsonElement, true);
 

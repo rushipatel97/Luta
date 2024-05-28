@@ -19,6 +19,7 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.SlidingImage_Adapter;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
@@ -121,8 +122,18 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 showSnackbar(LoginScreen.this, getString(R.string.password_validation), false);
                 return;
             }
+            if (Commons.isEcoShiftEnable()) {
+                UserModel userModel = new UserModel();
+                userModel.email_address = emailStr;
+                userModel.password = String.valueOf(Math.random());
+                userModel.refer_user_id = 0;
+                userModel.is_verified = "1";
 
-            loginApiCall(this, emailStr, passwordStr, loginApi);
+                signUpNewApiCall(this, userModel, "SignupApiCall");
+            } else {
+                loginApiCall(this, emailStr, passwordStr, loginApi);
+            }
+
         });
 
         forgotPasswordText.setOnClickListener(view -> showDialog(this));
@@ -175,6 +186,8 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             Commons.showSnackbar(LoginScreen.this, getString(R.string.password_reset), true);
         } else if (apiTag.equalsIgnoreCase("resendEmail")) {
             Commons.showSnackbar(LoginScreen.this, getString(R.string.str_verification_email_has_been_resent), true);
+        }else if (apiTag.equalsIgnoreCase("SignupApiCall")){
+            parseLoginSignup(this, jsonElement, true);
         }
     }
 }
