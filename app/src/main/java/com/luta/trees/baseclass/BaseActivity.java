@@ -93,6 +93,7 @@ import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
+import com.luta.trees.models.RedemEcoChampRequestModel;
 import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.ReportUserModel;
 import com.luta.trees.models.TestDriveModel;
@@ -748,6 +749,16 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
+    public void addEcoChampRedemRequest(Context context, RedemEcoChampRequestModel redemRequestModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postRedemRequest("addRedemRequest", redemRequestModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
     //Redemoption
     public void getRedemOption(Context context, String tag) {
         if (context != null && !isDestroyed()) {
@@ -755,6 +766,16 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.getserviceCall("redemoption", authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getRedemHistory(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("getAllUserRedemHistory", authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -1041,6 +1062,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getResources(Context context, int filterIncentive, int filter, String tag) {
         if (context != null && !isDestroyed()) {
             //0 to 3 (0 for most latest,1 for more like,2 for most discussed
@@ -1612,6 +1634,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.deleteServiceCall("deletecomment/" + answerId, authToken, language);
         servicecall(context, call, tag);
     }
+
     public void deleteCommentReplay(Context context, String answerId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);

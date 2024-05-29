@@ -24,6 +24,7 @@ public class ThankYouScreen extends AppCompatActivity {
 
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
+        boolean isFromEcoChampRedemption = getIntent().getBooleanExtra("isFromEcoChampRedemption", false);
         isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
         isFromContest = getIntent().getBooleanExtra("isFromContest", false);
 
@@ -48,6 +49,12 @@ public class ThankYouScreen extends AppCompatActivity {
                 int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
                 s2 = getString(R.string.your_request) + numberOfTrees + getString(R.string.submitted_successfully);
             }
+            thanksTextView.setText(s);
+            text.setText(s2);
+        }  else if (isFromEcoChampRedemption) {
+            String s = getString(R.string.req_palced);
+            String s2 = getString(R.string.our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points);
+
             thanksTextView.setText(s);
             text.setText(s2);
         } else if (isFromContest) {

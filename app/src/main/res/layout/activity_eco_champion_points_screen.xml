@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/white"
+    tools:context=".activities.EcoChampionPointsScreen">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@color/headerbackground">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/str_eco_champion_points"
+            android:textColor="@color/headertint"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_centerVertical="true"
+            android:contentDescription="@string/app_name"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/headertint" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@id/nextButton"
+        android:layout_below="@+id/topLayout"
+        android:nestedScrollingEnabled="false"
+        android:overScrollMode="never">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <RelativeLayout
+                android:id="@+id/relCommunityHub"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/eco_champion_background_border"
+                android:gravity="center|start"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/communityHubIv"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appColor"
+                    android:contentDescription="@string/app_name"
+                    android:padding="16dp"
+                    android:src="@drawable/community"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/communityHubTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/communityHubIv"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/community_hub"
+                    android:textColor="@color/black"
+                    android:textSize="18dp" />
+
+                <TextView
+                    android:id="@+id/communityHubSubTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/communityHubTitleTv"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@+id/communityHubIv"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="left"
+                    android:text="@string/str_champion_points"
+                    android:textColor="#5B5B5B"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relQuizzes"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_below="@id/relCommunityHub"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/eco_champion_background_border"
+                android:gravity="center|start"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/quizzesIv"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appColor"
+                    android:contentDescription="@string/app_name"
+                    android:padding="16dp"
+                    android:src="@drawable/contests"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/quizzesTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/quizzesIv"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_quizzes"
+                    android:textColor="@color/black"
+                    android:textSize="18dp" />
+
+                <TextView
+                    android:id="@+id/quizzesSubTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/quizzesTitleTv"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@+id/quizzesIv"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="left"
+                    android:text="@string/str_champion_points"
+                    android:textColor="#5B5B5B"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relChallenges"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_below="@id/relQuizzes"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/eco_champion_background_border"
+                android:gravity="center|start"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/challengesIv"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appColor"
+                    android:contentDescription="@string/app_name"
+                    android:padding="16dp"
+                    android:src="@drawable/ic_challenges"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/challengesTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/challengesIv"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_challenges"
+                    android:textColor="@color/black"
+                    android:textSize="18dp" />
+
+                <TextView
+                    android:id="@+id/challengesSubTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/challengesTitleTv"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@+id/challengesIv"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="left"
+                    android:text="@string/str_champion_points"
+                    android:textColor="#5B5B5B"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:id="@+id/relTreePlanted"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:layout_below="@id/relChallenges"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="15dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/eco_champion_background_border"
+                android:gravity="center|start"
+                android:visibility="gone">
+
+                <ImageView
+                    android:id="@+id/treePlantedIv"
+                    android:layout_width="66dp"
+                    android:layout_height="66dp"
+                    android:layout_marginStart="20dp"
+                    android:background="@drawable/circlegreen"
+                    android:backgroundTint="@color/appColor"
+                    android:contentDescription="@string/app_name"
+                    android:padding="16dp"
+                    android:src="@drawable/planttreelogo"
+                    android:tint="@color/white" />
+
+                <TextView
+                    android:id="@+id/treePlantedTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="24dp"
+                    android:layout_toEndOf="@+id/treePlantedIv"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_tree_plantation"
+                    android:textColor="@color/black"
+                    android:textSize="18dp" />
+
+                <TextView
+                    android:id="@+id/treePlantedSubTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/treePlantedTitleTv"
+                    android:layout_marginStart="24dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@+id/treePlantedIv"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="left"
+                    android:text="@string/str_champion_points"
+                    android:textColor="#5B5B5B"
+                    android:textSize="16dp" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/noDataFound"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerInParent="true"
+                android:layout_marginStart="24dp"
+                android:layout_marginEnd="15dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="left"
+                android:text="@string/str_no_points"
+                android:textColor="#5B5B5B"
+                android:textSize="16dp"
+                android:visibility="gone" />
+        </RelativeLayout>
+
+
+    </ScrollView>
+
+    <TextView
+        android:id="@+id/totalPointTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/nextButton"
+        android:layout_centerHorizontal="true"
+        android:layout_marginBottom="10dp"
+        android:layout_marginStart="15dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="left"
+        android:textColor="#5B5B5B"
+        android:textSize="12dp"
+        android:visibility="visible" />
+
+    <TextView
+        android:id="@+id/nextButton"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="20dp"
+        android:background="@drawable/selected_button"
+        android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
+        android:text="@string/redeem"
+        android:textAllCaps="false"
+        android:textColor="@color/white"
+        android:textSize="14dp" />
+</RelativeLayout>

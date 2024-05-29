@@ -40,6 +40,10 @@ public class UserModel implements Parcelable {
     public int UserFollowersInfo;
     public int UserFollowingsInfo;
     public int emulative_score;
+    public int contest_score;
+    public int challenge_score;
+    public int tree_plantation_score;
+    public int total_score;
     public int contestrank;
     public int userEarnedPoints;
     public int TreePlantedInfo;
@@ -168,6 +172,10 @@ public class UserModel implements Parcelable {
         UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
         UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
         emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        contest_score = Commons.getJsonInt(jsonObject, "contest_score");
+        challenge_score = Commons.getJsonInt(jsonObject, "challenge_score");
+        tree_plantation_score = Commons.getJsonInt(jsonObject, "tree_plantation_score");
+        total_score = Commons.getJsonInt(jsonObject, "total_score");
         contestrank = Commons.getJsonInt(jsonObject, "contestrank");
         userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
@@ -222,6 +230,10 @@ public class UserModel implements Parcelable {
         UserFollowersInfo = Commons.getJsonInt(jsonObject, "UserFollowersInfo");
         UserFollowingsInfo = Commons.getJsonInt(jsonObject, "UserFollowingsInfo");
         emulative_score = Commons.getJsonInt(jsonObject, "emulative_score");
+        contest_score = Commons.getJsonInt(jsonObject, "contest_score");
+        challenge_score = Commons.getJsonInt(jsonObject, "challenge_score");
+        tree_plantation_score = Commons.getJsonInt(jsonObject, "tree_plantation_score");
+        total_score = Commons.getJsonInt(jsonObject, "total_score");
         contestrank = Commons.getJsonInt(jsonObject, "contestrank");
         userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
@@ -269,6 +281,10 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.UserFollowersInfo);
         dest.writeInt(this.UserFollowingsInfo);
         dest.writeInt(this.emulative_score);
+        dest.writeInt(this.contest_score);
+        dest.writeInt(this.challenge_score);
+        dest.writeInt(this.tree_plantation_score);
+        dest.writeInt(this.total_score);
         dest.writeInt(this.contestrank);
         dest.writeInt(this.userEarnedPoints);
         dest.writeInt(this.TreePlantedInfo);
@@ -315,6 +331,10 @@ public class UserModel implements Parcelable {
         this.UserFollowersInfo = source.readInt();
         this.UserFollowingsInfo = source.readInt();
         this.emulative_score = source.readInt();
+        this.contest_score = source.readInt();
+        this.challenge_score = source.readInt();
+        this.tree_plantation_score = source.readInt();
+        this.total_score = source.readInt();
         this.contestrank = source.readInt();
         this.userEarnedPoints = source.readInt();
         this.TreePlantedInfo = source.readInt();
@@ -361,6 +381,10 @@ public class UserModel implements Parcelable {
         this.UserFollowersInfo = in.readInt();
         this.UserFollowingsInfo = in.readInt();
         this.emulative_score = in.readInt();
+        this.contest_score = in.readInt();
+        this.challenge_score = in.readInt();
+        this.tree_plantation_score = in.readInt();
+        this.total_score = in.readInt();
         this.contestrank = in.readInt();
         this.userEarnedPoints = in.readInt();
         this.TreePlantedInfo = in.readInt();

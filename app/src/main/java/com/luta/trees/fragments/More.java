@@ -25,6 +25,7 @@ import com.luta.trees.activities.AddCar;
 import com.luta.trees.activities.IntroScreens;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.RedeemHistoryScreen;
 import com.luta.trees.activities.UpdateProfile;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.activities.WelcomeScreen;
@@ -70,6 +71,7 @@ public class More extends Fragment {
         userImageView = view.findViewById(R.id.userImageView);
         TextView appTourTextView = view.findViewById(R.id.appTourTextView);
         TextView logPermissionText = view.findViewById(R.id.logPermissionText);
+        TextView redeemHistoryTextView = view.findViewById(R.id.redeemHistoryTextView);
 
         logPermissionText.setOnClickListener(view -> {
             //((RBCHomeScreen) getActivity()).requestGPermission()
@@ -80,6 +82,11 @@ public class More extends Fragment {
         appTourTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), IntroScreens.class);
             intent.putExtra("isFromMore", true);
+            startActivity(intent);
+        });
+
+        redeemHistoryTextView.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), RedeemHistoryScreen.class);
             startActivity(intent);
         });
 

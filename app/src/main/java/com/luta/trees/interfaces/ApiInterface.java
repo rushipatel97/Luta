@@ -24,6 +24,7 @@ import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
+import com.luta.trees.models.RedemEcoChampRequestModel;
 import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.ReportUserModel;
 import com.luta.trees.models.TestDriveModel;
@@ -132,6 +133,8 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postRedemRequest(@Url String url, @Body RedemRequestModel redemRequestModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+    @POST
+    Call<JsonElement> postRedemRequest(@Url String url, @Body RedemEcoChampRequestModel redemRequestModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postTestDrive(@Url String url, @Body TestDriveModel testDriveModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

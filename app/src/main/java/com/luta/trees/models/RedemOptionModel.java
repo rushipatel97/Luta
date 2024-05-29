@@ -12,7 +12,11 @@ public class RedemOptionModel {
     public int id;
     public int ghg_coins;
     public int third_party_coins;
+    public int fk_post_id;
     public String type;
+    public String title;
+    public String prize;
+    public String image;
 
     public static ArrayList<RedemOptionModel> redemOptionModels(JsonElement jsonElement) {
         ArrayList<RedemOptionModel> redemOptionModels = new ArrayList<>();
@@ -28,11 +32,23 @@ public class RedemOptionModel {
         return redemOptionModels;
 
     }
+    public static RedemOptionModel redemOptionModel(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            RedemOptionModel userCarModel = new RedemOptionModel();
+            userCarModel.decodeJson(jsonElement.getAsJsonObject());
+            return userCarModel;
+        }
+        return null;
+    }
 
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         ghg_coins = Commons.getJsonInt(jsonObject, "ghg_coins");
         third_party_coins = Commons.getJsonInt(jsonObject, "third_party_coins");
+        fk_post_id = Commons.getJsonInt(jsonObject, "fk_post_id");
         type = Commons.getJsonString(jsonObject, "type");
+        prize = Commons.getJsonString(jsonObject, "prize");
+        image = Commons.getJsonString(jsonObject, "image");
+        title = Commons.getJsonString(jsonObject, "title");
     }
 }

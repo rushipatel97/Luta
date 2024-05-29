@@ -48,9 +48,17 @@
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
         <activity
+            android:name=".activities.RedeemHistoryScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
+            android:name=".activities.EcoChampionPointsScreen"
+            android:screenOrientation="portrait"
+            android:theme="@style/LoginAppTheme" />
+        <activity
             android:name=".activities.ResourcesHeatCoolActivity1"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme"  />
+            android:theme="@style/LoginAppTheme" />
         <activity
             android:name=".activities.SurveyHeatCoolActivity1"
             android:screenOrientation="portrait"

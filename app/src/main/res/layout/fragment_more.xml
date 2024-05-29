@@ -244,6 +244,36 @@
                     android:src="@drawable/left_right"
                     app:tint="@color/iconInactiveColor" />
 
+                <View
+                    android:id="@+id/lineccccc"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_below="@id/appTourTextView"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint" />
+
+                <TextView
+                    android:id="@+id/redeemHistoryTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/lineccccc"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:text="@string/str_redeem_history"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+
+                <ImageView
+                    android:layout_width="45dp"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/lineccccc"
+                    android:layout_alignParentEnd="true"
+                    android:contentDescription="@string/app_name"
+                    android:padding="16.5dp"
+                    android:src="@drawable/left_right"
+                    app:tint="@color/iconInactiveColor" />
+
             </RelativeLayout>
 
             <RelativeLayout

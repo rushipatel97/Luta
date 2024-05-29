@@ -1148,4 +1148,15 @@
     <string name="str_recommended">Recommended</string>
     <string name="str_provincial">Provincial</string>
     <string name="str_fedaral">Fedaral</string>
+    <string name="str_eco">Eco</string>
+    <string name="str_champion_points">Champion Points</string>
+    <string name="str_eco_champion_points">Eco Champion Points</string>
+    <string name="str_tree_plantation">Tree Plantation</string>
+    <string name="str_no_points">You have not earn any points yet.</string>
+    <string name="str_earn_points">You have earned %s Points</string>
+    <string name="str_total_available_points">You have %s points available for redemption</string>
+    <string name="str_points_2">Points</string>
+    <string name="str_error_redeem_points">You do not have enough eco champion points to redeem </string>
+    <string name="str_alert_msg_for_redeem">Are you sure you want to place redeem request for </string>
+    <string name="str_redeem_history">Redeem History</string>
 </resources>

@@ -96,7 +96,10 @@ public class Commons {
     public static final String newsLetterApi = "newsLetterApi";
     public static final String listAlerts = "listAlerts";
     public static final String redeemApi = "redeemApi";
+    public static final String redeemEcoChampApi = "redeemEcoChampApi";
     public static final String redeemPosApi = "redeemPosApi";
+    public static final String redeemEcoChampPosApi = "redeemEcoChampPosApi";
+    public static final String redeemHistory = "redeemHistory";
     public static final String stateApi = "stateApi";
     public static final String cityApi = "cityApi";
     public static final String furancePostApi = "furancePostApi";
