@@ -338,6 +338,17 @@
                     android:text="@string/app_tour"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
+                <TextView
+                    android:id="@+id/redeemHistoryTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:visibility="gone"
+                    android:paddingStart="10dp"
+                    android:text="@string/str_redeem_history"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"
@@ -507,6 +518,7 @@
                     android:textColor="@color/textGrey"
                     android:textSize="13dp"
                     android:visibility="gone" />
+
 
             </RelativeLayout>
         </RelativeLayout>

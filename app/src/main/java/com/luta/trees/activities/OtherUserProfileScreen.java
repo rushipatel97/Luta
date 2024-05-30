@@ -160,6 +160,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         });
 
         count2.setOnClickListener(view -> showEngagerDialog());
+
+        if(Commons.isRogersEnable()){
+            scoreTextView.setText(getResources().getString(R.string.str_points_2));
+        }
+
         scoreTextView.setOnClickListener(view -> showEngagerDialog());
         dialog2.setOnClickListener(view -> showEngagerDialog());
 
@@ -269,7 +274,12 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
-            count2.setText(String.valueOf(userModel.emulative_score));
+            if(Commons.isRogersEnable()){
+                count2.setText(String.valueOf(userModel.total_score));
+            }else {
+                count2.setText(String.valueOf(userModel.emulative_score));
+            }
+
             count3.setText(String.valueOf(userModel.TreePlantedInfo));
 
             designationTextView.setText(getLevel(userModel.emulative_score, this));
