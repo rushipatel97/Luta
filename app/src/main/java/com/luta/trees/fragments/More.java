@@ -72,11 +72,20 @@ public class More extends Fragment {
         TextView appTourTextView = view.findViewById(R.id.appTourTextView);
         TextView logPermissionText = view.findViewById(R.id.logPermissionText);
         TextView redeemHistoryTextView = view.findViewById(R.id.redeemHistoryTextView);
+        TextView myProfileText = view.findViewById(R.id.myProfileText);
 
         logPermissionText.setOnClickListener(view -> {
             //((RBCHomeScreen) getActivity()).requestGPermission()
 
             showDeleteAccount();
+        });
+
+        myProfileText.setOnClickListener(view -> {
+            if (userModel.isUserBlockByYou != 1) {
+                Intent intent = new Intent(getActivity(), OtherUserProfileScreen.class);
+                intent.putExtra("userId", userModel.id);
+                requireActivity().startActivityForResult(intent, 125);
+            }
         });
 
         appTourTextView.setOnClickListener(view -> {

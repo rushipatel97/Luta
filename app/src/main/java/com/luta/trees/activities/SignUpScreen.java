@@ -208,20 +208,32 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                     break;
                 }
             }*/
+            if(Commons.isEcoShiftEnable()){
+                UserModel userModel = new UserModel();
+                userModel.username = userNameStr;
+                userModel.full_name = userNameStr;
+                userModel.email_address = rbcEmailStr;
+                userModel.password = String.valueOf(Math.random());
+                userModel.refer_user_id = 0;
+                userModel.is_verified = "1";
 
-            UserModel userModel = new UserModel();
-            userModel.username = userNameStr;
-            userModel.full_name = userNameStr;
-            userModel.profile_image = "";
-            userModel.email_address = rbcEmailStr;
-            userModel.rbc_email_address = rbcEmailStr;
-            userModel.branch_code = branchCode;
-            //userModel.postalcode = postalStr;
-            userModel.password = passwordStr;
-            userModel.city = "";
-            userModel.province = "";
-            userModel.refer_user_id = deepLinkUserId;
-            signUpApiCall(this, userModel, signupApi);
+                signUpNewApiCall(this, userModel, "SignupApiCall");
+            }else {
+                UserModel userModel = new UserModel();
+                userModel.username = userNameStr;
+                userModel.full_name = userNameStr;
+                userModel.profile_image = "";
+                userModel.email_address = rbcEmailStr;
+                userModel.rbc_email_address = rbcEmailStr;
+                userModel.branch_code = branchCode;
+                //userModel.postalcode = postalStr;
+                userModel.password = passwordStr;
+                userModel.city = "";
+                userModel.province = "";
+                userModel.refer_user_id = deepLinkUserId;
+                signUpApiCall(this, userModel, signupApi);
+            }
+
         });
 
         //getBranches(this, "branches");
@@ -284,6 +296,8 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
             }
 
             // showSPinner();
+        }else if(apiTag.equalsIgnoreCase("SignupApiCall")){
+            parseLoginSignup(this, jsonElement, true);
         }
     }
 

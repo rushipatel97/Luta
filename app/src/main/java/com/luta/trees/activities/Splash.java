@@ -23,9 +23,9 @@ public class Splash extends AppCompatActivity {
         setContentView(R.layout.activity_splash);
         ImageView logoIv = findViewById(R.id.logoIv);
 
-        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true);
 
         if (!Commons.isEcoShiftEnable()) {
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true);
             logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
             if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                 logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
@@ -72,10 +72,12 @@ public class Splash extends AppCompatActivity {
                             return;
                         }
                     } else if (Commons.isEcoShiftEnable()) {
-                        boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                        if (!isOnBoardingQuestionComplete) {
+                        boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                        if (!isOnBoardingVideoComplete) {
 
-                            Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                            Intent intent = new Intent(this, VideoScreen.class);
+                            intent.putExtra("isFromOnBoarding", true);
+                            intent.putExtra("url", demoVideoUrl);
                             startActivity(intent);
                             finish();
                             return;
@@ -92,6 +94,18 @@ public class Splash extends AppCompatActivity {
                 startActivity(intent);
                 finish();
                 return;
+            }
+            if (Commons.isEcoShiftEnable()) {
+                boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                if (!isOnBoardingVideoComplete) {
+
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("isFromOnBoarding", true);
+                    intent.putExtra("url", demoVideoUrl);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
             }
             Intent intent = new Intent(Splash.this, WelcomeScreen.class);
             startActivity(intent);

@@ -182,10 +182,12 @@ public class IntroScreens extends BaseActivity {
                     return;
                 }
             } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
+                boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                if (!isOnBoardingVideoComplete) {
 
-                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("isFromOnBoarding", true);
+                    intent.putExtra("url", demoVideoUrl);
                     startActivity(intent);
                     finish();
                     return;
@@ -195,6 +197,19 @@ public class IntroScreens extends BaseActivity {
             startActivity(intent);
             finish();
             return;
+        }
+
+        if (Commons.isEcoShiftEnable()) {
+            boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+            if (!isOnBoardingVideoComplete) {
+
+                Intent intent = new Intent(this, VideoScreen.class);
+                intent.putExtra("isFromOnBoarding", true);
+                intent.putExtra("url", demoVideoUrl);
+                startActivity(intent);
+                finish();
+                return;
+            }
         }
         Intent intent = new Intent(this, WelcomeScreen.class);
         startActivity(intent);

@@ -109,6 +109,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private LinearLayout eVehiclesEnergyLayout;
     private LinearLayout solarEnergyLayout;
     private LinearLayout heatingAndCoolingEnergyLayout;
+    private LinearLayout oakvilleHydroLayout;
+    private LinearLayout enbridgeLayout;
+    private TextView enbridgeText1;
+    private TextView enbridgeText2;
+    private TextView oakvilleText1;
+    private TextView oakvilleText2;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -278,6 +284,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
         eVehiclesEnergyLayout = view.findViewById(R.id.eVehiclesEnergyLayout);
         solarEnergyLayout = view.findViewById(R.id.solarEnergyLayout);
         heatingAndCoolingEnergyLayout = view.findViewById(R.id.heatingAndCoolingEnergyLayout);
+        oakvilleHydroLayout = view.findViewById(R.id.oakvilleHydroLayout);
+        enbridgeLayout = view.findViewById(R.id.enbridgeLayout);
+        enbridgeText1 = view.findViewById(R.id.enbridgeText1);
+        enbridgeText2 = view.findViewById(R.id.enbridgeText2);
+        oakvilleText1 = view.findViewById(R.id.oakvilleText1);
+        oakvilleText2 = view.findViewById(R.id.oakvilleText2);
 
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
@@ -323,6 +335,24 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         rell1.setOnClickListener(view -> {
             ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
+        });
+        oakvilleHydroLayout.setOnClickListener(view -> {
+            oakvilleText1.setTextColor(getResources().getColor(R.color.white));
+            oakvilleText2.setTextColor(getResources().getColor(R.color.white));
+            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
+
+            enbridgeText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
+            enbridgeText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
+            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
+        });
+        enbridgeLayout.setOnClickListener(view -> {
+            enbridgeText1.setTextColor(getResources().getColor(R.color.white));
+            enbridgeText2.setTextColor(getResources().getColor(R.color.white));
+            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
+
+            oakvilleText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
+            oakvilleText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
+            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
         });
         heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
