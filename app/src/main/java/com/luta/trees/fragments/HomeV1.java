@@ -124,6 +124,10 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
+        if (Commons.isRogersEnable()) {
+            rel222.setVisibility(View.GONE);
+        }
+
         rel222.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), DonationsScreen.class);
             getActivity().startActivityForResult(intent, 127);

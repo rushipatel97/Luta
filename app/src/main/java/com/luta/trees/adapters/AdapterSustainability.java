@@ -25,6 +25,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
 import com.luta.trees.activities.AddUserInfoScreen;
+import com.luta.trees.activities.RedeemGHGCoins;
 import com.luta.trees.models.SustainabilityLocalModel;
 import com.luta.trees.utils.Commons;
 
@@ -96,20 +97,24 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                 } else if (sustainabilityLocalModels.get(position).type == 2) {
                     showAlert(false, context.getResources().getString(R.string.str_are_you_sure_you_want_to_upgrade_cooling));
                 } else if (sustainabilityLocalModels.get(position).type == 3) {
-                    /*Intent intent = new Intent(context, WebViewActivity.class);
-                    intent.putExtra("webview", 21);
-                    context.startActivity(intent);*/
-                    int plantTrees = 0;
-                    Pattern pattern = Pattern.compile("\\b\\d+\\b"); // Matches one or more digits
-                    Matcher matcher = pattern.matcher(sustainabilityLocalModels.get(position).message);
 
-                    while (matcher.find()) {
-                        plantTrees = Integer.parseInt(matcher.group());
-                        System.out.println("Digit found: " + matcher.group());
+
+                    if (Commons.isRogersEnable()) {
+                        Intent intent = new Intent(context, RedeemGHGCoins.class);
+                        intent.putExtra("isFromEcoChampion", true);
+                        context.startActivity(intent);
+                    } else {
+                        int plantTrees = 0;
+                        Pattern pattern = Pattern.compile("\\b\\d+\\b"); // Matches one or more digits
+                        Matcher matcher = pattern.matcher(sustainabilityLocalModels.get(position).message);
+
+                        while (matcher.find()) {
+                            plantTrees = Integer.parseInt(matcher.group());
+                            System.out.println("Digit found: " + matcher.group());
+                        }
+                        showEnterQtyDialog(plantTrees);
                     }
-                    showEnterQtyDialog(plantTrees);
-                   /* Intent intent = new Intent(context, DonationsScreen.class);
-                    context.startActivity(intent);*/
+
                 }
             }
         });

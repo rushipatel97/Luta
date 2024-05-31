@@ -412,6 +412,18 @@
                     android:text="@string/str_delete_account"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
+                <TextView
+                    android:id="@+id/myProfileText"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_below="@id/line33"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:paddingStart="10dp"
+                    android:visibility="gone"
+                    android:text="@string/str_delete_account"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
 
                 <ImageView
                     android:layout_width="45dp"

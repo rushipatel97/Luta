@@ -55,7 +55,7 @@ public class RedemHistoryModel {
         JsonObject monthlyDrawInfo = Commons.getJsonObject(jsonObject, "MonthlydrawInfo");
 
         if (monthlyDrawInfo != null) {
-            monthlydrawInfo = MonthlyDrawInfoModel.monthlyDrawInfoModel(redemInfotemp);
+            monthlydrawInfo = MonthlyDrawInfoModel.monthlyDrawInfoModel(monthlyDrawInfo);
         }
         try {
             // Parse the date string into a ZonedDateTime

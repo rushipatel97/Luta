@@ -437,7 +437,8 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         if (challengesModel.status.equalsIgnoreCase("0")) {
             forfeitButton.setVisibility(View.GONE);
             daysCountTextView.setVisibility(View.GONE);
-            long differenceInStartDays = getStartDateDifference();
+           // long differenceInStartDays = getStartDateDifference();
+            long differenceInStartDays = getEndDateDifference();
 
             if (differenceInStartDays >= 1) {
                 joinButton.setVisibility(View.VISIBLE);

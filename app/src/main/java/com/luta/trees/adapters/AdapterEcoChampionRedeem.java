@@ -11,10 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.models.RedemOptionModel;
-import com.luta.trees.utils.Commons;
 
 import java.util.ArrayList;
 
@@ -27,6 +25,7 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
 
         private TextView titleTv;
         private TextView coinTv;
+        private TextView infoTv;
         private ImageView itemImage;
         private TextView pointsTextTv;
 
@@ -37,6 +36,7 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
             itemImage = view.findViewById(R.id.itemImage);
             coinTv = view.findViewById(R.id.coinTv);
             pointsTextTv = view.findViewById(R.id.pointsTextTv);
+            infoTv = view.findViewById(R.id.inofTv);
 
         }
     }
@@ -61,8 +61,14 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
 
         Glide.with(context).load(redemOptionModel.image).into(holder.itemImage);
         holder.titleTv.setText(redemOptionModel.title);
-        holder.coinTv.setText(""+redemOptionModel.ghg_coins);
+        holder.coinTv.setText("" + redemOptionModel.ghg_coins);
 
+        if (redemOptionModel.type.equalsIgnoreCase("1") && redemOptionModel.didYouParticipateInDraw == 1) {
+            holder.infoTv.setVisibility(View.VISIBLE);
+            holder.infoTv.setText(context.getResources().getString(R.string.str_monthly_draw_info) + " " + redemOptionModel.endDate);
+        } else {
+            holder.infoTv.setVisibility(View.GONE);
+        }
         holder.itemView.setOnClickListener(view -> {
             RedeemEcoChampionCoins redeemCoins = (RedeemEcoChampionCoins) context;
             redeemCoins.redeemCoin(redemOptionModel);

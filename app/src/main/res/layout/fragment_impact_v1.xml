@@ -726,7 +726,7 @@
         android:background="@color/white_bg_ecoshift"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:visibility="visible">
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -965,7 +965,7 @@
         android:backgroundTint="@color/appColor"
         android:contentDescription="@string/app_name"
         android:gravity="center"
-        android:visibility="gone"
+        android:visibility="visible"
         app:tint="@color/appColor">
 
         <TextView

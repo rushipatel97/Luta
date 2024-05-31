@@ -44,6 +44,7 @@ public class UserModel implements Parcelable {
     public int challenge_score;
     public int tree_plantation_score;
     public int total_score;
+    public int redem_score;
     public int contestrank;
     public int userEarnedPoints;
     public int TreePlantedInfo;
@@ -176,6 +177,7 @@ public class UserModel implements Parcelable {
         challenge_score = Commons.getJsonInt(jsonObject, "challenge_score");
         tree_plantation_score = Commons.getJsonInt(jsonObject, "tree_plantation_score");
         total_score = Commons.getJsonInt(jsonObject, "total_score");
+        redem_score = Commons.getJsonInt(jsonObject, "redem_score");
         contestrank = Commons.getJsonInt(jsonObject, "contestrank");
         userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
@@ -234,6 +236,7 @@ public class UserModel implements Parcelable {
         challenge_score = Commons.getJsonInt(jsonObject, "challenge_score");
         tree_plantation_score = Commons.getJsonInt(jsonObject, "tree_plantation_score");
         total_score = Commons.getJsonInt(jsonObject, "total_score");
+        redem_score = Commons.getJsonInt(jsonObject, "redem_score");
         contestrank = Commons.getJsonInt(jsonObject, "contestrank");
         userEarnedPoints = Commons.getJsonInt(jsonObject, "userEarnedPoints");
         TreePlantedInfo = Commons.getJsonInt(jsonObject, "TreePlantedInfo");
@@ -288,6 +291,7 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.contestrank);
         dest.writeInt(this.userEarnedPoints);
         dest.writeInt(this.TreePlantedInfo);
+        dest.writeInt(this.redem_score);
         dest.writeString(this.branch_code);
         dest.writeString(this.eat_meat);
         dest.writeString(this.eat_beef_or_lamb);
@@ -351,6 +355,7 @@ public class UserModel implements Parcelable {
         this.identify_as = source.readString();
         this.ounces = source.readInt();
         this.isUserBlockByYou = source.readInt();
+        this.redem_score = source.readInt();
         this.beef_or_lamb_status = source.readString();
     }
 
@@ -385,6 +390,7 @@ public class UserModel implements Parcelable {
         this.challenge_score = in.readInt();
         this.tree_plantation_score = in.readInt();
         this.total_score = in.readInt();
+        this.redem_score = in.readInt();
         this.contestrank = in.readInt();
         this.userEarnedPoints = in.readInt();
         this.TreePlantedInfo = in.readInt();

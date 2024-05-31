@@ -88,6 +88,7 @@ public class AskV1 extends Fragment {
             mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
             recyclerView.setLayoutManager(mLayoutManager);
             recyclerView.setAdapter(adapterMainFeedQAndA);
+
         } else {
             adapterAskLutaCommunity = new AdapterFeedQAndA(getActivity(), questionModels, true);
             mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
@@ -196,7 +197,10 @@ public class AskV1 extends Fragment {
 
     public void setQuizContest(int count) {
         if (count > 0) {
-            rel22.setVisibility(View.VISIBLE);
+            if (!Commons.isRogersEnable()) {
+                rel22.setVisibility(View.VISIBLE);
+            }
+
         } else {
             rel22.setVisibility(View.GONE);
         }

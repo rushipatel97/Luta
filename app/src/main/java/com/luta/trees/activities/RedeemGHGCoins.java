@@ -80,13 +80,11 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
         int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
         isFromEcoChampion = getIntent().getBooleanExtra("isFromEcoChampion", false);
-        totalPoints = getIntent().getIntExtra("totalPoints", 0);
 
         rewardsTotalAmount = findViewById(R.id.rewardsTotalAmount);
         if (isFromEcoChampion) {
-            rewardsTotalAmount.setText(String.valueOf(totalPoints));
             planted.setText(getResources().getString(R.string.str_eco_champion_points));
-            getRedemOption(this, Commons.redeemEcoChampApi);
+            getUserDetailsById(this, userId, "getProfile");
         } else {
             rewardsTotalAmount.setText(String.valueOf(coins));
             getRedemOption(this, Commons.redeemApi);
@@ -142,6 +140,13 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             intent.putExtra("isFromEcoChampRedemption", true);
             startActivity(intent);
             finish();
+        } else if (apiTag.equalsIgnoreCase("getProfile")) {
+            UserModel userModel = UserModel.getUserModel(jsonElement);
+            if (userModel != null) {
+                totalPoints = userModel.total_score;
+                rewardsTotalAmount.setText(String.valueOf(totalPoints));
+                getRedemOption(this, Commons.redeemEcoChampApi);
+            }
         }
     }
 

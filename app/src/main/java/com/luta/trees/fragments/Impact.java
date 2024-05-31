@@ -24,6 +24,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
@@ -39,6 +40,7 @@ import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.trees.R;
 import com.luta.trees.activities.ACControlV1;
 import com.luta.trees.activities.AddUserInfoScreen;
@@ -53,6 +55,8 @@ import com.luta.trees.activities.HeatingAndCoolingActivity;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.RedeemGHGCoins;
+import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.CarbonNeutralModel;
@@ -271,6 +275,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         entries.add(new BarEntry(1f, Float.parseFloat(strings.get(1))));
         entries.add(new BarEntry(2f, Float.parseFloat(strings.get(2))));
         return entries;
+
     }
 
     private void setIds() {
@@ -323,6 +328,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
         if (Commons.isEcoShiftEnable()) {
             mainImpactScrollLayout.setVisibility(View.GONE);
             energyMainScrollLayout.setVisibility(View.VISIBLE);
+        } else {
+            mainImpactScrollLayout.setVisibility(View.VISIBLE);
+            energyMainScrollLayout.setVisibility(View.GONE);
         }
 
         if (airId == 0) {
@@ -369,14 +377,19 @@ public class Impact extends Fragment implements OnChartGestureListener {
                     Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
                     startActivity(intent);
                 } else if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
-                    Intent intent = new Intent(getActivity(), AddUserInfoScreen.class);
-                    // intent.putExtra("id", id);
-                    intent.putExtra("isFromCarbonNeutral", true);
-                    intent.putExtra("quantity", 1);
-                    intent.putExtra("number_of_trees", String.valueOf(carbonNeutralModel.treetocarbonneutral));
-                    intent.putExtra("amount", Double.valueOf(String.valueOf(carbonNeutralModel.treetocarbonneutral * carbonNeutralModel.amount)));
-                    intent.putExtra("originalAmount", Double.valueOf(String.valueOf(carbonNeutralModel.amount)));
-                    startActivityForResult(intent, 121);
+                    if (Commons.isRogersEnable()) {
+                        showAlert(carbonNeutralModel.treetocarbonneutral);
+                    } else {
+                        Intent intent = new Intent(getActivity(), AddUserInfoScreen.class);
+                        // intent.putExtra("id", id);
+                        intent.putExtra("isFromCarbonNeutral", true);
+                        intent.putExtra("quantity", 1);
+                        intent.putExtra("number_of_trees", String.valueOf(carbonNeutralModel.treetocarbonneutral));
+                        intent.putExtra("amount", Double.valueOf(String.valueOf(carbonNeutralModel.treetocarbonneutral * carbonNeutralModel.amount)));
+                        intent.putExtra("originalAmount", Double.valueOf(String.valueOf(carbonNeutralModel.amount)));
+                        startActivityForResult(intent, 121);
+                    }
+
                 } else {
                     shareCarbonNeutral();
                 }
@@ -585,6 +598,21 @@ public class Impact extends Fragment implements OnChartGestureListener {
             yeartodateModel = yeartodateModels.get(0);
         }
         setData();
+    }
+
+    private void showAlert(int no_off_trees) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
+        builder.setMessage(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2))
+                .setCancelable(false)
+                .setPositiveButton(getString(R.string.redeem), (dialog, id) -> {
+                    dialog.dismiss();
+                    Intent intent = new Intent(requireActivity(), RedeemGHGCoins.class);
+                    intent.putExtra("isFromEcoChampion", true);
+                    requireContext().startActivity(intent);
+                })
+                .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 
     public void setUser(UserModel userModel) {

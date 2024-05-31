@@ -5,7 +5,10 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.trees.utils.Commons;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.TimeZone;
 
 public class RedemOptionModel {
 
@@ -13,10 +16,13 @@ public class RedemOptionModel {
     public int ghg_coins;
     public int third_party_coins;
     public int fk_post_id;
+    public int didYouParticipateInDraw;
     public String type;
     public String title;
     public String prize;
     public String image;
+    public String endDate;
+    public MonthlyDrawInfoModel monthlydrawInfo = null;
 
     public static ArrayList<RedemOptionModel> redemOptionModels(JsonElement jsonElement) {
         ArrayList<RedemOptionModel> redemOptionModels = new ArrayList<>();
@@ -32,6 +38,7 @@ public class RedemOptionModel {
         return redemOptionModels;
 
     }
+
     public static RedemOptionModel redemOptionModel(JsonElement jsonElement) {
         if (jsonElement instanceof JsonObject) {
             RedemOptionModel userCarModel = new RedemOptionModel();
@@ -46,9 +53,26 @@ public class RedemOptionModel {
         ghg_coins = Commons.getJsonInt(jsonObject, "ghg_coins");
         third_party_coins = Commons.getJsonInt(jsonObject, "third_party_coins");
         fk_post_id = Commons.getJsonInt(jsonObject, "fk_post_id");
+        didYouParticipateInDraw = Commons.getJsonInt(jsonObject, "didYouParticipateInDraw");
         type = Commons.getJsonString(jsonObject, "type");
         prize = Commons.getJsonString(jsonObject, "prize");
         image = Commons.getJsonString(jsonObject, "image");
         title = Commons.getJsonString(jsonObject, "title");
+        JsonObject monthlyDrawInfo = Commons.getJsonObject(jsonObject, "MonthlydrawInfo");
+
+        if (monthlyDrawInfo != null) {
+            monthlydrawInfo = MonthlyDrawInfoModel.monthlyDrawInfoModel(monthlyDrawInfo);
+            long end_date_milliseconds = monthlydrawInfo.end_date * 1000L;
+
+            // Create a Date object from the timestamp
+            Date date = new Date(end_date_milliseconds);
+
+            // Create a SimpleDateFormat object with the desired format
+            SimpleDateFormat sdf = new SimpleDateFormat("dd MMM, yyyy");
+            sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
+
+            // Format the Date object into a string
+            endDate = sdf.format(date);
+        }
     }
 }
