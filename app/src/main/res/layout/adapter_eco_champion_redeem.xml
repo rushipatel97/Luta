@@ -30,18 +30,37 @@
                 android:scaleType="fitCenter"
                 android:src="@drawable/air_miles_logo" />
 
-            <TextView
-                android:id="@+id/titleTv"
-                android:layout_width="wrap_content"
+            <RelativeLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_centerVertical="true"
-                android:layout_marginStart="10dp"
-                android:layout_toRightOf="@id/itemImage"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="top"
-                android:text="@string/equivalent_to"
-                android:textColor="@color/black"
-                android:textSize="12dp" />
+                android:layout_toRightOf="@id/itemImage">
+
+                <TextView
+                    android:id="@+id/titleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="top"
+                    android:text="@string/equivalent_to"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+
+                <TextView
+                    android:id="@+id/subTitleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/titleTv"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/equivalent_to"
+                    android:visibility="gone"
+                    android:textColor="@color/black"
+                    android:textSize="12dp" />
+            </RelativeLayout>
+
+
         </RelativeLayout>
 
         <LinearLayout
@@ -91,9 +110,9 @@
         android:layout_marginStart="10dp"
         android:fontFamily="@font/poppins_medium"
         android:gravity="center"
-        android:visibility="gone"
         android:text="@string/str_monthly_draw_info"
         android:textColor="@color/black"
-        android:textSize="12dp" />
+        android:textSize="12dp"
+        android:visibility="gone" />
 
 </RelativeLayout>

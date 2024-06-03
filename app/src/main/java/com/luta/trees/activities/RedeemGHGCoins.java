@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -41,12 +42,15 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     private RecyclerView recyclerView;
     private TextView rewardsTotalAmount;
     private TextView planted;
+    private TextView titleTv;
     private int numberOfTrees = 0;
     private boolean isRedeemTrees = false;
     private boolean isFirst = false;
     private RelativeLayout greenRelativeLayout;
     private RelativeLayout rewardsRelativeLayout;
+    private ImageView treeImage;
     private boolean isFromEcoChampion = false;
+    private boolean isFromPlantTrees = false;
     private int totalPoints = 0;
 
     @Override
@@ -59,12 +63,16 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     private void setIds() {
         ImageView backIcon = findViewById(R.id.backIcon);
         planted = findViewById(R.id.planted);
+        titleTv = findViewById(R.id.titleTv);
+        treeImage = findViewById(R.id.treeImage);
         backIcon.setOnClickListener(view -> finish());
 
         greenRelativeLayout = findViewById(R.id.greenRelativeLayout);
         rewardsRelativeLayout = findViewById(R.id.rewardsRelativeLayout);
         recyclerView = findViewById(R.id.recyclerView);
         TextView termsAndCondiText = findViewById(R.id.termsAndCondiText);
+        isFromEcoChampion = getIntent().getBooleanExtra("isFromEcoChampion", false);
+        isFromPlantTrees = getIntent().getBooleanExtra("isFromPlantTrees", false);
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
         if (userId == 0) {
@@ -73,21 +81,30 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         }
 
         termsAndCondiText.setOnClickListener(view -> {
-            Intent intent = new Intent(this, WebViewActivity.class);
-            intent.putExtra("webview", 4);
-            startActivity(intent);
+            if (!isFromEcoChampion) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("webview", 4);
+                startActivity(intent);
+            }
+
         });
 
         int coins = LutaPreferences.getInstance().getPref().getInt(Commons.coins, 0);
-        isFromEcoChampion = getIntent().getBooleanExtra("isFromEcoChampion", false);
+
 
         rewardsTotalAmount = findViewById(R.id.rewardsTotalAmount);
         if (isFromEcoChampion) {
             planted.setText(getResources().getString(R.string.str_eco_champion_points));
             getUserDetailsById(this, userId, "getProfile");
+            titleTv.setText(getResources().getString(R.string.str_redeem_eco_champ_point));
+            treeImage.setImageDrawable(getResources().getDrawable(R.drawable.eco_champ_points_ic));
+
+            int goldenColor = Color.parseColor("#FFD700");
+            treeImage.setColorFilter(goldenColor);
         } else {
             rewardsTotalAmount.setText(String.valueOf(coins));
             getRedemOption(this, Commons.redeemApi);
+            titleTv.setText(getResources().getString(R.string.redeem_ghg_coins));
         }
 
 
@@ -104,7 +121,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         } else if (apiTag.equalsIgnoreCase(Commons.redeemEcoChampApi)) {
             ArrayList<RedemOptionModel> redemOptionModels = RedemOptionModel.redemOptionModels(jsonElement);
 
-            AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemOptionModels);
+            AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemOptionModels, isFromPlantTrees);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
@@ -136,10 +153,11 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             startActivity(intent);
             finish();
         } else if (apiTag.equalsIgnoreCase(redeemEcoChampPosApi)) {
-            Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
+           /* Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
             intent.putExtra("isFromEcoChampRedemption", true);
             startActivity(intent);
-            finish();
+            finish();*/
+            showSnackbar(this, getResources().getString(R.string.str_redeem_success_msg), true);
         } else if (apiTag.equalsIgnoreCase("getProfile")) {
             UserModel userModel = UserModel.getUserModel(jsonElement);
             if (userModel != null) {
@@ -365,7 +383,12 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     @Override
     public void redeemCoin(RedemOptionModel redemOptionModel) {
         if (totalPoints >= redemOptionModel.ghg_coins) {
-            showAlert(redemOptionModel, getResources().getString(R.string.str_alert_msg_for_redeem) + " " + redemOptionModel.title + "?");
+            if (redemOptionModel.type.equalsIgnoreCase("1") && redemOptionModel.didYouParticipateInDraw == 1) {
+                showSnackbar(this, getResources().getString(R.string.str_already_participated_msg), false);
+            } else {
+                showAlert(redemOptionModel, getResources().getString(R.string.str_alert_msg_for_redeem) + " " + redemOptionModel.title + "?");
+            }
+
         } else {
             showSnackbar(this, getResources().getString(R.string.str_error_redeem_points) + " " + redemOptionModel.title, false);
         }

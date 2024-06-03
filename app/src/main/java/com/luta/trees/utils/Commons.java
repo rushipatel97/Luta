@@ -384,7 +384,7 @@ public class Commons {
             View snackbarView = snackbar.getView();
             snackbarView.setPadding(0, 0, 0, 0);
             if (isSuccess) {
-                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.appColor));
+                snackbarView.setBackgroundColor(context.getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
             } else {
                 snackbarView.setBackgroundColor(context.getResources().getColor(R.color.errorToastColorRed));
             }

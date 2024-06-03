@@ -346,7 +346,7 @@
                 android:contentDescription="@string/app_name"
                 android:padding="3dp"
                 android:src="@drawable/like_new"
-                android:tint="@color/appColor"/>
+                android:tint="@color/appColor" />
 
             <TextView
                 android:id="@+id/likeCountTextView"
@@ -555,59 +555,66 @@
     <RelativeLayout
         android:id="@+id/commentView"
         android:layout_width="match_parent"
-        android:layout_height="60dp"
+        android:layout_height="wrap_content"
         android:layout_alignParentBottom="true">
 
-        <View
-            android:id="@+id/viewLines"
-            android:layout_width="match_parent"
-            android:layout_height="3dp"
-            android:background="#E6E6E6" />
-
         <RelativeLayout
+            android:id="@+id/commentSubView"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_below="@+id/viewLines">
+            android:layout_height="60dp">
 
-            <EditText
-                android:id="@+id/answerEditText"
+            <View
+                android:id="@+id/viewLines"
+                android:layout_width="match_parent"
+                android:layout_height="3dp"
+                android:background="#E6E6E6" />
+
+            <RelativeLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:autoLink="all"
-                android:background="@null"
-                android:fontFamily="@font/poppins_light"
-                android:hint="@string/str_leave_your_comment_here"
-                android:importantForAutofill="no"
-                android:inputType="textCapSentences"
-                android:paddingStart="15dp"
-                android:textColor="@color/black"
-                android:textColorHint="#979797"
-                android:textSize="14dp" />
+                android:layout_below="@+id/viewLines">
 
-            <ImageView
-                android:id="@+id/imageUploadImageView"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="7.5dp"
-                android:layout_toStartOf="@+id/sendImageView"
-                android:contentDescription="@string/app_name"
-                android:padding="10dp"
-                android:src="@drawable/camera_new" />
+                <EditText
+                    android:id="@+id/answerEditText"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:autoLink="all"
+                    android:background="@null"
+                    android:fontFamily="@font/poppins_light"
+                    android:hint="@string/str_leave_your_comment_here"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapSentences"
+                    android:paddingStart="15dp"
+                    android:textColor="@color/black"
+                    android:textColorHint="#979797"
+                    android:textSize="14dp" />
 
-            <ImageView
-                android:id="@+id/sendImageView"
-                android:layout_width="35dp"
-                android:layout_height="35dp"
-                android:layout_alignParentEnd="true"
-                android:layout_centerVertical="true"
-                android:layout_marginEnd="10dp"
-                android:background="@drawable/circle_drawable"
-                android:backgroundTint="#EFEFEF"
-                android:contentDescription="@string/app_name"
-                android:padding="8dp"
-                android:src="@drawable/comment_send_new" />
+                <ImageView
+                    android:id="@+id/imageUploadImageView"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="7.5dp"
+                    android:layout_toStartOf="@+id/sendImageView"
+                    android:contentDescription="@string/app_name"
+                    android:padding="10dp"
+                    android:src="@drawable/camera_new" />
 
+                <ImageView
+                    android:id="@+id/sendImageView"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10dp"
+                    android:background="@drawable/circle_drawable"
+                    android:backgroundTint="#EFEFEF"
+                    android:contentDescription="@string/app_name"
+                    android:padding="8dp"
+                    android:src="@drawable/comment_send_new" />
+
+            </RelativeLayout>
         </RelativeLayout>
+
     </RelativeLayout>
 </RelativeLayout>

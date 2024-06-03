@@ -16,6 +16,7 @@ public class RedemOptionModel {
     public int ghg_coins;
     public int third_party_coins;
     public int fk_post_id;
+    public int count;
     public int didYouParticipateInDraw;
     public String type;
     public String title;
@@ -53,6 +54,7 @@ public class RedemOptionModel {
         ghg_coins = Commons.getJsonInt(jsonObject, "ghg_coins");
         third_party_coins = Commons.getJsonInt(jsonObject, "third_party_coins");
         fk_post_id = Commons.getJsonInt(jsonObject, "fk_post_id");
+        count = Commons.getJsonInt(jsonObject, "count");
         didYouParticipateInDraw = Commons.getJsonInt(jsonObject, "didYouParticipateInDraw");
         type = Commons.getJsonString(jsonObject, "type");
         prize = Commons.getJsonString(jsonObject, "prize");

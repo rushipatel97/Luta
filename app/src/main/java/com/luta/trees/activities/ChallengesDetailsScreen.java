@@ -80,7 +80,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private AppCompatButton joinButton;
     private ChallengesModel challengesModel;
     private View viewLine2;
+    private View viewLine3;
     private TextView likeCountTextView;
+    private TextView commentsTextView;
     private TextView commentTextView;
     private TextView textViewReply;
     private ImageView likeImageView;
@@ -96,6 +98,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private RecyclerView recyclerViewForComments;
     private RecyclerView imagesRecyclerView;
     private RelativeLayout replyRelativeLayout;
+    private RelativeLayout commentSubView;
     private EditText answerEditText;
     private int fk_answer_id = 0;
     private ArrayList<String> urls = new ArrayList<>();
@@ -105,6 +108,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ArrayList<UserModel> sendUsersToComment = new ArrayList<>();
     private ListCommentModel answerModel;
     private int total = 0;
+    private boolean isFromChallengeFeed = false;
     private HashMap<String, String> hashurls = new HashMap<>();
     private HashMap<String, String> fullurls = new HashMap<>();
 
@@ -127,7 +131,10 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         daysCountTextView = findViewById(R.id.daysCountTextView);
         forfeitButton = findViewById(R.id.forfeitButton);
         viewLine2 = findViewById(R.id.viewLine2);
+        viewLine3 = findViewById(R.id.viewLine3);
         likeCountTextView = findViewById(R.id.likeCountTextView);
+        commentsTextView = findViewById(R.id.commentsTextView);
+        commentSubView = findViewById(R.id.commentSubView);
         AppCompatButton participantsButton = findViewById(R.id.participantsButton);
         joinButton = findViewById(R.id.joinButton);
         likeImageView = findViewById(R.id.likeImageView);
@@ -145,7 +152,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
         Gson gson = new Gson();
         challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
-
+        isFromChallengeFeed = getIntent().getBooleanExtra("isFromChallengeFeed", false);
         setUI();
 
         backIcon.setOnClickListener(v -> finish());
@@ -310,7 +317,21 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             }
         });
 
-        getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+        if (isFromChallengeFeed) {
+            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+        } else {
+            viewLine3.setVisibility(View.INVISIBLE);
+            viewLine2.setVisibility(View.INVISIBLE);
+            likeImageView.setVisibility(View.GONE);
+            likeCountTextView.setVisibility(View.GONE);
+            commentImageView.setVisibility(View.GONE);
+            commentTextView.setVisibility(View.GONE);
+            shareImageView.setVisibility(View.GONE);
+            commentsTextView.setVisibility(View.GONE);
+            recyclerViewForComments.setVisibility(View.GONE);
+            commentSubView.setVisibility(View.GONE);
+        }
+
 
     }
 
@@ -437,7 +458,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         if (challengesModel.status.equalsIgnoreCase("0")) {
             forfeitButton.setVisibility(View.GONE);
             daysCountTextView.setVisibility(View.GONE);
-           // long differenceInStartDays = getStartDateDifference();
+            // long differenceInStartDays = getStartDateDifference();
             long differenceInStartDays = getEndDateDifference();
 
             if (differenceInStartDays >= 1) {
@@ -644,7 +665,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 .setCancelable(false)
                 .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
                     dialog.dismiss();
-
                     addChallengeApiCall();
                 })
                 .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
@@ -738,7 +758,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     }
 
     @Override
-    public void deleteAnswe(int id,boolean isReplay) {
+    public void deleteAnswe(int id, boolean isReplay) {
         if (isReplay) {
             deleteCommentReplay(this, String.valueOf(id), Commons.deleteAnswers);
         } else {

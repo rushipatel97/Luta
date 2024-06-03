@@ -19,11 +19,13 @@ import java.util.ArrayList;
 public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoChampionRedeem.MyViewHolder> {
 
     private Context context;
+    private boolean isFromPlantTrees;
     private ArrayList<RedemOptionModel> redemOptionModels;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private TextView titleTv;
+        private TextView subTitleTv;
         private TextView coinTv;
         private TextView infoTv;
         private ImageView itemImage;
@@ -33,6 +35,7 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
         MyViewHolder(View view) {
             super(view);
             titleTv = view.findViewById(R.id.titleTv);
+            subTitleTv = view.findViewById(R.id.subTitleTv);
             itemImage = view.findViewById(R.id.itemImage);
             coinTv = view.findViewById(R.id.coinTv);
             pointsTextTv = view.findViewById(R.id.pointsTextTv);
@@ -41,9 +44,10 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
         }
     }
 
-    public AdapterEcoChampionRedeem(Context context, ArrayList<RedemOptionModel> redemOptionModels) {
+    public AdapterEcoChampionRedeem(Context context, ArrayList<RedemOptionModel> redemOptionModels, boolean isFromPlantTrees) {
         this.context = context;
         this.redemOptionModels = redemOptionModels;
+        this.isFromPlantTrees = isFromPlantTrees;
     }
 
     @NonNull
@@ -69,6 +73,13 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
         } else {
             holder.infoTv.setVisibility(View.GONE);
         }
+        if (isFromPlantTrees && redemOptionModel.type.equalsIgnoreCase("2")) {
+            holder.subTitleTv.setText(redemOptionModel.count + " " + context.getResources().getString(R.string.str_tress_will_planted));
+            holder.subTitleTv.setVisibility(View.VISIBLE);
+        } else {
+            holder.subTitleTv.setVisibility(View.GONE);
+        }
+
         holder.itemView.setOnClickListener(view -> {
             RedeemEcoChampionCoins redeemCoins = (RedeemEcoChampionCoins) context;
             redeemCoins.redeemCoin(redemOptionModel);

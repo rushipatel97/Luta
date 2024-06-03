@@ -114,6 +114,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
                 intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
                 context.startActivity(intent);
             });
 
@@ -209,6 +210,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
                 intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
                 context.startActivity(intent);
             });
 
@@ -216,6 +218,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("isFromChallengeFeed", true);
                 intent.putExtra("challengesModel", challengesModelJson);
                 context.startActivity(intent);
             });

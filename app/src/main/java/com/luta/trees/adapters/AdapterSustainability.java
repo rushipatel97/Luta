@@ -102,6 +102,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                     if (Commons.isRogersEnable()) {
                         Intent intent = new Intent(context, RedeemGHGCoins.class);
                         intent.putExtra("isFromEcoChampion", true);
+                        intent.putExtra("isFromPlantTrees", true);
                         context.startActivity(intent);
                     } else {
                         int plantTrees = 0;

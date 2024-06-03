@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.redeemEcoChampApi;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -16,10 +18,12 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.RedemOptionModel;
 import com.luta.trees.models.ResourcesItemModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.skydoves.progressview.ProgressView;
 
 import java.util.ArrayList;
 
@@ -29,6 +33,7 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
     private RelativeLayout relChallenges;
     private RelativeLayout relTreePlanted;
     private TextView communityHubSubTitleTv;
+    private TextView totalMonthlyDrawPointTv;
     private TextView quizzesSubTitleTv;
     private TextView challengesSubTitleTv;
     private TextView totalEarnPointsValueTv;
@@ -37,9 +42,12 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
     private TextView noDataFound;
     private TextView totalRedemPointTv;
     private TextView nextButton;
+    private TextView headerTitleTv;
     private RelativeLayout totalEarnPointsLayout;
+    private ProgressView progressView1;
     private int totalPoints = 0;
     private int totalEarendPoints = 0;
+    private int monthlyDrawMinValue = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,6 +74,9 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         noDataFound = findViewById(R.id.noDataFound);
         totalEarnPointsLayout = findViewById(R.id.totalEarnPointsLayout);
         totalEarnPointsValueTv = findViewById(R.id.totalEarnPointsValueTv);
+        totalMonthlyDrawPointTv = findViewById(R.id.totalMonthlyDrawPointTv);
+        progressView1 = findViewById(R.id.progressView1);
+        headerTitleTv = findViewById(R.id.headerTitleTv);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -122,12 +133,38 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     String message2 = getResources().getString(R.string.str_total_redeemded_points, String.valueOf(userModel.redem_score));
                     totalPointTv.setText(message);
                     totalRedemPointTv.setText(message2);
+                    getRedemOption(this, redeemEcoChampApi);
                 }
 
             } else {
                 noDataFound.setVisibility(View.VISIBLE);
             }
 
+        } else if (apiTag.equalsIgnoreCase(redeemEcoChampApi)) {
+            ArrayList<RedemOptionModel> redemOptionModels = RedemOptionModel.redemOptionModels(jsonElement);
+            monthlyDrawMinValue = getMinGhgCoin(redemOptionModels);
+            totalMonthlyDrawPointTv.setText("" + monthlyDrawMinValue);
+            progressView1.setLabelText("" + totalPoints);
+            int progress = (totalPoints * 100) / monthlyDrawMinValue;
+            progressView1.setProgress(progress);
+
+            if (monthlyDrawMinValue > totalPoints) {
+                int remainPoints = monthlyDrawMinValue - totalPoints;
+                String message = getResources().getString(R.string.str_required_eco_champ_points, String.valueOf(remainPoints));
+                headerTitleTv.setText(message);
+            } else {
+                headerTitleTv.setText(getResources().getString(R.string.str_enough_points_monthly_draw));
+            }
         }
+    }
+
+    public static int getMinGhgCoin(ArrayList<RedemOptionModel> list) {
+        int minGhgCoin = Integer.MAX_VALUE;
+        for (RedemOptionModel item : list) {
+            if (item.type.equalsIgnoreCase("1")) {
+                minGhgCoin = Math.min(minGhgCoin, item.ghg_coins);
+            }
+        }
+        return minGhgCoin;
     }
 }

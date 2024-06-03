@@ -602,12 +602,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     private void showAlert(int no_off_trees) {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        builder.setMessage(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2))
+        builder.setMessage(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + " " + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2))
                 .setCancelable(false)
                 .setPositiveButton(getString(R.string.redeem), (dialog, id) -> {
                     dialog.dismiss();
                     Intent intent = new Intent(requireActivity(), RedeemGHGCoins.class);
                     intent.putExtra("isFromEcoChampion", true);
+                    intent.putExtra("isFromPlantTrees", true);
                     requireContext().startActivity(intent);
                 })
                 .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());

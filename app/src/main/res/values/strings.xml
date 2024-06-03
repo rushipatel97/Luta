@@ -1155,13 +1155,19 @@
     <string name="str_no_points">You have not earn any points yet.</string>
     <string name="str_earn_points">You have earned %s Points</string>
     <string name="str_total_available_points">Total %s points available for redemption</string>
+    <string name="str_required_eco_champ_points">You require %s points to redeem for monthly draw</string>
+    <string name="str_enough_points_monthly_draw">You have enough points to enter monthly draw</string>
     <string name="str_total_redeemded_points">Total redeemded points so far  %s </string>
     <string name="str_points_2">Points</string>
+    <string name="str_already_participated_msg">You have already participated in the draw</string>
+    <string name="str_redeem_eco_champ_point">Redeem Eco Champion Points</string>
     <string name="str_error_redeem_points">You do not have enough eco champion points to redeem </string>
     <string name="str_alert_msg_for_redeem">Are you sure you want to place redeem request for </string>
     <string name="str_redeem_history">Redeem History</string>
+    <string name="str_redeem_success_msg">Thank you for redeeming Eco Champion Points. Your request has been successfully placed.</string>
     <string name="str_total_earned_point">Total Earned Points</string>
+    <string name="str_tress_will_planted"> tree(s) will be planted</string>
     <string name="str_monthly_draw_info">You\'ve entered to win! Keep your fingers crossed for the announcement on </string>
-    <string name="str_congratulations_for_going_carbon_neutral_by_planting2">"Congratulations on going carbon neutral by redeeming your points to plant"</string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2">" trees! Planting trees is a valuable way to help offset carbon emissions that cannot be reduced."</string>
+    <string name="str_congratulations_for_going_carbon_neutral_by_planting2">Planting trees is an effective way to compensate for carbon emissions that is hard to reduce. You need to plant </string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2"> trees to be carbon neutral this year. You can plant trees by redeeming your Eco Champion Points.</string>
 </resources>
