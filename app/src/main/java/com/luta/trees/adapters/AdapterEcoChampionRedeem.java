@@ -73,12 +73,12 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
         } else {
             holder.infoTv.setVisibility(View.GONE);
         }
-        if (isFromPlantTrees && redemOptionModel.type.equalsIgnoreCase("2")) {
+        /*if (isFromPlantTrees && redemOptionModel.type.equalsIgnoreCase("2")) {
             holder.subTitleTv.setText(redemOptionModel.count + " " + context.getResources().getString(R.string.str_tress_will_planted));
             holder.subTitleTv.setVisibility(View.VISIBLE);
         } else {
             holder.subTitleTv.setVisibility(View.GONE);
-        }
+        }*/
 
         holder.itemView.setOnClickListener(view -> {
             RedeemEcoChampionCoins redeemCoins = (RedeemEcoChampionCoins) context;

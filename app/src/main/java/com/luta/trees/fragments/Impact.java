@@ -4,8 +4,10 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.isRogersEnable;
+import static com.luta.trees.utils.Commons.redeemPosApi;
 
 import android.app.Activity;
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -15,6 +17,8 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -63,11 +67,15 @@ import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
+import com.skydoves.progressview.ProgressView;
+
+import org.w3c.dom.Text;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -601,19 +609,35 @@ public class Impact extends Fragment implements OnChartGestureListener {
     }
 
     private void showAlert(int no_off_trees) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        builder.setMessage(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + " " + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2))
-                .setCancelable(false)
-                .setPositiveButton(getString(R.string.redeem), (dialog, id) -> {
-                    dialog.dismiss();
-                    Intent intent = new Intent(requireActivity(), RedeemGHGCoins.class);
-                    intent.putExtra("isFromEcoChampion", true);
-                    intent.putExtra("isFromPlantTrees", true);
-                    requireContext().startActivity(intent);
-                })
-                .setNegativeButton(getString(R.string.no), (dialog, id) -> dialog.dismiss());
-        AlertDialog alert = builder.create();
-        alert.show();
+        final Dialog dialog = new Dialog(requireContext());
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setCancelable(false);
+        dialog.setContentView(R.layout.popup_go_carbon_neutral);
+
+        TextView infoTextView = dialog.findViewById(R.id.infoTextView);
+        TextView redeemTextView = dialog.findViewById(R.id.redeemTextView);
+        TextView noTextView = dialog.findViewById(R.id.noTextView);
+        ProgressView progressView1 = dialog.findViewById(R.id.progressView1);
+        TextView totalMonthlyDrawPointTv = dialog.findViewById(R.id.totalMonthlyDrawPointTv);
+        infoTextView.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + " " + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2));
+
+       /* totalMonthlyDrawPointTv.setText("" + monthlyDrawMinValue);
+        progressView1.setLabelText("" + totalPoints);
+        int progress = (totalPoints * 100) / monthlyDrawMinValue;
+        progressView1.setProgress(progress);*/
+
+        redeemTextView.setOnClickListener(v -> {
+            dialog.dismiss();
+            Intent intent = new Intent(requireActivity(), RedeemGHGCoins.class);
+            intent.putExtra("isFromEcoChampion", true);
+            intent.putExtra("isFromPlantTrees", true);
+            requireContext().startActivity(intent);
+        });
+        noTextView.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
+        dialog.getWindow().setLayout(RelativeLayout.LayoutParams.MATCH_PARENT, RelativeLayout.LayoutParams.WRAP_CONTENT);
+        dialog.show();
     }
 
     public void setUser(UserModel userModel) {

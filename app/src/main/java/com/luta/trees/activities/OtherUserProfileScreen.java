@@ -24,6 +24,7 @@ import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.text.Html;
 import android.text.method.ScrollingMovementMethod;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -161,7 +162,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         count2.setOnClickListener(view -> showEngagerDialog());
 
-        if(Commons.isRogersEnable()){
+        if (Commons.isRogersEnable()) {
             scoreTextView.setText(getResources().getString(R.string.str_points_2));
         }
 
@@ -274,9 +275,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
-            if(Commons.isRogersEnable()){
+            if (Commons.isRogersEnable()) {
                 count2.setText(String.valueOf(userModel.total_score));
-            }else {
+            } else {
                 count2.setText(String.valueOf(userModel.emulative_score));
             }
 
@@ -451,8 +452,21 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     public void showEngagerDialog() {
         BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        View bottomSheetView = null;
+        if (Commons.isRogersEnable()) {
+            bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
+            TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
+            String quizText =
+                    getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2);
+            quizzesInfoTv.setText(Html.fromHtml(quizText));
+        } else {
+            bottomSheetView = getLayoutInflater().inflate(R.layout.popup_engager, null);
+        }
 
-        View bottomSheetView = getLayoutInflater().inflate(R.layout.popup_engager, null);
         ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
         closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
 

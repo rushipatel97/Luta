@@ -452,8 +452,8 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         });
 
 
-        String message = getResources().getString(R.string.str_challenge_day, String.valueOf(challengesModel.currentChallengeDay));
-        daysCountTextView.setText(message);
+       /* String message = getResources().getString(R.string.str_challenge_day, String.valueOf(challengesModel.currentChallengeDay));
+        daysCountTextView.setText(message);*/
 
         if (challengesModel.status.equalsIgnoreCase("0")) {
             forfeitButton.setVisibility(View.GONE);
@@ -468,7 +468,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             }
         } else if (challengesModel.status.equalsIgnoreCase("1")) {
             forfeitButton.setVisibility(View.VISIBLE);
-            daysCountTextView.setVisibility(View.VISIBLE);
+            daysCountTextView.setVisibility(View.GONE);
             joinButton.setVisibility(View.GONE);
             long differenceInEndDays = getEndDateDifference();
 
