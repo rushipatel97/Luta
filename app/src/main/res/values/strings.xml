@@ -1156,26 +1156,27 @@
     <string name="str_earn_points">You have earned %s Points</string>
     <string name="str_total_available_points">Total %s points available for redemption</string>
     <string name="str_required_eco_champ_points">You need %s points to redeem for monthly draw</string>
-    <string name="str_enough_points_monthly_draw">You have enough points to enter monthly draw</string>
+    <string name="str_enough_points_monthly_draw">You\'ve got enough points to enter this month\'s draw!</string>
     <string name="str_total_redeemded_points">Total redeemded points so far  %s </string>
     <string name="str_points_2">Points</string>
-    <string name="str_already_participated_msg">You have already participated in the draw</string>
+    <string name="str_already_participated_msg">You\'ve already secured your spot in this month\'s draw. Good luck!</string>
     <string name="str_redeem_eco_champ_point">Redeem Eco Champion Points</string>
     <string name="str_error_redeem_points">You do not have enough eco champion points to redeem </string>
     <string name="str_alert_msg_for_redeem">Are you sure you want to place redeem request for </string>
     <string name="str_redeem_history">Points Redemption History</string>
     <string name="str_redeem_success_msg">Thank you for redeeming Eco Champion Points. Your request has been successfully placed.</string>
+    <string name="str_redeem_success_msg_for_draw">Fantastic! You\'re in this month\'s drawing. Fingers crossed for your big win! </string>
     <string name="str_total_earned_point">Total Earned Points</string>
     <string name="str_tress_will_planted"> tree(s) will be planted</string>
     <string name="str_monthly_draw_info">You\'ve entered to win! Keep your fingers crossed for the announcement on </string>
-    <string name="str_congratulations_for_going_carbon_neutral_by_planting2">Planting trees is an effective way to compensate for carbon emissions that is hard to reduce. You need to plant </string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2"> trees to be carbon neutral this year. You can plant trees by redeeming your Eco Champion Points.</string>
+    <string name="str_congratulations_for_going_carbon_neutral_by_planting2">Planting trees is an effective way to compensate for carbon emissions that are hard to reduce. You need to plant</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2">more trees to be carbon neutral this year. You can plant trees by redeeming your Eco Champion Points.</string>
     <string name="str_challenges_info">• Complete a Challenge: Earn 25 points!\n• Start a Challenge: Even if you don\'t finish, you\'ll still get 10 points for starting.\n• Difficulty Levels - Some challenges may offer more points for higher difficulty levels. You can find the specific point allocation for each challenge in the their information section.</string>
 
-    <string name="str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #1-50: 100 Points (Correct), 25 Points (Incorrect)<br>]]></string>
-    <string name="str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #51-100: 95 Points (Correct), 23 Points (Incorrect)<br>]]></string>
-    <string name="str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #101-250: 90 Points (Correct), 21 Points (Incorrect)<br>]]></string>
-    <string name="str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #251-500: 85 Points (Correct), 19 Points (Incorrect)<br>]]></string>
-    <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #501+: 80 Points (Correct), 17 Points (Incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #1-50: 10 Points (Correct), 2 Points (Incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #51-100: 9 Points (Correct), 2 Points (Incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #101-250: 8 Points (Correct), 2 Points (Incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #251-500: 7 Points (Correct), 2 Points (Incorrect)<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #501+: 5 Points (Correct), 2 Points (Incorrect)<br>]]></string>
     <string name="str_eco_point_popup_title"> User earn Eco Champion Points every time they participate in the Community Hub, Quizzes and Challenges.</string>
 </resources>

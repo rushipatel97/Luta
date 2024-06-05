@@ -181,6 +181,57 @@
 
                 </RelativeLayout>
 
+                <RelativeLayout
+                    android:id="@+id/pointLinearLayout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical">
+
+
+                    <androidx.appcompat.widget.LinearLayoutCompat
+                        android:id="@+id/pointLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="15dp">
+
+                        <ImageView
+                            android:id="@+id/ecoChampPointIv"
+                            android:layout_width="25dp"
+                            android:layout_height="25dp"
+                            android:layout_toEndOf="@+id/imageView"
+                            android:padding="2dp"
+                            android:src="@drawable/eco_chamipon_points_icon"
+                            android:tint="@color/appColor" />
+
+                        <TextView
+                            android:id="@+id/ecoChampPointTextView"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7.5dp"
+                            android:layout_toEndOf="@+id/ecoChampPointIv"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center|start"
+                            android:text="@string/str_eco_champion_points"
+                            android:textColor="@color/appColor"
+                            android:textSize="16dp" />
+                    </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    <TextView
+                        android:id="@+id/pointTextView"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/pointLayout"
+                        android:layout_marginStart="17dp"
+                        android:layout_marginEnd="15dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:gravity="left"
+                        android:text="@string/str_16"
+                        android:textColor="@color/black"
+                        android:textSize="16dp" />
+
+                </RelativeLayout>
+
             </androidx.appcompat.widget.LinearLayoutCompat>
 
             <androidx.appcompat.widget.LinearLayoutCompat

@@ -1014,6 +1014,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 setTab(3);
                 setTitleTextAndIcons(3);
             }
+        } else if (requestCode == 114 && resultCode == RESULT_OK) {
+            if (impactFrag != null) {
+                impactFrag.refreshUser = true;
+                impactFrag.myactions.performClick();
+            }
         }
     }
 

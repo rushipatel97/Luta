@@ -84,6 +84,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private TextView likeCountTextView;
     private TextView commentsTextView;
     private TextView commentTextView;
+    private TextView pointTextView;
     private TextView textViewReply;
     private ImageView likeImageView;
     private ImageView commentImageView;
@@ -149,6 +150,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         answerEditText = findViewById(R.id.answerEditText);
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         sendImageView = findViewById(R.id.sendImageView);
+        pointTextView = findViewById(R.id.pointTextView);
 
         Gson gson = new Gson();
         challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
@@ -443,6 +445,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         endDateTextView.setText(challengesModel.end_Date);
         noOfDaysTextView.setText(challengesModel.number_of_days);
         incentivesTextView.setText(challengesModel.incentives);
+        pointTextView.setText(""+challengesModel.user_participation_point+getResources().getString(R.string.str_points));
         descriptionTextView.setText(challengesModel.challenge_description);
         descriptionTextView.setLinkText(challengesModel.challenge_description);
 

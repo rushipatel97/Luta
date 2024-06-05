@@ -29,7 +29,9 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 import static com.luta.trees.utils.Commons.UserPutApi;
 import static com.luta.trees.utils.Commons.UsergetApi;
@@ -52,6 +54,8 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     private boolean isFromEcoChampion = false;
     private boolean isFromPlantTrees = false;
     private int totalPoints = 0;
+    private String typeOfRedemption = "";
+    private ArrayList<RedemOptionModel> redemEcoChampModels = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -120,8 +124,10 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(Commons.redeemEcoChampApi)) {
             ArrayList<RedemOptionModel> redemOptionModels = RedemOptionModel.redemOptionModels(jsonElement);
+            redemEcoChampModels.clear();
+            redemEcoChampModels.addAll(redemOptionModels);
 
-            AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemOptionModels, isFromPlantTrees);
+            AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemEcoChampModels, isFromPlantTrees);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
@@ -157,12 +163,33 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             intent.putExtra("isFromEcoChampRedemption", true);
             startActivity(intent);
             finish();*/
-            showSnackbar(this, getResources().getString(R.string.str_redeem_success_msg), true);
+            if (typeOfRedemption.equals("1")) {
+                RedemEcoChampRequestModel redemEcoChampRequestModel = RedemEcoChampRequestModel.redemOptionModel(jsonElement);
+                for (RedemOptionModel model : redemEcoChampModels) {
+                    if (model.type.equalsIgnoreCase("1") && model.id == redemEcoChampRequestModel.fk_redem_id) {
+                        model.didYouParticipateInDraw = 1;
+                    }
+                }
+                recyclerView.getAdapter().notifyDataSetChanged();
+
+                showSnackbar(this, getResources().getString(R.string.str_redeem_success_msg_for_draw), true);
+            } else {
+                if (typeOfRedemption.equals("2")) {
+                    showMessage(getResources().getString(R.string.str_redeem_success_msg));
+                    setResult(RESULT_OK);
+                    finish();
+                } else {
+                    showSnackbar(this, getResources().getString(R.string.str_redeem_success_msg), true);
+                }
+            }
+
         } else if (apiTag.equalsIgnoreCase("getProfile")) {
             UserModel userModel = UserModel.getUserModel(jsonElement);
             if (userModel != null) {
                 totalPoints = userModel.total_score;
-                rewardsTotalAmount.setText(String.valueOf(totalPoints));
+                NumberFormat numberFormat = NumberFormat.getInstance(Locale.US);
+                String formattedTotalScore = numberFormat.format(userModel.total_score);
+                rewardsTotalAmount.setText(formattedTotalScore);
                 getRedemOption(this, Commons.redeemEcoChampApi);
             }
         }
@@ -388,7 +415,6 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             } else {
                 showAlert(redemOptionModel, getResources().getString(R.string.str_alert_msg_for_redeem) + " " + redemOptionModel.title + "?");
             }
-
         } else {
             showSnackbar(this, getResources().getString(R.string.str_error_redeem_points) + " " + redemOptionModel.title, false);
         }
@@ -411,6 +437,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
                     if (redemOptionModel.fk_post_id != 0) {
                         redemEcoChampRequestModel.fk_monthly_draw_id = redemOptionModel.fk_post_id;
                     }
+                    typeOfRedemption = redemOptionModel.type;
 
                     addEcoChampRedemRequest(this, redemEcoChampRequestModel, redeemEcoChampPosApi);
                 })

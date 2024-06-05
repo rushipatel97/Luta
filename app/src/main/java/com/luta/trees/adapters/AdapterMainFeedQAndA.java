@@ -118,6 +118,15 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 context.startActivity(intent);
             });
 
+            ((ChallengeJoinedViewHolder) holder).commentImageView.setOnClickListener(v -> {
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
+            });
+
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
                     Intent intent = new Intent(context, OtherUserProfileScreen.class);
@@ -206,6 +215,15 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setOnClickListener(v -> {
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
+            });
+
+            ((ChallengeAddedViewHolder) holder).commentImageView.setOnClickListener(v -> {
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);

@@ -121,7 +121,7 @@ public class HomeV1 extends Fragment {
 
         relEcoChampionPoints.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), EcoChampionPointsScreen.class);
-            startActivity(intent);
+            getActivity().startActivityForResult(intent, 114);
         });
 
         if (Commons.isRogersEnable()) {

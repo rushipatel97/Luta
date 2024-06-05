@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.redeemEcoChampApi;
 
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -28,7 +29,9 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.skydoves.progressview.ProgressView;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class EcoChampionPointsScreen extends BaseActivity implements ResponseInterface {
     private RelativeLayout relCommunityHub;
@@ -42,6 +45,7 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
     private TextView totalEarnPointsValueTv;
     private TextView treePlantedSubTitleTv;
     private TextView totalPointTv;
+    private TextView prizeTv;
     private TextView noDataFound;
     private TextView totalRedemPointTv;
     private TextView nextButton;
@@ -82,6 +86,7 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         progressView1 = findViewById(R.id.progressView1);
         headerTitleTv = findViewById(R.id.headerTitleTv);
         berometerLayout = findViewById(R.id.berometerLayout);
+        prizeTv = findViewById(R.id.prizeTv);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -90,7 +95,7 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         nextButton.setOnClickListener(v -> {
             Intent intent = new Intent(this, RedeemGHGCoins.class);
             intent.putExtra("isFromEcoChampion", true);
-            startActivity(intent);
+            startActivityForResult(intent, 114);
         });
         ImageView infoIcon = findViewById(R.id.infoIcon);
         infoIcon.setOnClickListener(view -> showBottomDialog());
@@ -153,8 +158,14 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     totalRedemPointTv.setVisibility(View.VISIBLE);
                     totalEarnPointsLayout.setVisibility(View.VISIBLE);
                     totalEarnPointsValueTv.setText("" + totalEarendPoints);
-                    String message = getResources().getString(R.string.str_total_available_points, String.valueOf(userModel.total_score));
-                    String message2 = getResources().getString(R.string.str_total_redeemded_points, String.valueOf(userModel.redem_score));
+                    NumberFormat numberFormat = NumberFormat.getInstance(Locale.US);
+
+                    // Format the number
+                    String formattedTotalScore = numberFormat.format(userModel.total_score);
+                    String formattedRedemScore = numberFormat.format(userModel.redem_score);
+
+                    String message = getResources().getString(R.string.str_total_available_points, formattedTotalScore);
+                    String message2 = getResources().getString(R.string.str_total_redeemded_points, formattedRedemScore);
                     totalPointTv.setText(message);
                     totalRedemPointTv.setText(message2);
                     getRedemOption(this, redeemEcoChampApi);
@@ -167,27 +178,44 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         } else if (apiTag.equalsIgnoreCase(redeemEcoChampApi)) {
             ArrayList<RedemOptionModel> redemOptionModels = RedemOptionModel.redemOptionModels(jsonElement);
             monthlyDrawMinValue = getMinGhgCoin(redemOptionModels);
+            String prize = getPrize(redemOptionModels);
             if (monthlyDrawMinValue == 0) {
                 berometerLayout.setVisibility(View.GONE);
                 headerTitleTv.setVisibility(View.GONE);
+                prizeTv.setVisibility(View.GONE);
             } else {
                 berometerLayout.setVisibility(View.VISIBLE);
                 headerTitleTv.setVisibility(View.VISIBLE);
+                prizeTv.setVisibility(View.VISIBLE);
 
                 totalMonthlyDrawPointTv.setText("" + monthlyDrawMinValue);
-                progressView1.setLabelText("" + totalPoints);
-                int progress = (totalPoints * 100) / monthlyDrawMinValue;
-                progressView1.setProgress(progress);
+                prizeTv.setText(getResources().getString(R.string.str_prize) + ":- " + prize);
 
                 if (monthlyDrawMinValue > totalPoints) {
+                    progressView1.setLabelText("" + totalPoints);
+                    int progress = (totalPoints * 100) / monthlyDrawMinValue;
+                    progressView1.setProgress(progress);
+
                     int remainPoints = monthlyDrawMinValue - totalPoints;
                     String message = getResources().getString(R.string.str_required_eco_champ_points, String.valueOf(remainPoints));
                     headerTitleTv.setText(message);
                 } else {
                     headerTitleTv.setText(getResources().getString(R.string.str_enough_points_monthly_draw));
+                    progressView1.setLabelText("" + monthlyDrawMinValue);
+                    int progress = 100;
+                    progressView1.setProgress(progress);
                 }
             }
 
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 114 && resultCode == RESULT_OK) {
+            setResult(RESULT_OK);
+            finish();
         }
     }
 
@@ -204,5 +232,22 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
             return 0;
         }
         return minGhgCoin;
+    }
+
+    public static String getPrize(ArrayList<RedemOptionModel> list) {
+        int minGhgCoin = Integer.MAX_VALUE;
+        boolean isMatchData = false;
+        String prize = "";
+        for (RedemOptionModel item : list) {
+            if (item.type.equalsIgnoreCase("1")) {
+                minGhgCoin = Math.min(minGhgCoin, item.ghg_coins);
+                prize = item.prize;
+                isMatchData = true;
+            }
+        }
+        if (!isMatchData) {
+            return "";
+        }
+        return prize;
     }
 }

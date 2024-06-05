@@ -617,14 +617,23 @@ public class Impact extends Fragment implements OnChartGestureListener {
         TextView infoTextView = dialog.findViewById(R.id.infoTextView);
         TextView redeemTextView = dialog.findViewById(R.id.redeemTextView);
         TextView noTextView = dialog.findViewById(R.id.noTextView);
+        ImageView carbonBadgeIv = dialog.findViewById(R.id.carbonBadgeIv);
         ProgressView progressView1 = dialog.findViewById(R.id.progressView1);
         TextView totalMonthlyDrawPointTv = dialog.findViewById(R.id.totalMonthlyDrawPointTv);
         infoTextView.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + " " + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2));
 
-       /* totalMonthlyDrawPointTv.setText("" + monthlyDrawMinValue);
-        progressView1.setLabelText("" + totalPoints);
-        int progress = (totalPoints * 100) / monthlyDrawMinValue;
-        progressView1.setProgress(progress);*/
+        int totalTrees = no_off_trees + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted;
+
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(carbonBadgeIv);
+        } else {
+            Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").placeholder(getResources().getDrawable(R.drawable.carbon_badge_french)).into(carbonBadgeIv);
+        }
+
+        totalMonthlyDrawPointTv.setText("" + totalTrees);
+        progressView1.setLabelText("" + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted + "\n"+requireContext().getResources().getString(R.string.str_planted));
+        int progress = (((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted * 100) / totalTrees;
+        progressView1.setProgress(progress);
 
         redeemTextView.setOnClickListener(v -> {
             dialog.dismiss();

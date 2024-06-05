@@ -126,12 +126,26 @@
                     android:visibility="visible" />
             </LinearLayout>
 
+            <TextView
+                android:id="@+id/prizeTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/berometerLayout"
+                android:layout_centerVertical="true"
+                android:layout_gravity="start"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="left"
+                android:textColor="@color/black"
+                android:textSize="16dp"
+                android:visibility="visible" />
 
             <RelativeLayout
                 android:id="@+id/totalEarnPointsLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/berometerLayout"
+                android:layout_below="@+id/prizeTv"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="30dp"
                 android:layout_marginEnd="20dp"

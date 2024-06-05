@@ -1,5 +1,13 @@
 package com.luta.trees.models;
 
+import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.luta.trees.utils.Commons;
+
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.TimeZone;
+
 public class RedemEcoChampRequestModel {
     public int id;
 
@@ -18,5 +26,18 @@ public class RedemEcoChampRequestModel {
         this.fk_redem_id = fk_redem_id;
         this.ghg_coins = ghg_coins;
         this.fk_monthly_draw_id = fk_monthly_draw_id;
+    }
+    public static RedemEcoChampRequestModel redemOptionModel(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            RedemEcoChampRequestModel userCarModel = new RedemEcoChampRequestModel();
+            userCarModel.decodeJson(jsonElement.getAsJsonObject());
+            return userCarModel;
+        }
+        return null;
+    }
+    public void decodeJson(JsonObject jsonObject) {
+        id = Commons.getJsonInt(jsonObject, "id");
+        ghg_coins = Commons.getJsonInt(jsonObject, "ghg_coins");
+        fk_redem_id = Commons.getJsonInt(jsonObject, "fk_redem_id");
     }
 }

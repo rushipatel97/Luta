@@ -69,7 +69,7 @@ public class AdapterEcoChampionRedeem extends RecyclerView.Adapter<AdapterEcoCha
 
         if (redemOptionModel.type.equalsIgnoreCase("1") && redemOptionModel.didYouParticipateInDraw == 1) {
             holder.infoTv.setVisibility(View.VISIBLE);
-            holder.infoTv.setText(context.getResources().getString(R.string.str_monthly_draw_info) + " " + redemOptionModel.endDate);
+            holder.infoTv.setText(context.getResources().getString(R.string.str_redeem_success_msg_for_draw));
         } else {
             holder.infoTv.setVisibility(View.GONE);
         }
