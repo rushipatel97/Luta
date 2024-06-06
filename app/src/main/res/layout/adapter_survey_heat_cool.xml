@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/white_bg_ecoshift">
+
+    <TextView
+        android:id="@+id/queOneTitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:fontFamily="@font/poppins_medium"
+        android:text="@string/str_survey_que_1"
+        android:textColor="@color/black2"
+        android:textSize="15dp" />
+
+    <LinearLayout
+        android:id="@+id/queOneOptionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/queOneTitleTv"
+        android:layout_marginTop="20dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/queFirstOption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/recomSelectionFirstIv"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/selected_radio_button"
+                android:tint="@color/appColor" />
+
+            <TextView
+                android:id="@+id/recomSelectionFirstTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="@string/yes"
+                android:textColor="@color/appColor"
+                android:textSize="13dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/queSecondOption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/recomSelectionSecondIv"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/unselected_radio_button"
+                android:tint="@color/grey4" />
+
+            <TextView
+                android:id="@+id/recomSelectionSecondTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="@string/no"
+                android:textColor="@color/textGrey"
+                android:textSize="13dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/queThirdOption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/recomSelectionThirdIv"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/unselected_radio_button"
+                android:tint="@color/grey4" />
+
+            <TextView
+                android:id="@+id/recomSelectionThirdTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="@string/no"
+                android:textColor="@color/textGrey"
+                android:textSize="13dp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/queFourthOption"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/recomSelectionFourthIv"
+                android:layout_width="21dp"
+                android:layout_height="21dp"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/unselected_radio_button"
+                android:tint="@color/grey4" />
+
+            <TextView
+                android:id="@+id/recomSelectionFourthTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:layout_marginStart="8dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="center|start"
+                android:text="@string/no"
+                android:textColor="@color/textGrey"
+                android:textSize="13dp" />
+        </LinearLayout>
+
+
+    </LinearLayout>
+
+
+    <RelativeLayout
+        android:id="@+id/queSecondOptionSelectionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/queOneOptionLayout">
+
+        <com.luta.trees.utils.NDSpinner
+            android:id="@+id/financeUpgradeSpinner"
+            android:layout_width="match_parent"
+            android:layout_height="40dp"
+            android:layout_marginTop="15dp"
+            android:dropDownWidth="match_parent" />
+
+        <TextView
+            android:id="@+id/financeUpgradeTv"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="15dp"
+            android:background="@drawable/spinner_background"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center|start"
+            android:hint="@string/str_select_your_answer"
+            android:paddingStart="10dp"
+            android:textColor="@color/black"
+            android:textColorHint="@color/hint"
+            android:textSize="12dp" />
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_marginTop="20dp"
+            android:padding="14dp"
+            android:src="@drawable/drop_down" />
+    </RelativeLayout>
+</RelativeLayout>

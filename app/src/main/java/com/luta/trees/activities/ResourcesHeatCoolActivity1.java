@@ -31,6 +31,9 @@ import com.luta.trees.utils.Commons;
 import java.util.ArrayList;
 
 public class ResourcesHeatCoolActivity1 extends BaseActivity implements ResponseInterface {
+    private int fromWhichScreen = 0;
+
+    // 0 -> Heat&cool, 1 -> solar, 2 -> EV
     private int whichSelected = 0;
     private RecyclerView resourcesRv;
     private boolean isFromResources = true;
@@ -55,6 +58,8 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
         ImageView backIcon = findViewById(R.id.backIcon);
         ImageView sortedImageView = findViewById(R.id.sortedImageView);
         isFromResources = getIntent().getBooleanExtra("isFromResources", true);
+        TextView headerTv = findViewById(R.id.headerTv);
+        fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -73,6 +78,13 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
             titleTv.setText(getResources().getString(R.string.str_incentives));
         }
 
+        if (fromWhichScreen == 0) {
+            headerTv.setText(getResources().getString(R.string.heating_cooling));
+        } else if (fromWhichScreen == 1) {
+            headerTv.setText(getResources().getString(R.string.str_solar));
+        } else if (fromWhichScreen == 2) {
+            headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
+        }
     }
 
     private void shopPopup(final Activity context, TextView sortedTextView) {

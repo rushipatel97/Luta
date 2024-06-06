@@ -41,11 +41,14 @@
     <string name="please_ensure_your_post_is_relevant_to_the_category">Please ensure your post is relevant to the category</string>
     <string name="add_a_photo_to_your_profile">Add a photo to your profile</string>
     <string name="category">Category</string>
+    <string name="select_category">Select Category</string>
     <string name="select">Select</string>
     <string name="title">Title</string>
+    <string name="title_of_question">Title of question</string>
     <string name="type">Type</string>
     <string name="str_post">Post</string>
     <string name="question_thought">Question/Thought</string>
+    <string name="description_question_thought">Description of question/thought</string>
     <string name="str_question_answer">Question &amp; Answer</string>
     <string name="str_tips_keep_your_question">Keep your question short and to the point</string>
     <string name="str_ask_question">Please Ask\nYour Question</string>
@@ -208,6 +211,7 @@
     <string name="upload_proof_of_purchase">Upload Proof of Purchase</string>
     <string name="please_upload_your_proof_of_purchase">Please upload your Proof of Purchase</string>
     <string name="upload_image">Upload image</string>
+    <string name="upload_media">Upload media</string>
     <string name="upload">Upload</string>
     <string name="_2_605_76">$ 2,605.76</string>
     <string name="select_images">Select Images</string>
@@ -1115,6 +1119,7 @@
     <string name="str_my_energy_transition_opportunities">My Energy Transition Opportunities</string>
     <string name="str_solar">Solar</string>
     <string name="str_electric_vehicals">Electric\nVehicles</string>
+    <string name="str_electric_vehicals2">Electric Vehicles</string>
     <string name="str_oakville_hydro">Oakville Hydro</string>
     <string name="str_connect_green_button_data">Connect green button data</string>
     <string name="str_enbridge">Enbridge</string>
@@ -1127,7 +1132,11 @@
     <string name="str_create_view_recom">Create/View Recommendations</string>
     <string name="str_survey_win_entry_monthly_draw">Survey – Answer and win an entry in the monthly draw</string>
     <string name="str_create_view_info2">If you upgrade to a heat pump, you will save approximately $1,500 on your electric bill and 2 tonnes of emissions annually.</string>
+    <string name="str_create_view_info2_solar">Based on your responses, you can install a 5kWh solar at your home.That typically will save you $1200 on your utility bill and 2.5 tonnes of emissions annually.</string>
+    <string name="str_create_view_info2_ev">If you upgrade your gasoline car to an EV, that typically will save you $1200 on your gasoline bill and typically 5 tonnes of emissions annually</string>
     <string name="str_recommendation_info">Recommendation – Consider upgrading to a Heat pump</string>
+    <string name="str_recommendation_info_solar">Recommendation – Consider installing a 5kWH solar</string>
+    <string name="str_recommendation_info_ev">Recommendation – Consider upgrading to an EV</string>
     <string name="str_create_view_info1">Based on your green button data looks like you are using a gas furnace, please confirm</string>
     <string name="str_survey_que_1">Would you consider upgrading to a Heat Pump?</string>
     <string name="str_survey_que_2">If not, why not? Would incentives for better economics change your decision?</string>
@@ -1137,7 +1146,11 @@
     <string name="str_survey_que_6">Approximate idea on how much the user can make.</string>
     <string name="str_survey_que_5">With the upgrade, there might be an opportunity to provide help to the electric grid and earn financial incentives. If available, would you like to participate by adjusting your heating or cooling at specific hours without any inconvenience?</string>
     <string name="str_know_more_about_heat_pumps">Know more about Heat Pumps</string>
+    <string name="str_know_more_about_solar">Know more about Solar</string>
     <string name="str_know_more_about_incentives">Know more about incentives</string>
+    <string name="str_learn_about_incentives">Learn more about incentives</string>
+    <string name="str_learn_about_ev">Learn more about Ev</string>
+    <string name="str_know_more_about_incentives_solar">Know more about incentives for solar</string>
     <string name="str_save_and_next">Save &amp; Next</string>
     <string name="str_within_two_years">Within 2 years.</string>
     <string name="str_two_to_five_years">2-5 years</string>

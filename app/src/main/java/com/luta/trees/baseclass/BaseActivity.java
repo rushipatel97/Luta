@@ -779,6 +779,15 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+    public void getSurveyQuestions(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("surveyquestion/getSurveyQuestion", authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
 
     public void getRedemOptionById(Context context, int redemOptionId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");

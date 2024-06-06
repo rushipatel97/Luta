@@ -1,92 +1,110 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.eGetMakeApi;
-import static com.luta.trees.utils.Commons.gasolineGetMakeApi;
-import static com.luta.trees.utils.Commons.pGetMakeApi;
-
-import androidx.appcompat.app.AppCompatActivity;
-
 import android.os.Bundle;
 import android.view.View;
-import android.widget.AdapterView;
-import android.widget.ArrayAdapter;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.gson.JsonElement;
 import com.luta.trees.R;
+import com.luta.trees.adapters.AdapterSurveyHeatCool;
 import com.luta.trees.baseclass.BaseActivity;
-import com.luta.trees.utils.NDSpinner;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.SurveyHeatCoolModel;
 
 import java.util.ArrayList;
 
-public class SurveyHeatCoolActivity1 extends BaseActivity {
-    private ArrayList<String> financeUpgrade = new ArrayList<>();
-    private ArrayList<String> userMakeList = new ArrayList<>();
-    private NDSpinner financeUpgradeSpinner;
-    private NDSpinner userMakeSpinner;
-    private TextView financeUpgradeTv;
-    private TextView userMakeTv;
+public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInterface {
 
+    private RecyclerView surveyRv;
+    private TextView nextButton;
+    private TextView noDataFoundTv;
+    private TextView titleTv;
+    private ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelMainArrayList = new ArrayList<>();
+    private int currentStep = 1;
+    private int fromWhichScreen = 0;
+
+    // 0 -> Heat&cool, 1 -> solar, 2 -> EV
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_survey_heat_cool1);
         init();
+        getSurveyQuestions(this, "getSurveyQuestions");
     }
 
     private void init() {
         ImageView backIcon = findViewById(R.id.backIcon);
+        surveyRv = findViewById(R.id.surveyRv);
+        nextButton = findViewById(R.id.nextButton);
+        titleTv = findViewById(R.id.titleTv);
+        noDataFoundTv = findViewById(R.id.noDataFoundTv);
+        TextView headerTv = findViewById(R.id.headerTv);
         backIcon.setOnClickListener(v -> {
             finish();
         });
 
-        financeUpgradeSpinner = findViewById(R.id.financeUpgradeSpinner);
-        userMakeSpinner = findViewById(R.id.userMakeSpinner);
-        financeUpgradeTv = findViewById(R.id.financeUpgradeTv);
-        userMakeTv = findViewById(R.id.userMakeTv);
-        setFinanceSelectionSpinner();
-        setUserMakeSpinner();
-    }
+        nextButton.setOnClickListener(v -> {
+            currentStep = currentStep + 1;
 
-    private void setUserMakeSpinner() {
-        userMakeList.add("One");
-        userMakeList.add("Two");
-        userMakeList.add("Three");
-
-        ArrayAdapter<String> spinnerAdapter1 = new ArrayAdapter<>(this, R.layout.activity_spinner, userMakeList);
-        spinnerAdapter1.setDropDownViewResource(R.layout.activity_spinner);
-        userMakeSpinner.setAdapter(spinnerAdapter1);
-        userMakeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                userMakeTv.setText(userMakeList.get(i));
+            ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();
+            for (SurveyHeatCoolModel item : surveyHeatCoolModelMainArrayList) {
+                if (item.step.equals(String.valueOf(currentStep))) {
+                    surveyHeatCoolModelList.add(item);
+                }
             }
-
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
+            if (!surveyHeatCoolModelList.isEmpty()) {
+                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList);
+                LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+                surveyRv.setLayoutManager(linearLayout);
+                surveyRv.setAdapter(adapterSurveyHeatCool);
+            } else {
+                showMessage("Data saved!");
+                finish();
             }
         });
+        fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
+
+        if (fromWhichScreen == 0) {
+            headerTv.setText(getResources().getString(R.string.heating_cooling));
+        } else if (fromWhichScreen == 1) {
+            headerTv.setText(getResources().getString(R.string.str_solar));
+        } else if (fromWhichScreen == 2) {
+            headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
+        }
+
     }
 
-    private void setFinanceSelectionSpinner() {
-        financeUpgrade.add("My Self");
-        financeUpgrade.add("Second Party");
-        financeUpgrade.add("A third-party");
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase("getSurveyQuestions")) {
+            surveyHeatCoolModelMainArrayList = SurveyHeatCoolModel.surveyHeatCoolModelList(jsonElement);
+            ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();
 
-        ArrayAdapter<String> spinnerAdapter1 = new ArrayAdapter<>(this, R.layout.activity_spinner, financeUpgrade);
-        spinnerAdapter1.setDropDownViewResource(R.layout.activity_spinner);
-        financeUpgradeSpinner.setAdapter(spinnerAdapter1);
-        financeUpgradeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override
-            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-                financeUpgradeTv.setText(financeUpgrade.get(i));
+            for (SurveyHeatCoolModel item : surveyHeatCoolModelMainArrayList) {
+                if (item.step.equals(String.valueOf(currentStep))) {
+                    surveyHeatCoolModelList.add(item);
+                }
             }
+            if (!surveyHeatCoolModelList.isEmpty()) {
+                titleTv.setVisibility(View.VISIBLE);
+                nextButton.setVisibility(View.VISIBLE);
+                surveyRv.setVisibility(View.VISIBLE);
+                noDataFoundTv.setVisibility(View.GONE);
 
-            @Override
-            public void onNothingSelected(AdapterView<?> adapterView) {
-
+                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList);
+                LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+                surveyRv.setLayoutManager(linearLayout);
+                surveyRv.setAdapter(adapterSurveyHeatCool);
+            } else {
+                titleTv.setVisibility(View.GONE);
+                nextButton.setVisibility(View.GONE);
+                surveyRv.setVisibility(View.GONE);
+                noDataFoundTv.setVisibility(View.VISIBLE);
             }
-        });
+        }
     }
 }

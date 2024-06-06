@@ -335,6 +335,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         if (Commons.isEcoShiftEnable()) {
             mainImpactScrollLayout.setVisibility(View.GONE);
+            myactions.setVisibility(View.GONE);
             energyMainScrollLayout.setVisibility(View.VISIBLE);
         } else {
             mainImpactScrollLayout.setVisibility(View.VISIBLE);
@@ -372,6 +373,19 @@ public class Impact extends Fragment implements OnChartGestureListener {
         });
         heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
+            intent.putExtra("fromWhichScreen", 0);
+            startActivity(intent);
+        });
+
+        solarEnergyLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
+            intent.putExtra("fromWhichScreen", 1);
+            startActivity(intent);
+        });
+
+        eVehiclesEnergyLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
+            intent.putExtra("fromWhichScreen", 2);
             startActivity(intent);
         });
 
@@ -631,7 +645,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         }
 
         totalMonthlyDrawPointTv.setText("" + totalTrees);
-        progressView1.setLabelText("" + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted + "\n"+requireContext().getResources().getString(R.string.str_planted));
+        progressView1.setLabelText("" + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted + "\n" + requireContext().getResources().getString(R.string.str_planted));
         int progress = (((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted * 100) / totalTrees;
         progressView1.setProgress(progress);
 

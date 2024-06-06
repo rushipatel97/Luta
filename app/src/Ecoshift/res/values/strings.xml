@@ -37,8 +37,8 @@
     <string name="this_feature_is_only_available_for_canadian_residents">Currently available for Canadian residents only.</string>
     <string name="post_question_thought">Post Question/Thought</string>
     <string name="tips_on_getting_good_responses_quickly">Tips on getting good responses quickly</string>
-    <string name="keep_your_post_short_and_to_the_point">Keep your post short and to the point</string>
-    <string name="please_ensure_your_post_is_relevant_to_the_category">Please ensure your post is relevant to the category</string>
+    <string name="keep_your_post_short_and_to_the_point">Keep your question short and to the point</string>
+    <string name="please_ensure_your_post_is_relevant_to_the_category">Please ensure that your post is relevant to the category</string>
     <string name="add_a_photo_to_your_profile">Add a photo to your profile</string>
     <string name="category">Category</string>
     <string name="select">Select</string>

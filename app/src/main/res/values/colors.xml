@@ -63,4 +63,6 @@
     <color name="green_title">#00B140</color>
     <color name="brown_title">#6A374D</color>
     <color name="eco_champ_bg_color">#FCFCFC</color>
+    <color name="cream_color">#FFF7EF</color>
+    <color name="dark_yellow_color">#FF8F1C</color>
 </resources>

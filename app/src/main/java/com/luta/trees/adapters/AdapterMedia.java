@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -14,6 +15,7 @@ import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AskQuestionScreenV2;
 import com.luta.trees.models.MediaPostModel;
+import com.luta.trees.utils.Commons;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -28,6 +30,8 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
         private RoundedImageView imageView;
         private ImageView playImageView;
         private ImageView removeImageView;
+        private ImageView imageViewExtra;
+        private TextView addMediaTitle;
         private RelativeLayout relativeLayout;
 
         MyViewHolder(View view) {
@@ -36,6 +40,8 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
             imageView = view.findViewById(R.id.imageView);
             relativeLayout = view.findViewById(R.id.relativeLayout);
             removeImageView = view.findViewById(R.id.removeImageView);
+            imageViewExtra = view.findViewById(R.id.imageViewExtra);
+            addMediaTitle = view.findViewById(R.id.addMediaTitle);
         }
     }
 
@@ -58,6 +64,13 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
             holder.relativeLayout.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);
             holder.removeImageView.setVisibility(View.GONE);
+            if (Commons.isEcoShiftEnable()) {
+                holder.addMediaTitle.setVisibility(View.GONE);
+                holder.imageViewExtra.setVisibility(View.GONE);
+            } else {
+                holder.addMediaTitle.setVisibility(View.VISIBLE);
+                holder.imageViewExtra.setVisibility(View.VISIBLE);
+            }
 
             holder.relativeLayout.setOnClickListener(view -> {
                 StartImagePicker startImagePicker = (StartImagePicker) context;
@@ -70,9 +83,9 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
 
             Glide.with(context).load(mediaPostModels.get(position).media_thumb_url).into(holder.imageView);
 
-            if (mediaPostModels.get(position).media_type.equalsIgnoreCase("1")){
+            if (mediaPostModels.get(position).media_type.equalsIgnoreCase("1")) {
                 holder.playImageView.setVisibility(View.VISIBLE);
-            }else{
+            } else {
                 holder.playImageView.setVisibility(View.GONE);
             }
         }
@@ -87,7 +100,7 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
         return mediaPostModels.size();
     }
 
-    public interface StartImagePicker{
+    public interface StartImagePicker {
         void start();
     }
 }

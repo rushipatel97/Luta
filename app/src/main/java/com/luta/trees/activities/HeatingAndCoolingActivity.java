@@ -6,12 +6,15 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
+import android.widget.TextView;
 
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 
 public class HeatingAndCoolingActivity extends BaseActivity {
+    private int fromWhichScreen = 0;
 
+    // 0 -> Heat&cool, 1 -> solar, 2 -> EV
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,27 +28,43 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         RelativeLayout surveyLayout = findViewById(R.id.surveyLayout);
         RelativeLayout resourcesLayout = findViewById(R.id.resourcesLayout);
         RelativeLayout incentivesLayout = findViewById(R.id.incentivesLayout);
+        TextView headerTv = findViewById(R.id.headerTv);
 
         backIcon.setOnClickListener(v -> {
             finish();
         });
+
+        fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
+
         createlayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, CreateHeatCoolActivity1.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             startActivity(intent);
         });
         surveyLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             startActivity(intent);
         });
         resourcesLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, ResourcesHeatCoolActivity1.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             intent.putExtra("isFromResources", true);
             startActivity(intent);
         });
         incentivesLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, ResourcesHeatCoolActivity1.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             intent.putExtra("isFromResources", false);
             startActivity(intent);
         });
+
+        if (fromWhichScreen == 0) {
+            headerTv.setText(getResources().getString(R.string.heating_cooling));
+        } else if (fromWhichScreen == 1) {
+            headerTv.setText(getResources().getString(R.string.str_solar));
+        } else if (fromWhichScreen == 2) {
+            headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
+        }
     }
 }
