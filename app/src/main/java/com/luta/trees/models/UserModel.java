@@ -18,6 +18,7 @@ public class UserModel implements Parcelable {
     public String full_name;
     public String username;
     public String email_address;
+    public String client_id;
     public String rbc_email_address;
     public String is_verified;
     public String is_private;
@@ -192,6 +193,7 @@ public class UserModel implements Parcelable {
         province_territory_livein = Commons.getJsonString(jsonObject, "province_territory_livein");
         your_age = Commons.getJsonString(jsonObject, "your_age");
         identify_as = Commons.getJsonString(jsonObject, "identify_as");
+        client_id = Commons.getJsonString(jsonObject, "client_id");
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null) {
@@ -252,6 +254,7 @@ public class UserModel implements Parcelable {
         province_territory_livein = Commons.getJsonString(jsonObject, "province_territory_livein");
         your_age = Commons.getJsonString(jsonObject, "your_age");
         identify_as = Commons.getJsonString(jsonObject, "identify_as");
+        client_id = Commons.getJsonString(jsonObject, "client_id");
     }
 
     @Override
@@ -310,6 +313,7 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.isUserBlockByYou);
         dest.writeInt(this.number_of_tree_planted);
         dest.writeString(this.beef_or_lamb_status);
+        dest.writeString(this.client_id);
     }
 
     public void readFromParcel(Parcel source) {
@@ -362,6 +366,7 @@ public class UserModel implements Parcelable {
         this.redem_score = source.readInt();
         this.number_of_tree_planted = source.readInt();
         this.beef_or_lamb_status = source.readString();
+        this.client_id = source.readString();
     }
 
     protected UserModel(Parcel in) {
@@ -414,6 +419,7 @@ public class UserModel implements Parcelable {
         this.isUserBlockByYou = in.readInt();
         this.number_of_tree_planted = in.readInt();
         this.beef_or_lamb_status = in.readString();
+        this.client_id = in.readString();
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

@@ -35,6 +35,18 @@
                     android:src="@drawable/default_user" />
 
                 <TextView
+                    android:id="@+id/userEmailTextView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@id/userNameTextView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="jack.finnigan@testmail.com"
+                    android:textColor="@color/newversusBackground"
+                    android:textSize="12dp"
+                    android:visibility="gone" />
+
+                <TextView
                     android:id="@+id/editTextView"
                     android:layout_width="50dp"
                     android:layout_height="wrap_content"
@@ -158,8 +170,8 @@
                     android:layout_height="0.6dp"
                     android:layout_below="@id/addCarText"
                     android:layout_marginStart="10dp"
-                    android:visibility="gone"
-                    android:background="@color/hint" />
+                    android:background="@color/hint"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/changePasswordTextView"
@@ -169,10 +181,10 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:visibility="gone"
                     android:text="@string/change_password"
                     android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+                    android:textSize="13dp"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:layout_width="45dp"
@@ -293,8 +305,8 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:text="@string/privacy_policy"
                     android:paddingEnd="20dp"
+                    android:text="@string/privacy_policy"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 
@@ -412,6 +424,7 @@
                     android:text="@string/str_delete_account"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
+
                 <TextView
                     android:id="@+id/myProfileText"
                     android:layout_width="match_parent"
@@ -420,10 +433,10 @@
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
-                    android:visibility="gone"
                     android:text="@string/str_delete_account"
                     android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+                    android:textSize="13dp"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:layout_width="45dp"

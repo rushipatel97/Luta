@@ -40,6 +40,7 @@ public class More extends Fragment {
 
     private View view;
     private TextView userNameTextView;
+    private TextView userEmailTextView;
     private TextView addCarText;
     private UserModel userModel;
     private CircleImageView userImageView;
@@ -64,6 +65,7 @@ public class More extends Fragment {
         TextView referFriendTextView = view.findViewById(R.id.referFriendTextView);
         TextView editTextView = view.findViewById(R.id.editTextView);
         userNameTextView = view.findViewById(R.id.userNameTextView);
+        userEmailTextView = view.findViewById(R.id.userEmailTextView);
         RelativeLayout view2 = view.findViewById(R.id.view2);
         RelativeLayout view4 = view.findViewById(R.id.view4);
         RelativeLayout loginSignUpView = view.findViewById(R.id.loginSignUpView);
@@ -266,6 +268,13 @@ public class More extends Fragment {
             if (userNameTextView != null) {
                 userNameTextView.setText(userName);
             }
+            if (Commons.isEcoShiftEnable()) {
+                String email = LutaPreferences.getInstance().getPref().getString(Commons.email, "");
+                if (userEmailTextView != null) {
+                    userEmailTextView.setText(email);
+                }
+            }
+
             String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
             if (!getActivity().isDestroyed()) {
                 Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userImageView);

@@ -471,8 +471,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 LutaPreferences.getInstance().getEditor().putInt(Commons.coins, userModel.rewards_points).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
-                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-                LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
+
+                if (!Commons.isEcoShiftEnable()) {
+                    LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+                    LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
+                }
+
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province_territory_livein).apply();
 

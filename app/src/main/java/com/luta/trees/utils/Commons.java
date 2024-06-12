@@ -90,6 +90,7 @@ public class Commons {
 
     /*Api Calls*/
     public static final String loginApi = "loginApiCall";
+    public static final String loginApiCallForOakVilleHydro = "loginApiCallForOakVilleHydro";
     public static final String signupApi = "signupApi";
     public static final String forgetApi = "forgetApi";
     public static final String getAllActivityApi = "getAllActivityApi";

@@ -62,6 +62,7 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body QuestionModel questionModel, @Header("applanguage") String applanguage);
+
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Body AddChallengesModel addChallengesModel, @Header("applanguage") String applanguage);
 
@@ -133,6 +134,7 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postRedemRequest(@Url String url, @Body RedemRequestModel redemRequestModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
     @POST
     Call<JsonElement> postRedemRequest(@Url String url, @Body RedemEcoChampRequestModel redemRequestModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
@@ -177,6 +179,7 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body AnswerModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body ListCommentModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
@@ -185,6 +188,7 @@ public interface ApiInterface {
 
     @PUT
     Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body AnswerModel answerModel, @Header("applanguage") String applanguage);
+
     @PUT
     Call<JsonElement> putAnswer(@Url String url, @Header("Accesstoken") String authToken, @Body ListCommentModel answerModel, @Header("applanguage") String applanguage);
 
@@ -197,4 +201,12 @@ public interface ApiInterface {
     @Multipart
     @POST("user/uploadimage")
     Call<JsonElement> uploadProof(@Part MultipartBody.Part file, @Header("Accesstoken") String header, @Header("applanguage") String applanguage);
+
+    @Multipart
+    @POST("iamapi/login")
+    Call<JsonElement> loginForOakVilleHydro(
+            @Part MultipartBody.Part username,
+            @Part MultipartBody.Part password,
+            @Part MultipartBody.Part clientId
+    );
 }

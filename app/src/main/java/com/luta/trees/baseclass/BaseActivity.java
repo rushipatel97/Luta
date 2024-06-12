@@ -779,6 +779,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getSurveyQuestions(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -961,6 +962,15 @@ public class BaseActivity extends AppCompatActivity {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.signUpApiCall("user/signin", userModel, language);
+        servicecall(context, call, tag);
+    }
+
+    public void signInForOakVilleHydro(Context context, String userName, String password, String client_id, String tag) {
+        ApiInterface apiService = ApiClient.getClientForOakVilleHydro().create(ApiInterface.class);
+        MultipartBody.Part usernamePart = MultipartBody.Part.createFormData("username", userName);
+        MultipartBody.Part passwordPart = MultipartBody.Part.createFormData("password", password);
+        MultipartBody.Part clientIdPart = MultipartBody.Part.createFormData("client_id", client_id);
+        Call<JsonElement> call = apiService.loginForOakVilleHydro(usernamePart, passwordPart, clientIdPart);
         servicecall(context, call, tag);
     }
 
@@ -2079,9 +2089,12 @@ public class BaseActivity extends AppCompatActivity {
         }
 
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
-        LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
-        LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-        LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
+        if (!Commons.isEcoShiftEnable()) {
+            LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+            LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+            LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
+        }
+
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.profilepic, userModel.profile_image).apply();

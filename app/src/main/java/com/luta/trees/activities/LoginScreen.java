@@ -5,6 +5,7 @@ import android.app.Dialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.text.method.PasswordTransformationMethod;
+import android.util.Log;
 import android.util.Patterns;
 import android.view.View;
 import android.view.Window;
@@ -21,6 +22,7 @@ import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
 
 import java.util.ArrayList;
@@ -32,7 +34,10 @@ import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 import static com.luta.trees.utils.Commons.forgetApi;
 import static com.luta.trees.utils.Commons.loginApi;
+import static com.luta.trees.utils.Commons.loginApiCallForOakVilleHydro;
 import static com.luta.trees.utils.Commons.showSnackbar;
+
+import org.json.JSONObject;
 
 public class LoginScreen extends BaseActivity implements ResponseInterface {
 
@@ -123,13 +128,15 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
             if (Commons.isEcoShiftEnable()) {
-                UserModel userModel = new UserModel();
+                signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
+
+               /* UserModel userModel = new UserModel();
                 userModel.email_address = emailStr;
                 userModel.password = String.valueOf(Math.random());
                 userModel.refer_user_id = 0;
                 userModel.is_verified = "1";
 
-                signUpNewApiCall(this, userModel, "SignupApiCall");
+                signUpNewApiCall(this, userModel, "SignupApiCall");*/
             } else {
                 loginApiCall(this, emailStr, passwordStr, loginApi);
             }
@@ -186,8 +193,41 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             Commons.showSnackbar(LoginScreen.this, getString(R.string.password_reset), true);
         } else if (apiTag.equalsIgnoreCase("resendEmail")) {
             Commons.showSnackbar(LoginScreen.this, getString(R.string.str_verification_email_has_been_resent), true);
-        }else if (apiTag.equalsIgnoreCase("SignupApiCall")){
+        } else if (apiTag.equalsIgnoreCase("SignupApiCall")) {
             parseLoginSignup(this, jsonElement, true);
+        } else if (apiTag.equalsIgnoreCase(loginApiCallForOakVilleHydro)) {
+            try {
+                // Parse the JSON string
+                JSONObject jsonObject = new JSONObject(jsonElement.toString());
+
+                // Get the user object
+                JSONObject userObject = jsonObject.getJSONObject("user");
+
+                // Extract username and firstName
+                String emailString = userObject.getString("username");
+                String fullName = userObject.getString("firstName");
+
+                if (emailString.contains("#")) {
+                    emailString = emailString.split("#")[0];
+                }
+                LutaPreferences.getInstance().getEditor().putString(Commons.userName, fullName).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, fullName).apply();
+                LutaPreferences.getInstance().getEditor().putString(Commons.email, emailString).apply();
+
+                UserModel userModel = new UserModel();
+                userModel.email_address = emailString;
+                userModel.username = fullName;
+                userModel.full_name = fullName;
+                userModel.password = String.valueOf(Math.random());
+                userModel.refer_user_id = 0;
+                userModel.is_verified = "1";
+
+                signUpNewApiCall(this, userModel, "SignupApiCall");
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            Log.e("getLoginResponse", "success: " + jsonElement);
         }
     }
 }
