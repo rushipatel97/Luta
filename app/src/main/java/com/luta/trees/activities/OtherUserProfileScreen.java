@@ -273,6 +273,10 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
             userModel = UserModel.getUserModel(jsonElement);
 
+            if (Commons.isEcoShiftEnable()) {
+                userModel.full_name = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
+            }
+
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
             if (Commons.isRogersEnable()) {
