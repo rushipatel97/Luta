@@ -117,6 +117,10 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
         groupsImageView.setVisibility(View.GONE);
 
+        if (Commons.isEcoShiftEnable()) {
+            tabsViewUsers.setVisibility(View.GONE);
+        }
+
         String systemLanguage = getSystemLanguage();
         if (systemLanguage.equalsIgnoreCase("fr")) {
             int heightInPixels = Commons.dpToPixels(80, this);

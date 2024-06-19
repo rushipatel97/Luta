@@ -90,7 +90,6 @@
                 android:clipToOutline="false"
                 android:ellipsize="end"
                 android:fontFamily="@font/poppins_regular"
-                android:maxLines="2"
                 android:text="I’ve seen fires in my career, but nothing has been so catastrophic as the thousands that devastated Canadian forests this year. 18.4..."
                 android:textColor="@color/grey4"
                 android:textSize="17dp" />
@@ -106,7 +105,7 @@
                 android:layout_marginEnd="10dp"
                 android:layout_marginBottom="10dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="Continue reading"
+                android:text="@string/str_learn_more"
                 android:textColor="@color/appColor"
                 android:textSize="16dp" />
         </RelativeLayout>

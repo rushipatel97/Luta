@@ -1,5 +1,7 @@
 package com.luta.trees.fragments;
 
+import static com.luta.trees.utils.Commons.demoVideoUrl;
+
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -27,6 +29,7 @@ import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.RedeemHistoryScreen;
 import com.luta.trees.activities.UpdateProfile;
+import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.baseclass.BaseActivity;
@@ -91,9 +94,18 @@ public class More extends Fragment {
         });
 
         appTourTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), IntroScreens.class);
-            intent.putExtra("isFromMore", true);
-            startActivity(intent);
+            if (Commons.isEcoShiftEnable()) {
+                Intent intent = new Intent(getActivity(), VideoScreen.class);
+                intent.putExtra("isFromOnBoarding", true);
+                intent.putExtra("isFromMore", true);
+                intent.putExtra("url", demoVideoUrl);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(getActivity(), IntroScreens.class);
+                intent.putExtra("isFromMore", true);
+                startActivity(intent);
+            }
+
         });
 
         redeemHistoryTextView.setOnClickListener(view -> {

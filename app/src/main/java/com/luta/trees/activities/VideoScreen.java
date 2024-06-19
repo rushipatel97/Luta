@@ -65,7 +65,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                     startActivity(intent);
                     finish();
                 }*/
-                videoView.start();
+                videoView.restart();
             }
         });
         skipTextView.setOnClickListener(v -> {
@@ -82,6 +82,12 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                     startActivity(intent);
                     finish();
                 }*/
+                boolean isFromMore = getIntent().getBooleanExtra("isFromMore", false);
+                if (isFromMore) {
+                    finish();
+                    return;
+                }
+
                 String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
                 if (authToken != null && !authToken.equalsIgnoreCase("")) {
                     Intent intent = new Intent(this, RBCHomeScreen.class);
@@ -110,5 +116,15 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
     @Override
     public void onPrepared() {
         videoView.start();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+
+        if (videoView != null && videoView.isPlaying()) {
+            videoView.stopPlayback();
+        }
+
     }
 }

@@ -66,6 +66,17 @@
                 android:textSize="20dp" />
 
             <ImageView
+                android:id="@+id/filterImg"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/filterDemoImg"
+                android:padding="2dp"
+                android:src="@drawable/filter_img" />
+
+            <ImageView
+                android:id="@+id/filterDemoImg"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_centerVertical="true"
@@ -125,5 +136,18 @@
             android:layout_marginEnd="10dp"
             android:nestedScrollingEnabled="false"
             android:overScrollMode="never" />
+        <TextView
+            android:id="@+id/noDataFound"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="15dp"
+            android:fontFamily="@font/poppins_regular"
+            android:gravity="center"
+            android:text="@string/str_no_data_found"
+            android:textColor="#5B5B5B"
+            android:textSize="16dp"
+            android:visibility="gone" />
     </RelativeLayout>
 </RelativeLayout>

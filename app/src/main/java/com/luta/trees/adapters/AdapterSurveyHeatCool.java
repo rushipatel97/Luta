@@ -90,7 +90,35 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
 
         if (model.option_type.equalsIgnoreCase("0")) {
             holder.queOneOptionLayout.setVisibility(View.VISIBLE);
+
+            holder.recomSelectionFirstTv.setVisibility(View.VISIBLE);
+            holder.recomSelectionSecondTv.setVisibility(View.VISIBLE);
+            holder.recomSelectionThirdTv.setVisibility(View.VISIBLE);
+            holder.recomSelectionFourthTv.setVisibility(View.VISIBLE);
+
+            holder.queFirstOption.setVisibility(View.VISIBLE);
+            holder.queSecondOption.setVisibility(View.VISIBLE);
+            holder.queThirdOption.setVisibility(View.VISIBLE);
+            holder.queFourthOption.setVisibility(View.VISIBLE);
+
             holder.queSecondOptionSelectionLayout.setVisibility(View.GONE);
+
+            if (model.option_1.isEmpty()) {
+                holder.recomSelectionFirstTv.setVisibility(View.GONE);
+                holder.queFirstOption.setVisibility(View.GONE);
+            }
+            if (model.option_2.isEmpty()) {
+                holder.recomSelectionSecondTv.setVisibility(View.GONE);
+                holder.queSecondOption.setVisibility(View.GONE);
+            }
+            if (model.option_3.isEmpty()) {
+                holder.recomSelectionThirdTv.setVisibility(View.GONE);
+                holder.queThirdOption.setVisibility(View.GONE);
+            }
+            if (model.option_4.isEmpty()) {
+                holder.recomSelectionFourthTv.setVisibility(View.GONE);
+                holder.queFourthOption.setVisibility(View.GONE);
+            }
 
             holder.recomSelectionFirstTv.setText(model.option_1);
             holder.recomSelectionSecondTv.setText(model.option_2);
