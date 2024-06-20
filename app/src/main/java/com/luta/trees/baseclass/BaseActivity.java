@@ -6,6 +6,7 @@ import static com.luta.trees.utils.Commons.NoInternetConnection;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airGetApi;
 import static com.luta.trees.utils.Commons.automobileGetApi;
+import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
@@ -66,6 +67,7 @@ import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -786,6 +788,16 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.getserviceCall("surveyquestion/getSurveyQuestion", authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getSurveyQuestionsByType(Context context, String type,  String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("surveyquestion/getSurveyQuestionByType?type=" + type, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -2148,6 +2160,16 @@ public class BaseActivity extends AppCompatActivity {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
+
+                boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
+                if (!isOnBoardingVideoComplete) {
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("isFromOnBoarding", true);
+                    intent.putExtra("url", demoVideoUrl);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
 
                 Intent intent = new Intent(this, RBCHomeScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

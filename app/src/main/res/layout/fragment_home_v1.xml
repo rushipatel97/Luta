@@ -861,6 +861,60 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/ecoChampionLayout"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:orientation="vertical">
+
+                                <ImageView
+                                    android:id="@+id/ecoChampImageView1"
+                                    android:layout_width="60dp"
+                                    android:layout_height="60dp"
+                                    android:layout_marginTop="10dp"
+                                    android:background="@drawable/circlegreen"
+                                    android:backgroundTint="@color/appColor"
+                                    android:padding="12dp"
+                                    android:src="@drawable/eco_chamipon_points_icon"
+                                    android:tint="@color/white" />
+
+                                <TextView
+                                    android:id="@+id/ecoChampTextView1"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_above="@+id/ecoChampTextView2"
+                                    android:layout_gravity="end"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_eco"
+                                    android:textColor="@color/black"
+                                    android:textSize="18dp" />
+
+                                <TextView
+                                    android:id="@+id/ecoChampTextView2"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentBottom="true"
+                                    android:layout_gravity="end"
+                                    android:layout_marginBottom="10dp"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:includeFontPadding="false"
+                                    android:text="@string/str_champion_points"
+                                    android:textColor="#5B5B5B"
+                                    android:textSize="18dp" />
+                            </RelativeLayout>
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/rounded_white_bg">
+
+                            <RelativeLayout
                                 android:id="@+id/quizesLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
@@ -906,10 +960,20 @@
                             </RelativeLayout>
                         </LinearLayout>
 
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/secondOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/firstOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -958,20 +1022,11 @@
                                     android:textSize="18dp" />
                             </RelativeLayout>
                         </LinearLayout>
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/secondOptionLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/firstOptionLayout"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginEnd="10dp"
+                            android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1021,10 +1076,21 @@
                             </RelativeLayout>
                         </LinearLayout>
 
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/thirdOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/secondOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1073,20 +1139,11 @@
                                     android:textSize="18dp" />
                             </RelativeLayout>
                         </LinearLayout>
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/thirdOptionLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/secondOptionLayout"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginEnd="10dp"
+                            android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1137,10 +1194,20 @@
                             </RelativeLayout>
                         </LinearLayout>
 
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/fourthOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/thirdOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginBottom="20dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1176,6 +1243,12 @@
                                     android:textSize="18dp" />
                             </RelativeLayout>
                         </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_weight="1"></LinearLayout>
                     </LinearLayout>
                 </RelativeLayout>
 

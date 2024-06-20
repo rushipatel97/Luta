@@ -74,10 +74,16 @@ public class Splash extends AppCompatActivity {
                     } else if (Commons.isEcoShiftEnable()) {
                         boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                         if (!isOnBoardingVideoComplete) {
-
                             Intent intent = new Intent(this, VideoScreen.class);
                             intent.putExtra("isFromOnBoarding", true);
                             intent.putExtra("url", demoVideoUrl);
+                            startActivity(intent);
+                            finish();
+                            return;
+                        }
+                        boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                        if (!isOnBoardingQuestionComplete) {
+                            Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                             startActivity(intent);
                             finish();
                             return;
@@ -94,18 +100,6 @@ public class Splash extends AppCompatActivity {
                 startActivity(intent);
                 finish();
                 return;
-            }
-            if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
-                if (!isOnBoardingVideoComplete) {
-
-                    Intent intent = new Intent(this, VideoScreen.class);
-                    intent.putExtra("isFromOnBoarding", true);
-                    intent.putExtra("url", demoVideoUrl);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
             }
             Intent intent = new Intent(Splash.this, WelcomeScreen.class);
             startActivity(intent);

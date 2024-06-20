@@ -16,6 +16,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.SurveyHeatCoolModel;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 
 public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInterface {
 
@@ -28,12 +29,15 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
     private int fromWhichScreen = 0;
 
     // 0 -> Heat&cool, 1 -> solar, 2 -> EV
+    private boolean isFromSurvey = true;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_survey_heat_cool1);
         init();
-        getSurveyQuestions(this, "getSurveyQuestions");
+        // getSurveyQuestions(this, "getSurveyQuestions");
+        getSurveyQuestionsByType(this, String.valueOf(fromWhichScreen), "getSurveyQuestions");
     }
 
     private void init() {
@@ -46,6 +50,7 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
         backIcon.setOnClickListener(v -> {
             finish();
         });
+        isFromSurvey = getIntent().getBooleanExtra("isFromSurvey", true);
 
         nextButton.setOnClickListener(v -> {
             currentStep = currentStep + 1;
@@ -82,6 +87,24 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase("getSurveyQuestions")) {
             surveyHeatCoolModelMainArrayList = SurveyHeatCoolModel.surveyHeatCoolModelList(jsonElement);
+            if (isFromSurvey) {
+                Iterator<SurveyHeatCoolModel> iterator = surveyHeatCoolModelMainArrayList.iterator();
+                while (iterator.hasNext()) {
+                    SurveyHeatCoolModel item = iterator.next();
+                    if (item.is_for_recommendation.equals("1")) {
+                        iterator.remove();
+                    }
+                }
+            } else {
+                Iterator<SurveyHeatCoolModel> iterator = surveyHeatCoolModelMainArrayList.iterator();
+                while (iterator.hasNext()) {
+                    SurveyHeatCoolModel item = iterator.next();
+                    if (item.is_for_recommendation.equals("0")) {
+                        iterator.remove();
+                    }
+                }
+            }
+
             ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();
 
             for (SurveyHeatCoolModel item : surveyHeatCoolModelMainArrayList) {

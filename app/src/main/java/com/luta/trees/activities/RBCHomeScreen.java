@@ -726,9 +726,25 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     showCarbonNeutralCompleteDialog(number_of_trees);
                 }
             } else {
-                lastItem = rewardsTab;
-                setTab(3);
-                setTitleTextAndIcons(3);
+                if (Commons.isEcoShiftEnable()) {
+                    boolean isEnergyTabOpen = LutaPreferences.getInstance().getPref().getBoolean(Commons.isEnergyTabOpen, false);
+                    if (!isEnergyTabOpen) {
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isEnergyTabOpen, true);
+
+                        rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                        rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                        setTab(2);
+                        setTitleTextAndIcons(2);
+                    } else {
+                        setTab(1);
+                        setTitleTextAndIcons(1);
+                    }
+                } else {
+                    lastItem = rewardsTab;
+                    setTab(3);
+                    setTitleTextAndIcons(3);
+                }
+
             }
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);

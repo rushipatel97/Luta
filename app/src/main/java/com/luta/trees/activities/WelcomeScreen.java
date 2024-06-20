@@ -105,8 +105,15 @@ public class WelcomeScreen extends AppCompatActivity {
         });
 
         exitingUserButton.setOnClickListener(view -> {
-            Intent intent = new Intent(this, SignUpScreen.class);
-            startActivity(intent);
+            if (Commons.isEcoShiftEnable()) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("isSignupForEcoShift", true);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(this, SignUpScreen.class);
+                startActivity(intent);
+            }
+
            /* Intent intent = new Intent(this, LoginScreen.class);
             startActivity(intent);*/
         });

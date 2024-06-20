@@ -178,6 +178,7 @@ public class Commons {
     public static final String userInfoAdded = "userInfoAdded";
     public static final String isOnBoardingQuestionComplete = "isOnBoardingQuestionComplete";
     public static final String isOnBoardingVideoComplete = "isOnBoardingVideoComplete";
+    public static final String isEnergyTabOpen = "isEnergyTabOpen";
     public static final String furnaceAdded = "furnaceAdded";
     public static final String furnaceBuilding = "furnaceBuilding";
     public static final String furnaceBuildingIndex = "furnaceBuildingIndex";

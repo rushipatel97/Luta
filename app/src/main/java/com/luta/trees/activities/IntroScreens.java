@@ -192,6 +192,14 @@ public class IntroScreens extends BaseActivity {
                     finish();
                     return;
                 }
+
+                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                if (!isOnBoardingQuestionComplete) {
+                    Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
+                    startActivity(intent);
+                    finish();
+                    return;
+                }
             }
             Intent intent = new Intent(this, RBCHomeScreen.class);
             startActivity(intent);
@@ -199,18 +207,6 @@ public class IntroScreens extends BaseActivity {
             return;
         }
 
-        if (Commons.isEcoShiftEnable()) {
-            boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
-            if (!isOnBoardingVideoComplete) {
-
-                Intent intent = new Intent(this, VideoScreen.class);
-                intent.putExtra("isFromOnBoarding", true);
-                intent.putExtra("url", demoVideoUrl);
-                startActivity(intent);
-                finish();
-                return;
-            }
-        }
         Intent intent = new Intent(this, WelcomeScreen.class);
         startActivity(intent);
         finish();

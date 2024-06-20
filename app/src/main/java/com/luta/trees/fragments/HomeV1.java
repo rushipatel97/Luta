@@ -70,6 +70,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout quizesLayout = view.findViewById(R.id.quizesLayout);
         RelativeLayout incentivesLayout = view.findViewById(R.id.incentivesLayout);
         RelativeLayout relEcoChampionPoints = view.findViewById(R.id.relEcoChampionPoints);
+        RelativeLayout ecoChampionLayout = view.findViewById(R.id.ecoChampionLayout);
 
         if (Commons.isEcoShiftEnable()) {
             mainHomeScreen.setVisibility(View.GONE);
@@ -120,6 +121,10 @@ public class HomeV1 extends Fragment {
         });
 
         relEcoChampionPoints.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), EcoChampionPointsScreen.class);
+            getActivity().startActivityForResult(intent, 114);
+        });
+        ecoChampionLayout.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), EcoChampionPointsScreen.class);
             getActivity().startActivityForResult(intent, 114);
         });

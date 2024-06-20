@@ -37,13 +37,15 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
 
         createlayout.setOnClickListener(v -> {
-            Intent intent = new Intent(this, CreateHeatCoolActivity1.class);
+            Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
             intent.putExtra("fromWhichScreen", fromWhichScreen);
+            intent.putExtra("isFromSurvey", false);
             startActivity(intent);
         });
         surveyLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
             intent.putExtra("fromWhichScreen", fromWhichScreen);
+            intent.putExtra("isFromSurvey", true);
             startActivity(intent);
         });
         resourcesLayout.setOnClickListener(v -> {

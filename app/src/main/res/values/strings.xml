@@ -1194,4 +1194,6 @@
     <string name="str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #251-500: 7 Points (Correct), 2 Points (Incorrect)<br>]]></string>
     <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #501+: 5 Points (Correct), 2 Points (Incorrect)<br>]]></string>
     <string name="str_eco_point_popup_title"> User earn Eco Champion Points every time they participate in the Community Hub, Quizzes and Challenges.</string>
+    <string name="signupwithoakville">Signup With Oakville</string>
+    <string name="str_sustainability">Sustainability</string>
 </resources>

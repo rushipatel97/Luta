@@ -221,6 +221,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 TextView option4 = layout.findViewById(R.id.option4);
                 TextView option5 = layout.findViewById(R.id.option5);
                 TextView option6 = layout.findViewById(R.id.option6);
+                TextView option7 = layout.findViewById(R.id.option7);
 
                 ImageView option1ImageView = layout.findViewById(R.id.option1ImageView);
                 ImageView option2ImageView = layout.findViewById(R.id.option2ImageView);
@@ -228,6 +229,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 ImageView option4ImageView = layout.findViewById(R.id.option4ImageView);
                 ImageView option5ImageView = layout.findViewById(R.id.option5ImageView);
                 ImageView option6ImageView = layout.findViewById(R.id.option6ImageView);
+                ImageView option7ImageView = layout.findViewById(R.id.option7ImageView);
 
                 option1ImageView.setVisibility(View.INVISIBLE);
                 option2ImageView.setVisibility(View.INVISIBLE);
@@ -235,6 +237,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 option4ImageView.setVisibility(View.INVISIBLE);
                 option5ImageView.setVisibility(View.INVISIBLE);
                 option6ImageView.setVisibility(View.INVISIBLE);
+                option7ImageView.setVisibility(View.INVISIBLE);
 
                 option1.setTextColor(getResources().getColor(R.color.black));
                 option2.setTextColor(getResources().getColor(R.color.black));
@@ -242,6 +245,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 option4.setTextColor(getResources().getColor(R.color.black));
                 option5.setTextColor(getResources().getColor(R.color.black));
                 option6.setTextColor(getResources().getColor(R.color.black));
+                option7.setTextColor(getResources().getColor(R.color.black));
 
                 if (whichFilterSelected == 0) {
                     option1ImageView.setVisibility(View.VISIBLE);
@@ -261,6 +265,9 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 } else if (whichFilterSelected == 5) {
                     option6ImageView.setVisibility(View.VISIBLE);
                     option6.setTextColor(getResources().getColor(R.color.appColor));
+                } else if (whichFilterSelected == 6) {
+                    option7ImageView.setVisibility(View.VISIBLE);
+                    option7.setTextColor(getResources().getColor(R.color.appColor));
                 }
 
                 if (isFromResources) {
@@ -268,15 +275,20 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                         option4.setVisibility(View.GONE);
                         option5.setVisibility(View.GONE);
                         option6.setVisibility(View.GONE);
-                        option4ImageView.setVisibility(View.INVISIBLE);
-                        option5ImageView.setVisibility(View.INVISIBLE);
-                        option6ImageView.setVisibility(View.INVISIBLE);
+                        option4ImageView.setVisibility(View.GONE);
+                        option5ImageView.setVisibility(View.GONE);
+                        option6ImageView.setVisibility(View.GONE);
+                    } else {
+                        option7.setVisibility(View.GONE);
+                        option7ImageView.setVisibility(View.INVISIBLE);
                     }
                 } else {
                     if (fromWhichScreen != -1) {
                         option1.setVisibility(View.GONE);
                         option2.setVisibility(View.GONE);
                         option3.setVisibility(View.GONE);
+                        option7.setVisibility(View.GONE);
+                        option7ImageView.setVisibility(View.INVISIBLE);
                         option1ImageView.setVisibility(View.INVISIBLE);
                         option2ImageView.setVisibility(View.INVISIBLE);
                         option3ImageView.setVisibility(View.INVISIBLE);
@@ -314,6 +326,11 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
+                option7.setOnClickListener(view -> {
+                    whichFilterSelected = 6;
+                    updateAdapterData(whichFilterSelected);
+                    popup.dismiss();
+                });
 
                 popup.setWidth(dpToPx(180, this));
                 popup.setHeight(LinearLayout.LayoutParams.WRAP_CONTENT);
@@ -340,10 +357,11 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
     }
 
     private void updateAdapterData(int whichFilterSelected) {
-        if (whichFilterSelected == 0 || whichFilterSelected == 1 || whichFilterSelected == 2) {
+        if (whichFilterSelected == 0 || whichFilterSelected == 1 || whichFilterSelected == 2 || whichFilterSelected == 6) {
             // filter by Type
             if (!resourcesItemModelArrayList.isEmpty()) {
-                ArrayList<ResourcesItemModel> filteredList = filterByType(resourcesItemModelArrayList, String.valueOf(whichFilterSelected));
+
+                ArrayList<ResourcesItemModel> filteredList = filterByType(resourcesItemModelArrayList, String.valueOf(whichFilterSelected == 6 ? 3 : whichFilterSelected));
                 if (!filteredList.isEmpty()) {
                     noDataFound.setVisibility(View.GONE);
                     resourcesRv.setVisibility(View.VISIBLE);
