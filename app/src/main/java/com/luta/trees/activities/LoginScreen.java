@@ -93,8 +93,16 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
         dotsIndicator.setViewPager(viewPager);
 
         bottomView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, SignUpScreen.class);
-            startActivity(intent);
+            if (Commons.isEcoShiftEnable()) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("isSignupForEcoShift", true);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(this, SignUpScreen.class);
+                startActivity(intent);
+            }
+
+
         });
 
         loginButton.setOnClickListener(view -> {
@@ -128,7 +136,8 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
             if (Commons.isEcoShiftEnable()) {
-                signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
+                //signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
+                signInForOakVilleHydro(this, emailStr, passwordStr, "oebApp", loginApiCallForOakVilleHydro);
 
                /* UserModel userModel = new UserModel();
                 userModel.email_address = emailStr;

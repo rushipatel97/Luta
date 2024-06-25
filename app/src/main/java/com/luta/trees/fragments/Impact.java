@@ -8,6 +8,7 @@ import static com.luta.trees.utils.Commons.redeemPosApi;
 
 import android.app.Activity;
 import android.app.Dialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -25,6 +26,7 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -122,6 +124,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private LinearLayout solarEnergyLayout;
     private LinearLayout heatingAndCoolingEnergyLayout;
     private LinearLayout oakvilleHydroLayout;
+    private LinearLayout connectWithOakvilaLayout;
     private LinearLayout enbridgeLayout;
     private TextView enbridgeText1;
     private TextView enbridgeText2;
@@ -303,6 +306,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         enbridgeText2 = view.findViewById(R.id.enbridgeText2);
         oakvilleText1 = view.findViewById(R.id.oakvilleText1);
         oakvilleText2 = view.findViewById(R.id.oakvilleText2);
+        connectWithOakvilaLayout = view.findViewById(R.id.connectWithOakvilaLayout);
 
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
@@ -381,6 +385,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
             intent.putExtra("fromWhichScreen", 1);
             startActivity(intent);
+        });
+        connectWithOakvilaLayout.setOnClickListener(view -> {
+            showConnectOakvillaDialog();
         });
 
         eVehiclesEnergyLayout.setOnClickListener(view -> {
@@ -620,6 +627,50 @@ public class Impact extends Fragment implements OnChartGestureListener {
             yeartodateModel = yeartodateModels.get(0);
         }
         setData();
+    }
+
+    private void showConnectOakvillaDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        builder.setTitle("Please select option")
+                .setPositiveButton("Phone", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        Intent intent = new Intent(Intent.ACTION_DIAL);
+                        intent.setData(Uri.parse("tel:" + "+1 905 825 9400"));
+                        startActivity(intent);
+
+                    }
+                })
+                .setNegativeButton("Email", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        String[] address = {"customerservice@oakvillehydro.com"};
+                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                        emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
+                        emailIntent.putExtra(Intent.EXTRA_SUBJECT, Commons.isRogersEnable() ? getString(R.string.str_from_tree_canada_carbon_tracker_user_rogers) : getString(R.string.str_from_tree_canada_carbon_tracker_user));
+                        emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
+                        emailIntent.putExtra(Intent.EXTRA_TEXT, "");
+                        try {
+                            startActivity(Intent.createChooser(emailIntent, "Send mail"));
+                        } catch (android.content.ActivityNotFoundException ex) {
+                            Toast.makeText(getActivity(), getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                })
+                .setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+
+        // Create and show the alert dialog
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
     private void showAlert(int no_off_trees) {

@@ -38,7 +38,7 @@ public class Splash extends AppCompatActivity {
 
             boolean isIntroScreenSeen = LutaPreferences.getInstance().getPref().getBoolean(Commons.isIntroScreenSeen, false);
 
-            if (!isIntroScreenSeen) {
+            if (!isIntroScreenSeen && !Commons.isEcoShiftEnable()) {
                 Intent intent = new Intent(this, IntroScreens.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);

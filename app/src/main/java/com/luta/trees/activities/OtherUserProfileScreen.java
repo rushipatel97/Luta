@@ -162,7 +162,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         count2.setOnClickListener(view -> showEngagerDialog());
 
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
             scoreTextView.setText(getResources().getString(R.string.str_points_2));
         }
 
@@ -460,6 +460,22 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         if (Commons.isRogersEnable()) {
             bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
             TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
+            String quizText =
+                    getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2) +
+                            getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2);
+            quizzesInfoTv.setText(Html.fromHtml(quizText));
+        } else if (Commons.isEcoShiftEnable()) {
+            bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
+            TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
+            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
+            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
+
+            challengesTextView.setVisibility(View.GONE);
+            challngesInfoTv.setVisibility(View.GONE);
+
             String quizText =
                     getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +
                             getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2) +

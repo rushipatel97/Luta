@@ -1119,6 +1119,8 @@
     <string name="str_my_energy_transition_opportunities">My Energy Transition Opportunities</string>
     <string name="str_solar">Solar</string>
     <string name="str_electric_vehicals">Electric\nVehicles</string>
+    <string name="str_my_energy_alert">My Energy\nAlert</string>
+    <string name="str_connect_with_oakville_hydro">Connect with\nOakville Hydro</string>
     <string name="str_electric_vehicals2">Electric Vehicles</string>
     <string name="str_oakville_hydro">Oakville Hydro</string>
     <string name="str_connect_green_button_data">Connect green button data</string>
