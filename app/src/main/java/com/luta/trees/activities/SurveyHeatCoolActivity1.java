@@ -118,6 +118,10 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 surveyRv.setVisibility(View.VISIBLE);
                 noDataFoundTv.setVisibility(View.GONE);
 
+                if (!isFromSurvey) {
+                    titleTv.setText(getResources().getString(R.string.str_create_view_recom));
+                }
+
                 AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList);
                 LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
                 surveyRv.setLayoutManager(linearLayout);

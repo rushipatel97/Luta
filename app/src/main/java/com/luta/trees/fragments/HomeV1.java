@@ -15,6 +15,7 @@ import androidx.fragment.app.Fragment;
 
 import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
+import com.luta.trees.activities.BookFreeHomeConsultation;
 import com.luta.trees.activities.CampaignsScreen;
 import com.luta.trees.activities.ChallengesScreen;
 import com.luta.trees.activities.CommunityLeaderboard;
@@ -71,6 +72,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout incentivesLayout = view.findViewById(R.id.incentivesLayout);
         RelativeLayout relEcoChampionPoints = view.findViewById(R.id.relEcoChampionPoints);
         RelativeLayout ecoChampionLayout = view.findViewById(R.id.ecoChampionLayout);
+        RelativeLayout homeConsultationLayout = view.findViewById(R.id.homeConsultationLayout);
 
         if (Commons.isEcoShiftEnable()) {
             mainHomeScreen.setVisibility(View.GONE);
@@ -117,6 +119,11 @@ public class HomeV1 extends Fragment {
 
         currentCampaignsLayout.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), CampaignsScreen.class);
+            startActivity(intent);
+        });
+
+        homeConsultationLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), BookFreeHomeConsultation.class);
             startActivity(intent);
         });
 

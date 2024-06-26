@@ -20,7 +20,7 @@
                 android:id="@+id/mainHomeScreen"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <!--<LinearLayout
                     android:id="@+id/linearLayout"
@@ -838,7 +838,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/white_bg_ecoshift"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -1187,8 +1187,7 @@
                                     android:layout_marginBottom="10dp"
                                     android:fontFamily="@font/poppins_regular"
                                     android:includeFontPadding="false"
-                                    android:singleLine="true"
-                                    android:text="@string/str_government_for_energy"
+                                    android:text="@string/str_for_energy_transition"
                                     android:textColor="#5B5B5B"
                                     android:textSize="18dp" />
                             </RelativeLayout>
@@ -1212,6 +1211,7 @@
                             android:background="@drawable/rounded_white_bg">
 
                             <RelativeLayout
+                                android:id="@+id/homeConsultationLayout"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
                                 android:layout_marginStart="10dp"

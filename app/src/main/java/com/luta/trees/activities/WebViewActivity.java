@@ -54,6 +54,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
         boolean isSSOLogin = getIntent().getBooleanExtra("isSSOLogin", false);
         boolean isSignupForEcoShift = getIntent().getBooleanExtra("isSignupForEcoShift", false);
+        boolean isForgotPassword = getIntent().getBooleanExtra("isForgotPassword", false);
 
         if (isSSOLogin) {
             pdfView.setVisibility(View.GONE);
@@ -134,6 +135,28 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 }
             });
             myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/registration-form");
+        } else if (isForgotPassword) {
+            pdfView.setVisibility(View.GONE);
+            myWebView.setVisibility(View.VISIBLE);
+
+            titleText.setText(getString(R.string.forgot_password));
+
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.setWebViewClient(new WebViewClient() {
+
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    super.onPageStarted(view, url, favicon);
+                }
+
+                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+
+                }
+            });
+            myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/login");
         } else if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 7 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);

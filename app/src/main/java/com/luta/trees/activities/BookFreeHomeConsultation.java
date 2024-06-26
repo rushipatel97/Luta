@@ -4,8 +4,10 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.telephony.PhoneNumberFormattingTextWatcher;
 import android.text.InputFilter;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.android.gms.maps.model.LatLng;
@@ -38,6 +40,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
     private EditText cityEditText;
     private EditText provinceEditText;
     private EditText postalCodeEditText;
+    private RelativeLayout topOptions;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,7 +60,11 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         anytimeButton = findViewById(R.id.anytimeButton);
         phoneButton = findViewById(R.id.phoneButton);
         emailButton = findViewById(R.id.emailButton);
+        topOptions = findViewById(R.id.topOptions);
         TextView submitButton = findViewById(R.id.submitButton);
+        TextView addressLineOneText = findViewById(R.id.addressLineOneText);
+        TextView addressLineTwoText = findViewById(R.id.addressLineTwoText);
+        TextView messageText = findViewById(R.id.messageText);
         EditText nameEdtText = findViewById(R.id.nameEdtText);
         addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
         EditText addressLineTwoEditText = findViewById(R.id.addressLineTwoEditText);
@@ -66,6 +73,7 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         postalCodeEditText = findViewById(R.id.postalCodeEditText);
         EditText phoneNumEditText = findViewById(R.id.phoneNumEditText);
         EditText emailEditText = findViewById(R.id.emailEditText);
+        EditText messageEditText = findViewById(R.id.messageEditText);
         ImageView backIcon = findViewById(R.id.backIcon);
 
         addressLineOneEditText.setOnClickListener(view -> {
@@ -77,6 +85,16 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             startActivityForResult(intent, AUTOCOMPLETE_REQUEST_CODE);
         });
 
+        if (Commons.isEcoShiftEnable()) {
+            topOptions.setVisibility(View.GONE);
+            addressLineTwoText.setVisibility(View.GONE);
+            addressLineOneText.setVisibility(View.GONE);
+            addressLineOneEditText.setVisibility(View.GONE);
+            addressLineTwoEditText.setVisibility(View.GONE);
+            messageText.setVisibility(View.VISIBLE);
+            messageEditText.setVisibility(View.VISIBLE);
+        }
+
         phoneNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
         phoneNumEditText.setFilters(new InputFilter[]{filters, new InputFilter.LengthFilter(14)});
 
@@ -87,6 +105,10 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));*/
 
         submitButton.setOnClickListener(view -> {
+            if (Commons.isEcoShiftEnable()) {
+                return;
+            }
+
             String nameString = nameEdtText.getText().toString().trim();
             String addressLineOneString = addressLineOneEditText.getText().toString().trim();
             String addressLineTwoString = addressLineTwoEditText.getText().toString().trim();

@@ -295,39 +295,67 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                     }
                 }
                 option1.setOnClickListener(view -> {
-                    whichFilterSelected = 0;
+                    if (whichFilterSelected != 0) {
+                        whichFilterSelected = 0;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
 
                 option2.setOnClickListener(view -> {
-                    whichFilterSelected = 1;
+                    if (whichFilterSelected != 1) {
+                        whichFilterSelected = 1;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
 
                 option3.setOnClickListener(view -> {
-                    whichFilterSelected = 2;
+                    if (whichFilterSelected != 2) {
+                        whichFilterSelected = 2;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
                 option4.setOnClickListener(view -> {
-                    whichFilterSelected = 3;
+                    if (whichFilterSelected != 3) {
+                        whichFilterSelected = 3;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
                 option5.setOnClickListener(view -> {
-                    whichFilterSelected = 4;
+                    if (whichFilterSelected != 4) {
+                        whichFilterSelected = 4;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
                 option6.setOnClickListener(view -> {
-                    whichFilterSelected = 5;
+                    if (whichFilterSelected != 5) {
+                        whichFilterSelected = 5;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
                 option7.setOnClickListener(view -> {
-                    whichFilterSelected = 6;
+                    if (whichFilterSelected != 6) {
+                        whichFilterSelected = 6;
+                    } else {
+                        whichFilterSelected = -1;
+                    }
                     updateAdapterData(whichFilterSelected);
                     popup.dismiss();
                 });
@@ -377,7 +405,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
             }
         } else {
             // filter by category
-            if (!resourcesItemModelArrayList.isEmpty()) {
+            if (!resourcesItemModelArrayList.isEmpty() && whichFilterSelected != -1) {
                 if (whichFilterSelected == 3) {
                     ArrayList<ResourcesItemModel> filteredList = filterByCategory(resourcesItemModelArrayList, "0");
                     updateTypeBaseData(filteredList);
@@ -387,6 +415,15 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 } else if (whichFilterSelected == 5) {
                     ArrayList<ResourcesItemModel> filteredList = filterByCategory(resourcesItemModelArrayList, "2");
                     updateTypeBaseData(filteredList);
+                }
+            } else {
+                if (!resourcesItemModelArrayList.isEmpty()) {
+                    noDataFound.setVisibility(View.GONE);
+                    resourcesRv.setVisibility(View.VISIBLE);
+
+                    AdapterResourcesEcoShift adapterComments = new AdapterResourcesEcoShift(this, resourcesItemModelArrayList, isFromResources);
+                    resourcesRv.setLayoutManager(new LinearLayoutManager(this));
+                    resourcesRv.setAdapter(adapterComments);
                 }
             }
 

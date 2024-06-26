@@ -118,6 +118,15 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
 
         quizzesInfoTv.setText(Html.fromHtml(quizText));
 
+        if (Commons.isEcoShiftEnable()) {
+            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
+            TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
+            titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
+            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
+            challengesTextView.setVisibility(View.GONE);
+            challngesInfoTv.setVisibility(View.GONE);
+        }
+
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();

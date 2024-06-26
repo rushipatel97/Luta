@@ -95,7 +95,7 @@
                             android:layout_gravity="end"
                             android:fontFamily="@font/poppins_semibold"
                             android:includeFontPadding="false"
-                            android:text="@string/str_create"
+                            android:text="@string/str_generate"
                             android:textColor="@color/black"
                             android:textSize="18dp" />
 
@@ -225,8 +225,7 @@
                             android:layout_marginBottom="10dp"
                             android:fontFamily="@font/poppins_regular"
                             android:includeFontPadding="false"
-                            android:singleLine="true"
-                            android:text="@string/str_available_incentives"
+                            android:text="@string/str_for_energy_transition"
                             android:textColor="#5B5B5B"
                             android:textSize="16dp" />
                     </RelativeLayout>

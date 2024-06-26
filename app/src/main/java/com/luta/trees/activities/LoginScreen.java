@@ -152,7 +152,16 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
         });
 
-        forgotPasswordText.setOnClickListener(view -> showDialog(this));
+        forgotPasswordText.setOnClickListener(v -> {
+            if (Commons.isEcoShiftEnable()) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("isForgotPassword", true);
+                startActivity(intent);
+            } else {
+                showDialog(this);
+            }
+
+        });
 
         //emailEditText.setText("nihar.patel@weisetech.com");
         //passwordEditText.setText("111111");

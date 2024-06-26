@@ -51,117 +51,124 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <TextView
-                android:id="@+id/queTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:layout_centerHorizontal="true"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="15dp"
-                android:layout_marginBottom="15dp"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center|start"
-                android:text="@string/when_would_be_the_best_time_to_contact_you"
-                android:textColor="@color/black"
-                android:textSize="14dp" />
+            <RelativeLayout
+                android:id="@+id/topOptions"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
 
-            <ImageView
-                android:id="@+id/morningButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_below="@id/queTextView"
-                android:layout_marginStart="15dp"
-                android:padding="10dp"
-                android:src="@drawable/selected_radio_button" />
+                <TextView
+                    android:id="@+id/queTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_marginBottom="15dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="@string/when_would_be_the_best_time_to_contact_you"
+                    android:textColor="@color/black"
+                    android:textSize="14dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_below="@id/queTextView"
-                android:layout_marginStart="5dp"
-                android:layout_toEndOf="@id/morningButton"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center|start"
-                android:text="@string/morning"
-                android:textColor="@color/textGrey"
-                android:textSize="13dp" />
+                <ImageView
+                    android:id="@+id/morningButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/queTextView"
+                    android:layout_marginStart="15dp"
+                    android:padding="10dp"
+                    android:src="@drawable/selected_radio_button" />
 
-            <ImageView
-                android:id="@+id/afternoonButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_below="@id/morningButton"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
-                android:padding="10dp"
-                android:src="@drawable/unselected_radio_button" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/queTextView"
+                    android:layout_marginStart="5dp"
+                    android:layout_toEndOf="@id/morningButton"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="@string/morning"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_below="@id/morningButton"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@id/afternoonButton"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center|start"
-                android:text="@string/afternoon"
-                android:textColor="@color/textGrey"
-                android:textSize="13dp" />
+                <ImageView
+                    android:id="@+id/afternoonButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/morningButton"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:padding="10dp"
+                    android:src="@drawable/unselected_radio_button" />
 
-            <ImageView
-                android:id="@+id/eveningButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_below="@id/afternoonButton"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
-                android:padding="10dp"
-                android:src="@drawable/unselected_radio_button" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/morningButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_toEndOf="@id/afternoonButton"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="@string/afternoon"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_below="@id/afternoonButton"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@id/afternoonButton"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center|start"
-                android:text="@string/evening"
-                android:textColor="@color/textGrey"
-                android:textSize="13dp" />
+                <ImageView
+                    android:id="@+id/eveningButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/afternoonButton"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:padding="10dp"
+                    android:src="@drawable/unselected_radio_button" />
 
-            <ImageView
-                android:id="@+id/anytimeButton"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_below="@id/eveningButton"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
-                android:padding="10dp"
-                android:src="@drawable/unselected_radio_button" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/afternoonButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_toEndOf="@id/afternoonButton"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="@string/evening"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="40dp"
-                android:layout_below="@id/eveningButton"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="5dp"
-                android:layout_toEndOf="@id/eveningButton"
-                android:fontFamily="@font/poppins_medium"
-                android:gravity="center|start"
-                android:text="@string/anytime"
-                android:textColor="@color/textGrey"
-                android:textSize="13dp" />
+                <ImageView
+                    android:id="@+id/anytimeButton"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/eveningButton"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="5dp"
+                    android:padding="10dp"
+                    android:src="@drawable/unselected_radio_button" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_below="@id/eveningButton"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="5dp"
+                    android:layout_toEndOf="@id/eveningButton"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center|start"
+                    android:text="@string/anytime"
+                    android:textColor="@color/textGrey"
+                    android:textSize="13dp" />
+            </RelativeLayout>
+
 
             <TextView
                 android:id="@+id/nameText"
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"
-                android:layout_below="@id/anytimeButton"
+                android:layout_below="@id/topOptions"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
@@ -213,12 +220,12 @@
                 android:layout_marginTop="10dp"
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/edittext_background"
+                android:focusable="false"
+                android:focusableInTouchMode="false"
                 android:fontFamily="@font/poppins_regular"
                 android:hint="@string/enter_address_line_1"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
-                android:focusable="false"
-                android:focusableInTouchMode="false"
                 android:paddingEnd="20dp"
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
@@ -417,18 +424,52 @@
                 android:textSize="12dp" />
 
             <TextView
+                android:id="@+id/messageText"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@id/emailEditText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/str_message"
+                android:visibility="gone"
+                android:textColor="@color/black"
+                android:textSize="12dp">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/messageEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/messageText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/edittext_background"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="@string/str_enter_message"
+                android:inputType="textLongMessage"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:visibility="gone"
+                android:textColorHint="@color/hint"
+                android:textSize="12dp" />
+
+            <TextView
                 android:id="@+id/likeToContactText"
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"
-                android:visibility="gone"
-                android:layout_below="@id/emailEditText"
+                android:layout_below="@id/messageEditText"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
                 android:text="@string/how_would_you_like_to_be_contacted"
                 android:textColor="@color/black"
-                android:textSize="12dp">
+                android:textSize="12dp"
+                android:visibility="gone">
 
             </TextView>
 
@@ -436,12 +477,12 @@
                 android:id="@+id/phoneButton"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:visibility="gone"
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="10dp"
                 android:padding="10dp"
-                android:src="@drawable/selected_radio_button" />
+                android:src="@drawable/selected_radio_button"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/phoneText"
@@ -449,26 +490,26 @@
                 android:layout_height="40dp"
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="5dp"
-                android:visibility="gone"
                 android:layout_marginTop="10dp"
                 android:layout_toEndOf="@id/phoneButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="@string/phone"
                 android:textColor="@color/textGrey"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/emailButton"
                 android:layout_width="40dp"
                 android:layout_height="40dp"
-                android:visibility="gone"
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="10dp"
                 android:layout_toEndOf="@id/phoneText"
                 android:padding="10dp"
-                android:src="@drawable/unselected_radio_button" />
+                android:src="@drawable/unselected_radio_button"
+                android:visibility="gone" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -476,13 +517,13 @@
                 android:layout_below="@id/likeToContactText"
                 android:layout_marginStart="5dp"
                 android:layout_marginTop="10dp"
-                android:visibility="gone"
                 android:layout_toEndOf="@id/emailButton"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="center|start"
                 android:text="@string/email"
                 android:textColor="@color/textGrey"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/submitButton"

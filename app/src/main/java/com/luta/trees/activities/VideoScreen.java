@@ -50,7 +50,12 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         topLayout.setVisibility(View.GONE);
         skipTextView.setVisibility(View.VISIBLE);
         skipTextView.bringToFront();
-        videoInfoTextLayout.setVisibility(View.VISIBLE);
+        if (Commons.isEcoShiftEnable()) {
+            videoInfoTextLayout.setVisibility(View.GONE);
+        } else {
+            videoInfoTextLayout.setVisibility(View.VISIBLE);
+        }
+
         videoView.setOnCompletionListener(() -> {
             videoView.stopPlayback();
             if (Commons.isRogersEnable()) {

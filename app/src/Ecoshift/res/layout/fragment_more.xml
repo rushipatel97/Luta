@@ -304,7 +304,8 @@
                     android:layout_height="0.6dp"
                     android:layout_below="@id/myProfileText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint" />
+                    android:background="@color/hint"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/linkToOhAppText"
@@ -316,15 +317,17 @@
                     android:paddingStart="10dp"
                     android:text="@string/str_link_oh_app"
                     android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+                    android:textSize="13dp"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:layout_width="45dp"
                     android:layout_height="45dp"
-                    android:layout_below="@id/line4"
+                    android:layout_below="@id/appTourTextView"
                     android:layout_alignParentEnd="true"
                     android:padding="16.5dp"
                     android:src="@drawable/left_right"
+                    android:visibility="visible"
                     app:tint="@color/iconInactiveColor" />
 
                 <TextView
@@ -343,13 +346,14 @@
                     android:id="@+id/redeemHistoryTextView"
                     android:layout_width="match_parent"
                     android:layout_height="45dp"
+                    android:layout_below="@+id/appTourTextView"
                     android:fontFamily="@font/poppins_medium"
                     android:gravity="center|start"
                     android:paddingStart="10dp"
                     android:text="@string/str_redeem_history"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp"
-                    android:visibility="gone" />
+                    android:visibility="visible" />
 
                 <ImageView
                     android:layout_width="45dp"
@@ -365,6 +369,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
                     android:layout_below="@id/linkToOhAppText"
+                    android:layout_marginStart="10dp"
+                    android:background="@color/hint" />
+
+                <View
+                    android:id="@+id/line7"
+                    android:layout_width="match_parent"
+                    android:layout_height="0.6dp"
+                    android:layout_below="@id/appTourTextView"
                     android:layout_marginStart="10dp"
                     android:background="@color/hint" />
             </RelativeLayout>
@@ -507,6 +519,7 @@
                     android:text="@string/str_delete_account"
                     android:textColor="@color/appColor"
                     android:textSize="13dp" />
+
                 <View
                     android:id="@+id/line6"
                     android:layout_width="match_parent"
@@ -514,6 +527,7 @@
                     android:layout_below="@id/logPermissionText"
                     android:layout_marginStart="10dp"
                     android:background="@color/hint" />
+
                 <TextView
                     android:id="@+id/logoutText"
                     android:layout_width="match_parent"
