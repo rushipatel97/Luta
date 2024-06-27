@@ -338,7 +338,7 @@
                 </RelativeLayout>
 
                 <RelativeLayout
-                    android:id="@+id/relTreePlanted"
+                    android:id="@+id/relScoreSurvey"
                     android:layout_width="match_parent"
                     android:layout_height="120dp"
                     android:layout_below="@id/relChallenges"
@@ -350,7 +350,7 @@
                     android:visibility="gone">
 
                     <ImageView
-                        android:id="@+id/treePlantedIv"
+                        android:id="@+id/surveyIv"
                         android:layout_width="66dp"
                         android:layout_height="66dp"
                         android:layout_marginStart="20dp"
@@ -358,29 +358,29 @@
                         android:backgroundTint="@color/appColor"
                         android:contentDescription="@string/app_name"
                         android:padding="16dp"
-                        android:src="@drawable/planttreelogo"
+                        android:src="@drawable/campaigns_symbole_img"
                         android:tint="@color/white" />
 
                     <TextView
-                        android:id="@+id/treePlantedTitleTv"
+                        android:id="@+id/surveyTitleTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
-                        android:layout_toEndOf="@+id/treePlantedIv"
+                        android:layout_toEndOf="@+id/surveyIv"
                         android:fontFamily="@font/poppins_semibold"
                         android:gravity="center"
-                        android:text="@string/str_tree_plantation"
+                        android:text="@string/str_survey"
                         android:textColor="@color/black"
                         android:textSize="18dp" />
 
                     <TextView
-                        android:id="@+id/treePlantedSubTitleTv"
+                        android:id="@+id/surveySubTitleTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_below="@+id/treePlantedTitleTv"
+                        android:layout_below="@+id/surveyTitleTv"
                         android:layout_marginStart="24dp"
                         android:layout_marginEnd="15dp"
-                        android:layout_toEndOf="@+id/treePlantedIv"
+                        android:layout_toEndOf="@+id/surveyIv"
                         android:fontFamily="@font/poppins_regular"
                         android:gravity="left"
                         android:text="@string/str_champion_points"

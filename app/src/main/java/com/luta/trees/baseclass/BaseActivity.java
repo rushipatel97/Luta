@@ -79,6 +79,7 @@ import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
 import com.luta.trees.models.BuyNowModel;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
 import com.luta.trees.models.FlagPostModel;
@@ -334,6 +335,24 @@ public class BaseActivity extends AppCompatActivity {
             Call<JsonElement> call = apiService.postServiceCall("donation/buynow", buyNowModel, authToken, language);
             servicecall(context, call, tag);
 
+        }
+    }
+    public void updateHydro(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String language = Commons.getSystemLanguage();
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postServiceCall("UpdateHydroPermission", connectWithHydroModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+    public void updateEnbridge(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String language = Commons.getSystemLanguage();
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.postServiceCall("UpdateEnbridgePermission", connectWithHydroModel, authToken, language);
+            servicecall(context, call, tag);
         }
     }
 

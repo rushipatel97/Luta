@@ -4,7 +4,6 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.isRogersEnable;
-import static com.luta.trees.utils.Commons.redeemPosApi;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -19,7 +18,6 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
-import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -46,7 +44,6 @@ import com.github.mikephil.charting.listener.ChartTouchListener;
 import com.github.mikephil.charting.listener.OnChartGestureListener;
 import com.google.firebase.dynamiclinks.DynamicLink;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
-import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.trees.R;
 import com.luta.trees.activities.ACControlV1;
 import com.luta.trees.activities.AddUserInfoScreen;
@@ -62,22 +59,20 @@ import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.RedeemGHGCoins;
-import com.luta.trees.activities.WelcomeScreen;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.CarbonNeutralModel;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
-import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 import com.skydoves.progressview.ProgressView;
-
-import org.w3c.dom.Text;
 
 import java.text.DecimalFormat;
 import java.text.DecimalFormatSymbols;
@@ -358,23 +353,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
             ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
         });
         oakvilleHydroLayout.setOnClickListener(view -> {
-            oakvilleText1.setTextColor(getResources().getColor(R.color.white));
-            oakvilleText2.setTextColor(getResources().getColor(R.color.white));
-            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
-
-            enbridgeText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
-            enbridgeText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
-            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
+            showConnectHydroAlert(true);
         });
         enbridgeLayout.setOnClickListener(view -> {
-            enbridgeText1.setTextColor(getResources().getColor(R.color.white));
-            enbridgeText2.setTextColor(getResources().getColor(R.color.white));
-            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
-
-            oakvilleText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
-            oakvilleText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
-            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
+           // showConnectHydroAlert(false);
         });
+
         heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
             intent.putExtra("fromWhichScreen", 0);
@@ -582,6 +566,54 @@ public class Impact extends Fragment implements OnChartGestureListener {
         });*/
     }
 
+    private void showConnectHydroAlert(boolean isFromOakvilleHydro) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
+        String message = requireContext().getResources().getString(R.string.str_connect_green_button_data_text);
+
+        if (isFromOakvilleHydro) {
+            String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
+            if (hasHydroPermission.equals("1")) {
+                message = requireContext().getResources().getString(R.string.str_remove_permission);
+            }
+        } else {
+            String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;
+            if (hasHydroPermission.equals("1")) {
+                message = requireContext().getResources().getString(R.string.str_remove_permission);
+            }
+        }
+        builder.setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
+                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                    String customerId = ((RBCHomeScreen) requireActivity()).userModel.hydro_customer_id;
+                    if (isFromOakvilleHydro) {
+                        String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
+                        if (hasHydroPermission.equals("1")) {
+                            hasHydroPermission = "0";
+                        } else {
+                            hasHydroPermission = "1";
+                        }
+
+                        ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, customerId, "0", hasHydroPermission, "");
+                        ((BaseActivity) requireActivity()).updateHydro(requireContext(), connectWithHydroModel, "updateHydroPermission");
+                    } else {
+                        String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;
+                        if (hasHydroPermission.equals("1")) {
+                            hasHydroPermission = "0";
+                        } else {
+                            hasHydroPermission = "1";
+                        }
+                        ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, "0", customerId, "", hasHydroPermission);
+                        ((BaseActivity) requireActivity()).updateEnbridge(requireContext(), connectWithHydroModel, "updateEnbridgePermission");
+                    }
+
+                    dialog.dismiss();
+                })
+                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
+
     private boolean isCompleteInterview() {
         boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
         boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
@@ -716,6 +748,29 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     public void setUser(UserModel userModel) {
         setData();
+    }
+
+    public void setGreenButtonData(String hasHydroPermission, String hasEnbridgePermission) {
+        if (hasHydroPermission.equals("1")) {
+            oakvilleText1.setTextColor(getResources().getColor(R.color.white));
+            oakvilleText2.setTextColor(getResources().getColor(R.color.white));
+            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
+        } else {
+            oakvilleText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
+            oakvilleText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
+            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
+        }
+
+        if (hasEnbridgePermission.equals("1")) {
+            enbridgeText1.setTextColor(getResources().getColor(R.color.white));
+            enbridgeText2.setTextColor(getResources().getColor(R.color.white));
+            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
+        } else {
+            enbridgeText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
+            enbridgeText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
+            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
+        }
+
     }
 
     public void setFurnace(FurnaceAuditModel furnaceAuditModel) {

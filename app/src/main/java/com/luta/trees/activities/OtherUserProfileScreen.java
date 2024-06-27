@@ -475,8 +475,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
 
             titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
-            challengesTextView.setVisibility(View.GONE);
-            challngesInfoTv.setVisibility(View.GONE);
+            challengesTextView.setText(getResources().getString(R.string.str_survey));
+            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
 
             String quizText =
                     getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +

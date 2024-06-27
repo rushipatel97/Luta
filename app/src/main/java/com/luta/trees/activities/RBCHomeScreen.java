@@ -70,6 +70,7 @@ import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.CarbonNeutralModel;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -533,6 +534,28 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             flightModels = FlightModel.getFlight(jsonElement);
 
             counter();
+        } else if (apiTag.equalsIgnoreCase("updateHydroPermission")) {
+            String hasHydroPermission = userModel.hasHydroPermission;
+            if (hasHydroPermission.equals("1")) {
+                hasHydroPermission = "0";
+            } else {
+                hasHydroPermission = "1";
+            }
+            userModel.hasHydroPermission = hasHydroPermission;
+            if (impactFrag != null) {
+                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
+            }
+        } else if (apiTag.equalsIgnoreCase("updateEnbridgePermission")) {
+            String hasHydroPermission = userModel.hasEnbridgePermission;
+            if (hasHydroPermission.equals("1")) {
+                hasHydroPermission = "0";
+            } else {
+                hasHydroPermission = "1";
+            }
+            userModel.hasEnbridgePermission = hasHydroPermission;
+            if (impactFrag != null) {
+                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
+            }
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
             if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
@@ -779,6 +802,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     impactFrag.setFurnace(furnaceAuditModel);
                     impactFrag.setData(yeartodateModels);
                     impactFrag.setUser(userModel);
+                    if (Commons.isEcoShiftEnable()) {
+                        impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
+                    }
 
                     impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
                     impactFrag.setCarbonNeutral(carbonNeutralModel);

@@ -37,13 +37,13 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
     private RelativeLayout relCommunityHub;
     private RelativeLayout relQuizzes;
     private RelativeLayout relChallenges;
-    private RelativeLayout relTreePlanted;
+    private RelativeLayout relScoreSurvey;
     private TextView communityHubSubTitleTv;
     private TextView totalMonthlyDrawPointTv;
     private TextView quizzesSubTitleTv;
     private TextView challengesSubTitleTv;
     private TextView totalEarnPointsValueTv;
-    private TextView treePlantedSubTitleTv;
+    private TextView surveySubTitleTv;
     private TextView totalPointTv;
     private TextView prizeTv;
     private TextView noDataFound;
@@ -72,11 +72,11 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         relCommunityHub = findViewById(R.id.relCommunityHub);
         relQuizzes = findViewById(R.id.relQuizzes);
         relChallenges = findViewById(R.id.relChallenges);
-        relTreePlanted = findViewById(R.id.relTreePlanted);
+        relScoreSurvey = findViewById(R.id.relScoreSurvey);
         communityHubSubTitleTv = findViewById(R.id.communityHubSubTitleTv);
         quizzesSubTitleTv = findViewById(R.id.quizzesSubTitleTv);
         challengesSubTitleTv = findViewById(R.id.challengesSubTitleTv);
-        treePlantedSubTitleTv = findViewById(R.id.treePlantedSubTitleTv);
+        surveySubTitleTv = findViewById(R.id.surveySubTitleTv);
         totalPointTv = findViewById(R.id.totalPointTv);
         totalRedemPointTv = findViewById(R.id.totalRedemPointTv);
         noDataFound = findViewById(R.id.noDataFound);
@@ -123,8 +123,8 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
             TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
             titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
             TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
-            challengesTextView.setVisibility(View.GONE);
-            challngesInfoTv.setVisibility(View.GONE);
+            challengesTextView.setText(getResources().getString(R.string.str_survey));
+            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
         }
 
         changePwBottomSheet.setCancelable(true);
@@ -151,13 +151,25 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.contest_score));
                     quizzesSubTitleTv.setText(message);
                 }
-                if (userModel.challenge_score != 0) {
-                    totalEarendPoints = totalEarendPoints + userModel.challenge_score;
-                    relChallenges.setVisibility(View.VISIBLE);
-                    String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.challenge_score));
-                    challengesSubTitleTv.setText(message);
+                if (Commons.isEcoShiftEnable()) {
+                    if (userModel.survey_score != 0) {
+                        totalEarendPoints = totalEarendPoints + userModel.survey_score;
+                        relScoreSurvey.setVisibility(View.VISIBLE);
+                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.survey_score));
+                        surveySubTitleTv.setText(message);
+                    }
+
+                } else {
+                    if (userModel.challenge_score != 0) {
+                        totalEarendPoints = totalEarendPoints + userModel.challenge_score;
+                        relChallenges.setVisibility(View.VISIBLE);
+                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.challenge_score));
+                        challengesSubTitleTv.setText(message);
+                    }
                 }
-                if (userModel.emulative_score == 0 && userModel.contest_score == 0 && userModel.challenge_score == 0 && userModel.tree_plantation_score == 0) {
+
+                if (userModel.emulative_score == 0 && userModel.contest_score == 0 && (userModel.challenge_score == 0 ||
+                        userModel.survey_score == 0) && userModel.tree_plantation_score == 0) {
                     noDataFound.setVisibility(View.VISIBLE);
                     nextButton.setVisibility(View.GONE);
                     totalEarnPointsLayout.setVisibility(View.GONE);

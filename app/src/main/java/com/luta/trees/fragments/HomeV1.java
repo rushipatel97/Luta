@@ -23,6 +23,7 @@ import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DonationsScreen;
 import com.luta.trees.activities.EcoChampionPointsScreen;
+import com.luta.trees.activities.HomeConsultationEcoShiftActivity;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.PlacementScreen;
 import com.luta.trees.activities.RBCHomeScreen;
@@ -123,7 +124,8 @@ public class HomeV1 extends Fragment {
         });
 
         homeConsultationLayout.setOnClickListener(view -> {
-            Intent intent = new Intent(getActivity(), BookFreeHomeConsultation.class);
+            Intent intent = new Intent(getActivity(), HomeConsultationEcoShiftActivity.class);
+            intent.putExtra("userModel",userModel);
             startActivity(intent);
         });
 

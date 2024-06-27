@@ -85,16 +85,6 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
             startActivityForResult(intent, AUTOCOMPLETE_REQUEST_CODE);
         });
 
-        if (Commons.isEcoShiftEnable()) {
-            topOptions.setVisibility(View.GONE);
-            addressLineTwoText.setVisibility(View.GONE);
-            addressLineOneText.setVisibility(View.GONE);
-            addressLineOneEditText.setVisibility(View.GONE);
-            addressLineTwoEditText.setVisibility(View.GONE);
-            messageText.setVisibility(View.VISIBLE);
-            messageEditText.setVisibility(View.VISIBLE);
-        }
-
         phoneNumEditText.addTextChangedListener(new PhoneNumberFormattingTextWatcher("CA"));
         phoneNumEditText.setFilters(new InputFilter[]{filters, new InputFilter.LengthFilter(14)});
 
@@ -105,9 +95,6 @@ public class BookFreeHomeConsultation extends BaseActivity implements ResponseIn
         emailEditText.setText(LutaPreferences.getInstance().getPref().getString(Commons.email, ""));*/
 
         submitButton.setOnClickListener(view -> {
-            if (Commons.isEcoShiftEnable()) {
-                return;
-            }
 
             String nameString = nameEdtText.getText().toString().trim();
             String addressLineOneString = addressLineOneEditText.getText().toString().trim();

@@ -12,6 +12,7 @@ import java.util.ArrayList;
 
 public class InHomeConsultationModel implements Parcelable {
     public int id;
+    public int fk_user_id;
     public String name;
     public String email;
     public String address_line_1;
@@ -20,6 +21,7 @@ public class InHomeConsultationModel implements Parcelable {
     public String province;
     public String postal_code;
     public String phone_number;
+    public String message;
     public String best_time_to_contact;
     public String like_to_be_contacted;
 
@@ -34,6 +36,18 @@ public class InHomeConsultationModel implements Parcelable {
         this.phone_number = phone_number;
         this.best_time_to_contact = best_time_to_contact;
         this.like_to_be_contacted = like_to_be_contacted;
+    }
+
+    public InHomeConsultationModel(int fk_user_id, String name, String email, String address_line_1, String city, String province, String postal_code, String phone_number, String message) {
+        this.fk_user_id = fk_user_id;
+        this.name = name;
+        this.email = email;
+        this.address_line_1 = address_line_1;
+        this.city = city;
+        this.province = province;
+        this.postal_code = postal_code;
+        this.phone_number = phone_number;
+        this.message = message;
     }
 
     public InHomeConsultationModel() {
@@ -58,6 +72,7 @@ public class InHomeConsultationModel implements Parcelable {
 
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
+        fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
         name = Commons.getJsonString(jsonObject, "name");
         email = Commons.getJsonString(jsonObject, "email");
         address_line_1 = Commons.getJsonString(jsonObject, "address_line_1");
@@ -68,6 +83,7 @@ public class InHomeConsultationModel implements Parcelable {
         phone_number = Commons.getJsonString(jsonObject, "phone_number");
         best_time_to_contact = Commons.getJsonString(jsonObject, "best_time_to_contact");
         like_to_be_contacted = Commons.getJsonString(jsonObject, "like_to_be_contacted");
+        message = Commons.getJsonString(jsonObject, "message");
     }
 
     @Override
@@ -78,6 +94,7 @@ public class InHomeConsultationModel implements Parcelable {
     @Override
     public void writeToParcel(Parcel dest, int flags) {
         dest.writeInt(this.id);
+        dest.writeInt(this.fk_user_id);
         dest.writeString(this.name);
         dest.writeString(this.email);
         dest.writeString(this.address_line_1);
@@ -88,10 +105,12 @@ public class InHomeConsultationModel implements Parcelable {
         dest.writeString(this.phone_number);
         dest.writeString(this.best_time_to_contact);
         dest.writeString(this.like_to_be_contacted);
+        dest.writeString(this.message);
     }
 
     protected InHomeConsultationModel(Parcel in) {
         this.id = in.readInt();
+        this.fk_user_id = in.readInt();
         this.name = in.readString();
         this.email = in.readString();
         this.address_line_1 = in.readString();
@@ -102,6 +121,7 @@ public class InHomeConsultationModel implements Parcelable {
         this.phone_number = in.readString();
         this.best_time_to_contact = in.readString();
         this.like_to_be_contacted = in.readString();
+        this.message = in.readString();
     }
 
     public static final Parcelable.Creator<InHomeConsultationModel> CREATOR = new Parcelable.Creator<InHomeConsultationModel>() {

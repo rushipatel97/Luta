@@ -1,0 +1,183 @@
+package com.luta.trees.activities;
+
+import static com.luta.trees.utils.Commons.inhomeConsultation;
+import static com.luta.trees.utils.Commons.isFromCanada;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.EditText;
+import android.widget.ImageView;
+import android.widget.TextView;
+
+import com.google.gson.JsonElement;
+import com.luta.trees.R;
+import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.InHomeConsultationModel;
+import com.luta.trees.models.UserModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.NDSpinner;
+
+import java.util.ArrayList;
+
+public class HomeConsultationEcoShiftActivity extends BaseActivity implements ResponseInterface {
+    private TextView selectProvinceEditText;
+    private NDSpinner provinceSpinner;
+    private EditText nameEdtText;
+    private EditText addressLineOneEditText;
+    private EditText cityEditText;
+    private EditText postalCodeEditText;
+    private EditText phoneNumEditText;
+    private EditText emailEditText;
+    private EditText messageEditText;
+    private TextView submitButton;
+
+    private UserModel userModel;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_home_consultation_eco_shift);
+        init();
+    }
+
+    private void init() {
+        selectProvinceEditText = findViewById(R.id.selectProvinceEditText);
+        provinceSpinner = findViewById(R.id.provinceSpinner);
+        nameEdtText = findViewById(R.id.nameEdtText);
+        addressLineOneEditText = findViewById(R.id.addressLineOneEditText);
+        cityEditText = findViewById(R.id.cityEditText);
+        postalCodeEditText = findViewById(R.id.postalCodeEditText);
+        phoneNumEditText = findViewById(R.id.phoneNumEditText);
+        emailEditText = findViewById(R.id.emailEditText);
+        messageEditText = findViewById(R.id.messageEditText);
+        submitButton = findViewById(R.id.submitButton);
+        ImageView backIcon = findViewById(R.id.backIcon);
+        backIcon.setOnClickListener(v -> finish());
+
+        userModel = getIntent().getParcelableExtra("userModel");
+
+        ArrayList<String> provinces = new ArrayList<>();
+        provinces.add(getString(R.string.str_alberta));
+        provinces.add(getString(R.string.str_british_columbia));
+        provinces.add(getString(R.string.str_manitoba));
+        provinces.add(getString(R.string.str_new_brunswick));
+        provinces.add(getString(R.string.str_newfoundland_and_labrador));
+        provinces.add(getString(R.string.str_northwest_territories));
+        provinces.add(getString(R.string.str_nova_scotia));
+        provinces.add(getString(R.string.str_nunavut));
+        provinces.add(getString(R.string.str_ontario));
+        provinces.add(getString(R.string.str_prince_edward_island));
+        provinces.add(getString(R.string.str_quebec));
+        provinces.add(getString(R.string.str_saskatchewan));
+        provinces.add(getString(R.string.str_yukon));
+        provinces.add(getString(R.string.str_i_don_t_live_in_canada));
+
+        selectProvinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
+
+        ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, provinces);
+        spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+        provinceSpinner.setAdapter(spinnerAdapter);
+
+        provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            @Override
+            public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                selectProvinceEditText.setText(provinces.get(i));
+
+            }
+
+            @Override
+            public void onNothingSelected(AdapterView<?> adapterView) {
+
+            }
+        });
+
+        if (userModel.full_name != null) {
+            nameEdtText.setText(userModel.full_name);
+        }
+        if (userModel.city != null) {
+            cityEditText.setText(userModel.city);
+        }
+
+        if (userModel.province != null) {
+            selectProvinceEditText.setText(userModel.province);
+        }
+        if (userModel.postalcode != null && !userModel.postalcode.equals("0")) {
+            postalCodeEditText.setText(userModel.postalcode);
+        }
+        if (userModel.email_address != null) {
+            emailEditText.setText(userModel.email_address);
+        }
+        submitButton.setOnClickListener(v -> {
+            String nameString = nameEdtText.getText().toString().trim();
+            String addressLineOneString = addressLineOneEditText.getText().toString().trim();
+            String cityString = cityEditText.getText().toString().trim();
+            String provinceString = selectProvinceEditText.getText().toString().trim();
+            String postalCodeString = postalCodeEditText.getText().toString().trim();
+            String phoneNumString = phoneNumEditText.getText().toString().trim();
+            String emailString = emailEditText.getText().toString().trim();
+            String messageString = messageEditText.getText().toString().trim();
+
+            if (nameString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_name_string), false);
+                return;
+            }
+            if (addressLineOneString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_add_text), false);
+                return;
+            }
+            if (cityString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_city_text), false);
+                return;
+            }
+            if (provinceString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_province_text), false);
+                return;
+            }
+            if (postalCodeString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_code_text), false);
+                return;
+            }
+            if (phoneNumString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_ph_num), false);
+                return;
+            }
+            if (emailString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.enter_email), false);
+                return;
+            }
+
+            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+
+            InHomeConsultationModel inHomeConsultationModel = new InHomeConsultationModel();
+            inHomeConsultationModel.city = cityString;
+            inHomeConsultationModel.name = nameString;
+            inHomeConsultationModel.email = emailString;
+            inHomeConsultationModel.address_line_1 = addressLineOneString;
+            inHomeConsultationModel.province = provinceString;
+            inHomeConsultationModel.postal_code = postalCodeString;
+            inHomeConsultationModel.phone_number = phoneNumString;
+            inHomeConsultationModel.message = messageString;
+            inHomeConsultationModel.fk_user_id = userId;
+
+            addInHomeConsultation(this, inHomeConsultationModel, inhomeConsultation);
+        });
+    }
+
+    @Override
+    public void success(JsonElement jsonElement, String apiTag) {
+        if (apiTag.equalsIgnoreCase(inhomeConsultation)) {
+            Intent intent = new Intent(HomeConsultationEcoShiftActivity.this, ThankYouScreen.class);
+            intent.putExtra("isFromBooking", true);
+            startActivity(intent);
+            finish();
+        }
+    }
+}

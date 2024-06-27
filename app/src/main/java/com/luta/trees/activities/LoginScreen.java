@@ -224,6 +224,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 // Extract username and firstName
                 String emailString = userObject.getString("username");
                 String fullName = userObject.getString("firstName");
+                String customerId = userObject.getString("customerId");
 
                 if (emailString.contains("#")) {
                     emailString = emailString.split("#")[0];
@@ -239,6 +240,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 userModel.password = String.valueOf(Math.random());
                 userModel.refer_user_id = 0;
                 userModel.is_verified = "1";
+                userModel.hydro_customer_id = customerId;
 
                 signUpNewApiCall(this, userModel, "SignupApiCall");
 
