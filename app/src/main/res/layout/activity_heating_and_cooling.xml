@@ -62,14 +62,14 @@
                 android:orientation="horizontal">
 
                 <LinearLayout
+                    android:id="@+id/createlayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
-                    android:layout_marginEnd="10dp"
+                    android:layout_marginEnd="20dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 
                     <RelativeLayout
-                        android:id="@+id/createlayout"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginStart="10dp"
@@ -118,7 +118,6 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="190dp"
-                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 
@@ -186,11 +185,11 @@
                     android:background="@drawable/rounded_white_bg">
 
                     <RelativeLayout
+                        android:id="@+id/incentivesLayout"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:layout_marginStart="10dp"
                         android:layout_marginTop="10dp"
-                        android:id="@+id/incentivesLayout"
                         android:layout_marginEnd="15dp"
                         android:orientation="vertical">
 

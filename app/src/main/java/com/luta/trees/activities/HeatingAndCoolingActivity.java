@@ -4,7 +4,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -24,7 +26,7 @@ public class HeatingAndCoolingActivity extends BaseActivity {
 
     private void init() {
         ImageView backIcon = findViewById(R.id.backIcon);
-        RelativeLayout createlayout = findViewById(R.id.createlayout);
+        LinearLayout createlayout = findViewById(R.id.createlayout);
         RelativeLayout surveyLayout = findViewById(R.id.surveyLayout);
         RelativeLayout resourcesLayout = findViewById(R.id.resourcesLayout);
         RelativeLayout incentivesLayout = findViewById(R.id.incentivesLayout);
@@ -65,8 +67,10 @@ public class HeatingAndCoolingActivity extends BaseActivity {
             headerTv.setText(getResources().getString(R.string.heating_cooling));
         } else if (fromWhichScreen == 1) {
             headerTv.setText(getResources().getString(R.string.str_solar));
+            createlayout.setVisibility(View.GONE);
         } else if (fromWhichScreen == 2) {
             headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
+            createlayout.setVisibility(View.GONE);
         }
     }
 }

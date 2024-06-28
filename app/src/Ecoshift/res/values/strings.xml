@@ -254,7 +254,7 @@
     <string name="login_signup">Login/Signup</string>
     <string name="add_my_car">Add My Car</string>
     <string name="change_password">Change Password</string>
-    <string name="refer_a_friend">Refer a Colleague</string>
+    <string name="refer_a_friend">Refer a Friend</string>
     <string name="privacy_policy">Privacy Policy</string>
     <string name="faqs">FAQ</string>
     <string name="contact_us">Contact us</string>
@@ -1059,13 +1059,13 @@
     <string name="processed"> tree(s) was processed successfully.</string>
     <string name="invite">Invite</string>
     <string name="donation_info">An official donation receipt for income tax purposes will be issued by Rogers for donations of $20 or more.</string>
-    <string name="str_dynamic_link">https://rogersesgengager.page.link</string>
-    <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.trees.rogers</string>
-    <string name="str_android_package_name">com.trees.rogers</string>
-    <string name="str_ios_bundle_id">com.rogers.ios</string>
-    <string name="str_ios_store_id">6480523715</string>
-        <string name="str_ios_fallback_url">https://apps.apple.com/us/app/rogers-esg-engager/id6480523715</string>
-    <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/17122375751024.png</string>
+    <string name="str_dynamic_link">https://ecoshiftoakvillehydro.page.link</string>
+    <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.trees.ecoshift</string>
+    <string name="str_android_package_name">com.trees.ecoshift</string>
+    <string name="str_ios_bundle_id">com.ecoshift.ios</string>
+    <string name="str_ios_store_id">6503254492</string>
+    <string name="str_ios_fallback_url">https://apps.apple.com/us/app/ecoshift/id6503254492</string>
+    <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/1719573893ecoshift_app_store_icon.png</string>
 
     <string name="availabletojoin">Available To Participate</string>
     <string name="playandparticipate">Participate &amp; Win</string>

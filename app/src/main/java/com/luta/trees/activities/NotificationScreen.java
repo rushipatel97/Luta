@@ -44,14 +44,21 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
 
         recyclerView = findViewById(R.id.recyclerView);
         text = findViewById(R.id.text);
+        boolean isFromMyEnergyAlert = getIntent().getBooleanExtra("isFromMyEnergyAlert", false);
 
-        yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
-        furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
-        airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
-        userModel = getIntent().getParcelableExtra("userModel");
-        netImpact = getIntent().getDoubleExtra("netImpact", 0);
+        if (isFromMyEnergyAlert) {
+            TextView headerTextView = findViewById(R.id.headerTextView);
+            headerTextView.setText(getResources().getString(R.string.str_my_energy_alert2));
+            listAlertV1(this, Commons.listAlerts);
+        } else {
+            yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
+            furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
+            airConditionAuditModel = getIntent().getParcelableExtra("airConditionAuditModel");
+            userModel = getIntent().getParcelableExtra("userModel");
+            netImpact = getIntent().getDoubleExtra("netImpact", 0);
+            listAlert(this, Commons.listAlerts);
+        }
 
-        listAlert(this, Commons.listAlerts);
         readallmessages(this, "");
     }
 

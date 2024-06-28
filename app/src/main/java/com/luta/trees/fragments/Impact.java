@@ -57,6 +57,7 @@ import com.luta.trees.activities.FurnaceCalculator;
 import com.luta.trees.activities.HeatingAndCoolingActivity;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
+import com.luta.trees.activities.NotificationScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.RedeemGHGCoins;
 import com.luta.trees.baseclass.BaseActivity;
@@ -117,6 +118,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private ScrollView mainImpactScrollLayout;
     private LinearLayout eVehiclesEnergyLayout;
     private LinearLayout solarEnergyLayout;
+    private LinearLayout myEnergyAlert;
     private LinearLayout heatingAndCoolingEnergyLayout;
     private LinearLayout oakvilleHydroLayout;
     private LinearLayout connectWithOakvilaLayout;
@@ -294,6 +296,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         energyMainScrollLayout = view.findViewById(R.id.energyMainScrollLayout);
         eVehiclesEnergyLayout = view.findViewById(R.id.eVehiclesEnergyLayout);
         solarEnergyLayout = view.findViewById(R.id.solarEnergyLayout);
+        myEnergyAlert = view.findViewById(R.id.myEnergyAlert);
         heatingAndCoolingEnergyLayout = view.findViewById(R.id.heatingAndCoolingEnergyLayout);
         oakvilleHydroLayout = view.findViewById(R.id.oakvilleHydroLayout);
         enbridgeLayout = view.findViewById(R.id.enbridgeLayout);
@@ -356,7 +359,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
             showConnectHydroAlert(true);
         });
         enbridgeLayout.setOnClickListener(view -> {
-           // showConnectHydroAlert(false);
+            // showConnectHydroAlert(false);
+        });
+        myEnergyAlert.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), NotificationScreen.class);
+            intent.putExtra("isFromMyEnergyAlert", true);
+            startActivity(intent);
         });
 
         heatingAndCoolingEnergyLayout.setOnClickListener(view -> {

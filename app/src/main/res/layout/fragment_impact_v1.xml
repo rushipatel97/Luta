@@ -788,7 +788,6 @@
                     android:id="@+id/solarEnergyLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
-                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 
@@ -861,7 +860,6 @@
                     android:id="@+id/myEnergyAlert"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
-                    android:layout_marginEnd="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 

@@ -26,6 +26,7 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
 
     private Context context;
     private ArrayList<SurveyHeatCoolModel> models;
+    private OnItemSelectedListener listener;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -70,9 +71,14 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
         }
     }
 
-    public AdapterSurveyHeatCool(Context context, ArrayList<SurveyHeatCoolModel> models) {
+    public AdapterSurveyHeatCool(Context context, ArrayList<SurveyHeatCoolModel> models, OnItemSelectedListener listener) {
         this.context = context;
         this.models = models;
+        this.listener = listener;
+    }
+
+    public interface OnItemSelectedListener {
+        void onItemSelected(int id, String selectedAnswerNumber);
     }
 
     @NonNull
@@ -120,15 +126,35 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
                 holder.queFourthOption.setVisibility(View.GONE);
             }
 
+            if (holder.queFirstOption.getVisibility() == View.VISIBLE) {
+                listener.onItemSelected(model.id, model.option_1);
+            }
+
             holder.recomSelectionFirstTv.setText(model.option_1);
             holder.recomSelectionSecondTv.setText(model.option_2);
             holder.recomSelectionThirdTv.setText(model.option_3);
             holder.recomSelectionFourthTv.setText(model.option_4);
 
-            holder.queFirstOption.setOnClickListener(v -> selectOption(1, holder, context));
-            holder.queSecondOption.setOnClickListener(v -> selectOption(2, holder, context));
-            holder.queThirdOption.setOnClickListener(v -> selectOption(3, holder, context));
-            holder.queFourthOption.setOnClickListener(v -> selectOption(4, holder, context));
+            holder.queFirstOption.setOnClickListener(v -> {
+                listener.onItemSelected(model.id, model.option_1);
+
+                selectOption(1, holder, context);
+            });
+            holder.queSecondOption.setOnClickListener(v -> {
+                listener.onItemSelected(model.id, model.option_2);
+
+                selectOption(2, holder, context);
+            });
+            holder.queThirdOption.setOnClickListener(v -> {
+                listener.onItemSelected(model.id, model.option_3);
+
+                selectOption(3, holder, context);
+            });
+            holder.queFourthOption.setOnClickListener(v -> {
+                listener.onItemSelected(model.id, model.option_4);
+
+                selectOption(4, holder, context);
+            });
 
         } else {
             holder.queOneOptionLayout.setVisibility(View.GONE);
@@ -141,6 +167,8 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
             holder.financeUpgradeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+                    listener.onItemSelected(model.id, spinnerArrayList.get(i));
+
                     holder.financeUpgradeTv.setText(spinnerArrayList.get(i));
                 }
 

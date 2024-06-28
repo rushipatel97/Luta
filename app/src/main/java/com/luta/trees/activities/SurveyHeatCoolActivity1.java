@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -13,18 +14,22 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSurveyHeatCool;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.SurveyAnswerModel;
 import com.luta.trees.models.SurveyHeatCoolModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 import java.util.Iterator;
 
-public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInterface {
+public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInterface, AdapterSurveyHeatCool.OnItemSelectedListener {
 
     private RecyclerView surveyRv;
     private TextView nextButton;
     private TextView noDataFoundTv;
     private TextView titleTv;
     private ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelMainArrayList = new ArrayList<>();
+    private ArrayList<SurveyAnswerModel> answerModelList = new ArrayList<>();
     private int currentStep = 1;
     private int fromWhichScreen = 0;
 
@@ -62,13 +67,17 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 }
             }
             if (!surveyHeatCoolModelList.isEmpty()) {
-                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList);
+                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList, this);
                 LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
                 surveyRv.setLayoutManager(linearLayout);
                 surveyRv.setAdapter(adapterSurveyHeatCool);
             } else {
-                showMessage("Data saved!");
-                finish();
+                if (!answerModelList.isEmpty()) {
+                    surveyAnswerSubmission(this, answerModelList, "surveyAnswerSubmit");
+                } else {
+                    showMessage(getResources().getString(R.string.str_select_your_answer));
+                }
+
             }
         });
         fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
@@ -122,7 +131,7 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                     titleTv.setText(getResources().getString(R.string.str_create_view_recom));
                 }
 
-                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList);
+                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList, this);
                 LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
                 surveyRv.setLayoutManager(linearLayout);
                 surveyRv.setAdapter(adapterSurveyHeatCool);
@@ -132,6 +141,33 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 surveyRv.setVisibility(View.GONE);
                 noDataFoundTv.setVisibility(View.VISIBLE);
             }
+        } else if (apiTag.equalsIgnoreCase("surveyAnswerSubmit")) {
+            showMessage("Survey Completed");
+            finish();
         }
+    }
+
+    @Override
+    public void onItemSelected(int id, String selectedAnswerNumber) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        boolean isUpdate = false;
+        if (answerModelList.size() > 0) {
+            for (SurveyAnswerModel item : answerModelList) {
+                if (item.fk_survey_question_id == id) {
+                    isUpdate = true;
+                    item.user_submitted_answer = selectedAnswerNumber;
+                    break;
+                }
+            }
+            if (!isUpdate) {
+                SurveyAnswerModel surveyAnswerModel = new SurveyAnswerModel(userId, id, selectedAnswerNumber);
+                answerModelList.add(surveyAnswerModel);
+            }
+        } else {
+            SurveyAnswerModel surveyAnswerModel = new SurveyAnswerModel(userId, id, selectedAnswerNumber);
+            answerModelList.add(surveyAnswerModel);
+        }
+        Log.e("checkAnswerModel", ": " + answerModelList);
+
     }
 }

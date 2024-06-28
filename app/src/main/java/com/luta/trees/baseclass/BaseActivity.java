@@ -99,6 +99,7 @@ import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.RedemEcoChampRequestModel;
 import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.ReportUserModel;
+import com.luta.trees.models.SurveyAnswerModel;
 import com.luta.trees.models.TestDriveModel;
 import com.luta.trees.models.UserCarModel;
 import com.luta.trees.models.UserModel;
@@ -303,6 +304,15 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             Call<JsonElement> call = apiService.getserviceCall("user/listalert", authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+    public void listAlertV1(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String language = Commons.getSystemLanguage();
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("user/listalertv1", authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -941,6 +951,15 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.postDailyEngagement("averagedailytravel", dailyEngagementModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+    public void surveyAnswerSubmission(Context context, ArrayList<SurveyAnswerModel> surveyAnswerModelList, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postSurveyAnswer("surveyquestion/answer", surveyAnswerModelList, authToken, language);
             servicecall(context, call, tag);
         }
     }
