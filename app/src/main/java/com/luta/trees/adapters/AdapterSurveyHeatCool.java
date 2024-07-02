@@ -126,8 +126,26 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
                 holder.queFourthOption.setVisibility(View.GONE);
             }
 
-            if (holder.queFirstOption.getVisibility() == View.VISIBLE) {
+            if (model.userAnswers == null && holder.queFirstOption.getVisibility() == View.VISIBLE) {
                 listener.onItemSelected(model.id, model.option_1);
+            } else {
+                if (model.userAnswers.user_submitted_answer.equals(model.option_1)) {
+                    listener.onItemSelected(model.id, model.option_1);
+
+                    selectOption(1, holder, context);
+                } else if (model.userAnswers.user_submitted_answer.equals(model.option_2)) {
+                    listener.onItemSelected(model.id, model.option_2);
+
+                    selectOption(2, holder, context);
+                } else if (model.userAnswers.user_submitted_answer.equals(model.option_3)) {
+                    listener.onItemSelected(model.id, model.option_3);
+
+                    selectOption(3, holder, context);
+                } else if (model.userAnswers.user_submitted_answer.equals(model.option_4)) {
+                    listener.onItemSelected(model.id, model.option_4);
+
+                    selectOption(4, holder, context);
+                }
             }
 
             holder.recomSelectionFirstTv.setText(model.option_1);
@@ -164,6 +182,16 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
             ArrayAdapter<String> spinnerAdapter1 = new ArrayAdapter<>(context, R.layout.activity_spinner, spinnerArrayList);
             spinnerAdapter1.setDropDownViewResource(R.layout.activity_spinner);
             holder.financeUpgradeSpinner.setAdapter(spinnerAdapter1);
+
+            if (model.userAnswers != null) {
+                for (int i = 0; i <= spinnerArrayList.size(); i++) {
+                    if (model.userAnswers.user_submitted_answer.equals(spinnerArrayList.get(i))) {
+                        holder.financeUpgradeSpinner.setSelection(i);
+                        break;
+                    }
+                }
+            }
+
             holder.financeUpgradeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {

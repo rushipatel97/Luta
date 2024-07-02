@@ -24,6 +24,15 @@ public class SurveyAnswerModel {
 
     }
 
+    public static SurveyAnswerModel getUserAnswer(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            SurveyAnswerModel dealsModel = new SurveyAnswerModel();
+            dealsModel.decodeJson(jsonElement.getAsJsonObject());
+            return dealsModel;
+        }
+        return null;
+    }
+
     public static ArrayList<SurveyAnswerModel> surveyAnswerModelList(JsonElement jsonElement) {
         ArrayList<SurveyAnswerModel> redemOptionModels = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {

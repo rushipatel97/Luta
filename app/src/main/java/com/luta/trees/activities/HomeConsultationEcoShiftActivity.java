@@ -102,16 +102,14 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         if (userModel.full_name != null) {
             nameEdtText.setText(userModel.full_name);
         }
-        if (userModel.city != null) {
+        if (userModel.city != null && !userModel.city.equals("0")) {
             cityEditText.setText(userModel.city);
         }
 
         if (userModel.province != null) {
             selectProvinceEditText.setText(userModel.province);
         }
-        if (userModel.postalcode != null && !userModel.postalcode.equals("0")) {
-            postalCodeEditText.setText(userModel.postalcode);
-        }
+
         if (userModel.email_address != null) {
             emailEditText.setText(userModel.email_address);
         }
@@ -129,26 +127,12 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
                 Commons.showSnackbar(this, getString(R.string.enter_name_string), false);
                 return;
             }
-            if (addressLineOneString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, getString(R.string.enter_add_text), false);
-                return;
-            }
-            if (cityString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, getString(R.string.enter_city_text), false);
-                return;
-            }
-            if (provinceString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, getString(R.string.enter_province_text), false);
-                return;
-            }
-            if (postalCodeString.equalsIgnoreCase("")) {
-                Commons.showSnackbar(this, getString(R.string.enter_code_text), false);
-                return;
-            }
+
             if (phoneNumString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(this, getString(R.string.enter_ph_num), false);
                 return;
             }
+
             if (emailString.equalsIgnoreCase("")) {
                 Commons.showSnackbar(this, getString(R.string.enter_email), false);
                 return;

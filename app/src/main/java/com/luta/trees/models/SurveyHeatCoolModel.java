@@ -22,6 +22,7 @@ public class SurveyHeatCoolModel {
     public String step;
     public String type;
     public String is_for_recommendation;
+    public SurveyAnswerModel userAnswers;
 
     public static ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList(JsonElement jsonElement) {
         ArrayList<SurveyHeatCoolModel> redemOptionModels = new ArrayList<>();
@@ -49,5 +50,11 @@ public class SurveyHeatCoolModel {
         type = Commons.getJsonString(jsonObject, "type");
         is_for_recommendation = Commons.getJsonString(jsonObject, "is_for_recommendation");
         option_type = Commons.getJsonString(jsonObject, "option_type");
+
+        JsonObject userAnswersTemp = Commons.getJsonObject(jsonObject, "userAnswers");
+
+        if (userAnswersTemp != null) {
+            userAnswers = SurveyAnswerModel.getUserAnswer(userAnswersTemp);
+        }
     }
 }
