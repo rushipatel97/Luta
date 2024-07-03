@@ -1205,6 +1205,7 @@
     <string name="str_sustainability">Sustainability</string>
     <string name="str_message">Message</string>
     <string name="str_enter_message">Enter Message</string>
+    <string name="str_survey_not_found">You have already taken this survey</string>
     <string name="str_remove_permission">Are you sure you want to remove this permission?</string>
     <string name="str_connect_green_button_data_text">Connect your green button data for personalized energy insights and alerts from EcoShift?</string>
 </resources>

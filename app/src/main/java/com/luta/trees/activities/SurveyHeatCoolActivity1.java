@@ -140,6 +140,10 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 nextButton.setVisibility(View.GONE);
                 surveyRv.setVisibility(View.GONE);
                 noDataFoundTv.setVisibility(View.VISIBLE);
+
+                if (isFromSurvey) {
+                    noDataFoundTv.setText(getResources().getString(R.string.str_survey_not_found));
+                }
             }
         } else if (apiTag.equalsIgnoreCase("surveyAnswerSubmit")) {
             showMessage("Survey Completed");

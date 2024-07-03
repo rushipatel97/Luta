@@ -418,7 +418,8 @@
                     android:layout_height="0.6dp"
                     android:layout_below="@id/privacyPolicyText"
                     android:layout_marginStart="10dp"
-                    android:background="@color/hint" />
+                    android:background="@color/hint"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/termsAndCondiText"
@@ -430,7 +431,8 @@
                     android:paddingStart="10dp"
                     android:text="@string/terms_conditions"
                     android:textColor="@color/textGrey"
-                    android:textSize="13dp" />
+                    android:textSize="13dp"
+                    android:visibility="gone" />
 
                 <ImageView
                     android:layout_width="45dp"
@@ -439,6 +441,7 @@
                     android:layout_alignParentEnd="true"
                     android:padding="16.5dp"
                     android:src="@drawable/left_right"
+                    android:visibility="gone"
                     app:tint="@color/iconInactiveColor" />
 
                 <TextView

@@ -206,6 +206,35 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     }
                     InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();
+                } else if (Commons.isEcoShiftEnable()) {
+                    pdfView.setVisibility(View.GONE);
+                    myWebView.setVisibility(View.VISIBLE);
+
+                    String language = Commons.getSystemLanguage();
+                    String url = "https://www.oakvillehydro.com/privacy";
+                    if (language.equalsIgnoreCase("fr")) {
+                        url = "https://www.oakvillehydro.com/privacy";
+                    }
+
+                    titleText.setText(getString(R.string.privacy_policy));
+
+                    myWebView.getSettings().setJavaScriptEnabled(true);
+                    myWebView.setWebViewClient(new WebViewClient() {
+
+                        @Override
+                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                            super.onPageStarted(view, url, favicon);
+                        }
+
+                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            super.onPageFinished(view, url);
+
+                        }
+                    });
+
+                    myWebView.loadUrl(url);
                 } else {
                     String language = Commons.getSystemLanguage();
                     String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
