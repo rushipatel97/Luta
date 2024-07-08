@@ -15,6 +15,10 @@ public class SurveyHeatCoolModel {
     public String question_title;
     public String option_type;
     public String option_1;
+    public String option_text_1;
+    public String option_text_2;
+    public String option_text_3;
+    public String option_text_4;
     public String option_2;
     public String option_3;
     public String option_4;
@@ -46,6 +50,10 @@ public class SurveyHeatCoolModel {
         option_2 = Commons.getJsonString(jsonObject, "option_2");
         option_3 = Commons.getJsonString(jsonObject, "option_3");
         option_4 = Commons.getJsonString(jsonObject, "option_4");
+        option_text_1 = Commons.getJsonString(jsonObject, "option_text_1");
+        option_text_2 = Commons.getJsonString(jsonObject, "option_text_2");
+        option_text_3 = Commons.getJsonString(jsonObject, "option_text_3");
+        option_text_4 = Commons.getJsonString(jsonObject, "option_text_4");
         step = Commons.getJsonString(jsonObject, "step");
         type = Commons.getJsonString(jsonObject, "type");
         is_for_recommendation = Commons.getJsonString(jsonObject, "is_for_recommendation");

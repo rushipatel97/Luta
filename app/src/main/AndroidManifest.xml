@@ -48,6 +48,10 @@
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
         <activity
+            android:name=".activities.RecommendadtionListActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
+        <activity
             android:name=".activities.HomeConsultationEcoShiftActivity"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar" />

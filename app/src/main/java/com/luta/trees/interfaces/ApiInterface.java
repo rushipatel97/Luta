@@ -24,6 +24,7 @@ import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
+import com.luta.trees.models.RecommendationAnswerModel;
 import com.luta.trees.models.RedemEcoChampRequestModel;
 import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.ReportUserModel;
@@ -152,6 +153,8 @@ public interface ApiInterface {
     Call<JsonElement> postDailyEngagement(@Url String url, @Body ArrayList<AverageEngagementModel> dailyEngagementModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
     @POST
     Call<JsonElement> postSurveyAnswer(@Url String url, @Body ArrayList<SurveyAnswerModel> surveyAnswerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+    @POST
+    Call<JsonElement> postRecommendationAnswer(@Url String url, @Body RecommendationAnswerModel recommendationAnswerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> updateUser(@Url String url, @Body UserModel userModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

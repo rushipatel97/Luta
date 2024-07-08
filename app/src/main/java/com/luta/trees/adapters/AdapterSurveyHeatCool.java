@@ -2,11 +2,14 @@ package com.luta.trees.adapters;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
@@ -42,11 +45,13 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
         private LinearLayout queThirdOption;
         private LinearLayout queFourthOption;
         private RelativeLayout queSecondOptionSelectionLayout;
+        private RelativeLayout queThreeOptionSelectionLayout;
         private ImageView recomSelectionFirstIv;
         private ImageView recomSelectionSecondIv;
         private ImageView recomSelectionThirdIv;
         private ImageView recomSelectionFourthIv;
         private NDSpinner financeUpgradeSpinner;
+        private EditText itemEdtText;
 
 
         MyViewHolder(View view) {
@@ -62,12 +67,14 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
             recomSelectionFourthIv = view.findViewById(R.id.recomSelectionFourthIv);
             recomSelectionFourthTv = view.findViewById(R.id.recomSelectionFourthTv);
             queSecondOptionSelectionLayout = view.findViewById(R.id.queSecondOptionSelectionLayout);
+            queThreeOptionSelectionLayout = view.findViewById(R.id.queThreeOptionSelectionLayout);
             financeUpgradeSpinner = view.findViewById(R.id.financeUpgradeSpinner);
             financeUpgradeTv = view.findViewById(R.id.financeUpgradeTv);
             queFirstOption = view.findViewById(R.id.queFirstOption);
             queSecondOption = view.findViewById(R.id.queSecondOption);
             queThirdOption = view.findViewById(R.id.queThirdOption);
             queFourthOption = view.findViewById(R.id.queFourthOption);
+            itemEdtText = view.findViewById(R.id.itemEdtText);
         }
     }
 
@@ -108,6 +115,7 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
             holder.queFourthOption.setVisibility(View.VISIBLE);
 
             holder.queSecondOptionSelectionLayout.setVisibility(View.GONE);
+            holder.queThreeOptionSelectionLayout.setVisibility(View.GONE);
 
             if (model.option_1.isEmpty()) {
                 holder.recomSelectionFirstTv.setVisibility(View.GONE);
@@ -174,8 +182,9 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
                 selectOption(4, holder, context);
             });
 
-        } else {
+        } else if (model.option_type.equalsIgnoreCase("1")) {
             holder.queOneOptionLayout.setVisibility(View.GONE);
+            holder.queThreeOptionSelectionLayout.setVisibility(View.GONE);
             holder.queSecondOptionSelectionLayout.setVisibility(View.VISIBLE);
             ArrayList<String> spinnerArrayList = new ArrayList<>(Arrays.asList(model.option_1.split(",")));
 
@@ -203,6 +212,25 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
                 @Override
                 public void onNothingSelected(AdapterView<?> adapterView) {
 
+                }
+            });
+        } else if (model.option_type.equalsIgnoreCase("2")) {
+            holder.queOneOptionLayout.setVisibility(View.GONE);
+            holder.queThreeOptionSelectionLayout.setVisibility(View.VISIBLE);
+            holder.queSecondOptionSelectionLayout.setVisibility(View.GONE);
+            listener.onItemSelected(model.id, "");
+            holder.itemEdtText.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    listener.onItemSelected(model.id, s.toString());
                 }
             });
         }

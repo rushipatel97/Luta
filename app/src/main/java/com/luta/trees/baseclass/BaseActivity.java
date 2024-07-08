@@ -96,6 +96,7 @@ import com.luta.trees.models.OnBoardingPostModel;
 import com.luta.trees.models.PostModel;
 import com.luta.trees.models.ProofPurchaseModel;
 import com.luta.trees.models.QuestionModel;
+import com.luta.trees.models.RecommendationAnswerModel;
 import com.luta.trees.models.RedemEcoChampRequestModel;
 import com.luta.trees.models.RedemRequestModel;
 import com.luta.trees.models.ReportUserModel;
@@ -307,6 +308,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void listAlertV1(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String language = Commons.getSystemLanguage();
@@ -347,6 +349,7 @@ public class BaseActivity extends AppCompatActivity {
 
         }
     }
+
     public void updateHydro(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
         if (context != null && !isDestroyed()) {
             String language = Commons.getSystemLanguage();
@@ -356,6 +359,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void updateEnbridge(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
         if (context != null && !isDestroyed()) {
             String language = Commons.getSystemLanguage();
@@ -821,7 +825,7 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void getSurveyQuestionsByType(Context context, String type,  String tag) {
+    public void getSurveyQuestionsByType(Context context, String type, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -954,12 +958,23 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void surveyAnswerSubmission(Context context, ArrayList<SurveyAnswerModel> surveyAnswerModelList, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.postSurveyAnswer("surveyquestion/answerv1", surveyAnswerModelList, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void recommendationAnswerSubmission(Context context, RecommendationAnswerModel recommendationAnswerModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postRecommendationAnswer("user/getRecommendation", recommendationAnswerModel, authToken, language);
             servicecall(context, call, tag);
         }
     }
