@@ -192,15 +192,6 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
             spinnerAdapter1.setDropDownViewResource(R.layout.activity_spinner);
             holder.financeUpgradeSpinner.setAdapter(spinnerAdapter1);
 
-            if (model.userAnswers != null) {
-                for (int i = 0; i <= spinnerArrayList.size(); i++) {
-                    if (model.userAnswers.user_submitted_answer.equals(spinnerArrayList.get(i))) {
-                        holder.financeUpgradeSpinner.setSelection(i);
-                        break;
-                    }
-                }
-            }
-
             holder.financeUpgradeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
@@ -214,11 +205,28 @@ public class AdapterSurveyHeatCool extends RecyclerView.Adapter<AdapterSurveyHea
 
                 }
             });
+
+            if (model.userAnswers != null) {
+                for (int i = 0; i <= spinnerArrayList.size(); i++) {
+                    if (model.userAnswers.user_submitted_answer.equals(spinnerArrayList.get(i))) {
+                        holder.financeUpgradeSpinner.setSelection(i);
+                        break;
+                    }
+                }
+            }
+
         } else if (model.option_type.equalsIgnoreCase("2")) {
             holder.queOneOptionLayout.setVisibility(View.GONE);
             holder.queThreeOptionSelectionLayout.setVisibility(View.VISIBLE);
             holder.queSecondOptionSelectionLayout.setVisibility(View.GONE);
-            listener.onItemSelected(model.id, "");
+
+            if (model.userAnswers != null && !model.userAnswers.user_submitted_answer.isEmpty()) {
+                holder.itemEdtText.setText(model.userAnswers.user_submitted_answer);
+                listener.onItemSelected(model.id, model.userAnswers.user_submitted_answer);
+            } else {
+                listener.onItemSelected(model.id, "");
+            }
+
             holder.itemEdtText.addTextChangedListener(new TextWatcher() {
                 @Override
                 public void beforeTextChanged(CharSequence s, int start, int count, int after) {

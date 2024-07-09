@@ -543,6 +543,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
             userModel.hasHydroPermission = hasHydroPermission;
             if (impactFrag != null) {
+                if (userModel.hasHydroPermission.equals("0")) {
+                    showMessage(getResources().getString(R.string.str_successfully_disconnected));
+                }
                 impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
             }
         } else if (apiTag.equalsIgnoreCase("updateEnbridgePermission")) {
