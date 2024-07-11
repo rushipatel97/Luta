@@ -4,9 +4,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.BulletSpan;
+import android.text.style.LeadingMarginSpan;
 import android.widget.ImageView;
 import android.widget.TextView;
 
+import com.bumptech.glide.Glide;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonParser;
@@ -18,14 +23,16 @@ import org.json.JSONObject;
 
 public class RecommendadtionListActivity extends BaseActivity {
     private ImageView backIcon;
-    private TextView itemTv;
+    private TextView titleTv,subTitleTv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recommendadtion_list);
         backIcon = findViewById(R.id.backIcon);
-        itemTv = findViewById(R.id.itemTv);
+        titleTv = findViewById(R.id.titleTv);
+        subTitleTv = findViewById(R.id.subTitleTv);
+        ImageView itemImageView = findViewById(R.id.itemImageView);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -44,36 +51,26 @@ public class RecommendadtionListActivity extends BaseActivity {
                 JSONObject subTitleObject = subTitleArray.getJSONObject(i);
                 subTitles[i] = subTitleObject.getString("title");
             }
-            itemTv.setText(title);
+
+            Glide.with(this).load(image).placeholder(R.drawable.treecanada_logo).into(itemImageView);
+            titleTv.setText(title);
+
+            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
+            int bulletGapWidth = 10;
+
+            for (String s : subTitles) {
+                int start = spannableStringBuilder.length();
+                spannableStringBuilder.append(s).append("\n");
+                int end = spannableStringBuilder.length();
+                spannableStringBuilder.setSpan(new BulletSpan(bulletGapWidth), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                spannableStringBuilder.setSpan(new LeadingMarginSpan.Standard(bulletGapWidth), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            }
+
+            subTitleTv.setText(spannableStringBuilder);
 
         } catch (Exception e) {
             e.printStackTrace();
         }
-        /*JsonArray jsonArray = JsonParser.parseString(jsonString).getAsJsonArray();
-
-        // Create a StringBuilder to construct the formatted string
-        if (jsonArray.isEmpty()) {
-            return;
-        }
-
-        StringBuilder formattedString = new StringBuilder();
-        String title = jsonArray.get(0).getAsString();
-
-        // Add the first line
-        formattedString.append("1. " + title + "\n");
-        if (jsonArray.size() > 0) {
-            // Iterate through the JSON array and format each element
-            for (int i = 1; i < jsonArray.size(); i++) {
-                JsonElement element = jsonArray.get(i);
-                formattedString.append("  ")
-                        .append((char) ('a' + i - 1))
-                        .append(". ")
-                        .append(element.getAsString())
-                        .append("\n");
-            }
-        }
-
-        itemTv.setText(formattedString);*/
 
 
     }

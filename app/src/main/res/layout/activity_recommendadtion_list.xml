@@ -54,17 +54,48 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
+            <RelativeLayout
+                android:id="@+id/topOptionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp">
+
+                <ImageView
+                    android:id="@+id/itemImageView"
+                    android:layout_width="120dp"
+                    android:layout_height="70dp"
+                    android:layout_marginStart="15dp"
+                    android:scaleType="centerCrop" />
+
+                <TextView
+                    android:id="@+id/titleTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginEnd="15dp"
+                    android:layout_toEndOf="@id/itemImageView"
+                    android:fontFamily="@font/poppins_medium"
+                    android:lineSpacingExtra="2dp"
+                    android:text="@string/heating_cooling"
+                    android:textColor="@color/black"
+                    android:textSize="17dp" />
+            </RelativeLayout>
+
             <TextView
-                android:id="@+id/itemTv"
+                android:id="@+id/subTitleTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_below="@id/topOptionLayout"
                 android:layout_marginStart="15dp"
-                android:layout_marginTop="20dp"
-                android:fontFamily="@font/poppins_medium"
-                android:lineSpacingExtra="2dp"
+                android:layout_marginTop="30dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:lineSpacingExtra="7dp"
                 android:text="@string/heating_cooling"
                 android:textColor="@color/black"
-                android:textSize="17dp" />
+                android:textSize="15dp" />
+
         </RelativeLayout>
     </ScrollView>
 </RelativeLayout>
