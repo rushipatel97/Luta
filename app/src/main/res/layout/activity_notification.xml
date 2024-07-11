@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -27,9 +28,9 @@
             android:id="@+id/backIcon"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_centerVertical="true"
             android:contentDescription="@string/app_name"
             android:padding="11dp"
-            android:layout_centerVertical="true"
             android:rotation="180"
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
@@ -41,12 +42,101 @@
             android:background="@color/grey" />
     </RelativeLayout>
 
+    <RelativeLayout
+        android:id="@+id/topOptionLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
+        android:layout_marginTop="10dp"
+        android:visibility="gone">
+
+        <RelativeLayout
+            android:id="@+id/vacationModeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="15dp"
+            tools:ignore="UseSwitchCompatOrMaterialXml">
+
+            <TextView
+                android:id="@+id/vacationTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/str_vacation_mode"
+                android:textColor="@color/black"
+                android:textSize="15.5dp" />
+
+            <ImageView
+                android:id="@+id/infoVacationIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@+id/vacationTextView"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/info"
+                app:tint="@color/headerbackground" />
+
+            <Switch
+                android:id="@+id/vacationSwitchToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:shadowColor="@color/red" />
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/energySpikeModeLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/vacationModeLayout"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            tools:ignore="UseSwitchCompatOrMaterialXml">
+
+            <TextView
+                android:id="@+id/energySpikeTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/str_energy_spike_alert"
+                android:textColor="@color/black"
+                android:textSize="15.5dp" />
+
+            <ImageView
+                android:id="@+id/infoEnergySpikeIcon"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10dp"
+                android:layout_toEndOf="@+id/energySpikeTextView"
+                android:contentDescription="@string/app_name"
+                android:src="@drawable/info"
+                app:tint="@color/headerbackground" />
+
+            <Switch
+                android:id="@+id/energySpikeSwitchToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10dp"
+                android:shadowColor="@color/red" />
+        </RelativeLayout>
+    </RelativeLayout>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
+        android:layout_below="@+id/topOptionLayout"
         android:layout_marginTop="10dp"
-        android:layout_below="@+id/topLayout"
         android:overScrollMode="never" />
 
     <TextView
@@ -57,11 +147,11 @@
         android:layout_marginStart="20dp"
         android:layout_marginTop="10dp"
         android:layout_marginEnd="20dp"
-        android:visibility="gone"
         android:fontFamily="@font/poppins_regular"
         android:gravity="center"
         android:text="@string/no_notifications"
         android:textColor="@color/textGreyy"
-        android:textSize="16dp"/>
+        android:textSize="16dp"
+        android:visibility="gone" />
 </RelativeLayout>
 

@@ -13,6 +13,9 @@ import com.google.gson.JsonParser;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
 public class RecommendadtionListActivity extends BaseActivity {
     private ImageView backIcon;
     private TextView itemTv;
@@ -30,7 +33,23 @@ public class RecommendadtionListActivity extends BaseActivity {
 
         Intent intent = getIntent();
         String jsonString = intent.getStringExtra("jsonString");
-        JsonArray jsonArray = JsonParser.parseString(jsonString).getAsJsonArray();
+        try {
+            JSONObject jsonObject = new JSONObject(jsonString);
+            String title = jsonObject.getString("title");
+            String image = jsonObject.getString("images");
+
+            JSONArray subTitleArray = jsonObject.getJSONArray("sub_title");
+            String[] subTitles = new String[subTitleArray.length()];
+            for (int i = 0; i < subTitleArray.length(); i++) {
+                JSONObject subTitleObject = subTitleArray.getJSONObject(i);
+                subTitles[i] = subTitleObject.getString("title");
+            }
+            itemTv.setText(title);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        /*JsonArray jsonArray = JsonParser.parseString(jsonString).getAsJsonArray();
 
         // Create a StringBuilder to construct the formatted string
         if (jsonArray.isEmpty()) {
@@ -54,7 +73,7 @@ public class RecommendadtionListActivity extends BaseActivity {
             }
         }
 
-        itemTv.setText(formattedString);
+        itemTv.setText(formattedString);*/
 
 
     }

@@ -1205,6 +1205,11 @@
     <string name="str_sustainability">Sustainability</string>
     <string name="str_message">Message</string>
     <string name="str_enter_message">Enter Message</string>
+    <string name="str_vacation_mode">Vacation Mode</string>
+    <string name="str_energy_spike_alert">Energy Spike Alerts</string>
+    <string name="str_vacation_mode_info">While you\'re on vacation, we will send you an alert if your energy use exceeds 25% of the average consumption.</string>
+    <string name="str_energy_spike_info">We will send you an alert if your energy consumption on a specific day exceeds 25% of your usage on the same day the previous week.</string>
+    <string name="str_email_password_not_match">An error occurred during Log In. Please try again later!</string>
     <string name="str_successfully_disconnected">Successfully disconnected!</string>
     <string name="str_survey_not_found">You have already taken this survey</string>
     <string name="str_remove_permission">Are you sure you want to remove this permission?</string>

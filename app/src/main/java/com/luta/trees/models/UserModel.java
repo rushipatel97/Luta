@@ -59,6 +59,8 @@ public class UserModel implements Parcelable {
     public String eat_beef_or_lamb;
     public String air_travel_every_year;
     public String location_permission_give;
+    public String vacationmode_status;
+    public String energy_spike_alerts_status;
     public int rank;
     public UserCarModel carModel;
     public ArrayList<UserCategoryInfoModel> userCategoryInfo = new ArrayList<>();
@@ -202,6 +204,8 @@ public class UserModel implements Parcelable {
         your_age = Commons.getJsonString(jsonObject, "your_age");
         identify_as = Commons.getJsonString(jsonObject, "identify_as");
         client_id = Commons.getJsonString(jsonObject, "client_id");
+        vacationmode_status = Commons.getJsonString(jsonObject, "vacationmode_status");
+        energy_spike_alerts_status = Commons.getJsonString(jsonObject, "energy_spike_alerts_status");
         JsonObject carInfo = Commons.getJsonObject(jsonObject, "userCarInfo");
 
         if (carInfo != null) {
@@ -267,6 +271,8 @@ public class UserModel implements Parcelable {
         your_age = Commons.getJsonString(jsonObject, "your_age");
         identify_as = Commons.getJsonString(jsonObject, "identify_as");
         client_id = Commons.getJsonString(jsonObject, "client_id");
+        vacationmode_status = Commons.getJsonString(jsonObject, "vacationmode_status");
+        energy_spike_alerts_status = Commons.getJsonString(jsonObject, "energy_spike_alerts_status");
     }
 
     @Override
@@ -330,6 +336,8 @@ public class UserModel implements Parcelable {
         dest.writeInt(this.number_of_tree_planted);
         dest.writeString(this.beef_or_lamb_status);
         dest.writeString(this.client_id);
+        dest.writeString(this.vacationmode_status);
+        dest.writeString(this.energy_spike_alerts_status);
     }
 
     public void readFromParcel(Parcel source) {
@@ -387,6 +395,8 @@ public class UserModel implements Parcelable {
         this.number_of_tree_planted = source.readInt();
         this.beef_or_lamb_status = source.readString();
         this.client_id = source.readString();
+        this.vacationmode_status = source.readString();
+        this.energy_spike_alerts_status = source.readString();
     }
 
     protected UserModel(Parcel in) {
@@ -444,6 +454,8 @@ public class UserModel implements Parcelable {
         this.number_of_tree_planted = in.readInt();
         this.beef_or_lamb_status = in.readString();
         this.client_id = in.readString();
+        this.vacationmode_status = in.readString();
+        this.energy_spike_alerts_status = in.readString();
     }
 
     public static final Creator<UserModel> CREATOR = new Creator<UserModel>() {

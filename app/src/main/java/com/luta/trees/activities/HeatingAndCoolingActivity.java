@@ -12,6 +12,7 @@ import android.widget.TextView;
 
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
+import com.luta.trees.models.UserModel;
 
 public class HeatingAndCoolingActivity extends BaseActivity {
     private int fromWhichScreen = 0;
@@ -31,6 +32,7 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         RelativeLayout resourcesLayout = findViewById(R.id.resourcesLayout);
         RelativeLayout incentivesLayout = findViewById(R.id.incentivesLayout);
         TextView headerTv = findViewById(R.id.headerTv);
+        RelativeLayout homeConsultationLayout = findViewById(R.id.homeConsultationLayout);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -60,6 +62,13 @@ public class HeatingAndCoolingActivity extends BaseActivity {
             Intent intent = new Intent(this, ResourcesHeatCoolActivity1.class);
             intent.putExtra("fromWhichScreen", fromWhichScreen);
             intent.putExtra("isFromResources", false);
+            startActivity(intent);
+        });
+
+        homeConsultationLayout.setOnClickListener(view -> {
+            UserModel userModel = getIntent().getParcelableExtra("userModel");
+            Intent intent = new Intent(this, HomeConsultationEcoShiftActivity.class);
+            intent.putExtra("userModel", userModel);
             startActivity(intent);
         });
 

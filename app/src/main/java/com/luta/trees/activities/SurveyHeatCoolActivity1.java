@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Html;
 import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
@@ -11,6 +12,8 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSurveyHeatCool;
@@ -32,6 +35,7 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
     private TextView nextButton;
     private TextView noDataFoundTv;
     private TextView titleTv;
+    private ImageView infoIcon;
     private ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelMainArrayList = new ArrayList<>();
     private ArrayList<SurveyAnswerModel> answerModelList = new ArrayList<>();
     private int currentStep = 1;
@@ -56,11 +60,16 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
         nextButton = findViewById(R.id.nextButton);
         titleTv = findViewById(R.id.titleTv);
         noDataFoundTv = findViewById(R.id.noDataFoundTv);
+        infoIcon = findViewById(R.id.infoIcon);
         TextView headerTv = findViewById(R.id.headerTv);
         backIcon.setOnClickListener(v -> {
             finish();
         });
         isFromSurvey = getIntent().getBooleanExtra("isFromSurvey", true);
+
+        if (isFromSurvey) {
+            infoIcon.setVisibility(View.VISIBLE);
+        }
 
         nextButton.setOnClickListener(v -> {
             ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();
@@ -95,6 +104,11 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
             }
 
         });
+
+        infoIcon.setOnClickListener(v -> {
+            showBottomDialog();
+        });
+
         fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
 
         if (fromWhichScreen == 0) {
@@ -105,6 +119,37 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
             headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
         }
 
+    }
+
+    private void showBottomDialog() {
+        BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
+        changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+
+        View bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
+        ImageView closeImageView = bottomSheetView.findViewById(R.id.closeImageView);
+        TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
+        closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
+        String quizText =
+                getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +
+                        getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2) +
+                        getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2) +
+                        getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2) +
+                        getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2);
+
+        quizzesInfoTv.setText(Html.fromHtml(quizText));
+
+        if (Commons.isEcoShiftEnable()) {
+            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
+            TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
+            titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
+            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
+            challengesTextView.setText(getResources().getString(R.string.str_survey));
+            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
+        }
+
+        changePwBottomSheet.setCancelable(true);
+        changePwBottomSheet.setContentView(bottomSheetView);
+        changePwBottomSheet.show();
     }
 
     private void setNextQuestionDataForRecommendation() {

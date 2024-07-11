@@ -33,6 +33,19 @@
             android:src="@drawable/left_right"
             app:tint="@color/headertint" />
 
+        <ImageView
+            android:id="@+id/infoIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="10dp"
+            android:contentDescription="@string/app_name"
+            android:padding="10dp"
+            android:src="@drawable/info"
+            android:visibility="gone"
+            app:tint="@color/headertint" />
+
         <View
             android:layout_width="match_parent"
             android:layout_height="0.4dp"

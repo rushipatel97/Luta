@@ -370,12 +370,14 @@ public class Impact extends Fragment implements OnChartGestureListener {
         heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
             intent.putExtra("fromWhichScreen", 0);
+            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
             startActivity(intent);
         });
 
         solarEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
             intent.putExtra("fromWhichScreen", 1);
+            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
             startActivity(intent);
         });
         connectWithOakvilaLayout.setOnClickListener(view -> {
@@ -385,6 +387,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         eVehiclesEnergyLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
             intent.putExtra("fromWhichScreen", 2);
+            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
             startActivity(intent);
         });
 

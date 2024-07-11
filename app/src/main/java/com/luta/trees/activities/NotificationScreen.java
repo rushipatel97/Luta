@@ -1,12 +1,17 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.Get7DaysChallengeTab;
+
 import android.app.NotificationManager;
 import android.content.Context;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -21,6 +26,7 @@ import com.luta.trees.models.NotificationsModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -33,6 +39,8 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
     public FurnaceAuditModel furnaceAuditModel;
     public UserModel userModel;
     public double netImpact = 0.0;
+    private Switch vacationSwitchToggle;
+    private Switch energySpikeSwitchToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,6 +48,11 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         setContentView(R.layout.activity_notification);
 
         ImageView backIcon = findViewById(R.id.backIcon);
+        ImageView infoVacationIcon = findViewById(R.id.infoVacationIcon);
+        ImageView infoEnergySpikeIcon = findViewById(R.id.infoEnergySpikeIcon);
+        vacationSwitchToggle = findViewById(R.id.vacationSwitchToggle);
+        energySpikeSwitchToggle = findViewById(R.id.energySpikeSwitchToggle);
+        RelativeLayout topOptionLayout = findViewById(R.id.topOptionLayout);
         backIcon.setOnClickListener(view -> finish());
 
         recyclerView = findViewById(R.id.recyclerView);
@@ -50,6 +63,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             TextView headerTextView = findViewById(R.id.headerTextView);
             headerTextView.setText(getResources().getString(R.string.str_my_energy_alert2));
             listAlertV1(this, Commons.listAlerts);
+            topOptionLayout.setVisibility(View.VISIBLE);
         } else {
             yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
             furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
@@ -59,7 +73,55 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             listAlert(this, Commons.listAlerts);
         }
 
+        vacationSwitchToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            // Additional actions can be performed here when the switch is toggled
+            if (buttonView.isPressed()) {
+                String mode = isChecked ? "1" : "0";
+                getVacationMode(this, mode, "getVacationMode");
+            }
+        });
+        energySpikeSwitchToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+            // Additional actions can be performed here when the switch is toggled
+            if (buttonView.isPressed()) {
+                String mode = isChecked ? "1" : "0";
+                getEnergySpike(this, mode, "getEnergySpike");
+            }
+        });
+
+        infoVacationIcon.setOnClickListener(v -> {
+            showAlertMessage(getResources().getString(R.string.str_vacation_mode_info));
+        });
+
+        infoEnergySpikeIcon.setOnClickListener(v -> {
+            showAlertMessage(getResources().getString(R.string.str_energy_spike_info));
+        });
+
         readallmessages(this, "");
+    }
+
+    private void setModeBaseOnStatus() {
+        if (userModel.vacationmode_status.equals("1")) {
+            vacationSwitchToggle.setChecked(true);
+        } else {
+            vacationSwitchToggle.setChecked(false);
+        }
+
+        if (userModel.energy_spike_alerts_status.equals("1")) {
+            energySpikeSwitchToggle.setChecked(true);
+        } else {
+            energySpikeSwitchToggle.setChecked(false);
+        }
+    }
+
+    private void showAlertMessage(String message) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 
     @Override
@@ -73,6 +135,14 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             if (notificationsModels.size() == 0) {
                 text.setVisibility(View.VISIBLE);
             }
+            boolean isFromMyEnergyAlert = getIntent().getBooleanExtra("isFromMyEnergyAlert", false);
+            if (isFromMyEnergyAlert) {
+                int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                getUserDetailsById(this, userId, "getProfile");
+            }
+        } else if (apiTag.equalsIgnoreCase("getProfile")) {
+            userModel = UserModel.getUserModel(jsonElement);
+            setModeBaseOnStatus();
         }
     }
 

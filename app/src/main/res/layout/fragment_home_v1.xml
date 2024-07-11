@@ -975,7 +975,8 @@
                             android:layout_height="190dp"
                             android:layout_marginEnd="10dp"
                             android:layout_weight="1"
-                            android:background="@drawable/rounded_white_bg">
+                            android:background="@drawable/rounded_white_bg"
+                            android:visibility="gone">
 
                             <RelativeLayout
                                 android:id="@+id/currentCampaignsLayout"
@@ -1026,7 +1027,7 @@
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1074,23 +1075,13 @@
                                     android:textColor="#5B5B5B"
                                     android:textSize="18dp" />
                             </RelativeLayout>
+
                         </LinearLayout>
-
-
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/thirdOptionLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/secondOptionLayout"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
 
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginEnd="10dp"
+                            android:layout_marginStart="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1140,10 +1131,20 @@
                             </RelativeLayout>
                         </LinearLayout>
 
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/thirdOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/secondOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
-                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
 
@@ -1193,19 +1194,10 @@
                             </RelativeLayout>
                         </LinearLayout>
 
-                    </LinearLayout>
-
-                    <LinearLayout
-                        android:id="@+id/fourthOptionLayout"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@id/thirdOptionLayout"
-                        android:layout_marginTop="20dp"
-                        android:orientation="horizontal">
-
                         <LinearLayout
                             android:layout_width="0dp"
                             android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
                             android:layout_marginBottom="20dp"
                             android:layout_weight="1"
                             android:background="@drawable/rounded_white_bg">
@@ -1243,6 +1235,17 @@
                                     android:textSize="18dp" />
                             </RelativeLayout>
                         </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/fourthOptionLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@id/thirdOptionLayout"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
 
                         <LinearLayout
                             android:layout_width="0dp"

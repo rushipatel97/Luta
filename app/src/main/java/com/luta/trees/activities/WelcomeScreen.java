@@ -25,6 +25,7 @@ public class WelcomeScreen extends AppCompatActivity {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
+    private Integer[] IMAGESForEcoShift = {R.drawable.icon_one, R.drawable.icon_two, R.drawable.solar_login_ic};
     private String deepLinkStr = "";
 
     @Override
@@ -83,6 +84,10 @@ public class WelcomeScreen extends AppCompatActivity {
         if (!Commons.isRogersEnable()) {
             esgEngager.setVisibility(View.GONE);
         }
+        if (!Commons.isRogersEnable() && !Commons.isEcoShiftEnable()) {
+            exitingUserButton.setVisibility(View.VISIBLE);
+        }
+
         lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
 
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
@@ -99,6 +104,8 @@ public class WelcomeScreen extends AppCompatActivity {
                 startActivity(intent);*/
                 Intent intent = new Intent(this, LoginScreen.class);
                 startActivity(intent);
+            } else {
+
             }
             /*Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);*/
@@ -109,8 +116,11 @@ public class WelcomeScreen extends AppCompatActivity {
                 Intent intent = new Intent(this, WebViewActivity.class);
                 intent.putExtra("isSignupForEcoShift", true);
                 startActivity(intent);
-            } else {
+            } else if (Commons.isRogersEnable()) {
                 Intent intent = new Intent(this, SignUpScreen.class);
+                startActivity(intent);
+            } else {
+                Intent intent = new Intent(this, LoginScreen.class);
                 startActivity(intent);
             }
 
@@ -122,7 +132,7 @@ public class WelcomeScreen extends AppCompatActivity {
             viewPager.startAutoScroll();
             viewPager.setInterval(4000);
 
-            ImagesArray.addAll(Arrays.asList(IMAGES));
+            ImagesArray.addAll(Arrays.asList(IMAGESForEcoShift));
 
             viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
             dotsIndicator.setViewPager(viewPager);

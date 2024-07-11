@@ -18,6 +18,7 @@ import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.isFromCanada;
 import static com.luta.trees.utils.Commons.isRogersEnable;
 import static com.luta.trees.utils.Commons.listAlerts;
+import static com.luta.trees.utils.Commons.loginApiCallForOakVilleHydro;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
 import static com.luta.trees.utils.Commons.store;
@@ -831,6 +832,25 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.getserviceCall("surveyquestion/getSurveyQuestionByType?type=" + type, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void getVacationMode(Context context, String mode, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("user/updatevacationmode?vacationmode_status=" + mode, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+    public void getEnergySpike(Context context, String mode, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("user/updateenergyspikealerts?energy_spike_alerts_status=" + mode, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -2048,6 +2068,10 @@ public class BaseActivity extends AppCompatActivity {
                         if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
                             ((RBCHomeScreen) context).counter();
                         }
+                        if (tag.equals(loginApiCallForOakVilleHydro)) {
+                            showMessage(getResources().getString(R.string.str_email_password_not_match));
+                        }
+
                         try {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());

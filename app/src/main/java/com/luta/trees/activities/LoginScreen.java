@@ -43,6 +43,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
+    private Integer[] IMAGESForEcoShift = {R.drawable.icon_one, R.drawable.icon_two, R.drawable.solar_login_ic};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -87,7 +88,12 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             }
         });
 
-        ImagesArray.addAll(Arrays.asList(IMAGES));
+        if (Commons.isEcoShiftEnable()) {
+            ImagesArray.addAll(Arrays.asList(IMAGESForEcoShift));
+        } else {
+            ImagesArray.addAll(Arrays.asList(IMAGES));
+        }
+
 
         viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this, ImagesArray));
         dotsIndicator.setViewPager(viewPager);
