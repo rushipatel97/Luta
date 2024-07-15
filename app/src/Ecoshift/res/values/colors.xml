@@ -51,4 +51,6 @@
     <color name="total_net_ytd_top_bg">#F8E1DE</color>
     <color name="add_media_icon">#DA291C</color>
     <color name="add_post_bg">#F8E1DE</color>
+    <color name="white_light_grey">#F8F8F8</color>
+    <color name="white_grey">#F3F3F3</color>
 </resources>

@@ -23,16 +23,22 @@ import org.json.JSONObject;
 
 public class RecommendadtionListActivity extends BaseActivity {
     private ImageView backIcon;
-    private TextView titleTv,subTitleTv;
+    private TextView heatPumpInfoText;
+    private TextView costBeforeInsTV;
+    private TextView annualUtilityTV;
+    private TextView paybackPeriodTV;
+    private TextView replacementInfoText;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recommendadtion_list);
         backIcon = findViewById(R.id.backIcon);
-        titleTv = findViewById(R.id.titleTv);
-        subTitleTv = findViewById(R.id.subTitleTv);
-        ImageView itemImageView = findViewById(R.id.itemImageView);
+        heatPumpInfoText = findViewById(R.id.heatPumpInfoText);
+        costBeforeInsTV = findViewById(R.id.costBeforeInsTV);
+        annualUtilityTV = findViewById(R.id.annualUtilityTV);
+        paybackPeriodTV = findViewById(R.id.paybackPeriodTV);
+        replacementInfoText = findViewById(R.id.replacementInfoText);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -42,32 +48,18 @@ public class RecommendadtionListActivity extends BaseActivity {
         String jsonString = intent.getStringExtra("jsonString");
         try {
             JSONObject jsonObject = new JSONObject(jsonString);
-            String title = jsonObject.getString("title");
-            String image = jsonObject.getString("images");
+            int heat_pump_tones = jsonObject.getInt("heat_pump_tones");
+            String cost_before_incentive = jsonObject.getString("cost_before_incentive");
+            String utility_savings = jsonObject.getString("utility_savings");
+            String payback_period = jsonObject.getString("payback_period");
+            String replacement_payback_period = jsonObject.getString("replacement_payback_period");
 
-            JSONArray subTitleArray = jsonObject.getJSONArray("sub_title");
-            String[] subTitles = new String[subTitleArray.length()];
-            for (int i = 0; i < subTitleArray.length(); i++) {
-                JSONObject subTitleObject = subTitleArray.getJSONObject(i);
-                subTitles[i] = subTitleObject.getString("title");
-            }
+            heatPumpInfoText.setText(heat_pump_tones+" "+getResources().getString(R.string.str_tonnes));
+            costBeforeInsTV.setText(cost_before_incentive);
+            annualUtilityTV.setText(utility_savings);
+            paybackPeriodTV.setText(payback_period);
 
-            Glide.with(this).load(image).placeholder(R.drawable.treecanada_logo).into(itemImageView);
-            titleTv.setText(title);
-
-            SpannableStringBuilder spannableStringBuilder = new SpannableStringBuilder();
-            int bulletGapWidth = 10;
-
-            for (String s : subTitles) {
-                int start = spannableStringBuilder.length();
-                spannableStringBuilder.append(s).append("\n");
-                int end = spannableStringBuilder.length();
-                spannableStringBuilder.setSpan(new BulletSpan(bulletGapWidth), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                spannableStringBuilder.setSpan(new LeadingMarginSpan.Standard(bulletGapWidth), start, end, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-            }
-
-            subTitleTv.setText(spannableStringBuilder);
-
+            replacementInfoText.setText(replacement_payback_period);
         } catch (Exception e) {
             e.printStackTrace();
         }

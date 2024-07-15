@@ -43,7 +43,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
 
     private ArrayList<Integer> ImagesArray = new ArrayList<>();
     private final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
-    private Integer[] IMAGESForEcoShift = {R.drawable.icon_one, R.drawable.icon_two, R.drawable.solar_login_ic};
+    private Integer[] IMAGESForEcoShift = {R.drawable.solar_login_ic, R.drawable.icon_two};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

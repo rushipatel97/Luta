@@ -24,6 +24,7 @@ import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.NotificationScreen;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.ResourcesHeatCoolActivity1;
 import com.luta.trees.models.NotificationsModel;
 
 import java.text.ParseException;
@@ -118,6 +119,10 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 Intent intent = new Intent(context, LeaderboardV1.class);
                 intent.putExtra("groupId", model.fk_reference_id);
                 intent.putExtra("isNotification", true);
+                ((Activity) context).startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("34")) {
+                Intent intent = new Intent(context, ResourcesHeatCoolActivity1.class);
+                intent.putExtra("isFromResources", false);
                 ((Activity) context).startActivity(intent);
             }
         });

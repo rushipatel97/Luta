@@ -286,18 +286,23 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         } else if (titleTextValue == 3) {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
-            //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
-            String language = Commons.getSystemLanguage();
-            if (language.equalsIgnoreCase("fr")) {
+            if (Commons.isEcoShiftEnable()) {
+                myWebView.loadUrl("https://dev.weisetechdev.com/echoshift/public/faq");
+            } else {
+                //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
+                String language = Commons.getSystemLanguage();
+                if (language.equalsIgnoreCase("fr")) {
                 /*if (ApiClient.BASE_URL.contains("betatesting")) {
                     myWebView.loadUrl("https://dev.weisetechdev.com/betatesting/public/faq_french");
                 } else if (ApiClient.BASE_URL.contains("lutatreecanada")) {
                     myWebView.loadUrl("https://dev.weisetechdev.com/lutatreecanada/public/faq_french");
                 }*/
-                myWebView.loadUrl("https://treecanada.lutaapp.com/faq_french");
-            } else {
-                myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
+                    myWebView.loadUrl("https://treecanada.lutaapp.com/faq_french");
+                } else {
+                    myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
+                }
             }
+
 
         } else if (titleTextValue == 5) {
             titleText.setText(getString(R.string.str_deals_promotions));

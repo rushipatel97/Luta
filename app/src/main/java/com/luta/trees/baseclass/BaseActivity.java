@@ -845,6 +845,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getEnergySpike(Context context, String mode, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -2068,22 +2069,32 @@ public class BaseActivity extends AppCompatActivity {
                         if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
                             ((RBCHomeScreen) context).counter();
                         }
-                        if (tag.equals(loginApiCallForOakVilleHydro)) {
-                            showMessage(getResources().getString(R.string.str_email_password_not_match));
-                        }
 
                         try {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
-                                    String message = jObjError.getString("msg");
-                                    if (message != null) {
-                                        if (message.startsWith("Sorry! no dealer")) {
-                                            showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
-                                        } else {
-                                            showSnackbar(context, message, false);
+
+                                    if (tag.equals(loginApiCallForOakVilleHydro)) {
+                                        String message = jObjError.getString("message");
+                                        if (message != null) {
+                                            if (message.startsWith("Sorry! no dealer")) {
+                                                showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
+                                            } else {
+                                                showSnackbar(context, message, false);
+                                            }
+                                        }
+                                    } else {
+                                        String message = jObjError.getString("msg");
+                                        if (message != null) {
+                                            if (message.startsWith("Sorry! no dealer")) {
+                                                showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
+                                            } else {
+                                                showSnackbar(context, message, false);
+                                            }
                                         }
                                     }
+
                                 }
                             }
                         } catch (JSONException | IOException e) {
