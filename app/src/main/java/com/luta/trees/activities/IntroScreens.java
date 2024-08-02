@@ -63,12 +63,22 @@ public class IntroScreens extends BaseActivity {
                 } else if (position == 3) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    textView.setText(getString(R.string.str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button));
+                    if (!Commons.isRogersEnable()) {
+                        textView.setText(getString(R.string.str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button));
+                    } else {
+                        textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
+                    }
+
                 } else if (position == 4) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText(getString(R.string.skip));
-                    textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
-                } else if (position == 5) {
+                    if (!Commons.isRogersEnable()) {
+                        textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
+                    } else {
+                        textView.setText(getString(R.string.str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends));
+                    }
+
+                } else if (!Commons.isRogersEnable() && position == 5) {
                     introPrevious.setVisibility(View.VISIBLE);
                     skipTextView.setText(getString(R.string.str_done));
                     textView.setText(getString(R.string.str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends));
@@ -92,7 +102,9 @@ public class IntroScreens extends BaseActivity {
         });
 
         introNext.setOnClickListener(view -> {
-            if (viewPager.getCurrentItem() == 5) {
+            if (!Commons.isRogersEnable() && viewPager.getCurrentItem() == 5) {
+                navigateLogic();
+            } else if (Commons.isRogersEnable() && viewPager.getCurrentItem() == 4) {
                 navigateLogic();
             } else {
                 viewPager.setCurrentItem(viewPager.getCurrentItem() + 1);
@@ -107,6 +119,9 @@ public class IntroScreens extends BaseActivity {
 
         @Override
         public int getCount() {
+            if (Commons.isRogersEnable()) {
+                return 5;
+            }
             return 6;
         }
 
@@ -123,15 +138,30 @@ public class IntroScreens extends BaseActivity {
                 case 2:
                     return new IntroSlidesFragment(R.drawable.intro3, 0);
                 case 3:
-                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-                        return new IntroSlidesFragment(R.drawable.intro4_french, R.drawable.intro4_back);
+                    if (!Commons.isRogersEnable()) {
+                        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                            return new IntroSlidesFragment(R.drawable.intro4_french, R.drawable.intro4_back);
+                        } else {
+                            return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
+                        }
                     } else {
-                        return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
+                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
                     }
+
                 case 4:
-                    return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
+                    if (!Commons.isRogersEnable()) {
+                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
+                    }
+
                 case 5:
-                    return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
+                    if (!Commons.isRogersEnable()) {
+                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
+                    }
+
                 default:
                     return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
             }

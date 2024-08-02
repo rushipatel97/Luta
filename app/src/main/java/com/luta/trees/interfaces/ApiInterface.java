@@ -70,6 +70,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> signUpApiCall(@Url String url, @Body UserModel userModel, @Header("applanguage") String applanguage);
+    @POST
+    Call<JsonElement> signUpApiCall(@Url String url,@Header("Accesstoken") String authToken, @Body UserModel userModel, @Header("applanguage") String applanguage);
+
 
     @GET
     Call<JsonElement> getserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

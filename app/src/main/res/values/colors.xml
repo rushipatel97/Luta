@@ -65,4 +65,6 @@
     <color name="eco_champ_bg_color">#FCFCFC</color>
     <color name="cream_color">#FFF7EF</color>
     <color name="dark_yellow_color">#FF8F1C</color>
+    <color name="white_grey">#F3F3F3</color>
+    <color name="white_light_grey">#F8F8F8</color>
 </resources>

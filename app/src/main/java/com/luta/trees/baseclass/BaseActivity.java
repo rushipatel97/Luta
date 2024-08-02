@@ -1051,6 +1051,13 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void signInNewApiCallRogers(Context context, UserModel userModel, String accessToken, String tag) {
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.signUpApiCall("user/signin", accessToken, userModel, language);
+        servicecall(context, call, tag);
+    }
+
     public void signInForOakVilleHydro(Context context, String userName, String password, String client_id, String tag) {
         ApiInterface apiService = ApiClient.getClientForOakVilleHydro().create(ApiInterface.class);
         MultipartBody.Part usernamePart = MultipartBody.Part.createFormData("username", userName);

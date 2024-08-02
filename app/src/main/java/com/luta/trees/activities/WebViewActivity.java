@@ -4,6 +4,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.StrictMode;
+import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.WebView;
@@ -22,7 +23,11 @@ import com.luta.trees.utils.Commons;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URI;
+import java.net.URISyntaxException;
 import java.net.URL;
+import java.util.HashMap;
+import java.util.Map;
 
 public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
@@ -75,7 +80,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
 
-                    if (url.contains("https://rogersapp.lutaapp.com/sso/ssoredirect.php?emailaddress=")) {
+                    if (url.contains("https://rogersapp.lutaapp.com/sso/ssoredirect.php?accessToken=")) {
 
                         String[] department = url.split("department=");
 
@@ -89,9 +94,24 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         if (departmentArr.length != 0) {
                             departmentStr = departmentArr[0];
                         }
+                        String accessTokenStr = "";
+
                         String officeLocationStr = "";
                         if (officeLocation.length > 1) {
                             officeLocationStr = officeLocation[1];
+                        }
+                        try {
+                            URI uri = new URI(url);
+                            String query = uri.getQuery();
+                            Map<String, String> queryPairs = new HashMap<>();
+                            String[] pairs = query.split("&");
+                            for (String pair : pairs) {
+                                int idx = pair.indexOf("=");
+                                queryPairs.put(pair.substring(0, idx), pair.substring(idx + 1));
+                            }
+                            accessTokenStr = queryPairs.get("accessToken");
+                        } catch (URISyntaxException e) {
+                            e.printStackTrace();
                         }
 
                         UserModel userModel = new UserModel();
@@ -108,7 +128,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         userModel.refer_user_id = 0;
                         userModel.is_verified = "1";
 
-                        signUpNewApiCall(WebViewActivity.this, userModel, "SignupApiCall");
+                        // signUpNewApiCall(WebViewActivity.this, userModel, "SignupApiCall");
+                        signInNewApiCallRogers(WebViewActivity.this, userModel, accessTokenStr, "SignupApiCall");
                     }
                 }
             });
