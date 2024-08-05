@@ -845,6 +845,15 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+    public void getSolarRecommendation(Context context, String type, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postServiceCall("user/getSolarRecommendation?solar_pv=" + type, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
 
     public void getVacationMode(Context context, String mode, String tag) {
         if (context != null && !isDestroyed()) {

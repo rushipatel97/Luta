@@ -46,7 +46,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
     }
 
     private void setUpOnBoardingVideo() {
-        videoView.setScaleType(ScaleType.CENTER_CROP);
+        videoView.setScaleType(ScaleType.FIT_CENTER);
         topLayout.setVisibility(View.GONE);
         skipTextView.setVisibility(View.VISIBLE);
         skipTextView.bringToFront();

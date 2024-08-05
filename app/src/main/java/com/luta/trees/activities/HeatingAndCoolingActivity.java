@@ -52,7 +52,8 @@ public class HeatingAndCoolingActivity extends BaseActivity {
                 intent.putExtra("isFromSurvey", false);
                 startActivity(intent);
             } else if (fromWhichScreen == 1) {
-
+                Intent intent = new Intent(this, SolarRecommendations.class);
+                startActivity(intent);
             } else if (fromWhichScreen == 2) {
                 Intent intent = new Intent(this, WebViewActivity.class);
                 intent.putExtra("webview", 8);

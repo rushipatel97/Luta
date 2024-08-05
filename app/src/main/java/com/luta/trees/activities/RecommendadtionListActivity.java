@@ -9,6 +9,7 @@ import android.text.Spanned;
 import android.text.style.BulletSpan;
 import android.text.style.LeadingMarginSpan;
 import android.widget.ImageView;
+import android.widget.Switch;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
@@ -26,8 +27,9 @@ public class RecommendadtionListActivity extends BaseActivity {
     private TextView heatPumpInfoText;
     private TextView costBeforeInsTV;
     private TextView annualUtilityTV;
-    private TextView paybackPeriodTV;
+    private TextView paybackPeriodTV,heatPumpTextView,heatPumpDescTextView;
     private TextView replacementInfoText;
+    private Switch evHeatCoolSwitchToggle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +41,9 @@ public class RecommendadtionListActivity extends BaseActivity {
         annualUtilityTV = findViewById(R.id.annualUtilityTV);
         paybackPeriodTV = findViewById(R.id.paybackPeriodTV);
         replacementInfoText = findViewById(R.id.replacementInfoText);
+        evHeatCoolSwitchToggle = findViewById(R.id.evHeatCoolSwitchToggle);
+        heatPumpTextView = findViewById(R.id.heatPumpTextView);
+        heatPumpDescTextView = findViewById(R.id.heatPumpDescTextView);
 
         backIcon.setOnClickListener(v -> {
             finish();
@@ -48,18 +53,53 @@ public class RecommendadtionListActivity extends BaseActivity {
         String jsonString = intent.getStringExtra("jsonString");
         try {
             JSONObject jsonObject = new JSONObject(jsonString);
-            int heat_pump_tones = jsonObject.getInt("heat_pump_tones");
-            String cost_before_incentive = jsonObject.getString("cost_before_incentive");
-            String utility_savings = jsonObject.getString("utility_savings");
-            String payback_period = jsonObject.getString("payback_period");
-            String replacement_payback_period = jsonObject.getString("replacement_payback_period");
+            JSONObject hybridHeatPump = jsonObject.getJSONObject("hybrid_heat_pump");
+            double hybridHeatPumpTones = hybridHeatPump.getDouble("heat_pump_tones");
+            String hybridCostBeforeIncentive = hybridHeatPump.getString("cost_before_incentive");
+            String hybridUtilitySavings = hybridHeatPump.getString("utility_savings");
+            String hybridPaybackPeriod = hybridHeatPump.getString("payback_period");
+            String hybridReplacementPaybackPeriod = hybridHeatPump.getString("replacement_payback_period");
 
-            heatPumpInfoText.setText(heat_pump_tones+" "+getResources().getString(R.string.str_tonnes));
-            costBeforeInsTV.setText(cost_before_incentive);
-            annualUtilityTV.setText(utility_savings);
-            paybackPeriodTV.setText(payback_period);
+            // Get heat_pump values
+            JSONObject heatPump = jsonObject.getJSONObject("heat_pump");
+            double heatPumpTones = heatPump.getDouble("heat_pump_tones");
+            String heatCostBeforeIncentive = heatPump.getString("cost_before_incentive");
+            String heatUtilitySavings = heatPump.getString("utility_savings");
+            String heatPaybackPeriod = heatPump.getString("payback_period");
+            String heatReplacementPaybackPeriod = heatPump.getString("replacement_payback_period");
 
-            replacementInfoText.setText(replacement_payback_period);
+            heatPumpInfoText.setText(hybridHeatPumpTones + " " + getResources().getString(R.string.str_tonnes));
+            costBeforeInsTV.setText(hybridCostBeforeIncentive);
+            annualUtilityTV.setText(hybridUtilitySavings);
+            paybackPeriodTV.setText(hybridPaybackPeriod);
+
+            replacementInfoText.setText(hybridReplacementPaybackPeriod);
+
+            evHeatCoolSwitchToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
+                // Additional actions can be performed here when the switch is toggled
+                if (buttonView.isPressed()) {
+                    if (isChecked) {
+                        heatPumpInfoText.setText(heatPumpTones + " " + getResources().getString(R.string.str_tonnes));
+                        costBeforeInsTV.setText(heatCostBeforeIncentive);
+                        annualUtilityTV.setText(heatUtilitySavings);
+                        paybackPeriodTV.setText(heatPaybackPeriod);
+
+                        replacementInfoText.setText(heatReplacementPaybackPeriod);
+                        heatPumpTextView.setText(getResources().getString(R.string.str_electric_heat_pump));
+                        heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump));
+                    } else {
+                        heatPumpInfoText.setText(hybridHeatPumpTones + " " + getResources().getString(R.string.str_tonnes));
+                        costBeforeInsTV.setText(hybridCostBeforeIncentive);
+                        annualUtilityTV.setText(hybridUtilitySavings);
+                        paybackPeriodTV.setText(hybridPaybackPeriod);
+
+                        replacementInfoText.setText(hybridReplacementPaybackPeriod);
+                        heatPumpTextView.setText(getResources().getString(R.string.str_hybrid_heat_pump));
+                        heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump));
+                    }
+
+                }
+            });
         } catch (Exception e) {
             e.printStackTrace();
         }

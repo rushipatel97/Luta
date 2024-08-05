@@ -77,6 +77,9 @@ public interface ApiInterface {
     @GET
     Call<JsonElement> getserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
+    @POST
+    Call<JsonElement> postServiceCall(@Url String url, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
     @DELETE
     Call<JsonElement> deleteserviceCall(@Url String url, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 

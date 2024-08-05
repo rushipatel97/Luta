@@ -42,13 +42,45 @@
 
     </RelativeLayout>
 
-    <ScrollView
+    <RelativeLayout
+        android:id="@+id/evHeatCoolLayout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/topLayout"
+        android:background="@color/white"
+        tools:ignore="UseSwitchCompatOrMaterialXml">
+
+        <TextView
+            android:id="@+id/evHeatCoolTextView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="30dp"
+            android:fontFamily="@font/poppins_semibold"
+            android:gravity="center"
+            android:text="@string/str_electric_heating_and_cooling"
+            android:textColor="@color/black"
+            android:textSize="15.5dp" />
+
+        <Switch
+            android:id="@+id/evHeatCoolSwitchToggle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="15dp"
+            android:shadowColor="@color/red" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/evHeatCoolLayout"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never">
+
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -73,6 +105,7 @@
                     android:orientation="vertical">
 
                     <TextView
+                        android:id="@+id/heatPumpTextView"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="15dp"
@@ -98,6 +131,7 @@
                             android:orientation="vertical">
 
                             <TextView
+                                android:id="@+id/heatPumpDescTextView"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
@@ -118,9 +152,9 @@
                                 android:background="@drawable/capsule_round_fill_bg_10"
                                 android:fontFamily="@font/poppins_semibold"
                                 android:paddingStart="15dp"
-                                android:paddingTop="5dp"
+                                android:paddingTop="10dp"
                                 android:paddingEnd="15dp"
-                                android:paddingBottom="5dp"
+                                android:paddingBottom="10dp"
                                 android:text="5 Tonnes"
                                 android:textColor="@color/white"
                                 android:textSize="14dp" />
@@ -303,9 +337,9 @@
                                 android:background="@drawable/capsule_round_fill_bg_10"
                                 android:fontFamily="@font/poppins_semibold"
                                 android:paddingStart="15dp"
-                                android:paddingTop="5dp"
+                                android:paddingTop="10dp"
                                 android:paddingEnd="15dp"
-                                android:paddingBottom="5dp"
+                                android:paddingBottom="10dp"
                                 android:text="5 Years"
                                 android:textColor="@color/white"
                                 android:textSize="14dp" />

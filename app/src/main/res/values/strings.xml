@@ -1218,7 +1218,11 @@
     <string name="str_remove_permission">Are you sure you want to remove this permission?</string>
     <string name="str_connect_green_button_data_text">You are about to securely authorize the sharing of your energy and account data with the EcoShift app. The app uses your Green Button data to generate useful insights and alerts. The app will continue to have access to your data until you revoke the authorization by clicking on the Green Button Data Button again. If you revoke the authorization, we will delete your data from our servers within 48 hours. We use industry-best practices to protect your data\’s privacy and never share your data with anyone.</string>
     <string name="str_hybrid_heat_pump">Hybrid Heat Pump</string>
+    <string name="str_electric_heat_pump">Electric Heat Pump</string>
     <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump">Based on your responses, we recommend upgrading to a Hybrid Heat Pump</string>
+    <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump">Based on your responses, we recommend upgrading to a Electric Heat Pump</string>
+    <string name="str_based_on_your_responses_insttalation_cost_for_solar">Based on your responses, the installation cost for solar will be:</string>
+    <string name="str_based_on_your_responses_insttalation_cost_for_pay_back">Based on your responses, the pay back for solar will be:</string>
     <string name="str_estimated_pay_back_analysis">Estimated Pay Back Analysis</string>
     <string name="str_cost_before_incentives">Cost Before Incentives</string>
     <string name="str_annual_utility_savings">Annual Utility Savings</string>
@@ -1229,8 +1233,18 @@
     <string name="str_connect_now">Connect Now</string>
     <string name="str_please_select_option2">Please select option</string>
     <string name="str_heating_and_cooling">Heating and Cooling</string>
+    <string name="str_solar_install_cost">Solar Installation Cost</string>
+    <string name="str_estimated_pay_back_period">Estimated Pay Back Period</string>
+    <string name="str_electric_heating_and_cooling">Electric Heating and Cooling</string>
     <string name="str_consultation_for">Consultation For</string>
     <string name="str_select_option_2">Select Option</string>
     <string name="str_select_option_consultation_type">Please Select Consultation Type</string>
+    <string name="str_select_solar_size">Select Your Preferred Solar System Size</string>
+    <string name="str_5_kw">5 KW</string>
+    <string name="str_6_kw">6 KW</string>
+    <string name="str_7_kw">7 KW</string>
+    <string name="str_8_kw">8 KW</string>
+    <string name="str_9_kw">9 KW</string>
+    <string name="str_10_kw">10 KW</string>
     <string name="str_if_your_ac_requires_replacement_heat_pump_can_be_a_better_alternative_pay_back_period_reduces_to">If your AC requires replacement, heat pump can be a better alternative. Pay back period reduces to</string>
 </resources>
