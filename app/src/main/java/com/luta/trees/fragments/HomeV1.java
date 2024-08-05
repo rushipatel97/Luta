@@ -125,7 +125,7 @@ public class HomeV1 extends Fragment {
 
         homeConsultationLayout.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), HomeConsultationEcoShiftActivity.class);
-            intent.putExtra("userModel",userModel);
+            intent.putExtra("userModel", userModel);
             startActivity(intent);
         });
 

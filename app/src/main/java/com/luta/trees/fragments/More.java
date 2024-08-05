@@ -1,6 +1,7 @@
 package com.luta.trees.fragments;
 
 import static com.luta.trees.utils.Commons.demoVideoUrl;
+import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 
 import android.app.Dialog;
 import android.content.Intent;
@@ -98,7 +99,7 @@ public class More extends Fragment {
                 Intent intent = new Intent(getActivity(), VideoScreen.class);
                 intent.putExtra("isFromOnBoarding", true);
                 intent.putExtra("isFromMore", true);
-                intent.putExtra("url", demoVideoUrl);
+                intent.putExtra("url", demoVideoUrlForEcoShift);
                 startActivity(intent);
             } else {
                 Intent intent = new Intent(getActivity(), IntroScreens.class);

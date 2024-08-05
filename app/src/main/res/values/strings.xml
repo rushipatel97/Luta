@@ -1216,7 +1216,7 @@
     <string name="str_successfully_disconnected">Successfully disconnected!</string>
     <string name="str_survey_not_found">You have already taken this survey</string>
     <string name="str_remove_permission">Are you sure you want to remove this permission?</string>
-    <string name="str_connect_green_button_data_text">Connect your green button data for personalized energy insights and alerts from EcoShift?</string>
+    <string name="str_connect_green_button_data_text">You are about to securely authorize the sharing of your energy and account data with the EcoShift app. The app uses your Green Button data to generate useful insights and alerts. The app will continue to have access to your data until you revoke the authorization by clicking on the Green Button Data Button again. If you revoke the authorization, we will delete your data from our servers within 48 hours. We use industry-best practices to protect your data\’s privacy and never share your data with anyone.</string>
     <string name="str_hybrid_heat_pump">Hybrid Heat Pump</string>
     <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump">Based on your responses, we recommend upgrading to a Hybrid Heat Pump</string>
     <string name="str_estimated_pay_back_analysis">Estimated Pay Back Analysis</string>
@@ -1224,5 +1224,13 @@
     <string name="str_annual_utility_savings">Annual Utility Savings</string>
     <string name="str_pay_back_period">Pay Back Period</string>
     <string name="str_ac_needs_replacement">AC Needs Replacement?</string>
+    <string name="str_find_your_ev_match">Find Your EV Match</string>
+    <string name="str_quick_tips">Quick Tips</string>
+    <string name="str_connect_now">Connect Now</string>
+    <string name="str_please_select_option2">Please select option</string>
+    <string name="str_heating_and_cooling">Heating and Cooling</string>
+    <string name="str_consultation_for">Consultation For</string>
+    <string name="str_select_option_2">Select Option</string>
+    <string name="str_select_option_consultation_type">Please Select Consultation Type</string>
     <string name="str_if_your_ac_requires_replacement_heat_pump_can_be_a_better_alternative_pay_back_period_reduces_to">If your AC requires replacement, heat pump can be a better alternative. Pay back period reduces to</string>
 </resources>

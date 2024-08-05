@@ -7,12 +7,14 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.location.Location;
+import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
@@ -26,7 +28,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
@@ -207,6 +211,7 @@ public class Commons {
     public static final String androidPlayStoreLink = "https://play.google.com/store/apps/details?id=com.luta.trees";
 
     public static final String demoVideoUrl = "https://videos.pexels.com/video-files/3959544/3959544-hd_1080_2048_25fps.mp4";
+    public static final String demoVideoUrlForEcoShift = "https://luta-development.s3.ca-central-1.amazonaws.com/images/1722835460Final%20Eco%20Shift%20Video.mp4";
     public static final String iOSBundleId = "com.tree-canada.ios";
     public static final String iOSFallBackUrl = "https://apps.apple.com/us/app/tree-canada-carbon-tracker/id1607156176";
     public static final String iOSStoreId = "1607156176";
@@ -1170,11 +1175,56 @@ public class Commons {
 
     public static Boolean isRogersEnable() {
         return BuildConfig.FLAVOR.contains("Rogers");
-       // return true;
+        // return true;
     }
+
     public static Boolean isEcoShiftEnable() {
         return BuildConfig.FLAVOR.contains("Ecoshift");
-       // return false;
+        // return false;
+    }
+
+    public static void showConnectOakvillaDialog(Context context) {
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(context.getResources().getString(R.string.str_please_select_option2))
+                .setPositiveButton(context.getResources().getString(R.string.phone), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        Intent intent = new Intent(Intent.ACTION_DIAL);
+                        intent.setData(Uri.parse("tel:" + "+1 905 825 9400"));
+                        context.startActivity(intent);
+
+                    }
+                })
+                .setNegativeButton(context.getResources().getString(R.string.email), new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+
+                        String[] address = {"customerservice@oakvillehydro.com"};
+                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
+                        emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
+                        emailIntent.putExtra(Intent.EXTRA_SUBJECT, Commons.isRogersEnable() ? context.getResources().getString(R.string.str_from_tree_canada_carbon_tracker_user_rogers) : context.getResources().getString(R.string.str_from_tree_canada_carbon_tracker_user));
+                        emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
+                        emailIntent.putExtra(Intent.EXTRA_TEXT, "");
+                        try {
+                            context.startActivity(Intent.createChooser(emailIntent, "Send mail"));
+                        } catch (android.content.ActivityNotFoundException ex) {
+                            Toast.makeText(context, context.getResources().getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                })
+                .setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+                        dialog.dismiss();
+                    }
+                });
+
+        // Create and show the alert dialog
+        AlertDialog dialog = builder.create();
+        dialog.show();
     }
 
 }

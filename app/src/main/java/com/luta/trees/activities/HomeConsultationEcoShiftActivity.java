@@ -37,8 +37,15 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
     private EditText emailEditText;
     private EditText messageEditText;
     private TextView submitButton;
+    private TextView consultationTypeText, selectConsultationTypeEditText;
+    private NDSpinner consultationTypeSpinner;
+    private ImageView consultationTypeArrowImage;
 
     private UserModel userModel;
+    private int fromWhichScreen = -1;
+    private int selectedConsultationType = 0;
+
+    // 0 -> Heat&cool, 1 -> solar, 2 -> EV
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,10 +65,15 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         emailEditText = findViewById(R.id.emailEditText);
         messageEditText = findViewById(R.id.messageEditText);
         submitButton = findViewById(R.id.submitButton);
+        consultationTypeText = findViewById(R.id.consultationTypeText);
+        consultationTypeSpinner = findViewById(R.id.consultationTypeSpinner);
+        selectConsultationTypeEditText = findViewById(R.id.selectConsultationTypeEditText);
+        consultationTypeArrowImage = findViewById(R.id.consultationTypeArrowImage);
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(v -> finish());
 
         userModel = getIntent().getParcelableExtra("userModel");
+        fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", -1);
 
         ArrayList<String> provinces = new ArrayList<>();
         provinces.add(getString(R.string.str_alberta));
@@ -78,6 +90,37 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         provinces.add(getString(R.string.str_saskatchewan));
         provinces.add(getString(R.string.str_yukon));
         provinces.add(getString(R.string.str_i_don_t_live_in_canada));
+
+        ArrayList<String> consultationTypeList = new ArrayList<>();
+        consultationTypeList.add(getString(R.string.str_select_option_2));
+        consultationTypeList.add(getString(R.string.str_heating_and_cooling));
+        consultationTypeList.add(getString(R.string.str_solar));
+        consultationTypeList.add(getString(R.string.str_electric_vehicals2));
+
+        if (fromWhichScreen == -1) {
+            consultationTypeText.setVisibility(View.VISIBLE);
+            consultationTypeSpinner.setVisibility(View.VISIBLE);
+            selectConsultationTypeEditText.setVisibility(View.VISIBLE);
+            consultationTypeArrowImage.setVisibility(View.VISIBLE);
+
+            ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, consultationTypeList);
+            spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
+            consultationTypeSpinner.setAdapter(spinnerAdapter);
+            consultationTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                @Override
+                public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
+
+                    selectConsultationTypeEditText.setText(consultationTypeList.get(i));
+                    selectedConsultationType = i;
+
+                }
+
+                @Override
+                public void onNothingSelected(AdapterView<?> adapterView) {
+
+                }
+            });
+        }
 
         selectProvinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
@@ -140,6 +183,7 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
+
             InHomeConsultationModel inHomeConsultationModel = new InHomeConsultationModel();
             inHomeConsultationModel.city = cityString;
             inHomeConsultationModel.name = nameString;
@@ -150,6 +194,16 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
             inHomeConsultationModel.phone_number = phoneNumString;
             inHomeConsultationModel.message = messageString;
             inHomeConsultationModel.fk_user_id = userId;
+
+            if (fromWhichScreen != -1) {
+                inHomeConsultationModel.consultation_type = String.valueOf(fromWhichScreen);
+            } else {
+                if (selectedConsultationType == 0) {
+                    Commons.showSnackbar(this, getString(R.string.str_select_option_consultation_type), false);
+                    return;
+                }
+                inHomeConsultationModel.consultation_type = String.valueOf(selectedConsultationType - 1);
+            }
 
             addInHomeConsultation(this, inHomeConsultationModel, inhomeConsultation);
         });

@@ -31,7 +31,12 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         RelativeLayout surveyLayout = findViewById(R.id.surveyLayout);
         RelativeLayout resourcesLayout = findViewById(R.id.resourcesLayout);
         RelativeLayout incentivesLayout = findViewById(R.id.incentivesLayout);
+        RelativeLayout quickTipsLayout = findViewById(R.id.quickTipsLayout);
         TextView headerTv = findViewById(R.id.headerTv);
+        TextView quizzesTextView1 = findViewById(R.id.quizzesTextView1);
+        TextView quizzesTextView2 = findViewById(R.id.quizzesTextView2);
+        ImageView quizzesImageView1 = findViewById(R.id.quizzesImageView1);
+
         RelativeLayout homeConsultationLayout = findViewById(R.id.homeConsultationLayout);
 
         backIcon.setOnClickListener(v -> {
@@ -41,15 +46,29 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", 0);
 
         createlayout.setOnClickListener(v -> {
-            Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
-            intent.putExtra("fromWhichScreen", fromWhichScreen);
-            intent.putExtra("isFromSurvey", false);
-            startActivity(intent);
+            if (fromWhichScreen == 0) {
+                Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
+                intent.putExtra("fromWhichScreen", fromWhichScreen);
+                intent.putExtra("isFromSurvey", false);
+                startActivity(intent);
+            } else if (fromWhichScreen == 1) {
+
+            } else if (fromWhichScreen == 2) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("webview", 8);
+                startActivity(intent);
+            }
+
         });
         surveyLayout.setOnClickListener(v -> {
             Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
             intent.putExtra("fromWhichScreen", fromWhichScreen);
             intent.putExtra("isFromSurvey", true);
+            startActivity(intent);
+        });
+        quickTipsLayout.setOnClickListener(v -> {
+            Intent intent = new Intent(this, QuickTipsActivity.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             startActivity(intent);
         });
         resourcesLayout.setOnClickListener(v -> {
@@ -68,6 +87,7 @@ public class HeatingAndCoolingActivity extends BaseActivity {
         homeConsultationLayout.setOnClickListener(view -> {
             UserModel userModel = getIntent().getParcelableExtra("userModel");
             Intent intent = new Intent(this, HomeConsultationEcoShiftActivity.class);
+            intent.putExtra("fromWhichScreen", fromWhichScreen);
             intent.putExtra("userModel", userModel);
             startActivity(intent);
         });
@@ -76,10 +96,13 @@ public class HeatingAndCoolingActivity extends BaseActivity {
             headerTv.setText(getResources().getString(R.string.heating_cooling));
         } else if (fromWhichScreen == 1) {
             headerTv.setText(getResources().getString(R.string.str_solar));
-            createlayout.setVisibility(View.GONE);
+            //createlayout.setVisibility(View.GONE);
         } else if (fromWhichScreen == 2) {
             headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
-            createlayout.setVisibility(View.GONE);
+            quizzesTextView1.setText(getResources().getString(R.string.str_find_your_ev_match));
+            quizzesTextView2.setText("");
+            quizzesImageView1.setImageDrawable(getResources().getDrawable(R.drawable.find_ev_match));
+            // createlayout.setVisibility(View.GONE);
         }
     }
 }

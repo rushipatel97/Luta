@@ -178,7 +178,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 }
             });
             myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/login");
-        } else if (titleTextValue == 3 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 7 || titleTextValue == 21) {
+        } else if (titleTextValue == 3 || titleTextValue == 8 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 7 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
@@ -329,6 +329,10 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             titleText.setText(getString(R.string.str_deals_promotions));
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
+        } else if (titleTextValue == 8) {
+            titleText.setText(getString(R.string.str_find_your_ev_match));
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.loadUrl("https://ev.plugndrive.ca/");
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
             myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://treecanada.lutaapp.com/public/rewards_terms_and_conditions_V1.pdf");

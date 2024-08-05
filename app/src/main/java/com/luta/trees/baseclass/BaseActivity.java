@@ -7,6 +7,7 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airGetApi;
 import static com.luta.trees.utils.Commons.automobileGetApi;
 import static com.luta.trees.utils.Commons.demoVideoUrl;
+import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
@@ -832,6 +833,15 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.getserviceCall("surveyquestion/getSurveyQuestionByType?type=" + type, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
+    public void getQuickTipsByType(Context context, String type, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.getserviceCall("QuickTips/getQuickTips?type=" + type, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -2258,12 +2268,22 @@ public class BaseActivity extends AppCompatActivity {
 
                 boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                 if (!isOnBoardingVideoComplete) {
-                    Intent intent = new Intent(this, VideoScreen.class);
-                    intent.putExtra("isFromOnBoarding", true);
-                    intent.putExtra("url", demoVideoUrl);
-                    startActivity(intent);
-                    finish();
-                    return;
+                    if (Commons.isEcoShiftEnable()) {
+                        Intent intent = new Intent(this, VideoScreen.class);
+                        intent.putExtra("isFromOnBoarding", true);
+                        intent.putExtra("url", demoVideoUrlForEcoShift);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    } else {
+                        Intent intent = new Intent(this, VideoScreen.class);
+                        intent.putExtra("isFromOnBoarding", true);
+                        intent.putExtra("url", demoVideoUrl);
+                        startActivity(intent);
+                        finish();
+                        return;
+                    }
+
                 }
 
                 Intent intent = new Intent(this, RBCHomeScreen.class);

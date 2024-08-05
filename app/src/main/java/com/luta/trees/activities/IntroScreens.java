@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.demoVideoUrl;
+import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -217,7 +218,7 @@ public class IntroScreens extends BaseActivity {
 
                     Intent intent = new Intent(this, VideoScreen.class);
                     intent.putExtra("isFromOnBoarding", true);
-                    intent.putExtra("url", demoVideoUrl);
+                    intent.putExtra("url", demoVideoUrlForEcoShift);
                     startActivity(intent);
                     finish();
                     return;

@@ -24,6 +24,7 @@ public class InHomeConsultationModel implements Parcelable {
     public String message;
     public String best_time_to_contact;
     public String like_to_be_contacted;
+    public String consultation_type;
 
     public InHomeConsultationModel(int id, String name, String email, String address_line_1, String address_line_2, String province, String postal_code, String phone_number, String best_time_to_contact, String like_to_be_contacted) {
         this.id = id;
@@ -84,6 +85,7 @@ public class InHomeConsultationModel implements Parcelable {
         best_time_to_contact = Commons.getJsonString(jsonObject, "best_time_to_contact");
         like_to_be_contacted = Commons.getJsonString(jsonObject, "like_to_be_contacted");
         message = Commons.getJsonString(jsonObject, "message");
+        consultation_type = Commons.getJsonString(jsonObject, "consultation_type");
     }
 
     @Override
@@ -106,6 +108,7 @@ public class InHomeConsultationModel implements Parcelable {
         dest.writeString(this.best_time_to_contact);
         dest.writeString(this.like_to_be_contacted);
         dest.writeString(this.message);
+        dest.writeString(this.consultation_type);
     }
 
     protected InHomeConsultationModel(Parcel in) {
@@ -122,6 +125,7 @@ public class InHomeConsultationModel implements Parcelable {
         this.best_time_to_contact = in.readString();
         this.like_to_be_contacted = in.readString();
         this.message = in.readString();
+        this.consultation_type = in.readString();
     }
 
     public static final Parcelable.Creator<InHomeConsultationModel> CREATOR = new Parcelable.Creator<InHomeConsultationModel>() {
