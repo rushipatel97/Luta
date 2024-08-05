@@ -32,10 +32,11 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="-57.5dp"
-        android:paddingStart="52dp"
+        android:paddingEnd="25dp"
+        android:gravity="center"
         android:layout_below="@+id/lutaText"
-        android:fontFamily="@font/poppins_medium"
-        android:text="Gives Back | Eco"
+        android:fontFamily="@font/poppins_semibold"
+        android:text="Eco App"
         android:textColor="@color/appColor"
         android:textSize="21dp" />
 
