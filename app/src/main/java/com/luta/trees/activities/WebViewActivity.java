@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.StrictMode;
 import android.util.Log;
@@ -100,7 +101,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         if (officeLocation.length > 1) {
                             officeLocationStr = officeLocation[1];
                         }
-                        try {
+                        accessTokenStr = getAccessTokenFromUrl(url);
+                       /* try {
                             URI uri = new URI(url);
                             String query = uri.getQuery();
                             Map<String, String> queryPairs = new HashMap<>();
@@ -112,8 +114,10 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                             accessTokenStr = queryPairs.get("accessToken");
                         } catch (URISyntaxException e) {
                             e.printStackTrace();
+                        }*/
+                        if (displayname.contains("%20")) {
+                            displayname.replace("%20", " ");
                         }
-
                         UserModel userModel = new UserModel();
                         userModel.username = displayname;
                         userModel.full_name = displayname;
@@ -376,6 +380,11 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 }
             }, 100);*/
         }
+    }
+
+    private String getAccessTokenFromUrl(String url) {
+        Uri uri = Uri.parse(url);
+        return uri.getQueryParameter("accessToken");
     }
 
     @Override

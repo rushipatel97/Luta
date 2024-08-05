@@ -181,6 +181,9 @@ dependencies {
 
     implementation "com.github.skydoves:progressview:1.1.3"
 
+    // Add Firebase Analytics (required by Crashlytics)
+    implementation 'com.google.firebase:firebase-analytics:22.0.2'
+
 }
 
 apply plugin: 'com.google.gms.google-services'
