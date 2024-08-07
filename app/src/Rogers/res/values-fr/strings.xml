@@ -1,10 +1,10 @@
 <resources>
     <!-- <string name="app_name">Suivi du carbone d’Rogers</string>-->
-    <string name="app_name">Rogers Écologique</string>
-    <string name="app_name2">Rogers Écologique</string>
-    <string name="app_name_app">Suivi du carbone application</string>
-    <string name="app_name_come">Venez me rejoindre sur Suivi du de carbone</string>
-    <string name="app_name_come_rogers">Une façon amusante d’en apprendre davantage sur l’action climatique et de gagner des prix ! Rejoignez-moi sur Rogers ESG Engager app</string>
+    <string name="app_name">Rogers Appli Éco</string>
+    <string name="app_name2">Rogers Appli Éco</string>
+    <string name="app_name_app">Rogers Appli Éco</string>
+    <string name="app_name_come">Venez me rejoindre sur Rogers Appli Éco</string>
+    <string name="app_name_come_rogers">Une façon amusante d’en apprendre davantage sur l’action climatique et de gagner des prix ! Rejoignez-moi sur Rogers Appli Éco</string>
     <string name="start_your">Commencer votre</string>
     <string name="next">Suivant</string>
     <string name="previous">Précédent</string>
@@ -473,7 +473,7 @@
     <string name="search_by_name">Rechercher par nom</string>
     <string name="str_enter_tree_qty">Entrer la quantité d’arbres</string>
     <string name="start_text">Commencer</string>
-    <string name="confirm_location">L’application Suivi du carbone d’Rogers collecte des
+    <string name="confirm_location">Rogers Appli Éco collecte des
     données de
     localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
     de l’utilisateur ou de l’utilisatrice en voiture, en transport en commun, à pied et à vélo
@@ -484,7 +484,7 @@
     accéder à votre localisation. Cette application n’enregistre pas votre localisation à d’autres
     fins
     que le calcul de vos émissions de carbone.</string>
-    <string name="confirm_location_rogers">L’application Rogers collecte des
+    <string name="confirm_location_rogers">Rogers Appli Éco des
     données de
     localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
     de l’utilisateur ou de l’utilisatrice en voiture, en transport en commun, à pied et à vélo
@@ -510,7 +510,7 @@
     <string name="str_heat_home_que">Comment chauffez-vous votre domicile?</string>
     <string name="signup_verify">Vérification du compte Le courriel de vérification a été envoyé.
     Vous trouverez le lien de vérification dans vos courriels.</string>
-    <string name="my_actions_plant_trees">Suivi du carbone d’Rogers est ravi d’avoir planté 1
+    <string name="my_actions_plant_trees">Rogers Appli Éco est ravi d’avoir planté 1
     arbre en votre nom pour commencer à réduire votre impact.</string>
     <string name="verify_account">Vérification du compte</string>
     <string name="verify_account_message">Le courriel de vérification a été envoyé. Vous trouverez
@@ -864,11 +864,11 @@
     <string name="str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user">Si vous bloquez cette personne, vous ne pourrez plus voir ses publications, la suivre ou l’ajouter à des groupes. Voulez-vous bloquer cette personne?</string>
     <string name="str_social_butterfly">Papillon social</string>
     <string name="str_i_earned_a">"J’ai obtenu un "</string>
-    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Joignez-vous à moi sur l’application Suivi du carbone d’Rogers pour recevoir de superbes badges.\n"</string>
-    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Joignez-vous à moi sur l’application Rogers pour recevoir de superbes badges.\n"</string>
+    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Joignez-vous à moi sur Rogers Appli Éco pour recevoir de superbes badges.\n"</string>
+    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Joignez-vous à moi sur Rogers Appli Éco pour recevoir de superbes badges.\n"</string>
     <string name="str_are_you_sure_you_want_to_delete_this">"Voulez-vous vraiment supprimer cet élément? "</string>
-    <string name="str_from_tree_canada_carbon_tracker_user">De : Utilisateur de Suivi du carbone d’Rogers</string>
-    <string name="str_from_tree_canada_carbon_tracker_user_rogers">De : Utilisateur Rogers d’Rogers</string>
+    <string name="str_from_tree_canada_carbon_tracker_user">De : Utilisateur de Rogers Appli Éco</string>
+    <string name="str_from_tree_canada_carbon_tracker_user_rogers">De : Utilisateur Rogers Appli Éco</string>
     <string name="str_send_mail">Envoyer un message</string>
     <string name="str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers">Merci d’avoir répondu au questionnaire initial. Si nécessaire, vous pouvez modifier vos réponses initiales via les indicateurs de suivi du carbone dans l’écran principal Impact.</string>
     <string name="str_okay">OK</string>

@@ -1014,7 +1014,7 @@
     <string name="str_challenges_share_msg">Je relève ce défi. Rejoins moi!</string>
     <string name="str_iam_interested">Je suis intéressé</string>
     <string name="str_view_details">Voir les détails</string>
-    <string name="str_my_departments">Mon département</string>
+    <string name="str_my_departments">Mon service</string>
     <string name="str_all">Tout</string>
     <string name="str_no_data_found">Aucune donnée disponible</string>
     <string name="str_start_date">Date de début</string>
@@ -1028,4 +1028,37 @@
     <string name="str_we_ll_miss_you_in_the_challenge_are_you_sure_you_want_to_withdraw">Tu vas nous manquer dans le défi! Etes-vous sûr de vouloir vous retirer ?</string>
     <string name="str_correct_answer_for_this_is">La bonne réponse à cette question est: </string>
     <string name="str_see_more">Voir plus</string>
+    <string name="str_eco_champion_points">Points Éco</string>
+    <string name="str_eco">Points Éco</string>
+    <string name="str_total_earned_point">Total des points</string>
+    <string name="redeem">Échanger</string>
+    <string name="str_redeem_eco_champ_point">Échanger des points Éco</string>
+    <string name="str_earn_points">Vous avez accumulé %s points.</string>
+    <string name="str_redeem_success_msg">Merci d’avoir échangé des points Éco. Votre demande a bien été envoyée.</string>
+    <string name="str_alert_msg_for_redeem">Voulez-vous vraiment soumettre une demande d’échange de points pour </string>
+    <string name="str_redeem_history">Historique des échanges de points</string>
+    <string name="redeemed_text">Points échangés</string>
+    <string name="str_eco_point_popup_title"> Vous accumulez des points Éco pour chaque participation au forum communautaire, aux jeux-questionnaires et aux défis.</string>
+    <string name="str_redeem_success_msg_for_draw">Fantastique! Vous participez au tirage de ce mois-ci. Souhaitons que vous gagniez! </string>
+    <string name="str_congratulations_for_going_carbon_neutral_by_planting2">Planter des arbres est un moyen efficace de compenser les émissions de carbone qui sont difficiles à réduire. Vous devez planter </string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2">arbres de plus pour atteindre la carboneutralité cette année. Vous pouvez planter des arbres en échangeant vos points Éco.</string>
+    <string name="str_eco_app">Appli Éco</string>
+    <string name="str_champion_points">Points de champion</string>
+    <string name="str_challenges_info">• Relever un défi : accumulez 25 points!\n• Commencer un défi : même si vous ne terminez pas le défi, vous obtiendrez 10 points pour l\’avoir commencé.\n• Niveaux de difficulté : certains défis offrent plus de points pour un niveau de difficulté plus élevé. L\’attribution de points pour chaque défi se trouve dans la section Information.</string>
+    <string name="str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2"><![CDATA[• De 1 à 50 réponses soumises : 10 points par bonne réponse, 2 points par mauvaise réponse<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2"><![CDATA[• De 51 à 100 réponses soumises : 9 points par bonne réponse, 2 points par mauvaise réponse<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2"><![CDATA[• De 101 à 250 réponses soumises : 8 points par bonne réponse, 2 points par mauvaise réponse<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2"><![CDATA[• De 251 à 500 réponses soumises : 7 points par bonne réponse, 2 points par mauvaise réponse<br>]]></string>
+    <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2"><![CDATA[• Plus de 501 réponses soumises : 5 points par bonne réponse, 2 points par mauvaise réponse<br>]]></string>
+
+    <string name="str_total_available_points">Total de %s points disponibles pour échange</string>
+    <string name="str_required_eco_champ_points">Vous avez besoin de %s points pour les échanger contre un tirage mensuel</string>
+    <string name="str_enough_points_monthly_draw">Vous avez suffisamment de points pour participer au tirage au sort de ce mois-ci!</string>
+    <string name="str_total_redeemded_points">Total des points échangés jusqu\'à présent %s </string>
+    <string name="str_points_2">Points</string>
+    <string name="str_already_participated_msg">Vous avez déjà assuré votre place pour le tirage au sort de ce mois-ci. Bonne chance!</string>
+    <string name="str_no_points">Vous n\'avez pas encore gagné de points.</string>
+    <string name="str_error_redeem_points">Yous n\'avez pas assez de points éco champion à échanger </string>
+    <string name="str_tress_will_planted"> un ou plusieurs arbres seront plantés</string>
+    <string name="str_monthly_draw_info">Vous avez participé pour gagner! Croisons les doigts pour l\'annonce </string>
 </resources>
