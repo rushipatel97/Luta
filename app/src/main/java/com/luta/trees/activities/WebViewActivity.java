@@ -224,10 +224,10 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             try {
                 if (Commons.isRogersEnable()) {
                     String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/Privacy_Policy_Rogers_Gives_Back_Eco_(9th_May_24).pdf";
+                    String url = "https://rogersapp.lutaapp.com/Privacy_Policy_RogersEcoApp_August02_2024.pdf";
                     if (language.equalsIgnoreCase("fr")) {
                         //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                        url = "https://rogersapp.lutaapp.com/Privacy_Policy_Rogers_Gives_Back_Eco_(9th_May_24).pdf";
+                        url = "https://rogersapp.lutaapp.com/Privacy_Policy_RogersEcoApp_August02_2024.pdf";
                     }
                     InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();
@@ -289,9 +289,9 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             try {
                 if (Commons.isRogersEnable()) {
                     String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/Terms_Conditions_Rogers_Gives_Back_Eco_(May_09_2024).pdf";
+                    String url = "https://rogersapp.lutaapp.com/Terms_Conditions_RogersEcoApp_August02_2024.pdf";
                     if (language.equalsIgnoreCase("fr")) {
-                        url = "https://rogersapp.lutaapp.com/Terms_Conditions_Rogers_Gives_Back_Eco_(May_09_2024).pdf";
+                        url = "https://rogersapp.lutaapp.com/Terms_Conditions_RogersEcoApp_August02_2024.pdf";
                     }
                     InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();
