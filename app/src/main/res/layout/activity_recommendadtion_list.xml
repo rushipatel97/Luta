@@ -50,27 +50,52 @@
         android:background="@color/white"
         tools:ignore="UseSwitchCompatOrMaterialXml">
 
-        <TextView
-            android:id="@+id/evHeatCoolTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerVertical="true"
+        <com.addisonelliott.segmentedbutton.SegmentedButtonGroup
+            android:id="@+id/tabsView"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_gravity="center_horizontal"
             android:layout_marginStart="15dp"
-            android:layout_marginTop="30dp"
-            android:fontFamily="@font/poppins_semibold"
-            android:gravity="center"
-            android:text="@string/str_electric_heating_and_cooling"
-            android:textColor="@color/black"
-            android:textSize="15.5dp" />
-
-        <Switch
-            android:id="@+id/evHeatCoolSwitchToggle"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentEnd="true"
-            android:layout_centerVertical="true"
+            android:layout_marginTop="25dp"
             android:layout_marginEnd="15dp"
-            android:shadowColor="@color/red" />
+            app:borderColor="@color/white"
+            app:borderWidth="1dp"
+            app:divider="@color/transperent"
+            app:dividerPadding="5dp"
+            app:dividerWidth="1dp"
+            app:position="0"
+            app:radius="5dp"
+            app:ripple="false"
+            app:selectedBackground="@drawable/selected_button">
+
+            <com.addisonelliott.segmentedbutton.SegmentedButton
+                android:id="@+id/hybridSegmented"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_regular"
+                android:padding="10dp"
+                app:selectedTextColor="@color/white"
+                app:text="@string/hybrid"
+                app:textColor="#979797"
+                app:textSize="12dp" />
+
+            <com.addisonelliott.segmentedbutton.SegmentedButton
+                android:id="@+id/electricSegmented"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:fontFamily="@font/poppins_regular"
+                android:padding="10dp"
+                app:selectedTextColor="@color/white"
+                app:text="@string/str_all_electric"
+                app:textColor="#979797"
+                app:textSize="12dp" />
+
+        </com.addisonelliott.segmentedbutton.SegmentedButtonGroup>
     </RelativeLayout>
 
     <ScrollView
@@ -112,7 +137,7 @@
                         android:layout_marginTop="10dp"
                         android:layout_marginEnd="15dp"
                         android:fontFamily="@font/poppins_semibold"
-                        android:text="@string/str_hybrid_heat_pump"
+                        android:text="@string/str_heat_pump"
                         android:textColor="@color/black"
                         android:textSize="18dp" />
 
@@ -223,6 +248,58 @@
                                     android:textSize="14dp" />
                             </RelativeLayout>
 
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:text="@string/str_incentives"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+
+                                <TextView
+                                    android:id="@+id/incentivesTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:text="$0"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+                            </RelativeLayout>
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginTop="10dp"
+                                android:layout_marginEnd="10dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:text="@string/str_cost_after_incentives"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+
+                                <TextView
+                                    android:id="@+id/costAfterIncentivesTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:text="$0"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+                            </RelativeLayout>
                             <RelativeLayout
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"

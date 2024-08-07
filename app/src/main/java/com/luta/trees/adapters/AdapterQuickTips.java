@@ -57,7 +57,7 @@ public class AdapterQuickTips extends RecyclerView.Adapter<AdapterQuickTips.MyVi
         holder.heatCoolTitle1.setText(quickTipsModel.title);
         holder.heatAndCoolInfoText1.setText(quickTipsModel.description);
 
-        if (quickTipsModel.description.contains("click here")) {
+        if (position == 0) {
             holder.connectNowText.setVisibility(View.VISIBLE);
         } else {
             holder.connectNowText.setVisibility(View.GONE);
