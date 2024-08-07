@@ -70,7 +70,8 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                     startActivity(intent);
                     finish();
                 }*/
-                videoView.restart();
+               // videoView.restart();
+                skipTextView.performClick();
             }
         });
         skipTextView.setOnClickListener(v -> {

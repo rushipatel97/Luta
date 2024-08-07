@@ -43,7 +43,7 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
 
     private UserModel userModel;
     private int fromWhichScreen = -1;
-    private int selectedConsultationType = 0;
+    private int selectedConsultationType = -1;
 
     // 0 -> Heat&cool, 1 -> solar, 2 -> EV
 
@@ -92,7 +92,6 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         provinces.add(getString(R.string.str_i_don_t_live_in_canada));
 
         ArrayList<String> consultationTypeList = new ArrayList<>();
-        consultationTypeList.add(getString(R.string.str_select_option_2));
         consultationTypeList.add(getString(R.string.str_heating_and_cooling));
         consultationTypeList.add(getString(R.string.str_solar));
         consultationTypeList.add(getString(R.string.str_electric_vehicals2));
@@ -107,11 +106,16 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
             spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
             consultationTypeSpinner.setAdapter(spinnerAdapter);
             consultationTypeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+                boolean isFirstSelection = true;
+
                 @Override
                 public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
-
-                    selectConsultationTypeEditText.setText(consultationTypeList.get(i));
-                    selectedConsultationType = i;
+                    if (isFirstSelection) {
+                        isFirstSelection = false;
+                    } else {
+                        selectConsultationTypeEditText.setText(consultationTypeList.get(i));
+                        selectedConsultationType = i;
+                    }
 
                 }
 
@@ -198,11 +202,11 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
             if (fromWhichScreen != -1) {
                 inHomeConsultationModel.consultation_type = String.valueOf(fromWhichScreen);
             } else {
-                if (selectedConsultationType == 0) {
+                if (selectedConsultationType == -1) {
                     Commons.showSnackbar(this, getString(R.string.str_select_option_consultation_type), false);
                     return;
                 }
-                inHomeConsultationModel.consultation_type = String.valueOf(selectedConsultationType - 1);
+                inHomeConsultationModel.consultation_type = String.valueOf(selectedConsultationType);
             }
 
             addInHomeConsultation(this, inHomeConsultationModel, inhomeConsultation);
