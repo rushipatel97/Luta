@@ -1061,4 +1061,5 @@
     <string name="str_error_redeem_points">Yous n\'avez pas assez de points éco champion à échanger </string>
     <string name="str_tress_will_planted"> un ou plusieurs arbres seront plantés</string>
     <string name="str_monthly_draw_info">Vous avez participé pour gagner! Croisons les doigts pour l\'annonce </string>
+    <string name="str_eco_points">Points Éco</string>
 </resources>

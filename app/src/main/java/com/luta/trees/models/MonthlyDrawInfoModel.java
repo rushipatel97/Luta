@@ -14,7 +14,8 @@ public class MonthlyDrawInfoModel {
     public int end_date;
     public int point_to_participate;
     public String title;
-    public int prize;
+    public String prize;
+
     public static MonthlyDrawInfoModel monthlyDrawInfoModel(JsonElement jsonElement) {
         if (jsonElement instanceof JsonObject) {
             MonthlyDrawInfoModel userCarModel = new MonthlyDrawInfoModel();
@@ -28,8 +29,16 @@ public class MonthlyDrawInfoModel {
         id = Commons.getJsonInt(jsonObject, "id");
         start_date = Commons.getJsonInt(jsonObject, "start_date");
         end_date = Commons.getJsonInt(jsonObject, "end_date");
-        prize = Commons.getJsonInt(jsonObject, "prize");
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr") && !Commons.isEcoShiftEnable()) {
+            prize = Commons.getJsonString(jsonObject, "french_prize");
+        } else {
+            prize = Commons.getJsonString(jsonObject, "prize");
+        }
         point_to_participate = Commons.getJsonInt(jsonObject, "point_to_participate");
-        title = Commons.getJsonString(jsonObject, "title");
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr") && !Commons.isEcoShiftEnable()) {
+            title = Commons.getJsonString(jsonObject, "french_title");
+        } else {
+            title = Commons.getJsonString(jsonObject, "title");
+        }
     }
 }

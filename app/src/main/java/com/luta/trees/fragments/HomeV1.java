@@ -74,6 +74,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout relEcoChampionPoints = view.findViewById(R.id.relEcoChampionPoints);
         RelativeLayout ecoChampionLayout = view.findViewById(R.id.ecoChampionLayout);
         RelativeLayout homeConsultationLayout = view.findViewById(R.id.homeConsultationLayout);
+        TextView ecoChampPointsSubTitle = view.findViewById(R.id.ecoChampPointsSubTitle);
 
         if (Commons.isEcoShiftEnable()) {
             mainHomeScreen.setVisibility(View.GONE);
@@ -90,6 +91,9 @@ public class HomeV1 extends Fragment {
                 Intent intent = new Intent(getActivity(), ChallengesScreen.class);
                 startActivity(intent);
             });
+            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
+                ecoChampPointsSubTitle.setVisibility(View.GONE);
+            }
         }
         /*if (BuildConfig.FLAVOR.equals("Rogers")) {
             rel5.setVisibility(View.VISIBLE);

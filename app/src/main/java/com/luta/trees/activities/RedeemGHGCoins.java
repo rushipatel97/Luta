@@ -105,6 +105,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
             int goldenColor = Color.parseColor("#FFD700");
             treeImage.setColorFilter(goldenColor);
+            termsAndCondiText.setVisibility(View.GONE);
         } else {
             rewardsTotalAmount.setText(String.valueOf(coins));
             getRedemOption(this, Commons.redeemApi);

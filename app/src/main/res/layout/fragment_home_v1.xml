@@ -20,7 +20,7 @@
                 android:id="@+id/mainHomeScreen"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <!--<LinearLayout
                     android:id="@+id/linearLayout"
@@ -493,44 +493,50 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginEnd="20dp"
                     android:background="@drawable/rect_background"
-                    android:backgroundTint="@color/appColor"
-                    android:gravity="center|start">
+                    android:backgroundTint="@color/appColor">
 
                     <ImageView
                         android:id="@+id/imageViewEcoChampion111"
                         android:layout_width="66dp"
                         android:layout_height="66dp"
                         android:layout_marginStart="20dp"
+                        android:layout_centerVertical="true"
                         android:background="@drawable/circlegreen"
                         android:backgroundTint="@color/appColor"
                         android:contentDescription="@string/app_name"
                         android:padding="16dp"
                         android:src="@drawable/eco_chamipon_points_icon"
                         android:tint="@color/white" />
-
-                    <TextView
-                        android:id="@+id/ecoChampionTextView"
-                        android:layout_width="wrap_content"
+                    <RelativeLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="24dp"
-                        android:layout_toEndOf="@+id/imageViewEcoChampion111"
-                        android:fontFamily="@font/poppins_semibold"
-                        android:gravity="center"
-                        android:text="@string/str_eco"
-                        android:textColor="@color/black"
-                        android:textSize="20dp" />
+                        android:layout_centerVertical="true"
+                        android:gravity="center|start"
+                        android:layout_toEndOf="@+id/imageViewEcoChampion111">
+                        <TextView
+                            android:id="@+id/ecoChampionTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:gravity="center"
+                            android:text="@string/str_eco"
+                            android:textColor="@color/black"
+                            android:textSize="20dp" />
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/ecoChampionTextView"
-                        android:layout_marginStart="24dp"
-                        android:layout_toEndOf="@+id/imageViewEcoChampion111"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="left"
-                        android:text="@string/str_champion_points"
-                        android:textColor="#5B5B5B"
-                        android:textSize="18dp" />
+                        <TextView
+                            android:id="@+id/ecoChampPointsSubTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/ecoChampionTextView"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="left"
+                            android:text="@string/str_champion_points"
+                            android:textColor="#5B5B5B"
+                            android:textSize="18dp" />
+                    </RelativeLayout>
+
+
                 </RelativeLayout>
 
                 <RelativeLayout
@@ -838,7 +844,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:background="@color/white_bg_ecoshift"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <RelativeLayout
                     android:layout_width="match_parent"

@@ -1071,6 +1071,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void signInNewApiCallRogers(Context context, UserModel userModel, String accessToken, String tag) {
+       // accessToken="85f79c7a6879e9a2c211a007668ee43a";
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.signUpApiCall("user/signin", accessToken, userModel, language);
