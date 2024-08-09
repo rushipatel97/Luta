@@ -66,14 +66,22 @@ public class ChallengesModel implements Parcelable {
     public void decodeJson(JsonObject jsonObject) {
         id = Commons.getJsonInt(jsonObject, "id");
         challenge_name = Commons.getJsonString(jsonObject, "challenge_name");
-        challenge_description = Commons.getJsonString(jsonObject, "challenge_description");
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            challenge_description = Commons.getJsonString(jsonObject, "french_challenge_description");
+        } else {
+            challenge_description = Commons.getJsonString(jsonObject, "challenge_description");
+        }
         challenge_cover_image = Commons.getJsonString(jsonObject, "challenge_cover_image");
         status = Commons.getJsonString(jsonObject, "userstatus");
         challenge_start_date = Commons.getJsonLong(jsonObject, "challenge_start_date");
         challenge_end_date = Commons.getJsonLong(jsonObject, "challenge_end_date");
         challengeJoinedTimestamp = Commons.getJsonLong(jsonObject, "challengeJoinedTimestamp");
         number_of_days = String.valueOf(Commons.getJsonInt(jsonObject, "days"));
-        incentives = Commons.getJsonString(jsonObject, "prize");
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+            incentives = Commons.getJsonString(jsonObject, "french_prize");
+        } else {
+            incentives = Commons.getJsonString(jsonObject, "prize");
+        }
         likeCount = Commons.getJsonInt(jsonObject, "likeCount");
         dislikeCount = Commons.getJsonInt(jsonObject, "dislikeCount");
         commentCount = Commons.getJsonInt(jsonObject, "commentCount");
