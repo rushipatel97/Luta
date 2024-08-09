@@ -2,16 +2,23 @@ package com.luta.trees.adapters;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.luta.trees.R;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.ResourcesItemModel;
@@ -29,6 +36,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
 
         private RoundedImageView itemImageView;
         private ImageView videoPlayButton;
+        private ProgressBar imageLoadingProgress;
         private TextView titleTv, dateTv, subTitleOneTv, subTitleTwoTv, continueReadingTv;
 
         MyViewHolder(View view) {
@@ -40,6 +48,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
             subTitleOneTv = view.findViewById(R.id.subTitleOneTv);
             subTitleTwoTv = view.findViewById(R.id.subTitleTwoTv);
             continueReadingTv = view.findViewById(R.id.continueReadingTv);
+            imageLoadingProgress = view.findViewById(R.id.imageLoadingProgress);
         }
     }
 
@@ -62,7 +71,28 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
 
         ResourcesItemModel newsLetterModel = newsLetterModels.get(position);
 
-        Glide.with(context).load(newsLetterModel.cover_image).placeholder(R.drawable.treecanada_logo).into(holder.itemImageView);
+        if (newsLetterModel.cover_image == null || newsLetterModel.cover_image.isEmpty()) {
+            holder.itemImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logo));
+        } else {
+            holder.imageLoadingProgress.setVisibility(View.VISIBLE);
+
+            Glide.with(context)
+                    .load(newsLetterModel.cover_image)
+                    .listener(new RequestListener<Drawable>() {
+                        @Override
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model, Target<Drawable> target, boolean isFirstResource) {
+                            return false;
+                        }
+
+                        @Override
+                        public boolean onResourceReady(Drawable resource, Object model, Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                            holder.imageLoadingProgress.setVisibility(View.GONE);
+                            return false;
+                        }
+                    })
+                    .into(holder.itemImageView);
+            //Glide.with(context).load(newsLetterModel.cover_image).into(holder.itemImageView);
+        }
 
         holder.dateTv.setText(newsLetterModel.date);
         holder.subTitleOneTv.setText(newsLetterModel.title);

@@ -40,6 +40,13 @@
                     android:layout_centerInParent="true"
                     android:src="@drawable/video_play_btn"
                     android:visibility="gone" />
+
+                <ProgressBar
+                    android:id="@+id/imageLoadingProgress"
+                    android:layout_width="50dp"
+                    android:layout_height="50dp"
+                    android:visibility="gone"
+                    android:layout_centerInParent="true" />
             </RelativeLayout>
 
             <TextView
@@ -52,8 +59,8 @@
                 android:fontFamily="@font/poppins_regular"
                 android:text="Trees &amp; Nature"
                 android:textColor="@color/green_title"
-                android:visibility="gone"
-                android:textSize="16dp" />
+                android:textSize="16dp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/dateTv"
