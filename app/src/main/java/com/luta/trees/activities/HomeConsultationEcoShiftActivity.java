@@ -131,6 +131,7 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, provinces);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         provinceSpinner.setAdapter(spinnerAdapter);
+        provinceSpinner.setSelection(8);
 
         provinceSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
@@ -149,16 +150,22 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         if (userModel.full_name != null) {
             nameEdtText.setText(userModel.full_name);
         }
-        if (userModel.city != null && !userModel.city.equals("0")) {
+        /*if (userModel.city != null && !userModel.city.equals("0")) {
             cityEditText.setText(userModel.city);
-        }
+        }*/
 
-        if (userModel.province != null) {
+        cityEditText.setText(getResources().getString(R.string.str_oakville));
+
+       /* if (userModel.province != null) {
             selectProvinceEditText.setText(userModel.province);
-        }
+        }*/
 
         if (userModel.email_address != null) {
             emailEditText.setText(userModel.email_address);
+        }
+
+        if (userModel.postalcode != null && !userModel.postalcode.equals("0")) {
+            postalCodeEditText.setText(userModel.postalcode);
         }
         submitButton.setOnClickListener(v -> {
             String nameString = nameEdtText.getText().toString().trim();
