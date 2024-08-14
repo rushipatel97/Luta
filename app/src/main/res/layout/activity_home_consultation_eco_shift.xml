@@ -56,7 +56,6 @@
                 android:id="@+id/nameText"
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"
-                android:layout_below="@id/topOptions"
                 android:layout_marginStart="20dp"
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
@@ -85,7 +84,7 @@
                 android:textSize="12dp" />
 
             <TextView
-                android:id="@+id/addressLineOneText"
+                android:id="@+id/emailAddressText"
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"
                 android:layout_below="@id/nameEdtText"
@@ -93,7 +92,71 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="@string/address_line_1"
+                android:text="@string/email_address"
+                android:textColor="@color/black"
+                android:textSize="12dp">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/emailEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/emailAddressText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/spinner_background"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="@string/test_testmail_com"
+                android:inputType="textEmailAddress"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:textColorHint="@color/hint"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/phoneNumberText"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@id/emailEditText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/phone_number"
+                android:textColor="@color/black"
+                android:textSize="12dp">
+
+            </TextView>
+
+            <EditText
+                android:id="@+id/phoneNumEditText"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_below="@id/phoneNumberText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="20dp"
+                android:background="@drawable/spinner_background"
+                android:fontFamily="@font/poppins_regular"
+                android:hint="@string/enter_phone_number"
+                android:inputType="phone"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:textColorHint="@color/hint"
+                android:textSize="12dp" />
+
+            <TextView
+                android:id="@+id/addressLineOneText"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@id/phoneNumEditText"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="20dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="@string/address"
                 android:textColor="@color/black"
                 android:textSize="12dp">
 
@@ -109,7 +172,7 @@
                 android:layout_marginEnd="20dp"
                 android:background="@drawable/spinner_background"
                 android:fontFamily="@font/poppins_regular"
-                android:hint="@string/enter_address_line_1"
+                android:hint="@string/enter_address"
                 android:inputType="textCapSentences"
                 android:paddingStart="10dp"
                 android:paddingEnd="20dp"
@@ -235,8 +298,9 @@
                 android:textColorHint="@color/hint"
                 android:textSize="12dp" />
 
+
             <TextView
-                android:id="@+id/phoneNumberText"
+                android:id="@+id/consultationTypeText"
                 android:layout_width="wrap_content"
                 android:layout_height="20dp"
                 android:layout_below="@id/postalCodeEditText"
@@ -244,74 +308,10 @@
                 android:layout_marginTop="20dp"
                 android:layout_marginEnd="20dp"
                 android:fontFamily="@font/poppins_medium"
-                android:text="@string/phone_number"
-                android:textColor="@color/black"
-                android:textSize="12dp">
-
-            </TextView>
-
-            <EditText
-                android:id="@+id/phoneNumEditText"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_below="@id/phoneNumberText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/spinner_background"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="@string/enter_phone_number"
-                android:inputType="phone"
-                android:paddingStart="10dp"
-                android:paddingEnd="20dp"
-                android:textColorHint="@color/hint"
-                android:textSize="12dp" />
-
-            <TextView
-                android:id="@+id/emailAddressText"
-                android:layout_width="wrap_content"
-                android:layout_height="20dp"
-                android:layout_below="@id/phoneNumEditText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:fontFamily="@font/poppins_medium"
-                android:text="@string/email_address"
-                android:textColor="@color/black"
-                android:textSize="12dp">
-
-            </TextView>
-
-            <EditText
-                android:id="@+id/emailEditText"
-                android:layout_width="match_parent"
-                android:layout_height="40dp"
-                android:layout_below="@id/emailAddressText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/spinner_background"
-                android:fontFamily="@font/poppins_regular"
-                android:hint="@string/test_testmail_com"
-                android:inputType="textEmailAddress"
-                android:paddingStart="10dp"
-                android:paddingEnd="20dp"
-                android:textColorHint="@color/hint"
-                android:textSize="12dp" />
-
-            <TextView
-                android:id="@+id/consultationTypeText"
-                android:layout_width="wrap_content"
-                android:layout_height="20dp"
-                android:layout_below="@id/emailEditText"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:fontFamily="@font/poppins_medium"
                 android:text="@string/str_consultation_for"
                 android:textColor="@color/black"
-                android:visibility="gone"
-                android:textSize="12dp">
+                android:textSize="12dp"
+                android:visibility="gone">
 
             </TextView>
 
@@ -322,9 +322,9 @@
                 android:layout_below="@id/consultationTypeText"
                 android:layout_marginStart="15dp"
                 android:layout_marginTop="15dp"
-                android:visibility="gone"
                 android:layout_marginEnd="15dp"
-                android:dropDownWidth="match_parent" />
+                android:dropDownWidth="match_parent"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/selectConsultationTypeEditText"
@@ -339,10 +339,10 @@
                 android:gravity="center|start"
                 android:hint="@string/str_select_option_2"
                 android:padding="15dp"
-                android:visibility="gone"
                 android:textColor="@color/black"
                 android:textColorHint="@color/hint"
-                android:textSize="12dp" />
+                android:textSize="12dp"
+                android:visibility="gone" />
 
             <ImageView
                 android:id="@+id/consultationTypeArrowImage"
@@ -352,10 +352,10 @@
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="15dp"
                 android:layout_marginEnd="15dp"
-                android:visibility="gone"
                 android:contentDescription="@string/app_name"
                 android:padding="14dp"
-                android:src="@drawable/drop_down" />
+                android:src="@drawable/drop_down"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/messageText"

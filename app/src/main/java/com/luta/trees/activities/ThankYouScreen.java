@@ -36,9 +36,10 @@ public class ThankYouScreen extends AppCompatActivity {
 
             thanksTextView.setText(s);
             text.setText(s2);
-        }else if (isFromBooking) {
+        } else if (isFromBooking) {
             String s = getString(R.string.your_req_text);
-            String s2 = getString(R.string.dont_forget_text);
+            // String s2 = getString(R.string.dont_forget_text);
+            String s2 = "";
             thanksTextView.setText(s);
             text.setText(s2);
         } else if (isFromRedemption) {
@@ -51,7 +52,7 @@ public class ThankYouScreen extends AppCompatActivity {
             }
             thanksTextView.setText(s);
             text.setText(s2);
-        }  else if (isFromEcoChampRedemption) {
+        } else if (isFromEcoChampRedemption) {
             String s = getString(R.string.req_palced);
             String s2 = getString(R.string.our_team_is_going_through_it_check_back_after_some_time_for_the_credited_rewards_points);
 
@@ -73,7 +74,7 @@ public class ThankYouScreen extends AppCompatActivity {
             super.onBackPressed();
         } else {
             Intent intent = new Intent(this, RBCHomeScreen.class);
-            if (isRedeemTrees){
+            if (isRedeemTrees) {
                 int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
                 intent.putExtra("isFromCarbonNeutralPayment", true);
                 intent.putExtra("number_of_trees", String.valueOf(numberOfTrees));

@@ -192,6 +192,16 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
                 return;
             }
 
+            if (provinceString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.province_t), false);
+                return;
+            }
+
+            if (cityString.equalsIgnoreCase("")) {
+                Commons.showSnackbar(this, getString(R.string.city_t), false);
+                return;
+            }
+
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
 
 

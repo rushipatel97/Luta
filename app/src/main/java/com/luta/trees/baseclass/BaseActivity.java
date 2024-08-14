@@ -2103,14 +2103,7 @@ public class BaseActivity extends AppCompatActivity {
                                 if (jObjError != null) {
 
                                     if (tag.equals(loginApiCallForOakVilleHydro)) {
-                                        String message = jObjError.getString("message");
-                                        if (message != null) {
-                                            if (message.startsWith("Sorry! no dealer")) {
-                                                showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
-                                            } else {
-                                                showSnackbar(context, message, false);
-                                            }
-                                        }
+                                        showSnackbar(context, context.getResources().getString(R.string.str_login_error), false);
                                     } else {
                                         String message = jObjError.getString("msg");
                                         if (message != null) {
