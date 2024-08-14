@@ -836,6 +836,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getQuickTipsByType(Context context, String type, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -845,6 +846,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void getSolarRecommendation(Context context, String type, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1071,7 +1073,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void signInNewApiCallRogers(Context context, UserModel userModel, String accessToken, String tag) {
-       // accessToken="85f79c7a6879e9a2c211a007668ee43a";
+        // accessToken="85f79c7a6879e9a2c211a007668ee43a";
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.signUpApiCall("user/signin", accessToken, userModel, language);
@@ -2101,9 +2103,11 @@ public class BaseActivity extends AppCompatActivity {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
-
                                     if (tag.equals(loginApiCallForOakVilleHydro)) {
-                                        showSnackbar(context, context.getResources().getString(R.string.str_login_error), false);
+                                        String message = jObjError.getString("message");
+                                        if (message != null) {
+                                            showSnackbar(context, message, false);
+                                        }
                                     } else {
                                         String message = jObjError.getString("msg");
                                         if (message != null) {
