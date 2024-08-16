@@ -143,7 +143,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             }
             if (Commons.isEcoShiftEnable()) {
                 //signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
-                signInForOakVilleHydro(this, emailStr, passwordStr, "oebApp", loginApiCallForOakVilleHydro);
+                signInForOakVilleHydro(this, emailStr, passwordStr, "ecoshift", loginApiCallForOakVilleHydro);
 
                /* UserModel userModel = new UserModel();
                 userModel.email_address = emailStr;

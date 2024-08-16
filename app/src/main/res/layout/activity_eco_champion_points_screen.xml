@@ -390,23 +390,23 @@
             </RelativeLayout>
 
 
-            <TextView
-                android:id="@+id/noDataFound"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerInParent="true"
-                android:layout_marginStart="24dp"
-                android:layout_marginEnd="15dp"
-                android:fontFamily="@font/poppins_regular"
-                android:gravity="left"
-                android:text="@string/str_no_points"
-                android:textColor="#5B5B5B"
-                android:textSize="16dp"
-                android:visibility="gone" />
         </RelativeLayout>
 
 
     </ScrollView>
+    <TextView
+        android:id="@+id/noDataFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="left"
+        android:text="@string/str_no_points"
+        android:textColor="#5B5B5B"
+        android:textSize="16dp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/totalRedemPointTv"

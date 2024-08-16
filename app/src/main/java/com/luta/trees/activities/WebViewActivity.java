@@ -351,6 +351,10 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 7) {
             titleText.setText(getString(R.string.str_resources));
+            boolean isFromResources=getIntent().getBooleanExtra("isFromResources",true);
+            if(!isFromResources){
+                titleText.setText(getString(R.string.str_incentives));
+            }
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 21) {

@@ -121,6 +121,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
         holder.itemImageView.setOnClickListener(view -> {
             Intent intent = new Intent(context, WebViewActivity.class);
             intent.putExtra("url", newsLetterModel.web_page_url);
+            intent.putExtra("isFromResources", isFromResources);
             intent.putExtra("webview", 7);
             context.startActivity(intent);
         });
