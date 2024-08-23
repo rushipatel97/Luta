@@ -5,7 +5,6 @@ import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
-import android.graphics.Color;
 import android.media.RingtoneManager;
 import android.net.Uri;
 
@@ -83,7 +82,7 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     private int getNotificationIcon(NotificationCompat.Builder notificationBuilder) {
         notificationBuilder.setColor(getResources().getColor(R.color.notificationColor));
-        return R.drawable.logotcnew;
+        return R.drawable.app_logo_new;
     }
 
     private boolean isQuestion(String nType) {

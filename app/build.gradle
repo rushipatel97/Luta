@@ -16,10 +16,14 @@ android {
 
     signingConfigs {
         release {
-            keyAlias keystoreProperties['keyAlias']
+            /*keyAlias keystoreProperties['keyAlias']
             keyPassword keystoreProperties['keyPassword']
             storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-            storePassword keystoreProperties['storePassword']
+            storePassword keystoreProperties['storePassword']*/
+            storeFile file('C:\\Projects\\2024\\TreeCanada\\app\\keys\\rogersecoapp.jks')
+            storePassword 'rogers@2308'
+            keyAlias 'Rogers'
+            keyPassword 'rogers@2308'
         }
     }
 
@@ -40,6 +44,7 @@ android {
 
     buildTypes {
         release {
+            signingConfig signingConfigs.release
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }

@@ -1,11 +1,7 @@
 package com.luta.trees.services;
 
 import static com.luta.trees.application.LutaApplication.getAppContext;
-import static com.luta.trees.utils.Commons.appendLog;
 import static com.luta.trees.utils.Commons.createNewTrip;
-import static com.luta.trees.utils.Commons.insertApiCall;
-import static com.luta.trees.utils.Commons.round;
-import static com.luta.trees.utils.Commons.tripId;
 
 import android.Manifest;
 import android.app.NotificationChannel;
@@ -26,8 +22,6 @@ import androidx.annotation.Nullable;
 import androidx.core.app.ActivityCompat;
 import androidx.core.app.NotificationCompat;
 
-import com.google.android.gms.location.ActivityTransition;
-import com.google.android.gms.location.DetectedActivity;
 import com.google.android.gms.location.FusedLocationProviderClient;
 import com.google.android.gms.location.LocationCallback;
 import com.google.android.gms.location.LocationRequest;
@@ -41,7 +35,6 @@ import com.luta.trees.entities.TripDetails;
 import com.luta.trees.utils.LutaPreferences;
 
 import java.util.Calendar;
-import java.util.List;
 
 public class LocationService extends Service {
     public static final String TAG = "LocationTracking";
@@ -79,7 +72,7 @@ public class LocationService extends Service {
                 .setOngoing(false)
                 .setContentTitle("Why are we tracking?")
                 .setContentText("Tracking helps us to detect the impact.")
-                .setSmallIcon(R.drawable.logotcnew);
+                .setSmallIcon(R.drawable.app_logo_new);
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             NotificationManager notificationManager = (NotificationManager) getSystemService(NOTIFICATION_SERVICE);
