@@ -1505,6 +1505,15 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+    public void postEnbridgeCode(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.postEnbridgeCode("UpdateEnbridgeCode", connectWithHydroModel, authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
 
     public void getUserBadges(Context context, String tag) {
         if (context != null && !isDestroyed()) {
@@ -2195,6 +2204,7 @@ public class BaseActivity extends AppCompatActivity {
 
                             Intent intent = new Intent(BaseActivity.this, WebViewActivity.class);
                             intent.putExtra("webview", 9);
+                            intent.putExtra("hydro_customer_id", ((RBCHomeScreen) context).userModel.hydro_customer_id);
                             intent.putExtra("url", url);
                             startActivity(intent);
 

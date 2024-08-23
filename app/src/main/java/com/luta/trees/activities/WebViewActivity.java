@@ -19,8 +19,10 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -380,9 +382,21 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
+                    //url="https://ecoshift.lutaapp.com/redirect?code=ieJ_KcYTybRYXOiIaMaW4t7mkklaFL2yuQ4mKVW5-AE&state=X";
 
                     if (url.contains("https://ecoshift.lutaapp.com/redirect?code=")) {
-                        finish();
+                        String code = getEnbridgeCodeUrl(url);
+                        if (!code.isEmpty()) {
+                            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+                            String customerId = getIntent().getStringExtra("hydro_customer_id");
+                            ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel();
+                            connectWithHydroModel.enbridge_customer_code = code;
+                            connectWithHydroModel.hydro_customer_id = customerId;
+                            connectWithHydroModel.hasEnbridgePermission = "1";
+                            connectWithHydroModel.fkUserId = userId;
+
+                            postEnbridgeCode(WebViewActivity.this, connectWithHydroModel, "postEnbridgeCode");
+                        }
                     }
                 }
             });
@@ -416,6 +430,11 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         return uri.getQueryParameter("accessToken");
     }
 
+    private String getEnbridgeCodeUrl(String url) {
+        Uri uri = Uri.parse(url);
+        return uri.getQueryParameter("code");
+    }
+
     @Override
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (event.getAction() == KeyEvent.ACTION_DOWN) {
@@ -441,6 +460,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             intent.putExtra("isFromOnBoarding", true);
             startActivity(intent);
             finishAffinity();*/
+        } else if (apiTag.equalsIgnoreCase("postEnbridgeCode")) {
+            finish();
         }
     }
 }

@@ -15,6 +15,7 @@ public class ConnectWithHydroModel implements Parcelable {
     public int fkUserId;
     public String hydro_customer_id;
     public String enbridge_customer_id;
+    public String enbridge_customer_code;
     public String hasHydroPermission;
     public String hasEnbridgePermission;
     public int hydroPermissionDate;
@@ -28,8 +29,10 @@ public class ConnectWithHydroModel implements Parcelable {
         this.hasEnbridgePermission = hasEnbridgePermission;
     }
 
-    ConnectWithHydroModel() {
+    public ConnectWithHydroModel() {
     }
+
+    ;
 
     public static ConnectWithHydroModel getConnectWithHydroModel(JsonElement jsonElement) {
         if (jsonElement instanceof JsonObject) {
@@ -47,6 +50,7 @@ public class ConnectWithHydroModel implements Parcelable {
         enbridge_customer_id = in.readString();
         hasHydroPermission = in.readString();
         hasEnbridgePermission = in.readString();
+        enbridge_customer_code = in.readString();
         hydroPermissionDate = in.readInt();
         enbridgePermissionDate = in.readInt();
     }
@@ -58,6 +62,7 @@ public class ConnectWithHydroModel implements Parcelable {
         enbridge_customer_id = Commons.getJsonString(jsonObject, "enbridge_customer_id");
         hasHydroPermission = Commons.getJsonString(jsonObject, "hasHydroPermission");
         hasEnbridgePermission = Commons.getJsonString(jsonObject, "hasEnbridgePermission");
+        enbridge_customer_code = Commons.getJsonString(jsonObject, "enbridge_customer_code");
         hydroPermissionDate = Commons.getJsonInt(jsonObject, "hydroPermissionDate");
         enbridgePermissionDate = Commons.getJsonInt(jsonObject, "enbridgePermissionDate");
 
@@ -88,6 +93,7 @@ public class ConnectWithHydroModel implements Parcelable {
         dest.writeString(enbridge_customer_id);
         dest.writeString(hasHydroPermission);
         dest.writeString(hasEnbridgePermission);
+        dest.writeString(enbridge_customer_code);
         dest.writeInt(hydroPermissionDate);
         dest.writeInt(enbridgePermissionDate);
     }

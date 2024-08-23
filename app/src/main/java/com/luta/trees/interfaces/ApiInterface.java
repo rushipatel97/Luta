@@ -8,6 +8,7 @@ import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
 import com.luta.trees.models.FlagPostModel;
@@ -179,6 +180,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postBagde(@Url String url, @Body BadgeModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
+    @POST
+    Call<JsonElement> postEnbridgeCode(@Url String url, @Body ConnectWithHydroModel connectWithHydroModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

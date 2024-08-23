@@ -20,12 +20,14 @@ import static com.luta.trees.utils.Commons.showSnackbar;
 import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
+import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -1367,10 +1369,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 final String TRANSITIONS_RECEIVER_ACTION = "com.luta.trees.TRANSITIONS_RECEIVER_ACTION";
 
                 Intent mIntentService = new Intent(TRANSITIONS_RECEIVER_ACTION);
-                mPendingIntent = PendingIntent.getBroadcast(this, 2, mIntentService, PendingIntent.FLAG_MUTABLE);
+                if (Build.VERSION.SDK_INT >= 34) {
+                    mPendingIntent = PendingIntent.getBroadcast(this, 2, mIntentService, PendingIntent.FLAG_IMMUTABLE);
+                } else {
+                    mPendingIntent = PendingIntent.getBroadcast(this, 2, mIntentService, PendingIntent.FLAG_MUTABLE);
+                }
+
                 requestActivityUpdatesButtonHandler(request, mPendingIntent);
                 TransitionBroadCastReceiver mTransitionsReceiver = new TransitionBroadCastReceiver();
-                registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION));
+                registerReceiver(mTransitionsReceiver, new IntentFilter(TRANSITIONS_RECEIVER_ACTION), Context.RECEIVER_EXPORTED);
 
 
                 Intent serviceIntent = new Intent(this, LocationService.class);
