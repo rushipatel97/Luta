@@ -88,8 +88,8 @@ android {
             minSdk 21
 
             // Set the base URL for Rogers
-            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
-            buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
+           // buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
         }
 
         TreeCanada {
@@ -183,6 +183,8 @@ dependencies {
 
     // Add Firebase Analytics (required by Crashlytics)
     implementation 'com.google.firebase:firebase-analytics:22.0.2'
+
+    implementation 'com.squareup.retrofit2:converter-simplexml:2.9.0'
 
 }
 

@@ -88,6 +88,8 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NonSwipeableViewPager;
 import com.luta.trees.utils.ProgressDialog;
 
+import org.json.JSONObject;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -559,6 +561,27 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (impactFrag != null) {
                 impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
             }
+        } else if (apiTag.equalsIgnoreCase("enbridgeAppInfoApi")) {
+
+            userModel.hasEnbridgePermission = "1";
+            if (impactFrag != null) {
+                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
+            }
+        } else if (apiTag.equalsIgnoreCase("enbridgeTokenApi")) {
+            Log.e("checkJson", "success: " + jsonElement);
+            try {
+                JSONObject jsonObject = new JSONObject(jsonElement.toString());
+                String resourceURI = jsonObject.getString("resourceURI");
+                String access_token = jsonObject.getString("access_token");
+
+                resourceURI = resourceURI.replace("https://api.enbridgegas.com/", "");
+                String bearerToken = "Bearer " + access_token;
+                enbridgeAppInfoApi(this, bearerToken, resourceURI, "enbridgeAppInfoApi");
+            } catch (Exception e) {
+
+            }
+
+
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
             if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);

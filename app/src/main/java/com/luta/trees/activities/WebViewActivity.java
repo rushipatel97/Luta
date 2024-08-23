@@ -351,8 +351,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 7) {
             titleText.setText(getString(R.string.str_resources));
-            boolean isFromResources=getIntent().getBooleanExtra("isFromResources",true);
-            if(!isFromResources){
+            boolean isFromResources = getIntent().getBooleanExtra("isFromResources", true);
+            if (!isFromResources) {
                 titleText.setText(getString(R.string.str_incentives));
             }
             myWebView.getSettings().setJavaScriptEnabled(true);
@@ -362,6 +362,31 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.getSettings().setJavaScriptEnabled(true);
             //myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
             myWebView.loadUrl("https://shop.lutaapp.com/products/tree-canada-national-greening-program");
+        } else if (titleTextValue == 9) {
+            pdfView.setVisibility(View.GONE);
+            myWebView.setVisibility(View.VISIBLE);
+
+            titleText.setText(getString(R.string.str_enbridge));
+            String url = getIntent().getStringExtra("url");
+            myWebView.getSettings().setJavaScriptEnabled(true);
+            myWebView.setWebViewClient(new WebViewClient() {
+
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    super.onPageStarted(view, url, favicon);
+                }
+
+                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+
+                    if (url.contains("https://ecoshift.lutaapp.com/redirect?code=")) {
+                        finish();
+                    }
+                }
+            });
+            myWebView.loadUrl(url);
         } else if (titleTextValue == 22) {
             titleText.setText(getString(R.string.certificate));
             String url = getIntent().getStringExtra("url");

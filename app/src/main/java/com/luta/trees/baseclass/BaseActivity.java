@@ -70,6 +70,7 @@ import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
 import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.VideoScreen;
+import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -115,9 +116,13 @@ import com.luta.trees.utils.ProgressDialog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.w3c.dom.Document;
+import org.xml.sax.InputSource;
+import org.xml.sax.SAXException;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.StringReader;
 import java.net.InetAddress;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -125,9 +130,14 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -362,13 +372,20 @@ public class BaseActivity extends AppCompatActivity {
         }
     }
 
-    public void updateEnbridge(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
+    public void enbridgeTokenApi(Context context, String tag) {
         if (context != null && !isDestroyed()) {
-            String language = Commons.getSystemLanguage();
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postServiceCall("UpdateEnbridgePermission", connectWithHydroModel, authToken, language);
+            ApiInterface apiService = ApiClient.getClientForEnbridge().create(ApiInterface.class);
+            String encodedAuth = Commons.getEncodedAuth(Commons.client_id_enbridge, Commons.client_secret_enbridge);
+            Call<JsonElement> call = apiService.getEnbridgeToken("oauth2/default/v1/token", encodedAuth, "client_credentials", "FB=36_40");
             servicecall(context, call, tag);
+        }
+    }
+
+    public void enbridgeAppInfoApi(Context context, String accessToken, String uriEndPoint, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClientForEnbridge().create(ApiInterface.class);
+            Call<ResponseBody> call = apiService.getEnbrideAppInfo(accessToken, uriEndPoint);
+            servicecall2(context, call, tag);
         }
     }
 
@@ -2131,6 +2148,82 @@ public class BaseActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<JsonElement> call, @NonNull Throwable t) {
+                if (!((AppCompatActivity) context).isDestroyed()) {
+                    dismissDialog(context);
+                    Log.e("errorCheck", "onFailure: " + t.getMessage() + " call " + call.toString());
+                }
+            }
+        });
+    }
+
+    private void servicecall2(final Context context, Call<ResponseBody> call, final String tag) {
+        if (!isInternetAvailable(context)) {
+            if (!isDestroyed()) {
+                showMessage(NoInternetConnection);
+                return;
+            }
+        }
+        progressDialog = ProgressDialog.show(context);
+        call.enqueue(new Callback<ResponseBody>() {
+            @Override
+            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
+                dismissDialog(context);
+
+                if (response.isSuccessful() && response.body() != null) {
+                    try {
+                        String responseBodyString = response.body().string();
+                        if (responseBodyString != null && !responseBodyString.isEmpty()) {
+                            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+                            DocumentBuilder builder = factory.newDocumentBuilder();
+                            InputSource is = new InputSource(new StringReader(responseBodyString));
+                            Document doc = builder.parse(is);
+
+                            // Extract values from XML
+                            String clientId = doc.getElementsByTagName("espi:client_id").item(0).getTextContent();
+                            String responseType = doc.getElementsByTagName("espi:response_types").item(0).getTextContent();
+                            String scope = doc.getElementsByTagName("espi:scope").item(0).getTextContent(); // First scope only
+                            String redirectUri = doc.getElementsByTagName("espi:redirect_uri").item(0).getTextContent();
+
+                            // Create URL
+                            String state = "X";  // Static value as per your note
+                            String url = "https://myaccount.enbridgegas.com/green-button/sign-in" +
+                                    "?client_id=" + clientId +
+                                    "&response_type=" + responseType +
+                                    "&scope=" + scope +
+                                    "&redirect_uri=" + redirectUri +
+                                    "&state=" + state;
+
+                            Intent intent = new Intent(BaseActivity.this, WebViewActivity.class);
+                            intent.putExtra("webview", 9);
+                            intent.putExtra("url", url);
+                            startActivity(intent);
+
+                            ResponseInterface responseInterface = (ResponseInterface) context;
+                            responseInterface.success(new JsonElement() {
+                                @Override
+                                public JsonElement deepCopy() {
+                                    return null;
+                                }
+                            }, tag);
+
+                            Log.e("getUrl", "onResponse: " + url);
+                        }
+
+                    } catch (IOException e) {
+                        e.printStackTrace();
+                    } catch (ParserConfigurationException e) {
+                        throw new RuntimeException(e);
+                    } catch (SAXException e) {
+                        throw new RuntimeException(e);
+                    }
+                } else {
+                    Log.d("XML_RESPONSE", "Response Error: " + response.message());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<ResponseBody> call, Throwable t) {
+                Log.e("XML_RESPONSE", "Request Failed", t);
                 if (!((AppCompatActivity) context).isDestroyed()) {
                     dismissDialog(context);
                     Log.e("errorCheck", "onFailure: " + t.getMessage() + " call " + call.toString());

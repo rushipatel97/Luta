@@ -359,7 +359,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
             showConnectHydroAlert(true);
         });
         enbridgeLayout.setOnClickListener(view -> {
-            // showConnectHydroAlert(false);
+            showConnectHydroAlert(false);
         });
         myEnergyAlert.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), NotificationScreen.class);
@@ -580,8 +580,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private void showConnectHydroAlert(boolean isFromOakvilleHydro) {
         AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
         String message = requireContext().getResources().getString(R.string.str_connect_green_button_data_text);
+        String buttonText = requireContext().getResources().getString(R.string.str_yes);
+        String buttonText2 = requireContext().getResources().getString(R.string.no);
 
         if (isFromOakvilleHydro) {
+            buttonText = requireContext().getResources().getString(R.string.str_yes);
+            buttonText2 = requireContext().getResources().getString(R.string.no);
+
             String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
             if (hasHydroPermission.equals("1")) {
                 message = requireContext().getResources().getString(R.string.str_remove_permission);
@@ -589,12 +594,16 @@ public class Impact extends Fragment implements OnChartGestureListener {
         } else {
             String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;
             if (hasHydroPermission.equals("1")) {
-                message = requireContext().getResources().getString(R.string.str_remove_permission);
+                message = requireContext().getResources().getString(R.string.str_remove_permission_enbridge);
+                buttonText = requireContext().getResources().getString(R.string.okay);
+                buttonText2 = "";
             }
+
         }
+
         builder.setMessage(message)
                 .setCancelable(false)
-                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
+                .setPositiveButton(buttonText, (dialog, id) -> {
                     int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
                     String customerId = ((RBCHomeScreen) requireActivity()).userModel.hydro_customer_id;
                     if (isFromOakvilleHydro) {
@@ -614,13 +623,22 @@ public class Impact extends Fragment implements OnChartGestureListener {
                         } else {
                             hasHydroPermission = "1";
                         }
-                        ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, "0", customerId, "", hasHydroPermission);
-                        ((BaseActivity) requireActivity()).updateEnbridge(requireContext(), connectWithHydroModel, "updateEnbridgePermission");
+
+                        if (hasHydroPermission.equals("1")) {
+                            ((BaseActivity) requireActivity()).enbridgeTokenApi(requireContext(), "enbridgeTokenApi");
+                        } else {
+                            String hasHydroPermission1 = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
+                            ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission = "0";
+                            setGreenButtonData(hasHydroPermission1, "0");
+                        }
+
+                        /*ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, "0", customerId, "", hasHydroPermission);
+                        ((BaseActivity) requireActivity()).updateEnbridge(requireContext(), connectWithHydroModel, "updateEnbridgePermission");*/
                     }
 
                     dialog.dismiss();
                 })
-                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
+                .setNegativeButton(buttonText2, (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }

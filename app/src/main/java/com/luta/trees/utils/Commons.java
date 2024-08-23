@@ -19,6 +19,7 @@ import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
 import android.text.util.Linkify;
+import android.util.Base64;
 import android.util.Patterns;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -192,6 +193,8 @@ public class Commons {
     public static final String foodAdded = "foodAdded";
     public static final String flighDate = "flighDate";
     public static final String foodDate = "foodDate";
+    public static final String client_id_enbridge = "0oadf5ywgtiwZ6OYT697";
+    public static final String client_secret_enbridge = "zjksy8zTCYMKnnr1BNj5A-bJlX8vKttY0xrLSwCrt8GQ02iJCcqP_wSqidW4QxHz";
 
     public static boolean isLikeUpdated = false;
     public static boolean isCommentUpdated = false;
@@ -1225,6 +1228,10 @@ public class Commons {
         // Create and show the alert dialog
         AlertDialog dialog = builder.create();
         dialog.show();
+    }
+    public static String getEncodedAuth(String clientId, String clientSecret) {
+        String credentials = clientId + ":" + clientSecret;
+        return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);
     }
 
 }

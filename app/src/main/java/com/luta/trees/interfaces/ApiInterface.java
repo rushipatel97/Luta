@@ -37,9 +37,12 @@ import com.luta.trees.models.VincentricGasEvCostModel;
 import java.util.ArrayList;
 
 import okhttp3.MultipartBody;
+import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
+import retrofit2.http.Field;
+import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Multipart;
@@ -179,6 +182,19 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+    @FormUrlEncoded
+    @POST
+    Call<JsonElement> getEnbridgeToken(
+            @Url String url,
+            @Header("Authorization") String authorization,
+            @Field("grant_type") String grantType,
+            @Field("scope") String scope
+    );
+    @GET
+    Call<ResponseBody> getEnbrideAppInfo(
+            @Header("Authorization") String authorization,
+            @Url String url
+    );
 
     @GET
     Call<JsonElement> getServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
