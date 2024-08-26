@@ -31,14 +31,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
-        android:layout_marginTop="50dp"
-        android:paddingEnd="25dp"
+        android:layout_marginTop="30dp"
         android:gravity="center"
         android:layout_below="@+id/lutaText"
         android:fontFamily="@font/poppins_medium"
         android:text="@string/str_eco_app"
         android:textColor="@color/appColor"
-        android:textSize="23dp" />
+        android:textSize="25dp" />
 
     <RelativeLayout
         android:id="@+id/relativeLayoutTexts"
