@@ -225,14 +225,34 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
             try {
                 if (Commons.isRogersEnable()) {
+                    pdfView.setVisibility(View.GONE);
+                    myWebView.setVisibility(View.VISIBLE);
+
                     String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/Privacy_Policy_RogersEcoApp_August02_2024.pdf";
+                    String url = "https://rogersapp.lutaapp.com/privacypolicy";
                     if (language.equalsIgnoreCase("fr")) {
                         //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                        url = "https://rogersapp.lutaapp.com/Privacy_Policy_RogersEcoApp_August02_2024.pdf";
+                        url = "https://rogersapp.lutaapp.com/privacypolicy";
                     }
-                    InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();
+                   /* InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();*/
+                    myWebView.getSettings().setJavaScriptEnabled(true);
+                    myWebView.setWebViewClient(new WebViewClient() {
+
+                        @Override
+                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                            super.onPageStarted(view, url, favicon);
+                        }
+
+                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            super.onPageFinished(view, url);
+
+                        }
+                    });
+
+                    myWebView.loadUrl(url);
                 } else if (Commons.isEcoShiftEnable()) {
                     pdfView.setVisibility(View.GONE);
                     myWebView.setVisibility(View.VISIBLE);
@@ -290,13 +310,33 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
             try {
                 if (Commons.isRogersEnable()) {
+                    pdfView.setVisibility(View.GONE);
+                    myWebView.setVisibility(View.VISIBLE);
+
                     String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/Terms_Conditions_RogersEcoApp_August02_2024.pdf";
+                    String url = "https://rogersapp.lutaapp.com/termscondition";
                     if (language.equalsIgnoreCase("fr")) {
-                        url = "https://rogersapp.lutaapp.com/Terms_Conditions_RogersEcoApp_August02_2024.pdf";
+                        url = "https://rogersapp.lutaapp.com/termscondition";
                     }
-                    InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();
+                   /* InputStream input = new URL(url).openStream();
+                    pdfView.fromStream(input).load();*/
+                    myWebView.getSettings().setJavaScriptEnabled(true);
+                    myWebView.setWebViewClient(new WebViewClient() {
+
+                        @Override
+                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                            super.onPageStarted(view, url, favicon);
+                        }
+
+                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                        @Override
+                        public void onPageFinished(WebView view, String url) {
+                            super.onPageFinished(view, url);
+
+                        }
+                    });
+
+                    myWebView.loadUrl(url);
                 } else {
                     String language = Commons.getSystemLanguage();
                     String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
