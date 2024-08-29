@@ -1170,6 +1170,7 @@
     <string name="str_eco">Eco</string>
     <string name="str_learn_more">Learn More</string>
     <string name="str_champion_points">Champion Points</string>
+    <string name="str_champion_points2">Champion Points</string>
     <string name="str_eco_champion_points">Eco Champion Points</string>
     <string name="str_tree_plantation">Tree Plantation</string>
     <string name="str_no_points">You have not earn any points yet.</string>

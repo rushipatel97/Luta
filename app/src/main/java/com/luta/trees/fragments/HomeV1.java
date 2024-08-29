@@ -91,9 +91,9 @@ public class HomeV1 extends Fragment {
                 Intent intent = new Intent(getActivity(), ChallengesScreen.class);
                 startActivity(intent);
             });
-            if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
+            /*if(Commons.getSystemLanguage().equalsIgnoreCase("fr")){
                 ecoChampPointsSubTitle.setVisibility(View.GONE);
-            }
+            }*/
         }
         /*if (BuildConfig.FLAVOR.equals("Rogers")) {
             rel5.setVisibility(View.VISIBLE);

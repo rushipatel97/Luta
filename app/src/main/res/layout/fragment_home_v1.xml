@@ -531,7 +531,7 @@
                             android:layout_below="@+id/ecoChampionTextView"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="left"
-                            android:text="@string/str_champion_points"
+                            android:text="@string/str_champion_points2"
                             android:textColor="#5B5B5B"
                             android:textSize="18dp" />
                     </RelativeLayout>

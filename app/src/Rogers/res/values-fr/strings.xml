@@ -395,7 +395,7 @@
     <string name="str_community_influence_leaderboard">Classement du forum communautaire</string>
     <string name="followers">Personnes abonnées</string>
     <string name="score">Résultat</string>
-    <string name="str_community_hub">Forum communautaire</string>
+    <string name="str_community_hub">Influence communautaire</string>
     <string name="trees_planted_captital">Arbres plantés</string>
     <string name="sort">Trier :</string>
     <string name="trending_hashtags">Mots-clics tendance</string>
@@ -807,7 +807,7 @@
     <string name="str_let_s_play">, jouons ensemble!</string>
     <string name="str_ongoing">En cours</string>
     <string name="str_upcoming">À venir</string>
-    <string name="str_past">Précédent</string>
+    <string name="str_past">Terminés</string>
     <string name="str_initial_interview">Questionnaire initial</string>
     <string name="str_disable_location">Désactiver la localisation</string>
     <string name="str_enable_location">Activer la localisation</string>
@@ -902,7 +902,7 @@
     <string name="str_please_enter_quantity">Entrer la quantité</string>
     <string name="str_canadian">Canadiens</string>
     <string name="str_you">Vous</string>
-    <string name="str_app_community">Communauté de l’application</string>
+    <string name="str_app_community">Communauté de l\'appli</string>
     <string name="str_heating">Chauffage</string>
     <string name="str_my_beef_consumption_this_week">Ma consommation de bœuf cette semaine</string>
     <string name="str_my_lamb_consumption_this_week">Ma consommation d’agneau cette semaine</string>
@@ -989,7 +989,7 @@
     <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Rogers pour les dons de 20 $ ou plus.</string>
     <string name="str_dynamic_link_share_img">https://luta-development.s3.ca-central-1.amazonaws.com/images/17122375751024.png</string>
 
-    <string name="availabletojoin">Disponible pour participer</string>
+    <string name="availabletojoin">À venir</string>
     <string name="playandparticipate">Participez et gagnez</string>
     <string name="no_challenges">Aucun défi</string>
     <string name="loginwithRogers">Connectez-vous avec Rogers</string>
