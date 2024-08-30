@@ -1178,7 +1178,7 @@
     <string name="str_total_available_points">Total %s points available for redemption</string>
     <string name="str_required_eco_champ_points">You need %s points to redeem for monthly draw</string>
     <string name="str_enough_points_monthly_draw">You\'ve got enough points to enter this month\'s draw!</string>
-    <string name="str_total_redeemded_points">Total redeemded points so far  %s </string>
+    <string name="str_total_redeemded_points">Total redeemed points so far  %s </string>
     <string name="str_points_2">Points</string>
     <string name="str_already_participated_msg">You\'ve already secured your spot in this month\'s draw. Good luck!</string>
     <string name="str_redeem_eco_champ_point">Redeem Eco Champion Points</string>

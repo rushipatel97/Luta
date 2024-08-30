@@ -539,7 +539,7 @@
     <string name="str_how_to_play">Comment participer</string>
     <string name="str_how_to_play2">Comment participer!</string>
     <string name="str_hey_john_let_s_play">Bonjour John! Jouons ensemble!</string>
-    <string name="str_quizzes">Quiz</string>
+    <string name="str_quizzes">Jeux-questionnaires</string>
     <string name="str_plant_trees">Planter des arbres</string>
     <string name="str_information">Information</string>
     <string name="str_air_travel_impact">Impact du transport aérien</string>
@@ -741,7 +741,7 @@
     <string name="str_enter_group_name">Entrer un nom de groupe</string>
     <string name="str_buy_now">Acheter maintenant</string>
     <string name="str_select_option">Sélectionner votre option</string>
-    <string name="str_go_to_carbon_neutral">Devenir carboneutre</string>
+    <string name="str_go_to_carbon_neutral">Devenez neutre en carbon</string>
     <string name="str_carbon_neutral_badge">Badge Carboneutre</string>
     <string name="str_congratulations">Félicitations!</string>
     <string name="str_graph_title1">Estimation des émissions moyennes</string>
