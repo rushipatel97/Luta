@@ -354,7 +354,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
             if (Commons.isEcoShiftEnable()) {
-                myWebView.loadUrl("https://dev.weisetechdev.com/echoshift/public/faq");
+                myWebView.loadUrl("https://ecoshift.lutaapp.com/faq");
             } else {
                 //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
                 String language = Commons.getSystemLanguage();
