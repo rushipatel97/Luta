@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.application.LutaApplication.getAppContext;
 import static com.luta.trees.services.LocationService.TAG;
+import static com.luta.trees.utils.Commons.NOTIFICATION_PERMISSION_REQUEST_CODE;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
 import static com.luta.trees.utils.Commons.checkActivityPermission;
@@ -42,6 +43,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
+import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
@@ -149,7 +151,34 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_bottom_navigation_v1);
         setIds();
+        notificationPermission();
     }
+
+    private void notificationPermission() {
+        boolean isFirstTimeOpenApp = LutaPreferences.getInstance().getPref().getBoolean(Commons.isFirstTimeOpenApp, true);
+        if (isFirstTimeOpenApp) {
+            LutaPreferences.getInstance().getEditor().putBoolean(Commons.isFirstTimeOpenApp, false).apply();
+            requestNotificationPermission();
+        }
+
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ContextCompat.checkSelfPermission(
+                    this,
+                    Manifest.permission.POST_NOTIFICATIONS
+            ) != PackageManager.PERMISSION_GRANTED) {
+
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        NOTIFICATION_PERMISSION_REQUEST_CODE
+                );
+            }
+        }
+    }
+
 
     private void setIds() {
         RelativeLayout homeView = findViewById(R.id.homeView);

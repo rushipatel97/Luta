@@ -91,6 +91,7 @@ public class Commons {
     public static final String furanceId = "furanceId";
     public static final String deepLink = "deepLinkReferFriend";
     public static final String isIntroScreenSeen = "isIntroScreenSeen";
+    public static final String isFirstTimeOpenApp = "isFirstTimeOpenApp";
 
 
     /*Api Calls*/
@@ -202,7 +203,7 @@ public class Commons {
     public static int postId = 0;
     public static int likeCount = 0;
     public static int commentCount = 0;
-
+    public static int NOTIFICATION_PERMISSION_REQUEST_CODE = 105;
     public static final long DETECTION_INTERVAL_IN_MILLISECONDS = 10 * 1000;
 
     public static final int pageRecordSize = 10;
