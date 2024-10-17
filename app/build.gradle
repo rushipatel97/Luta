@@ -20,10 +20,10 @@ android {
             keyPassword keystoreProperties['keyPassword']
             storeFile keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
             storePassword keystoreProperties['storePassword']*/
-            storeFile file('C:\\Projects\\2024\\TreeCanada\\app\\keys\\rogersecoapp.jks')
-            storePassword 'rogers@2308'
-            keyAlias 'Rogers'
-            keyPassword 'rogers@2308'
+            storeFile file('C:\\Projects\\2024\\TreeCanada\\app\\keys\\ecoshift.jks')
+            storePassword 'ecoshift@1710'
+            keyAlias 'ecoshift'
+            keyPassword 'ecoshift@1710'
         }
     }
 
@@ -86,6 +86,9 @@ android {
             buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
         Ecoshift {
+           /* Password : ecoshift@1710
+            Alias : ecoshift*/
+
             dimension 'Luta'
             applicationId 'com.trees.ecoshift'
             versionCode 1

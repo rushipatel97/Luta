@@ -928,11 +928,7 @@ public class Commons {
     }
 
     public static boolean checkLocationPermission(Context context) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
-            return ActivityCompat.checkSelfPermission(context, Manifest.permission.ACCESS_BACKGROUND_LOCATION) == PackageManager.PERMISSION_GRANTED;
-        } else {
-            return checkPermission(context);
-        }
+        return false;
     }
 
     public static boolean checkActivityPermission(Context context) {
@@ -950,9 +946,7 @@ public class Commons {
     }
 
     public static boolean checkPermission(Context context) {
-        int result = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_FINE_LOCATION);
-        int result1 = ContextCompat.checkSelfPermission(context, Manifest.permission.ACCESS_COARSE_LOCATION);
-        return result == PackageManager.PERMISSION_GRANTED && result1 == PackageManager.PERMISSION_GRANTED;
+        return false;
     }
 
     public static boolean isMyServiceRunning(Class<?> serviceClass, Context context) {
@@ -1230,6 +1224,7 @@ public class Commons {
         AlertDialog dialog = builder.create();
         dialog.show();
     }
+
     public static String getEncodedAuth(String clientId, String clientSecret) {
         String credentials = clientId + ":" + clientSecret;
         return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);

@@ -2671,8 +2671,7 @@ public class BaseActivity extends AppCompatActivity {
     }
 
     public void requestPermission() {
-        String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
-        ActivityCompat.requestPermissions(this, permissions, 1);
+
     }
 
     public void requestGPermission() {

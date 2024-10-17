@@ -956,7 +956,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         intent.putExtra("netImpact", 0.0);
                     }
                     startActivityForResult(intent, 126);
-                } else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("0") && Commons.checkLocationPermission(this)) {
+                } /*else if (userModel != null && userModel.location_permission_give.equalsIgnoreCase("0") && Commons.checkLocationPermission(this)) {
 
                     if (userModel.carModel != null) {
                         userModel.location_permission_give = "1";
@@ -976,7 +976,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         intent.putExtra("homeScreen", true);
                         startActivityForResult(intent, 123);
                     }
-                }
+                }*/
 
                 isReached = true;
                 if (getIntent().getAction() != null && getIntent().getAction().equalsIgnoreCase(Intent.ACTION_SEND)) {
@@ -1295,13 +1295,13 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     @Override
     protected void onResume() {
         super.onResume();
-        if (allLoaded && !permissionNotGranted) {
+       /* if (allLoaded && !permissionNotGranted) {
             if (Commons.checkLocationPermission(this)) {
                 if (checkActivityPermission(this)) {
                     setTripId();
                 }
             }
-        }
+        }*/
 
         if (allLoaded && isReached) {
             if (getIntent().getAction() != null && getIntent().getAction().equalsIgnoreCase(Intent.ACTION_SEND)) {
