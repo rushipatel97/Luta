@@ -1058,7 +1058,7 @@
     <string name="str_total_redeemded_points">Total des points échangés jusqu\’à maintenant %s </string>
     <string name="str_points_2">Points</string>
     <string name="str_already_participated_msg">Vous participez déjà au tirage de ce mois-ci. Bonne chance!</string>
-    <string name="str_no_points">Vous n\'avez pas encore gagné de points.</string>
+    <string name="str_no_points">Aucun point gagné pour l\'instant ! Continuez à vous engager pour commencer à accumuler vos points Eco Champion !</string>
     <string name="str_error_redeem_points">Vous n’avez pas suffisamment de points Éco pour </string>
     <string name="str_tress_will_planted"> un ou plusieurs arbres seront plantés</string>
     <string name="str_monthly_draw_info">Vous avez participé pour gagner! Croisons les doigts pour l\'annonce </string>

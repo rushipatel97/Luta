@@ -1173,7 +1173,7 @@
     <string name="str_champion_points2">Champion Points</string>
     <string name="str_eco_champion_points">Eco Champion Points</string>
     <string name="str_tree_plantation">Tree Plantation</string>
-    <string name="str_no_points">You have not earn any points yet.</string>
+    <string name="str_no_points">No points earned yet! Keep engaging to start accumulating your Eco Champion Points!</string>
     <string name="str_earn_points">You have earned %s Points</string>
     <string name="str_total_available_points">Total %s points available for redemption</string>
     <string name="str_required_eco_champ_points">You need %s points to redeem for monthly draw</string>

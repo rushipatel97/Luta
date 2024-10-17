@@ -184,29 +184,22 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     }
                 }
 
-                if (userModel.emulative_score == 0 && userModel.contest_score == 0 && (userModel.challenge_score == 0 ||
-                        userModel.survey_score == 0) && userModel.tree_plantation_score == 0) {
-                    noDataFound.setVisibility(View.VISIBLE);
-                    nextButton.setVisibility(View.GONE);
-                    totalEarnPointsLayout.setVisibility(View.GONE);
-                } else {
-                    totalPoints = userModel.total_score;
-                    totalPointTv.setVisibility(View.VISIBLE);
-                    totalRedemPointTv.setVisibility(View.VISIBLE);
-                    totalEarnPointsLayout.setVisibility(View.VISIBLE);
-                    totalEarnPointsValueTv.setText("" + totalEarendPoints);
-                    NumberFormat numberFormat = NumberFormat.getInstance(Locale.US);
+                totalPoints = userModel.total_score;
+                totalPointTv.setVisibility(View.VISIBLE);
+                totalRedemPointTv.setVisibility(View.VISIBLE);
+                totalEarnPointsLayout.setVisibility(View.VISIBLE);
+                totalEarnPointsValueTv.setText("" + totalEarendPoints);
+                NumberFormat numberFormat = NumberFormat.getInstance(Locale.US);
 
-                    // Format the number
-                    String formattedTotalScore = numberFormat.format(userModel.total_score);
-                    String formattedRedemScore = numberFormat.format(userModel.redem_score);
+                // Format the number
+                String formattedTotalScore = numberFormat.format(userModel.total_score);
+                String formattedRedemScore = numberFormat.format(userModel.redem_score);
 
-                    String message = getResources().getString(R.string.str_total_available_points, formattedTotalScore);
-                    String message2 = getResources().getString(R.string.str_total_redeemded_points, formattedRedemScore);
-                    totalPointTv.setText(message);
-                    totalRedemPointTv.setText(message2);
-                    getRedemOption(this, redeemEcoChampApi);
-                }
+                String message = getResources().getString(R.string.str_total_available_points, formattedTotalScore);
+                String message2 = getResources().getString(R.string.str_total_redeemded_points, formattedRedemScore);
+                totalPointTv.setText(message);
+                totalRedemPointTv.setText(message2);
+                getRedemOption(this, redeemEcoChampApi);
 
             } else {
                 noDataFound.setVisibility(View.VISIBLE);

@@ -402,7 +402,7 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="15dp"
         android:fontFamily="@font/poppins_regular"
-        android:gravity="left"
+        android:gravity="center"
         android:text="@string/str_no_points"
         android:textColor="#5B5B5B"
         android:textSize="16dp"
