@@ -82,13 +82,16 @@ public class Splash extends AppCompatActivity {
                             finish();
                             return;
                         }
-                        boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                        /*boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                         if (!isOnBoardingQuestionComplete) {
                             Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                             startActivity(intent);
                             finish();
                             return;
-                        }
+                        }*/
+                        Intent intent = new Intent(this, RBCHomeScreen.class);
+                        startActivity(intent);
+                        finish();
                     }
                 }
 

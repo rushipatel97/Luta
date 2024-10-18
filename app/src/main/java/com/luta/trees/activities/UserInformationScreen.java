@@ -214,14 +214,17 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
                 startActivity(intent);
                 finish();
             } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+               /* boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
 
                     Intent intent = new Intent(this, OnBoardingIntroActivity.class);
                     startActivity(intent);
                     finish();
                     return;
-                }
+                }*/
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                startActivity(intent);
+                finish();
             } else {
                 Intent intent = new Intent(this, RBCHomeScreen.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {

@@ -60,14 +60,17 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
                     finish();
                 }
             } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                /*boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
 
                     Intent intent = new Intent(this, OnBoardingIntroActivity.class);
                     startActivity(intent);
                     finish();
                     return;
-                }
+                }*/
+                Intent intent = new Intent(this, RBCHomeScreen.class);
+                startActivity(intent);
+                finish();
             }
             /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
@@ -120,14 +123,17 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
                         return;
                     }
 
-                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+                   /* boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                     if (!isOnBoardingQuestionComplete) {
 
                         Intent intent = new Intent(this, OnBoardingIntroActivity.class);
                         startActivity(intent);
                         finish();
                         return;
-                    }
+                    }*/
+                    Intent intent = new Intent(this, RBCHomeScreen.class);
+                    startActivity(intent);
+                    finish();
                 }
                 /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

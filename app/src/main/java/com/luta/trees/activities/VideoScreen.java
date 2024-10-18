@@ -70,7 +70,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                     startActivity(intent);
                     finish();
                 }*/
-               // videoView.restart();
+                // videoView.restart();
                 skipTextView.performClick();
             }
         });
@@ -88,28 +88,28 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                     finish();
                     return;
                 }
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
+               /* boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
                     Intent intent = new Intent(this, OnBoardingIntroActivity.class);
                     startActivity(intent);
                     finish();
-                } else {
-                    String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-                    if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                        Intent intent = new Intent(this, RBCHomeScreen.class);
-                        if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
-                            intent = getHomeIntent(intent);
-                        } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
-                            intent = getHomeIntent(intent);
-                        }
-                        startActivity(intent);
-                        finish();
-                    } else {
-                        Intent intent = new Intent(this, WelcomeScreen.class);
-                        startActivity(intent);
-                        finish();
+                } else {*/
+                String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+                if (authToken != null && !authToken.equalsIgnoreCase("")) {
+                    Intent intent = new Intent(this, RBCHomeScreen.class);
+                    if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
+                        intent = getHomeIntent(intent);
+                    } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
+                        intent = getHomeIntent(intent);
                     }
+                    startActivity(intent);
+                    finish();
+                } else {
+                    Intent intent = new Intent(this, WelcomeScreen.class);
+                    startActivity(intent);
+                    finish();
                 }
+                // }
 
             }
         });
