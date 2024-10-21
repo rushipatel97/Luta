@@ -50,6 +50,7 @@ import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.activities.CarbonNeutralActivity;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DailyGHGV1;
+import com.luta.trees.activities.ElectrificationJourney;
 import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
@@ -116,7 +117,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private ImageView badgeImageView;
     private ScrollView energyMainScrollLayout;
     private ScrollView mainImpactScrollLayout;
-    private LinearLayout eVehiclesEnergyLayout;
+    private LinearLayout eVehiclesEnergyLayout, myElectrificationLayout;
     private LinearLayout solarEnergyLayout;
     private LinearLayout myEnergyAlert;
     private LinearLayout heatingAndCoolingEnergyLayout;
@@ -305,6 +306,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         oakvilleText1 = view.findViewById(R.id.oakvilleText1);
         oakvilleText2 = view.findViewById(R.id.oakvilleText2);
         connectWithOakvilaLayout = view.findViewById(R.id.connectWithOakvilaLayout);
+        myElectrificationLayout = view.findViewById(R.id.myElectrificationLayout);
 
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
@@ -364,6 +366,10 @@ public class Impact extends Fragment implements OnChartGestureListener {
         myEnergyAlert.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), NotificationScreen.class);
             intent.putExtra("isFromMyEnergyAlert", true);
+            startActivity(intent);
+        });
+        myElectrificationLayout.setOnClickListener(view -> {
+            Intent intent = new Intent(requireActivity(), ElectrificationJourney.class);
             startActivity(intent);
         });
 

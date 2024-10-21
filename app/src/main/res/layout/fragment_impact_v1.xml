@@ -10,7 +10,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:overScrollMode="never"
-        android:visibility="visible">
+        android:visibility="gone">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -727,7 +727,7 @@
         android:background="@color/white_bg_ecoshift"
         android:fillViewport="true"
         android:overScrollMode="never"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -930,12 +930,12 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/myElectrificationLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
                     android:layout_marginEnd="10dp"
                     android:layout_weight="1"
-                    android:background="@drawable/rounded_white_bg"
-                    android:visibility="invisible">
+                    android:background="@drawable/rounded_white_bg">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -946,18 +946,18 @@
                         android:orientation="vertical">
 
                         <ImageView
-                            android:layout_width="60dp"
-                            android:layout_height="60dp"
-                            android:src="@drawable/myenergy" />
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/electrification_journey" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="10dp"
                             android:fontFamily="@font/poppins_semibold"
-                            android:text="@string/str_my_energy_alert"
+                            android:text="@string/str_my_electrification_journey"
                             android:textColor="@color/black"
-                            android:textSize="18dp" />
+                            android:textSize="16dp" />
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>

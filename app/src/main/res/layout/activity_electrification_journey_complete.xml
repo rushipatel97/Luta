@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".activities.ElectrificationJourneyComplete">
+
+    <RelativeLayout
+        android:id="@+id/topLayout"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_alignParentTop="true"
+        android:background="@color/headerbackground">
+
+        <TextView
+            android:id="@+id/headerTv"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins_medium"
+            android:gravity="center"
+            android:text="@string/str_my_electrification_journey2"
+            android:textColor="@color/headertint"
+            android:textSize="15dp" />
+
+        <ImageView
+            android:id="@+id/backIcon"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:padding="11dp"
+            android:rotation="180"
+            android:src="@drawable/left_right"
+            app:tint="@color/headertint" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="0.4dp"
+            android:layout_alignParentBottom="true"
+            android:background="@color/grey" />
+
+    </RelativeLayout>
+
+    <TextView
+        android:id="@+id/headerTitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/topLayout"
+        android:layout_gravity="start"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginEnd="20dp"
+        android:fontFamily="@font/poppins_semibold"
+        android:gravity="start"
+        android:text="You are 3 steps away from compliting your full electrification on the app."
+        android:textColor="@color/black"
+        android:textSize="16dp"
+        android:visibility="visible" />
+
+    <RelativeLayout
+        android:id="@+id/berometerLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/headerTitleTv"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <com.skydoves.progressview.ProgressView
+            android:id="@+id/eJourneyProgressView"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="30dp"
+            android:layout_weight="0.8"
+            app:progressView_autoAnimate="true"
+            app:progressView_colorBackground="@color/white2"
+            app:progressView_colorGradientEnd="@color/red"
+            app:progressView_colorGradientStart="@color/red2"
+            app:progressView_colorProgress="@color/appColor"
+            app:progressView_labelColorInner="@color/white"
+            app:progressView_labelColorOuter="@color/black"
+            app:progressView_labelSize="13sp"
+            app:progressView_labelSpace="10dp"
+            app:progressView_labelTypeface="bold"
+            app:progressView_max="100"
+            app:progressView_orientation="horizontal"
+            app:progressView_progressFromPrevious="true"
+            app:progressView_radius="40dp" />
+
+        <TextView
+            android:id="@+id/infoTv1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/eJourneyProgressView"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="30dp"
+            android:layout_marginTop="5dp"
+            android:layout_weight="0.2"
+            android:fontFamily="@font/poppins_semibold"
+            android:gravity="left"
+            android:text="0%"
+            android:textColor="@color/black"
+            android:textSize="16dp"
+            android:visibility="visible" />
+
+        <TextView
+            android:id="@+id/infoTv2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/eJourneyProgressView"
+            android:layout_alignParentEnd="true"
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="5dp"
+            android:layout_marginEnd="30dp"
+            android:layout_weight="0.2"
+            android:fontFamily="@font/poppins_semibold"
+            android:gravity="left"
+            android:text="100%"
+            android:textColor="@color/black"
+            android:textSize="16dp"
+            android:visibility="visible" />
+    </RelativeLayout>
+</RelativeLayout>

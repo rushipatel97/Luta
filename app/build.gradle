@@ -91,14 +91,14 @@ android {
 
             dimension 'Luta'
             applicationId 'com.trees.ecoshift'
-            versionCode 1
-            versionName '1.0.1'
+            versionCode 2
+            versionName '1.0.2'
             targetSdk 34
             minSdk 21
 
             // Set the base URL for Rogers
-            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
-            buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
+            //buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
         }
 
         TreeCanada {

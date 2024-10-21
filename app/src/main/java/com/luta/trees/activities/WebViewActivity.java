@@ -11,6 +11,7 @@ import android.view.View;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 
 import com.bumptech.glide.Glide;
@@ -50,6 +51,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         PDFView pdfView = findViewById(R.id.pdfView);
         TextView shareTextView = findViewById(R.id.shareTextView);
         ImageView imageView = findViewById(R.id.imageView);
+        ProgressBar webLoadingProgress = findViewById(R.id.webLoadingProgress);
+
 
         cancelImageView.setOnClickListener(view -> finish());
 
@@ -262,6 +265,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     if (language.equalsIgnoreCase("fr")) {
                         url = "https://www.oakvillehydro.com/privacy";
                     }
+                    webLoadingProgress.setVisibility(View.VISIBLE);
 
                     titleText.setText(getString(R.string.privacy_policy));
 
@@ -277,7 +281,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         @Override
                         public void onPageFinished(WebView view, String url) {
                             super.onPageFinished(view, url);
-
+                            webLoadingProgress.setVisibility(View.GONE);
                         }
                     });
 
@@ -321,6 +325,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                    /* InputStream input = new URL(url).openStream();
                     pdfView.fromStream(input).load();*/
                     myWebView.getSettings().setJavaScriptEnabled(true);
+                    webLoadingProgress.setVisibility(View.VISIBLE);
                     myWebView.setWebViewClient(new WebViewClient() {
 
                         @Override
@@ -332,6 +337,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         @Override
                         public void onPageFinished(WebView view, String url) {
                             super.onPageFinished(view, url);
+                            webLoadingProgress.setVisibility(View.GONE);
 
                         }
                     });
@@ -378,6 +384,20 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         } else if (titleTextValue == 8) {
             titleText.setText(getString(R.string.str_find_your_ev_match));
             myWebView.getSettings().setJavaScriptEnabled(true);
+            webLoadingProgress.setVisibility(View.VISIBLE);
+            myWebView.setWebViewClient(new WebViewClient() {
+
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    super.onPageStarted(view, url, favicon);
+                }
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    webLoadingProgress.setVisibility(View.GONE);
+
+                }
+            });
             myWebView.loadUrl("https://ev.plugndrive.ca/");
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
@@ -398,6 +418,22 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 titleText.setText(getString(R.string.str_incentives));
             }
             myWebView.getSettings().setJavaScriptEnabled(true);
+            webLoadingProgress.setVisibility(View.VISIBLE);
+            myWebView.setWebViewClient(new WebViewClient() {
+
+                @Override
+                public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                    super.onPageStarted(view, url, favicon);
+                }
+
+                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                @Override
+                public void onPageFinished(WebView view, String url) {
+                    super.onPageFinished(view, url);
+                    webLoadingProgress.setVisibility(View.GONE);
+
+                }
+            });
             myWebView.loadUrl(getIntent().getStringExtra("url"));
         } else if (titleTextValue == 21) {
             titleText.setText(getString(R.string.plant_trees));

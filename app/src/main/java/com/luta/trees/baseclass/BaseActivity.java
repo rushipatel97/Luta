@@ -1505,6 +1505,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void postEnbridgeCode(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -1933,7 +1934,7 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("contest/getActiveContest", authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getActiveContest?filter=1", authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1941,7 +1942,7 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("contest/getPastContest", authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getPastContest?filter=1", authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -1949,7 +1950,7 @@ public class BaseActivity extends AppCompatActivity {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
-        Call<JsonElement> call = apiService.getserviceCall("contest/getFutureContest", authToken, language);
+        Call<JsonElement> call = apiService.getserviceCall("contest/getFutureContest?filter=1", authToken, language);
         servicecall(context, call, tag);
     }
 
