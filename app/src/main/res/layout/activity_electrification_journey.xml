@@ -93,7 +93,7 @@
                 android:background="@drawable/selected_button"
                 android:fontFamily="@font/poppins_medium"
                 android:gravity="center"
-                android:text="@string/str_save_and_next"
+                android:text="@string/submit"
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14dp"

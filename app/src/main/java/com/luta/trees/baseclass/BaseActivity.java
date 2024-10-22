@@ -85,6 +85,7 @@ import com.luta.trees.models.BuyNowModel;
 import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
+import com.luta.trees.models.ElectrificationJourneyAnswerModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
@@ -1978,6 +1979,20 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    public void getElectrificationJourney(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("getElectrificationJourney", authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void getElectrificationJourneyScore(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("getElectrificationJourneyScore", authToken, language);
+        servicecall(context, call, tag);
+    }
 
     public void getContestQuestion(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -2008,6 +2023,14 @@ public class BaseActivity extends AppCompatActivity {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.postAnswer("contest/postAnswer", postModel, authToken, language);
+        servicecall(context, call, tag);
+    }
+
+    public void postElectrificationJourneyAnswer(Context context, ElectrificationJourneyAnswerModel electrificationJourneyAnswerModel, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.postAnswer("addUserElectrificationJourneyAnswer", electrificationJourneyAnswerModel, authToken, language);
         servicecall(context, call, tag);
     }
 
@@ -2133,7 +2156,12 @@ public class BaseActivity extends AppCompatActivity {
                                     if (tag.equals(loginApiCallForOakVilleHydro)) {
                                         String message = jObjError.getString("message");
                                         if (message != null) {
-                                            showSnackbar(context, message, false);
+                                            if (message.contains("registration.confirmation.pending")) {
+                                                showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                            } else {
+                                                showSnackbar(context, message, false);
+                                            }
+
                                         }
                                     } else {
                                         String message = jObjError.getString("msg");

@@ -55,7 +55,7 @@
         android:text="You are 3 steps away from compliting your full electrification on the app."
         android:textColor="@color/black"
         android:textSize="16dp"
-        android:visibility="visible" />
+        android:visibility="gone" />
 
     <RelativeLayout
         android:id="@+id/berometerLayout"
@@ -63,7 +63,8 @@
         android:layout_height="wrap_content"
         android:layout_below="@+id/headerTitleTv"
         android:layout_marginTop="10dp"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:visibility="gone">
 
         <com.skydoves.progressview.ProgressView
             android:id="@+id/eJourneyProgressView"

@@ -116,8 +116,15 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             if (contestModels.size() == 0) {
                 activenodataTextView.setVisibility(View.VISIBLE);
             }
+            int isAllKnowladgeTestCompleted = 1;
+            for (int i = 0; i < contestModels.size(); i++) {
+                if (contestModels.get(i).is_knowledge_test.equals("1") && contestModels.get(i).isUserCompletedKnowlwdgeTestQuestions == 0) {
+                    isAllKnowladgeTestCompleted = 0;
+                    break;
+                }
+            }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, 1);
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 1, isAllKnowladgeTestCompleted);
             activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             activeRecyclerView.setAdapter(adapterContests);
 
@@ -141,7 +148,15 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
                 pastnodataTextView.setVisibility(View.VISIBLE);
             }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, 2);
+            int isAllKnowladgeTestCompleted = 1;
+            for (int i = 0; i < contestModels.size(); i++) {
+                if (contestModels.get(i).is_knowledge_test.equals("1") && contestModels.get(i).isUserCompletedKnowlwdgeTestQuestions == 0) {
+                    isAllKnowladgeTestCompleted = 0;
+                    break;
+                }
+            }
+
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 2, isAllKnowladgeTestCompleted);
             pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             pastRecyclerView.setAdapter(adapterContests);
 
@@ -165,7 +180,15 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
                 futurenodataTextView.setVisibility(View.VISIBLE);
             }
 
-            AdapterContests adapterContests = new AdapterContests(this, contestModels, 3);
+            int isAllKnowladgeTestCompleted = 1;
+            for (int i = 0; i < contestModels.size(); i++) {
+                if (contestModels.get(i).is_knowledge_test.equals("1") && contestModels.get(i).isUserCompletedKnowlwdgeTestQuestions == 0) {
+                    isAllKnowladgeTestCompleted = 0;
+                    break;
+                }
+            }
+
+            AdapterContests adapterContests = new AdapterContests(this, contestModels, 3, isAllKnowladgeTestCompleted);
             futureRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             futureRecyclerView.setAdapter(adapterContests);
 

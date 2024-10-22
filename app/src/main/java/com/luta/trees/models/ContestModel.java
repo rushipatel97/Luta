@@ -31,6 +31,8 @@ public class ContestModel implements Parcelable {
 
     public String start_date;
     public String end_Date;
+    public String is_knowledge_test;
+    public int isUserCompletedKnowlwdgeTestQuestions;
     public ContestModel() {
     }
 
@@ -55,6 +57,8 @@ public class ContestModel implements Parcelable {
         contest_start_date = Commons.getJsonLong(jsonObject, "contest_start_date");
         contest_end_date = Commons.getJsonLong(jsonObject, "contest_end_date");
         prize = Commons.getJsonString(jsonObject, "prize");
+        is_knowledge_test = Commons.getJsonString(jsonObject, "is_knowledge_test");
+        isUserCompletedKnowlwdgeTestQuestions = Commons.getJsonInt(jsonObject, "isUserCompletedKnowlwdgeTestQuestions");
         rank = Commons.getJsonInt(jsonObject, "rank");
 
         SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
@@ -82,6 +86,8 @@ public class ContestModel implements Parcelable {
         dest.writeLong(this.contest_start_date);
         dest.writeLong(this.contest_end_date);
         dest.writeString(this.prize);
+        dest.writeString(this.is_knowledge_test);
+        dest.writeInt(this.isUserCompletedKnowlwdgeTestQuestions);
         dest.writeInt(this.rank);
     }
 
@@ -93,6 +99,8 @@ public class ContestModel implements Parcelable {
         this.contest_start_date = source.readLong();
         this.contest_end_date = source.readLong();
         this.prize = source.readString();
+        this.is_knowledge_test = source.readString();
+        this.isUserCompletedKnowlwdgeTestQuestions = source.readInt();
         this.rank = source.readInt();
     }
 
@@ -104,6 +112,8 @@ public class ContestModel implements Parcelable {
         this.contest_start_date = in.readLong();
         this.contest_end_date = in.readLong();
         this.prize = in.readString();
+        this.is_knowledge_test = in.readString();
+        this.isUserCompletedKnowlwdgeTestQuestions = in.readInt();
         this.rank = in.readInt();
     }
 

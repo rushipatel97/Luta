@@ -11,6 +11,7 @@ import com.luta.trees.models.BlockUserModel;
 import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
+import com.luta.trees.models.ElectrificationJourneyAnswerModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
@@ -205,6 +206,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body PostModel postModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
+    @POST
+    Call<JsonElement> postAnswer(@Url String url, @Body ElectrificationJourneyAnswerModel electrificationJourneyAnswerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
     Call<JsonElement> postAnswer(@Url String url, @Body OnBoardingPostModel onBoardingPostModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

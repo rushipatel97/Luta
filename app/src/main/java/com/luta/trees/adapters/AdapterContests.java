@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatButton;
@@ -29,6 +30,7 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
     private final Context context;
     private final ArrayList<ContestModel> models;
     private final int isActive;
+    private final int isAllKnowladgeTestCompleted;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private RoundedImageView imageView;
@@ -59,10 +61,11 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         }
     }
 
-    public AdapterContests(Context context, ArrayList<ContestModel> models, int isActive) {
+    public AdapterContests(Context context, ArrayList<ContestModel> models, int isActive, int isAllKnowladgeTestCompleted) {
         this.context = context;
         this.models = models;
         this.isActive = isActive;
+        this.isAllKnowladgeTestCompleted = isAllKnowladgeTestCompleted;
     }
 
     @NonNull
@@ -89,6 +92,13 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
 
         holder.titleTextView3.setText(contestModel.start_date);
         holder.titleTextView4.setText(contestModel.end_Date);
+
+        if (contestModel.is_knowledge_test.equals("1")) {
+            holder.startBoardButton.setText("Start knowledge Test");
+        } else {
+            holder.startBoardButton.setText(context.getResources().getString(R.string.str_start_quiz));
+        }
+
 
         if (isActive == 1) {
             holder.startContestButton.setVisibility(View.GONE);
@@ -123,9 +133,21 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
                     intent.putExtra("contestModel", contestModel);
                     context.startActivity(intent);
                 } else {*/
+                if (contestModel.is_knowledge_test.equals("1")) {
                     Intent intent = new Intent(context, ContestQuestionScreen.class);
                     intent.putExtra("contestModel", contestModel);
                     context.startActivity(intent);
+                } else {
+                    if (isAllKnowladgeTestCompleted == 1) {
+                        Intent intent = new Intent(context, ContestQuestionScreen.class);
+                        intent.putExtra("contestModel", contestModel);
+                        context.startActivity(intent);
+                    } else {
+                        Toast.makeText(context, "Please complete your knowledge test first", Toast.LENGTH_SHORT).show();
+                    }
+                }
+
+
                 //}
             }
         });

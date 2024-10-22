@@ -19,6 +19,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.trees.R;
+import com.luta.trees.models.ElectrificationJourneyModel;
 import com.luta.trees.models.SurveyHeatCoolModel;
 import com.luta.trees.utils.NDSpinner;
 
@@ -28,7 +29,7 @@ import java.util.Arrays;
 public class AdapterElectrificationJourney extends RecyclerView.Adapter<AdapterElectrificationJourney.MyViewHolder> {
 
     private Context context;
-    private ArrayList<SurveyHeatCoolModel> models;
+    private ArrayList<ElectrificationJourneyModel> models;
     private OnItemSelectedListener listener;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
@@ -72,7 +73,7 @@ public class AdapterElectrificationJourney extends RecyclerView.Adapter<AdapterE
         }
     }
 
-    public AdapterElectrificationJourney(Context context, ArrayList<SurveyHeatCoolModel> models, OnItemSelectedListener listener) {
+    public AdapterElectrificationJourney(Context context, ArrayList<ElectrificationJourneyModel> models, OnItemSelectedListener listener) {
         this.context = context;
         this.models = models;
         this.listener = listener;
@@ -92,8 +93,8 @@ public class AdapterElectrificationJourney extends RecyclerView.Adapter<AdapterE
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-        SurveyHeatCoolModel model = models.get(position);
-        holder.queOneTitleTv.setText(model.question_title);
+        ElectrificationJourneyModel model = models.get(position);
+        holder.queOneTitleTv.setText(model.title);
         holder.queSecondOptionSelectionLayout.setVisibility(View.GONE);
         holder.queThreeOptionSelectionLayout.setVisibility(View.GONE);
 
@@ -109,41 +110,34 @@ public class AdapterElectrificationJourney extends RecyclerView.Adapter<AdapterE
         holder.queThirdOption.setVisibility(View.GONE);
         holder.queFourthOption.setVisibility(View.GONE);
 
+        holder.recomSelectionFirstIv.setImageDrawable(context.getResources().getDrawable(R.drawable.unselected_radio_button));
+        holder.recomSelectionSecondIv.setImageDrawable(context.getResources().getDrawable(R.drawable.unselected_radio_button));
 
-        if (model.option_1.isEmpty()) {
-            holder.recomSelectionFirstTv.setVisibility(View.GONE);
-            holder.queFirstOption.setVisibility(View.GONE);
-        }
-        if (model.option_2.isEmpty()) {
-            holder.recomSelectionSecondTv.setVisibility(View.GONE);
-            holder.queSecondOption.setVisibility(View.GONE);
-        }
+        holder.recomSelectionFirstIv.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey4)));
+        holder.recomSelectionSecondIv.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey4)));
 
-        if (model.userAnswers == null && holder.queFirstOption.getVisibility() == View.VISIBLE) {
-            listener.onItemSelected(model.id, model.option_1);
+        holder.recomSelectionFirstTv.setTextColor(context.getResources().getColor(R.color.textGrey));
+        holder.recomSelectionSecondTv.setTextColor(context.getResources().getColor(R.color.textGrey));
+
+        holder.recomSelectionFirstTv.setText(context.getResources().getString(R.string.yes));
+        holder.recomSelectionSecondTv.setText(context.getResources().getString(R.string.no));
+
+        if (model.user_submitted_answer == 1) {
+            listener.onItemSelected(model.id, "1");
+            selectOption(1, holder, context);
         } else {
-            if (model.userAnswers.user_submitted_answer.equals(model.option_1)) {
-                listener.onItemSelected(model.id, model.option_1);
-
-                selectOption(1, holder, context);
-            } else if (model.userAnswers.user_submitted_answer.equals(model.option_2)) {
-                listener.onItemSelected(model.id, model.option_2);
-
-                selectOption(2, holder, context);
-            }
+            listener.onItemSelected(model.id, "0");
+            selectOption(2, holder, context);
         }
-
-        holder.recomSelectionFirstTv.setText(model.option_1);
-        holder.recomSelectionSecondTv.setText(model.option_2);
 
 
         holder.queFirstOption.setOnClickListener(v -> {
-            listener.onItemSelected(model.id, model.option_1);
+            listener.onItemSelected(model.id, "1");
 
             selectOption(1, holder, context);
         });
         holder.queSecondOption.setOnClickListener(v -> {
-            listener.onItemSelected(model.id, model.option_2);
+            listener.onItemSelected(model.id, "0");
 
             selectOption(2, holder, context);
         });
