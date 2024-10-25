@@ -116,13 +116,28 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             if (contestModels.size() == 0) {
                 activenodataTextView.setVisibility(View.VISIBLE);
             }
+
             int isAllKnowladgeTestCompleted = 1;
+            ArrayList<ContestModel> rearrangedList = new ArrayList<>();
+
             for (int i = 0; i < contestModels.size(); i++) {
-                if (contestModels.get(i).is_knowledge_test.equals("1") && contestModels.get(i).isUserCompletedKnowlwdgeTestQuestions == 0) {
+                ContestModel contest = contestModels.get(i);
+
+                if (contest.is_knowledge_test.equals("1") && contest.isUserCompletedKnowlwdgeTestQuestions == 0) {
                     isAllKnowladgeTestCompleted = 0;
-                    break;
+                    rearrangedList.add(contest);
                 }
             }
+
+            for (int i = 0; i < contestModels.size(); i++) {
+                ContestModel contest = contestModels.get(i);
+                if (!(contest.is_knowledge_test.equals("1") && contest.isUserCompletedKnowlwdgeTestQuestions == 0)) {
+                    rearrangedList.add(contest);
+                }
+            }
+
+            contestModels.clear();
+            contestModels.addAll(rearrangedList);
 
             AdapterContests adapterContests = new AdapterContests(this, contestModels, 1, isAllKnowladgeTestCompleted);
             activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));

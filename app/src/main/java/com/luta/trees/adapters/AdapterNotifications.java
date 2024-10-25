@@ -32,13 +32,14 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.Locale;
 import java.util.TimeZone;
 
 public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotifications.MyViewHolder> {
 
     private Context context;
     private final ArrayList<NotificationsModel> models;
-    public static final SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+    public static final SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -130,11 +131,33 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
         try {
             inputFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
             Date date = inputFormat.parse(model.created);
+            SimpleDateFormat fullDateFormat = new SimpleDateFormat("dd MMM yyyy", Locale.US);
+                if (date != null) {
+                    long now = Calendar.getInstance().getTimeInMillis();
+                    long difference = now - date.getTime();
 
-            if (date != null) {
-                CharSequence niceDateStr = DateUtils.getRelativeTimeSpanString(date.getTime(), Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
-                holder.timeStamp.setText(niceDateStr.toString());
-            }
+                    String niceDateStr;
+
+                    // If the event is less than 7 days old, show relative time
+                    if (difference < 7 * DateUtils.DAY_IN_MILLIS) {
+                        long minutes = difference / DateUtils.MINUTE_IN_MILLIS;
+                        if (minutes < 60) {
+                            niceDateStr = minutes + (minutes == 1 ? " minute ago" : " minutes ago");
+                        } else if (minutes < 1440) { // Less than a day
+                            long hours = minutes / 60;
+                            niceDateStr = hours + (hours == 1 ? " hour ago" : " hours ago");
+                        } else {
+                            long days = minutes / 1440;
+                            niceDateStr = days + (days == 1 ? " day ago" : " days ago");
+                        }
+                    } else {
+                        // If the event is older than 7 days, show the full date in "dd MMM yyyy" format
+                        niceDateStr = fullDateFormat.format(date);
+                    }
+
+                    holder.timeStamp.setText(niceDateStr);
+                }
+
         } catch (ParseException e) {
             holder.timeStamp.setText("");
             e.printStackTrace();

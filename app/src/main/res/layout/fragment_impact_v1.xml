@@ -858,9 +858,51 @@
                 </LinearLayout>
 
                 <LinearLayout
+                    android:id="@+id/myElectrificationLayout"
+                    android:layout_width="0dp"
+                    android:layout_height="190dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/rounded_white_bg">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_vertical"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="15dp"
+                        android:orientation="vertical">
+
+                        <ImageView
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/electrification_journey" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:fontFamily="@font/poppins_semibold"
+                            android:text="@string/str_my_electrification_journey"
+                            android:textColor="@color/black"
+                            android:textSize="16dp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/fourthOptionLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/secondOptionLayout"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <LinearLayout
                     android:id="@+id/myEnergyAlert"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
+                    android:layout_marginEnd="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 
@@ -887,21 +929,11 @@
                             android:textSize="18dp" />
                     </LinearLayout>
                 </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/fourthOptionLayout"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/secondOptionLayout"
-                android:layout_marginTop="20dp"
-                android:orientation="horizontal">
 
                 <LinearLayout
                     android:id="@+id/connectWithOakvilaLayout"
                     android:layout_width="0dp"
                     android:layout_height="190dp"
-                    android:layout_marginEnd="10dp"
                     android:layout_weight="1"
                     android:background="@drawable/rounded_white_bg">
 
@@ -929,37 +961,7 @@
                     </LinearLayout>
                 </LinearLayout>
 
-                <LinearLayout
-                    android:id="@+id/myElectrificationLayout"
-                    android:layout_width="0dp"
-                    android:layout_height="190dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_weight="1"
-                    android:background="@drawable/rounded_white_bg">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="center_vertical"
-                        android:layout_marginStart="10dp"
-                        android:layout_marginEnd="15dp"
-                        android:orientation="vertical">
-
-                        <ImageView
-                            android:layout_width="55dp"
-                            android:layout_height="55dp"
-                            android:src="@drawable/electrification_journey" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:text="@string/str_my_electrification_journey"
-                            android:textColor="@color/black"
-                            android:textSize="16dp" />
-                    </LinearLayout>
-                </LinearLayout>
             </LinearLayout>
 
             <LinearLayout

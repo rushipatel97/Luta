@@ -103,7 +103,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
             ((ChallengeJoinedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            //CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
 
             String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Come join me and let's have some fun together!";
@@ -150,7 +151,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeJoinedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeJoinedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -209,7 +210,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeAddedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
             ((ChallengeAddedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+           // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
             String message = "Join the latest " + mainFeedModel.challengeinfo.challenge_name;
             ((ChallengeAddedViewHolder) holder).descriptionTextView.setText(message);
@@ -265,7 +267,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 }
             });
 
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeAddedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeAddedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -324,7 +326,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeWinnerViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
             ((ChallengeWinnerViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+           // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((ChallengeWinnerViewHolder) holder).timeTextView.setText(dateStr);
             String message = context.getResources().getString(R.string.str_a_huge_round_of_applause_to_the_winners_of_the, mainFeedModel.challengeinfo.challenge_name);
             ((ChallengeWinnerViewHolder) holder).titleTextView.setText(message);
@@ -362,7 +365,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeWinnerViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeWinnerViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -492,7 +495,9 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((QuestionViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
             ((QuestionViewHolder) holder).dialog1.setOnClickListener(view -> showEngagerDialog2());
 
-            CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            //CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+
+            String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((QuestionViewHolder) holder).timeTextView.setText(dateStr);
 
             String text = questionModel.title + "\n" + questionModel.description;

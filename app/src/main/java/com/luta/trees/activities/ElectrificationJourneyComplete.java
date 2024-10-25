@@ -62,7 +62,7 @@ public class ElectrificationJourneyComplete extends BaseActivity implements Resp
                 eJourneyProgressView.setLabelText(progress + "%");
 
                 if (remainStep > 0) {
-                    headerTitleTv.setText("You are " + remainStep + " steps away from compliting your full electrification on the app.");
+                    headerTitleTv.setText("You are " + remainStep + " step(s) away from completing your full electrification journey on the app.");
                 }else {
                     headerTitleTv.setText("Congratulations! You have completed your full electrification journey on the app.");
                 }

@@ -8,6 +8,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.ProgressBar;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -36,6 +37,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
 
         private RoundedImageView itemImageView;
         private ImageView videoPlayButton;
+        private RelativeLayout mainLayout;
         private ProgressBar imageLoadingProgress;
         private TextView titleTv, dateTv, subTitleOneTv, subTitleTwoTv, continueReadingTv;
 
@@ -49,6 +51,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
             subTitleTwoTv = view.findViewById(R.id.subTitleTwoTv);
             continueReadingTv = view.findViewById(R.id.continueReadingTv);
             imageLoadingProgress = view.findViewById(R.id.imageLoadingProgress);
+            mainLayout = view.findViewById(R.id.mainLayout);
         }
     }
 
@@ -118,7 +121,7 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
 
         }
 
-        holder.itemImageView.setOnClickListener(view -> {
+        holder.mainLayout.setOnClickListener(view -> {
             Intent intent = new Intent(context, WebViewActivity.class);
             intent.putExtra("url", newsLetterModel.web_page_url);
             intent.putExtra("isFromResources", isFromResources);

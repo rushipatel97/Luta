@@ -18,6 +18,7 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
+import android.text.format.DateUtils;
 import android.text.util.Linkify;
 import android.util.Base64;
 import android.util.Patterns;
@@ -61,6 +62,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.TimeZone;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -1130,11 +1132,55 @@ public class Commons {
 
     public static String getSystemLanguage() {
         String language = "";
-        if (Locale.getDefault().getDisplayLanguage().equalsIgnoreCase("français")) {
+        if (Locale.getDefault().getDisplayLanguage().equalsIgnoreCase("français") && !isEcoShiftEnable()) {
             language = "fr";
         }
         return language;
     }
+
+    public static String getDateAndTime(String created) {
+        try {
+            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US);
+            inputFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+            long timestamp = Long.parseLong(created);
+
+            if (timestamp < 10000000000L) {
+                timestamp *= 1000L;
+            }
+            Date date = new Date(timestamp);
+            SimpleDateFormat fullDateFormat = new SimpleDateFormat("dd MMM yyyy", Locale.US);
+            if (date != null) {
+                long now = Calendar.getInstance().getTimeInMillis();
+                long difference = now - date.getTime();
+
+                String niceDateStr;
+
+                // If the event is less than 7 days old, show relative time
+                if (difference < 7 * DateUtils.DAY_IN_MILLIS) {
+                    long minutes = difference / DateUtils.MINUTE_IN_MILLIS;
+                    if (minutes < 60) {
+                        niceDateStr = minutes + (minutes == 1 ? " minute ago" : " minutes ago");
+                    } else if (minutes < 1440) { // Less than a day
+                        long hours = minutes / 60;
+                        niceDateStr = hours + (hours == 1 ? " hour ago" : " hours ago");
+                    } else {
+                        long days = minutes / 1440;
+                        niceDateStr = days + (days == 1 ? " day ago" : " days ago");
+                    }
+                } else {
+                    // If the event is older than 7 days, show the full date in "dd MMM yyyy" format
+                    niceDateStr = fullDateFormat.format(date);
+                }
+                return niceDateStr;
+
+            }
+
+        } catch (Exception e) {
+            return "";
+        }
+        return "";
+    }
+
 
     /*public static int getDrawableResourceId(String imageName, Context context) {
         int imageResId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
