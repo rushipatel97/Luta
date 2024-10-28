@@ -594,10 +594,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
         } else if (apiTag.equalsIgnoreCase("enbridgeAppInfoApi")) {
 
-            userModel.hasEnbridgePermission = "1";
+           /* userModel.hasEnbridgePermission = "1";
             if (impactFrag != null) {
                 impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-            }
+            }*/
         } else if (apiTag.equalsIgnoreCase("enbridgeTokenApi")) {
             Log.e("checkJson", "success: " + jsonElement);
             try {
@@ -1121,6 +1121,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (impactFrag != null) {
                 impactFrag.refreshUser = true;
                 impactFrag.myactions.performClick();
+            }
+        }else if (requestCode == 115 && resultCode == Activity.RESULT_OK) {
+            userModel.hasEnbridgePermission = "1";
+            if (impactFrag != null) {
+                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
             }
         }
     }

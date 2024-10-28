@@ -1,9 +1,8 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.Get7DaysChallengeTab;
-
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -21,6 +20,7 @@ import com.luta.trees.adapters.AdapterNotifications;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.NotificationsModel;
 import com.luta.trees.models.UserModel;
@@ -34,6 +34,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
 
     private RecyclerView recyclerView;
     private TextView text;
+    private Boolean isVacationOn = false;
     public YeartodateModel yeartodateModel;
     public AirConditionAuditModel airConditionAuditModel;
     public FurnaceAuditModel furnaceAuditModel;
@@ -64,6 +65,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
             headerTextView.setText(getResources().getString(R.string.str_my_energy_alert2));
             listAlertV1(this, Commons.listAlerts);
             topOptionLayout.setVisibility(View.VISIBLE);
+            userModel = getIntent().getParcelableExtra("userModel");
         } else {
             yeartodateModel = getIntent().getParcelableExtra("yeartodateModel");
             furnaceAuditModel = getIntent().getParcelableExtra("furnaceAuditModel");
@@ -76,15 +78,33 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         vacationSwitchToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
             // Additional actions can be performed here when the switch is toggled
             if (buttonView.isPressed()) {
-                String mode = isChecked ? "1" : "0";
-                getVacationMode(this, mode, "getVacationMode");
+                if (userModel.hasHydroPermission.equals("0") && isChecked) {
+                    vacationSwitchToggle.setChecked(false);
+                    openHydroPermissionDialog();
+                } else {
+                    String mode = isChecked ? "1" : "0";
+                    getVacationMode(this, mode, "getVacationMode");
+                    if (isChecked) {
+                        isVacationOn = true;
+                    } else {
+                        isVacationOn = false;
+                    }
+                }
+
+
             }
         });
         energySpikeSwitchToggle.setOnCheckedChangeListener((buttonView, isChecked) -> {
             // Additional actions can be performed here when the switch is toggled
             if (buttonView.isPressed()) {
-                String mode = isChecked ? "1" : "0";
-                getEnergySpike(this, mode, "getEnergySpike");
+                if (userModel.hasHydroPermission.equals("0") && isChecked) {
+                    energySpikeSwitchToggle.setChecked(false);
+                    openHydroPermissionDialog();
+                } else {
+                    String mode = isChecked ? "1" : "0";
+                    getEnergySpike(this, mode, "getEnergySpike");
+                }
+
             }
         });
 
@@ -97,6 +117,23 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         });
 
         readallmessages(this, "");
+    }
+
+    private void openHydroPermissionDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        String message = getResources().getString(R.string.str_hydro_permission_asking);
+        String buttonText = getResources().getString(R.string.str_yes);
+        String buttonText2 = getResources().getString(R.string.no);
+
+        builder.setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton(buttonText, (dialog, id) -> {
+                    dialog.dismiss();
+                    finish();
+                })
+                .setNegativeButton(buttonText2, (dialog, id) -> dialog.dismiss());
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 
     private void setModeBaseOnStatus() {
@@ -143,6 +180,12 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         } else if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
             setModeBaseOnStatus();
+        } else if (apiTag.equalsIgnoreCase("getVacationMode")) {
+            if (isVacationOn) {
+                Intent intent = new Intent(this, WebViewActivity.class);
+                intent.putExtra("webview", 10);
+                startActivity(intent);
+            }
         }
     }
 

@@ -208,8 +208,8 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
                         finish();
                     }
                 } else {*/
-                    new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
-              //  }
+                new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
+                //  }
             } else {
                 new Handler().postDelayed(() -> showDescription(notAnswered.get(index).question_knowledge_text, postModel.user_earned_point, isCorrectAns), 1000);
             }
@@ -343,6 +343,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             } else {
                 /*showMessage("You have answered all the questions for this contest.");
                 finish();*/
+                setResult(RESULT_OK);
                 Intent intent = new Intent(this, ThankYouScreen.class);
                 intent.putExtra("isFromContest", true);
                 startActivity(intent);

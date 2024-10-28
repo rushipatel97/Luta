@@ -1130,6 +1130,7 @@
     <string name="str_oakville_hydro">Oakville Hydro</string>
     <string name="str_connect_green_button_data">Connect Green Button Data</string>
     <string name="str_enbridge">Enbridge</string>
+    <string name="str_energy_info">Note : Keep your Oakville Hydro Green Button data connected with the app to continue receiving energy alerts.</string>
     <string name="str_resources">Resources</string>
     <string name="str_free_home_consultation">Free in-home consultation</string>
     <string name="str_government_for_energy">Government for energy</string>
@@ -1223,6 +1224,7 @@
     <string name="str_remove_permission_enbridge">If you revoke this permission, the EcoShift app will no longer be able to deliver helpful energy notifications and insights. If you still wish to proceed, please log in to your Enbridge Online account to make the change.</string>
     <string name="str_connect_green_button_data_text">You are about to securely authorize the sharing of your energy and account data with the EcoShift app. The app uses your Green Button data to generate useful insights and alerts. The app will continue to have access to your data until you revoke the authorization by clicking on the Green Button Data Button again. If you revoke the authorization, we will delete your data from our servers within 48 hours. We use industry-best practices to protect your data\’s privacy and never share your data with anyone.</string>
     <string name="str_hybrid_heat_pump">Hybrid Heat Pump</string>
+    <string name="str_hydro_permission_asking">To activate your energy alerts, please connect your Oakville Hydro Green Button data with the app. This connection allows the app to access your energy usage information, helping you track and manage your consumption more effectively.\n\nConnect Now </string>
     <string name="str_electric_heat_pump">Electric Heat Pump</string>
     <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump">Based on your responses, we recommend upgrading to a Hybrid Heating &amp; Cooling system with an Air Source Heat Pump and your existing furnace.</string>
     <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump">Based on your responses, we recommend upgrading to an All-Electric Heating &amp; Cooling system with an Air Source Heat Pump.</string>
@@ -1235,6 +1237,7 @@
     <string name="str_ac_needs_replacement">AC Needs Replacement?</string>
     <string name="str_find_your_ev_match">Find Your EV Match</string>
     <string name="str_quick_tips">Quick Tips</string>
+    <string name="str_vacation_check_list">Vacation CheckList</string>
     <string name="str_connect_now">Connect Now</string>
     <string name="str_please_select_option2">Please select option</string>
     <string name="str_heating_and_cooling">Heating and Cooling</string>

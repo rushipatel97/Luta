@@ -64,6 +64,8 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -261,6 +263,16 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             badgeCountTextView.setText(badgeCount + getString(R.string.str_of) + totalBadgeCount + getString(R.string.str_badges_earned));
 
             badgeCountTextView.setOnClickListener(v -> showBadgesDialog());
+
+            List<String> allowedBadges = Arrays.asList(
+                    "Thought Leader",
+                    "Social Butterfly",
+                    "Super Influencer",
+                    "Amplifier",
+                    "Active User"
+            );
+
+            badgeModels.removeIf(badge -> !allowedBadges.contains(badge.badge_name));
 
             AdapterBadges adapterBadges = new AdapterBadges(this, badgeModels);
             adapterBadges.otherUserId = this.userId;

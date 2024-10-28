@@ -20,6 +20,7 @@ import com.luta.trees.R;
 import com.luta.trees.activities.ContestLeaderboard;
 import com.luta.trees.activities.ContestQuestionScreen;
 import com.luta.trees.activities.EducationScreen;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.ContestModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 
@@ -136,7 +137,7 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
                 if (contestModel.is_knowledge_test.equals("1")) {
                     Intent intent = new Intent(context, ContestQuestionScreen.class);
                     intent.putExtra("contestModel", contestModel);
-                    context.startActivity(intent);
+                    ((BaseActivity) context).startActivityForResult(intent, 111);
                 } else {
                     if (isAllKnowladgeTestCompleted == 1) {
                         Intent intent = new Intent(context, ContestQuestionScreen.class);

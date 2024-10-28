@@ -366,6 +366,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         myEnergyAlert.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), NotificationScreen.class);
             intent.putExtra("isFromMyEnergyAlert", true);
+            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
             startActivity(intent);
         });
         myElectrificationLayout.setOnClickListener(view -> {

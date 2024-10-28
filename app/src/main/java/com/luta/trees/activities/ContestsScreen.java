@@ -11,6 +11,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -143,6 +144,10 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             activeRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             activeRecyclerView.setAdapter(adapterContests);
 
+            if (activeRecyclerView.getOnFlingListener() != null) {
+                activeRecyclerView.setOnFlingListener(null);
+            }
+
             SnapHelper snapHelper = new LinearSnapHelper();
             snapHelper.attachToRecyclerView(activeRecyclerView);
 
@@ -174,6 +179,10 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
             AdapterContests adapterContests = new AdapterContests(this, contestModels, 2, isAllKnowladgeTestCompleted);
             pastRecyclerView.setLayoutManager(new LinearLayoutManager(this, RecyclerView.HORIZONTAL, false));
             pastRecyclerView.setAdapter(adapterContests);
+
+            if (pastRecyclerView.getOnFlingListener() != null) {
+                pastRecyclerView.setOnFlingListener(null);
+            }
 
             SnapHelper snapHelper = new LinearSnapHelper();
             snapHelper.attachToRecyclerView(pastRecyclerView);
@@ -273,5 +282,14 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
 
             }
         });
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == 111 && resultCode == RESULT_OK) {
+            getActiveContest(this, "activeContest");
+            getPastContest(this, "pastContest");
+        }
     }
 }

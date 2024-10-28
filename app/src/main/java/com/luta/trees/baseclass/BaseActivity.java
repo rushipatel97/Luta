@@ -2235,7 +2235,7 @@ public class BaseActivity extends AppCompatActivity {
                             intent.putExtra("webview", 9);
                             intent.putExtra("hydro_customer_id", ((RBCHomeScreen) context).userModel.hydro_customer_id);
                             intent.putExtra("url", url);
-                            startActivity(intent);
+                            startActivityForResult(intent, 115);
 
                             ResponseInterface responseInterface = (ResponseInterface) context;
                             responseInterface.success(new JsonElement() {

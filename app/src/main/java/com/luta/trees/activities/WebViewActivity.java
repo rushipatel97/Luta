@@ -1,5 +1,11 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
+import static com.luta.trees.utils.Commons.callGalleryPermission;
+import static com.luta.trees.utils.Commons.callOnlyGalleryPermission;
+import static com.luta.trees.utils.Commons.galleryPermissionCheck;
+import static com.luta.trees.utils.Commons.onlyGalleryPermissionCheck;
+
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -24,6 +30,7 @@ import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.PDFDownloader;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -46,6 +53,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         StrictMode.setThreadPolicy(policy);
 
         ImageView cancelImageView = findViewById(R.id.cancelIcon);
+        ImageView downloadIcon = findViewById(R.id.downloadIcon);
         myWebView = findViewById(R.id.webView);
         TextView titleText = findViewById(R.id.titleText);
         PDFView pdfView = findViewById(R.id.pdfView);
@@ -58,6 +66,14 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
         shareTextView.setOnClickListener(view -> {
             createDynamicLinkCertificates(getIntent().getStringExtra("url"));
+        });
+
+        downloadIcon.setOnClickListener(view -> {
+            if (onlyGalleryPermissionCheck(this)) {
+                callOnlyGalleryPermission(this);
+            } else {
+                new PDFDownloader().downloadPdf(this);
+            }
         });
 
         Intent intent = getIntent();
@@ -391,6 +407,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 public void onPageStarted(WebView view, String url, Bitmap favicon) {
                     super.onPageStarted(view, url, favicon);
                 }
+
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
@@ -407,6 +424,12 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             pdfView.setVisibility(View.VISIBLE);
             myWebView.setVisibility(View.GONE);
             pdfView.fromAsset("how_to_play.pdf").load();
+        } else if (titleTextValue == 10) {
+            titleText.setText(getString(R.string.str_vacation_check_list));
+            pdfView.setVisibility(View.VISIBLE);
+            myWebView.setVisibility(View.GONE);
+            downloadIcon.setVisibility(View.VISIBLE);
+            pdfView.fromAsset("vacation_check_list.pdf").load();
         } else if (titleTextValue == 6) {
             titleText.setText(getString(R.string.str_luta_store));
             myWebView.getSettings().setJavaScriptEnabled(true);
@@ -537,6 +560,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             startActivity(intent);
             finishAffinity();*/
         } else if (apiTag.equalsIgnoreCase("postEnbridgeCode")) {
+            setResult(RESULT_OK);
             finish();
         }
     }
