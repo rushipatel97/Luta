@@ -18,6 +18,8 @@ public class MainFeedModel implements Parcelable {
     public int fk_user_id1;
     public int fk_group_id;
     public int fk_reference_id;
+    public int user_count;
+
     public int isLikeByYou;
     public int isDisLikeByYou;
     public String feed_type;
@@ -27,6 +29,7 @@ public class MainFeedModel implements Parcelable {
     public ArrayList<ChallengeInfoModel> challengeentrywinnerinfo = new ArrayList<>();
 
     public UserModel user = new UserModel();
+    public ArrayList<UserModel> joined_user_response = new ArrayList<UserModel>();
     public long createdtimestamp;
 
     public MainFeedModel() {
@@ -46,10 +49,20 @@ public class MainFeedModel implements Parcelable {
         return dealsModels;
     }
 
+    public static MainFeedModel getMainFeedModelOnly(JsonElement jsonElement) {
+        if (jsonElement instanceof JsonObject) {
+            MainFeedModel answerModel = new MainFeedModel();
+            answerModel.decodeJson(jsonElement.getAsJsonObject());
+            return answerModel;
+        }
+        return null;
+    }
+
     private void decodeJson(JsonObject jsonObject) {
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
         fk_user_id1 = Commons.getJsonInt(jsonObject, "fk_user_id1");
         fk_group_id = Commons.getJsonInt(jsonObject, "fk_group_id");
+        user_count = Commons.getJsonInt(jsonObject, "user_count");
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
         isDisLikeByYou = Commons.getJsonInt(jsonObject, "isDisLikeByYou");
         fk_reference_id = Commons.getJsonInt(jsonObject, "fk_reference_id");
@@ -71,6 +84,12 @@ public class MainFeedModel implements Parcelable {
         }
         if (jsonObject.get("user") != null && !jsonObject.get("user").isJsonNull()) {
             user.decodeJson(jsonObject.get("user").getAsJsonObject());
+        }
+
+        JsonArray joined_user_response2 = Commons.getJsonArray(jsonObject, "joined_user_response");
+        joined_user_response = new ArrayList<>();
+        if (joined_user_response2 != null) {
+            joined_user_response = UserModel.getUserModelList3(joined_user_response2);
         }
     }
 
@@ -95,6 +114,7 @@ public class MainFeedModel implements Parcelable {
         dest.writeInt(this.fk_user_id);
         dest.writeInt(this.fk_user_id1);
         dest.writeInt(this.fk_group_id);
+        dest.writeInt(this.user_count);
         dest.writeInt(this.fk_reference_id);
         dest.writeInt(this.isLikeByYou);
         dest.writeInt(this.isDisLikeByYou);
@@ -105,12 +125,14 @@ public class MainFeedModel implements Parcelable {
         dest.writeParcelable(challengeentryinfo, flags);
         dest.writeParcelable(user, flags);
         dest.writeTypedList(this.challengeentrywinnerinfo);
+        dest.writeTypedList(this.joined_user_response);
     }
 
     public void readFromParcel(Parcel source) {
         this.fk_user_id = source.readInt();
         this.fk_user_id1 = source.readInt();
         this.fk_group_id = source.readInt();
+        this.user_count = source.readInt();
         this.fk_reference_id = source.readInt();
         this.isLikeByYou = source.readInt();
         this.isDisLikeByYou = source.readInt();
@@ -121,12 +143,14 @@ public class MainFeedModel implements Parcelable {
         this.user = source.readParcelable(UserModel.class.getClassLoader());
         this.challengeentryinfo = source.readParcelable(ChallengeInfoModel.class.getClassLoader());
         this.challengeentrywinnerinfo = source.createTypedArrayList(ChallengeInfoModel.CREATOR);
+        this.joined_user_response = source.createTypedArrayList(UserModel.CREATOR);
     }
 
     protected MainFeedModel(Parcel in) {
         this.fk_user_id = in.readInt();
         this.fk_user_id1 = in.readInt();
         this.fk_group_id = in.readInt();
+        this.user_count = in.readInt();
         this.fk_reference_id = in.readInt();
         this.isLikeByYou = in.readInt();
         this.isDisLikeByYou = in.readInt();
@@ -137,5 +161,6 @@ public class MainFeedModel implements Parcelable {
         this.user = in.readParcelable(UserModel.class.getClassLoader());
         this.challengeentryinfo = in.readParcelable(ChallengeInfoModel.class.getClassLoader());
         this.challengeentrywinnerinfo = in.createTypedArrayList(ChallengeInfoModel.CREATOR);
+        this.joined_user_response = in.createTypedArrayList(UserModel.CREATOR);
     }
 }

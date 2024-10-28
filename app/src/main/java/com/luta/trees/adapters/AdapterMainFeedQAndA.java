@@ -50,6 +50,7 @@ import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -158,7 +159,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeJoinedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeJoinedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -210,6 +211,61 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             });
 
             ((ChallengeJoinedViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(challengeInfoModel.id, 0, 0, challengeInfoModel.challenge_name, challengeInfoModel.challenge_description, challengeInfoModel.fk_user_id));
+
+            if (mainFeedModel.joined_user_response.isEmpty()) {
+                ((ChallengeJoinedViewHolder) holder).imagesLayout.setVisibility(View.GONE);
+                if (mainFeedModel.user_count != 0) {
+                    ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setVisibility(View.VISIBLE);
+                    ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setText(mainFeedModel.user_count + " Joined challenge!");
+                } else {
+                    ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setVisibility(View.GONE);
+                }
+            } else {
+                ((ChallengeJoinedViewHolder) holder).imagesLayout.setVisibility(View.VISIBLE);
+                ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setVisibility(View.VISIBLE);
+
+                if (mainFeedModel.joined_user_response.size() > 5) {
+                    // Create a new list to hold the limited responses
+                    List<UserModel> limitedList = new ArrayList<>(mainFeedModel.joined_user_response.subList(0, 5));
+
+                    // Clear the original list and add the limited list
+                    mainFeedModel.joined_user_response.clear();
+                    mainFeedModel.joined_user_response.addAll(limitedList);
+                }
+
+                ((ChallengeJoinedViewHolder) holder).ivOne.setVisibility(View.GONE);
+                ((ChallengeJoinedViewHolder) holder).ivTwo.setVisibility(View.GONE);
+                ((ChallengeJoinedViewHolder) holder).ivThree.setVisibility(View.GONE);
+                ((ChallengeJoinedViewHolder) holder).ivFour.setVisibility(View.GONE);
+                ((ChallengeJoinedViewHolder) holder).ivFive.setVisibility(View.GONE);
+
+                for (int i = 0; i < mainFeedModel.joined_user_response.size(); i++) {
+                    if (i == 0) {
+                        ((ChallengeJoinedViewHolder) holder).ivOne.setVisibility(View.VISIBLE);
+                        Glide.with(context).load(mainFeedModel.joined_user_response.get(i).profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).ivOne);
+                    } else if (i == 1) {
+                        ((ChallengeJoinedViewHolder) holder).ivTwo.setVisibility(View.VISIBLE);
+                        Glide.with(context).load(mainFeedModel.joined_user_response.get(i).profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).ivTwo);
+                    } else if (i == 2) {
+                        ((ChallengeJoinedViewHolder) holder).ivThree.setVisibility(View.VISIBLE);
+                        Glide.with(context).load(mainFeedModel.joined_user_response.get(i).profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).ivThree);
+                    } else if (i == 3) {
+                        ((ChallengeJoinedViewHolder) holder).ivFour.setVisibility(View.VISIBLE);
+                        Glide.with(context).load(mainFeedModel.joined_user_response.get(i).profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).ivFour);
+                    } else if (i == 4) {
+                        ((ChallengeJoinedViewHolder) holder).ivFive.setVisibility(View.VISIBLE);
+                        Glide.with(context).load(mainFeedModel.joined_user_response.get(i).profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).ivFive);
+                    }
+                }
+                if (mainFeedModel.user_count > mainFeedModel.joined_user_response.size()) {
+                    int remainUser = mainFeedModel.user_count - mainFeedModel.joined_user_response.size();
+                    ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setText("+" + remainUser + " other joined challenge!");
+                } else {
+                    if (!mainFeedModel.joined_user_response.isEmpty()) {
+                        ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setText("joined challenge!");
+                    }
+                }
+            }
 
         } else if (holder instanceof ChallengeAddedViewHolder) {
             Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeAddedViewHolder) holder).userImageview);
@@ -273,7 +329,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 }
             });
 
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeAddedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeAddedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -370,7 +426,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                     context.startActivity(intent);
                 }
             });
-            ChallengesModel challengeInfoModel=mainFeedModel.challengeinfo;
+            ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeWinnerViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
             ((ChallengeWinnerViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
@@ -829,8 +885,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
     }
 
     static class ChallengeJoinedViewHolder extends RecyclerView.ViewHolder {
-        private final CircleImageView userImageview,ivFive,ivFour,ivThree,ivTwo,ivOne;
-        private final TextView userNameTextView,joinedPplTextView;
+        private final CircleImageView userImageview, ivFive, ivFour, ivThree, ivTwo, ivOne;
+        private final TextView userNameTextView, joinedPplTextView;
         private final TextView descriptionTextView;
         private final TextView timeTextView;
         private final TextView designationTextView;
@@ -840,6 +896,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final ImageView commentImageView;
         private final ImageView shareImageView;
         private final RelativeLayout joinedPeopleLayout;
+        private final RelativeLayout imagesLayout;
 
         ChallengeJoinedViewHolder(View itemView) {
             super(itemView);
@@ -860,6 +917,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ivOne = itemView.findViewById(R.id.ivOne);
             joinedPplTextView = itemView.findViewById(R.id.joinedPplTextView);
             joinedPeopleLayout = itemView.findViewById(R.id.joinedPeopleLayout);
+            imagesLayout = itemView.findViewById(R.id.imagesLayout);
         }
     }
 

@@ -75,8 +75,8 @@ android {
 
             dimension 'Luta'
             applicationId 'com.trees.rogers'
-            versionCode 8
-            versionName '1.0.8'
+            versionCode 9
+            versionName '1.0.9'
             targetSdk 34
             minSdk 21
 

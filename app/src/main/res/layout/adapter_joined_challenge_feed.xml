@@ -165,40 +165,40 @@
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivFive"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="44dp"
+                    android:layout_marginStart="48dp"
                     android:src="@color/black" />
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivFour"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="33dp"
+                    android:layout_marginStart="36dp"
                     android:src="@color/red" />
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivThree"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="22dp"
+                    android:layout_marginStart="24dp"
                     android:src="@color/blue1" />
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivTwo"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_centerVertical="true"
-                    android:layout_marginStart="11dp"
+                    android:layout_marginStart="12dp"
                     android:src="@color/green_title" />
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivOne"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
                     android:layout_centerVertical="true"
                     android:src="@color/red" />
             </RelativeLayout>
