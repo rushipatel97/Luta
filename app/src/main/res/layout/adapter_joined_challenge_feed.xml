@@ -100,6 +100,7 @@
             android:contentDescription="@string/app_name"
             android:padding="3dp"
             android:src="@drawable/like_new"
+            android:visibility="gone"
             app:tint="@color/textGrey" />
 
         <TextView
@@ -115,7 +116,8 @@
             android:paddingEnd="5dp"
             android:textColor="#353635"
             android:textFontWeight="400"
-            android:textSize="14dp" />
+            android:textSize="14dp"
+            android:visibility="gone" />
 
         <ImageView
             android:id="@+id/commentImageView"
@@ -127,7 +129,8 @@
             android:layout_toStartOf="@+id/commentTextView"
             android:contentDescription="@string/app_name"
             android:padding="3dp"
-            android:src="@drawable/comment_new" />
+            android:src="@drawable/comment_new"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/commentTextView"
@@ -142,7 +145,78 @@
             android:gravity="bottom"
             android:textColor="#353635"
             android:textFontWeight="400"
-            android:textSize="14dp" />
+            android:textSize="14dp"
+            android:visibility="gone" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/descriptionTextView"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:id="@+id/joinedPeopleLayout"
+            android:layout_toStartOf="@+id/shareImageView">
+
+            <RelativeLayout
+                android:id="@+id/imagesLayout"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivFive"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="44dp"
+                    android:src="@color/black" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivFour"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="33dp"
+                    android:src="@color/red" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivThree"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="22dp"
+                    android:src="@color/blue1" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivTwo"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="11dp"
+                    android:src="@color/green_title" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/ivOne"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_centerVertical="true"
+                    android:src="@color/red" />
+            </RelativeLayout>
+
+            <TextView
+                android:id="@+id/joinedPplTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="5dp"
+                android:layout_toEndOf="@+id/imagesLayout"
+                android:fontFamily="@font/poppins_medium"
+                android:text="+5 People Joined!"
+                android:textColor="#353635"
+                android:textFontWeight="400"
+                android:textSize="14dp" />
+        </RelativeLayout>
 
         <ImageView
             android:id="@+id/shareImageView"
@@ -161,7 +235,7 @@
             android:id="@+id/viewLine1"
             android:layout_width="wrap_content"
             android:layout_height="5dp"
-            android:layout_below="@id/likeImageView"
+            android:layout_below="@id/shareImageView"
             android:layout_marginTop="15dp"
             android:background="#EFEFEF" />
 

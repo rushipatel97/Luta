@@ -126,6 +126,14 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 intent.putExtra("isFromChallengeFeed", true);
                 context.startActivity(intent);
             });
+            ((ChallengeJoinedViewHolder) holder).joinedPeopleLayout.setOnClickListener(v -> {
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
+            });
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
@@ -821,8 +829,8 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
     }
 
     static class ChallengeJoinedViewHolder extends RecyclerView.ViewHolder {
-        private final CircleImageView userImageview;
-        private final TextView userNameTextView;
+        private final CircleImageView userImageview,ivFive,ivFour,ivThree,ivTwo,ivOne;
+        private final TextView userNameTextView,joinedPplTextView;
         private final TextView descriptionTextView;
         private final TextView timeTextView;
         private final TextView designationTextView;
@@ -831,6 +839,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final ImageView likeImageView;
         private final ImageView commentImageView;
         private final ImageView shareImageView;
+        private final RelativeLayout joinedPeopleLayout;
 
         ChallengeJoinedViewHolder(View itemView) {
             super(itemView);
@@ -844,6 +853,13 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             commentImageView = itemView.findViewById(R.id.commentImageView);
             commentTextView = itemView.findViewById(R.id.commentTextView);
             shareImageView = itemView.findViewById(R.id.shareImageView);
+            ivFive = itemView.findViewById(R.id.ivFive);
+            ivFour = itemView.findViewById(R.id.ivFour);
+            ivThree = itemView.findViewById(R.id.ivThree);
+            ivTwo = itemView.findViewById(R.id.ivTwo);
+            ivOne = itemView.findViewById(R.id.ivOne);
+            joinedPplTextView = itemView.findViewById(R.id.joinedPplTextView);
+            joinedPeopleLayout = itemView.findViewById(R.id.joinedPeopleLayout);
         }
     }
 
