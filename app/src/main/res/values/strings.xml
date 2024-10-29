@@ -1130,8 +1130,9 @@
     <string name="str_oakville_hydro">Oakville Hydro</string>
     <string name="str_connect_green_button_data">Connect Green Button Data</string>
     <string name="str_enbridge">Enbridge</string>
-    <string name="str_energy_info">Note : Keep your Oakville Hydro Green Button data connected with the app to continue receiving energy alerts.</string>
+    <string name="str_energy_info">Keep your Oakville Hydro Green Button data connected with the app to continue receiving energy alerts.</string>
     <string name="str_resources">Resources</string>
+    <string name="str_remove_green_button_permission">Are you sure you want to remove this permission? Doing so will disable your energy alerts.</string>
     <string name="str_free_home_consultation">Free in-home consultation</string>
     <string name="str_government_for_energy">Government for energy</string>
     <string name="str_my_profile">My Profile</string>

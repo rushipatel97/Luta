@@ -274,12 +274,6 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                         iterator.remove();
                     }
                 }
-                // for temporary add static option
-                if (!surveyHeatCoolModelMainArrayList.isEmpty()) {
-                    surveyHeatCoolModelMainArrayList.get(0).option_2 = "Town House";
-                    surveyHeatCoolModelMainArrayList.get(0).option_3 = "Apartment/ Condo";
-                    surveyHeatCoolModelMainArrayList.get(0).option_4 = "Business";
-                }
             }
 
             ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();

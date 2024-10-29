@@ -147,6 +147,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
         dailyTravelTextView.setTypeface(Commons.getSemiBoldFontTypeFace(getActivity()));*/
     }
 
+    public void clickGreenButtonData() {
+        oakvilleHydroLayout.performClick();
+    }
+
+
     private void setChart() {
         if (chart != null) {
             chart.fitScreen();
@@ -367,7 +372,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
             Intent intent = new Intent(requireActivity(), NotificationScreen.class);
             intent.putExtra("isFromMyEnergyAlert", true);
             intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivity(intent);
+            ((RBCHomeScreen) requireActivity()).startActivityForResult(intent, 116);
         });
         myElectrificationLayout.setOnClickListener(view -> {
             Intent intent = new Intent(requireActivity(), ElectrificationJourney.class);
@@ -596,7 +601,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
             String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
             if (hasHydroPermission.equals("1")) {
-                message = requireContext().getResources().getString(R.string.str_remove_permission);
+                message = requireContext().getResources().getString(R.string.str_remove_green_button_permission);
             }
         } else {
             String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;

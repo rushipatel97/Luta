@@ -54,7 +54,7 @@
             android:id="@+id/vacationModeLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/energySpikeInfoTextView"
+            android:layout_below="@+id/energySpikeModeLayout"
             android:layout_marginStart="15dp"
             android:layout_marginTop="5dp"
             tools:ignore="UseSwitchCompatOrMaterialXml">
@@ -98,11 +98,12 @@
             android:layout_below="@+id/vacationModeLayout"
             android:layout_marginStart="15dp"
             android:layout_marginEnd="50dp"
-            android:fontFamily="@font/poppins_regular"
+            android:fontFamily="@font/poppins_medium"
             android:gravity="start"
             android:includeFontPadding="false"
             android:text="@string/str_energy_info"
-            android:textColor="@color/grey4"
+            android:textColor="@color/black"
+            android:textStyle="italic"
             android:textSize="13dp" />
 
         <RelativeLayout
@@ -144,19 +145,6 @@
                 android:shadowColor="@color/red" />
         </RelativeLayout>
 
-        <TextView
-            android:id="@+id/energySpikeInfoTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/energySpikeModeLayout"
-            android:layout_marginStart="15dp"
-            android:layout_marginEnd="50dp"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="start"
-            android:includeFontPadding="false"
-            android:text="@string/str_energy_info"
-            android:textColor="@color/grey4"
-            android:textSize="13dp" />
     </RelativeLayout>
 
     <androidx.recyclerview.widget.RecyclerView

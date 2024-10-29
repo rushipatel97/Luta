@@ -129,6 +129,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
                 .setCancelable(false)
                 .setPositiveButton(buttonText, (dialog, id) -> {
                     dialog.dismiss();
+                    setResult(RESULT_OK);
                     finish();
                 })
                 .setNegativeButton(buttonText2, (dialog, id) -> dialog.dismiss());

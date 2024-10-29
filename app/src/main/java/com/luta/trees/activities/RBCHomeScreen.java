@@ -578,6 +578,8 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (impactFrag != null) {
                 if (userModel.hasHydroPermission.equals("0")) {
                     showMessage(getResources().getString(R.string.str_successfully_disconnected));
+                    getVacationMode(this, "0", "getVacationMode");
+                    getEnergySpike(this, "0", "getEnergySpike");
                 }
                 impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
             }
@@ -1122,10 +1124,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 impactFrag.refreshUser = true;
                 impactFrag.myactions.performClick();
             }
-        }else if (requestCode == 115 && resultCode == Activity.RESULT_OK) {
+        } else if (requestCode == 115 && resultCode == Activity.RESULT_OK) {
             userModel.hasEnbridgePermission = "1";
             if (impactFrag != null) {
                 impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
+            }
+        } else if (requestCode == 116 && resultCode == Activity.RESULT_OK) {
+            if (impactFrag != null) {
+                impactFrag.clickGreenButtonData();
             }
         }
     }
