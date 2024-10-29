@@ -38,6 +38,7 @@ public class ChallengesModel implements Parcelable {
 
     public int fk_user_id;
     public int user_participation_point;
+    public int joined_user_count;
 
     public ChallengesModel() {
     }
@@ -88,6 +89,7 @@ public class ChallengesModel implements Parcelable {
         isLikeByYou = Commons.getJsonInt(jsonObject, "isLikeByYou");
         fk_user_id = Commons.getJsonInt(jsonObject, "fk_user_id");
         user_participation_point = Commons.getJsonInt(jsonObject, "user_participation_point");
+        joined_user_count = Commons.getJsonInt(jsonObject, "joined_user_count");
 
         //  SimpleDateFormat formatter = new SimpleDateFormat("dd MMM, yyyy HH:mm");
         Locale locale;
@@ -133,6 +135,7 @@ public class ChallengesModel implements Parcelable {
         dest.writeInt(this.isLikeByYou);
         dest.writeInt(this.fk_user_id);
         dest.writeInt(this.user_participation_point);
+        dest.writeInt(this.joined_user_count);
     }
 
     public void readFromParcel(Parcel source) {
@@ -155,6 +158,7 @@ public class ChallengesModel implements Parcelable {
         this.isLikeByYou = source.readInt();
         this.fk_user_id = source.readInt();
         this.user_participation_point = source.readInt();
+        this.joined_user_count = source.readInt();
     }
 
     protected ChallengesModel(Parcel in) {
@@ -177,6 +181,7 @@ public class ChallengesModel implements Parcelable {
         this.isLikeByYou = in.readInt();
         this.fk_user_id = in.readInt();
         this.user_participation_point = in.readInt();
+        this.joined_user_count = in.readInt();
     }
 
     public static final Creator<ChallengesModel> CREATOR = new Creator<ChallengesModel>() {

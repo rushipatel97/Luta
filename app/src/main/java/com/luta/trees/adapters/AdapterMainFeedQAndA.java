@@ -99,15 +99,20 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             setQuestionViewHolderData(((QuestionViewHolder) holder), position, mainFeedModel);
         } else if (holder instanceof ChallengeJoinedViewHolder) {
 
-            Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).userImageview);
-
-            ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
-            ((ChallengeJoinedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
+            Glide.with(context).load(mainFeedModel.challengeinfo.challenge_cover_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).userImageview);
+            ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.challengeinfo.challenge_name);
+            //((ChallengeJoinedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
+            ((ChallengeJoinedViewHolder) holder).designationTextView.setVisibility(View.INVISIBLE);
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
 
-            String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Come join me and let's have some fun together!";
+            //String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Come join me and let's have some fun together!";
+            String message = mainFeedModel.user.full_name + " just signed up for the Public Transit Week Challenge! Join in and make it a fun, impactful journey together!";
+            if (mainFeedModel.challengeinfo.joined_user_count > 1) {
+                int remainPerson = mainFeedModel.challengeinfo.joined_user_count - 1;
+                message = mainFeedModel.user.full_name + " and " + remainPerson + " others just signed up for the Public Transit Week Challenge! Join in and make it a fun, impactful journey together!";
+            }
             ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(message);
 
             ((ChallengeJoinedViewHolder) holder).descriptionTextView.setOnClickListener(v -> {
@@ -127,14 +132,14 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 intent.putExtra("isFromChallengeFeed", true);
                 context.startActivity(intent);
             });
-            ((ChallengeJoinedViewHolder) holder).joinedPeopleLayout.setOnClickListener(v -> {
+          /*  ((ChallengeJoinedViewHolder) holder).joinedPeopleLayout.setOnClickListener(v -> {
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
                 intent.putExtra("challengesModel", challengesModelJson);
                 intent.putExtra("isFromChallengeFeed", true);
                 context.startActivity(intent);
-            });
+            });*/
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
                 if (mainFeedModel.user.isUserBlockByYou != 1) {
@@ -212,7 +217,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
             ((ChallengeJoinedViewHolder) holder).shareImageView.setOnClickListener(view -> ((BaseActivity) context).createDynamicLink(challengeInfoModel.id, 0, 0, challengeInfoModel.challenge_name, challengeInfoModel.challenge_description, challengeInfoModel.fk_user_id));
 
-            if (mainFeedModel.joined_user_response.isEmpty()) {
+           /* if (mainFeedModel.joined_user_response.isEmpty()) {
                 ((ChallengeJoinedViewHolder) holder).imagesLayout.setVisibility(View.GONE);
                 if (mainFeedModel.user_count != 0) {
                     ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setVisibility(View.VISIBLE);
@@ -265,7 +270,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                         ((ChallengeJoinedViewHolder) holder).joinedPplTextView.setText("joined challenge!");
                     }
                 }
-            }
+            }*/
 
         } else if (holder instanceof ChallengeAddedViewHolder) {
             Glide.with(context).load(mainFeedModel.user.profile_image).placeholder(R.drawable.default_user).into(((ChallengeAddedViewHolder) holder).userImageview);

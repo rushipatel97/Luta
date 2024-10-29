@@ -149,14 +149,15 @@
             android:visibility="gone" />
 
         <RelativeLayout
+            android:id="@+id/joinedPeopleLayout"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/descriptionTextView"
             android:layout_marginStart="10dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="10dp"
-            android:id="@+id/joinedPeopleLayout"
-            android:layout_toStartOf="@+id/shareImageView">
+            android:layout_toStartOf="@+id/shareImageView"
+            android:visibility="gone">
 
             <RelativeLayout
                 android:id="@+id/imagesLayout"
