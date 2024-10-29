@@ -142,27 +142,30 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             });*/
 
             ((ChallengeJoinedViewHolder) holder).userImageview.setOnClickListener(view -> {
-                if (mainFeedModel.user.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", mainFeedModel.user.id);
-                    context.startActivity(intent);
-                }
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
             });
 
             ((ChallengeJoinedViewHolder) holder).userNameTextView.setOnClickListener(view -> {
-                if (mainFeedModel.user.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", mainFeedModel.user.id);
-                    context.startActivity(intent);
-                }
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
             });
 
             ((ChallengeJoinedViewHolder) holder).designationTextView.setOnClickListener(view -> {
-                if (mainFeedModel.user.isUserBlockByYou != 1) {
-                    Intent intent = new Intent(context, OtherUserProfileScreen.class);
-                    intent.putExtra("userId", mainFeedModel.user.id);
-                    context.startActivity(intent);
-                }
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
+                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("isFromChallengeFeed", true);
+                context.startActivity(intent);
             });
             ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
