@@ -11,76 +11,84 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content">
 
-        <de.hdodenhof.circleimageview.CircleImageView
-            android:id="@+id/userImageview"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginStart="10dp"
-            android:layout_marginTop="10dp"
-            android:src="@drawable/default_profile"
-            app:civ_border_width="0dp"
-            app:civ_circle_background_color="@color/grey2" />
-
-        <TextView
-            android:id="@+id/userNameTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="22dp"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="10dp"
-            android:layout_marginEnd="10dp"
-            android:layout_toStartOf="@+id/timeTextView"
-            android:layout_toEndOf="@id/userImageview"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="start|center"
-            android:minHeight="40dp"
-            android:textColor="@color/blackShade1"
-            android:textFontWeight="600"
-            android:textSize="15dp" />
-
-        <LinearLayout
-            android:id="@+id/designationLayout"
+        <RelativeLayout
+            android:id="@+id/topLayout"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@+id/userNameTextView"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="-2.5dp"
-            android:layout_marginEnd="10dp"
-            android:layout_toStartOf="@+id/timeTextView"
-            android:layout_toEndOf="@id/userImageview">
+            android:layout_marginTop="10dp"
+            android:layout_height="wrap_content">
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/userImageview"
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:layout_marginStart="10dp"
+                android:src="@drawable/default_profile"
+                app:civ_border_width="0dp"
+                app:civ_circle_background_color="@color/grey2" />
 
             <TextView
-                android:id="@+id/designationTextView"
+                android:id="@+id/userNameTextView"
                 android:layout_width="wrap_content"
-                android:layout_height="20dp"
+                android:layout_height="22dp"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="10dp"
+                android:layout_toStartOf="@+id/timeTextView"
+                android:layout_toEndOf="@id/userImageview"
                 android:fontFamily="@font/poppins_regular"
                 android:gravity="start|center"
                 android:minHeight="40dp"
-                android:textColor="#5B5B5B"
+                android:textColor="@color/blackShade1"
+                android:textFontWeight="600"
+                android:textSize="15dp" />
+
+            <!-- <LinearLayout
+                 android:id="@+id/designationLayout"
+                 android:layout_width="match_parent"
+                 android:layout_height="wrap_content"
+                 android:layout_below="@+id/userNameTextView"
+                 android:layout_marginStart="5dp"
+                 android:layout_marginTop="-2.5dp"
+                 android:layout_marginEnd="10dp"
+                 android:layout_toStartOf="@+id/timeTextView"
+                 android:layout_toEndOf="@id/userImageview"
+                 android:visibility="gone">
+
+                 <TextView
+                     android:id="@+id/designationTextView"
+                     android:layout_width="wrap_content"
+                     android:layout_height="20dp"
+                     android:fontFamily="@font/poppins_regular"
+                     android:gravity="start|center"
+                     android:minHeight="40dp"
+                     android:textColor="#5B5B5B"
+                     android:textFontWeight="400"
+                     android:textSize="12dp" />
+
+             </LinearLayout>-->
+
+            <TextView
+                android:id="@+id/timeTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="20dp"
+                android:layout_below="@+id/userNameTextView"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="5dp"
+                android:layout_marginEnd="10dp"
+                android:fontFamily="@font/poppins_regular"
+                android:gravity="start|center"
+                android:textColor="#979797"
                 android:textFontWeight="400"
                 android:textSize="12dp" />
+        </RelativeLayout>
 
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/timeTextView"
-            android:layout_width="wrap_content"
-            android:layout_height="20dp"
-            android:layout_below="@+id/userNameTextView"
-            android:layout_alignParentEnd="true"
-            android:layout_marginStart="5dp"
-            android:layout_marginTop="-3dp"
-            android:layout_marginEnd="10dp"
-            android:fontFamily="@font/poppins_regular"
-            android:gravity="start|center"
-            android:textColor="#979797"
-            android:textFontWeight="400"
-            android:textSize="12dp" />
 
         <TextView
             android:id="@+id/descriptionTextView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@+id/designationLayout"
+            android:layout_below="@+id/topLayout"
             android:layout_marginStart="10dp"
             android:layout_marginTop="10dp"
             android:layout_marginEnd="10dp"

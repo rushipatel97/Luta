@@ -102,20 +102,19 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             Glide.with(context).load(mainFeedModel.challengeinfo.challenge_cover_image).placeholder(R.drawable.default_user).into(((ChallengeJoinedViewHolder) holder).userImageview);
             ((ChallengeJoinedViewHolder) holder).userNameTextView.setText(mainFeedModel.challengeinfo.challenge_name);
             //((ChallengeJoinedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
-            ((ChallengeJoinedViewHolder) holder).designationTextView.setVisibility(View.INVISIBLE);
 
             CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             ((ChallengeJoinedViewHolder) holder).timeTextView.setText(dateStr);
 
             //String message = "I just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Come join me and let's have some fun together!";
-            String message = mainFeedModel.user.full_name + " just signed up for the Public Transit Week Challenge! Join in and make it a fun, impactful journey together!";
+            String message = mainFeedModel.user.full_name + " just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Join in and make it a fun, impactful journey together!";
             if (mainFeedModel.challengeinfo.joined_user_count > 1) {
                 int remainPerson = mainFeedModel.challengeinfo.joined_user_count - 1;
-                message = mainFeedModel.user.full_name + " and " + remainPerson + " others just signed up for the Public Transit Week Challenge! Join in and make it a fun, impactful journey together!";
+                message = mainFeedModel.user.full_name + " and " + remainPerson + " others just signed up for the " + mainFeedModel.challengeinfo.challenge_name + "! Join in and make it a fun, impactful journey together!";
             }
             ((ChallengeJoinedViewHolder) holder).descriptionTextView.setText(message);
 
-            ((ChallengeJoinedViewHolder) holder).descriptionTextView.setOnClickListener(v -> {
+            ((ChallengeJoinedViewHolder) holder).relativeLayout1.setOnClickListener(v -> {
                 Gson gson = new Gson();
                 String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
                 Intent intent = new Intent(context, ChallengesDetailsScreen.class);
@@ -159,14 +158,6 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 context.startActivity(intent);
             });
 
-            ((ChallengeJoinedViewHolder) holder).designationTextView.setOnClickListener(view -> {
-                Gson gson = new Gson();
-                String challengesModelJson = gson.toJson(mainFeedModel.challengeinfo);
-                Intent intent = new Intent(context, ChallengesDetailsScreen.class);
-                intent.putExtra("challengesModel", challengesModelJson);
-                intent.putExtra("isFromChallengeFeed", true);
-                context.startActivity(intent);
-            });
             ChallengesModel challengeInfoModel = mainFeedModel.challengeinfo;
 
             ((ChallengeJoinedViewHolder) holder).likeCountTextView.setText(String.valueOf(challengeInfoModel.likeCount));
@@ -897,13 +888,12 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final TextView userNameTextView, joinedPplTextView;
         private final TextView descriptionTextView;
         private final TextView timeTextView;
-        private final TextView designationTextView;
         private final TextView likeCountTextView;
         private final TextView commentTextView;
         private final ImageView likeImageView;
         private final ImageView commentImageView;
         private final ImageView shareImageView;
-        private final RelativeLayout joinedPeopleLayout;
+        private final RelativeLayout relativeLayout1;
         private final RelativeLayout imagesLayout;
 
         ChallengeJoinedViewHolder(View itemView) {
@@ -912,7 +902,6 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             userNameTextView = itemView.findViewById(R.id.userNameTextView);
             descriptionTextView = itemView.findViewById(R.id.descriptionTextView);
             timeTextView = itemView.findViewById(R.id.timeTextView);
-            designationTextView = itemView.findViewById(R.id.designationTextView);
             likeImageView = itemView.findViewById(R.id.likeImageView);
             likeCountTextView = itemView.findViewById(R.id.likeCountTextView);
             commentImageView = itemView.findViewById(R.id.commentImageView);
@@ -924,7 +913,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ivTwo = itemView.findViewById(R.id.ivTwo);
             ivOne = itemView.findViewById(R.id.ivOne);
             joinedPplTextView = itemView.findViewById(R.id.joinedPplTextView);
-            joinedPeopleLayout = itemView.findViewById(R.id.joinedPeopleLayout);
+            relativeLayout1 = itemView.findViewById(R.id.relativeLayout);
             imagesLayout = itemView.findViewById(R.id.imagesLayout);
         }
     }
