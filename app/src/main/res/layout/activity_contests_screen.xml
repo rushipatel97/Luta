@@ -50,7 +50,7 @@
         android:layout_marginTop="5dp"
         android:layout_alignParentEnd="true"
         android:src="@drawable/howtoplaystart"
-        app:tint="@color/appColor" />
+        app:tint="@color/white" />
 
     <TextView
         android:id="@+id/youHaveText"

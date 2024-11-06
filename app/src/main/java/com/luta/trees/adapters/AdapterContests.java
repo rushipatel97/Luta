@@ -94,12 +94,12 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         holder.titleTextView3.setText(contestModel.start_date);
         holder.titleTextView4.setText(contestModel.end_Date);
 
-        if (contestModel.is_knowledge_test.equals("1")) {
+       /* if (contestModel.is_knowledge_test.equals("1")) {
             holder.startBoardButton.setText("Start knowledge Test");
         } else {
             holder.startBoardButton.setText(context.getResources().getString(R.string.str_start_quiz));
-        }
-
+        }*/
+        holder.startBoardButton.setText(context.getResources().getString(R.string.str_start_quiz));
 
         if (isActive == 1) {
             holder.startContestButton.setVisibility(View.GONE);

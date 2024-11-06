@@ -80,6 +80,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     private RecyclerView recyclerView;
     private TextView sortedTextView;
+    private TextView noCommentsTextView;
     private ImageView dislikeImageView;
     private ImageView likeImageView;
     private ImageView crossImageView;
@@ -98,6 +99,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private RecyclerView imagesRecyclerView;
     private ScrollView scrollView;
     private ImageView imageUploadImageView;
+    private ImageView sortedImageView;
     private AdapterComments.MyViewHolder holder;
     private ArrayList<MediaPostModel> imageModels = new ArrayList<>();
     private ArrayList<Uri> uris = new ArrayList<>();
@@ -119,6 +121,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private LinearLayout imagesLinear;
     private ConstraintLayout constraint;
     private TextView imagesCountTextView;
+    private TextView commentsTextView;
+    private TextView sortTextView;
     private CircleImageView userImageview;
     private RoundedImageView textCountView;
     private HashMap<Uri, String> urisVideo = new HashMap<>();
@@ -142,6 +146,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         scrollView = findViewById(R.id.scrollView);
         constraint = findViewById(R.id.constraint);
+        sortedImageView = findViewById(R.id.sortedImageView);
+        commentsTextView = findViewById(R.id.commentsTextView);
+        noCommentsTextView = findViewById(R.id.noCommentsTextView);
+        sortTextView = findViewById(R.id.sortTextView);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
         answerEditText = findViewById(R.id.answerEditText);
         ImageView sendImageView = findViewById(R.id.sendImageView);
@@ -410,7 +418,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             userNameTextView.setText(questionModel.userModel.full_name);
             designationTextView.setText(getLevel(questionModel.userModel.emulative_score, this));
 
-           // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(questionModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             String dateStr = Commons.getDateAndTime(String.valueOf(questionModel.createdtimestamp));
             timeTextView.setText(dateStr);
 
@@ -521,6 +529,19 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
             if (fk_answer_id != 0) {
                 crossImageView.performClick();
+            }
+            if (answerModels.isEmpty()) {
+                sortedImageView.setVisibility(View.INVISIBLE);
+                sortedTextView.setVisibility(View.INVISIBLE);
+                sortTextView.setVisibility(View.INVISIBLE);
+                commentsTextView.setVisibility(View.INVISIBLE);
+                noCommentsTextView.setVisibility(View.VISIBLE);
+            } else {
+                sortedImageView.setVisibility(View.VISIBLE);
+                sortedTextView.setVisibility(View.VISIBLE);
+                sortTextView.setVisibility(View.VISIBLE);
+                commentsTextView.setVisibility(View.VISIBLE);
+                noCommentsTextView.setVisibility(View.INVISIBLE);
             }
 
             adapterComments = new AdapterComments(this, answerModels);

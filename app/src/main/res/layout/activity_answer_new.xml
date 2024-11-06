@@ -56,14 +56,14 @@
     </RelativeLayout>
 
     <ScrollView
-        android:visibility="visible"
         android:id="@+id/scrollView"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_above="@+id/replyRelativeLayout"
         android:layout_below="@+id/topLayout"
         android:layout_marginBottom="10dp"
-        android:paddingTop="14dp">
+        android:paddingTop="14dp"
+        android:visibility="visible">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -160,6 +160,20 @@
                 android:layout_below="@+id/commentsTextView"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
+
+            <TextView
+                android:id="@+id/noCommentsTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="21dp"
+                android:layout_below="@+id/commentsTextView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="50dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="No comments yet."
+                android:textColor="#353635"
+                android:textFontWeight="400"
+                android:textSize="14dp"
+                android:visibility="gone" />
         </RelativeLayout>
 
     </ScrollView>
@@ -237,13 +251,13 @@
                 android:id="@+id/answerEditText"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:autoLink="all"
                 android:background="@null"
                 android:fontFamily="@font/poppins_light"
                 android:hint="@string/str_leave_your_comment_here"
                 android:importantForAutofill="no"
                 android:inputType="textCapSentences"
                 android:paddingStart="15dp"
-                android:autoLink="all"
                 android:textColor="@color/black"
                 android:textColorHint="#979797"
                 android:textSize="14dp" />
