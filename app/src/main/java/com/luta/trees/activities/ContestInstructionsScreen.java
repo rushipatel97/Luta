@@ -31,7 +31,7 @@ public class ContestInstructionsScreen extends BaseActivity implements ResponseI
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
-        TextView youHaveText= findViewById(R.id.youHaveText);
+       /* TextView youHaveText= findViewById(R.id.youHaveText);
 
         String s = getString(R.string.str_every_quiz_has_a_start_and_end_date_br) +
                 getString(R.string.str_we_will_release_1_2_questions_on_a_regular_basis_during_the_quiz_timeline_please_keep_your_notifications_on_to_stay_updated_of_the_new_questions_br) +
@@ -49,7 +49,7 @@ public class ContestInstructionsScreen extends BaseActivity implements ResponseI
                 getString(R.string.str_your_rank_in_the_leaderboard_is_determined_by_br)+
                 getString(R.string.str_you_can_check_the_current_or_a_past_br);
 
-        youHaveText.setText(Html.fromHtml(s));
+        youHaveText.setText(Html.fromHtml(s));*/
     }
 
     @Override
