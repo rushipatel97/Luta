@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSurveyHeatCool;
@@ -236,16 +237,18 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
 
                 RecommendationAnswerModel recommendationAnswerModel = new RecommendationAnswerModel();
                 for (int i = 0; i < answerModelList.size(); i++) {
-                    if (i == 0) {
+                    if (i == 3) {
                         recommendationAnswerModel.house_type = answerModelList.get(i).user_submitted_answer;
-                    } else if (i == 1) {
-                        recommendationAnswerModel.cool_option_type = answerModelList.get(i).user_submitted_answer;
                     } else if (i == 2) {
+                        recommendationAnswerModel.cool_option_type = answerModelList.get(i).user_submitted_answer;
+                    } else if (i == 1) {
                         recommendationAnswerModel.heat_option_type = answerModelList.get(i).user_submitted_answer;
-                    } else if (i == 3) {
+                    } else if (i == 0) {
                         recommendationAnswerModel.approximate_floor_area = answerModelList.get(i).user_submitted_answer;
                     }
                 }
+
+                String jsonString = new Gson().toJson(recommendationAnswerModel);
 
                 recommendationAnswerSubmission(this, recommendationAnswerModel, "recommendationAnswerSubmission");
                 Log.e("lastQuestionSubmit", "init: " + recommendationAnswerModel);
