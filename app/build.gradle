@@ -91,8 +91,8 @@ android {
 
             dimension 'Luta'
             applicationId 'com.trees.ecoshift'
-            versionCode 3
-            versionName '1.0.3'
+            versionCode 1
+            versionName '1.0.0'
             targetSdk 34
             minSdk 21
 
