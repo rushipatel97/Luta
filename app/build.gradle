@@ -86,17 +86,19 @@ android {
             buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
         Ecoshift {
-           /* Password : ecoshift@1710
+           /* Old Password : ecoshift@1710
+            Alias : ecoshift
+            New Password : ecoshiftapp@1311
             Alias : ecoshift*/
 
             dimension 'Luta'
-            applicationId 'com.trees.ecoshift'
+            applicationId 'com.oakvillehydro.ecoshift'
             versionCode 1
             versionName '1.0.0'
             targetSdk 34
             minSdk 21
 
-            // Set the base URL for Rogers
+            // Set the base URL for ecoshift
            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
             buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
         }

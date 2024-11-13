@@ -1,9 +1,9 @@
 <resources>
-    <string name="app_name">EcoShift By Oakville Hydro</string>
-    <string name="app_name2">EcoShift By Oakville Hydro</string>
-    <string name="app_name_app">EcoShift By Oakville Hydro</string>
-    <string name="app_name_come">Come join me on EcoShift By Oakville Hydro</string>
-    <string name="app_name_come_rogers">Fun way to learn about climate action and win prizes! Join me on EcoShift By Oakville Hydro app</string>
+    <string name="app_name">EcoShift</string>
+    <string name="app_name2">EcoShift</string>
+    <string name="app_name_app">EcoShift</string>
+    <string name="app_name_come">Come join me on EcoShift</string>
+    <string name="app_name_come_rogers">Fun way to learn about climate action and win prizes! Join me on EcoShift app</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>
     <string name="start_your">Start Your</string>
     <string name="title_activity_redeem_g_h_g_coins">RedeemGHGCoins</string>
@@ -630,8 +630,8 @@
     <string name="search_branch">Search branch</string>
     <string name="str_enter_tree_qty">Enter Tree Quantity</string>
     <string name="start_text">Start</string>
-    <string name="confirm_location">EcoShift By Oakville Hydro app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission.\n\nThis app does not capture your location for any purpose other than to calculate your carbon emissions.</string>
-    <string name="confirm_location_rogers">EcoShift By Oakville Hydro app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission.\n\nThis app does not capture your location for any purpose other than to calculate your carbon emissions.</string>
+    <string name="confirm_location">EcoShift app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission.\n\nThis app does not capture your location for any purpose other than to calculate your carbon emissions.</string>
+    <string name="confirm_location_rogers">EcoShift app collects location data to conveniently and automatically calculate the environmental impact of the user’s commute by  car, public transit, walking and biking when the app is closed or not in use.\n\nTo automatically and conveniently validate your daily commute emissions consider providing the app with location permission.\n\nThis app does not capture your location for any purpose other than to calculate your carbon emissions.</string>
     <string name="enter_one_way_air_travel_distance_in_km">Enter one-way air travel distance in km</string>
     <string name="did_you_buy_offset_for_this_travel">Did you buy offsets for this trip?</string>
     <string name="enter_air_dista">Please enter flight distance</string>
@@ -640,7 +640,7 @@
     <string name="rbc_email">Email</string>
     <string name="str_heat_home_que">How do you heat your home?</string>
     <string name="signup_verify">Verify Account\n\nVerification email has been successfully sent. Please check your email for the verification link.</string>
-    <string name="my_actions_plant_trees">EcoShift By Oakville Hydro is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
+    <string name="my_actions_plant_trees">EcoShift is pleased to have planted 1 tree on your behalf to start reducing your impact.</string>
     <string name="verify_account">Verify Account</string>
     <string name="verify_account_message">Verification email was sent successfully. Please check your email for the verification link. Please also check your Spam and Junk folders.</string>
     <string name="resend_email">Resend Email</string>
@@ -985,8 +985,8 @@
     <string name="str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user">If you block this user, you will no longer see their posts, follow them, or add them to groups. Do you want to block the user?</string>
     <string name="str_social_butterfly">Social Butterfly</string>
     <string name="str_i_earned_a">"I earned a "</string>
-    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Come join me on EcoShift By Oakville Hydro to get amazing badges.\n"</string>
-    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Come join me on EcoShift By Oakville Hydro to get amazing badges.\n"</string>
+    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Come join me on EcoShift to get amazing badges.\n"</string>
+    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Come join me on EcoShift to get amazing badges.\n"</string>
     <string name="str_are_you_sure_you_want_to_delete_this">"Are you sure you want to delete this?"</string>
     <string name="str_from_tree_canada_carbon_tracker_user">From EcoShift User</string>
     <string name="str_from_tree_canada_carbon_tracker_user_rogers">From EcoShift User</string>
@@ -1060,8 +1060,8 @@
     <string name="invite">Invite</string>
     <string name="donation_info">An official donation receipt for income tax purposes will be issued by Rogers for donations of $20 or more.</string>
     <string name="str_dynamic_link">https://ecoshiftoakvillehydro.page.link</string>
-    <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.trees.ecoshift</string>
-    <string name="str_android_package_name">com.trees.ecoshift</string>
+    <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.oakvillehydro.ecoshift</string>
+    <string name="str_android_package_name">com.oakvillehydro.ecoshift</string>
     <string name="str_ios_bundle_id">com.ecoshift.ios</string>
     <string name="str_ios_store_id">6503254492</string>
     <string name="str_ios_fallback_url">https://apps.apple.com/us/app/ecoshift/id6503254492</string>
