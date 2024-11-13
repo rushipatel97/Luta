@@ -73,6 +73,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
     private TextView userNameTextView;
     private TextView designationTextView;
+    private TextView sortTextView;
     private TextView count;
     private TextView count1;
     private TextView count2;
@@ -87,9 +88,12 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
     private NestedScrollView scrollView;
     private TextView privateTextView;
     private ImageView tickImageView;
+    private ImageView sortedImageView;
     private RelativeLayout privateRelativeLayout;
     private RecyclerView badgesRecyclerView;
     private TextView badgeCountTextView;
+    private TextView commentsTextView;
+    private TextView noCommentsTextView;
     private RelativeLayout carbonbadgeView;
     private ImageView badgeImageView;
 
@@ -112,7 +116,11 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         TextView scoreTextView = findViewById(R.id.scoreTextView);
         profileImageView = findViewById(R.id.profileImageView);
         userNameTextView = findViewById(R.id.userNameTextView);
+        sortTextView = findViewById(R.id.sortTextView);
         designationTextView = findViewById(R.id.designationTextView);
+        commentsTextView = findViewById(R.id.commentsTextView);
+        sortedImageView = findViewById(R.id.sortedImageView);
+        noCommentsTextView = findViewById(R.id.noCommentsTextView);
         ImageView dialog1 = findViewById(R.id.dialog1);
         ImageView dialog2 = findViewById(R.id.dialog2);
         sortedTextView = findViewById(R.id.sortedTextView);
@@ -207,6 +215,21 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             ArrayList<QuestionModel> questionModelsArr = QuestionModel.getQuestionModels(jsonElement);
 
             this.questionModels.addAll(questionModelsArr);
+
+            if (this.questionModels.isEmpty()) {
+                sortedImageView.setVisibility(View.GONE);
+                sortedTextView.setVisibility(View.GONE);
+                sortTextView.setVisibility(View.GONE);
+                commentsTextView.setVisibility(View.GONE);
+                noCommentsTextView.setVisibility(View.VISIBLE);
+            } else {
+                sortedImageView.setVisibility(View.VISIBLE);
+                sortedTextView.setVisibility(View.VISIBLE);
+                sortTextView.setVisibility(View.VISIBLE);
+                commentsTextView.setVisibility(View.VISIBLE);
+                noCommentsTextView.setVisibility(View.GONE);
+            }
+
             if (adapterAskLutaCommunity != null) {
                 adapterAskLutaCommunity.notifyDataSetChanged();
             }

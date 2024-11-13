@@ -76,12 +76,12 @@
 
             <RelativeLayout
                 android:id="@+id/carbonbadgeView"
-                android:layout_alignTop="@+id/profileImageView"
-                android:layout_alignEnd="@+id/profileImageView"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:visibility="gone"
-                android:layout_marginEnd="-20dp">
+                android:layout_alignTop="@+id/profileImageView"
+                android:layout_alignEnd="@+id/profileImageView"
+                android:layout_marginEnd="-20dp"
+                android:visibility="gone">
 
                 <com.makeramen.roundedimageview.RoundedImageView
                     android:id="@+id/badgeImageView"
@@ -89,11 +89,11 @@
                     android:layout_height="60dp"
                     android:layout_marginTop="7dp"
                     android:layout_marginEnd="3dp"
-                    android:padding="7dp"
                     android:background="@drawable/badge_gold"
                     android:contentDescription="@string/app_name"
+                    android:padding="7dp"
                     app:riv_mutate_background="true"
-                    app:riv_oval="true"/>
+                    app:riv_oval="true" />
             </RelativeLayout>
 
             <View
@@ -113,14 +113,14 @@
 
             <RelativeLayout
                 android:id="@+id/privateRelativeLayout"
-                android:background="@drawable/edittext_background"
-                android:backgroundTint="@color/view1"
                 android:layout_width="wrap_content"
-                android:gravity="center"
+                android:layout_height="30dp"
                 android:layout_alignParentEnd="true"
                 android:layout_marginTop="130dp"
                 android:layout_marginEnd="30dp"
-                android:layout_height="30dp">
+                android:background="@drawable/edittext_background"
+                android:backgroundTint="@color/view1"
+                android:gravity="center">
 
                 <TextView
                     android:id="@+id/privateTextView"
@@ -137,12 +137,12 @@
                     android:layout_width="25dp"
                     android:layout_height="25dp"
                     android:layout_marginStart="-17.5dp"
+                    android:layout_marginTop="-1.5dp"
                     android:layout_toEndOf="@+id/privateTextView"
                     android:contentDescription="@string/app_name"
                     android:padding="7dp"
-                    android:visibility="gone"
-                    android:layout_marginTop="-1.5dp"
-                    android:src="@drawable/tick_new" />
+                    android:src="@drawable/tick_new"
+                    android:visibility="gone" />
             </RelativeLayout>
 
             <ImageView
@@ -186,8 +186,8 @@
 
                     <LinearLayout
                         android:layout_width="match_parent"
-                        android:gravity="center"
-                        android:layout_height="wrap_content">
+                        android:layout_height="wrap_content"
+                        android:gravity="center">
 
                         <TextView
                             android:id="@+id/designationTextView"
@@ -202,10 +202,10 @@
                             android:id="@+id/dialog1"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:src="@drawable/info"
+                            android:contentDescription="@string/app_name"
                             android:padding="3.5dp"
-                            android:tint="#5B5B5B"
-                            android:contentDescription="@string/app_name" />
+                            android:src="@drawable/info"
+                            android:tint="#5B5B5B" />
 
                     </LinearLayout>
 
@@ -235,12 +235,12 @@
                     android:id="@+id/badgeCountTextView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="@font/poppins_medium"
                     android:layout_below="@+id/nameLinearLayout"
-                    android:textColor="@color/appColor"
-                    android:gravity="center"
-                    android:layout_marginTop="10dp"
                     android:layout_centerHorizontal="true"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/poppins_medium"
+                    android:gravity="center"
+                    android:textColor="@color/appColor"
                     android:textFontWeight="400"
                     android:textSize="12dp" />
 
@@ -248,9 +248,9 @@
                     android:id="@+id/badgesRecyclerView"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginEnd="10dp"
-                    android:layout_centerHorizontal="true"
                     android:layout_below="@+id/badgeCountTextView"
+                    android:layout_centerHorizontal="true"
+                    android:layout_marginEnd="10dp"
                     android:nestedScrollingEnabled="false"
                     android:overScrollMode="never" />
 
@@ -291,8 +291,8 @@
                             android:layout_below="@+id/count"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:text="@string/followers"
                             android:gravity="center"
+                            android:text="@string/followers"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -322,8 +322,8 @@
                             android:layout_below="@+id/count1"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:text="@string/following"
                             android:gravity="center"
+                            android:text="@string/following"
                             android:textColor="#979797"
                             android:textFontWeight="400"
                             android:textSize="13dp" />
@@ -387,8 +387,8 @@
                             android:layout_height="wrap_content"
                             android:layout_centerHorizontal="true"
                             android:fontFamily="@font/poppins_medium"
-                            android:textColor="#353635"
                             android:gravity="center"
+                            android:textColor="#353635"
                             android:textFontWeight="600"
                             android:textSize="16dp" />
 
@@ -527,6 +527,20 @@
                 android:descendantFocusability="blocksDescendants"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
+
+            <TextView
+                android:id="@+id/noCommentsTextView"
+                android:layout_width="wrap_content"
+                android:layout_height="21dp"
+                android:layout_below="@+id/commentsTextView"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="50dp"
+                android:fontFamily="@font/poppins_medium"
+                android:text="No comments yet."
+                android:textColor="#353635"
+                android:textFontWeight="400"
+                android:textSize="14dp"
+                android:visibility="gone" />
         </RelativeLayout>
 
     </androidx.core.widget.NestedScrollView>
