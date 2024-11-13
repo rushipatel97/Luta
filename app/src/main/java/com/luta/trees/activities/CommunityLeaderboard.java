@@ -66,6 +66,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private TextView userNameTextView;
     private TextView followersTextView;
     private TextView rankingsTextView;
+    private TextView noDataFoundTv;
     private RelativeLayout nodataRelativeLayout;
     private TextView noRankingTextView;
     private RelativeLayout relativeUser;
@@ -86,6 +87,8 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         firstRankUserName = findViewById(R.id.firstRankUserName);
         secondRankUserName = findViewById(R.id.secondRankUserName);
         thirdRankUserName = findViewById(R.id.thirdRankUserName);
+        noDataFoundTv = findViewById(R.id.noDataFoundTv);
+        noDataFoundTv.setVisibility(View.GONE);
 
         thirdScoreTextView = findViewById(R.id.thirdScoreTextView);
         firstScoreTextView = findViewById(R.id.firstScoreTextView);
@@ -246,6 +249,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             relativeUser.setVisibility(View.GONE);
 
             ArrayList<UserModel> leaderBoardModels = UserModel.getUserModelList(jsonElement);
+
+            if (leaderBoardModels.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
 
             setAdapter(leaderBoardModels, 1);
         } else if (apiTag.equalsIgnoreCase("weeklyleaderboard")) {
@@ -472,6 +481,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         isLastPage = true;
         isLoading = true;
         pageNumber = 1;
+        noDataFoundTv.setVisibility(View.GONE);
     }
 
     public void showFlightDialogForLeaderboard() {

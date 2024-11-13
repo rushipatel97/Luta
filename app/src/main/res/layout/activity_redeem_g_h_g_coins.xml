@@ -128,10 +128,10 @@
             </RelativeLayout>
 
             <RelativeLayout
-                android:layout_width="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_below="@+id/rewardsRelativeLayout"
-                android:layout_marginTop="10dp"
-                android:layout_height="wrap_content">
+                android:layout_marginTop="10dp">
 
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/recyclerView"
@@ -551,6 +551,17 @@
 
         </RelativeLayout>
     </ScrollView>
+
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/poppins_regular"
+        android:text="No redeem option available"
+        android:textColor="@color/black"
+        android:textSize="14dp"
+        android:visibility="gone" />
 
     <RelativeLayout
         android:id="@+id/buttonView"

@@ -66,4 +66,15 @@
         android:layout_below="@+id/topLayout"
         android:overScrollMode="never" />
 
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/poppins_regular"
+        android:text="No user found"
+        android:textColor="@color/black"
+        android:textSize="14dp"
+        android:visibility="gone" />
+
 </RelativeLayout>

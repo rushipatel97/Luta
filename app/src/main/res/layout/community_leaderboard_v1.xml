@@ -447,10 +447,10 @@
                         android:layout_below="@id/userNameTextView"
                         android:layout_marginStart="11dp"
                         android:layout_marginTop="-5dp"
-                        android:includeFontPadding="false"
                         android:layout_toLeftOf="@+id/rankChangeTextView"
                         android:layout_toRightOf="@+id/userImageView"
                         android:fontFamily="@font/poppins_regular"
+                        android:includeFontPadding="false"
                         android:textColor="@color/white"
                         android:textSize="13dp" />
 
@@ -537,6 +537,19 @@
                 android:layout_marginTop="30dp"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
+
+            <TextView
+                android:id="@+id/noDataFoundTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/tabsViewUsers"
+                android:layout_marginTop="40dp"
+                android:fontFamily="@font/poppins_regular"
+                android:layout_centerHorizontal="true"
+                android:text="No leaderboard data."
+                android:textColor="@color/black"
+                android:textSize="14dp"
+                android:visibility="gone" />
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerView2"

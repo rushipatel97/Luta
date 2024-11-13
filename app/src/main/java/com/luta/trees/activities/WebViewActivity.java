@@ -376,6 +376,22 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
             if (Commons.isEcoShiftEnable()) {
+                webLoadingProgress.setVisibility(View.VISIBLE);
+                myWebView.setWebViewClient(new WebViewClient() {
+
+                    @Override
+                    public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                        super.onPageStarted(view, url, favicon);
+                    }
+
+                    //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                    @Override
+                    public void onPageFinished(WebView view, String url) {
+                        super.onPageFinished(view, url);
+                        webLoadingProgress.setVisibility(View.GONE);
+
+                    }
+                });
                 myWebView.loadUrl("https://ecoshift.lutaapp.com/faq");
             } else {
                 //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
@@ -470,6 +486,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             titleText.setText(getString(R.string.str_enbridge));
             String url = getIntent().getStringExtra("url");
             myWebView.getSettings().setJavaScriptEnabled(true);
+            webLoadingProgress.setVisibility(View.VISIBLE);
             myWebView.setWebViewClient(new WebViewClient() {
 
                 @Override
@@ -481,6 +498,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
+                    webLoadingProgress.setVisibility(View.GONE);
                     //url="https://ecoshift.lutaapp.com/redirect?code=ieJ_KcYTybRYXOiIaMaW4t7mkklaFL2yuQ4mKVW5-AE&state=X";
 
                     if (url.contains("https://ecoshift.lutaapp.com/redirect?code=")) {

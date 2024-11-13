@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -33,6 +34,7 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
     private String searchText = "";
     private boolean isCommunity;
     private int leaderboardType = 0;
+    private TextView noDataFoundTv;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -42,6 +44,7 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
         EditText searchEditText = findViewById(R.id.searchEditText);
         RecyclerView queRecyclerView = findViewById(R.id.queRecyclerView);
         TextView cancelTextView = findViewById(R.id.cancelTextView);
+        noDataFoundTv = findViewById(R.id.noDataFoundTv);
         cancelTextView.setOnClickListener(view -> finish());
 
         leaderboardType = getIntent().getIntExtra("leaderboardType", 0);
@@ -64,11 +67,11 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
                         /*if (leaderboardType == 1) {
                             searchbranchcommunityrank(SearchLeaderboardScreenV1.this, searchText, "searchbranches");
                         } else {*/
-                        if(leaderboardType == 1){
+                        if (leaderboardType == 1) {
                             leaderboardType = 2;
                         }
                         int fk_group_id = getIntent().getIntExtra("fk_group_id", 0);
-                            searchCommunityLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType,fk_group_id, "searchUsersCommunity");
+                        searchCommunityLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType, fk_group_id, "searchUsersCommunity");
                         //}
                     } else {
                         searchLeaderBoard(SearchLeaderboardScreenV1.this, searchText, leaderboardType, "searchUsers");
@@ -82,6 +85,8 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
             }
         });
 
+        noDataFoundTv.setVisibility(View.GONE);
+
         if (isCommunity) {
             /*if (leaderboardType == 1) {
                 adapterBranchesLeaderboard = new AdapterBranchesLeaderboard(this, branchModels, leaderboardType);
@@ -90,11 +95,16 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
                 queRecyclerView.setLayoutManager(mLayoutManager);
                 queRecyclerView.setAdapter(adapterBranchesLeaderboard);
             } else {*/
-                adapterCommunityLeaderboardUsers = new AdapterCommunityLeaderboardUsers(this, communityLeaderBoardModels, leaderboardType);
-                adapterCommunityLeaderboardUsers.isSearch = true;
-                LinearLayoutManager mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
-                queRecyclerView.setLayoutManager(mLayoutManager);
-                queRecyclerView.setAdapter(adapterCommunityLeaderboardUsers);
+            adapterCommunityLeaderboardUsers = new AdapterCommunityLeaderboardUsers(this, communityLeaderBoardModels, leaderboardType);
+            adapterCommunityLeaderboardUsers.isSearch = true;
+            LinearLayoutManager mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+            queRecyclerView.setLayoutManager(mLayoutManager);
+            queRecyclerView.setAdapter(adapterCommunityLeaderboardUsers);
+            if (communityLeaderBoardModels.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
             //}
         } else {
             adapterLeaderboardUsers = new AdapterLeaderboardUsers(this, leaderBoardModels, leaderboardType, showRank);
@@ -102,6 +112,12 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
             LinearLayoutManager mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
             queRecyclerView.setLayoutManager(mLayoutManager);
             queRecyclerView.setAdapter(adapterLeaderboardUsers);
+
+            if (leaderBoardModels.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
         }
     }
 
@@ -120,16 +136,28 @@ public class SearchLeaderboardScreenV1 extends BaseActivity implements ResponseI
 
             this.communityLeaderBoardModels.addAll(questionModelsArr);
             adapterCommunityLeaderboardUsers.notifyDataSetChanged();
+            if (questionModelsArr.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
         } else if (apiTag.equalsIgnoreCase("searchUsers")) {
             ArrayList<LeaderBoardModel> questionModelsArr = LeaderBoardModel.getLeaderboardList(jsonElement);
             this.leaderBoardModels.clear();
 
             this.leaderBoardModels.addAll(questionModelsArr);
             adapterLeaderboardUsers.notifyDataSetChanged();
+
+            if (questionModelsArr.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
         }
     }
 
     private void reset() {
         leaderBoardModels.clear();
+        noDataFoundTv.setVisibility(View.GONE);
     }
 }

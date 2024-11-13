@@ -44,6 +44,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
     private RecyclerView recyclerView;
     private TextView rewardsTotalAmount;
     private TextView planted;
+    private TextView noDataFoundTv;
     private TextView titleTv;
     private int numberOfTrees = 0;
     private boolean isRedeemTrees = false;
@@ -69,6 +70,7 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
         planted = findViewById(R.id.planted);
         titleTv = findViewById(R.id.titleTv);
         treeImage = findViewById(R.id.treeImage);
+        noDataFoundTv = findViewById(R.id.noDataFoundTv);
         backIcon.setOnClickListener(view -> finish());
 
         greenRelativeLayout = findViewById(R.id.greenRelativeLayout);
@@ -125,12 +127,18 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             recyclerView.setAdapter(adapterRedeem);
         } else if (apiTag.equalsIgnoreCase(Commons.redeemEcoChampApi)) {
             ArrayList<RedemOptionModel> redemOptionModels = RedemOptionModel.redemOptionModels(jsonElement);
-            redemEcoChampModels.clear();
-            redemEcoChampModels.addAll(redemOptionModels);
+            if (!redemOptionModels.isEmpty()) {
+                noDataFoundTv.setVisibility(View.GONE);
+                redemEcoChampModels.clear();
+                redemEcoChampModels.addAll(redemOptionModels);
 
-            AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemEcoChampModels, isFromPlantTrees);
-            recyclerView.setLayoutManager(new LinearLayoutManager(this));
-            recyclerView.setAdapter(adapterRedeem);
+                AdapterEcoChampionRedeem adapterRedeem = new AdapterEcoChampionRedeem(this, redemEcoChampModels, isFromPlantTrees);
+                recyclerView.setLayoutManager(new LinearLayoutManager(this));
+                recyclerView.setAdapter(adapterRedeem);
+            } else {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            }
+
         } else if (apiTag.equalsIgnoreCase(redeemPosApi)) {
             if (isRedeemTrees) {
                 Intent intent = new Intent(RedeemGHGCoins.this, ThankYouScreen.class);
