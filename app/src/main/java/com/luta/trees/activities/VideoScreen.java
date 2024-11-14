@@ -103,7 +103,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                         intent = getHomeIntent(intent);
                     }
                     startActivity(intent);
-                    finish();
+                    finishAffinity();
                 } else {
                     Intent intent = new Intent(this, WelcomeScreen.class);
                     startActivity(intent);

@@ -27,10 +27,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
+import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.ReplyScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
@@ -302,7 +304,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                     } else {
                         intent.putExtra("fkParentAnswerId", 0);
                     }
-                    context.startActivity(intent);
+                    ((AnswersScreen) context).startActivityForResult(intent, 122);
 
                 } else if (item.getItemId() == R.id.delete) {
                     DeleteAnswer deleteAnswer = (DeleteAnswer) context;

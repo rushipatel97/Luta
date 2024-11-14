@@ -2412,7 +2412,7 @@ public class BaseActivity extends AppCompatActivity {
                         intent.putExtra("isFromOnBoarding", true);
                         intent.putExtra("url", demoVideoUrlForEcoShift);
                         startActivity(intent);
-                        finish();
+                        finishAffinity();
                         return;
                     } else {
                         Intent intent = new Intent(this, VideoScreen.class);

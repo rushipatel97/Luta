@@ -70,6 +70,7 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
 
         if (isFromSurvey) {
             infoIcon.setVisibility(View.VISIBLE);
+            nextButton.setText(getResources().getString(R.string.submit));
         }
 
         nextButton.setOnClickListener(v -> {
@@ -98,6 +99,12 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 }
             } else {
                 if (!answerModelList.isEmpty()) {
+                    String submittedAnswer = answerModelList.get(answerModelList.size() - 1).user_submitted_answer;
+                    if (submittedAnswer.isEmpty()) {
+                        showMessage("Enter data");
+                        return;
+                    }
+
                     surveyAnswerSubmission(this, answerModelList, "surveyAnswerSubmit");
                 } else {
                     showMessage(getResources().getString(R.string.str_select_your_answer));
@@ -157,77 +164,27 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
         ArrayList<SurveyHeatCoolModel> surveyHeatCoolModelList = new ArrayList<>();
         if (!answerModelList.isEmpty()) {
             currentQuestion = currentQuestion + 1;
-            String optionTextValue = "";
 
+            String optionTextValue = checkMessageAvailable();
+            if (!optionTextValue.isEmpty()) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(this);
+                builder.setMessage(optionTextValue)
+                        .setCancelable(false)
+                        .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
+                            dialog.dismiss();
+                            finish();
+                        });
+                AlertDialog alert = builder.create();
+                alert.show();
+                return;
+            }
             if (surveyHeatCoolModelMainArrayList.size() > currentQuestion) {
-                String submittedAnswer = answerModelList.get(answerModelList.size() - 1).user_submitted_answer;
-                int questionId = answerModelList.get(answerModelList.size() - 1).fk_survey_question_id;
+                surveyHeatCoolModelList.add(surveyHeatCoolModelMainArrayList.get(currentQuestion));
 
-                for (SurveyHeatCoolModel survey : surveyHeatCoolModelMainArrayList) {
-
-                    if (questionId == survey.id) {
-                        if (survey.option_type.equals("0")) {
-                            if (submittedAnswer.equals(survey.option_1)) {
-                                optionTextValue = survey.option_text_1;
-                                break;
-                            } else if (submittedAnswer.equals(survey.option_2)) {
-                                optionTextValue = survey.option_text_2;
-                                break;
-                            } else if (submittedAnswer.equals(survey.option_3)) {
-                                optionTextValue = survey.option_text_3;
-                                break;
-                            } else if (submittedAnswer.equals(survey.option_4)) {
-                                optionTextValue = survey.option_text_4;
-                                break;
-                            }
-                        } else if (survey.option_type.equals("1")) {
-                            ArrayList<String> spinnerArrayList = new ArrayList<>(Arrays.asList(survey.option_1.split(",")));
-
-                            for (int i = 0; i < spinnerArrayList.size(); i++) {
-
-                                if (spinnerArrayList.get(i).equals(submittedAnswer)) {
-                                    if (i == 0) {
-                                        optionTextValue = survey.option_text_1;
-                                        break;
-                                    } else if (i == 1) {
-                                        optionTextValue = survey.option_text_2;
-                                        break;
-                                    } else if (i == 2) {
-                                        optionTextValue = survey.option_text_3;
-                                        break;
-                                    } else if (i == 3) {
-                                        optionTextValue = survey.option_text_4;
-                                        break;
-                                    }
-                                }
-                            }
-                            break;
-                        }
-                    }
-
-
-                }
-
-                if (!optionTextValue.isEmpty()) {
-                    AlertDialog.Builder builder = new AlertDialog.Builder(this);
-                    builder.setMessage(optionTextValue)
-                            .setCancelable(false)
-                            .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
-                                dialog.dismiss();
-                                finish();
-                            });
-                    AlertDialog alert = builder.create();
-                    alert.show();
-                } else {
-                    if (surveyHeatCoolModelMainArrayList.size() > currentQuestion) {
-                        surveyHeatCoolModelList.add(surveyHeatCoolModelMainArrayList.get(currentQuestion));
-
-                        AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList, this);
-                        LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
-                        surveyRv.setLayoutManager(linearLayout);
-                        surveyRv.setAdapter(adapterSurveyHeatCool);
-                    }
-                }
+                AdapterSurveyHeatCool adapterSurveyHeatCool = new AdapterSurveyHeatCool(this, surveyHeatCoolModelList, this);
+                LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
+                surveyRv.setLayoutManager(linearLayout);
+                surveyRv.setAdapter(adapterSurveyHeatCool);
             } else {
                 String submittedAnswer = answerModelList.get(answerModelList.size() - 1).user_submitted_answer;
                 if (submittedAnswer.isEmpty()) {
@@ -255,6 +212,63 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
             }
 
         }
+    }
+
+    private String checkMessageAvailable() {
+        String optionTextValue = "";
+
+        String submittedAnswer = answerModelList.get(answerModelList.size() - 1).user_submitted_answer;
+        int questionId = answerModelList.get(answerModelList.size() - 1).fk_survey_question_id;
+
+        for (SurveyHeatCoolModel survey : surveyHeatCoolModelMainArrayList) {
+
+            if (questionId == survey.id) {
+                if (survey.option_type.equals("0")) {
+                    if (submittedAnswer.equals(survey.option_1)) {
+                        optionTextValue = survey.option_text_1;
+                        break;
+                    } else if (submittedAnswer.equals(survey.option_2)) {
+                        optionTextValue = survey.option_text_2;
+                        break;
+                    } else if (submittedAnswer.equals(survey.option_3)) {
+                        optionTextValue = survey.option_text_3;
+                        break;
+                    } else if (submittedAnswer.equals(survey.option_4)) {
+                        optionTextValue = survey.option_text_4;
+                        break;
+                    }
+                } else if (survey.option_type.equals("1")) {
+                    ArrayList<String> spinnerArrayList = new ArrayList<>(Arrays.asList(survey.option_1.split(",")));
+
+                    for (int i = 0; i < spinnerArrayList.size(); i++) {
+
+                        if (spinnerArrayList.get(i).equals(submittedAnswer)) {
+                            if (i == 0) {
+                                optionTextValue = survey.option_text_1;
+                                break;
+                            } else if (i == 1) {
+                                optionTextValue = survey.option_text_2;
+                                break;
+                            } else if (i == 2) {
+                                optionTextValue = survey.option_text_3;
+                                break;
+                            } else if (i == 3) {
+                                optionTextValue = survey.option_text_4;
+                                break;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+
+
+        }
+
+        if (!optionTextValue.isEmpty()) {
+            return optionTextValue;
+        }
+        return "";
     }
 
     @Override

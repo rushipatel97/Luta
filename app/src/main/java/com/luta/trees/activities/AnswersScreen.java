@@ -774,6 +774,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 imagesRecyclerView.setVisibility(View.VISIBLE);
                 imageUploadImageView.setVisibility(View.GONE);
             }
+        } else if (requestCode == 122 && resultCode == RESULT_OK) {
+            int questionId = getIntent().getIntExtra("questionId", 0);
+            getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
         }
     }
 
