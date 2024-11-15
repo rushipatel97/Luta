@@ -154,15 +154,27 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     String message = getResources().getString(R.string.str_earn_points, "0");
                     communityHubSubTitleTv.setText(message);
                 }
-
-                if (userModel.contest_score != 0) {
-                    totalEarendPoints = totalEarendPoints + userModel.contest_score;
-                    String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.contest_score));
-                    quizzesSubTitleTv.setText(message);
+                if (Commons.isEcoShiftEnable()) {
+                    if (userModel.contest_score != 0 || userModel.knowledge_test_score != 0) {
+                        totalEarendPoints = totalEarendPoints + userModel.contest_score + userModel.knowledge_test_score;
+                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.contest_score + userModel.knowledge_test_score));
+                        quizzesSubTitleTv.setText(message);
+                    } else {
+                        String message = getResources().getString(R.string.str_earn_points, "0");
+                        quizzesSubTitleTv.setText(message);
+                    }
                 } else {
-                    String message = getResources().getString(R.string.str_earn_points, "0");
-                    quizzesSubTitleTv.setText(message);
+                    if (userModel.contest_score != 0) {
+                        totalEarendPoints = totalEarendPoints + userModel.contest_score;
+                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.contest_score));
+                        quizzesSubTitleTv.setText(message);
+                    } else {
+                        String message = getResources().getString(R.string.str_earn_points, "0");
+                        quizzesSubTitleTv.setText(message);
+                    }
                 }
+
+
                 if (Commons.isEcoShiftEnable()) {
                     if (userModel.survey_score != 0) {
                         totalEarendPoints = totalEarendPoints + userModel.survey_score;
