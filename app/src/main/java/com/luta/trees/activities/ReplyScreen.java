@@ -1,9 +1,14 @@
 package com.luta.trees.activities;
 
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.view.View;
+import android.view.ViewTreeObserver;
+import android.view.WindowInsets;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
@@ -16,6 +21,7 @@ import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.utils.Commons;
 
+import static com.luta.trees.utils.Commons.hideKeyboard;
 import static com.luta.trees.utils.Commons.postAnswers;
 
 public class ReplyScreen extends BaseActivity implements ResponseInterface {
@@ -30,10 +36,40 @@ public class ReplyScreen extends BaseActivity implements ResponseInterface {
 
         ImageView backIcon = findViewById(R.id.backIcon);
         ImageView deleteIcon = findViewById(R.id.deleteIcon);
+        TextView doneButton = findViewById(R.id.doneButton);
+        RelativeLayout mainLayout = findViewById(R.id.mainLayout);
         backIcon.setOnClickListener(view -> finish());
 
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
         EditText emailEditText = findViewById(R.id.emailEditText);
+        mainLayout.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                Rect rect = new Rect();
+                mainLayout.getWindowVisibleDisplayFrame(rect);
+
+                int screenHeight = mainLayout.getRootView().getHeight();
+                int keypadHeight = screenHeight - rect.bottom;
+
+                if (keypadHeight > screenHeight * 0.15) { // Keyboard is open
+                    doneButton.setVisibility(View.VISIBLE);
+
+                    // Calculate the X and Y coordinates for the button
+                    float buttonX = mainLayout.getWidth() - doneButton.getWidth() - 20; // Right side with 20px margin
+                    float buttonY = rect.bottom - doneButton.getHeight() - 60; // 20px above keyboard
+
+                    doneButton.setX(buttonX);
+                    doneButton.setY(buttonY);
+                } else { // Keyboard is closed
+                    doneButton.setVisibility(View.GONE);
+                }
+            }
+        });
+        doneButton.setOnClickListener(v -> {
+            doneButton.setVisibility(View.GONE);
+            hideKeyboard(this);
+        });
+
 
         AnswerModel answerModel = getIntent().getParcelableExtra("answerModel");
         if (answerModel == null) {

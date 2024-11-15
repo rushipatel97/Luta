@@ -46,7 +46,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@+id/topLayout"
-        android:visibility="gone">
+        android:visibility="visible">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -265,8 +265,7 @@
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
                     android:baselineAligned="false"
-                    android:orientation="horizontal"
-                    android:weightSum="4">
+                    android:orientation="horizontal">
 
                     <RelativeLayout
                         android:id="@+id/followerRelativeLayout"
@@ -361,6 +360,7 @@
                                 android:fontFamily="@font/poppins_medium"
                                 android:gravity="center"
                                 android:text="@string/score"
+                                android:layout_marginStart="10dp"
                                 android:textColor="#979797"
                                 android:textFontWeight="400"
                                 android:textSize="13dp" />
@@ -379,6 +379,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
+                        android:visibility="gone"
                         android:gravity="center">
 
                         <TextView

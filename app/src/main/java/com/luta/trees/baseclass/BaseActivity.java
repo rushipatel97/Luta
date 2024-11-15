@@ -1986,6 +1986,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("getElectrificationJourney", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getElectrificationJourneyScore(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -2158,6 +2159,8 @@ public class BaseActivity extends AppCompatActivity {
                                         if (message != null) {
                                             if (message.contains("registration.confirmation.pending")) {
                                                 showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                            } else if (message.contains("username.notfound")) {
+                                                showSnackbar(context, "Invalid email or password.", false);
                                             } else {
                                                 showSnackbar(context, message, false);
                                             }

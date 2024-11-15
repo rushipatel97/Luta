@@ -13,8 +13,8 @@
         app:cardElevation="5dp">
 
         <RelativeLayout
-            android:layout_width="match_parent"
             android:id="@+id/mainLayout"
+            android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
             <RelativeLayout
@@ -23,16 +23,32 @@
                 android:layout_height="wrap_content"
                 android:visibility="visible">
 
-                <com.makeramen.roundedimageview.RoundedImageView
-                    android:id="@+id/itemImageView"
+                <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="190dp"
-                    android:layout_marginStart="5dp"
-                    android:layout_marginTop="5dp"
-                    android:layout_marginEnd="5dp"
-                    android:layout_marginBottom="5dp"
-                    android:scaleType="fitXY"
-                    app:riv_corner_radius="2dp" />
+                    android:layout_marginStart="3dp"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="3dp"
+                    android:layout_marginBottom="3dp"
+                    app:cardBackgroundColor="@color/iconInactiveColor"
+                    app:cardCornerRadius="10dp">
+
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content">
+
+                        <com.makeramen.roundedimageview.RoundedImageView
+                            android:id="@+id/itemImageView"
+                            android:layout_width="match_parent"
+                            android:layout_height="190dp"
+                            android:layout_marginStart="10dp"
+                            android:layout_marginEnd="10dp"
+                            android:adjustViewBounds="true"
+                            android:scaleType="fitCenter"
+                            app:riv_corner_radius="2dp" />
+                    </RelativeLayout>
+                </androidx.cardview.widget.CardView>
+
 
                 <ImageView
                     android:id="@+id/videoPlayButton"
@@ -46,8 +62,8 @@
                     android:id="@+id/imageLoadingProgress"
                     android:layout_width="50dp"
                     android:layout_height="50dp"
-                    android:visibility="gone"
-                    android:layout_centerInParent="true" />
+                    android:layout_centerInParent="true"
+                    android:visibility="gone" />
             </RelativeLayout>
 
             <TextView

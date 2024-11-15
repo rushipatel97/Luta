@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/mainLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/white">
@@ -66,14 +67,24 @@
         android:fontFamily="@font/poppins_regular"
         android:gravity="top|start"
         android:hint="@string/type"
-        android:imeOptions="actionDone"
         android:importantForAutofill="no"
-        android:inputType="textLongMessage"
+        android:inputType="textCapSentences|textImeMultiLine|textMultiLine"
         android:minHeight="100dp"
         android:padding="15dp"
         android:textColor="@color/black"
         android:textColorHint="@color/hint"
         android:textSize="12.5dp" />
+
+    <TextView
+        android:id="@+id/doneButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/poppins_medium"
+        android:padding="5dp"
+        android:text="Done"
+        android:textColor="@color/black"
+        android:textSize="18dp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/signUpButtonButton"
