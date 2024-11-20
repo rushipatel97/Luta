@@ -354,7 +354,33 @@
                                     android:textColor="@color/black2"
                                     android:textSize="14dp" />
                             </RelativeLayout>
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_marginEnd="10dp"
+                                android:visibility="gone"
+                                android:layout_marginBottom="10dp">
 
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:fontFamily="@font/poppins_regular"
+                                    android:text="@string/str_annual_ghg_savings"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+
+                                <TextView
+                                    android:id="@+id/ghgSavingsTV"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:text="20 tonnes"
+                                    android:textColor="@color/black2"
+                                    android:textSize="14dp" />
+                            </RelativeLayout>
 
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>

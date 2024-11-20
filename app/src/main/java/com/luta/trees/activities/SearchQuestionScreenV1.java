@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.View;
 import android.widget.EditText;
 import android.widget.TextView;
 
@@ -23,6 +24,7 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
 
     public int pageNumber = 1;
     private LinearLayoutManager mLayoutManager;
+    private TextView noDataFoundTv;
     public int pastVisiblesItems, visibleItemCount, totalItemCount = 0;
     public boolean loading = true;
     public int totalitems = 0;
@@ -38,9 +40,11 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
         EditText searchEditText = findViewById(R.id.searchEditText);
         RecyclerView queRecyclerView = findViewById(R.id.queRecyclerView);
         TextView cancelTextView = findViewById(R.id.cancelTextView);
+        noDataFoundTv = findViewById(R.id.noDataFoundTv);
         cancelTextView.setOnClickListener(view -> finish());
 
         searchEditText.setHint(getString(R.string.search));
+        noDataFoundTv.setText("No post found.");
 
         searchEditText.addTextChangedListener(new TextWatcher() {
             @Override
@@ -62,6 +66,10 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
 
             }
         });
+
+        if (questionModels.isEmpty()) {
+            noDataFoundTv.setVisibility(View.VISIBLE);
+        }
 
         adapterAskLutaCommunity = new AdapterFeedQAndA(this, questionModels);
         mLayoutManager = new LinearLayoutManager(this, LinearLayoutManager.VERTICAL, false);
@@ -94,8 +102,15 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         ArrayList<QuestionModel> questionModelsArr = QuestionModel.getQuestionModels(jsonElement);
-        this.questionModels.addAll(questionModelsArr);
-        adapterAskLutaCommunity.notifyDataSetChanged();
+        if (!questionModelsArr.isEmpty()) {
+            noDataFoundTv.setVisibility(View.GONE);
+            this.questionModels.clear();
+            this.questionModels.addAll(questionModelsArr);
+            adapterAskLutaCommunity.notifyDataSetChanged();
+        } else {
+            noDataFoundTv.setVisibility(View.VISIBLE);
+        }
+
     }
 
     private void reset() {
@@ -106,5 +121,6 @@ public class SearchQuestionScreenV1 extends BaseActivity implements ResponseInte
         totalitems = 0;
         loading = true;
         questionModels.clear();
+        noDataFoundTv.setVisibility(View.GONE);
     }
 }

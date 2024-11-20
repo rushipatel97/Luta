@@ -759,8 +759,10 @@
     <string name="str_no_quizzes">No Quizzes</string>
     <string name="str_data">Data</string>
     <string name="str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community">• Your position on the Community Hub leaderboard is determined by the number of points you\'ve earned while engaging with the app.\n• The “Everyone” tab shows the points and ranking of the entire community.\n• The “Super Influencer” tab shows the points and ranking for users with that title. You can gain this title and join the Super Influencer leaderboard by earning 251 points in the Community Hub.</string>
+    <string name="str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community2">• This leaderboard is based on your Community Hub points.\n• You can toggle between \"Super Influencers\" and \"Everyone\".\n• You can become a Super Influencer after earning 251 points in the Community Hub and be ranked on this leaderboard.\n• \"Everyone\" toggle shows the Community Hub points and the ranks for the whole community.</string>
     <string name="str_u2022_you_can_edit_your_air_travel_data_up_to_past_four_weeks">You can edit your air travel data up to past four weeks.</string>
     <string name="str_food_impact">Food Impact</string>
+    <string name="str_no_redeem_history">You haven\'t redeemed any points yet! Visit the Eco Champion Points module to explore your options.</string>
     <string name="str_u2022_food_impact_is_calculated_by_the_system_every_monday_based_on_your_initial_interview_response_you_can_edit_the_weekly_calculations_for_the_past_four_weeks_at_any_time_if_your_diet_has_changed_you_can_edit_your_initial_response_by_using_the_hamburger_icon_on_the_top_right_corner_of_the_screen">• Food impact is calculated every Monday based on your initial interview response. You can edit the calculations from the past four weeks. At any time, if your diet has changed, you can edit your initial response by using the hamburger icon on the top right corner of the screen.</string>
     <string name="str_you_may_want_to_consider_heat_pump_which_when_combined_with_cooling_needs_can_further_reduce_your_carbon_impact_please_contact_an_hvac_expert_for_further_information">You may want to consider heat pump which when combined with cooling needs can further reduce your carbon impact. Please contact an HVAC expert for further information.</string>
     <string name="str_you_can_create_groups_with_your_friends_families_and_others_on_the_app_and_compete_with_them_to_add_users_to_your_group_make_sure_they_follow_you_on_the_app">You can create groups to compete against your friends, family and others on the app. You can only add users following you to a group.</string>
@@ -1235,6 +1237,7 @@
     <string name="str_cost_before_incentives">Cost Before Incentives</string>
     <string name="str_annual_utility_savings">Annual Utility Savings</string>
     <string name="str_pay_back_period">Pay Back Period</string>
+    <string name="str_annual_ghg_savings">Annual GHG Savings</string>
     <string name="str_ac_needs_replacement">AC Needs Replacement?</string>
     <string name="str_find_your_ev_match">Find Your EV Match</string>
     <string name="str_quick_tips">Quick Tips</string>

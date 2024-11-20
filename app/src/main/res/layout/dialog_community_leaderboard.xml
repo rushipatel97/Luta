@@ -14,6 +14,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center|start"
         android:text="@string/str_community_influence_leaderboard"
+        android:visibility="gone"
         android:textColor="@color/black"
         android:textSize="20dp" />
 
@@ -30,13 +31,13 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_below="@+id/queTextView"
+        android:layout_below="@+id/closeImageView"
         android:layout_marginStart="20dp"
         android:layout_marginTop="20dp"
         android:layout_marginEnd="20dp"
         android:layout_marginBottom="20dp"
         android:fontFamily="@font/poppins_regular"
-        android:text="@string/str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community"
+        android:text="@string/str_u2022_this_leaderboard_is_based_on_your_community_hub_points_n_u2022_you_can_become_a_super_influencer_after_earning_251_points_in_the_community_hub_and_be_ranked_on_this_leaderboard_n_u2022_everyone_toggle_shows_the_community_hub_points_and_the_ranks_for_the_whole_community2"
         android:textColor="@color/black"
         android:textSize="16dp" />
 

@@ -199,7 +199,7 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
         }
 
         getCommunityUserleaderboardrank(this, "userRank");
-        apicall();
+        //apicall();
     }
 
     @Override
@@ -267,6 +267,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
             relativeUser.setVisibility(View.VISIBLE);
 
             ArrayList<UserModel> leaderBoardModels = UserModel.getUserModelList(jsonElement);
+            if (leaderBoardModels.isEmpty()) {
+                noDataFoundTv.setVisibility(View.VISIBLE);
+            } else {
+                noDataFoundTv.setVisibility(View.GONE);
+            }
+
             setAdapter(leaderBoardModels, 3);
         }
     }

@@ -283,7 +283,6 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 carbonbadgeView.setOnClickListener(v -> showSingleBadgesDialog(finalBadgeModel, userId != userModel.id));
             }
 
-            badgeCountTextView.setText(badgeCount + getString(R.string.str_of) + totalBadgeCount + getString(R.string.str_badges_earned));
 
             badgeCountTextView.setOnClickListener(v -> showBadgesDialog());
 
@@ -297,6 +296,8 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             badgeModels.removeIf(badge -> !allowedBadges.contains(badge.badge_name));
 
+            badgeCountTextView.setText(badgeCount + getString(R.string.str_of) + badgeModels.size() + getString(R.string.str_badges_earned));
+
             AdapterBadges adapterBadges = new AdapterBadges(this, badgeModels);
             adapterBadges.otherUserId = this.userId;
             badgesRecyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
@@ -308,9 +309,9 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
             userModel = UserModel.getUserModel(jsonElement);
 
-            if (Commons.isEcoShiftEnable()) {
+           /* if (Commons.isEcoShiftEnable()) {
                 userModel.full_name = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-            }
+            }*/
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));

@@ -42,10 +42,10 @@
     </RelativeLayout>
 
     <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/redeemHistoryRv"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/topLayout"
-        android:id="@+id/redeemHistoryRv"
         android:layout_marginHorizontal="10dp"
         android:layout_marginTop="10dp"
         android:nestedScrollingEnabled="false"
@@ -56,10 +56,13 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_centerInParent="true"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
         android:fontFamily="@font/poppins_regular"
-        android:visibility="gone"
-        android:text="@string/str_no_data_found"
+        android:gravity="center"
+        android:text="@string/str_no_redeem_history"
         android:textColor="@color/grey4"
-        android:textSize="15dp" />
+        android:textSize="15dp"
+        android:visibility="gone" />
 
 </RelativeLayout>
