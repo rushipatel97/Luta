@@ -40,6 +40,8 @@
             android:layout_centerHorizontal="true"
             android:fontFamily="@font/poppins_medium"
             android:textColor="#353635"
+            android:layout_marginHorizontal="5dp"
+            android:singleLine="true"
             android:textFontWeight="600"
             android:textSize="18dp" />
 

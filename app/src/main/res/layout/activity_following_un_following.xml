@@ -68,9 +68,22 @@
         android:hint="@string/search_by_name"
         android:importantForAutofill="no"
         android:inputType="textCapSentences"
-        android:textColor="@color/headertint"
+        android:textColor="@color/appColor"
         android:textColorHint="@color/hint"
         android:textSize="15dp" />
+    <TextView
+        android:id="@+id/noDataFound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:layout_marginStart="24dp"
+        android:layout_marginEnd="15dp"
+        android:fontFamily="@font/poppins_regular"
+        android:gravity="center"
+        android:text="@string/str_no_data_found"
+        android:textColor="#5B5B5B"
+        android:textSize="16dp"
+        android:visibility="gone" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"

@@ -26,6 +26,7 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
         FollowUnfollowInterface {
 
     private RecyclerView recyclerView;
+    private TextView noDataFound;
     private boolean isFrom = false;
     private boolean isSearchPeople = false;
     private int userId;
@@ -40,21 +41,24 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
         isSearchPeople = getIntent().getBooleanExtra("isSearchPeople", false);
 
         TextView labelTextView = findViewById(R.id.labelTextView);
+        noDataFound = findViewById(R.id.noDataFound);
         EditText searchEditText = findViewById(R.id.searchEditText);
         ImageView backIcon = findViewById(R.id.backIcon);
 
         boolean isFollow = getIntent().getBooleanExtra("isFollow", false);
         userId = getIntent().getIntExtra("userId", 0);
 
-        if (isSearchPeople){
+        if (isSearchPeople) {
             labelTextView.setText(getString(R.string.str_search_people));
-        }else if (isFollow) {
+        } else if (isFollow) {
             labelTextView.setText(getString(R.string.str_following));
             listfollowing(this, userId, "getFollowing");
         } else {
             labelTextView.setText(getString(R.string.str_followers));
             listFollowers(this, userId, "getFollowers");
         }
+
+        noDataFound.setVisibility(View.VISIBLE);
 
         backIcon.setOnClickListener(v -> finish());
 
@@ -67,9 +71,9 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
 
-                if (isSearchPeople){
+                if (isSearchPeople) {
                     searchusersuggestion(FollowingUnFollowingActivity.this, s.toString(), "getsearchUsers");
-                }else if (isFollow) {
+                } else if (isFollow) {
                     searchuserfollow(FollowingUnFollowingActivity.this, s.toString(), "1", "getFollowersSearch");
                 } else {
                     searchuserfollow(FollowingUnFollowingActivity.this, s.toString(), "2", "getFollowingSearch");
@@ -101,6 +105,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(FollowingUnFollowingActivity.this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);
+
+            if (usersListModels.isEmpty()) {
+                noDataFound.setVisibility(View.VISIBLE);
+            } else {
+                noDataFound.setVisibility(View.GONE);
+            }
         } else if (tag.equalsIgnoreCase("getFollowing")) {
             usersListModels = UserModel.getUsersFollowList(jsonElement, 2);
 
@@ -108,6 +118,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(FollowingUnFollowingActivity.this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);
+
+            if (usersListModels.isEmpty()) {
+                noDataFound.setVisibility(View.VISIBLE);
+            } else {
+                noDataFound.setVisibility(View.GONE);
+            }
         } else if (tag.equalsIgnoreCase("getsearchUsers")) {
             usersListModels = UserModel.getUsersFollowList(jsonElement, 3);
 
@@ -115,6 +131,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(FollowingUnFollowingActivity.this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);
+
+            if (usersListModels.isEmpty()) {
+                noDataFound.setVisibility(View.VISIBLE);
+            } else {
+                noDataFound.setVisibility(View.GONE);
+            }
         } else if (tag.equalsIgnoreCase("getFollowersSearch")) {
             usersListModels = UserModel.getUserModelList(jsonElement);
 
@@ -122,6 +144,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(FollowingUnFollowingActivity.this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);
+
+            if (usersListModels.isEmpty()) {
+                noDataFound.setVisibility(View.VISIBLE);
+            } else {
+                noDataFound.setVisibility(View.GONE);
+            }
         } else if (tag.equalsIgnoreCase("getFollowingSearch")) {
             usersListModels = UserModel.getUserModelList(jsonElement);
 
@@ -129,6 +157,12 @@ public class FollowingUnFollowingActivity extends BaseActivity implements Respon
             LinearLayoutManager linearLayoutManager = new LinearLayoutManager(FollowingUnFollowingActivity.this);
             recyclerView.setLayoutManager(linearLayoutManager);
             recyclerView.setAdapter(usersListAdapter);
+
+            if (usersListModels.isEmpty()) {
+                noDataFound.setVisibility(View.VISIBLE);
+            } else {
+                noDataFound.setVisibility(View.GONE);
+            }
         }
     }
 

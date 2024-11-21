@@ -27,9 +27,10 @@ public class RecommendadtionListActivity extends BaseActivity {
     private ImageView backIcon;
     private TextView heatPumpInfoText;
     private TextView costBeforeInsTV;
-    private TextView annualUtilityTV,costAfterIncentivesTV,incentivesTV;
-    private TextView paybackPeriodTV,heatPumpTextView,heatPumpDescTextView;
+    private TextView annualUtilityTV, costAfterIncentivesTV, incentivesTV;
+    private TextView paybackPeriodTV, heatPumpTextView, heatPumpDescTextView;
     private TextView replacementInfoText;
+    private TextView ghgSavingsTV;
 
 
     @Override
@@ -46,6 +47,7 @@ public class RecommendadtionListActivity extends BaseActivity {
         heatPumpDescTextView = findViewById(R.id.heatPumpDescTextView);
         costAfterIncentivesTV = findViewById(R.id.costAfterIncentivesTV);
         incentivesTV = findViewById(R.id.incentivesTV);
+        ghgSavingsTV = findViewById(R.id.ghgSavingsTV);
         SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
         tabsView.setPosition(0, true);
 
@@ -66,6 +68,11 @@ public class RecommendadtionListActivity extends BaseActivity {
             String hybridUtilitySavings = hybridHeatPump.getString("utility_savings");
             String hybridPaybackPeriod = hybridHeatPump.getString("payback_period");
             String hybridReplacementPaybackPeriod = hybridHeatPump.getString("replacement_payback_period");
+            String hybridAnnualGhgSavvingTemp = hybridHeatPump.getString("annual_ghg_savving");
+
+            int parsedValue = (int) Double.parseDouble(hybridAnnualGhgSavvingTemp);
+            String hybridAnnualGhgSavving = String.valueOf(parsedValue);
+
 
             // Get heat_pump values
             JSONObject heatPump = jsonObject.getJSONObject("heat_pump");
@@ -76,6 +83,9 @@ public class RecommendadtionListActivity extends BaseActivity {
             String heatUtilitySavings = heatPump.getString("utility_savings");
             String heatPaybackPeriod = heatPump.getString("payback_period");
             String heatReplacementPaybackPeriod = heatPump.getString("replacement_payback_period");
+            String heatAnnualGhgSavvingTemp = heatPump.getString("annual_ghg_savving");
+            int parsedValue1 = (int) Double.parseDouble(heatAnnualGhgSavvingTemp);
+            String heatAnnualGhgSavving = String.valueOf(parsedValue1);
 
             heatPumpInfoText.setText(hybridHeatPumpTones + " " + getResources().getString(R.string.str_tonnes));
             costBeforeInsTV.setText(hybridCostBeforeIncentive);
@@ -85,6 +95,7 @@ public class RecommendadtionListActivity extends BaseActivity {
             costAfterIncentivesTV.setText(hybridCostAfterIncentive);
 
             replacementInfoText.setText(hybridReplacementPaybackPeriod);
+            ghgSavingsTV.setText(hybridAnnualGhgSavving + " Tonnes");
 
             tabsView.setOnPositionChangedListener(position -> {
                 if (position == 0) {
@@ -96,6 +107,7 @@ public class RecommendadtionListActivity extends BaseActivity {
                     costAfterIncentivesTV.setText(hybridCostAfterIncentive);
 
                     replacementInfoText.setText(hybridReplacementPaybackPeriod);
+                    ghgSavingsTV.setText(hybridAnnualGhgSavving + " Tonnes");
                     heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump));
                 } else {
                     heatPumpInfoText.setText(heatPumpTones + " " + getResources().getString(R.string.str_tonnes));
@@ -106,6 +118,7 @@ public class RecommendadtionListActivity extends BaseActivity {
                     costAfterIncentivesTV.setText(heatCostAfterIncentive);
 
                     replacementInfoText.setText(heatReplacementPaybackPeriod);
+                    ghgSavingsTV.setText(heatAnnualGhgSavving + " Tonnes");
                     heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump));
                 }
             });
