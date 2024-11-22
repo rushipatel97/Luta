@@ -405,7 +405,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private void setFirstUser(UserModel userModel, String score, String branchName) {
         this.userModel1 = userModel;
         if (userModel1 != null) {
-            firstRankUserName.setText(userModel1.full_name);
+            if (userModel1.is_private.equalsIgnoreCase("1")) {
+                firstRankUserName.setText(getResources().getString(R.string.str_private_user));
+            } else {
+                firstRankUserName.setText(userModel1.full_name);
+            }
+
             try {
                 firstScoreTextView.setText(score);
             } catch (NumberFormatException numberFormatException) {
@@ -433,7 +438,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private void setSecondUser(UserModel userModel, String score, String branchName) {
         this.userModel2 = userModel;
         if (userModel2 != null) {
-            secondRankUserName.setText(userModel2.full_name);
+            if (userModel2.is_private.equalsIgnoreCase("1")) {
+                secondRankUserName.setText(getResources().getString(R.string.str_private_user));
+            } else {
+                secondRankUserName.setText(userModel2.full_name);
+            }
+
             try {
                 secondScoreTextView.setText(score);
             } catch (NumberFormatException numberFormatException) {
@@ -459,7 +469,12 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
     private void setThirdUser(UserModel userModel, String score, String branchName) {
         this.userModel3 = userModel;
         if (userModel3 != null) {
-            thirdRankUserName.setText(userModel3.full_name);
+            if (userModel3.is_private.equalsIgnoreCase("1")) {
+                thirdRankUserName.setText(getResources().getString(R.string.str_private_user));
+            } else {
+                thirdRankUserName.setText(userModel3.full_name);
+            }
+
             try {
                 thirdScoreTextView.setText(score);
             } catch (NumberFormatException numberFormatException) {
