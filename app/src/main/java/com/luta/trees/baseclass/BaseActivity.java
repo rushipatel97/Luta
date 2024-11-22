@@ -2155,17 +2155,38 @@ public class BaseActivity extends AppCompatActivity {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
                                     if (tag.equals(loginApiCallForOakVilleHydro)) {
-                                        String message = jObjError.getString("message");
-                                        if (message != null) {
-                                            if (message.contains("registration.confirmation.pending")) {
-                                                showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
-                                            } else if (message.contains("username.notfound")) {
-                                                showSnackbar(context, "Invalid email or password.", false);
-                                            } else {
-                                                showSnackbar(context, message, false);
-                                            }
+                                        if (jObjError.has("message")) {
+                                            String message = jObjError.getString("message");
+                                            if (message != null) {
+                                                if (message.contains("registration.confirmation.pending")) {
+                                                    showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                                } else if (message.contains("username.notfound")) {
+                                                    showSnackbar(context, "Invalid email or password.", false);
+                                                } else {
+                                                    showSnackbar(context, message, false);
+                                                }
 
+                                            }
+                                        } else if (jObjError.has("error_description")) {
+                                            String errorDescription = jObjError.getString("error_description");
+                                            if (errorDescription != null) {
+                                                if (errorDescription.contains("registration.confirmation.pending")) {
+                                                    showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                                } else if (errorDescription.contains("username.notfound")) {
+                                                    showSnackbar(context, "Invalid email or password.", false);
+                                                } else {
+                                                    showSnackbar(context, errorDescription, false);
+                                                }
+
+                                            }
+                                        } else if (jObjError.has("error")) {
+                                            String error = jObjError.getString("error");
+
+                                            showSnackbar(context, error, false);
+                                        } else {
+                                            Log.e("API Response", "Unknown error");
                                         }
+
                                     } else {
                                         String message = jObjError.getString("msg");
                                         if (message != null) {
