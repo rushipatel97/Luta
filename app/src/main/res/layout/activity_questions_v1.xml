@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white">
 
     <!--<RelativeLayout
@@ -100,36 +100,36 @@
                 android:layout_width="260dp"
                 android:layout_height="60dp"
                 android:layout_below="@+id/viewLine"
-                android:layout_marginTop="15dp"
-                android:visibility="gone"
                 android:layout_centerHorizontal="true"
+                android:layout_marginTop="15dp"
                 android:background="@drawable/rect_background"
                 android:backgroundTint="@color/appColor"
-                android:gravity="center">
+                android:gravity="center"
+                android:visibility="gone">
 
                 <ImageView
                     android:id="@+id/imageView22"
                     android:layout_width="35dp"
                     android:layout_height="35dp"
+                    android:layout_centerVertical="true"
                     android:background="@drawable/circlegreen"
                     android:backgroundTint="@color/appColor"
                     android:contentDescription="@string/app_name"
                     android:padding="9dp"
-                    android:layout_centerVertical="true"
                     android:src="@drawable/contests"
                     android:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/currentCampaignTextView"
                     android:layout_width="wrap_content"
-                    android:maxWidth="190dp"
                     android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
                     android:layout_toEndOf="@+id/imageView22"
                     android:fontFamily="@font/poppins_semibold"
                     android:gravity="center"
+                    android:maxWidth="190dp"
                     android:minHeight="35dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_centerVertical="true"
                     android:paddingTop="4dp"
                     android:text="@string/str_quizzes"
                     android:textColor="@color/black"
@@ -144,8 +144,20 @@
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
 
+
         </RelativeLayout>
     </androidx.core.widget.NestedScrollView>
+
+    <TextView
+        android:id="@+id/noDataFoundTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerInParent="true"
+        android:fontFamily="@font/poppins_regular"
+        android:text="@string/str_post_found"
+        android:textColor="@color/black"
+        android:textSize="14dp"
+        android:visibility="gone" />
 
     <TextView
         android:id="@+id/askButton"

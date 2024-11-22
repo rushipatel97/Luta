@@ -51,7 +51,7 @@ public class AskV1 extends Fragment {
     private ArrayList<TrendingHashTagModel> trendingHashTagModels = new ArrayList<>();
     private ChipGroup chipGroup;
     private View viewLine;
-    private TextView trendingTextView;
+    private TextView trendingTextView, noDataFoundTv;
 
     public int pageNumber = 1;
     private LinearLayoutManager mLayoutManager;
@@ -78,6 +78,7 @@ public class AskV1 extends Fragment {
         scrollView = view.findViewById(R.id.scrollView);
         viewLine = view.findViewById(R.id.viewLine);
         trendingTextView = view.findViewById(R.id.trendingTextView);
+        noDataFoundTv = view.findViewById(R.id.noDataFoundTv);
 
         rel22.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
@@ -183,6 +184,12 @@ public class AskV1 extends Fragment {
 
     public void setMainFeedAdapter(ArrayList<MainFeedModel> mainFeedModels, UserModel userModel) {
         this.userModel = userModel;
+
+        if (mainFeedModels.isEmpty()) {
+            noDataFoundTv.setVisibility(View.VISIBLE);
+        } else {
+            noDataFoundTv.setVisibility(View.GONE);
+        }
 
         if (mainFeedModels.size() > 0) {
             mainFeedModels.add(1, new MainFeedModel());
