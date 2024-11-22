@@ -210,7 +210,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeAddedViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
             ((ChallengeAddedViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-           // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((ChallengeAddedViewHolder) holder).timeTextView.setText(dateStr);
             String message = "Join the latest " + mainFeedModel.challengeinfo.challenge_name;
@@ -326,7 +326,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeWinnerViewHolder) holder).userNameTextView.setText(mainFeedModel.user.full_name);
             ((ChallengeWinnerViewHolder) holder).designationTextView.setText(getLevel(mainFeedModel.user.emulative_score, context));
 
-           // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
+            // CharSequence dateStr = DateUtils.getRelativeTimeSpanString(mainFeedModel.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
             String dateStr = Commons.getDateAndTime(String.valueOf(mainFeedModel.createdtimestamp));
             ((ChallengeWinnerViewHolder) holder).timeTextView.setText(dateStr);
             String message = context.getResources().getString(R.string.str_a_huge_round_of_applause_to_the_winners_of_the, mainFeedModel.challengeinfo.challenge_name);
@@ -458,6 +458,10 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                 intent.putExtra("isSearchPeople", true);
                 context.startActivity(intent);
             });
+
+            if (connectionsList.isEmpty()) {
+                ((QuestionViewHolder) holder).connectionView.setVisibility(View.GONE);
+            }
 
             adapterConnections = new AdapterConnections(context, connectionsList);
             mLayoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);

@@ -13,6 +13,8 @@ import android.widget.TextView;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.UserModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class HeatingAndCoolingActivity extends BaseActivity {
     private int fromWhichScreen = 0;
@@ -47,10 +49,19 @@ public class HeatingAndCoolingActivity extends BaseActivity {
 
         createlayout.setOnClickListener(v -> {
             if (fromWhichScreen == 0) {
-                Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
-                intent.putExtra("fromWhichScreen", fromWhichScreen);
-                intent.putExtra("isFromSurvey", false);
-                startActivity(intent);
+                String userRecommendation = LutaPreferences.getInstance().getPref().getString(Commons.userRecommendation, "");
+
+                if (userRecommendation.isEmpty() || userRecommendation.contains("No Data Found")) {
+                    Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
+                    intent.putExtra("fromWhichScreen", fromWhichScreen);
+                    intent.putExtra("isFromSurvey", false);
+                    startActivity(intent);
+                } else {
+                    Intent intent = new Intent(this, RecommendadtionListActivity.class);
+                    intent.putExtra("jsonString", userRecommendation);
+                    startActivity(intent);
+                }
+
             } else if (fromWhichScreen == 1) {
                 Intent intent = new Intent(this, SolarRecommendations.class);
                 startActivity(intent);

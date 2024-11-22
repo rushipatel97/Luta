@@ -1732,6 +1732,13 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestCount", authToken, language);
         servicecall(context, call, tag);
     }
+    public void getUserRecommendation(Context context, String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.postServiceCall("user/getUserRecommendation", authToken, language);
+        servicecall(context, call, tag);
+    }
 
     public void getContestLeaderboard(Context context, int contestId, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");

@@ -498,6 +498,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             count = Commons.getJsonInt(jsonElement.getAsJsonObject(), "count");
 
             counter();
+        } else if (apiTag.equalsIgnoreCase("getUserRecommendation")) {
+            LutaPreferences.getInstance().getEditor().putString(Commons.userRecommendation, jsonElement.toString()).apply();
+
+            counter();
         } else if (apiTag.equalsIgnoreCase(UsergetApi)) {
             userModel = UserModel.getUserModel(jsonElement);
 
@@ -1137,7 +1141,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     private void callApis() {
-        totalApiCount = 10;
+        totalApiCount = 11;
         apiCounter = 0;
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -1174,6 +1178,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         getyeartodateconsumption(this, "yearTodate");
         getAveragedailytravel(this, "getAveragedailytravel");
         getContestCount(this, "getContestCount");
+        getUserRecommendation(this, "getUserRecommendation");
 
         FirebaseDynamicLinks.getInstance()
                 .getDynamicLink(getIntent())

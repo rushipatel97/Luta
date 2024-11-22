@@ -24,7 +24,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 public class RecommendadtionListActivity extends BaseActivity {
-    private ImageView backIcon;
+    private ImageView backIcon,editIcon;
     private TextView heatPumpInfoText;
     private TextView costBeforeInsTV;
     private TextView annualUtilityTV, costAfterIncentivesTV, incentivesTV;
@@ -38,6 +38,7 @@ public class RecommendadtionListActivity extends BaseActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_recommendadtion_list);
         backIcon = findViewById(R.id.backIcon);
+        editIcon = findViewById(R.id.editIcon);
         heatPumpInfoText = findViewById(R.id.heatPumpInfoText);
         costBeforeInsTV = findViewById(R.id.costBeforeInsTV);
         annualUtilityTV = findViewById(R.id.annualUtilityTV);
@@ -53,6 +54,14 @@ public class RecommendadtionListActivity extends BaseActivity {
 
 
         backIcon.setOnClickListener(v -> {
+            finish();
+        });
+
+        editIcon.setOnClickListener(v -> {
+            Intent intent = new Intent(this, SurveyHeatCoolActivity1.class);
+            intent.putExtra("fromWhichScreen", 0);
+            intent.putExtra("isFromSurvey", false);
+            startActivity(intent);
             finish();
         });
 

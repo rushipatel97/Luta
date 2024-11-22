@@ -171,8 +171,8 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
                 builder.setMessage(optionTextValue)
                         .setCancelable(false)
                         .setPositiveButton(getResources().getString(R.string.ok), (dialog, id) -> {
+                            getUserRecommendation(this, "getUserRecommendation");
                             dialog.dismiss();
-                            finish();
                         });
                 AlertDialog alert = builder.create();
                 alert.show();
@@ -341,6 +341,7 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
 
         } else if (apiTag.equalsIgnoreCase("recommendationAnswerSubmission")) {
             String jsonString = jsonElement.toString();
+            LutaPreferences.getInstance().getEditor().putString(Commons.userRecommendation, jsonString).apply();
 
             Intent intent = new Intent(this, RecommendadtionListActivity.class);
             intent.putExtra("jsonString", jsonString);
@@ -348,6 +349,9 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
             finish();
 
             Log.e("checkJson", "success: " + jsonElement);
+        } else if (apiTag.equalsIgnoreCase("getUserRecommendation")) {
+            LutaPreferences.getInstance().getEditor().putString(Commons.userRecommendation, jsonElement.toString()).apply();
+            finish();
         }
     }
 
