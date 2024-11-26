@@ -639,9 +639,9 @@ public class Impact extends Fragment implements OnChartGestureListener {
                         if (hasHydroPermission.equals("1")) {
                             ((BaseActivity) requireActivity()).enbridgeTokenApi(requireContext(), "enbridgeTokenApi");
                         } else {
-                            String hasHydroPermission1 = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
+                           /* String hasHydroPermission1 = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
                             ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission = "0";
-                            setGreenButtonData(hasHydroPermission1, "0");
+                            setGreenButtonData(hasHydroPermission1, "0");*/
                         }
 
                         /*ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, "0", customerId, "", hasHydroPermission);
