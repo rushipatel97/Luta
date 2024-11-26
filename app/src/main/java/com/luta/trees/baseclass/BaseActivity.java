@@ -2166,7 +2166,7 @@ public class BaseActivity extends AppCompatActivity {
                                             String message = jObjError.getString("message");
                                             if (message != null) {
                                                 if (message.contains("registration.confirmation.pending")) {
-                                                    showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                                    showSnackbar(context, "The activation of this account is still pending, please check your email for activation link.", false);
                                                 } else if (message.contains("username.notfound")) {
                                                     showSnackbar(context, "Invalid email or password.", false);
                                                 } else {
@@ -2178,7 +2178,7 @@ public class BaseActivity extends AppCompatActivity {
                                             String errorDescription = jObjError.getString("error_description");
                                             if (errorDescription != null) {
                                                 if (errorDescription.contains("registration.confirmation.pending")) {
-                                                    showSnackbar(context, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                                                    showSnackbar(context, "The activation of this account is still pending, please check your email for activation link.", false);
                                                 } else if (errorDescription.contains("username.notfound")) {
                                                     showSnackbar(context, "Invalid email or password.", false);
                                                 } else {

@@ -23,6 +23,8 @@ import com.luta.trees.baseclass.BaseActivity;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.text.DecimalFormat;
+
 public class RecommendadtionListActivity extends BaseActivity {
     private ImageView backIcon,editIcon;
     private TextView heatPumpInfoText;
@@ -79,8 +81,10 @@ public class RecommendadtionListActivity extends BaseActivity {
             String hybridReplacementPaybackPeriod = hybridHeatPump.getString("replacement_payback_period");
             String hybridAnnualGhgSavvingTemp = hybridHeatPump.getString("annual_ghg_savving");
 
-            int parsedValue = (int) Double.parseDouble(hybridAnnualGhgSavvingTemp);
-            String hybridAnnualGhgSavving = String.valueOf(parsedValue);
+            double annualGhgSavingValue = Double.parseDouble(hybridAnnualGhgSavvingTemp);
+
+            DecimalFormat decimalFormat = new DecimalFormat("#.0");
+            String hybridAnnualGhgSavving = decimalFormat.format(annualGhgSavingValue);
 
 
             // Get heat_pump values
@@ -93,8 +97,9 @@ public class RecommendadtionListActivity extends BaseActivity {
             String heatPaybackPeriod = heatPump.getString("payback_period");
             String heatReplacementPaybackPeriod = heatPump.getString("replacement_payback_period");
             String heatAnnualGhgSavvingTemp = heatPump.getString("annual_ghg_savving");
-            int parsedValue1 = (int) Double.parseDouble(heatAnnualGhgSavvingTemp);
-            String heatAnnualGhgSavving = String.valueOf(parsedValue1);
+
+            double annualGhgSavingValue1 = Double.parseDouble(heatAnnualGhgSavvingTemp);
+            String heatAnnualGhgSavving = decimalFormat.format(annualGhgSavingValue1);
 
             heatPumpInfoText.setText(hybridHeatPumpTones + " " + getResources().getString(R.string.str_tonnes));
             costBeforeInsTV.setText(hybridCostBeforeIncentive);

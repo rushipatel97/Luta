@@ -227,7 +227,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 // Get the user object
                 JSONObject userObject = jsonObject.getJSONObject("user");
                 if (!userObject.has("customerId")) {
-                    showSnackbar(this, "Please complete your registration on the Oakville Hydro webpage. Once done you will be able to access the EcoShift app", false);
+                    showSnackbar(this, "The activation of this account is still pending, please check your email for activation link.", false);
                     return;
                 }
 

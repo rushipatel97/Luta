@@ -52,7 +52,7 @@ public class AdapterRedeemHistory extends RecyclerView.Adapter<AdapterRedeemHist
 
         RedemHistoryModel newsLetterModel = newsLetterModels.get(position);
         if (newsLetterModel.monthlydrawInfo != null) {
-            holder.titleTv.setText(newsLetterModel.monthlydrawInfo.title);
+            holder.titleTv.setText("Redeemed for " +newsLetterModel.monthlydrawInfo.title);
         } else if (newsLetterModel.redemInfo != null) {
             holder.titleTv.setText(newsLetterModel.redemInfo.title);
         }

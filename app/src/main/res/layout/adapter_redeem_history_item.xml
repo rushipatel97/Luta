@@ -20,7 +20,7 @@
             android:fontFamily="@font/poppins_regular"
             android:text="Test"
             android:textColor="@color/black"
-            android:textSize="15dp" />
+            android:textSize="16dp" />
 
         <TextView
             android:id="@+id/dateTv"
@@ -29,8 +29,9 @@
             android:layout_below="@id/titleTv"
             android:fontFamily="@font/poppins_regular"
             android:text="Test"
+            android:layout_marginTop="8dp"
             android:textColor="@color/grey4"
-            android:textSize="15dp" />
+            android:textSize="13dp" />
 
         <TextView
             android:id="@+id/coinTv"
@@ -42,14 +43,14 @@
             android:fontFamily="@font/poppins_medium"
             android:text="-20"
             android:textColor="@color/green_title"
-            android:textSize="15dp" />
+            android:textSize="16dp" />
     </RelativeLayout>
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
         android:layout_below="@id/mainLayout"
-        android:layout_marginTop="3dp"
+        android:layout_marginTop="5dp"
         android:background="@color/iconInactiveColor" />
 
 </RelativeLayout>
