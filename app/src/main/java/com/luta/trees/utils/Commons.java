@@ -86,6 +86,7 @@ public class Commons {
     public static final String profilepic = "profilepic";
     public static final String coins = "coins";
     public static final String userName = "userName";
+    public static final String solarPreference = "solarPreference";
     public static final String userRecommendation = "userRecommendation";
     public static final String fullName = "fullName";
     public static final String email = "email";

@@ -261,7 +261,7 @@ public class More extends Fragment {
 
     private void showDeleteAccount() {
         AlertDialog.Builder builder = new AlertDialog.Builder(getActivity());
-        builder.setMessage(getString(R.string.deleteaccount))
+        builder.setMessage(getString(R.string.deleteaccount2))
                 .setCancelable(false)
                 .setPositiveButton(getString(R.string.yes), (dialog, id) -> {
                     dialog.dismiss();

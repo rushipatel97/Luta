@@ -485,6 +485,11 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 Log.e("getData", "success: " + jsonElement);
             } else {
                 noDataFound.setVisibility(View.VISIBLE);
+                if (isFromResources) {
+                    noDataFound.setText("Resources are currently unavailable. Please check back later for updates!");
+                } else {
+                    noDataFound.setText("Incentives are currently unavailable. Please check back later for updates!");
+                }
                 resourcesRv.setVisibility(View.GONE);
             }
 

@@ -13,6 +13,8 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NDSpinner;
 
 import org.json.JSONObject;
@@ -52,11 +54,21 @@ public class SolarRecommendations extends BaseActivity implements ResponseInterf
         ArrayAdapter<String> spinnerAdapter = new ArrayAdapter<>(this, R.layout.activity_spinner, solarSizeList);
         spinnerAdapter.setDropDownViewResource(R.layout.activity_spinner);
         solarSizeSpinner.setAdapter(spinnerAdapter);
+        int solarPreference = LutaPreferences.getInstance().getPref().getInt(Commons.solarPreference, 0);
+
+        if (solarPreference != 0) {
+            solarSizeSpinner.setSelection(solarPreference);
+        }
+
+
         solarSizeSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
             @Override
             public void onItemSelected(AdapterView<?> adapterView, View view, int i, long l) {
 
                 selectSolarSizeTextView.setText(solarSizeList.get(i));
+
+                LutaPreferences.getInstance().getEditor().putInt(Commons.solarPreference, i).apply();
+
                 getSolarRecommendation(SolarRecommendations.this, solarSizeList.get(i).split(" ")[0], "getSolarRecommendation");
             }
 
