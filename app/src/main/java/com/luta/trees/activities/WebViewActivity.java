@@ -277,9 +277,9 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     myWebView.setVisibility(View.VISIBLE);
 
                     String language = Commons.getSystemLanguage();
-                    String url = "https://www.oakvillehydro.com/privacy";
+                    String url = "https://ecoshift.lutaapp.com/ecoshift_privacypolicy_5_dec_24.html";
                     if (language.equalsIgnoreCase("fr")) {
-                        url = "https://www.oakvillehydro.com/privacy";
+                        url = "https://ecoshift.lutaapp.com/ecoshift_privacypolicy_5_dec_24.html";
                     }
                     webLoadingProgress.setVisibility(View.VISIBLE);
 
