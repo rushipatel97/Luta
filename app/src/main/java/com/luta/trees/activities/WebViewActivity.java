@@ -164,6 +164,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.setVisibility(View.VISIBLE);
 
             titleText.setText(getString(R.string.signupwithoakville));
+            webLoadingProgress.setVisibility(View.VISIBLE);
+
 
             myWebView.getSettings().setJavaScriptEnabled(true);
             myWebView.setWebViewClient(new WebViewClient() {
@@ -177,7 +179,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
-
+                    webLoadingProgress.setVisibility(View.GONE);
                 }
             });
             myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/registration-form");
@@ -188,6 +190,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             titleText.setText(getString(R.string.forgot_password));
 
             myWebView.getSettings().setJavaScriptEnabled(true);
+            webLoadingProgress.setVisibility(View.VISIBLE);
+
             myWebView.setWebViewClient(new WebViewClient() {
 
                 @Override
@@ -199,7 +203,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 @Override
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
-
+                    webLoadingProgress.setVisibility(View.GONE);
                 }
             });
             myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/login");
