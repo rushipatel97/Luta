@@ -492,8 +492,8 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 MultipartBody.Part thumbImage = prepareFilePart(path);
                 uploadImage(this, "iimageuploadNew" + ":" + path + ":" + uris.get(i).getPath(), thumbImage);
             } else {
-                String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
-                part = prepareFilePart(filePath);
+                //String filePath = SiliCompressor.with(this).compress(uris.get(i).getPath(), Commons.createImageFile(this));
+                part = prepareFilePart(uris.get(i).getPath());
 
             }
             uploadImage(this, "imageuploadNew" + ":" + uris.get(i).getPath(), part);
