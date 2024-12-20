@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.inhomeConsultation;
 import static com.luta.trees.utils.Commons.isFromCanada;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.content.Intent;
@@ -52,6 +53,23 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home_consultation_eco_shift);
         init();
+        openHomeConsultationDialog();
+    }
+
+    private void openHomeConsultationDialog() {
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(getString(R.string.home_consultation_dialog))
+                .setCancelable(false)
+                .setPositiveButton(getResources().getString(R.string.proceed), (dialog, id) -> {
+                    dialog.dismiss();
+
+                })
+                .setNegativeButton(getResources().getString(R.string.cancel), (dialog, id) -> {
+                    dialog.dismiss();
+                    finish();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 
     private void init() {
@@ -234,7 +252,7 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(inhomeConsultation)) {
             Intent intent = new Intent(HomeConsultationEcoShiftActivity.this, ThankYouScreen.class);
-            intent.putExtra("isFromBooking", true);
+            intent.putExtra("isFromHomeBooking", true);
             startActivity(intent);
             finish();
         }

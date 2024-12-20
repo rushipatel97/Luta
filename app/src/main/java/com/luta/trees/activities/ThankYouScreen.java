@@ -23,6 +23,7 @@ public class ThankYouScreen extends AppCompatActivity {
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
 
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
+        boolean isFromHomeBooking = getIntent().getBooleanExtra("isFromHomeBooking", false);
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
         boolean isFromEcoChampRedemption = getIntent().getBooleanExtra("isFromEcoChampRedemption", false);
         isRedeemTrees = getIntent().getBooleanExtra("isRedeemTrees", false);
@@ -38,6 +39,12 @@ public class ThankYouScreen extends AppCompatActivity {
             text.setText(s2);
         } else if (isFromBooking) {
             String s = getString(R.string.your_req_text);
+            // String s2 = getString(R.string.dont_forget_text);
+            String s2 = "";
+            thanksTextView.setText(s);
+            text.setText(s2);
+        }else if (isFromHomeBooking) {
+            String s = getString(R.string.your_req_text_for_home);
             // String s2 = getString(R.string.dont_forget_text);
             String s2 = "";
             thanksTextView.setText(s);
