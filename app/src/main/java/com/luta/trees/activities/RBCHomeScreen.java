@@ -1126,7 +1126,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     private void callApis() {
-        totalApiCount = 10;
+        totalApiCount = 12;
         apiCounter = 0;
 
         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);

@@ -2110,6 +2110,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.startsWith("searchUsersCommunity") &&
                             !tag.startsWith("searchUsers") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
+                            !tag.equalsIgnoreCase("getContestCount") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
                     }
