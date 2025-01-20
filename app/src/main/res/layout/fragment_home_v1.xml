@@ -499,21 +499,23 @@
                         android:id="@+id/imageViewEcoChampion111"
                         android:layout_width="66dp"
                         android:layout_height="66dp"
-                        android:layout_marginStart="20dp"
                         android:layout_centerVertical="true"
+                        android:layout_marginStart="20dp"
                         android:background="@drawable/circlegreen"
                         android:backgroundTint="@color/appColor"
                         android:contentDescription="@string/app_name"
                         android:padding="16dp"
                         android:src="@drawable/eco_chamipon_points_icon"
                         android:tint="@color/white" />
+
                     <RelativeLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="24dp"
                         android:layout_centerVertical="true"
-                        android:gravity="center|start"
-                        android:layout_toEndOf="@+id/imageViewEcoChampion111">
+                        android:layout_marginStart="24dp"
+                        android:layout_toEndOf="@+id/imageViewEcoChampion111"
+                        android:gravity="center|start">
+
                         <TextView
                             android:id="@+id/ecoChampionTextView"
                             android:layout_width="wrap_content"

@@ -108,9 +108,9 @@ android {
 
             // Set the base URL for TreeCanada
             // Local
-            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"'
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"'
             // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
-            // buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
+             buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
         }
 
     }

@@ -68,6 +68,13 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
                     finish();
                     return;
                 }
+            } else {
+                boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
+                if (!userInfoAdded) {
+                    Intent intent = new Intent(this, UserInformationScreen.class);
+                    startActivity(intent);
+                    finish();
+                }
             }
             /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

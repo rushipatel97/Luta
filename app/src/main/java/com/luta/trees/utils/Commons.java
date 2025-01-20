@@ -1187,6 +1187,11 @@ public class Commons {
         // return false;
     }
 
+    public static Boolean isTreeCanadaEnable() {
+        return BuildConfig.FLAVOR.contains("TreeCanada");
+        // return false;
+    }
+
     public static void showConnectOakvillaDialog(Context context) {
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
         builder.setTitle(context.getResources().getString(R.string.str_please_select_option2))
@@ -1230,6 +1235,7 @@ public class Commons {
         AlertDialog dialog = builder.create();
         dialog.show();
     }
+
     public static String getEncodedAuth(String clientId, String clientSecret) {
         String credentials = clientId + ":" + clientSecret;
         return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);

@@ -95,6 +95,10 @@ public class HomeV1 extends Fragment {
                 ecoChampPointsSubTitle.setVisibility(View.GONE);
             }*/
         }
+        if (Commons.isTreeCanadaEnable()) {
+            rel22.setVisibility(View.VISIBLE);
+            relEcoChampionPoints.setVisibility(View.GONE);
+        }
         /*if (BuildConfig.FLAVOR.equals("Rogers")) {
             rel5.setVisibility(View.VISIBLE);
             rel5.setOnClickListener(v -> {
