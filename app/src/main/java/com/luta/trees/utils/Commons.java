@@ -6,10 +6,12 @@ import static com.luta.trees.application.LutaApplication.getAppContext;
 import android.Manifest;
 import android.app.Activity;
 import android.app.ActivityManager;
+import android.content.ContentResolver;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -18,6 +20,8 @@ import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
 import android.os.Environment;
+import android.provider.DocumentsContract;
+import android.provider.MediaStore;
 import android.text.util.Linkify;
 import android.util.Base64;
 import android.util.Patterns;
@@ -683,8 +687,7 @@ public class Commons {
 
     public static boolean galleryPermissionCheck(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            return ContextCompat.checkSelfPermission(context, Manifest.permission.READ_MEDIA_IMAGES) != PackageManager.PERMISSION_GRANTED
-                    || checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED;
+            return checkSelfPermission(context, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED;
         } else {
             return checkSelfPermission(context, Manifest.permission.READ_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
                     || checkSelfPermission(context, Manifest.permission.WRITE_EXTERNAL_STORAGE) != PackageManager.PERMISSION_GRANTED
@@ -694,7 +697,7 @@ public class Commons {
 
     public static void callGalleryPermission(Context context) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_GALLERY);
+            ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_GALLERY);
         } else {
             ActivityCompat.requestPermissions((Activity) context, new String[]{Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE, Manifest.permission.CAMERA}, MY_PERMISSIONS_REQUEST_GALLERY);
         }
@@ -1239,6 +1242,61 @@ public class Commons {
     public static String getEncodedAuth(String clientId, String clientSecret) {
         String credentials = clientId + ":" + clientSecret;
         return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);
+    }
+    public static String getRealPathFromUri(Context context, Uri uri) {
+        String filePath = null;
+
+        // Check if the URI is a DocumentProvider URI (e.g., via Storage Access Framework)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.KITKAT && DocumentsContract.isDocumentUri(context, uri)) {
+            // Handle for Document URIs
+            String docId = DocumentsContract.getDocumentId(uri);
+            if ("com.android.providers.media.documents".equals(uri.getAuthority())) {
+                String[] split = docId.split(":");
+                String type = split[0];
+                String path = split[1];
+
+                String selection = MediaStore.Images.Media._ID + " = ?";
+                String[] selectionArgs = new String[]{path};
+
+                Cursor cursor = context.getContentResolver().query(
+                        MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+                        new String[]{MediaStore.Images.Media.DATA},
+                        selection,
+                        selectionArgs,
+                        null
+                );
+
+                if (cursor != null) {
+                    try {
+                        if (cursor.moveToFirst()) {
+                            filePath = cursor.getString(cursor.getColumnIndex(MediaStore.Images.Media.DATA));
+                        }
+                    } finally {
+                        cursor.close();
+                    }
+                }
+            }
+        } else if (ContentResolver.SCHEME_FILE.equals(uri.getScheme())) {
+            // If URI is a file scheme (direct file path)
+            filePath = uri.getPath();
+        } else if (ContentResolver.SCHEME_CONTENT.equals(uri.getScheme())) {
+            // Handle content URIs
+            Cursor cursor = context.getContentResolver().query(uri, null, null, null, null);
+            if (cursor != null) {
+                try {
+                    if (cursor.moveToFirst()) {
+                        int columnIndex = cursor.getColumnIndex("_data");
+                        if (columnIndex != -1) {
+                            filePath = cursor.getString(columnIndex);
+                        }
+                    }
+                } finally {
+                    cursor.close();
+                }
+            }
+        }
+
+        return filePath;
     }
 
 }

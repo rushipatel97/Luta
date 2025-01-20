@@ -17,6 +17,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -36,7 +37,11 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
@@ -847,13 +852,31 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         if (galleryPermissionCheck(this)) {
             callGalleryPermission(this);
         } else {
-            Intent intent = new Intent();
-            intent.setType("video/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pickVideoLauncher.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE)
+                        .build());
+            } else {
+                Intent intent = new Intent();
+                intent.setType("video/*");
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            }
+
         }
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    if (uri != null) {
+                        startTrimActivity(uri);
+                    }
+                } else {
+                    Toast.makeText(this, "No video selected", Toast.LENGTH_SHORT).show();
+                }
+            });
 
     private void startTrimActivity(@NonNull Uri uri) {
         progressDialog = ProgressDialog.show(this);
@@ -870,7 +893,14 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();
-            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build());
+            } else {
+                ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            }
+
         });
 
         videoTextView.setOnClickListener(view -> {
@@ -881,6 +911,34 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    String realPath = Commons.getRealPathFromUri(this, uri);
+
+                    if (realPath != null && !realPath.isEmpty()) {
+                        Uri fileUri = Uri.parse(realPath);
+                        uris.add(fileUri);
+
+                        imageModels = new ArrayList<>();
+                        MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                        mediaPostModel.media_type = "0";
+                        imageModels.add(mediaPostModel);
+
+                        AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+                        LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+                        imagesRecyclerView.setLayoutManager(linearLayout);
+                        imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+                        imagesRecyclerView.setVisibility(View.VISIBLE);
+                        imageUploadImageView.setVisibility(View.GONE);
+                    }
+
+                } else {
+                    Toast.makeText(this, "No image selected", Toast.LENGTH_SHORT).show();
+                }
+            });
 
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);

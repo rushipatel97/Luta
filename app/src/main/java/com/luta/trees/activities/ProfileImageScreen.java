@@ -5,10 +5,15 @@ import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
@@ -95,9 +100,31 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userProfilePic);
         }
         userProfilePic.setOnClickListener(view -> {
-            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                        .build());
+            } else {
+                ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            }
+
         });
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    String realPath = Commons.getRealPathFromUri(this, uri);
+
+                    if (realPath != null && !realPath.isEmpty()) {
+                        MultipartBody.Part part = prepareFilePart(realPath);
+                        uploadImage(this, "imageupload", part);
+                    }
+
+                } else {
+                    Toast.makeText(this, "No image selected", Toast.LENGTH_SHORT).show();
+                }
+            });
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
