@@ -1063,4 +1063,5 @@
     <string name="str_tress_will_planted"> un ou plusieurs arbres seront plantés</string>
     <string name="str_monthly_draw_info">Vous avez participé pour gagner! Croisons les doigts pour l\'annonce </string>
     <string name="str_eco_points">Points Éco</string>
+    <string name="str_camp_found">Aucune campagne trouvée</string>
 </resources>

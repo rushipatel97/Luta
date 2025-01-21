@@ -1,13 +1,22 @@
 package com.luta.trees.activities;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
+import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 
+import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Environment;
+import android.provider.MediaStore;
 import android.view.View;
+import android.view.Window;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -26,6 +35,8 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
+import java.util.Calendar;
+
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.MultipartBody;
 
@@ -33,6 +44,9 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
 
     private UserModel userModel;
     private boolean isSignup;
+    private Uri cameraImageUri = null;
+    private CircleImageView userProfilePic;
+
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -94,22 +108,87 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             finish();*/
         });
 
-        CircleImageView userProfilePic = findViewById(R.id.userProfilePic);
+        userProfilePic = findViewById(R.id.userProfilePic);
         String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
         if (!isDestroyed()) {
             Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userProfilePic);
         }
         userProfilePic.setOnClickListener(view -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                        .build());
+                showImageDialog();
             } else {
                 ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
             }
 
         });
     }
+
+    private void showImageDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+
+        infoText.setText(getResources().getString(R.string.str_image));
+        imageTextView.setText(getResources().getString(R.string.str_capture));
+        videoTextView.setText(getResources().getString(R.string.str_gallery));
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                openCamera();
+            }
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void openCamera() {
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.DISPLAY_NAME, "image_" + System.currentTimeMillis() + ".jpg");
+        values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+
+        // Insert an empty image into the MediaStore
+        Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (uri != null) {
+            cameraImageUri = uri;
+            takePictureLauncher.launch(uri);
+        }
+    }
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success) {
+                    if (cameraImageUri != null) {
+                        String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
+
+                        if (realPath != null && !realPath.isEmpty()) {
+                            MultipartBody.Part part = prepareFilePart(realPath);
+
+                            Glide.with(this)
+                                    .load("file://" + realPath)
+                                    .placeholder(R.drawable.default_user)
+                                    .into(userProfilePic);
+                            uploadImage(this, "imageupload", part);
+                        }
+
+                    }
+                }
+            });
 
     private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
             registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
@@ -118,11 +197,13 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
 
                     if (realPath != null && !realPath.isEmpty()) {
                         MultipartBody.Part part = prepareFilePart(realPath);
+                        Glide.with(this)
+                                .load("file://" + realPath)
+                                .placeholder(R.drawable.default_user)
+                                .into(userProfilePic);
                         uploadImage(this, "imageupload", part);
                     }
 
-                } else {
-                    Toast.makeText(this, "No image selected", Toast.LENGTH_SHORT).show();
                 }
             });
 

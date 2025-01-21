@@ -10,9 +10,11 @@ import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.updateQuestions;
 
 import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.AsyncTask;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -29,6 +31,9 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -41,6 +46,7 @@ import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.trees.R;
+import com.luta.trees.adapters.AdapterImages;
 import com.luta.trees.adapters.AdapterMedia;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -95,6 +101,7 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private TextView metaUrlTextView;
     private String detectedurl = "";
     private String imageUrl = "";
+    private Uri cameraImageUri = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -579,13 +586,29 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         if (galleryPermissionCheck(this)) {
             callGalleryPermission(this);
         } else {
-            Intent intent = new Intent();
-            intent.setType("video/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pickVideoLauncher.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE)
+                        .build());
+            } else {
+                Intent intent = new Intent();
+                intent.setType("video/*");
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            }
+
         }
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    if (uri != null) {
+                        startTrimActivity(uri);
+                    }
+                }
+            });
 
     private void startTrimActivity(@NonNull Uri uri) {
         progressDialog = ProgressDialog.show(this);
@@ -602,7 +625,12 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
 
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();
-            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                showImageDialog();
+            } else {
+                ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            }
+
         });
 
         videoTextView.setOnClickListener(view -> {
@@ -613,6 +641,98 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
     }
+
+    private void showImageDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+
+        infoText.setText(getResources().getString(R.string.str_image));
+        imageTextView.setText(getResources().getString(R.string.str_capture));
+        videoTextView.setText(getResources().getString(R.string.str_gallery));
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                openCamera();
+            }
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void openCamera() {
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.DISPLAY_NAME, "image_" + System.currentTimeMillis() + ".jpg");
+        values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+
+        // Insert an empty image into the MediaStore
+        Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (uri != null) {
+            cameraImageUri = uri;
+            takePictureLauncher.launch(uri);
+        }
+    }
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success) {
+                    if (cameraImageUri != null) {
+                        String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
+
+                        if (realPath != null && !realPath.isEmpty()) {
+                            Uri fileUri = Uri.parse(realPath);
+                            uris.add(fileUri);
+
+                            MediaPostModel mediaPostModel = new MediaPostModel();
+                            mediaPostModel.media_thumb_url = fileUri.getPath();
+                            mediaPostModel.media_type = "0";
+                            mediaPostModels.add(0, mediaPostModel);
+
+                            if (adapterMedia != null) {
+                                adapterMedia.notifyDataSetChanged();
+                            }
+                        }
+
+                    }
+                }
+            });
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    String realPath = Commons.getRealPathFromUri(this, uri);
+
+                    if (realPath != null && !realPath.isEmpty()) {
+                        Uri fileUri = Uri.parse(realPath);
+                        uris.add(fileUri);
+
+                        MediaPostModel mediaPostModel = new MediaPostModel();
+                        mediaPostModel.media_thumb_url = fileUri.getPath();
+                        mediaPostModel.media_type = "0";
+                        mediaPostModels.add(0, mediaPostModel);
+
+                        if (adapterMedia != null) {
+                            adapterMedia.notifyDataSetChanged();
+                        }
+                    }
+
+                }
+            });
 
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);

@@ -20,9 +20,9 @@
         android:id="@+id/lutaText"
         android:layout_width="220dp"
         android:layout_height="160dp"
-        android:layout_marginTop="20dp"
         android:layout_below="@id/welcomeText"
         android:layout_centerHorizontal="true"
+        android:layout_marginTop="20dp"
         android:contentDescription="@string/app_name"
         android:src="@drawable/treecanada_logo" />
 
@@ -30,11 +30,11 @@
         android:id="@+id/esgEngager"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
+        android:layout_below="@+id/lutaText"
         android:layout_centerHorizontal="true"
         android:layout_marginTop="30dp"
-        android:gravity="center"
-        android:layout_below="@+id/lutaText"
         android:fontFamily="@font/poppins_medium"
+        android:gravity="center"
         android:text="@string/str_eco_app"
         android:textColor="@color/appColor"
         android:textSize="25dp" />
@@ -46,8 +46,8 @@
         android:layout_below="@id/lutaText"
         android:layout_marginStart="25dp"
         android:layout_marginEnd="25dp"
-        android:visibility="gone"
-        android:gravity="center">
+        android:gravity="center"
+        android:visibility="gone">
 
         <TextView
             android:id="@+id/textView1"
@@ -56,9 +56,9 @@
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/str_wealth_management_canada"
-            android:visibility="gone"
             android:textColor="#003168"
-            android:textSize="28dp" />
+            android:textSize="28dp"
+            android:visibility="gone" />
 
         <TextView
             android:id="@+id/textView2"
@@ -72,28 +72,28 @@
             android:textSize="28dp" />
     </RelativeLayout>
 
-     <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
-         android:id="@+id/topImageView"
-         android:layout_width="match_parent"
-         android:layout_height="220dp"
-         android:visibility="gone"
-         android:layout_below="@id/lutaText"
-         android:overScrollMode="never" />
+    <pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager
+        android:id="@+id/topImageView"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:layout_below="@id/lutaText"
+        android:overScrollMode="never"
+        android:visibility="gone" />
 
-     <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
-         android:id="@+id/dots_indicator"
-         android:layout_width="wrap_content"
-         android:layout_height="wrap_content"
-         app:dotsColor="@color/iconInactiveColor"
-         app:dotsCornerRadius="8dp"
-         app:dotsSize="6dp"
-         app:dotsSpacing="4dp"
-         android:visibility="gone"
-         android:layout_centerHorizontal="true"
-         android:layout_below="@id/topImageView"
-         app:dotsWidthFactor="1"
-         app:selectedDotColor="@color/appGreen"
-         app:progressMode="false" />
+    <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
+        android:id="@+id/dots_indicator"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/topImageView"
+        android:layout_centerHorizontal="true"
+        android:visibility="gone"
+        app:dotsColor="@color/iconInactiveColor"
+        app:dotsCornerRadius="8dp"
+        app:dotsSize="6dp"
+        app:dotsSpacing="4dp"
+        app:dotsWidthFactor="1"
+        app:progressMode="false"
+        app:selectedDotColor="@color/appGreen" />
 
     <ScrollView
         android:layout_width="match_parent"
@@ -113,10 +113,12 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_centerHorizontal="true"
-                android:gravity="center"
                 android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="@string/make_a_difference_every_day"
                 android:textColor="@color/black"
-                android:textSize="18dp" />
+                android:textSize="18dp"
+                android:visibility="gone" />
 
             <TextView
                 android:id="@+id/footprintText"
@@ -177,10 +179,10 @@
                         android:id="@+id/takeActionImageView"
                         android:layout_width="70dp"
                         android:layout_height="70dp"
-                        android:tint="@color/appColor"
                         android:layout_centerHorizontal="true"
                         android:contentDescription="@string/app_name"
-                        android:src="@mipmap/takeaction" />
+                        android:src="@mipmap/takeaction"
+                        android:tint="@color/appColor" />
 
                     <TextView
                         android:id="@+id/takeActionTextView"
@@ -205,10 +207,10 @@
                         android:id="@+id/getRewardsImageView"
                         android:layout_width="70dp"
                         android:layout_height="70dp"
-                        android:tint="@color/appColor"
                         android:layout_centerHorizontal="true"
                         android:contentDescription="@string/app_name"
-                        android:src="@mipmap/getrewards" />
+                        android:src="@mipmap/getrewards"
+                        android:tint="@color/appColor" />
 
                     <TextView
                         android:id="@+id/getRewardsText"
@@ -258,13 +260,13 @@
             android:layout_marginStart="10dp"
             android:layout_marginEnd="10dp"
             android:layout_weight="1"
-            android:visibility="gone"
             android:background="@drawable/unselected_button"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
             android:text="@string/existing_user"
             android:textAllCaps="false"
             android:textColor="@color/appColor"
-            android:textSize="14dp" />
+            android:textSize="14dp"
+            android:visibility="gone" />
     </LinearLayout>
 </RelativeLayout>

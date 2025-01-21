@@ -12,6 +12,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -79,6 +80,8 @@ public class More extends Fragment {
         TextView logPermissionText = view.findViewById(R.id.logPermissionText);
         TextView redeemHistoryTextView = view.findViewById(R.id.redeemHistoryTextView);
         TextView myProfileText = view.findViewById(R.id.myProfileText);
+        View lineccccc = view.findViewById(R.id.lineccccc);
+        ImageView redeemHistoryIv = view.findViewById(R.id.redeemHistoryIv);
 
         logPermissionText.setOnClickListener(view -> {
             //((RBCHomeScreen) getActivity()).requestGPermission()
@@ -108,6 +111,12 @@ public class More extends Fragment {
             }
 
         });
+
+        if (Commons.isTreeCanadaEnable()) {
+            redeemHistoryTextView.setVisibility(View.GONE);
+            lineccccc.setVisibility(View.GONE);
+            redeemHistoryIv.setVisibility(View.GONE);
+        }
 
         redeemHistoryTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), RedeemHistoryScreen.class);

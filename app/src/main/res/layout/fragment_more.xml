@@ -277,6 +277,7 @@
                     android:textSize="13dp" />
 
                 <ImageView
+                    android:id="@+id/redeemHistoryIv"
                     android:layout_width="45dp"
                     android:layout_height="45dp"
                     android:layout_below="@id/lineccccc"

@@ -9,10 +9,12 @@ import static com.luta.trees.utils.Commons.showKeyboard;
 import static com.luta.trees.utils.Commons.userId;
 
 import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -26,7 +28,11 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -112,6 +118,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private boolean isFromChallengeFeed = false;
     private HashMap<String, String> hashurls = new HashMap<>();
     private HashMap<String, String> fullurls = new HashMap<>();
+    private Uri cameraImageUri = null;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -374,7 +381,12 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
         imageTextView.setOnClickListener(view -> {
             dialog.dismiss();
-            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                showImageDialog();
+            } else {
+                ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            }
+
         });
 
         videoTextView.setOnClickListener(view -> {
@@ -385,6 +397,107 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
         dialog.show();
     }
+
+    private void showImageDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+
+        infoText.setText(getResources().getString(R.string.str_image));
+        imageTextView.setText(getResources().getString(R.string.str_capture));
+        videoTextView.setText(getResources().getString(R.string.str_gallery));
+
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                openCamera();
+            }
+        });
+
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void openCamera() {
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.DISPLAY_NAME, "image_" + System.currentTimeMillis() + ".jpg");
+        values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+
+        // Insert an empty image into the MediaStore
+        Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (uri != null) {
+            cameraImageUri = uri;
+            takePictureLauncher.launch(uri);
+        }
+    }
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success) {
+                    if (cameraImageUri != null) {
+                        String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
+
+                        if (realPath != null && !realPath.isEmpty()) {
+                            Uri fileUri = Uri.parse(realPath);
+                            uris.add(fileUri);
+
+                            imageModels = new ArrayList<>();
+                            MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                            mediaPostModel.media_type = "0";
+                            imageModels.add(mediaPostModel);
+
+                            AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+                            LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+                            imagesRecyclerView.setLayoutManager(linearLayout);
+                            imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+                            imagesRecyclerView.setVisibility(View.VISIBLE);
+                            imageUploadImageView.setVisibility(View.GONE);
+                        }
+
+                    }
+                }
+            });
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    String realPath = Commons.getRealPathFromUri(this, uri);
+
+                    if (realPath != null && !realPath.isEmpty()) {
+                        Uri fileUri = Uri.parse(realPath);
+                        uris.add(fileUri);
+
+                        imageModels = new ArrayList<>();
+                        MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                        mediaPostModel.media_type = "0";
+                        imageModels.add(mediaPostModel);
+
+                        AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+                        LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+                        imagesRecyclerView.setLayoutManager(linearLayout);
+                        imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+                        imagesRecyclerView.setVisibility(View.VISIBLE);
+                        imageUploadImageView.setVisibility(View.GONE);
+                    }
+
+                }
+            });
 
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);
@@ -424,13 +537,29 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         if (galleryPermissionCheck(this)) {
             callGalleryPermission(this);
         } else {
-            Intent intent = new Intent();
-            intent.setType("video/*");
-            intent.setAction(Intent.ACTION_GET_CONTENT);
-            intent.addCategory(Intent.CATEGORY_OPENABLE);
-            startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                pickVideoLauncher.launch(new PickVisualMediaRequest.Builder()
+                        .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE)
+                        .build());
+            } else {
+                Intent intent = new Intent();
+                intent.setType("video/*");
+                intent.setAction(Intent.ACTION_GET_CONTENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                startActivityForResult(Intent.createChooser(intent, "Select Video"), REQUEST_VIDEO_TRIMMER);
+            }
+
         }
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    if (uri != null) {
+                        startTrimActivity(uri);
+                    }
+                }
+            });
 
     private void addChallengeApiCall() {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(userId, 0);
@@ -445,7 +574,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         endDateTextView.setText(challengesModel.end_Date);
         noOfDaysTextView.setText(challengesModel.number_of_days);
         incentivesTextView.setText(challengesModel.incentives);
-        pointTextView.setText(""+challengesModel.user_participation_point+getResources().getString(R.string.str_points));
+        pointTextView.setText("" + challengesModel.user_participation_point + getResources().getString(R.string.str_points));
         descriptionTextView.setText(challengesModel.challenge_description);
         descriptionTextView.setLinkText(challengesModel.challenge_description);
 

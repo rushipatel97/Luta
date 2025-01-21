@@ -74,6 +74,7 @@ public class WelcomeScreen extends AppCompatActivity {
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
         DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
+        TextView yourToolTextView = findViewById(R.id.yourToolTextView);
         TextView esgEngager = findViewById(R.id.esgEngager);
         ImageView lutaText = findViewById(R.id.lutaText);
         AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
@@ -86,6 +87,7 @@ public class WelcomeScreen extends AppCompatActivity {
         }
         if (!Commons.isRogersEnable() && !Commons.isEcoShiftEnable()) {
             exitingUserButton.setVisibility(View.VISIBLE);
+            yourToolTextView.setVisibility(View.VISIBLE);
         }
 
         lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
@@ -105,7 +107,8 @@ public class WelcomeScreen extends AppCompatActivity {
                 Intent intent = new Intent(this, LoginScreen.class);
                 startActivity(intent);
             } else {
-
+                Intent intent = new Intent(this, SignUpScreen.class);
+                startActivity(intent);
             }
             /*Intent intent = new Intent(this, SignUpScreen.class);
             startActivity(intent);*/

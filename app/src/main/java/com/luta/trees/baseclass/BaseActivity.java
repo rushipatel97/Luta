@@ -1505,6 +1505,7 @@ public class BaseActivity extends AppCompatActivity {
             servicecall(context, call, tag);
         }
     }
+
     public void postEnbridgeCode(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
@@ -2360,12 +2361,36 @@ public class BaseActivity extends AppCompatActivity {
                     finish();
 
                 } else {*/
-                Intent intent = new Intent(this, ProfileImageScreen.class);
-                intent.putExtra("userModel", userModel);
-                intent.putExtra("isSignup", true);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();
+                if (Commons.isTreeCanadaEnable()) {
+                    if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
+                        Intent intent = new Intent(this, ProfileImageScreen.class);
+                        intent.putExtra("userModel", userModel);
+                        intent.putExtra("isSignup", true);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    } else {
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
+                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
+
+                        Intent intent = new Intent(this, RBCHomeScreen.class);
+                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                        startActivity(intent);
+                        finish();
+                    }
+                } else {
+                    Intent intent = new Intent(this, ProfileImageScreen.class);
+                    intent.putExtra("userModel", userModel);
+                    intent.putExtra("isSignup", true);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                }
+
                 //}
 
             } else {
