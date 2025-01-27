@@ -310,6 +310,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         enbridgeText2 = view.findViewById(R.id.enbridgeText2);
         oakvilleText1 = view.findViewById(R.id.oakvilleText1);
         oakvilleText2 = view.findViewById(R.id.oakvilleText2);
+        LinearLayout thirdOptionLayout = view.findViewById(R.id.thirdOptionLayout);
         connectWithOakvilaLayout = view.findViewById(R.id.connectWithOakvilaLayout);
         myElectrificationLayout = view.findViewById(R.id.myElectrificationLayout);
 
@@ -346,9 +347,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
             mainImpactScrollLayout.setVisibility(View.GONE);
             myactions.setVisibility(View.GONE);
             energyMainScrollLayout.setVisibility(View.VISIBLE);
+            thirdOptionLayout.setVisibility(View.VISIBLE);
         } else {
             mainImpactScrollLayout.setVisibility(View.VISIBLE);
             energyMainScrollLayout.setVisibility(View.GONE);
+            thirdOptionLayout.setVisibility(View.GONE);
         }
 
         if (airId == 0) {
