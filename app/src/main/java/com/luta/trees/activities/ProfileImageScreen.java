@@ -1,14 +1,26 @@
 package com.luta.trees.activities;
 
+import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
+import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
+import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
+import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 
+import android.app.Dialog;
+import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.View;
+import android.view.Window;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.PickVisualMediaRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.Nullable;
 
 import com.bumptech.glide.Glide;
@@ -28,6 +40,8 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
 
     private UserModel userModel;
     private boolean isSignup;
+    private Uri cameraImageUri = null;
+    private CircleImageView userProfilePic;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -85,15 +99,88 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             finish();*/
         });
 
-        CircleImageView userProfilePic = findViewById(R.id.userProfilePic);
+        userProfilePic = findViewById(R.id.userProfilePic);
         String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
         if (!isDestroyed()) {
             Glide.with(this).load(proficPic).placeholder(R.drawable.default_user).into(userProfilePic);
         }
         userProfilePic.setOnClickListener(view -> {
-            ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                showImageDialog();
+            } else {
+                ImagePicker.Companion.with(this).crop().compress(1024).maxResultSize(1080, 1080).start();
+            }
         });
     }
+
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    String realPath = Commons.getRealPathFromUri(this, uri);
+                    if (realPath != null && !realPath.isEmpty()) {
+                        MultipartBody.Part part = prepareFilePart(realPath);
+                        uploadImage(this, "imageupload", part);
+                    }
+                }
+            });
+
+    private void showImageDialog() {
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.popup_media);
+        TextView imageTextView = dialog.findViewById(R.id.imageTextView);
+        TextView videoTextView = dialog.findViewById(R.id.videoTextView);
+        TextView infoText = dialog.findViewById(R.id.infoText);
+        infoText.setText(getResources().getString(R.string.str_image));
+        imageTextView.setText(getResources().getString(R.string.str_capture));
+        videoTextView.setText(getResources().getString(R.string.str_gallery));
+        imageTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            if (galleryPermissionCheck(this)) {
+                callGalleryPermission(this);
+            } else {
+                openCamera();
+            }
+        });
+        videoTextView.setOnClickListener(view -> {
+            dialog.dismiss();
+            pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
+                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                    .build());
+        });
+        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        dialog.show();
+    }
+
+    private void openCamera() {
+        ContentValues values = new ContentValues();
+        values.put(MediaStore.Images.Media.DISPLAY_NAME, "image_" + System.currentTimeMillis() + ".jpg");
+        values.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+        // Insert an empty image into the MediaStore
+        Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
+        if (uri != null) {
+            cameraImageUri = uri;
+            takePictureLauncher.launch(uri);
+        }
+    }
+
+    private final ActivityResultLauncher<Uri> takePictureLauncher =
+            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+                if (success) {
+                    if (cameraImageUri != null) {
+                        String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
+                        if (realPath != null && !realPath.isEmpty()) {
+                            MultipartBody.Part part = prepareFilePart(realPath);
+                            Glide.with(this)
+                                    .load("file://" + realPath)
+                                    .placeholder(R.drawable.default_user)
+                                    .into(userProfilePic);
+                            uploadImage(this, "imageupload", part);
+                        }
+                    }
+                }
+            });
+
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
