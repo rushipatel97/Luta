@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
+import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.MediaPostModel;
 import com.luta.trees.utils.Commons;
@@ -88,7 +89,12 @@ public class AdapterImages extends RecyclerView.Adapter<AdapterImages.MyViewHold
             }
         }
 
-        holder.removeImageView.setOnClickListener(view -> ((AnswersScreen) context).removeImage());
+        if (context instanceof AnswersScreen) {
+            holder.removeImageView.setOnClickListener(view -> ((AnswersScreen) context).removeImage());
+        } else if (context instanceof ChallengesDetailsScreen) {
+            holder.removeImageView.setOnClickListener(view -> ((ChallengesDetailsScreen) context).removeImage());
+        }
+
 
         holder.imageView.setOnClickListener(view -> {
             if (model.media_type.equalsIgnoreCase("1")) {
