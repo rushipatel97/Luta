@@ -22,6 +22,7 @@ import android.os.Build;
 import android.os.Environment;
 import android.provider.DocumentsContract;
 import android.provider.MediaStore;
+import android.text.Html;
 import android.text.util.Linkify;
 import android.util.Base64;
 import android.util.Patterns;
@@ -609,12 +610,17 @@ public class Commons {
     }
 
     public static String getMultipleTags(String text, String mainText) {
+        try {
+            String findStr = "<u username=\"" + text + "\">";
+            String[] first = mainText.split(findStr, 2);
+            String[] arr = first[1].split("</u>", 2);
 
-        String findStr = "<u username=\"" + text + "\">";
-        String[] first = mainText.split(findStr, 2);
-        String[] arr = first[1].split("</u>", 2);
+            return arr[0];
+        } catch (Exception exception) {
+            return Html.fromHtml(mainText).toString();
+        }
 
-        return arr[0];
+
     }
 
     public static String getUsername(String text) {
@@ -1243,6 +1249,7 @@ public class Commons {
         String credentials = clientId + ":" + clientSecret;
         return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);
     }
+
     public static String getRealPathFromUri(Context context, Uri uri) {
         String filePath = null;
 
