@@ -30,6 +30,8 @@ import com.luta.trees.models.OnBoardingQuestionModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
+import org.json.JSONObject;
+
 import java.text.DecimalFormat;
 import java.text.NumberFormat;
 import java.util.ArrayList;
@@ -96,46 +98,8 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
             }
             isCorrectAns = selectedAnswer.equalsIgnoreCase(notAnswered.get(index).correct_answer);
 
-            if (!selectedAnswer.equalsIgnoreCase("5")) {
-                if (isCorrectAns) {
-                    showMessage(getString(R.string.str_correct_answer));
-                } else {
-                    showMessage(getString(R.string.str_wrong_answer));
-                }
-            }
-
-            if (selectedView == 1) {
-                answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                if (isCorrectAns) {
-                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
-                } else {
-                    answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
-                }
-            } else if (selectedView == 2) {
-                answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                if (isCorrectAns) {
-                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
-                } else {
-                    answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
-                }
-            } else if (selectedView == 3) {
-                answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                if (isCorrectAns) {
-                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
-                } else {
-                    answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
-                }
-            } else if (selectedView == 4) {
-                answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
-                if (isCorrectAns) {
-                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
-                } else {
-                    answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
-                }
+            if (!Commons.isRogersEnable()) {
+                showAnswerUI();
             }
 
             String correctAns = "0";
@@ -152,21 +116,64 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 }
             }
 
-            correctAnsString = "";
-            if (notAnswered.get(index).correct_answer.equalsIgnoreCase("1")) {
-                correctAnsString = notAnswered.get(index).answer_option_1;
-            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("2")) {
-                correctAnsString = notAnswered.get(index).answer_option_2;
-            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("3")) {
-                correctAnsString = notAnswered.get(index).answer_option_3;
-            } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("4")) {
-                correctAnsString = notAnswered.get(index).answer_option_4;
-            }
             OnBoardingPostModel postModel = new OnBoardingPostModel(fkUserId, notAnswered.get(index).id, notAnswered.get(index).fk_onboarding_question_group, Integer.parseInt(selectedAnswer), correctAns);
             postBoardingAnswer(this, postModel, "postBoardingAnswer");
         });
         getOnBoardingQuestion(this, 1, "getOnBoardingQuestion");
 
+    }
+
+    private void showAnswerUI() {
+        if (!selectedAnswer.equalsIgnoreCase("5")) {
+            if (isCorrectAns) {
+                showMessage(getString(R.string.str_correct_answer));
+            } else {
+                showMessage(getString(R.string.str_wrong_answer));
+            }
+        }
+        if (selectedView == 1) {
+            answer1TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            answer11TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            if (isCorrectAns) {
+                answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
+            } else {
+                answer1TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+            }
+        } else if (selectedView == 2) {
+            answer2TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            answer22TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            if (isCorrectAns) {
+                answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
+            } else {
+                answer2TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+            }
+        } else if (selectedView == 3) {
+            answer3TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            answer33TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            if (isCorrectAns) {
+                answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
+            } else {
+                answer3TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+            }
+        } else if (selectedView == 4) {
+            answer4TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            answer44TextView.setTextColor(Color.parseColor("#FFFFFF"));
+            if (isCorrectAns) {
+                answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.rightKnowledgeTestAnswerColor)));
+            } else {
+                answer4TextView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.red)));
+            }
+        }
+        correctAnsString = "";
+        if (notAnswered.get(index).correct_answer.equalsIgnoreCase("1")) {
+            correctAnsString = notAnswered.get(index).answer_option_1;
+        } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("2")) {
+            correctAnsString = notAnswered.get(index).answer_option_2;
+        } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("3")) {
+            correctAnsString = notAnswered.get(index).answer_option_3;
+        } else if (notAnswered.get(index).correct_answer.equalsIgnoreCase("4")) {
+            correctAnsString = notAnswered.get(index).answer_option_4;
+        }
     }
 
     @Override
@@ -180,6 +187,26 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
             }
         } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
             new Handler().postDelayed(() -> {
+                if (Commons.isRogersEnable()) {
+                    try {
+                        JSONObject jsonObject = new JSONObject(jsonElement.toString());
+
+                        String isCorrectAnswer = jsonObject.getString("is_answer_correct");
+
+                        if (isCorrectAnswer != null && !isCorrectAnswer.isEmpty()) {
+                            if (isCorrectAnswer.equalsIgnoreCase("1")) {
+                                isCorrectAns = true;
+                            } else {
+                                isCorrectAns = false;
+                            }
+                        }
+
+                        showAnswerUI();
+
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+                }
                 index = index + 1;
                 if (notAnswered.size() > index) {
                     if (!selectedAnswer.equalsIgnoreCase("5")) {
