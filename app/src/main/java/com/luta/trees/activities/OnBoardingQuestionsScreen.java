@@ -186,27 +186,28 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 mainRelativeLayout.setVisibility(View.VISIBLE);
             }
         } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
-            new Handler().postDelayed(() -> {
-                if (Commons.isRogersEnable()) {
-                    try {
-                        JSONObject jsonObject = new JSONObject(jsonElement.toString());
+            if (Commons.isRogersEnable()) {
+                try {
+                    JSONObject jsonObject = new JSONObject(jsonElement.toString());
 
-                        String isCorrectAnswer = jsonObject.getString("is_answer_correct");
+                    String isCorrectAnswer = jsonObject.getString("is_answer_correct");
 
-                        if (isCorrectAnswer != null && !isCorrectAnswer.isEmpty()) {
-                            if (isCorrectAnswer.equalsIgnoreCase("1")) {
-                                isCorrectAns = true;
-                            } else {
-                                isCorrectAns = false;
-                            }
+                    if (isCorrectAnswer != null && !isCorrectAnswer.isEmpty()) {
+                        if (isCorrectAnswer.equalsIgnoreCase("1")) {
+                            isCorrectAns = true;
+                        } else {
+                            isCorrectAns = false;
                         }
-
-                        showAnswerUI();
-
-                    } catch (Exception e) {
-                        e.printStackTrace();
                     }
+
+                    showAnswerUI();
+
+                } catch (Exception e) {
+                    e.printStackTrace();
                 }
+            }
+
+            new Handler().postDelayed(() -> {
                 index = index + 1;
                 if (notAnswered.size() > index) {
                     if (!selectedAnswer.equalsIgnoreCase("5")) {
