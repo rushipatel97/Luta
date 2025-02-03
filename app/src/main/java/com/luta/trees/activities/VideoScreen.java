@@ -10,7 +10,7 @@ import android.widget.TextView;
 
 import com.devbrackets.android.exomedia.core.video.scale.ScaleType;
 import com.devbrackets.android.exomedia.listener.OnPreparedListener;
-import com.devbrackets.android.exomedia.ui.widget.EMVideoView;
+import com.devbrackets.android.exomedia.ui.widget.VideoView;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.utils.Commons;
@@ -18,7 +18,7 @@ import com.luta.trees.utils.LutaPreferences;
 
 public class VideoScreen extends BaseActivity implements OnPreparedListener {
 
-    private EMVideoView videoView;
+    private VideoView videoView;
     private TextView skipTextView;
     private RelativeLayout videoInfoTextLayout;
     private RelativeLayout topLayout;
@@ -57,7 +57,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         }
 
         videoView.setOnCompletionListener(() -> {
-            videoView.stopPlayback();
+            videoView.stop();
             if (Commons.isRogersEnable()) {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
@@ -75,7 +75,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
             }
         });
         skipTextView.setOnClickListener(v -> {
-            videoView.stopPlayback();
+            videoView.stop();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
             if (Commons.isRogersEnable()) {
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
@@ -118,7 +118,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
     private void setupVideoView() {
         videoView.setOnPreparedListener(this);
         String url = getIntent().getStringExtra("url");
-        videoView.setVideoURI(Uri.parse(url));
+        videoView.setMedia(Uri.parse(url));
     }
 
     @Override
@@ -131,7 +131,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         super.onDestroy();
 
         if (videoView != null && videoView.isPlaying()) {
-            videoView.stopPlayback();
+            videoView.stop();
         }
 
     }

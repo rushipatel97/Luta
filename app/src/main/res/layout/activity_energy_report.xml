@@ -253,7 +253,7 @@
                     android:layout_height="150dp"
                     android:layout_below="@id/detailedStatsText">
 
-                    <com.daasuu.ahp.AnimateHorizontalProgressBar
+                    <com.luta.trees.utils.AnimateHorizontalProgressBar
                         android:id="@+id/currentEstimatedAnnualEnergyCostProgress"
                         android:layout_width="match_parent"
                         android:layout_height="10dp"
@@ -278,7 +278,7 @@
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
-                    <com.daasuu.ahp.AnimateHorizontalProgressBar
+                    <com.luta.trees.utils.AnimateHorizontalProgressBar
                         android:id="@+id/optimalAnnualEnegyProgressBar"
                         android:layout_width="match_parent"
                         android:layout_height="10dp"
@@ -305,7 +305,7 @@
                         android:textColor="@color/black"
                         android:textSize="10dp" />
 
-                    <com.daasuu.ahp.AnimateHorizontalProgressBar
+                    <com.luta.trees.utils.AnimateHorizontalProgressBar
                         android:id="@+id/estimatedAnnualenergyCostReduction"
                         android:layout_width="match_parent"
                         android:layout_height="10dp"

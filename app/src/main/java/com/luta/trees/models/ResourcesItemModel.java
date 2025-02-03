@@ -15,6 +15,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 
 public class ResourcesItemModel implements Parcelable {
+    public int id;
     public String title;
     public String short_description;
     public String web_page_url;
@@ -24,6 +25,7 @@ public class ResourcesItemModel implements Parcelable {
     public String type;
     public String created;
     public String date;
+    public ArrayList<String> types = new ArrayList<>();
 
     public ResourcesItemModel(String title, String short_description, String web_page_url, String cover_image, String category, String type, String created) {
         this.title = title;
@@ -41,18 +43,28 @@ public class ResourcesItemModel implements Parcelable {
 
     public static ArrayList<ResourcesItemModel> getResourcesFeed(JsonElement jsonElement) {
         ArrayList<ResourcesItemModel> dealsModels = new ArrayList<>();
+        ArrayList<Integer> ids = new ArrayList<>();
         if (jsonElement instanceof JsonArray) {
             JsonArray jsonArray = jsonElement.getAsJsonArray();
             for (int i = 0; i < jsonArray.size(); i++) {
                 ResourcesItemModel dealsModel = new ResourcesItemModel();
                 dealsModel.decodeJson(jsonArray.get(i).getAsJsonObject());
-                dealsModels.add(dealsModel);
+
+                if (!ids.contains(dealsModel.id)) {
+                    ids.add(dealsModel.id);
+                    dealsModel.types.add(dealsModel.type);
+                    dealsModels.add(dealsModel);
+                } else {
+                    int index = ids.indexOf(dealsModel.id);
+                    dealsModels.get(index).types.add(dealsModel.type);
+                }
             }
         }
         return dealsModels;
     }
 
     private void decodeJson(JsonObject jsonObject) {
+        id = Commons.getJsonInt(jsonObject, "id");
         title = Commons.getJsonString(jsonObject, "title");
         short_description = Commons.getJsonString(jsonObject, "short_description");
         web_page_url = Commons.getJsonString(jsonObject, "web_page_url");

@@ -37,4 +37,6 @@
     <color name="grey3">#F5F5F5</color>
     <color name="newgrayColor">#e1e1e1</color>
     <color name="newversusBackground">#9c9b9b</color>
+    <color name="sky_blue">#47D9CC</color>
+    <color name="sky_blue_light">#CAEEEA</color>
 </resources>

@@ -23,6 +23,7 @@ import static com.luta.trees.utils.Commons.loginApiCallForOakVilleHydro;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
 import static com.luta.trees.utils.Commons.store;
+import static com.luta.trees.utils.VideoCompressor.compressVideo;
 
 import android.Manifest;
 import android.app.Activity;
@@ -60,8 +61,6 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.guoxiaoxing.phoenix.compress.video.VideoCompressor;
-import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.AskQuestionScreenV2;
@@ -1732,6 +1731,7 @@ public class BaseActivity extends AppCompatActivity {
         Call<JsonElement> call = apiService.getserviceCall("contest/getContestCount", authToken, language);
         servicecall(context, call, tag);
     }
+
     public void getUserRecommendation(Context context, String tag) {
         String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -2614,8 +2614,9 @@ public class BaseActivity extends AppCompatActivity {
 
 
     public void finalVideoCompression(final String input, final String output, Context context) {
+        uploadVideo(input, context);
 
-        final File compressFile;
+        /*final File compressFile;
         try {
             String fileName = "." + Calendar.getInstance().getTimeInMillis();
             File dir;
@@ -2624,7 +2625,7 @@ public class BaseActivity extends AppCompatActivity {
                 dirPath = getExternalFilesDir(Environment.DIRECTORY_DOWNLOADS).getAbsolutePath() + "/Fanmods";
                 dir = new File(dirPath);
             } else {
-                dirPath = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Fanmods";
+                dirPath = Environment.getExternalStorageDirectory().getAbsolutePath() + "/Eco";
                 dir = new File(dirPath);
             }
             if (!dir.exists()) {
@@ -2638,10 +2639,18 @@ public class BaseActivity extends AppCompatActivity {
             Toast.makeText(this, "Failed to create temporary file.", Toast.LENGTH_LONG).show();
             return;
         }
-        VideoCompressor.Listener listener = new VideoCompressor.Listener() {
+        try {
+            boolean isVideoCompressed = compressVideo(input, compressFile.getAbsolutePath());
+            if (isVideoCompressed) {
+                uploadVideo(compressFile.getAbsolutePath(), context);
+            }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }*/
+        /* VideoCompressor.Listener listener = new VideoCompressor.Listener() {
             @Override
             public void onTranscodeProgress(double progress) {
-                Log.d("Compression progressr", String.valueOf(progress));
+                Log.d("Compression Progress", String.valueOf(progress));
             }
 
             @Override
@@ -2668,7 +2677,7 @@ public class BaseActivity extends AppCompatActivity {
                     MediaFormatStrategyPresets.createExportPreset960x540Strategy(), listener);
         } catch (IOException e) {
             e.printStackTrace();
-        }
+        }*/
     }
 
     public void loadFFmpeg() {

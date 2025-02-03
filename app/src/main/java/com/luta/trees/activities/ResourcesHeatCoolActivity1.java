@@ -460,7 +460,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
     public ArrayList<ResourcesItemModel> filterByType(ArrayList<ResourcesItemModel> list, String type) {
         ArrayList<ResourcesItemModel> filteredList = new ArrayList<>();
         for (ResourcesItemModel item : list) {
-            if (item.type.equals(type)) {
+            if (item.type.equals(type) || item.types.contains(type)) {
                 filteredList.add(item);
             }
         }
