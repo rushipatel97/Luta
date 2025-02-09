@@ -12,8 +12,6 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.chauthai.swipereveallayout.SwipeRevealLayout;
-import com.chauthai.swipereveallayout.ViewBinderHelper;
 import com.luta.trees.R;
 import com.luta.trees.activities.AddUsersGroupScreen;
 import com.luta.trees.activities.CommunityLeaderboard;
@@ -23,6 +21,8 @@ import com.luta.trees.models.GroupModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.SwipeRevealLayout;
+import com.luta.trees.utils.ViewBinderHelper;
 
 import java.util.ArrayList;
 

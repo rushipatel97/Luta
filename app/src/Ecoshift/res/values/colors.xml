@@ -53,4 +53,6 @@
     <color name="add_post_bg">#F8E1DE</color>
     <color name="white_light_grey">#F8F8F8</color>
     <color name="white_grey">#F3F3F3</color>
+    <color name="sky_blue">#47D9CC</color>
+    <color name="sky_blue_light">#CAEEEA</color>
 </resources>

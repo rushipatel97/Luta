@@ -60,8 +60,6 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
-import com.guoxiaoxing.phoenix.compress.video.VideoCompressor;
-import com.guoxiaoxing.phoenix.compress.video.format.MediaFormatStrategyPresets;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.AskQuestionScreenV2;
@@ -2580,8 +2578,9 @@ public class BaseActivity extends AppCompatActivity {
 
 
     public void finalVideoCompression(final String input, final String output, Context context) {
+        uploadVideo(input, context);
 
-        final File compressFile;
+        /*final File compressFile;
         try {
             String fileName = "." + Calendar.getInstance().getTimeInMillis();
             File dir;
@@ -2634,7 +2633,7 @@ public class BaseActivity extends AppCompatActivity {
                     MediaFormatStrategyPresets.createExportPreset960x540Strategy(), listener);
         } catch (IOException e) {
             e.printStackTrace();
-        }
+        }*/
     }
 
     public void loadFFmpeg() {

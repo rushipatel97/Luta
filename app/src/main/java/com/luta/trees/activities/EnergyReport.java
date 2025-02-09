@@ -27,12 +27,12 @@ import androidx.core.content.FileProvider;
 
 import com.addisonelliott.segmentedbutton.SegmentedButton;
 import com.addisonelliott.segmentedbutton.SegmentedButtonGroup;
-import com.daasuu.ahp.AnimateHorizontalProgressBar;
 import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.utils.AnimateHorizontalProgressBar;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;

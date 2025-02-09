@@ -1,6 +1,5 @@
 package com.luta.trees.fragments;
 
-import static com.luta.trees.utils.Commons.demoVideoUrl;
 import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 
 import android.app.Dialog;
