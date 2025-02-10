@@ -94,7 +94,7 @@ public class RecommendadtionListActivity extends BaseActivity {
             double heatPumpTones = heatPump.getDouble("heat_pump_tones");
             String heatCostBeforeIncentive = heatPump.getString("cost_before_incentive");
             String heatCostAfterIncentive = heatPump.getString("cost_after_incentive");
-            String heatIncentives = hybridHeatPump.getString("incentives");
+            String heatIncentives = heatPump.getString("incentives");
             String heatUtilitySavings = heatPump.getString("utility_savings");
             String heatPaybackPeriod = heatPump.getString("payback_period");
             String heatReplacementPaybackPeriod = heatPump.getString("replacement_payback_period");
@@ -123,7 +123,7 @@ public class RecommendadtionListActivity extends BaseActivity {
                     costAfterIncentivesTV.setText(hybridCostAfterIncentive);
 
                     replacementInfoText.setText(hybridReplacementPaybackPeriod);
-                    ghgSavingsTV.setText(hybridAnnualGhgSavving + " Tonnes");
+                    ghgSavingsTV.setText(formatDecimal(hybridAnnualGhgSavving) + " Tonnes");
                     heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump));
                     disclaimerTextView.setText("Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app.");
                 } else {
@@ -135,7 +135,7 @@ public class RecommendadtionListActivity extends BaseActivity {
                     costAfterIncentivesTV.setText(heatCostAfterIncentive);
 
                     replacementInfoText.setText(heatReplacementPaybackPeriod);
-                    ghgSavingsTV.setText(heatAnnualGhgSavving + " Tonnes");
+                    ghgSavingsTV.setText(formatDecimal(heatAnnualGhgSavving) + " Tonnes");
                     heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump));
                     disclaimerTextView.setText("Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app.Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program.");
                 }
@@ -144,7 +144,20 @@ public class RecommendadtionListActivity extends BaseActivity {
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
 
+    public static String formatDecimal(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            return ""; // Return empty string or handle as needed
+        }
 
+        try {
+            if (input.trim().startsWith(".")) {
+                input = "0" + input.trim();
+            }
+            return input;
+        } catch (NumberFormatException e) {
+            return ""; // Handle invalid input gracefully
+        }
     }
 }
