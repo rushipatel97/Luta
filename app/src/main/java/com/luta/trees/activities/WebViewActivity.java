@@ -8,6 +8,7 @@ import android.os.StrictMode;
 import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
+import android.webkit.CookieManager;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
@@ -85,7 +86,60 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
                     if (url.contains("https://rogersapp.lutaapp.com/sso/ssoredirect.php?accessToken=")) {
 
-                        String[] department = url.split("department=");
+                        String cookies = CookieManager.getInstance().getCookie(url);
+                        HashMap<String, String> keyValuePairs = new HashMap<>();
+
+                        String[] pairs = cookies.split("; ");
+                        for (String pair : pairs) {
+                            String[] keyValue = pair.split("=", 2);
+                            if (keyValue.length == 2) {
+                                keyValuePairs.put(keyValue[0], keyValue[1]);
+                            }
+                        }
+
+                        // Printing the extracted keys
+
+                        String accessTokenStr = "";
+                        String emailAddress = "";
+                        String displayname = "";
+                        String departmentStr = "";
+                        String officeLocationStr = "";
+
+                        if (keyValuePairs.containsKey("uidno")) {
+                            accessTokenStr = keyValuePairs.get("uidno");
+                        }
+
+                        if (keyValuePairs.containsKey("umail")) {
+                            emailAddress = keyValuePairs.get("umail");
+                            if (emailAddress != null) {
+                                emailAddress = emailAddress.contains("%40") ? emailAddress.replaceAll("%40", "@") : emailAddress;
+                            }
+                        }
+
+                        if (keyValuePairs.containsKey("name")) {
+                            displayname = keyValuePairs.get("name");
+                            if (displayname != null) {
+                                displayname = displayname.contains("%20") ? displayname.replaceAll("%20", " ") : displayname;
+                                displayname = displayname.contains("%40") ? displayname.replaceAll("%40", "@") : displayname;
+                            }
+                        }
+
+                        if (keyValuePairs.containsKey("depart")) {
+                            departmentStr = keyValuePairs.get("depart");
+                            if (departmentStr != null) {
+                                departmentStr = departmentStr.contains("%20") ? departmentStr.replaceAll("%20", " ") : departmentStr;
+                            }
+                        }
+
+                        if (keyValuePairs.containsKey("loc")) {
+                            officeLocationStr = keyValuePairs.get("loc");
+                            if (officeLocationStr != null) {
+                                officeLocationStr = officeLocationStr.contains("%20") ? officeLocationStr.replaceAll("%20", " ") : officeLocationStr;
+                            }
+                        }
+
+
+                        /*String[] department = url.split("department=");
 
                         String[] split = url.split("emailaddress=");
                         String emailAddress = split[1].split("&displayname=", 2)[0];
@@ -103,7 +157,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         if (officeLocation.length > 1) {
                             officeLocationStr = officeLocation[1];
                         }
-                        accessTokenStr = getAccessTokenFromUrl(url);
+                        accessTokenStr = getAccessTokenFromUrl(url);*/
                        /* try {
                             URI uri = new URI(url);
                             String query = uri.getQuery();
@@ -117,9 +171,9 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                         } catch (URISyntaxException e) {
                             e.printStackTrace();
                         }*/
-                        if (displayname.contains("%20")) {
+                        /*if (displayname.contains("%20")) {
                             displayname.replace("%20", " ");
-                        }
+                        }*/
                         UserModel userModel = new UserModel();
                         userModel.username = displayname;
                         userModel.full_name = displayname;
