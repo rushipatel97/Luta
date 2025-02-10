@@ -112,6 +112,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_below="@id/evHeatCoolLayout"
+        android:layout_above="@+id/disclaimerTextView"
         android:fillViewport="true"
         android:nestedScrollingEnabled="false"
         android:overScrollMode="never">
@@ -119,7 +120,7 @@
 
         <RelativeLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginStart="15dp"
             android:layout_marginTop="15dp"
             android:layout_marginEnd="15dp"
@@ -467,4 +468,17 @@
 
         </RelativeLayout>
     </ScrollView>
+
+    <TextView
+        android:id="@+id/disclaimerTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:gravity="center"
+        android:layout_alignParentBottom="true"
+        android:fontFamily="@font/poppins_regular"
+        android:text="Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app."
+        android:textColor="@color/black2"
+        android:textSize="14dp" />
+
 </RelativeLayout>

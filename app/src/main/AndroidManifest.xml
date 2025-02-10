@@ -85,23 +85,23 @@
         <activity
             android:name=".activities.RedeemHistoryScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.EcoChampionPointsScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.ResourcesHeatCoolActivity1"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.SurveyHeatCoolActivity1"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.CreateHeatCoolActivity2"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.CreateHeatCoolActivity1"
             android:screenOrientation="portrait"
@@ -109,7 +109,7 @@
         <activity
             android:name=".activities.HeatingAndCoolingActivity"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.ReplyScreenForChallenges"
             android:screenOrientation="portrait"
@@ -321,7 +321,7 @@
         <activity
             android:name=".activities.NotificationScreen"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.Splash"
             android:exported="true"

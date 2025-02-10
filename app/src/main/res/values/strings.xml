@@ -1250,7 +1250,7 @@
     <string name="str_please_select_option2">Please select option</string>
     <string name="str_heating_and_cooling">Heating and Cooling</string>
     <string name="str_solar_install_cost">Solar Installation Cost</string>
-    <string name="str_estimated_pay_back_period">Estimated Pay Back Period</string>
+    <string name="str_estimated_pay_back_period">Estimated Pay Back Analysis</string>
     <string name="str_electric_heating_and_cooling">Electric Heating and Cooling</string>
     <string name="str_consultation_for">Consultation For</string>
     <string name="str_select_option_2">Select Option</string>

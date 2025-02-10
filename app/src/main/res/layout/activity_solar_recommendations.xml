@@ -46,6 +46,7 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:layout_below="@id/topLayout"
+        android:layout_above="@+id/bottomTextView"
         android:fillViewport="true"
         android:overScrollMode="never">
 
@@ -229,7 +230,151 @@
                             app:cardBackgroundColor="@color/white_grey"
                             app:cardCornerRadius="12dp">
 
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+
+                                <LinearLayout
+                                    android:id="@+id/costLinearLayout"
+                                    android:weightSum="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_weight="0.7"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:text="Cost Before Incentives"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+
+                                    <TextView
+                                        android:id="@+id/costBeforeIncentivesTextView"
+                                        android:layout_weight="0.3"
+                                        android:layout_width="0dp"
+                                        android:gravity="end"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/incentivesLinearLayout"
+                                    android:layout_below="@+id/costLinearLayout"
+                                    android:weightSum="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_weight="0.7"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:text="Incentives"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+
+                                    <TextView
+                                        android:id="@+id/incentivesTextView"
+                                        android:layout_weight="0.3"
+                                        android:layout_width="0dp"
+                                        android:gravity="end"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/afterLinearLayout"
+                                    android:layout_below="@+id/incentivesLinearLayout"
+                                    android:weightSum="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_weight="0.7"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:text="Cost After Incentives"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+
+                                    <TextView
+                                        android:id="@+id/costAfterIncentivesTextView"
+                                        android:layout_weight="0.3"
+                                        android:layout_width="0dp"
+                                        android:gravity="end"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:text="$ 13,000"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/paybackLinearLayout"
+                                    android:layout_below="@+id/afterLinearLayout"
+                                    android:weightSum="1"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="horizontal">
+
+                                    <TextView
+                                        android:layout_width="0dp"
+                                        android:layout_weight="0.785"
+                                        android:layout_height="wrap_content"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:text="Pay Back Period"
+                                        android:textColor="@color/black2"
+                                        android:textSize="14dp" />
+
+                                    <TextView
+                                        android:id="@+id/payBackValueTextNew"
+                                        android:layout_width="0dp"
+                                        android:layout_weight="0.23"
+                                        android:layout_height="25dp"
+                                        android:gravity="center"
+                                        android:layout_marginBottom="10dp"
+                                        android:background="@drawable/capsule_round_fill_bg_10"
+                                        android:fontFamily="@font/poppins_regular"
+                                        android:layout_marginStart="10dp"
+                                        android:layout_marginTop="15dp"
+                                        android:layout_marginEnd="10dp"
+                                        android:textColor="@color/white"
+                                        android:textSize="13dp" />
+                                </LinearLayout>
+                            </RelativeLayout>
+
                             <LinearLayout
+                                android:visibility="gone"
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical">
@@ -272,4 +417,15 @@
             </RelativeLayout>
         </RelativeLayout>
     </ScrollView>
+
+    <TextView
+        android:id="@+id/bottomTextView"
+        android:layout_margin="20dp"
+        android:gravity="center"
+        android:fontFamily="@font/poppins_regular"
+        android:textColor="@color/black2"
+        android:layout_alignParentBottom="true"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app.Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program."/>
 </RelativeLayout>

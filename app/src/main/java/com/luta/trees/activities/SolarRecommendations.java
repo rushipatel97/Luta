@@ -24,6 +24,10 @@ import java.util.ArrayList;
 
 public class SolarRecommendations extends BaseActivity implements ResponseInterface {
     private TextView solarInstallValueText, payBackValueText, selectSolarSizeTextView;
+    private TextView costBeforeIncentivesTextView;
+    private TextView incentivesTextView;
+    private TextView costAfterIncentivesTextView;
+    private TextView payBackValueTextNew;
     private NDSpinner solarSizeSpinner;
 
     @Override
@@ -39,6 +43,11 @@ public class SolarRecommendations extends BaseActivity implements ResponseInterf
         payBackValueText = findViewById(R.id.payBackValueText);
         selectSolarSizeTextView = findViewById(R.id.selectSolarSizeTextView);
         solarSizeSpinner = findViewById(R.id.solarSizeSpinner);
+        costBeforeIncentivesTextView = findViewById(R.id.costBeforeIncentivesTextView);
+        incentivesTextView = findViewById(R.id.incentivesTextView);
+        costAfterIncentivesTextView = findViewById(R.id.costAfterIncentivesTextView);
+        payBackValueTextNew = findViewById(R.id.payBackValueTextNew);
+
         backIcon.setOnClickListener(v -> {
             finish();
         });
@@ -86,7 +95,11 @@ public class SolarRecommendations extends BaseActivity implements ResponseInterf
             try {
                 JSONObject jsonObject = new JSONObject(jsonElement.toString());
                 int solar_install_cost = jsonObject.getInt("solar_install_cost");
+                String cost_before_incentive = jsonObject.getString("cost_before_incentive");
+                String incentives = jsonObject.getString("incentives");
+                String cost_after_incentive = jsonObject.getString("cost_after_incentive");
                 String pay_back_year = jsonObject.getString("pay_back_year");
+                String payback_period = jsonObject.getString("payback_period");
 
                 DecimalFormat decimalFormat = new DecimalFormat("#,##0");
 
@@ -94,10 +107,13 @@ public class SolarRecommendations extends BaseActivity implements ResponseInterf
                 String formattedPrice = decimalFormat.format(solar_install_cost);
 
                 solarInstallValueText.setText("$ " + formattedPrice);
-                payBackValueText.setText(pay_back_year + " " + getResources().getString(R.string.str_years));
+                payBackValueTextNew.setText(pay_back_year + " " + getResources().getString(R.string.str_years));
+                costBeforeIncentivesTextView.setText(cost_before_incentive);
+                incentivesTextView.setText(incentives);
+                costAfterIncentivesTextView.setText(cost_after_incentive);
 
             } catch (Exception e) {
-
+                e.printStackTrace();
             }
         }
     }
