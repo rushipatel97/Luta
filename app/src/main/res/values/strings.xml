@@ -1234,7 +1234,7 @@
     <string name="str_hydro_permission_asking">To activate your energy alerts, please connect your Oakville Hydro Green Button data with the app. This connection allows the app to access your energy usage information, helping you track and manage your consumption more effectively.\n\nConnect Now </string>
     <string name="str_electric_heat_pump">Electric Heat Pump</string>
     <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_hybrid_heat_pump">Based on your responses, we recommend upgrading to a Hybrid Heating &amp; Cooling system with an Air Source Heat Pump and your existing furnace.</string>
-    <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump">Based on your responses, we recommend upgrading to an All-Electric Heating &amp; Cooling system with an Air Source Heat Pump.</string>
+    <string name="str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump">Based on your responses, we recommend upgrading to a Cold Climate Heating &amp; Cooling system with an Air Source Heat Pump.</string>
     <string name="str_based_on_your_responses_insttalation_cost_for_solar">Based on your responses, the installation cost for solar will be:</string>
     <string name="str_based_on_your_responses_insttalation_cost_for_pay_back">Based on your responses, the pay back for solar will be:</string>
     <string name="str_estimated_pay_back_analysis">Estimated Pay Back Analysis</string>
@@ -1264,7 +1264,7 @@
     <string name="str_10_kw">10 KW</string>
     <string name="str_eco_app">Eco App</string>
     <string name="str_eco_points">Eco Points</string>
-    <string name="str_all_electric">All-Electric</string>
+    <string name="str_all_electric">Cold Climate</string>
     <string name="str_oakville">Oakville</string>
     <string name="str_login_error">Invalid login credentials. Please try again!</string>
     <string name="str_cost_after_incentives">Cost After Incentives</string>

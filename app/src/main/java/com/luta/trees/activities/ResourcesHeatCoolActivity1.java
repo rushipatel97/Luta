@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static android.view.View.GONE;
+import static android.view.View.VISIBLE;
 import static com.luta.trees.utils.Commons.dpToPx;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -39,6 +41,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
     private int whichFilterSelected = -1;
     private RecyclerView resourcesRv;
     private TextView noDataFound;
+    private TextView solarDisclaimer;
     private ImageView filterImg;
     private boolean isFromResources = true;
     private ArrayList<ResourcesItemModel> resourcesItemModelArrayList = new ArrayList<>();
@@ -71,6 +74,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
         resourcesRv = findViewById(R.id.resourcesRv);
         filterImg = findViewById(R.id.filterImg);
         noDataFound = findViewById(R.id.noDataFound);
+        solarDisclaimer = findViewById(R.id.solarDisclaimer);
         TextView sortedTextView = findViewById(R.id.sortedTextView);
         TextView titleTv = findViewById(R.id.titleTv);
         ImageView backIcon = findViewById(R.id.backIcon);
@@ -103,6 +107,7 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
             headerTv.setText(getResources().getString(R.string.heating_cooling));
         } else if (fromWhichScreen == 1) {
             headerTv.setText(getResources().getString(R.string.str_solar));
+            solarDisclaimer.setVisibility(VISIBLE);
         } else if (fromWhichScreen == 2) {
             headerTv.setText(getResources().getString(R.string.str_electric_vehicals2));
         } else {
@@ -385,6 +390,13 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
     }
 
     private void updateAdapterData(int whichFilterSelected) {
+
+        if (whichFilterSelected == 1 || fromWhichScreen == 1) {
+            solarDisclaimer.setVisibility(VISIBLE);
+        } else {
+            solarDisclaimer.setVisibility(GONE);
+        }
+
         if (whichFilterSelected == 0 || whichFilterSelected == 1 || whichFilterSelected == 2 || whichFilterSelected == 6) {
             // filter by Type
             if (!resourcesItemModelArrayList.isEmpty()) {
