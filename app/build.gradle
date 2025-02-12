@@ -93,14 +93,14 @@ android {
 
             dimension 'Luta'
             applicationId 'com.oakvillehydro.ecoshift'
-            versionCode 4
-            versionName '1.0.3'
+            versionCode 5
+            versionName '1.0.4'
             targetSdk 34
             minSdk 23
 
             // Set the base URL for ecoshift
-            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
-            // buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
+            buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
         }
 
         TreeCanada {

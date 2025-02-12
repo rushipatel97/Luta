@@ -866,6 +866,12 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     impactFrag.setData(yeartodateModels);
                     impactFrag.setUser(userModel);
                     if (Commons.isEcoShiftEnable()) {
+                        if (userModel.hasHydroPermission == null) {
+                            userModel.hasHydroPermission = "0";
+                        }
+                        if (userModel.hasEnbridgePermission == null) {
+                            userModel.hasEnbridgePermission = "0";
+                        }
                         impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
                     }
 
@@ -932,6 +938,11 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     } else if (type != null && (type.equalsIgnoreCase("27") || type.equalsIgnoreCase("28"))) {
                         Intent intent = new Intent(this, ContestsScreen.class);
                         startActivity(intent);
+                    } else if (type != null && (type.equalsIgnoreCase("35"))) {
+                        Intent intent = new Intent(this, NotificationScreen.class);
+                        intent.putExtra("isFromMyEnergyAlert", true);
+                        intent.putExtra("userModel", userModel);
+                        startActivityForResult(intent, 116);
                     } else if (getIntent().getBooleanExtra("followUser", false)) {
                         Intent intent = new Intent(RBCHomeScreen.this, OtherUserProfileScreen.class);
                         intent.putExtra("isDynamicLink", true);

@@ -22,7 +22,7 @@ public class UserModel implements Parcelable {
     public String rbc_email_address;
     public String is_verified;
     public String is_private;
-    public String hasHydroPermission;
+    public String hasHydroPermission = "";
     public String hydro_customer_id;
     public String hasEnbridgePermission;
     public int boarding_step;

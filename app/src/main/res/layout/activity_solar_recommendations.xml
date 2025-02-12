@@ -427,5 +427,5 @@
         android:layout_alignParentBottom="true"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app.Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program."/>
+        android:text="Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app. Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program."/>
 </RelativeLayout>

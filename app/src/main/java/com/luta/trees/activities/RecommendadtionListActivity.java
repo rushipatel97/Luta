@@ -137,7 +137,7 @@ public class RecommendadtionListActivity extends BaseActivity {
                     replacementInfoText.setText(heatReplacementPaybackPeriod);
                     ghgSavingsTV.setText(formatDecimal(heatAnnualGhgSavving) + " Tonnes");
                     heatPumpDescTextView.setText(getResources().getString(R.string.str_based_on_your_responses_we_recommend_upgrading_to_a_electric_heat_pump));
-                    disclaimerTextView.setText("Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app.Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program.");
+                    disclaimerTextView.setText("Disclaimer: The payback analysis is an estimate only. For a more detailed assessment, book a free in-home consultation through the app. Incentives are subject to availability and eligibility requirements of the Home Renovation Savings Program.");
                 }
             });
 
