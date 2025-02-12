@@ -1,8 +1,5 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.demoVideoUrl;
-import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
-
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -15,7 +12,6 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentPagerAdapter;
 import androidx.viewpager.widget.ViewPager;
 
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.IntroSlidesFragment;
@@ -212,27 +208,8 @@ public class IntroScreens extends BaseActivity {
                     finish();
                     return;
                 }
-            } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
-                if (!isOnBoardingVideoComplete) {
-
-                    Intent intent = new Intent(this, VideoScreen.class);
-                    intent.putExtra("isFromOnBoarding", true);
-                    intent.putExtra("url", demoVideoUrlForEcoShift);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
-
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-                    Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
             }
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+            Intent intent = new Intent(this, HomeScreen.class);
             startActivity(intent);
             finish();
             return;

@@ -86,7 +86,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
         provinceEditText.setOnClickListener(view -> provinceSpinner.performClick());
 
         skipTextView.setOnClickListener(view -> {
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+            Intent intent = new Intent(this, HomeScreen.class);
             intent.putExtra("isFromSkipInterView", true);
             intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);
@@ -213,17 +213,8 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
                 intent.putExtra("isFromOnBoarding", true);
                 startActivity(intent);
                 finish();
-            } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-
-                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                    startActivity(intent);
-                    finish();
-                    return;
-                }
             } else {
-                Intent intent = new Intent(this, RBCHomeScreen.class);
+                Intent intent = new Intent(this, HomeScreen.class);
                 if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
                     intent = getHomeIntent(intent);
                 } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {

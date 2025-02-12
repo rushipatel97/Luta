@@ -3,7 +3,6 @@ package com.luta.trees.adapters;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.utils.Commons.getLevel;
-import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 
 import android.app.Activity;
 import android.app.Dialog;
@@ -32,7 +31,7 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.LikeApi;
@@ -184,7 +183,7 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                                     loading = false;
                                     pageNumber = pageNumber + 1;
 
-                                    ((RBCHomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
+                                    ((HomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
 
                                 }
                             }

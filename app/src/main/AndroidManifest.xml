@@ -91,10 +91,6 @@
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
         <activity
-            android:name=".activities.HeatingAndCoolingActivity"
-            android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
-        <activity
             android:name=".activities.ReplyScreenForChallenges"
             android:screenOrientation="portrait"
             android:theme="@style/LoginAppTheme" />
@@ -374,7 +370,7 @@
         </activity>
         -->
         <activity
-            android:name=".activities.RBCHomeScreen"
+            android:name=".activities.HomeScreen"
             android:exported="true"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar">

@@ -24,7 +24,6 @@ public class UserModel implements Parcelable {
     public String is_private;
     public String hasHydroPermission;
     public String hydro_customer_id;
-    public String hasEnbridgePermission;
     public int boarding_step;
     public int survey_score;
     public int isUserCompletedOnBoardingQuestions;
@@ -164,7 +163,6 @@ public class UserModel implements Parcelable {
         is_private = Commons.getJsonString(jsonObject, "is_private");
         hasHydroPermission = Commons.getJsonString(jsonObject, "hasHydroPermission");
         hydro_customer_id = Commons.getJsonString(jsonObject, "hydro_customer_id");
-        hasEnbridgePermission = Commons.getJsonString(jsonObject, "hasEnbridgePermission");
         boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
         survey_score = Commons.getJsonInt(jsonObject, "survey_score");
         isUserCompletedOnBoardingQuestions = Commons.getJsonInt(jsonObject, "isUserCompletedOnBoardingQuestions");
@@ -231,7 +229,6 @@ public class UserModel implements Parcelable {
         is_private = Commons.getJsonString(jsonObject, "is_private");
         hasHydroPermission = Commons.getJsonString(jsonObject, "hasHydroPermission");
         hydro_customer_id = Commons.getJsonString(jsonObject, "hydro_customer_id");
-        hasEnbridgePermission = Commons.getJsonString(jsonObject, "hasEnbridgePermission");
         boarding_step = Commons.getJsonInt(jsonObject, "boarding_step");
         survey_score = Commons.getJsonInt(jsonObject, "survey_score");
         isUserCompletedOnBoardingQuestions = Commons.getJsonInt(jsonObject, "isUserCompletedOnBoardingQuestions");
@@ -290,7 +287,6 @@ public class UserModel implements Parcelable {
         dest.writeString(this.is_verified);
         dest.writeString(this.is_private);
         dest.writeString(this.hasHydroPermission);
-        dest.writeString(this.hasEnbridgePermission);
         dest.writeString(this.hydro_customer_id);
         dest.writeInt(this.boarding_step);
         dest.writeInt(this.survey_score);
@@ -349,7 +345,6 @@ public class UserModel implements Parcelable {
         this.is_verified = source.readString();
         this.is_private = source.readString();
         this.hasHydroPermission = source.readString();
-        this.hasEnbridgePermission = source.readString();
         this.hydro_customer_id = source.readString();
         this.boarding_step = source.readInt();
         this.survey_score = source.readInt();
@@ -408,7 +403,6 @@ public class UserModel implements Parcelable {
         this.is_verified = in.readString();
         this.is_private = in.readString();
         this.hasHydroPermission = in.readString();
-        this.hasEnbridgePermission = in.readString();
         this.hydro_customer_id = in.readString();
         this.boarding_step = in.readInt();
         this.survey_score = in.readInt();

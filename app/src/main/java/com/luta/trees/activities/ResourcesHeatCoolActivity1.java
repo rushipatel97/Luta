@@ -2,16 +2,11 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.dpToPx;
 
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.Log;
-import android.util.Size;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.WindowManager;
@@ -20,14 +15,15 @@ import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.TextView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterResourcesEcoShift;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.ResourcesItemModel;
-
-import org.w3c.dom.Text;
 
 import java.util.ArrayList;
 
@@ -79,20 +75,12 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
         TextView headerTv = findViewById(R.id.headerTv);
         fromWhichScreen = getIntent().getIntExtra("fromWhichScreen", -1);
 
-        backIcon.setOnClickListener(v -> {
-            finish();
-        });
+        backIcon.setOnClickListener(v -> finish());
 
-        sortedTextView.setOnClickListener(v -> {
-            shopPopup(this, sortedTextView);
-        });
-        filterImg.setOnClickListener(v -> {
-            shopFilterPopup(this, filterImg);
-        });
+        sortedTextView.setOnClickListener(v -> shopPopup(this, sortedTextView));
+        filterImg.setOnClickListener(v -> shopFilterPopup(this, filterImg));
 
-        sortedImageView.setOnClickListener(v -> {
-            shopPopup(this, sortedTextView);
-        });
+        sortedImageView.setOnClickListener(v -> shopPopup(this, sortedTextView));
         if (isFromResources) {
             titleTv.setText(getResources().getString(R.string.str_resources));
         } else {
@@ -487,7 +475,6 @@ public class ResourcesHeatCoolActivity1 extends BaseActivity implements Response
                 noDataFound.setVisibility(View.VISIBLE);
                 resourcesRv.setVisibility(View.GONE);
             }
-
         }
     }
 }

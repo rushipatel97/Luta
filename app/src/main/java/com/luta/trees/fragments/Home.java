@@ -15,7 +15,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.luta.trees.R;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.EnergyReport;
 import com.luta.trees.activities.FlightWeekV1;
 import com.luta.trees.activities.FoodEatV1;
@@ -103,16 +103,16 @@ public class Home extends Fragment {
         });
 
         qaView.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
-                ((RBCHomeScreen) getActivity()).setTab(3);
-                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(3);
+            if (getActivity() instanceof HomeScreen) {
+                ((HomeScreen) getActivity()).setTab(3);
+                ((HomeScreen) getActivity()).setTitleTextAndIcons(3);
             }
         });
 
         dealsPromotions.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
-                ((RBCHomeScreen) getActivity()).setTab(4);
-                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(4);
+            if (getActivity() instanceof HomeScreen) {
+                ((HomeScreen) getActivity()).setTab(4);
+                ((HomeScreen) getActivity()).setTitleTextAndIcons(4);
             }
         });
 
@@ -169,9 +169,9 @@ public class Home extends Fragment {
         });
 
         dailyGHGView.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
-                ((RBCHomeScreen) getActivity()).setTab(2);
-                ((RBCHomeScreen) getActivity()).setTitleTextAndIcons(2);
+            if (getActivity() instanceof HomeScreen) {
+                ((HomeScreen) getActivity()).setTab(2);
+                ((HomeScreen) getActivity()).setTitleTextAndIcons(2);
             }
         });
 
@@ -355,9 +355,9 @@ public class Home extends Fragment {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen) getActivity()).getFood(getActivity(), Commons.getFood);
+            ((HomeScreen) getActivity()).getFood(getActivity(), Commons.getFood);
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen) getActivity()).getFlightAudit(getActivity(), Commons.getFlight);
+            ((HomeScreen) getActivity()).getFlightAudit(getActivity(), Commons.getFlight);
         }
     }
 }

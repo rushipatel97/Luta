@@ -7,14 +7,11 @@ import android.content.Intent;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
-import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.ViewTreeObserver;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -27,7 +24,7 @@ import com.google.android.material.chip.ChipGroup;
 import com.luta.trees.R;
 import com.luta.trees.activities.AskQuestionScreenV2;
 import com.luta.trees.activities.ContestsScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.adapters.AdapterMainFeedQAndA;
@@ -83,7 +80,7 @@ public class AskV1 extends Fragment {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
             startActivity(intent);
         });
-        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+        if (Commons.isRogersEnable()) {
             adapterMainFeedQAndA = new AdapterMainFeedQAndA(getActivity(), mainFeedModels, true);
             mLayoutManager = new LinearLayoutManager(getActivity(), LinearLayoutManager.VERTICAL, false);
             recyclerView.setLayoutManager(mLayoutManager);
@@ -114,10 +111,10 @@ public class AskV1 extends Fragment {
                             totalitems = totalItemCount;
                             loading = false;
                             pageNumber = pageNumber + 1;
-                            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
-                                ((RBCHomeScreen) getActivity()).getMainFeed(getActivity(), pageNumber, getQuestionsLoadApi);
+                            if (Commons.isRogersEnable()) {
+                                ((HomeScreen) getActivity()).getMainFeed(getActivity(), pageNumber, getQuestionsLoadApi);
                             } else {
-                                ((RBCHomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
+                                ((HomeScreen) getActivity()).getQuestionV1(getActivity(), pageNumber, getQuestionsLoadApi);
                             }
 
 
@@ -178,7 +175,7 @@ public class AskV1 extends Fragment {
         this.questionModels.addAll(questionModels);
         adapterAskLutaCommunity.notifyDataSetChanged();
 
-        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
+        ((HomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
     }
 
     public void setMainFeedAdapter(ArrayList<MainFeedModel> mainFeedModels, UserModel userModel) {
@@ -192,7 +189,7 @@ public class AskV1 extends Fragment {
         this.mainFeedModels.addAll(mainFeedModels);
         adapterMainFeedQAndA.notifyDataSetChanged();
 
-        ((RBCHomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
+        ((HomeScreen) requireActivity()).usersuggestion(getActivity(), 1, "usersuggestion");
     }
 
     public void setQuizContest(int count) {
@@ -217,7 +214,7 @@ public class AskV1 extends Fragment {
     }
 
     public void setConnections(ArrayList<UserModel> connectionsList) {
-        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+        if (Commons.isRogersEnable()) {
             adapterMainFeedQAndA.connectionsList = connectionsList;
 
             if (adapterMainFeedQAndA.adapterConnections != null) {
@@ -236,7 +233,7 @@ public class AskV1 extends Fragment {
     }
 
     public void setConnectionsLoad(ArrayList<UserModel> connectionsList) {
-        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+        if (Commons.isRogersEnable()) {
             adapterMainFeedQAndA.connectionsList.addAll(connectionsList);
             if (adapterMainFeedQAndA.adapterConnections != null) {
                 adapterMainFeedQAndA.adapterConnections.notifyItemRangeChanged(adapterMainFeedQAndA.connectionsList.size() - connectionsList.size(),
@@ -298,7 +295,7 @@ public class AskV1 extends Fragment {
         super.onResume();
 
         if (Commons.isLikeUpdated || Commons.isCommentUpdated) {
-            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+            if (Commons.isRogersEnable()) {
                 if (adapterMainFeedQAndA != null && mainFeedModels != null) {
                     for (int i = 0; i < mainFeedModels.size(); i++) {
                         if (mainFeedModels.get(i).questioninfo.id == Commons.postId) {

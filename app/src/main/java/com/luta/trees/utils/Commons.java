@@ -8,13 +8,11 @@ import android.app.Activity;
 import android.app.ActivityManager;
 import android.content.ContentResolver;
 import android.content.Context;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.location.Location;
 import android.net.Uri;
 import android.os.AsyncTask;
@@ -34,12 +32,9 @@ import android.view.inputmethod.InputMethodManager;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.res.ResourcesCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
 import com.google.gson.JsonArray;
@@ -48,7 +43,7 @@ import com.google.gson.JsonObject;
 import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.ImageScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.database.AppDatabase;
 import com.luta.trees.entities.DetectTrip;
@@ -67,7 +62,6 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class Commons {
 
@@ -101,7 +95,6 @@ public class Commons {
 
     /*Api Calls*/
     public static final String loginApi = "loginApiCall";
-    public static final String loginApiCallForOakVilleHydro = "loginApiCallForOakVilleHydro";
     public static final String signupApi = "signupApi";
     public static final String forgetApi = "forgetApi";
     public static final String getAllActivityApi = "getAllActivityApi";
@@ -199,8 +192,6 @@ public class Commons {
     public static final String foodAdded = "foodAdded";
     public static final String flighDate = "flighDate";
     public static final String foodDate = "foodDate";
-    public static final String client_id_enbridge = "0oadf5ywgtiwZ6OYT697";
-    public static final String client_secret_enbridge = "zjksy8zTCYMKnnr1BNj5A-bJlX8vKttY0xrLSwCrt8GQ02iJCcqP_wSqidW4QxHz";
 
     public static boolean isLikeUpdated = false;
     public static boolean isCommentUpdated = false;
@@ -209,25 +200,13 @@ public class Commons {
     public static int likeCount = 0;
     public static int commentCount = 0;
     public static int NOTIFICATION_PERMISSION_REQUEST_CODE = 105;
-    public static final long DETECTION_INTERVAL_IN_MILLISECONDS = 10 * 1000;
 
     public static final int pageRecordSize = 10;
     public static final double treesValue = 180;
-    public static final String dynamicLinkShareImageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1689247384TC%20App%20-%20Logo%20%28use%20in%20app%29.png";
-    public static final String dynamicLinkShareImageUrlFrench = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705904291treeCanadaFrenchLogo.png";
-    public static final String dynamicLink = "https://treeCanada.page.link";
-    public static final String androidPackage = "com.luta.trees";
-    public static final String androidPlayStoreLink = "https://play.google.com/store/apps/details?id=com.luta.trees";
 
     public static final String demoVideoUrl = "https://videos.pexels.com/video-files/3959544/3959544-hd_1080_2048_25fps.mp4";
-    public static final String demoVideoUrlForEcoShift = "https://luta-development.s3.ca-central-1.amazonaws.com/images/1722835460Final%20Eco%20Shift%20Video.mp4";
-    public static final String iOSBundleId = "com.tree-canada.ios";
-    public static final String iOSFallBackUrl = "https://apps.apple.com/us/app/tree-canada-carbon-tracker/id1607156176";
-    public static final String iOSStoreId = "1607156176";
-    public static final String dynamicLinkCustomScheme = "https://treecanada.ca/carbon-calculator/app";
+    public static final String dynamicLinkCustomScheme = "https://www.rogers.com/app";
     public static final Linkify.TransformFilter filter = (match, url) -> match.group();
-    public static final Pattern HASH_TAG_PATTERN = Pattern.compile("(?<![a-zA-Z0-9_])#(?=[0-9_]*[a-zA-Z])[a-zA-Z0-9_]+");
-    public static final Pattern URL_PATTERN = Pattern.compile("(^|[\\s.:;?\\-\\]<\\(])" + "((https?://|www\\.|pic\\.)[-\\w;/?:@&=+$\\|\\_.!~*\\|'()\\[\\]%#,☺]+[\\w/#](\\(\\))?)" + "(?=$|[\\s',\\|\\(\\).:;?\\-\\[\\]>\\)])");
 
     public static String getJsonString(JsonObject jsonObject, String key) {
         try {
@@ -948,7 +927,7 @@ public class Commons {
         if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
             if (ContextCompat.checkSelfPermission(context, Manifest.permission.ACTIVITY_RECOGNITION) != PackageManager.PERMISSION_GRANTED) {
                 Intent startIntent = new Intent(context, PermissionRationalActivity.class);
-                ((RBCHomeScreen) context).startActivityForResult(startIntent, 113);
+                ((HomeScreen) context).startActivityForResult(startIntent, 113);
                 return false;
             } else {
                 return true;
@@ -1015,7 +994,7 @@ public class Commons {
     }
 
     public static void appendLog(String text) {
-        /*File logFiles = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "TreeCanada");
+        /*File logFiles = new File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOCUMENTS), "Rogers");
         if (!logFiles.exists()) {
             logFiles.mkdirs();
         }
@@ -1151,103 +1130,9 @@ public class Commons {
         return language;
     }
 
-    /*public static int getDrawableResourceId(String imageName, Context context) {
-        int imageResId = context.getResources().getIdentifier(imageName, "drawable", context.getPackageName());
-        return imageResId;
-    }
-
-    public static Typeface getRegularFontTypeFace(Context context) {
-        String fontFileName = context.getString(R.string.font_regular);
-        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
-        return typeface;
-    }
-
-    public static Typeface getBoldFontTypeFace(Context context) {
-        String fontFileName = context.getString(R.string.font_bold);
-        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
-        return typeface;
-    }
-
-    public static Typeface getSemiBoldFontTypeFace(Context context) {
-        String fontFileName = context.getString(R.string.font_semi_bold);
-        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
-        return typeface;
-    }
-
-    public static Typeface getLightFontTypeFace(Context context) {
-        String fontFileName = context.getString(R.string.font_light);
-        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
-        return typeface;
-    }
-
-    public static Typeface getMediumFontTypeFace(Context context) {
-        String fontFileName = context.getString(R.string.font_medium);
-        Typeface typeface = ResourcesCompat.getFont(context, context.getResources().getIdentifier(fontFileName, "font", context.getPackageName()));
-        return typeface;
-    }*/
-
     public static Boolean isRogersEnable() {
         return BuildConfig.FLAVOR.contains("Rogers");
         // return true;
-    }
-
-    public static Boolean isEcoShiftEnable() {
-        return BuildConfig.FLAVOR.contains("Ecoshift");
-        // return false;
-    }
-
-    public static Boolean isTreeCanadaEnable() {
-        return BuildConfig.FLAVOR.contains("TreeCanada");
-        // return false;
-    }
-
-    public static void showConnectOakvillaDialog(Context context) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle(context.getResources().getString(R.string.str_please_select_option2))
-                .setPositiveButton(context.getResources().getString(R.string.phone), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-
-                        Intent intent = new Intent(Intent.ACTION_DIAL);
-                        intent.setData(Uri.parse("tel:" + "+1 905 825 9400"));
-                        context.startActivity(intent);
-
-                    }
-                })
-                .setNegativeButton(context.getResources().getString(R.string.email), new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-
-                        String[] address = {"customerservice@oakvillehydro.com"};
-                        Intent emailIntent = new Intent(Intent.ACTION_SENDTO);
-                        emailIntent.setData(Uri.parse("mailto:")); // only email apps should handle this
-                        emailIntent.putExtra(Intent.EXTRA_SUBJECT, Commons.isRogersEnable() ? context.getResources().getString(R.string.str_from_tree_canada_carbon_tracker_user_rogers) : context.getResources().getString(R.string.str_from_tree_canada_carbon_tracker_user));
-                        emailIntent.putExtra(Intent.EXTRA_EMAIL, address);
-                        emailIntent.putExtra(Intent.EXTRA_TEXT, "");
-                        try {
-                            context.startActivity(Intent.createChooser(emailIntent, "Send mail"));
-                        } catch (android.content.ActivityNotFoundException ex) {
-                            Toast.makeText(context, context.getResources().getString(R.string.no_email_text), Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                })
-                .setNeutralButton("Cancel", new DialogInterface.OnClickListener() {
-                    @Override
-                    public void onClick(DialogInterface dialog, int which) {
-                        dialog.dismiss();
-                    }
-                });
-
-        // Create and show the alert dialog
-        AlertDialog dialog = builder.create();
-        dialog.show();
-    }
-
-    public static String getEncodedAuth(String clientId, String clientSecret) {
-        String credentials = clientId + ":" + clientSecret;
-        return "Basic " + Base64.encodeToString(credentials.getBytes(), Base64.NO_WRAP);
     }
 
     public static String getRealPathFromUri(Context context, Uri uri) {

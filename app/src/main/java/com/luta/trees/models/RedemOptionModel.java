@@ -57,13 +57,13 @@ public class RedemOptionModel {
         count = Commons.getJsonInt(jsonObject, "count");
         didYouParticipateInDraw = Commons.getJsonInt(jsonObject, "didYouParticipateInDraw");
         type = Commons.getJsonString(jsonObject, "type");
-        if (Commons.getSystemLanguage().equalsIgnoreCase("fr") && !Commons.isEcoShiftEnable()) {
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             prize = Commons.getJsonString(jsonObject, "french_prize");
         } else {
             prize = Commons.getJsonString(jsonObject, "prize");
         }
         image = Commons.getJsonString(jsonObject, "image");
-        if (Commons.getSystemLanguage().equalsIgnoreCase("fr") && !Commons.isEcoShiftEnable()) {
+        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             title = Commons.getJsonString(jsonObject, "french_title");
         } else {
             title = Commons.getJsonString(jsonObject, "title");

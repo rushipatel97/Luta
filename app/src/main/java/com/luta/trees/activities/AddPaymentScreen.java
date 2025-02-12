@@ -160,7 +160,7 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
                 String number_of_trees = getIntent().getStringExtra("number_of_trees");
                 showMessage(getResources().getString(R.string.str_thank_you_your_payment));
                 setResult(RESULT_OK);
-                Intent intent = new Intent(this, RBCHomeScreen.class);
+                Intent intent = new Intent(this, HomeScreen.class);
                 intent.putExtra("isFromCarbonNeutralPayment", true);
                 intent.putExtra("number_of_trees", number_of_trees);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

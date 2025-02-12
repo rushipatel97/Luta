@@ -9,13 +9,11 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.os.Handler;
 import android.os.Looper;
-import android.text.Html;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.cardview.widget.CardView;
 
@@ -86,10 +84,6 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
         correctAnswerLayout = findViewById(R.id.correctAnswerLayout);
 
-        if (Commons.isEcoShiftEnable()) {
-            subHeaderLayout.setVisibility(View.VISIBLE);
-        }
-
         nextButton.setOnClickListener(v -> {
             int fkUserId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
             if (selectedAnswer.isEmpty() || selectedAnswer.equalsIgnoreCase("-1")) {
@@ -105,15 +99,6 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
             String correctAns = "0";
             if (isCorrectAns) {
                 correctAns = "1";
-                if (Commons.isEcoShiftEnable()) {
-                    correctAnswerLayout.setVisibility(View.VISIBLE);
-                }
-            }
-
-            if (Commons.isEcoShiftEnable()) {
-                if (countDownTimer != null) {
-                    countDownTimer.cancel();
-                }
             }
 
             OnBoardingPostModel postModel = new OnBoardingPostModel(fkUserId, notAnswered.get(index).id, notAnswered.get(index).fk_onboarding_question_group, Integer.parseInt(selectedAnswer), correctAns);
@@ -258,7 +243,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                     LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
 
                     new Handler(Looper.getMainLooper()).postDelayed(() -> {
-                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                        Intent intent = new Intent(OnBoardingQuestionsScreen.this, HomeScreen.class);
                         startActivity(intent);
                         finish();
                     }, 2500);
@@ -269,38 +254,6 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
     }
 
     private void nextQuestionSet() {
-        if (Commons.isEcoShiftEnable()) {
-            if (countDownTimer != null) {
-                countDownTimer.cancel();
-            }
-
-            countDownTimer = new CountDownTimer(60000, 1000) {
-                public void onTick(long millisUntilFinished) {
-                    // Used for formatting digit to be in 2 digits only
-                    NumberFormat f = new DecimalFormat("00");
-                    long min = (millisUntilFinished / 60000) % 60;
-                    long sec = (millisUntilFinished / 1000) % 60;
-                    timerTextView.setText(f.format(min) + ":" + f.format(sec));
-                }
-
-                // When the task is over it will print 00:00:00 there
-                public void onFinish() {
-                    timerTextView.setText("00:00");
-                    selectedAnswer = "5";
-                    answerSelect(5);
-
-                    nextButton.performClick();
-                }
-            }.start();
-
-            int currentQuestionCount = index + 1;
-
-            questionCountTv.setText(getResources().getString(R.string.str_questions) + " " + currentQuestionCount);
-
-            correctAnswerLayout.setVisibility(View.GONE);
-        }
-
-
         OnBoardingQuestionModel contestQuestionModel = notAnswered.get(index);
 
         questionTextView.setText(contestQuestionModel.question_text);
@@ -398,7 +351,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         changePwBottomSheet.setOnDismissListener(dialog -> {
             if (isLast) {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingQuestionComplete, true).apply();
-                Intent intent = new Intent(OnBoardingQuestionsScreen.this, RBCHomeScreen.class);
+                Intent intent = new Intent(OnBoardingQuestionsScreen.this, HomeScreen.class);
                 startActivity(intent);
                 finish();
             } else {
@@ -410,16 +363,5 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
-    }
-
-    @Override
-    protected void onDestroy() {
-        super.onDestroy();
-        if (Commons.isEcoShiftEnable()) {
-            if (countDownTimer != null) {
-                countDownTimer.cancel();
-            }
-        }
-
     }
 }

@@ -154,7 +154,6 @@ public class HomeConsultationEcoShiftActivity extends BaseActivity implements Re
             cityEditText.setText(userModel.city);
         }*/
 
-        cityEditText.setText(getResources().getString(R.string.str_oakville));
 
        /* if (userModel.province != null) {
             selectProvinceEditText.setText(userModel.province);

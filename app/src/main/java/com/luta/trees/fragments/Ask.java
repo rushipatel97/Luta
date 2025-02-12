@@ -26,7 +26,7 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.luta.trees.R;
 import com.luta.trees.activities.AskQuestionScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.adapters.AdapterAskLutaCommunity;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
@@ -66,7 +66,7 @@ public class Ask extends Fragment {
             if (swipeRefreshLayout.isRefreshing()) {
                 swipeRefreshLayout.setRefreshing(false);
             }
-            ((RBCHomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+            ((HomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
         });
 
         notificationImageView.setOnClickListener(view -> {
@@ -134,8 +134,8 @@ public class Ask extends Fragment {
                     option2ImageView.setVisibility(View.GONE);
 
                     isFirst = true;
-                    ((RBCHomeScreen) getActivity()).filter = 1;
-                    ((RBCHomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+                    ((HomeScreen) getActivity()).filter = 1;
+                    ((HomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
                     popup.dismiss();
                 });
 
@@ -147,8 +147,8 @@ public class Ask extends Fragment {
                     option1ImageView.setVisibility(View.GONE);
 
                     isFirst = false;
-                    ((RBCHomeScreen) getActivity()).filter = 2;
-                    ((RBCHomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+                    ((HomeScreen) getActivity()).filter = 2;
+                    ((HomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
                     popup.dismiss();
                 });
 
@@ -204,8 +204,8 @@ public class Ask extends Fragment {
             option2ImageView.setVisibility(View.GONE);
 
             isFirst = true;
-            ((RBCHomeScreen) getActivity()).filter = 1;
-            ((RBCHomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+            ((HomeScreen) getActivity()).filter = 1;
+            ((HomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
             dialog.dismiss();
         });
 
@@ -217,8 +217,8 @@ public class Ask extends Fragment {
             option1ImageView.setVisibility(View.GONE);
 
             isFirst = false;
-            ((RBCHomeScreen) getActivity()).filter = 2;
-            ((RBCHomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
+            ((HomeScreen) getActivity()).filter = 2;
+            ((HomeScreen) getActivity()).getQuestion(getActivity(), getQuestionsRefreshApi);
             dialog.dismiss();
         });
 

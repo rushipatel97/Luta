@@ -2,17 +2,12 @@ package com.luta.trees.activities;
 
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
-import static com.luta.trees.utils.Commons.androidPackage;
-import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.dpToPx;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.getBadgeDescription;
 import static com.luta.trees.utils.Commons.getLevel;
 import static com.luta.trees.utils.Commons.getOtherUser;
 import static com.luta.trees.utils.Commons.getQuestionsByUser;
-import static com.luta.trees.utils.Commons.iOSBundleId;
-import static com.luta.trees.utils.Commons.iOSFallBackUrl;
-import static com.luta.trees.utils.Commons.iOSStoreId;
 import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
@@ -162,7 +157,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         count2.setOnClickListener(view -> showEngagerDialog());
 
-        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+        if (Commons.isRogersEnable()) {
             scoreTextView.setText(getResources().getString(R.string.str_points_2));
         }
 
@@ -272,10 +267,6 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
             getOtherUser(this, userId, getOtherUser);
         } else if (apiTag.equalsIgnoreCase(getOtherUser)) {
             userModel = UserModel.getUserModel(jsonElement);
-
-            if (Commons.isEcoShiftEnable()) {
-                userModel.full_name = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-            }
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
@@ -467,24 +458,6 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                             getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2) +
                             getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2);
             quizzesInfoTv.setText(Html.fromHtml(quizText));
-        } else if (Commons.isEcoShiftEnable()) {
-            bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
-            TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
-            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
-            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
-            TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
-
-            titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
-            challengesTextView.setText(getResources().getString(R.string.str_survey));
-            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
-
-            String quizText =
-                    getString(R.string.str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2) +
-                            getString(R.string.str_nbsp_nbsp_nbsp_51_100_users_95_points_for_the_right_answer_and_23_points_for_wrong_answer_br2) +
-                            getString(R.string.str_nbsp_nbsp_nbsp_101_250_users_right_answer_90_points_for_right_answer_and_21_points_for_wrong_answer_br2) +
-                            getString(R.string.str_nbsp_nbsp_nbsp_251_500_85_points_for_right_answer_and_19_points_for_wrong_answer_br2) +
-                            getString(R.string.str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2);
-            quizzesInfoTv.setText(Html.fromHtml(quizText));
         } else {
             bottomSheetView = getLayoutInflater().inflate(R.layout.popup_engager, null);
         }
@@ -591,7 +564,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         ProgressDialog progressDialog = ProgressDialog.show(this);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://www.rogers.com/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(this.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -620,7 +593,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                         if (isRogersEnable()) {
                             message = getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers);
                         }
-                        BadgeModel badgeModels = new BadgeModel(0, userId, getString(R.string.str_social_butterfly), "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModels = new BadgeModel(0, userId, getString(R.string.str_social_butterfly), getResources().getString(R.string.socialbutterfly), "3");
                         postUserBadges(this, badgeModels, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();

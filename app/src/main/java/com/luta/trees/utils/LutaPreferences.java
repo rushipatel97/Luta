@@ -6,7 +6,7 @@ import com.luta.trees.application.LutaApplication;
 
 public class LutaPreferences {
 
-    private static final String PREFERENCE_NAME = "tree_Canada";
+    private static final String PREFERENCE_NAME = "Rogers";
     private SharedPreferences pref;
     private SharedPreferences.Editor editor;
     private static final String IS_FIRST_TIME = "isFirstTime";

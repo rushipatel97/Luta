@@ -73,7 +73,7 @@ public class ThankYouScreen extends AppCompatActivity {
         if (isFromContest) {
             super.onBackPressed();
         } else {
-            Intent intent = new Intent(this, RBCHomeScreen.class);
+            Intent intent = new Intent(this, HomeScreen.class);
             if (isRedeemTrees) {
                 int numberOfTrees = getIntent().getIntExtra("numberOfTrees", 0);
                 intent.putExtra("isFromCarbonNeutralPayment", true);

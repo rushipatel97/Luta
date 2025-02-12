@@ -86,9 +86,6 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
 
         String userName = LutaPreferences.getInstance().getPref().getString(Commons.userName, "");
 
-        if (Commons.isEcoShiftEnable()) {
-            userName = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
-        }
         youHaveText.setText(getString(R.string.str_hey) + " " + userName + getString(R.string.str_let_s_play));
         currentTextView.setText(getString(R.string.str_ongoing));
         futureTextView.setText(getString(R.string.str_upcoming));

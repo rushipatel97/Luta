@@ -64,13 +64,9 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
             holder.relativeLayout.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);
             holder.removeImageView.setVisibility(View.GONE);
-            if (Commons.isEcoShiftEnable()) {
-                holder.addMediaTitle.setVisibility(View.GONE);
-                holder.imageViewExtra.setVisibility(View.GONE);
-            } else {
-                holder.addMediaTitle.setVisibility(View.VISIBLE);
-                holder.imageViewExtra.setVisibility(View.VISIBLE);
-            }
+
+            holder.addMediaTitle.setVisibility(View.VISIBLE);
+            holder.imageViewExtra.setVisibility(View.VISIBLE);
 
             holder.relativeLayout.setOnClickListener(view -> {
                 StartImagePicker startImagePicker = (StartImagePicker) context;

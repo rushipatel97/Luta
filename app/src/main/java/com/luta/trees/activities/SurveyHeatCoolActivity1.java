@@ -138,15 +138,6 @@ public class SurveyHeatCoolActivity1 extends BaseActivity implements ResponseInt
 
         quizzesInfoTv.setText(Html.fromHtml(quizText));
 
-        if (Commons.isEcoShiftEnable()) {
-            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
-            TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
-            titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
-            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
-            challengesTextView.setText(getResources().getString(R.string.str_survey));
-            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
-        }
-
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();

@@ -208,17 +208,6 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                     break;
                 }
             }*/
-            if(Commons.isEcoShiftEnable()){
-                UserModel userModel = new UserModel();
-                userModel.username = userNameStr;
-                userModel.full_name = userNameStr;
-                userModel.email_address = rbcEmailStr;
-                userModel.password = String.valueOf(Math.random());
-                userModel.refer_user_id = 0;
-                userModel.is_verified = "1";
-
-                signUpNewApiCall(this, userModel, "SignupApiCall");
-            }else {
                 UserModel userModel = new UserModel();
                 userModel.username = userNameStr;
                 userModel.full_name = userNameStr;
@@ -232,8 +221,6 @@ public class SignUpScreen extends BaseActivity implements ResponseInterface, Ada
                 userModel.province = "";
                 userModel.refer_user_id = deepLinkUserId;
                 signUpApiCall(this, userModel, signupApi);
-            }
-
         });
 
         //getBranches(this, "branches");

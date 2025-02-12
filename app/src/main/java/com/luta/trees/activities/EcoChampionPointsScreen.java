@@ -118,15 +118,6 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
 
         quizzesInfoTv.setText(Html.fromHtml(quizText));
 
-        if (Commons.isEcoShiftEnable()) {
-            TextView challngesInfoTv = bottomSheetView.findViewById(R.id.challngesInfoTv);
-            TextView titleTextView = bottomSheetView.findViewById(R.id.titleTextView);
-            titleTextView.setText(getResources().getString(R.string.str_eco_point_popup_title_eco_shift));
-            TextView challengesTextView = bottomSheetView.findViewById(R.id.challengesTextView);
-            challengesTextView.setText(getResources().getString(R.string.str_survey));
-            challngesInfoTv.setText(getResources().getString(R.string.str_survey_in_popup_text));
-        }
-
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
@@ -140,11 +131,8 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                 totalEarendPoints = 0;
                 relCommunityHub.setVisibility(View.VISIBLE);
                 relQuizzes.setVisibility(View.VISIBLE);
-                if (Commons.isEcoShiftEnable()) {
-                    relScoreSurvey.setVisibility(View.VISIBLE);
-                } else {
-                    relChallenges.setVisibility(View.VISIBLE);
-                }
+
+                relChallenges.setVisibility(View.VISIBLE);
 
                 if (userModel.emulative_score != 0) {
                     totalEarendPoints = totalEarendPoints + userModel.emulative_score;
@@ -163,25 +151,14 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
                     String message = getResources().getString(R.string.str_earn_points, "0");
                     quizzesSubTitleTv.setText(message);
                 }
-                if (Commons.isEcoShiftEnable()) {
-                    if (userModel.survey_score != 0) {
-                        totalEarendPoints = totalEarendPoints + userModel.survey_score;
-                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.survey_score));
-                        surveySubTitleTv.setText(message);
-                    } else {
-                        String message = getResources().getString(R.string.str_earn_points, "0");
-                        surveySubTitleTv.setText(message);
-                    }
 
+                if (userModel.challenge_score != 0) {
+                    totalEarendPoints = totalEarendPoints + userModel.challenge_score;
+                    String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.challenge_score));
+                    challengesSubTitleTv.setText(message);
                 } else {
-                    if (userModel.challenge_score != 0) {
-                        totalEarendPoints = totalEarendPoints + userModel.challenge_score;
-                        String message = getResources().getString(R.string.str_earn_points, String.valueOf(userModel.challenge_score));
-                        challengesSubTitleTv.setText(message);
-                    } else {
-                        String message = getResources().getString(R.string.str_earn_points, "0");
-                        challengesSubTitleTv.setText(message);
-                    }
+                    String message = getResources().getString(R.string.str_earn_points, "0");
+                    challengesSubTitleTv.setText(message);
                 }
 
                 totalPoints = userModel.total_score;

@@ -329,7 +329,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             if (msg.equalsIgnoreCase("success") || msg.equalsIgnoreCase("succeed")) {
                 showMessage(getResources().getString(R.string.str_thank_you_your_payment));
                 setResult(RESULT_OK);
-                Intent intent = new Intent(this, RBCHomeScreen.class);
+                Intent intent = new Intent(this, HomeScreen.class);
                 intent.putExtra("isFromCarbonNeutralPayment", true);
                 intent.putExtra("number_of_trees", no_off_trees);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

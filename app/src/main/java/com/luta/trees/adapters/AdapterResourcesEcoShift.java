@@ -28,16 +28,16 @@ import java.util.ArrayList;
 
 public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResourcesEcoShift.MyViewHolder> {
 
-    private Context context;
-    private boolean isFromResources;
-    private ArrayList<ResourcesItemModel> newsLetterModels;
+    private final Context context;
+    private final boolean isFromResources;
+    private final ArrayList<ResourcesItemModel> newsLetterModels;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
-        private RoundedImageView itemImageView;
-        private ImageView videoPlayButton;
-        private ProgressBar imageLoadingProgress;
-        private TextView titleTv, dateTv, subTitleOneTv, subTitleTwoTv, continueReadingTv;
+        private final RoundedImageView itemImageView;
+        private final ImageView videoPlayButton;
+        private final ProgressBar imageLoadingProgress;
+        private final TextView titleTv, dateTv, subTitleOneTv, subTitleTwoTv, continueReadingTv;
 
         MyViewHolder(View view) {
             super(view);
@@ -72,7 +72,6 @@ public class AdapterResourcesEcoShift extends RecyclerView.Adapter<AdapterResour
         ResourcesItemModel newsLetterModel = newsLetterModels.get(position);
 
         if (newsLetterModel.cover_image == null || newsLetterModel.cover_image.isEmpty()) {
-            holder.itemImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.treecanada_logo));
         } else {
             holder.imageLoadingProgress.setVisibility(View.VISIBLE);
 

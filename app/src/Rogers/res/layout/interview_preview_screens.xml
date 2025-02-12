@@ -45,32 +45,6 @@
                 android:text="@string/str_please_answer_a_few_questions_to_get_you_set_up_n_nour_team_has_carefully_developed_a_limited_number_of_non_intrusive_questions_to_help_estimate_your_carbon_footprint_n_nyou_will_be_able_to_edit_your_answers_later_if_required_n_nfyi_the_average_person_in_canada_produces_an_equivalent_of_14_2_tonnes_of_co2_annually"
                 android:textColor="@color/black"
                 android:textSize="17dp" />
-
-            <!--<TextView
-                android:id="@+id/textView2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/textView"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="30dp"
-                android:layout_marginEnd="20dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="Please Note:"
-                android:textColor="@color/appGreen"
-                android:textSize="18dp" />
-            &lt;!&ndash;1. The information you provide will only be used for enhancing your experience on your Tree Canada App and will not be shared with any third-party for marketing purposes.\n\n
-           2.&ndash;&gt;
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/textView2"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="20dp"
-                android:fontFamily="@font/poppins_regular"
-                android:text="To automatically and conveniently validate your daily commute emissions consider providing the app with location permission via “Always On” feature at the interview stage."
-                android:textColor="@color/black"
-                android:textSize="14dp" />-->
         </RelativeLayout>
     </ScrollView>
 

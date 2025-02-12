@@ -50,11 +50,8 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         topLayout.setVisibility(View.GONE);
         skipTextView.setVisibility(View.VISIBLE);
         skipTextView.bringToFront();
-        if (Commons.isEcoShiftEnable()) {
-            videoInfoTextLayout.setVisibility(View.GONE);
-        } else {
-            videoInfoTextLayout.setVisibility(View.VISIBLE);
-        }
+
+        videoInfoTextLayout.setVisibility(View.VISIBLE);
 
         videoView.setOnCompletionListener(() -> {
             videoView.stop();
@@ -63,15 +60,6 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 startActivity(intent);
                 finish();
-            } else if (Commons.isEcoShiftEnable()) {
-               /* boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                    startActivity(intent);
-                    finish();
-                }*/
-               // videoView.restart();
-                skipTextView.performClick();
             }
         });
         skipTextView.setOnClickListener(v -> {
@@ -81,36 +69,6 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 startActivity(intent);
                 finish();
-            } else if (Commons.isEcoShiftEnable()) {
-                /**/
-                boolean isFromMore = getIntent().getBooleanExtra("isFromMore", false);
-                if (isFromMore) {
-                    finish();
-                    return;
-                }
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                    startActivity(intent);
-                    finish();
-                } else {
-                    String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-                    if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                        Intent intent = new Intent(this, RBCHomeScreen.class);
-                        if (getIntent().getExtras() != null && getIntent().getExtras().containsKey("notification_id")) {
-                            intent = getHomeIntent(intent);
-                        } else if (getIntent().getExtras() != null && getIntent().getStringExtra("notification_id") != null) {
-                            intent = getHomeIntent(intent);
-                        }
-                        startActivity(intent);
-                        finish();
-                    } else {
-                        Intent intent = new Intent(this, WelcomeScreen.class);
-                        startActivity(intent);
-                        finish();
-                    }
-                }
-
             }
         });
     }

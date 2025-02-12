@@ -34,16 +34,14 @@ import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 import static com.luta.trees.utils.Commons.forgetApi;
 import static com.luta.trees.utils.Commons.loginApi;
-import static com.luta.trees.utils.Commons.loginApiCallForOakVilleHydro;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
 import org.json.JSONObject;
 
 public class LoginScreen extends BaseActivity implements ResponseInterface {
 
-    private ArrayList<Integer> ImagesArray = new ArrayList<>();
+    private final ArrayList<Integer> ImagesArray = new ArrayList<>();
     private final Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
-    private Integer[] IMAGESForEcoShift = {R.drawable.solar_login_ic, R.drawable.icon_two};
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -88,27 +86,14 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             }
         });
 
-        if (Commons.isEcoShiftEnable()) {
-            ImagesArray.addAll(Arrays.asList(IMAGESForEcoShift));
-        } else {
-            ImagesArray.addAll(Arrays.asList(IMAGES));
-        }
-
+        ImagesArray.addAll(Arrays.asList(IMAGES));
 
         viewPager.setAdapter(new SlidingImage_Adapter(LoginScreen.this, ImagesArray));
         dotsIndicator.setViewPager(viewPager);
 
         bottomView.setOnClickListener(view -> {
-            if (Commons.isEcoShiftEnable()) {
-                Intent intent = new Intent(this, WebViewActivity.class);
-                intent.putExtra("isSignupForEcoShift", true);
-                startActivity(intent);
-            } else {
-                Intent intent = new Intent(this, SignUpScreen.class);
-                startActivity(intent);
-            }
-
-
+            Intent intent = new Intent(this, SignUpScreen.class);
+            startActivity(intent);
         });
 
         loginButton.setOnClickListener(view -> {
@@ -141,36 +126,12 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 showSnackbar(LoginScreen.this, getString(R.string.password_validation), false);
                 return;
             }
-            if (Commons.isEcoShiftEnable()) {
-                //signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
-                signInForOakVilleHydro(this, emailStr, passwordStr, "ecoshift", loginApiCallForOakVilleHydro);
-
-               /* UserModel userModel = new UserModel();
-                userModel.email_address = emailStr;
-                userModel.password = String.valueOf(Math.random());
-                userModel.refer_user_id = 0;
-                userModel.is_verified = "1";
-
-                signUpNewApiCall(this, userModel, "SignupApiCall");*/
-            } else {
-                loginApiCall(this, emailStr, passwordStr, loginApi);
-            }
-
+            loginApiCall(this, emailStr, passwordStr, loginApi);
         });
 
         forgotPasswordText.setOnClickListener(v -> {
-            if (Commons.isEcoShiftEnable()) {
-                Intent intent = new Intent(this, WebViewActivity.class);
-                intent.putExtra("isForgotPassword", true);
-                startActivity(intent);
-            } else {
-                showDialog(this);
-            }
-
+            showDialog(this);
         });
-
-        //emailEditText.setText("nihar.patel@weisetech.com");
-        //passwordEditText.setText("111111");
     }
 
     public void showDialog(Activity activity) {
@@ -219,41 +180,6 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
             Commons.showSnackbar(LoginScreen.this, getString(R.string.str_verification_email_has_been_resent), true);
         } else if (apiTag.equalsIgnoreCase("SignupApiCall")) {
             parseLoginSignup(this, jsonElement, true);
-        } else if (apiTag.equalsIgnoreCase(loginApiCallForOakVilleHydro)) {
-            try {
-                // Parse the JSON string
-                JSONObject jsonObject = new JSONObject(jsonElement.toString());
-
-                // Get the user object
-                JSONObject userObject = jsonObject.getJSONObject("user");
-
-                // Extract username and firstName
-                String emailString = userObject.getString("username");
-                String fullName = userObject.getString("firstName");
-                String customerId = userObject.getString("customerId");
-
-                if (emailString.contains("#")) {
-                    emailString = emailString.split("#")[0];
-                }
-                LutaPreferences.getInstance().getEditor().putString(Commons.userName, fullName).apply();
-                LutaPreferences.getInstance().getEditor().putString(Commons.fullName, fullName).apply();
-                LutaPreferences.getInstance().getEditor().putString(Commons.email, emailString).apply();
-
-                UserModel userModel = new UserModel();
-                userModel.email_address = emailString;
-                userModel.username = fullName;
-                userModel.full_name = fullName;
-                userModel.password = String.valueOf(Math.random());
-                userModel.refer_user_id = 0;
-                userModel.is_verified = "1";
-                userModel.hydro_customer_id = customerId;
-
-                signUpNewApiCall(this, userModel, "SignupApiCall");
-
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            Log.e("getLoginResponse", "success: " + jsonElement);
         }
     }
 }

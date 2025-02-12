@@ -7,7 +7,6 @@ import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
 import android.app.Dialog;
-import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
@@ -20,15 +19,11 @@ import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
-import android.widget.ScrollView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
@@ -54,17 +49,13 @@ import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FurnaceCalculator;
-import com.luta.trees.activities.HeatingAndCoolingActivity;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
-import com.luta.trees.activities.NotificationScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.RedeemGHGCoins;
-import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.CarbonNeutralModel;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -88,15 +79,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private CarbonNeutralModel carbonNeutralModel;
     private AirConditionAuditModel airConditionAuditModel;
     private TextView totalImpactTextView;
-    private TextView graphTitleTextView;
-    private TextView graphTitleTextView2;
     private TextView netImpactTextView;
     private TextView furnaceValueTextView;
     private TextView acValueTextView;
     private TextView dailyValueTextView;
     private TextView carbonValueTextView;
     private TextView graphActionButton;
-    private TextView dailyTravelTextView;
     private TextView foodValueTextView;
     private TextView flightValueTextView;
     private FrameLayout graphFrameLayout;
@@ -114,19 +102,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
     private RelativeLayout rel2;
     private RelativeLayout carbonbadgeView;
     private ImageView badgeImageView;
-    private ScrollView energyMainScrollLayout;
-    private ScrollView mainImpactScrollLayout;
-    private LinearLayout eVehiclesEnergyLayout;
-    private LinearLayout solarEnergyLayout;
-    private LinearLayout myEnergyAlert;
-    private LinearLayout heatingAndCoolingEnergyLayout;
-    private LinearLayout oakvilleHydroLayout;
-    private LinearLayout connectWithOakvilaLayout;
-    private LinearLayout enbridgeLayout;
-    private TextView enbridgeText1;
-    private TextView enbridgeText2;
-    private TextView oakvilleText1;
-    private TextView oakvilleText2;
 
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
@@ -260,7 +235,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
             if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                 Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(badgeImageView);
             } else {
-                Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").into(badgeImageView);
+                Glide.with(getActivity()).load(getResources().getString(R.string.imagerogers)).into(badgeImageView);
             }
             carbonbadgeView.setOnClickListener(v -> shareCarbonNeutral());
             //graphActionButton.setText(getResources().getString(R.string.str_carbon_neutral_badge));
@@ -292,19 +267,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
         rel2 = view.findViewById(R.id.rel2);
         carbonbadgeView = view.findViewById(R.id.carbonbadgeView);
         badgeImageView = view.findViewById(R.id.badgeImageView);
-        mainImpactScrollLayout = view.findViewById(R.id.mainImpactScrollLayout);
-        energyMainScrollLayout = view.findViewById(R.id.energyMainScrollLayout);
-        eVehiclesEnergyLayout = view.findViewById(R.id.eVehiclesEnergyLayout);
-        solarEnergyLayout = view.findViewById(R.id.solarEnergyLayout);
-        myEnergyAlert = view.findViewById(R.id.myEnergyAlert);
-        heatingAndCoolingEnergyLayout = view.findViewById(R.id.heatingAndCoolingEnergyLayout);
-        oakvilleHydroLayout = view.findViewById(R.id.oakvilleHydroLayout);
-        enbridgeLayout = view.findViewById(R.id.enbridgeLayout);
-        enbridgeText1 = view.findViewById(R.id.enbridgeText1);
-        enbridgeText2 = view.findViewById(R.id.enbridgeText2);
-        oakvilleText1 = view.findViewById(R.id.oakvilleText1);
-        oakvilleText2 = view.findViewById(R.id.oakvilleText2);
-        connectWithOakvilaLayout = view.findViewById(R.id.connectWithOakvilaLayout);
 
         RelativeLayout rel3 = view.findViewById(R.id.rel3);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
@@ -313,9 +275,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
 
         totalImpactTextView = view.findViewById(R.id.totalImpactTextView);
-        dailyTravelTextView = view.findViewById(R.id.dailyTravelTextView);
-        graphTitleTextView = view.findViewById(R.id.graphTitleTextView);
-        graphTitleTextView2 = view.findViewById(R.id.graphTitleTextView2);
         graphFrameLayout = view.findViewById(R.id.graphFrameLayout);
         netImpactTextView = view.findViewById(R.id.netImpactTextView);
         furnaceValueTextView = view.findViewById(R.id.furnaceValueTextView);
@@ -335,15 +294,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         int airId = LutaPreferences.getInstance().getPref().getInt(Commons.airConditionId, 0);
 
-        if (Commons.isEcoShiftEnable()) {
-            mainImpactScrollLayout.setVisibility(View.GONE);
-            myactions.setVisibility(View.GONE);
-            energyMainScrollLayout.setVisibility(View.VISIBLE);
-        } else {
-            mainImpactScrollLayout.setVisibility(View.VISIBLE);
-            energyMainScrollLayout.setVisibility(View.GONE);
-        }
-
         if (airId == 0) {
             furnaceTextView.setText(getString(R.string.str_heating_cooling));
             rel2.setVisibility(View.GONE);
@@ -353,46 +303,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
         }
 
         rell1.setOnClickListener(view -> {
-            ((RBCHomeScreen) requireActivity()).showDialogForPopUp();
-        });
-        oakvilleHydroLayout.setOnClickListener(view -> {
-            showConnectHydroAlert(true);
-        });
-        enbridgeLayout.setOnClickListener(view -> {
-            showConnectHydroAlert(false);
-        });
-        myEnergyAlert.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), NotificationScreen.class);
-            intent.putExtra("isFromMyEnergyAlert", true);
-            startActivity(intent);
-        });
-
-        heatingAndCoolingEnergyLayout.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
-            intent.putExtra("fromWhichScreen", 0);
-            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivity(intent);
-        });
-
-        solarEnergyLayout.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
-            intent.putExtra("fromWhichScreen", 1);
-            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivity(intent);
-        });
-        connectWithOakvilaLayout.setOnClickListener(view -> {
-            Commons.showConnectOakvillaDialog(requireContext());
-        });
-
-        eVehiclesEnergyLayout.setOnClickListener(view -> {
-            Intent intent = new Intent(requireActivity(), HeatingAndCoolingActivity.class);
-            intent.putExtra("fromWhichScreen", 2);
-            intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
-            startActivity(intent);
+            ((HomeScreen) requireActivity()).showDialogForPopUp();
         });
 
         estimatedInfoImageView.setOnClickListener(view -> {
-            ((RBCHomeScreen) requireActivity()).showDialogForEstimatedPopUp();
+            ((HomeScreen) requireActivity()).showDialogForEstimatedPopUp();
         });
 
         graphActionButton.setOnClickListener(view -> {
@@ -421,11 +336,11 @@ public class Impact extends Fragment implements OnChartGestureListener {
         });
 
         rell2.setOnClickListener(view -> {
-            ((RBCHomeScreen) requireActivity()).showNetDialogForPopUp();
+            ((HomeScreen) requireActivity()).showNetDialogForPopUp();
         });
 
         rel1.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
+            if (getActivity() instanceof HomeScreen) {
                 if (isCompleteInterview()) {
                     /*if (((RBCHomeScreen) getActivity()).furnaceAuditModel != null && ((RBCHomeScreen) getActivity()).furnaceAuditModel.user_control_furnace.equalsIgnoreCase("1")) {
                         Intent intent = new Intent(getActivity(), EnergyReport.class);
@@ -450,7 +365,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         });
 
         rel2.setOnClickListener(view -> {
-            if (getActivity() instanceof RBCHomeScreen) {
+            if (getActivity() instanceof HomeScreen) {
                 if (isCompleteInterview()) {
                     /*if (((RBCHomeScreen) getActivity()).airConditionAuditModel != null && ((RBCHomeScreen) getActivity()).airConditionAuditModel.user_control_ac.equalsIgnoreCase("1")) {
                         Intent intent = new Intent(getActivity(), EnergyReport.class);
@@ -577,72 +492,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
         });*/
     }
 
-    private void showConnectHydroAlert(boolean isFromOakvilleHydro) {
-        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
-        String message = requireContext().getResources().getString(R.string.str_connect_green_button_data_text);
-        String buttonText = requireContext().getResources().getString(R.string.str_yes);
-        String buttonText2 = requireContext().getResources().getString(R.string.no);
-
-        if (isFromOakvilleHydro) {
-            buttonText = requireContext().getResources().getString(R.string.str_yes);
-            buttonText2 = requireContext().getResources().getString(R.string.no);
-
-            String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
-            if (hasHydroPermission.equals("1")) {
-                message = requireContext().getResources().getString(R.string.str_remove_permission);
-            }
-        } else {
-            String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;
-            if (hasHydroPermission.equals("1")) {
-                message = requireContext().getResources().getString(R.string.str_remove_permission_enbridge);
-                buttonText = requireContext().getResources().getString(R.string.okay);
-                buttonText2 = "";
-            }
-
-        }
-
-        builder.setMessage(message)
-                .setCancelable(false)
-                .setPositiveButton(buttonText, (dialog, id) -> {
-                    int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                    String customerId = ((RBCHomeScreen) requireActivity()).userModel.hydro_customer_id;
-                    if (isFromOakvilleHydro) {
-                        String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
-                        if (hasHydroPermission.equals("1")) {
-                            hasHydroPermission = "0";
-                        } else {
-                            hasHydroPermission = "1";
-                        }
-
-                        ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, customerId, "0", hasHydroPermission, "");
-                        ((BaseActivity) requireActivity()).updateHydro(requireContext(), connectWithHydroModel, "updateHydroPermission");
-                    } else {
-                        String hasHydroPermission = ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission;
-                        if (hasHydroPermission.equals("1")) {
-                            hasHydroPermission = "0";
-                        } else {
-                            hasHydroPermission = "1";
-                        }
-
-                        if (hasHydroPermission.equals("1")) {
-                            ((BaseActivity) requireActivity()).enbridgeTokenApi(requireContext(), "enbridgeTokenApi");
-                        } else {
-                            String hasHydroPermission1 = ((RBCHomeScreen) requireActivity()).userModel.hasHydroPermission;
-                            ((RBCHomeScreen) requireActivity()).userModel.hasEnbridgePermission = "0";
-                            setGreenButtonData(hasHydroPermission1, "0");
-                        }
-
-                        /*ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel(userId, "0", customerId, "", hasHydroPermission);
-                        ((BaseActivity) requireActivity()).updateEnbridge(requireContext(), connectWithHydroModel, "updateEnbridgePermission");*/
-                    }
-
-                    dialog.dismiss();
-                })
-                .setNegativeButton(buttonText2, (dialog, id) -> dialog.dismiss());
-        AlertDialog alert = builder.create();
-        alert.show();
-    }
-
     private boolean isCompleteInterview() {
         boolean furnaceAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.furnaceAdded, false);
         boolean acAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.acAdded, false);
@@ -704,17 +553,17 @@ public class Impact extends Fragment implements OnChartGestureListener {
         TextView totalMonthlyDrawPointTv = dialog.findViewById(R.id.totalMonthlyDrawPointTv);
         infoTextView.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting2) + " " + no_off_trees + " " + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2));
 
-        int totalTrees = no_off_trees + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted;
+        int totalTrees = no_off_trees + ((HomeScreen) requireActivity()).userModel.number_of_tree_planted;
 
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             Glide.with(this).load(getResources().getDrawable(R.drawable.carbon_badge_french)).into(carbonBadgeIv);
         } else {
-            Glide.with(getActivity()).load("https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png").placeholder(getResources().getDrawable(R.drawable.carbon_badge_french)).into(carbonBadgeIv);
+            Glide.with(getActivity()).load(getResources().getString(R.string.imagerogers)).placeholder(getResources().getDrawable(R.drawable.carbon_badge_french)).into(carbonBadgeIv);
         }
 
         totalMonthlyDrawPointTv.setText("" + totalTrees);
-        progressView1.setLabelText("" + ((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted + "\n" + requireContext().getResources().getString(R.string.str_planted));
-        int progress = (((RBCHomeScreen) requireActivity()).userModel.number_of_tree_planted * 100) / totalTrees;
+        progressView1.setLabelText("" + ((HomeScreen) requireActivity()).userModel.number_of_tree_planted + "\n" + requireContext().getResources().getString(R.string.str_planted));
+        int progress = (((HomeScreen) requireActivity()).userModel.number_of_tree_planted * 100) / totalTrees;
         progressView1.setProgress(progress);
 
         redeemTextView.setOnClickListener(v -> {
@@ -733,29 +582,6 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
     public void setUser(UserModel userModel) {
         setData();
-    }
-
-    public void setGreenButtonData(String hasHydroPermission, String hasEnbridgePermission) {
-        if (hasHydroPermission.equals("1")) {
-            oakvilleText1.setTextColor(getResources().getColor(R.color.white));
-            oakvilleText2.setTextColor(getResources().getColor(R.color.white));
-            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
-        } else {
-            oakvilleText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
-            oakvilleText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
-            oakvilleHydroLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
-        }
-
-        if (hasEnbridgePermission.equals("1")) {
-            enbridgeText1.setTextColor(getResources().getColor(R.color.white));
-            enbridgeText2.setTextColor(getResources().getColor(R.color.white));
-            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_bg));
-        } else {
-            enbridgeText1.setTextColor(getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
-            enbridgeText2.setTextColor(getResources().getColor(R.color.green_ecoshift));
-            enbridgeLayout.setBackground(getResources().getDrawable(R.drawable.rounded_green_border_bg));
-        }
-
     }
 
     public void setFurnace(FurnaceAuditModel furnaceAuditModel) {
@@ -809,12 +635,12 @@ public class Impact extends Fragment implements OnChartGestureListener {
         String imageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705895767carbon_badge_french.png";
 
         if (!Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-            imageUrl = "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png";
+            imageUrl = getResources().getString(R.string.imagerogers);
         }
 
         ProgressDialog progressDialog = ProgressDialog.show(getActivity());
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://www.rogers.com/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(getActivity().getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -860,29 +686,29 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
         if (requestCode == 133 && resultCode == Activity.RESULT_OK) {
             //Refresh
-            ((RBCHomeScreen) getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
-            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
-            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((HomeScreen) getActivity()).getFurnaceAudit(getActivity(), "furnaceAudit");
+            ((HomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((HomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 134 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
-            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
-            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((HomeScreen) getActivity()).getAirConditionAudit(getActivity(), "acAuditUpdate");
+            ((HomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((HomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 125 && resultCode == Activity.RESULT_OK) {
-            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
-            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((HomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((HomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
         } else if (requestCode == 121 && resultCode == Activity.RESULT_OK) {
             //addYourFoodTextView.setVisibility(View.GONE);
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            ((RBCHomeScreen) requireActivity()).getUserDetailsById(getActivity(), userId, UsergetApi);
-            ((RBCHomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
-            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
-            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((HomeScreen) requireActivity()).getUserDetailsById(getActivity(), userId, UsergetApi);
+            ((HomeScreen) requireActivity()).getFood(getActivity(), Commons.getFoodRefresh);
+            ((HomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((HomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
 
         } else if (requestCode == 122 && resultCode == Activity.RESULT_OK) {
             //addYourFlightTextView.setVisibility(View.GONE);
-            ((RBCHomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlightRefresh);
-            ((RBCHomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
-            ((RBCHomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
+            ((HomeScreen) requireActivity()).getFlightAudit(getActivity(), Commons.getFlightRefresh);
+            ((HomeScreen) requireActivity()).getyeartodateconsumption(getActivity(), "yearTodateRefresh");
+            ((HomeScreen) requireActivity()).getCarbonFootPrintAudit(getActivity(), getCarbonFootPrintNoProgress);
         } else if (requestCode == 128 && resultCode == Activity.RESULT_OK) {
             if (data != null) {
                 boolean isFurnace = data.getBooleanExtra("isFurnace", false);
@@ -890,18 +716,18 @@ public class Impact extends Fragment implements OnChartGestureListener {
 
                 if (isAc) {
                     airConditionAuditModel = data.getParcelableExtra("airConditionAuditModel");
-                    ((RBCHomeScreen) requireActivity()).airConditionAuditModel = airConditionAuditModel;
+                    ((HomeScreen) requireActivity()).airConditionAuditModel = airConditionAuditModel;
                 }
 
                 if (isFurnace) {
                     furnaceAuditModel = data.getParcelableExtra("furnaceAuditModel");
-                    ((RBCHomeScreen) requireActivity()).furnaceAuditModel = furnaceAuditModel;
+                    ((HomeScreen) requireActivity()).furnaceAuditModel = furnaceAuditModel;
                 }
 
                 if (isFurnace || isAc) {
                     yeartodateModel = data.getParcelableExtra("yeartodateModel");
-                    ((RBCHomeScreen) requireActivity()).yeartodateModel = yeartodateModel;
-                    ((RBCHomeScreen) requireActivity()).updateHomeScreen(yeartodateModel);
+                    ((HomeScreen) requireActivity()).yeartodateModel = yeartodateModel;
+                    ((HomeScreen) requireActivity()).updateHomeScreen(yeartodateModel);
                     setData();
                 }
             }
@@ -1010,7 +836,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
         intent.putExtra("furnaceAuditModel", furnaceAuditModel);
         intent.putExtra("airConditionAuditModel", airConditionAuditModel);
         intent.putExtra("netImpact", netImpact);
-        intent.putExtra("userModel", ((RBCHomeScreen) requireActivity()).userModel);
+        intent.putExtra("userModel", ((HomeScreen) requireActivity()).userModel);
         intent.putExtra("refreshUser", refreshUser);
         intent.putExtra("totalImpactValue", totalImpactValue);
         intent.putExtra("netImpactValue", netImpactValue);

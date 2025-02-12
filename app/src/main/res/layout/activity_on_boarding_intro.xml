@@ -38,7 +38,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center"
         android:includeFontPadding="false"
-        android:text="EcoShift app"
+        android:text="Rogers app"
         android:textColor="@color/appColor"
         android:textSize="36dp" />
 

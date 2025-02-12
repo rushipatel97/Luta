@@ -61,8 +61,6 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
-import com.luta.trees.adapters.AdapterFeedQAndA;
-import com.luta.trees.adapters.AdapterMainFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.AskV1;
 import com.luta.trees.fragments.HomeV1;
@@ -74,7 +72,6 @@ import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.CarbonNeutralModel;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -97,7 +94,7 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
+public class HomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
         LikeApi {
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
@@ -359,21 +356,10 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             if (editCarIcon.getVisibility() != View.VISIBLE) {
                 editCarIcon.setVisibility(View.VISIBLE);
             }
-            if (Commons.isEcoShiftEnable()) {
-                if (searchIcon2.getVisibility() != View.VISIBLE) {
-                    searchIcon2.setVisibility(View.VISIBLE);
-                }
-            } else {
-                if (searchIcon.getVisibility() != View.VISIBLE) {
-                    searchIcon.setVisibility(View.VISIBLE);
-                }
-            }
-            if (Commons.isEcoShiftEnable()) {
-                if (notificationImageView.getVisibility() != View.VISIBLE) {
-                    notificationImageView.setVisibility(View.VISIBLE);
-                }
-            }
 
+            if (searchIcon.getVisibility() != View.VISIBLE) {
+                searchIcon.setVisibility(View.VISIBLE);
+            }
 
             if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
                 Intent intent = new Intent(this, ChooseYourInterest.class);
@@ -506,11 +492,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
 
-                if (!Commons.isEcoShiftEnable()) {
-                    LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-                    LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
-                }
-
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province_territory_livein).apply();
 
@@ -533,7 +514,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.questionModels.clear();
                     ask.mainFeedModels.clear();
                 }
-                if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+                if (Commons.isRogersEnable()) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
                 } else {
                     getQuestionV1(this, 1, getQuestionsRefreshApi);
@@ -567,61 +548,15 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             flightModels = FlightModel.getFlight(jsonElement);
 
             counter();
-        } else if (apiTag.equalsIgnoreCase("updateHydroPermission")) {
-            String hasHydroPermission = userModel.hasHydroPermission;
-            if (hasHydroPermission.equals("1")) {
-                hasHydroPermission = "0";
-            } else {
-                hasHydroPermission = "1";
-            }
-            userModel.hasHydroPermission = hasHydroPermission;
-            if (impactFrag != null) {
-                if (userModel.hasHydroPermission.equals("0")) {
-                    showMessage(getResources().getString(R.string.str_successfully_disconnected));
-                }
-                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-            }
-        } else if (apiTag.equalsIgnoreCase("updateEnbridgePermission")) {
-            String hasHydroPermission = userModel.hasEnbridgePermission;
-            if (hasHydroPermission.equals("1")) {
-                hasHydroPermission = "0";
-            } else {
-                hasHydroPermission = "1";
-            }
-            userModel.hasEnbridgePermission = hasHydroPermission;
-            if (impactFrag != null) {
-                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-            }
-        } else if (apiTag.equalsIgnoreCase("enbridgeAppInfoApi")) {
-
-            userModel.hasEnbridgePermission = "1";
-            if (impactFrag != null) {
-                impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-            }
-        } else if (apiTag.equalsIgnoreCase("enbridgeTokenApi")) {
-            Log.e("checkJson", "success: " + jsonElement);
-            try {
-                JSONObject jsonObject = new JSONObject(jsonElement.toString());
-                String resourceURI = jsonObject.getString("resourceURI");
-                String access_token = jsonObject.getString("access_token");
-
-                resourceURI = resourceURI.replace("https://api.enbridgegas.com/", "");
-                String bearerToken = "Bearer " + access_token;
-                enbridgeAppInfoApi(this, bearerToken, resourceURI, "enbridgeAppInfoApi");
-            } catch (Exception e) {
-
-            }
-
-
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
-            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+            if (Commons.isRogersEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
             } else {
                 questionModels = QuestionModel.getQuestionModels(jsonElement);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
-            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+            if (Commons.isRogersEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.mainFeedModels.clear();
@@ -636,7 +571,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             }
 
         } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {
-            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+            if (Commons.isRogersEnable()) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.setMainFeedAdapterLoad(mainFeedModels, userModel);
@@ -806,25 +741,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     showCarbonNeutralCompleteDialog(number_of_trees);
                 }
             } else {
-                if (Commons.isEcoShiftEnable()) {
-                    boolean isEnergyTabOpen = LutaPreferences.getInstance().getPref().getBoolean(Commons.isEnergyTabOpen, false);
-                    if (!isEnergyTabOpen) {
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.isEnergyTabOpen, true);
-
-                        rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                        rewardsText.setTextColor(getResources().getColor(R.color.appColor));
-                        setTab(2);
-                        setTitleTextAndIcons(2);
-                    } else {
-                        setTab(1);
-                        setTitleTextAndIcons(1);
-                    }
-                } else {
                     lastItem = rewardsTab;
                     setTab(3);
                     setTitleTextAndIcons(3);
-                }
-
             }
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
@@ -834,7 +753,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 }
 
                 if (ask != null) {
-                    if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+                    if (Commons.isRogersEnable()) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
@@ -859,9 +778,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     impactFrag.setFurnace(furnaceAuditModel);
                     impactFrag.setData(yeartodateModels);
                     impactFrag.setUser(userModel);
-                    if (Commons.isEcoShiftEnable()) {
-                        impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-                    }
 
                     impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
                     impactFrag.setCarbonNeutral(carbonNeutralModel);
@@ -873,14 +789,14 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 if (ask != null && ask.isAdded()) {
                     ask.setTrending(trendingHashTagModels);
-                    if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+                    if (Commons.isRogersEnable()) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
                     }
                     ask.setQuizContest(count);
                 } else {
-                    Intent intent = new Intent(this, RBCHomeScreen.class);
+                    Intent intent = new Intent(this, HomeScreen.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                     finish();
@@ -927,7 +843,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         Intent intent = new Intent(this, ContestsScreen.class);
                         startActivity(intent);
                     } else if (getIntent().getBooleanExtra("followUser", false)) {
-                        Intent intent = new Intent(RBCHomeScreen.this, OtherUserProfileScreen.class);
+                        Intent intent = new Intent(HomeScreen.this, OtherUserProfileScreen.class);
                         intent.putExtra("isDynamicLink", true);
                         intent.putExtra("userId", Integer.parseInt(notification_id));
                         startActivity(intent);
@@ -937,7 +853,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                             readOneMessage(this, alert_id, "accesstoken");
                         }
 
-                        Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
+                        Intent intent = new Intent(HomeScreen.this, AnswersScreen.class);
                         intent.putExtra("isDynamicLink", true);
                         intent.putExtra("questionId", Integer.parseInt(notification_id));
                         startActivityForResult(intent, 333);
@@ -1083,7 +999,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     ask.questionModels.clear();
                     ask.mainFeedModels.clear();
                 }
-                if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+                if (Commons.isRogersEnable() ) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
                 } else {
                     getQuestionV1(this, 1, getQuestionsRefreshApi);
@@ -1136,7 +1052,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+            if (Commons.isRogersEnable()) {
                 getMainFeed(this, 1, getQuestionsApi);
             } else {
                 getQuestionV1(this, 1, getQuestionsApi);
@@ -1147,7 +1063,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         progressDialog = ProgressDialog.show(this);
 
         getCarbonFootPrintAudit(this, getCarbonFootPrint);
-        if (Commons.isRogersEnable() || Commons.isEcoShiftEnable()) {
+        if (Commons.isRogersEnable()) {
             getMainFeed(this, 1, getQuestionsApi);
         } else {
             getQuestionV1(this, 1, getQuestionsApi);
@@ -1174,7 +1090,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         if (deepLinkStr.contains("certificate_url=")) {
                             String questionId = deepLinkStr.split("certificate_url=", 2)[1];
 
-                            Intent intent = new Intent(RBCHomeScreen.this, WebViewActivity.class);
+                            Intent intent = new Intent(HomeScreen.this, WebViewActivity.class);
                             intent.putExtra("webview", 22);
                             intent.putExtra("url", questionId);
                             intent.putExtra("isDynamicLink", true);
@@ -1182,7 +1098,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                         } else if (deepLinkStr.contains("questionId=")) {
                             String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
-                            Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
+                            Intent intent = new Intent(HomeScreen.this, AnswersScreen.class);
                             intent.putExtra("isDynamicLink", true);
                             intent.putExtra("questionId", Integer.parseInt(questionId));
                             startActivity(intent);

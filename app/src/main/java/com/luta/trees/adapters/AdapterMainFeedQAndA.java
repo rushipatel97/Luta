@@ -33,7 +33,7 @@ import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.LikeApi;
@@ -50,7 +50,6 @@ import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.util.List;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -538,7 +537,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
                                 loading = false;
                                 pageNumber = pageNumber + 1;
 
-                                ((RBCHomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
+                                ((HomeScreen) context).usersuggestion(context, pageNumber, "usersuggestionLoadMore");
 
                             }
                         }

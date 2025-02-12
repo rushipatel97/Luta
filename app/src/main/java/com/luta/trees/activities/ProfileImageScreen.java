@@ -3,8 +3,6 @@ package com.luta.trees.activities;
 import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
 import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
-import static com.luta.trees.utils.Commons.demoVideoUrl;
-import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 
 import android.app.Dialog;
@@ -13,12 +11,10 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
-import android.os.Environment;
 import android.provider.MediaStore;
 import android.view.View;
 import android.view.Window;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
@@ -34,8 +30,6 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
-
-import java.util.Calendar;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.MultipartBody;
@@ -69,23 +63,12 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
-            if (!userInfoAdded) {*/
             if (Commons.isRogersEnable()) {
                 boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
                     Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                     startActivity(intent);
                     finish();
-                }
-            } else if (Commons.isEcoShiftEnable()) {
-                boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                if (!isOnBoardingQuestionComplete) {
-
-                    Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                    startActivity(intent);
-                    finish();
-                    return;
                 }
             } else {
                 boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
@@ -95,17 +78,6 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
                     finish();
                 }
             }
-            /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();*/
-
-            /*Intent intent = new Intent(this, ChooseYourInterest.class);
-            intent.putExtra("userModel", userModel);
-            intent.putExtra("isSignup", true);
-            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-            startActivity(intent);
-            finish();*/
         });
 
         userProfilePic = findViewById(R.id.userProfilePic);
@@ -224,36 +196,7 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
                         startActivity(intent);
                         finish();
                     }
-                } else if (Commons.isEcoShiftEnable()) {
-                    boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
-                    if (!isOnBoardingVideoComplete) {
-                        Intent intent = new Intent(this, VideoScreen.class);
-                        intent.putExtra("isFromOnBoarding", true);
-                        intent.putExtra("url", demoVideoUrlForEcoShift);
-                        startActivity(intent);
-                        finish();
-                        return;
-                    }
-
-                    boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
-                    if (!isOnBoardingQuestionComplete) {
-
-                        Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                        startActivity(intent);
-                        finish();
-                        return;
-                    }
                 }
-                /*Intent intent = new Intent(this, InterviewPreviewScreen.class);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();*/
-/*                Intent intent = new Intent(this, ChooseYourInterest.class);
-                intent.putExtra("userModel", userModel);
-                intent.putExtra("isSignup", true);
-                intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                startActivity(intent);
-                finish();*/
             } else {
                 setResult(RESULT_OK);
                 finish();

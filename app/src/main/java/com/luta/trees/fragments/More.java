@@ -1,7 +1,5 @@
 package com.luta.trees.fragments;
 
-import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
-
 import android.app.Dialog;
 import android.content.Intent;
 import android.net.Uri;
@@ -25,12 +23,11 @@ import com.bumptech.glide.Glide;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.luta.trees.R;
 import com.luta.trees.activities.AddCar;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.IntroScreens;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.RedeemHistoryScreen;
 import com.luta.trees.activities.UpdateProfile;
-import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.baseclass.BaseActivity;
@@ -44,7 +41,6 @@ public class More extends Fragment {
 
     private View view;
     private TextView userNameTextView;
-    private TextView userEmailTextView;
     private TextView addCarText;
     private UserModel userModel;
     private CircleImageView userImageView;
@@ -69,7 +65,6 @@ public class More extends Fragment {
         TextView referFriendTextView = view.findViewById(R.id.referFriendTextView);
         TextView editTextView = view.findViewById(R.id.editTextView);
         userNameTextView = view.findViewById(R.id.userNameTextView);
-        userEmailTextView = view.findViewById(R.id.userEmailTextView);
         RelativeLayout view2 = view.findViewById(R.id.view2);
         RelativeLayout view4 = view.findViewById(R.id.view4);
         RelativeLayout loginSignUpView = view.findViewById(R.id.loginSignUpView);
@@ -79,12 +74,8 @@ public class More extends Fragment {
         TextView logPermissionText = view.findViewById(R.id.logPermissionText);
         TextView redeemHistoryTextView = view.findViewById(R.id.redeemHistoryTextView);
         TextView myProfileText = view.findViewById(R.id.myProfileText);
-        View lineccccc = view.findViewById(R.id.lineccccc);
-        ImageView redeemHistoryIv = view.findViewById(R.id.redeemHistoryIv);
 
         logPermissionText.setOnClickListener(view -> {
-            //((RBCHomeScreen) getActivity()).requestGPermission()
-
             showDeleteAccount();
         });
 
@@ -97,25 +88,10 @@ public class More extends Fragment {
         });
 
         appTourTextView.setOnClickListener(view -> {
-            if (Commons.isEcoShiftEnable()) {
-                Intent intent = new Intent(getActivity(), VideoScreen.class);
-                intent.putExtra("isFromOnBoarding", true);
-                intent.putExtra("isFromMore", true);
-                intent.putExtra("url", demoVideoUrlForEcoShift);
-                startActivity(intent);
-            } else {
-                Intent intent = new Intent(getActivity(), IntroScreens.class);
-                intent.putExtra("isFromMore", true);
-                startActivity(intent);
-            }
-
+            Intent intent = new Intent(getActivity(), IntroScreens.class);
+            intent.putExtra("isFromMore", true);
+            startActivity(intent);
         });
-
-        if (Commons.isTreeCanadaEnable()) {
-            redeemHistoryTextView.setVisibility(View.GONE);
-            lineccccc.setVisibility(View.GONE);
-            redeemHistoryIv.setVisibility(View.GONE);
-        }
 
         redeemHistoryTextView.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), RedeemHistoryScreen.class);
@@ -150,21 +126,19 @@ public class More extends Fragment {
                 requireActivity().startActivityForResult(intent, 125);
             }
         });
-        if (!Commons.isEcoShiftEnable()) {
-            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            if (userId == 0) {
-                loginSignUpView.setVisibility(View.VISIBLE);
-                view2.setVisibility(View.GONE);
-                view4.setVisibility(View.GONE);
-                userInfoView.setVisibility(View.GONE);
-            } else {
-                loginSignUpView.setVisibility(View.GONE);
-                view2.setVisibility(View.VISIBLE);
-                view4.setVisibility(View.VISIBLE);
-                userInfoView.setVisibility(View.VISIBLE);
-            }
-        }
 
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        if (userId == 0) {
+            loginSignUpView.setVisibility(View.VISIBLE);
+            view2.setVisibility(View.GONE);
+            view4.setVisibility(View.GONE);
+            userInfoView.setVisibility(View.GONE);
+        } else {
+            loginSignUpView.setVisibility(View.GONE);
+            view2.setVisibility(View.VISIBLE);
+            view4.setVisibility(View.VISIBLE);
+            userInfoView.setVisibility(View.VISIBLE);
+        }
 
         referFriendTextView.setOnClickListener(view -> {
             if (getActivity() != null && !getActivity().isDestroyed()) {
@@ -289,12 +263,6 @@ public class More extends Fragment {
             if (userNameTextView != null) {
                 userNameTextView.setText(userName);
             }
-            if (Commons.isEcoShiftEnable()) {
-                String email = LutaPreferences.getInstance().getPref().getString(Commons.email, "");
-                if (userEmailTextView != null) {
-                    userEmailTextView.setText(email);
-                }
-            }
 
             String proficPic = LutaPreferences.getInstance().getPref().getString(Commons.profilepic, "");
             if (!getActivity().isDestroyed()) {
@@ -370,8 +338,8 @@ public class More extends Fragment {
 
             dialog.dismiss();
 
-            if (getActivity() != null && !getActivity().isDestroyed() && getActivity() instanceof RBCHomeScreen) {
-                ((RBCHomeScreen) getActivity()).changePassword(current, newConfirm);
+            if (getActivity() != null && !getActivity().isDestroyed() && getActivity() instanceof HomeScreen) {
+                ((HomeScreen) getActivity()).changePassword(current, newConfirm);
             }
         });
 

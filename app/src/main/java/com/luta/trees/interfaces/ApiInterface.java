@@ -8,7 +8,6 @@ import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
 import com.luta.trees.models.FlagPostModel;
@@ -38,12 +37,9 @@ import com.luta.trees.models.VincentricGasEvCostModel;
 import java.util.ArrayList;
 
 import okhttp3.MultipartBody;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.DELETE;
-import retrofit2.http.Field;
-import retrofit2.http.FormUrlEncoded;
 import retrofit2.http.GET;
 import retrofit2.http.Header;
 import retrofit2.http.Multipart;
@@ -74,8 +70,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> signUpApiCall(@Url String url, @Body UserModel userModel, @Header("applanguage") String applanguage);
+
     @POST
-    Call<JsonElement> signUpApiCall(@Url String url,@Header("Accesstoken") String authToken, @Body UserModel userModel, @Header("applanguage") String applanguage);
+    Call<JsonElement> signUpApiCall(@Url String url, @Header("Accesstoken") String authToken, @Body UserModel userModel, @Header("applanguage") String applanguage);
 
 
     @GET
@@ -161,8 +158,10 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> postDailyEngagement(@Url String url, @Body ArrayList<AverageEngagementModel> dailyEngagementModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
     @POST
     Call<JsonElement> postSurveyAnswer(@Url String url, @Body ArrayList<SurveyAnswerModel> surveyAnswerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
+
     @POST
     Call<JsonElement> postRecommendationAnswer(@Url String url, @Body RecommendationAnswerModel recommendationAnswerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
@@ -182,23 +181,7 @@ public interface ApiInterface {
     Call<JsonElement> postBagde(@Url String url, @Body BadgeModel answerModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
 
     @POST
-    Call<JsonElement> postEnbridgeCode(@Url String url, @Body ConnectWithHydroModel connectWithHydroModel, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
-
-    @POST
     Call<JsonElement> postServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
-    @FormUrlEncoded
-    @POST
-    Call<JsonElement> getEnbridgeToken(
-            @Url String url,
-            @Header("Authorization") String authorization,
-            @Field("grant_type") String grantType,
-            @Field("scope") String scope
-    );
-    @GET
-    Call<ResponseBody> getEnbrideAppInfo(
-            @Header("Authorization") String authorization,
-            @Url String url
-    );
 
     @GET
     Call<JsonElement> getServiceCall(@Url String url, @Body Object object, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);
@@ -233,12 +216,4 @@ public interface ApiInterface {
     @Multipart
     @POST("user/uploadimage")
     Call<JsonElement> uploadProof(@Part MultipartBody.Part file, @Header("Accesstoken") String header, @Header("applanguage") String applanguage);
-
-    @Multipart
-    @POST("iamapi/login")
-    Call<JsonElement> loginForOakVilleHydro(
-            @Part MultipartBody.Part username,
-            @Part MultipartBody.Part password,
-            @Part MultipartBody.Part clientId
-    );
 }

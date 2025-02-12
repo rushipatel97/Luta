@@ -7,7 +7,6 @@ import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.airGetApi;
 import static com.luta.trees.utils.Commons.automobileGetApi;
 import static com.luta.trees.utils.Commons.demoVideoUrl;
-import static com.luta.trees.utils.Commons.demoVideoUrlForEcoShift;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.furanceGetApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
@@ -19,7 +18,6 @@ import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.isFromCanada;
 import static com.luta.trees.utils.Commons.isRogersEnable;
 import static com.luta.trees.utils.Commons.listAlerts;
-import static com.luta.trees.utils.Commons.loginApiCallForOakVilleHydro;
 import static com.luta.trees.utils.Commons.newsLetterApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
 import static com.luta.trees.utils.Commons.store;
@@ -33,15 +31,11 @@ import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
 import android.net.ConnectivityManager;
 import android.net.Uri;
-import android.os.Build;
-import android.os.Environment;
-import android.os.Handler;
 import android.os.StrictMode;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
 import android.view.Window;
-import android.webkit.MimeTypeMap;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -64,11 +58,10 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.AskQuestionScreenV2;
 import com.luta.trees.activities.ChallengesDetailsScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
-import com.luta.trees.activities.RBCHomeScreen;
 import com.luta.trees.activities.VideoScreen;
-import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -80,7 +73,6 @@ import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.BadgeModel;
 import com.luta.trees.models.BlockUserModel;
 import com.luta.trees.models.BuyNowModel;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.DailyEngagementModel;
 import com.luta.trees.models.DeviceTokenModel;
 import com.luta.trees.models.FlagPostModel;
@@ -108,19 +100,13 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.models.VincentricGasEvCostModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
-import com.luta.trees.utils.MediaEntity;
-import com.luta.trees.utils.MimeType;
 import com.luta.trees.utils.ProgressDialog;
 
 import org.json.JSONException;
 import org.json.JSONObject;
-import org.w3c.dom.Document;
-import org.xml.sax.InputSource;
-import org.xml.sax.SAXException;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.StringReader;
 import java.net.InetAddress;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -128,14 +114,9 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 
-import javax.xml.parsers.DocumentBuilder;
-import javax.xml.parsers.DocumentBuilderFactory;
-import javax.xml.parsers.ParserConfigurationException;
-
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
 import okhttp3.RequestBody;
-import okhttp3.ResponseBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
@@ -357,33 +338,6 @@ public class BaseActivity extends AppCompatActivity {
             Call<JsonElement> call = apiService.postServiceCall("donation/buynow", buyNowModel, authToken, language);
             servicecall(context, call, tag);
 
-        }
-    }
-
-    public void updateHydro(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
-        if (context != null && !isDestroyed()) {
-            String language = Commons.getSystemLanguage();
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            Call<JsonElement> call = apiService.postServiceCall("UpdateHydroPermission", connectWithHydroModel, authToken, language);
-            servicecall(context, call, tag);
-        }
-    }
-
-    public void enbridgeTokenApi(Context context, String tag) {
-        if (context != null && !isDestroyed()) {
-            ApiInterface apiService = ApiClient.getClientForEnbridge().create(ApiInterface.class);
-            String encodedAuth = Commons.getEncodedAuth(Commons.client_id_enbridge, Commons.client_secret_enbridge);
-            Call<JsonElement> call = apiService.getEnbridgeToken("oauth2/default/v1/token", encodedAuth, "client_credentials", "FB=36_40");
-            servicecall(context, call, tag);
-        }
-    }
-
-    public void enbridgeAppInfoApi(Context context, String accessToken, String uriEndPoint, String tag) {
-        if (context != null && !isDestroyed()) {
-            ApiInterface apiService = ApiClient.getClientForEnbridge().create(ApiInterface.class);
-            Call<ResponseBody> call = apiService.getEnbrideAppInfo(accessToken, uriEndPoint);
-            servicecall2(context, call, tag);
         }
     }
 
@@ -1095,15 +1049,6 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
-    public void signInForOakVilleHydro(Context context, String userName, String password, String client_id, String tag) {
-        ApiInterface apiService = ApiClient.getClientForOakVilleHydro().create(ApiInterface.class);
-        MultipartBody.Part usernamePart = MultipartBody.Part.createFormData("username", userName);
-        MultipartBody.Part passwordPart = MultipartBody.Part.createFormData("password", password);
-        MultipartBody.Part clientIdPart = MultipartBody.Part.createFormData("client_id", client_id);
-        Call<JsonElement> call = apiService.loginForOakVilleHydro(usernamePart, passwordPart, clientIdPart);
-        servicecall(context, call, tag);
-    }
-
     public void forgotPasswordApiCall(Context context, String email_address, String tag) {
         if (context != null && !isDestroyed()) {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
@@ -1500,16 +1445,6 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.postBagde("user/badges", badgeModel, authToken, language);
-            servicecall(context, call, tag);
-        }
-    }
-
-    public void postEnbridgeCode(Context context, ConnectWithHydroModel connectWithHydroModel, String tag) {
-        if (context != null && !isDestroyed()) {
-            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
-            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
-            String language = Commons.getSystemLanguage();
-            Call<JsonElement> call = apiService.postEnbridgeCode("UpdateEnbridgeCode", connectWithHydroModel, authToken, language);
             servicecall(context, call, tag);
         }
     }
@@ -2121,30 +2056,22 @@ public class BaseActivity extends AppCompatActivity {
                         }
                         Log.e("errorCheck", "success: " + jsonElement.body() + "url" + jsonElement.raw());
                     } else {
-                        if (context != null && !((Activity) context).isDestroyed() && context instanceof RBCHomeScreen) {
-                            ((RBCHomeScreen) context).counter();
+                        if (context != null && !((Activity) context).isDestroyed() && context instanceof HomeScreen) {
+                            ((HomeScreen) context).counter();
                         }
 
                         try {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
-                                    if (tag.equals(loginApiCallForOakVilleHydro)) {
-                                        String message = jObjError.getString("message");
-                                        if (message != null) {
+                                    String message = jObjError.getString("msg");
+                                    if (message != null) {
+                                        if (message.startsWith("Sorry! no dealer")) {
+                                            showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
+                                        } else {
                                             showSnackbar(context, message, false);
                                         }
-                                    } else {
-                                        String message = jObjError.getString("msg");
-                                        if (message != null) {
-                                            if (message.startsWith("Sorry! no dealer")) {
-                                                showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
-                                            } else {
-                                                showSnackbar(context, message, false);
-                                            }
-                                        }
                                     }
-
                                 }
                             }
                         } catch (JSONException | IOException e) {
@@ -2157,83 +2084,6 @@ public class BaseActivity extends AppCompatActivity {
 
             @Override
             public void onFailure(@NonNull Call<JsonElement> call, @NonNull Throwable t) {
-                if (!((AppCompatActivity) context).isDestroyed()) {
-                    dismissDialog(context);
-                    Log.e("errorCheck", "onFailure: " + t.getMessage() + " call " + call.toString());
-                }
-            }
-        });
-    }
-
-    private void servicecall2(final Context context, Call<ResponseBody> call, final String tag) {
-        if (!isInternetAvailable(context)) {
-            if (!isDestroyed()) {
-                showMessage(NoInternetConnection);
-                return;
-            }
-        }
-        progressDialog = ProgressDialog.show(context);
-        call.enqueue(new Callback<ResponseBody>() {
-            @Override
-            public void onResponse(Call<ResponseBody> call, Response<ResponseBody> response) {
-                dismissDialog(context);
-
-                if (response.isSuccessful() && response.body() != null) {
-                    try {
-                        String responseBodyString = response.body().string();
-                        if (responseBodyString != null && !responseBodyString.isEmpty()) {
-                            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
-                            DocumentBuilder builder = factory.newDocumentBuilder();
-                            InputSource is = new InputSource(new StringReader(responseBodyString));
-                            Document doc = builder.parse(is);
-
-                            // Extract values from XML
-                            String clientId = doc.getElementsByTagName("espi:client_id").item(0).getTextContent();
-                            String responseType = doc.getElementsByTagName("espi:response_types").item(0).getTextContent();
-                            String scope = doc.getElementsByTagName("espi:scope").item(0).getTextContent(); // First scope only
-                            String redirectUri = doc.getElementsByTagName("espi:redirect_uri").item(0).getTextContent();
-
-                            // Create URL
-                            String state = "X";  // Static value as per your note
-                            String url = "https://myaccount.enbridgegas.com/green-button/sign-in" +
-                                    "?client_id=" + clientId +
-                                    "&response_type=" + responseType +
-                                    "&scope=" + scope +
-                                    "&redirect_uri=" + redirectUri +
-                                    "&state=" + state;
-
-                            Intent intent = new Intent(BaseActivity.this, WebViewActivity.class);
-                            intent.putExtra("webview", 9);
-                            intent.putExtra("hydro_customer_id", ((RBCHomeScreen) context).userModel.hydro_customer_id);
-                            intent.putExtra("url", url);
-                            startActivity(intent);
-
-                            ResponseInterface responseInterface = (ResponseInterface) context;
-                            responseInterface.success(new JsonElement() {
-                                @Override
-                                public JsonElement deepCopy() {
-                                    return null;
-                                }
-                            }, tag);
-
-                            Log.e("getUrl", "onResponse: " + url);
-                        }
-
-                    } catch (IOException e) {
-                        e.printStackTrace();
-                    } catch (ParserConfigurationException e) {
-                        throw new RuntimeException(e);
-                    } catch (SAXException e) {
-                        throw new RuntimeException(e);
-                    }
-                } else {
-                    Log.d("XML_RESPONSE", "Response Error: " + response.message());
-                }
-            }
-
-            @Override
-            public void onFailure(Call<ResponseBody> call, Throwable t) {
-                Log.e("XML_RESPONSE", "Request Failed", t);
                 if (!((AppCompatActivity) context).isDestroyed()) {
                     dismissDialog(context);
                     Log.e("errorCheck", "onFailure: " + t.getMessage() + " call " + call.toString());
@@ -2326,11 +2176,9 @@ public class BaseActivity extends AppCompatActivity {
         }
 
         LutaPreferences.getInstance().getEditor().putString(Commons.authToken, authToken).apply();
-        if (!Commons.isEcoShiftEnable()) {
-            LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
-            LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
-            LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
-        }
+        LutaPreferences.getInstance().getEditor().putString(Commons.userName, userModel.username).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.fullName, userModel.full_name).apply();
+        LutaPreferences.getInstance().getEditor().putString(Commons.email, userModel.email_address).apply();
 
         LutaPreferences.getInstance().getEditor().putInt(Commons.userId, userModel.id).apply();
         LutaPreferences.getInstance().getEditor().putString(Commons.air_mile_collector_number, userModel.air_mile_collector_number).apply();
@@ -2350,47 +2198,26 @@ public class BaseActivity extends AppCompatActivity {
 
 
             if (userModel.isUserCompletedOnBoardingQuestions == 0) {
-                /*if (BuildConfig.FLAVOR.equals("Rogers")) {
-                    Intent intent = new Intent(this, VideoScreen.class);
-                    intent.putExtra("url", demoVideoUrl);
-                    intent.putExtra("isFromOnBoarding", true);
-                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                    startActivity(intent);
-                    finish();
-
-                } else {*/
-                if (Commons.isTreeCanadaEnable()) {
-                    if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
-                        Intent intent = new Intent(this, ProfileImageScreen.class);
-                        intent.putExtra("userModel", userModel);
-                        intent.putExtra("isSignup", true);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
-                    } else {
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
-                        LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
-
-                        Intent intent = new Intent(this, RBCHomeScreen.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
-                        startActivity(intent);
-                        finish();
-                    }
-                } else {
+                if (userModel.boarding_step == 0 && userModel.province_territory_livein.equalsIgnoreCase("")) {
                     Intent intent = new Intent(this, ProfileImageScreen.class);
                     intent.putExtra("userModel", userModel);
                     intent.putExtra("isSignup", true);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                     finish();
+                } else {
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.acAdded, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.dailyGhgAdded, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.flightAdded, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.foodAdded, true).apply();
+
+                    Intent intent = new Intent(this, HomeScreen.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
                 }
-
-                //}
-
             } else {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.userInfoAdded, true).apply();
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.furnaceAdded, true).apply();
@@ -2402,25 +2229,15 @@ public class BaseActivity extends AppCompatActivity {
 
                 boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                 if (!isOnBoardingVideoComplete) {
-                    if (Commons.isEcoShiftEnable()) {
-                        Intent intent = new Intent(this, VideoScreen.class);
-                        intent.putExtra("isFromOnBoarding", true);
-                        intent.putExtra("url", demoVideoUrlForEcoShift);
-                        startActivity(intent);
-                        finish();
-                        return;
-                    } else {
-                        Intent intent = new Intent(this, VideoScreen.class);
-                        intent.putExtra("isFromOnBoarding", true);
-                        intent.putExtra("url", demoVideoUrl);
-                        startActivity(intent);
-                        finish();
-                        return;
-                    }
-
+                    Intent intent = new Intent(this, VideoScreen.class);
+                    intent.putExtra("isFromOnBoarding", true);
+                    intent.putExtra("url", demoVideoUrl);
+                    startActivity(intent);
+                    finish();
+                    return;
                 }
 
-                Intent intent = new Intent(this, RBCHomeScreen.class);
+                Intent intent = new Intent(this, HomeScreen.class);
                 intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                 startActivity(intent);
                 finish();
@@ -2494,7 +2311,7 @@ public class BaseActivity extends AppCompatActivity {
                     if (task.isSuccessful()) {
 
                         int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", getResources().getString(R.string.socialbutterfly), "3");
                         postUserBadges(this, badgeModel, "badgeModel");
 
                         sharePoints(this, questionUserId, "accesstoken");
@@ -2778,7 +2595,7 @@ public class BaseActivity extends AppCompatActivity {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
 
-                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", getResources().getString(R.string.socialbutterfly), "3");
                         postUserBadges(this, badgeModel, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();
@@ -2823,7 +2640,7 @@ public class BaseActivity extends AppCompatActivity {
                     progressDialog.dismiss();
                     if (task.isSuccessful()) {
 
-                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModel = new BadgeModel(0, userId, "Social Butterfly", getResources().getString(R.string.socialbutterfly), "3");
                         postUserBadges(this, badgeModel, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();

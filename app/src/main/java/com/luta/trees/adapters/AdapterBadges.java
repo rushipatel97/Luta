@@ -1,12 +1,7 @@
 package com.luta.trees.adapters;
 
-import static com.luta.trees.utils.Commons.androidPackage;
-import static com.luta.trees.utils.Commons.androidPlayStoreLink;
 import static com.luta.trees.utils.Commons.dynamicLinkCustomScheme;
 import static com.luta.trees.utils.Commons.getBadgeDescription;
-import static com.luta.trees.utils.Commons.iOSBundleId;
-import static com.luta.trees.utils.Commons.iOSFallBackUrl;
-import static com.luta.trees.utils.Commons.iOSStoreId;
 import static com.luta.trees.utils.Commons.isRogersEnable;
 
 import android.app.Activity;
@@ -131,7 +126,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
 
         ProgressDialog progressDialog = ProgressDialog.show(context);
         FirebaseDynamicLinks.getInstance().createDynamicLink()
-                .setLink(Uri.parse("https://treecanada.ca/carbon-calculator/app/inviteUser?uid=" + userId))
+                .setLink(Uri.parse("https://www.rogers.com/app/inviteUser?uid=" + userId))
                 .setDomainUriPrefix(context.getResources().getString(R.string.str_dynamic_link)) // Set parameters
                 .setSocialMetaTagParameters(
                         new DynamicLink.SocialMetaTagParameters.Builder()
@@ -160,7 +155,7 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
                         if (isRogersEnable()) {
                             message = context.getResources().getString(R.string.str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers);
                         }
-                        BadgeModel badgeModels = new BadgeModel(0, userId, context.getResources().getString(R.string.str_social_butterfly), "https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png", "3");
+                        BadgeModel badgeModels = new BadgeModel(0, userId, context.getResources().getString(R.string.str_social_butterfly), context.getResources().getString(R.string.socialbutterfly), "3");
                         ((OtherUserProfileScreen) context).postUserBadges(context, badgeModels, "badgeModel");
 
                         String shortLink = task.getResult().getShortLink().toString();

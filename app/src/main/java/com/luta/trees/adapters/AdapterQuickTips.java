@@ -63,7 +63,6 @@ public class AdapterQuickTips extends RecyclerView.Adapter<AdapterQuickTips.MyVi
             holder.connectNowText.setVisibility(View.GONE);
         }
         holder.connectNowText.setOnClickListener(v -> {
-            Commons.showConnectOakvillaDialog(context);
         });
 
     }

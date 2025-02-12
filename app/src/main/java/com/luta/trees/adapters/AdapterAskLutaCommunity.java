@@ -12,7 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
-import com.luta.trees.activities.RBCHomeScreen;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.SearchQuestionScreen;
 import com.luta.trees.models.QuestionModel;
 
@@ -55,8 +55,8 @@ public class AdapterAskLutaCommunity extends RecyclerView.Adapter<AdapterAskLuta
             Intent intent = new Intent(context, AnswersScreen.class);
             intent.putExtra("questionModel", questionModel);
             intent.putExtra("questionId", questionModel.id);
-            if (context instanceof RBCHomeScreen) {
-                ((RBCHomeScreen) context).startActivityForResult(intent, 112);
+            if (context instanceof HomeScreen) {
+                ((HomeScreen) context).startActivityForResult(intent, 112);
             } else {
                 ((SearchQuestionScreen) context).startActivityForResult(intent, 112);
             }

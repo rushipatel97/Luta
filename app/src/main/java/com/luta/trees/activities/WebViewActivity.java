@@ -2,10 +2,8 @@ package com.luta.trees.activities;
 
 import android.content.Intent;
 import android.graphics.Bitmap;
-import android.net.Uri;
 import android.os.Bundle;
 import android.os.StrictMode;
-import android.util.Log;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.CookieManager;
@@ -17,21 +15,14 @@ import android.widget.TextView;
 import com.bumptech.glide.Glide;
 import com.github.barteksc.pdfviewer.PDFView;
 import com.google.gson.JsonElement;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
-import com.luta.trees.utils.LutaPreferences;
 
-import java.io.IOException;
-import java.io.InputStream;
-import java.net.URI;
-import java.net.URISyntaxException;
-import java.net.URL;
 import java.util.HashMap;
-import java.util.Map;
 
 public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
@@ -62,8 +53,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         int titleTextValue = intent.getIntExtra("webview", 0);
 
         boolean isSSOLogin = getIntent().getBooleanExtra("isSSOLogin", false);
-        boolean isSignupForEcoShift = getIntent().getBooleanExtra("isSignupForEcoShift", false);
-        boolean isForgotPassword = getIntent().getBooleanExtra("isForgotPassword", false);
 
         if (isSSOLogin) {
             pdfView.setVisibility(View.GONE);
@@ -84,7 +73,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
 
-                    if (url.contains("https://rogersapp.lutaapp.com/sso/ssoredirect.php?accessToken=")) {
+                    if (url.contains(BuildConfig.BASE_URL_WEBVIEW + "sso/ssoredirect.php?accessToken=")) {
 
                         String cookies = CookieManager.getInstance().getCookie(url);
                         HashMap<String, String> keyValuePairs = new HashMap<>();
@@ -96,8 +85,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                                 keyValuePairs.put(keyValue[0], keyValue[1]);
                             }
                         }
-
-                        // Printing the extracted keys
 
                         String accessTokenStr = "";
                         String emailAddress = "";
@@ -138,42 +125,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                             }
                         }
 
-
-                        /*String[] department = url.split("department=");
-
-                        String[] split = url.split("emailaddress=");
-                        String emailAddress = split[1].split("&displayname=", 2)[0];
-                        String displayname = url.split("&displayname=")[1].split("&department=")[0];
-                        String[] departmentArr = department[1].split("&officelocation=");
-                        String[] officeLocation = url.split("officelocation=");
-
-                        String departmentStr = "";
-                        if (departmentArr.length != 0) {
-                            departmentStr = departmentArr[0];
-                        }
-                        String accessTokenStr = "";
-
-                        String officeLocationStr = "";
-                        if (officeLocation.length > 1) {
-                            officeLocationStr = officeLocation[1];
-                        }
-                        accessTokenStr = getAccessTokenFromUrl(url);*/
-                       /* try {
-                            URI uri = new URI(url);
-                            String query = uri.getQuery();
-                            Map<String, String> queryPairs = new HashMap<>();
-                            String[] pairs = query.split("&");
-                            for (String pair : pairs) {
-                                int idx = pair.indexOf("=");
-                                queryPairs.put(pair.substring(0, idx), pair.substring(idx + 1));
-                            }
-                            accessTokenStr = queryPairs.get("accessToken");
-                        } catch (URISyntaxException e) {
-                            e.printStackTrace();
-                        }*/
-                        /*if (displayname.contains("%20")) {
-                            displayname.replace("%20", " ");
-                        }*/
                         UserModel userModel = new UserModel();
                         userModel.username = displayname;
                         userModel.full_name = displayname;
@@ -193,51 +144,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     }
                 }
             });
-            myWebView.loadUrl("https://rogersapp.lutaapp.com/sso/login.php");
-        } else if (isSignupForEcoShift) {
-            pdfView.setVisibility(View.GONE);
-            myWebView.setVisibility(View.VISIBLE);
-
-            titleText.setText(getString(R.string.signupwithoakville));
-
-            myWebView.getSettings().setJavaScriptEnabled(true);
-            myWebView.setWebViewClient(new WebViewClient() {
-
-                @Override
-                public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                    super.onPageStarted(view, url, favicon);
-                }
-
-                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                @Override
-                public void onPageFinished(WebView view, String url) {
-                    super.onPageFinished(view, url);
-
-                }
-            });
-            myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/registration-form");
-        } else if (isForgotPassword) {
-            pdfView.setVisibility(View.GONE);
-            myWebView.setVisibility(View.VISIBLE);
-
-            titleText.setText(getString(R.string.forgot_password));
-
-            myWebView.getSettings().setJavaScriptEnabled(true);
-            myWebView.setWebViewClient(new WebViewClient() {
-
-                @Override
-                public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                    super.onPageStarted(view, url, favicon);
-                }
-
-                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                @Override
-                public void onPageFinished(WebView view, String url) {
-                    super.onPageFinished(view, url);
-
-                }
-            });
-            myWebView.loadUrl("https://myaccount.oakvillehydro.com/page/login");
+            myWebView.loadUrl(BuildConfig.BASE_URL_WEBVIEW + "sso/login.php");
         } else if (titleTextValue == 3 || titleTextValue == 8 || titleTextValue == 5 || titleTextValue == 6 || titleTextValue == 7 || titleTextValue == 21) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
@@ -248,9 +155,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 }
             });
         } else {
-            /*myWebView.setVisibility(View.GONE);
-            pdfView.setVisibility(View.VISIBLE);*/
-
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
 
@@ -267,164 +171,79 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
 
         if (titleTextValue == 1) {
             titleText.setText(getString(R.string.privacy_policy_title));
-            /*myWebView.setInitialScale(1);
-            myWebView.getSettings().setLoadWithOverviewMode(true);
-            myWebView.getSettings().setUseWideViewPort(true);
-            myWebView.getSettings().setJavaScriptEnabled(true);
-            //myWebView.loadUrl("https://carboncalculator.lutaapp.com/public/privacypolicy");
-            myWebView.loadUrl("https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf");*/
 
             pdfView.setVisibility(View.VISIBLE);
             myWebView.setVisibility(View.GONE);
 
-            try {
-                if (Commons.isRogersEnable()) {
-                    pdfView.setVisibility(View.GONE);
-                    myWebView.setVisibility(View.VISIBLE);
+            if (Commons.isRogersEnable()) {
+                pdfView.setVisibility(View.GONE);
+                myWebView.setVisibility(View.VISIBLE);
 
-                    String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/privacypolicy";
-                    if (language.equalsIgnoreCase("fr")) {
-                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                        url = "https://rogersapp.lutaapp.com/privacypolicy";
-                    }
-                   /* InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();*/
-                    myWebView.getSettings().setJavaScriptEnabled(true);
-                    myWebView.setWebViewClient(new WebViewClient() {
-
-                        @Override
-                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                            super.onPageStarted(view, url, favicon);
-                        }
-
-                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                        @Override
-                        public void onPageFinished(WebView view, String url) {
-                            super.onPageFinished(view, url);
-
-                        }
-                    });
-
-                    myWebView.loadUrl(url);
-                } else if (Commons.isEcoShiftEnable()) {
-                    pdfView.setVisibility(View.GONE);
-                    myWebView.setVisibility(View.VISIBLE);
-
-                    String language = Commons.getSystemLanguage();
-                    String url = "https://www.oakvillehydro.com/privacy";
-                    if (language.equalsIgnoreCase("fr")) {
-                        url = "https://www.oakvillehydro.com/privacy";
-                    }
-
-                    titleText.setText(getString(R.string.privacy_policy));
-
-                    myWebView.getSettings().setJavaScriptEnabled(true);
-                    myWebView.setWebViewClient(new WebViewClient() {
-
-                        @Override
-                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                            super.onPageStarted(view, url, favicon);
-                        }
-
-                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                        @Override
-                        public void onPageFinished(WebView view, String url) {
-                            super.onPageFinished(view, url);
-
-                        }
-                    });
-
-                    myWebView.loadUrl(url);
-                } else {
-                    String language = Commons.getSystemLanguage();
-                    String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
-                    if (language.equalsIgnoreCase("fr")) {
-                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                        url = "https://treecanada.lutaapp.com/privacy_policy_TC_app_(14-July-23)_FR.pdf";
-                    }
-                    InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();
+                String language = Commons.getSystemLanguage();
+                String url = BuildConfig.BASE_URL_WEBVIEW + "privacypolicy";
+                if (language.equalsIgnoreCase("fr")) {
+                    url = BuildConfig.BASE_URL_WEBVIEW + "privacypolicy";
                 }
 
+                myWebView.getSettings().setJavaScriptEnabled(true);
+                myWebView.setWebViewClient(new WebViewClient() {
 
-            } catch (IOException e) {
-                e.printStackTrace();
+                    @Override
+                    public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                        super.onPageStarted(view, url, favicon);
+                    }
+
+                    //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
+                    @Override
+                    public void onPageFinished(WebView view, String url) {
+                        super.onPageFinished(view, url);
+
+                    }
+                });
+
+                myWebView.loadUrl(url);
             }
         } else if (titleTextValue == 2) {
             titleText.setText(getString(R.string.terms_conditions_title));
-            /*myWebView.setInitialScale(1);
-            myWebView.getSettings().setLoadWithOverviewMode(true);
-            myWebView.getSettings().setUseWideViewPort(true);
-            myWebView.getSettings().setJavaScriptEnabled(true);
-            myWebView.loadUrl("https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf");*/
 
             pdfView.setVisibility(View.VISIBLE);
             myWebView.setVisibility(View.GONE);
 
-            try {
-                if (Commons.isRogersEnable()) {
-                    pdfView.setVisibility(View.GONE);
-                    myWebView.setVisibility(View.VISIBLE);
+            if (Commons.isRogersEnable()) {
+                pdfView.setVisibility(View.GONE);
+                myWebView.setVisibility(View.VISIBLE);
 
-                    String language = Commons.getSystemLanguage();
-                    String url = "https://rogersapp.lutaapp.com/termscondition";
-                    if (language.equalsIgnoreCase("fr")) {
-                        url = "https://rogersapp.lutaapp.com/termscondition";
-                    }
-                   /* InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();*/
-                    myWebView.getSettings().setJavaScriptEnabled(true);
-                    myWebView.setWebViewClient(new WebViewClient() {
-
-                        @Override
-                        public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                            super.onPageStarted(view, url, favicon);
-                        }
-
-                        //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                        @Override
-                        public void onPageFinished(WebView view, String url) {
-                            super.onPageFinished(view, url);
-
-                        }
-                    });
-
-                    myWebView.loadUrl(url);
-                } else {
-                    String language = Commons.getSystemLanguage();
-                    String url = "https://treecanada.lutaapp.com/Terms_of_Use_TC_app_(14_July_23).pdf";
-                    if (language.equalsIgnoreCase("fr")) {
-                        url = "https://treecanada.lutaapp.com/terms_of_use_TC_app_(14-July-23)_FR.pdf";
-                    }
-                    InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();
+                String language = Commons.getSystemLanguage();
+                String url = BuildConfig.BASE_URL_WEBVIEW + "termscondition";
+                if (language.equalsIgnoreCase("fr")) {
+                    url = BuildConfig.BASE_URL_WEBVIEW + "termscondition";
                 }
+                myWebView.getSettings().setJavaScriptEnabled(true);
+                myWebView.setWebViewClient(new WebViewClient() {
 
-            } catch (IOException e) {
-                e.printStackTrace();
+                    @Override
+                    public void onPageStarted(WebView view, String url, Bitmap favicon) {
+                        super.onPageStarted(view, url, favicon);
+                    }
+
+                    @Override
+                    public void onPageFinished(WebView view, String url) {
+                        super.onPageFinished(view, url);
+
+                    }
+                });
+
+                myWebView.loadUrl(url);
             }
         } else if (titleTextValue == 3) {
             titleText.setText(getString(R.string.faqs_title));
             myWebView.getSettings().setJavaScriptEnabled(true);
-            if (Commons.isEcoShiftEnable()) {
-                myWebView.loadUrl("https://ecoshift.lutaapp.com/faq");
+            String language = Commons.getSystemLanguage();
+            if (language.equalsIgnoreCase("fr")) {
+                myWebView.loadUrl(BuildConfig.BASE_URL_WEBVIEW + "faq_french");
             } else {
-                //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
-                String language = Commons.getSystemLanguage();
-                if (language.equalsIgnoreCase("fr")) {
-                /*if (ApiClient.BASE_URL.contains("betatesting")) {
-                    myWebView.loadUrl("https://dev.weisetechdev.com/betatesting/public/faq_french");
-                } else if (ApiClient.BASE_URL.contains("lutatreecanada")) {
-                    myWebView.loadUrl("https://dev.weisetechdev.com/lutatreecanada/public/faq_french");
-                }*/
-                    myWebView.loadUrl("https://treecanada.lutaapp.com/faq_french");
-                } else {
-                    myWebView.loadUrl("https://treecanada.lutaapp.com/faq");
-                }
+                myWebView.loadUrl(BuildConfig.BASE_URL_WEBVIEW + "faq");
             }
-
-
         } else if (titleTextValue == 5) {
             titleText.setText(getString(R.string.str_deals_promotions));
             myWebView.getSettings().setJavaScriptEnabled(true);
@@ -435,7 +254,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             myWebView.loadUrl("https://ev.plugndrive.ca/");
         } else if (titleTextValue == 4) {
             titleText.setText(getString(R.string.termsAndCondiTitle));
-            myWebView.loadUrl("http://drive.google.com/viewerng/viewer?embedded=true&url=https://treecanada.lutaapp.com/public/rewards_terms_and_conditions_V1.pdf");
+            myWebView.loadUrl(getResources().getString(R.string.rewardspdf));
         } else if (titleTextValue == 24) {
             titleText.setText(getString(R.string.contest));
             pdfView.setVisibility(View.VISIBLE);
@@ -456,45 +275,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         } else if (titleTextValue == 21) {
             titleText.setText(getString(R.string.plant_trees));
             myWebView.getSettings().setJavaScriptEnabled(true);
-            //myWebView.loadUrl("https://shop.lutaapp.com/products/one-tree-planted");
             myWebView.loadUrl("https://shop.lutaapp.com/products/tree-canada-national-greening-program");
-        } else if (titleTextValue == 9) {
-            pdfView.setVisibility(View.GONE);
-            myWebView.setVisibility(View.VISIBLE);
-
-            titleText.setText(getString(R.string.str_enbridge));
-            String url = getIntent().getStringExtra("url");
-            myWebView.getSettings().setJavaScriptEnabled(true);
-            myWebView.setWebViewClient(new WebViewClient() {
-
-                @Override
-                public void onPageStarted(WebView view, String url, Bitmap favicon) {
-                    super.onPageStarted(view, url, favicon);
-                }
-
-                //add this line to Hide pop-out tool bar of pdfview in pagLoadFinish
-                @Override
-                public void onPageFinished(WebView view, String url) {
-                    super.onPageFinished(view, url);
-                    //url="https://ecoshift.lutaapp.com/redirect?code=ieJ_KcYTybRYXOiIaMaW4t7mkklaFL2yuQ4mKVW5-AE&state=X";
-
-                    if (url.contains("https://ecoshift.lutaapp.com/redirect?code=")) {
-                        String code = getEnbridgeCodeUrl(url);
-                        if (!code.isEmpty()) {
-                            int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-                            String customerId = getIntent().getStringExtra("hydro_customer_id");
-                            ConnectWithHydroModel connectWithHydroModel = new ConnectWithHydroModel();
-                            connectWithHydroModel.enbridge_customer_code = code;
-                            connectWithHydroModel.hydro_customer_id = customerId;
-                            connectWithHydroModel.hasEnbridgePermission = "1";
-                            connectWithHydroModel.fkUserId = userId;
-
-                            postEnbridgeCode(WebViewActivity.this, connectWithHydroModel, "postEnbridgeCode");
-                        }
-                    }
-                }
-            });
-            myWebView.loadUrl(url);
         } else if (titleTextValue == 22) {
             titleText.setText(getString(R.string.certificate));
             String url = getIntent().getStringExtra("url");
@@ -505,28 +286,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             if (!getIntent().getBooleanExtra("isDynamicLink", false)) {
                 shareTextView.setVisibility(View.VISIBLE);
             }
-
             Glide.with(this).load(url).into(imageView);
-
-            /*new Handler(Looper.getMainLooper()).postDelayed((Runnable) () -> {
-                try {
-                    InputStream input = new URL(url).openStream();
-                    pdfView.fromStream(input).load();
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }, 100);*/
         }
-    }
-
-    private String getAccessTokenFromUrl(String url) {
-        Uri uri = Uri.parse(url);
-        return uri.getQueryParameter("accessToken");
-    }
-
-    private String getEnbridgeCodeUrl(String url) {
-        Uri uri = Uri.parse(url);
-        return uri.getQueryParameter("code");
     }
 
     @Override
@@ -547,15 +308,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase("SignupApiCall")) {
-
             parseLoginSignup(this, jsonElement, true);
-
-          /*  Intent intent = new Intent(WebViewActivity.this, OnBoardingQuestionsScreen.class);
-            intent.putExtra("isFromOnBoarding", true);
-            startActivity(intent);
-            finishAffinity();*/
-        } else if (apiTag.equalsIgnoreCase("postEnbridgeCode")) {
-            finish();
         }
     }
 }

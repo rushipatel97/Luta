@@ -11,21 +11,11 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.luta.trees.R;
-import com.luta.trees.adapters.SlidingImage_Adapter;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
-import com.tbuonomo.viewpagerdotsindicator.DotsIndicator;
-
-import java.util.ArrayList;
-import java.util.Arrays;
-
-import pl.pzienowicz.autoscrollviewpager.AutoScrollViewPager;
 
 public class WelcomeScreen extends AppCompatActivity {
 
-    private ArrayList<Integer> ImagesArray = new ArrayList<>();
-    private Integer[] IMAGES = {R.drawable.icon_one, R.drawable.icon_two};
-    private Integer[] IMAGESForEcoShift = {R.drawable.solar_login_ic, R.drawable.icon_two};
     private String deepLinkStr = "";
 
     @Override
@@ -72,12 +62,10 @@ public class WelcomeScreen extends AppCompatActivity {
     private void setIds() {
         TextView newUserButton = findViewById(R.id.newUserButton);
         TextView exitingUserButton = findViewById(R.id.existingUserButton);
-        DotsIndicator dotsIndicator = findViewById(R.id.dots_indicator);
         TextView footprintText = findViewById(R.id.footprintText);
         TextView yourToolTextView = findViewById(R.id.yourToolTextView);
         TextView esgEngager = findViewById(R.id.esgEngager);
         ImageView lutaText = findViewById(R.id.lutaText);
-        AutoScrollViewPager viewPager = findViewById(R.id.topImageView);
 
         String text = "<font color=#0150A5>" + getString(R.string.energy) + "</font> <font color=#000000>&</font> <font color=#0150A5>" + getString(R.string.ghg_footprint) + "</font>";
         footprintText.setText(Html.fromHtml(text));
@@ -85,7 +73,7 @@ public class WelcomeScreen extends AppCompatActivity {
         if (!Commons.isRogersEnable()) {
             esgEngager.setVisibility(View.GONE);
         }
-        if (!Commons.isRogersEnable() && !Commons.isEcoShiftEnable()) {
+        if (!Commons.isRogersEnable()) {
             exitingUserButton.setVisibility(View.VISIBLE);
             yourToolTextView.setVisibility(View.VISIBLE);
         }
@@ -96,51 +84,24 @@ public class WelcomeScreen extends AppCompatActivity {
             lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         newUserButton.setOnClickListener(view -> {
+            Intent intent;
             if (Commons.isRogersEnable()) {
-                Intent intent = new Intent(this, WebViewActivity.class);
+                intent = new Intent(this, WebViewActivity.class);
                 intent.putExtra("isSSOLogin", true);
-                startActivity(intent);
-            } else if (Commons.isEcoShiftEnable()) {
-               /* LutaPreferences.getInstance().getEditor().putString(Commons.authToken, "7d3d756ea1b107aace2618eae2750e98").apply();
-                Intent intent = new Intent(this, OnBoardingIntroActivity.class);
-                startActivity(intent);*/
-                Intent intent = new Intent(this, LoginScreen.class);
-                startActivity(intent);
             } else {
-                Intent intent = new Intent(this, SignUpScreen.class);
-                startActivity(intent);
+                intent = new Intent(this, SignUpScreen.class);
             }
-            /*Intent intent = new Intent(this, SignUpScreen.class);
-            startActivity(intent);*/
+            startActivity(intent);
         });
 
         exitingUserButton.setOnClickListener(view -> {
-            if (Commons.isEcoShiftEnable()) {
-                Intent intent = new Intent(this, WebViewActivity.class);
-                intent.putExtra("isSignupForEcoShift", true);
-                startActivity(intent);
-            } else if (Commons.isRogersEnable()) {
-                Intent intent = new Intent(this, SignUpScreen.class);
-                startActivity(intent);
+            Intent intent;
+            if (Commons.isRogersEnable()) {
+                intent = new Intent(this, SignUpScreen.class);
             } else {
-                Intent intent = new Intent(this, LoginScreen.class);
-                startActivity(intent);
+                intent = new Intent(this, LoginScreen.class);
             }
-
-           /* Intent intent = new Intent(this, LoginScreen.class);
-            startActivity(intent);*/
+            startActivity(intent);
         });
-
-        if (Commons.isEcoShiftEnable()) {
-            viewPager.startAutoScroll();
-            viewPager.setInterval(4000);
-
-            ImagesArray.addAll(Arrays.asList(IMAGESForEcoShift));
-
-            viewPager.setAdapter(new SlidingImage_Adapter(this, ImagesArray));
-            dotsIndicator.setViewPager(viewPager);
-        }
-
-
     }
 }

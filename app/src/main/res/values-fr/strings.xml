@@ -1,9 +1,7 @@
 <resources>
-    <!-- <string name="app_name">Suivi du carbone d’Arbres Canada</string>-->
     <string name="app_name">Suivi du carbone</string>
     <string name="app_name2">Suivi du carbone</string>
     <string name="app_name_app">Suivi du carbone application</string>
-    <string name="app_name_come">Une façon amusante d’en apprendre davantage sur l’action climatique et de gagner des prix ! Rejoignez-moi sur l\'application Arbres Canada Traqueur de carbone</string>
     <string name="app_name_come_rogers">Venez me rejoindre sur Rogers carbone</string>
     <string name="start_your">Commencer votre</string>
     <string name="next">Suivant</string>
@@ -348,7 +346,6 @@
     <string name="share_friends">Partager</string>
     <string name="selectcar1">Sélectionner Voiture à essence</string>
     <string name="selectcar2">Sélectionner VE/VHER</string>
-    <string name="dynamic_link_planted_trees">Je viens de planter des arbres grâce à l’application Suivi du carbone d’Arbres Canada. C’était rapide, facile et abordable et cela contribuera àfaire changer les choses. Essayez-la!</string>
     <string name="dynamic_link_planted_trees_rogers">Je viens de planter des arbres grâce à l’application Rogers. C’était rapide, facile et abordable et cela contribuera àfaire changer les choses. Essayez-la!</string>
     <string name="your_current_car">Votre voiture actuelle</string>
     <string name="new_gasoline_car">Nouvelle voiture à essence</string>
@@ -473,17 +470,6 @@
     <string name="search_by_name">Rechercher par nom</string>
     <string name="str_enter_tree_qty">Entrer la quantité d’arbres</string>
     <string name="start_text">Commencer</string>
-    <string name="confirm_location">L’application Suivi du carbone d’Arbres Canada collecte des
-    données de
-    localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
-    de l’utilisateur ou de l’utilisatrice en voiture, en transport en commun, à pied et à vélo
-    lorsque
-    l’application est fermée ou qu’elle n’est pas en cours d’utilisation. Pour valider
-    automatiquement
-    les émissions quotidiennes liées à vos déplacements, vous pouvez autoriser l’application à
-    accéder à votre localisation. Cette application n’enregistre pas votre localisation à d’autres
-    fins
-    que le calcul de vos émissions de carbone.</string>
     <string name="confirm_location_rogers">L’application Rogers collecte des
     données de
     localisation pour faciliter le calcul automatique de l’impact environnemental des déplacements
@@ -510,8 +496,6 @@
     <string name="str_heat_home_que">Comment chauffez-vous votre domicile?</string>
     <string name="signup_verify">Vérification du compte Le courriel de vérification a été envoyé.
     Vous trouverez le lien de vérification dans vos courriels.</string>
-    <string name="my_actions_plant_trees">Suivi du carbone d’Arbres Canada est ravi d’avoir planté 1
-    arbre en votre nom pour commencer à réduire votre impact.</string>
     <string name="verify_account">Vérification du compte</string>
     <string name="verify_account_message">Le courriel de vérification a été envoyé. Vous trouverez
     le lien de vérification dans vos courriels. Vérifiez également vos dossiers de courrier
@@ -864,11 +848,8 @@
     <string name="str_if_you_block_the_user_you_will_not_see_their_posts_follow_them_or_make_groups_with_them_do_you_want_to_block_the_user">Si vous bloquez cette personne, vous ne pourrez plus voir ses publications, la suivre ou l’ajouter à des groupes. Voulez-vous bloquer cette personne?</string>
     <string name="str_social_butterfly">Papillon social</string>
     <string name="str_i_earned_a">"J’ai obtenu un "</string>
-    <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges">" badge. Joignez-vous à moi sur l’application Suivi du carbone d’Arbres Canada pour recevoir de superbes badges.\n"</string>
     <string name="str_badge_come_join_me_on_tree_canada_carbon_tracker_to_get_amazing_badges_rogers">" badge. Joignez-vous à moi sur l’application Rogers pour recevoir de superbes badges.\n"</string>
     <string name="str_are_you_sure_you_want_to_delete_this">"Voulez-vous vraiment supprimer cet élément? "</string>
-    <string name="str_from_tree_canada_carbon_tracker_user">De : Utilisateur de Suivi du carbone d’Arbres Canada</string>
-    <string name="str_from_tree_canada_carbon_tracker_user_rogers">De : Utilisateur Rogers d’Arbres Canada</string>
     <string name="str_send_mail">Envoyer un message</string>
     <string name="str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers">Merci d’avoir répondu au questionnaire initial. Si nécessaire, vous pouvez modifier vos réponses initiales via les indicateurs de suivi du carbone dans l’écran principal Impact.</string>
     <string name="str_okay">OK</string>
@@ -986,7 +967,6 @@
     <string name="str_all_values_are_of_annual_ghg_emissions">Toutes les valeurs correspondent aux émissions annuelles de GES</string>
     <string name="str_days">Jours : </string>
     <string name="invite">Inviter</string>
-    <string name="donation_info">Un reçu officiel de don aux fins de limpôt sur le revenu sera émis par Arbres Canada pour les dons de 20 $ ou plus.</string>
 
     <string name="str_rogers_esg_impact_repor">Rapport ESG/Impact de Rogers</string>
     <string name="str_rogers_esg_impact_report_highlights">Faits saillants du rapport ESG/Impact de Rogers</string>
@@ -998,7 +978,7 @@
     <string name="str_knowledge_test">Test de connaissance</string>
     <string name="str_ready_next">Je suis prêt/Suivant</string>
     <string name="str_send_email">Envoyer un e-mail</string>
-    <string name="str_video_info">Bienvenue sur lapplication EcoShift. Une application pour vous aider à en savoir plus sur votre opportunité de transition énergétique.</string>
+    <string name="str_video_info">Bienvenue sur lapplication Rogers. Une application pour vous aider à en savoir plus sur votre opportunité de transition énergétique.</string>
     <string name="str_join">Rejoindre</string>
     <string name="str_ongoing_challenges">En cours</string>
     <string name="str_challenges">Défis</string>
@@ -1006,7 +986,6 @@
     <string name="str_participants">Participantes</string>
     <string name="str_no_challenges">Aucun défi disponible!</string>
     <string name="str_no_participants">Aucun participant disponible!</string>
-    <string name="str_dynamic_link_share_img">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/1705904291treeCanadaFrenchLogo.png</string>
     <string name="str_incentives">Des incitations</string>
     <string name="str_no_of_days">Nombre de jours</string>
     <string name="str_challenge_day">Jour %s de mon défi</string>
