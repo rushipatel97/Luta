@@ -62,6 +62,7 @@ import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.LoginScreen;
 import com.luta.trees.activities.ProfileImageScreen;
 import com.luta.trees.activities.VideoScreen;
+import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.interfaces.ApiInterface;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -2066,7 +2067,10 @@ public class BaseActivity extends AppCompatActivity {
                                 if (jObjError != null) {
                                     String message = jObjError.getString("msg");
                                     if (message != null) {
-                                        if (message.startsWith("Sorry! no dealer")) {
+
+                                        if (message.equalsIgnoreCase("For security reasons, you were logged out. Please log back in.")){
+                                            logout(message);
+                                        } else if (message.startsWith("Sorry! no dealer")) {
                                             showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
                                         } else {
                                             showSnackbar(context, message, false);
@@ -2090,6 +2094,32 @@ public class BaseActivity extends AppCompatActivity {
                 }
             }
         });
+    }
+
+    private void logout(String message){
+        AlertDialog.Builder builder = new AlertDialog.Builder(this);
+        builder.setMessage(message)
+                .setCancelable(false)
+                .setPositiveButton(getString(R.string.ok), (dialog, id) -> {
+                    dialog.dismiss();
+
+                    try {
+                        FirebaseMessaging.getInstance().deleteToken();
+                    } catch (Exception e) {
+                        e.printStackTrace();
+                    }
+
+                    LutaPreferences.getInstance().getEditor().clear().apply();
+
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.isIntroScreenSeen, true).apply();
+
+                    Intent intent = new Intent(this, WelcomeScreen.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+                    startActivity(intent);
+                    finish();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
     }
 
     public void dismissDialog(Context context) {
