@@ -7,6 +7,7 @@ import android.os.StrictMode;
 import android.view.KeyEvent;
 import android.view.View;
 import android.webkit.CookieManager;
+import android.webkit.WebStorage;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.ImageView;
@@ -57,6 +58,19 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         if (isSSOLogin) {
             pdfView.setVisibility(View.GONE);
             myWebView.setVisibility(View.VISIBLE);
+
+            // Clear cache
+            myWebView.clearCache(true);
+
+            // Clear cookies
+            CookieManager cookieManager = CookieManager.getInstance();
+            cookieManager.removeAllCookies(null);
+            cookieManager.flush();
+
+            // Clear WebView data (like local storage, database)
+            myWebView.clearHistory();
+            myWebView.clearFormData();
+            WebStorage.getInstance().deleteAllData();
 
             titleText.setText(getString(R.string.loginwithRogers));
 

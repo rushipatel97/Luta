@@ -2112,6 +2112,7 @@ public class BaseActivity extends AppCompatActivity {
                     LutaPreferences.getInstance().getEditor().clear().apply();
 
                     LutaPreferences.getInstance().getEditor().putBoolean(Commons.isIntroScreenSeen, true).apply();
+                    LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
 
                     Intent intent = new Intent(this, WelcomeScreen.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);

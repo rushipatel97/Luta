@@ -20,6 +20,7 @@ import com.luta.trees.activities.CommunityLeaderboard;
 import com.luta.trees.activities.ContestsScreen;
 import com.luta.trees.activities.DailyGHGAutomated;
 import com.luta.trees.activities.DonationsScreen;
+import com.luta.trees.activities.EcoChampionPointsScreen;
 import com.luta.trees.activities.LeaderboardV1;
 import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.UserModel;
@@ -57,6 +58,7 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel111 = view.findViewById(R.id.rel111);
         RelativeLayout rel5 = view.findViewById(R.id.rel5);
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
+        RelativeLayout relEcoChampionPoints = view.findViewById(R.id.relEcoChampionPoints);
         RelativeLayout mainHomeScreen = view.findViewById(R.id.mainHomeScreen);
 
         mainHomeScreen.setVisibility(View.VISIBLE);
@@ -109,6 +111,11 @@ public class HomeV1 extends Fragment {
         rel111.setOnClickListener(view -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
             startActivity(intent);
+        });
+
+        relEcoChampionPoints.setOnClickListener(view -> {
+            Intent intent = new Intent(getActivity(), EcoChampionPointsScreen.class);
+            getActivity().startActivityForResult(intent, 114);
         });
     }
 
