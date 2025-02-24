@@ -185,11 +185,12 @@ public class AskV1 extends Fragment {
     public void setMainFeedAdapter(ArrayList<MainFeedModel> mainFeedModels, UserModel userModel) {
         this.userModel = userModel;
 
-        if (mainFeedModels.isEmpty()) {
+        noDataFoundTv.setVisibility(View.GONE);
+        /*if (mainFeedModels.isEmpty()) {
             noDataFoundTv.setVisibility(View.VISIBLE);
         } else {
             noDataFoundTv.setVisibility(View.GONE);
-        }
+        }*/
 
         if (mainFeedModels.size() > 0) {
             mainFeedModels.add(1, new MainFeedModel());

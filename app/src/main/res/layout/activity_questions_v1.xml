@@ -131,7 +131,7 @@
                     android:maxWidth="190dp"
                     android:minHeight="35dp"
                     android:paddingTop="4dp"
-                    android:text="@string/str_quizzes"
+                    android:text="@string/str_quizzes_win"
                     android:textColor="@color/black"
                     android:textSize="16dp" />
             </RelativeLayout>
