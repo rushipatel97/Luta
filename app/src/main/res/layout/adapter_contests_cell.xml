@@ -38,9 +38,24 @@
             android:layout_toEndOf="@+id/imageView"
             android:fontFamily="@font/poppins_bold"
             android:gravity="center|start"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:layout_toStartOf="@+id/infoImageView"
             android:text="@string/str_moody_march_quizy"
             android:textColor="@color/appColor"
             android:textSize="18dp" />
+
+        <ImageView
+            android:id="@+id/infoImageView"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:layout_marginTop="10dp"
+            android:paddingHorizontal="5dp"
+            android:visibility="gone"
+            android:src="@drawable/information"
+            android:layout_marginEnd="5dp"
+            android:layout_alignParentEnd="true"
+            android:gravity="center|start" />
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/linearLayout1"

@@ -1,12 +1,18 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.showDialogWithTitle;
+
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.text.Layout;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewTreeObserver;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -18,6 +24,7 @@ import com.google.gson.Gson;
 import com.luta.trees.R;
 import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
+import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.ChallengesModel;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
@@ -32,6 +39,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     static class MyViewHolder extends RecyclerView.ViewHolder {
         private final RoundedImageView imageView;
         private final TextView titleTextView;
+        private final ImageView infoImageView;
         private final SocialTextView descriptionTextView;
         private final AppCompatButton interestedButton;
 
@@ -41,6 +49,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             titleTextView = view.findViewById(R.id.titleTextView);
             descriptionTextView = view.findViewById(R.id.descriptionTextView);
             interestedButton = view.findViewById(R.id.interestedButton);
+            infoImageView = view.findViewById(R.id.infoImageView);
         }
     }
 
@@ -61,14 +70,31 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         ChallengesModel challengesModel = models.get(position);
 
         Glide.with(context).load(challengesModel.challenge_cover_image).into(holder.imageView);
-
         holder.titleTextView.setText(challengesModel.challenge_name);
+
+        holder.titleTextView.post(() -> {
+            // Check if the TextView has been laid out
+            int textViewWidth = holder.titleTextView.getWidth();
+            int textWidth = (int) holder.titleTextView.getPaint().measureText(holder.titleTextView.getText().toString());
+
+            // If the text width is greater than the available width, show the ImageView
+            if (textWidth > textViewWidth) {
+                holder.infoImageView.setVisibility(View.VISIBLE);
+            } else {
+                holder.infoImageView.setVisibility(View.GONE);
+            }
+        });
+
+        holder.infoImageView.setOnClickListener(view -> {
+            showDialogWithTitle(challengesModel.challenge_name, "Challenge Name", context);
+        });
+
         holder.descriptionTextView.setText(challengesModel.challenge_description);
         holder.descriptionTextView.setLinkText(challengesModel.challenge_description);
 
         holder.descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
-                context.startActivity(browserIntent);
+            Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
+            context.startActivity(browserIntent);
         });
 
         if (challengesModel.status.equalsIgnoreCase("0")) {

@@ -1,10 +1,13 @@
 package com.luta.trees.adapters;
 
+import static com.luta.trees.utils.Commons.showDialogWithTitle;
+
 import android.content.Context;
 import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -37,6 +40,7 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         private TextView titleTextView3;
         private TextView titleTextView4;
         private TextView titleTextView;
+        private ImageView infoImageView;
         private AppCompatButton startContestButton;
         private AppCompatButton viewLeaderBoardButton;
         private RelativeLayout rankingLinearLayout;
@@ -56,6 +60,7 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
             startBoardButton = view.findViewById(R.id.startBoardButton);
             viewLeaderBoardButton = view.findViewById(R.id.viewLeaderBoardButton);
             rankingLinearLayout = view.findViewById(R.id.rankingLinearLayout);
+            infoImageView = view.findViewById(R.id.infoImageView);
         }
     }
 
@@ -79,6 +84,24 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
         Glide.with(context).load(contestModel.contest_image).into(holder.imageView);
 
         holder.titleTextView.setText(contestModel.contest_name);
+
+        holder.titleTextView.post(() -> {
+            // Check if the TextView has been laid out
+            int textViewWidth = holder.titleTextView.getWidth();
+            int textWidth = (int) holder.titleTextView.getPaint().measureText(holder.titleTextView.getText().toString());
+
+            // If the text width is greater than the available width, show the ImageView
+            if (textWidth > textViewWidth) {
+                holder.infoImageView.setVisibility(View.VISIBLE);
+            } else {
+                holder.infoImageView.setVisibility(View.GONE);
+            }
+        });
+
+        holder.infoImageView.setOnClickListener(view -> {
+            showDialogWithTitle(contestModel.contest_name, "Quiz Name", context);
+        });
+
         holder.titleTextView1.setText(contestModel.prize);
 
         if (contestModel.rank == 0) {

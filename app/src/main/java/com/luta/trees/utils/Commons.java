@@ -33,10 +33,12 @@ import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
+import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -44,6 +46,7 @@ import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.ImageScreen;
 import com.luta.trees.activities.HomeScreen;
+import com.luta.trees.activities.WelcomeScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.database.AppDatabase;
 import com.luta.trees.entities.DetectTrip;
@@ -1191,4 +1194,15 @@ public class Commons {
         return filePath;
     }
 
+    public static void showDialogWithTitle(String title, String module, Context context){
+        AlertDialog.Builder builder = new AlertDialog.Builder(context);
+        builder.setTitle(module)
+        .setMessage(title)
+                .setCancelable(false)
+                .setPositiveButton("Ok", (dialog, id) -> {
+                    dialog.dismiss();
+                });
+        AlertDialog alert = builder.create();
+        alert.show();
+    }
 }

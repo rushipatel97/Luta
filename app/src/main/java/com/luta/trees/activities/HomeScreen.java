@@ -585,11 +585,15 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
         } else if (apiTag.equalsIgnoreCase("yearTodate")) {
             yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
-
+            if (!yeartodateModels.isEmpty()) {
+                yeartodateModel = yeartodateModels.get(0);
+            }
             counter();
         } else if (apiTag.equalsIgnoreCase("yearTodateRefresh")) {
             yeartodateModels = YeartodateModel.getYearToDateList(jsonElement);
-
+            if (!yeartodateModels.isEmpty()) {
+                yeartodateModel = yeartodateModels.get(0);
+            }
             if (impactFrag != null && impactFrag.isAdded()) {
                 impactFrag.setData(yeartodateModels);
             }

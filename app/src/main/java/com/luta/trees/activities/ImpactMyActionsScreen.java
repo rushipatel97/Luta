@@ -90,8 +90,24 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         refreshUser = getIntent().getBooleanExtra("refreshUser", false);
         netImpactValue = getIntent().getStringExtra("netImpactValue");
         totalImpactValue = getIntent().getStringExtra("totalImpactValue");
-        totalImpactTextView.setText(totalImpactValue);
-        netImpactTextView.setText(netImpactValue);
+
+        if (totalImpactValue == null) {
+            double totalImpact = getNetImpact();
+            totalImpactValue = String.valueOf(totalImpact);
+            totalImpactTextView.setText((int) Math.ceil((totalImpact))  + getString(R.string.kg));
+        } else {
+            totalImpactTextView.setText(totalImpactValue);
+        }
+
+        if (netImpactValue == null)  {
+            if (yeartodateModel != null) {
+                double netImpact = Double.parseDouble(totalImpactValue) - Double.parseDouble(yeartodateModel.tree_saving);
+                netImpactTextView.setText((int) Math.ceil((netImpact))  + getString(R.string.kg));
+            }
+        } else {
+            netImpactTextView.setText(netImpactValue);
+        }
+
         setYearToDate();
 
         imageView1.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo_plant_tree));
@@ -403,5 +419,38 @@ public class ImpactMyActionsScreen extends BaseActivity implements ResponseInter
         changePwBottomSheet.setCancelable(true);
         changePwBottomSheet.setContentView(bottomSheetView);
         changePwBottomSheet.show();
+    }
+
+    private Double getNetImpact() {
+        if (yeartodateModel != null) {
+            double acSavings = 0;
+            double furnaceSavings = 0;
+            double treeSavings = 0;
+            double foodSavings = 0;
+            double flightSavings = 0;
+
+            if (!yeartodateModel.ac_co2_consumption.equalsIgnoreCase("")) {
+                acSavings = Math.ceil(Double.parseDouble(yeartodateModel.ac_co2_consumption));
+            }
+
+            if (!yeartodateModel.furance_co2_consumption.equalsIgnoreCase("")) {
+                furnaceSavings = Math.ceil(Double.parseDouble(yeartodateModel.furance_co2_consumption));
+            }
+
+            if (!yeartodateModel.daily_average_communte_co2_consumption.equalsIgnoreCase("")) {
+                treeSavings = Math.ceil(Double.parseDouble(yeartodateModel.daily_average_communte_co2_consumption));
+            }
+
+            if (!yeartodateModel.food_co2_consumption.equalsIgnoreCase("")) {
+                foodSavings = Math.ceil(Double.parseDouble(yeartodateModel.food_co2_consumption));
+            }
+
+            if (!yeartodateModel.air_travel_co2_consumption.equalsIgnoreCase("")) {
+                flightSavings = Math.ceil(Double.parseDouble(yeartodateModel.air_travel_co2_consumption));
+            }
+
+            return acSavings + furnaceSavings + treeSavings + foodSavings + flightSavings;
+        }
+        return 0.0;
     }
 }
