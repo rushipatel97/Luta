@@ -108,6 +108,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             String challengesModelJson = gson.toJson(challengesModel);
             Intent intent = new Intent(context, ChallengesDetailsScreen.class);
             intent.putExtra("challengesModel", challengesModelJson);
+            intent.putExtra("isFromChallengeFeed", true);
             context.startActivity(intent);
         });
     }
