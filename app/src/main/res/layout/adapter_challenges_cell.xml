@@ -58,10 +58,12 @@
                 android:paddingHorizontal="5dp"
                 android:visibility="gone"
                 android:src="@drawable/information"
+                android:tint="@color/appColor"
                 android:layout_centerVertical="true"
                 android:layout_marginEnd="5dp"
                 android:layout_alignParentEnd="true"
-                android:gravity="center|start" />
+                android:gravity="center|start"
+                app:tint="@color/appColor" />
         </RelativeLayout>
 
         <com.tylersuehr.socialtextview.SocialTextView

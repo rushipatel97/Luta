@@ -52,10 +52,12 @@
             android:layout_marginTop="10dp"
             android:paddingHorizontal="5dp"
             android:visibility="gone"
+            android:tint="@color/appColor"
             android:src="@drawable/information"
             android:layout_marginEnd="5dp"
             android:layout_alignParentEnd="true"
-            android:gravity="center|start" />
+            android:gravity="center|start"
+            app:tint="@color/appColor" />
 
         <androidx.appcompat.widget.LinearLayoutCompat
             android:id="@+id/linearLayout1"

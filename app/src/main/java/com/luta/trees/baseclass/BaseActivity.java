@@ -127,6 +127,7 @@ public class BaseActivity extends AppCompatActivity {
     private ProgressDialog progressDialog;
     public static final String MULTIPART_FORM_DATA = "multipart/form-data";
     public int filter = 1;
+    private boolean isLogoutDialogShown = false;
     //AirConditionAudit
 
     public void getAirConditionAudit(Context context, String tag) {
@@ -2068,7 +2069,7 @@ public class BaseActivity extends AppCompatActivity {
                                     String message = jObjError.getString("msg");
                                     if (message != null) {
 
-                                        if (message.equalsIgnoreCase("For security reasons, you were logged out. Please log back in.")){
+                                        if (message.equalsIgnoreCase("For security reasons, you were logged out. Please log back in.")) {
                                             logout(message);
                                         } else if (message.startsWith("Sorry! no dealer")) {
                                             showSnackbar(context, context.getString(R.string.provide_valid_postal), false);
@@ -2096,7 +2097,14 @@ public class BaseActivity extends AppCompatActivity {
         });
     }
 
-    private void logout(String message){
+    private void logout(String message) {
+
+        if (isLogoutDialogShown) {
+            return;
+        }
+
+        isLogoutDialogShown = true;
+
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
         builder.setMessage(message)
                 .setCancelable(false)
