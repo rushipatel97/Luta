@@ -554,6 +554,7 @@
     <string name="str_create_group">Créer un groupe</string>
     <string name="str_edit">Modifier</string>
     <string name="str_comments">Commentaires</string>
+    <string name="str_comments_photos">Partagez votre participation au défi avec un commentaire ou une photo!</string>
     <string name="str_sort">Trier :</string>
     <string name="str_most_recent">Plus récent</string>
     <string name="str_annual_ghg_emissions">Émissions annuelles de GES</string>

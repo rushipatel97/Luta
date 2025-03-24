@@ -471,9 +471,9 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="16dp"
                 android:layout_marginEnd="10dp"
-                android:fontFamily="@font/poppins_regular"
-                android:text="@string/str_comments"
-                android:textColor="#353635"
+                android:fontFamily="@font/poppins_semibold"
+                android:text="@string/str_comments_photos"
+                android:textColor="@color/appColor"
                 android:textFontWeight="700"
                 android:textSize="15dp" />
 
