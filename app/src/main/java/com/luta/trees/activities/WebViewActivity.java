@@ -254,7 +254,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     String language = Commons.getSystemLanguage();
                     String url = "https://rogersapp.lutaapp.com/privacypolicy";
                     if (language.equalsIgnoreCase("fr")) {
-                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
                         url = "https://rogersapp.lutaapp.com/privacypolicy";
                     }
                    /* InputStream input = new URL(url).openStream();
@@ -310,7 +309,6 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                     String language = Commons.getSystemLanguage();
                     String url = "https://treecanada.lutaapp.com/Privacy_Policy_TC_app_(14_July_23).pdf";
                     if (language.equalsIgnoreCase("fr")) {
-                        //url = "https://dev.weisetechdev.com/lutatreecanada/public/privacy_policy_TC_app_(14-July-23)_FR.pdf";
                         url = "https://treecanada.lutaapp.com/privacy_policy_TC_app_(14-July-23)_FR.pdf";
                     }
                     InputStream input = new URL(url).openStream();
@@ -398,14 +396,8 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 });
                 myWebView.loadUrl("https://ecoshift.lutaapp.com/faq");
             } else {
-                //myWebView.loadUrl("http://dev.weisetechdev.com/luta/public/faq");
                 String language = Commons.getSystemLanguage();
                 if (language.equalsIgnoreCase("fr")) {
-                /*if (ApiClient.BASE_URL.contains("betatesting")) {
-                    myWebView.loadUrl("https://dev.weisetechdev.com/betatesting/public/faq_french");
-                } else if (ApiClient.BASE_URL.contains("lutatreecanada")) {
-                    myWebView.loadUrl("https://dev.weisetechdev.com/lutatreecanada/public/faq_french");
-                }*/
                     myWebView.loadUrl("https://treecanada.lutaapp.com/faq_french");
                 } else {
                     myWebView.loadUrl("https://treecanada.lutaapp.com/faq");

@@ -11,12 +11,10 @@ import retrofit2.converter.simplexml.SimpleXmlConverterFactory;
 
 public class ApiClient {
 
-    public static final String BASE_URL = "https://dev.weisetechdev.com/lutatreecanada/public/api/"; // Local
     public static final String BASE_URLFORENBRIDGE = "https://api.enbridgegas.com/"; // Live
     //public static final String BASE_URLForOakVilleHydro = "https://iamapi-dot-oakvillehydro-myaccount-qa.appspot.com/"; // Local
     public static final String BASE_URLForOakVilleHydro = "https://iamapi-dot-oakvillehydro-myaccount-prod.appspot.com/"; // Live
 
-    // public static final String BASE_URL = "https://dev.weisetechdev.com/betatesting/public/api/"; // BetaSever
     //public static final String BASE_URL = "https://treecanada.lutaapp.com/api/"; // Live
     //old private static final String BASE_URL = "http://18.222.130.174/api/";
     //public static final String BASE_URL = "https://api.lutaapp.com/api/";
