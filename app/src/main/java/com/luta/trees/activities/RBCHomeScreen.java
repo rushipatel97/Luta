@@ -5,7 +5,6 @@ import static com.luta.trees.services.LocationService.TAG;
 import static com.luta.trees.utils.Commons.NOTIFICATION_PERMISSION_REQUEST_CODE;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
-import static com.luta.trees.utils.Commons.checkActivityPermission;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.getFlight;
@@ -61,8 +60,6 @@ import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
-import com.luta.trees.adapters.AdapterFeedQAndA;
-import com.luta.trees.adapters.AdapterMainFeedQAndA;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.AskV1;
 import com.luta.trees.fragments.HomeV1;
@@ -74,7 +71,6 @@ import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.CarbonNeutralModel;
-import com.luta.trees.models.ConnectWithHydroModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -97,12 +93,19 @@ import org.json.JSONObject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser,
-        LikeApi {
+public class RBCHomeScreen extends BaseActivity implements ResponseInterface, AdapterConnections.FollowUser, LikeApi {
+    public AutoMobileAuditModel autoMobileAuditModel;
+    public AirConditionAuditModel airConditionAuditModel;
+    public FurnaceAuditModel furnaceAuditModel;
+    public YeartodateModel yeartodateModel;
+    public UserModel userModel;
+    public boolean isResourcesTab = false;
+    public boolean isEditInterests = false;
+    public boolean isInterestUpdated = false;
     private ProgressDialog progressDialog;
     private NonSwipeableViewPager viewPager;
     private int position = 1;
-    private int prevPosition = 1;
+    private final int prevPosition = 1;
     private ImageView lastItem;
     private ImageView homeTab, rewardsTab, resourceTab, moreTab;
     private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon, searchIcon2;
@@ -118,18 +121,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
     private boolean isCarbonNeutralComplete = false;
     private int unread = 0;
     private int totalApiCount = 12;
-    public AutoMobileAuditModel autoMobileAuditModel;
-    public AirConditionAuditModel airConditionAuditModel;
     private ArrayList<AverageEngagementModel> averageEngagementModels = new ArrayList<>();
-    public FurnaceAuditModel furnaceAuditModel;
-    public YeartodateModel yeartodateModel;
-    public UserModel userModel;
     private ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private ArrayList<MainFeedModel> mainFeedModels = new ArrayList<>();
-    public boolean isResourcesTab = false;
-    public boolean isEditInterests = false;
-    public boolean isInterestUpdated = false;
-
     private ArrayList<FoodModel> foodModels = new ArrayList<>();
     private CarbonNeutralModel carbonNeutralModel;
     private ArrayList<FlightModel> flightModels = new ArrayList<>();
@@ -165,16 +159,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void requestNotificationPermission() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(
-                    this,
-                    Manifest.permission.POST_NOTIFICATIONS
-            ) != PackageManager.PERMISSION_GRANTED) {
+            if (ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
 
-                ActivityCompat.requestPermissions(
-                        this,
-                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
-                        NOTIFICATION_PERMISSION_REQUEST_CODE
-                );
+                ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, NOTIFICATION_PERMISSION_REQUEST_CODE);
             }
         }
     }
@@ -518,11 +505,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                 LutaPreferences.getInstance().getEditor().putString(Commons.postalCode, userModel.postalcode).apply();
                 LutaPreferences.getInstance().getEditor().putString(Commons.province, userModel.province_territory_livein).apply();
 
-                if (userModel.province_territory_livein.contains("live in Canada")) {
-                    Commons.setBoolean(Commons.isFromCanada, false);
-                } else {
-                    Commons.setBoolean(Commons.isFromCanada, true);
-                }
+                Commons.setBoolean(Commons.isFromCanada, !userModel.province_territory_livein.contains("live in Canada"));
             }
 
             if (isInterestUpdated) {
@@ -730,34 +713,6 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         likeQuestionAnswer(this, likeModel, "");
     }
 
-    private static class ViewPagerAdapter extends FragmentPagerAdapter {
-        private final List<Fragment> mFragmentList = new ArrayList<>();
-
-        private ViewPagerAdapter(FragmentManager manager) {
-            super(manager);
-        }
-
-        @NonNull
-        @Override
-        public Fragment getItem(int position) {
-            return mFragmentList.get(position);
-        }
-
-        @Override
-        public int getCount() {
-            return mFragmentList.size();
-        }
-
-        void addFragment(Fragment fragment) {
-            mFragmentList.add(fragment);
-        }
-
-        @Override
-        public CharSequence getPageTitle(int position) {
-            return null;
-        }
-    }
-
     private void setViewPager(ViewPager viewPager) {
         home = new HomeV1();
         impactFrag = new Impact();
@@ -860,23 +815,27 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     more.setView(userModel);
                 }
 
-                if (impactFrag != null && impactFrag.isAdded()) {
-                    impactFrag.setAc(airConditionAuditModel);
-                    impactFrag.setFurnace(furnaceAuditModel);
-                    impactFrag.setData(yeartodateModels);
-                    impactFrag.setUser(userModel);
-                    if (Commons.isEcoShiftEnable()) {
-                        if (userModel.hasHydroPermission == null) {
-                            userModel.hasHydroPermission = "0";
+                try {
+                    if (impactFrag != null && impactFrag.isAdded()) {
+                        impactFrag.setAc(airConditionAuditModel);
+                        impactFrag.setFurnace(furnaceAuditModel);
+                        impactFrag.setData(yeartodateModels);
+                        impactFrag.setUser(userModel);
+                        if (Commons.isEcoShiftEnable()) {
+                            if (userModel.hasHydroPermission == null) {
+                                userModel.hasHydroPermission = "0";
+                            }
+                            if (userModel.hasEnbridgePermission == null) {
+                                userModel.hasEnbridgePermission = "0";
+                            }
+                            impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
                         }
-                        if (userModel.hasEnbridgePermission == null) {
-                            userModel.hasEnbridgePermission = "0";
-                        }
-                        impactFrag.setGreenButtonData(userModel.hasHydroPermission, userModel.hasEnbridgePermission);
-                    }
 
-                    impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
-                    impactFrag.setCarbonNeutral(carbonNeutralModel);
+                        impactFrag.setVisibilityForFoodFLight(foodModels, flightModels);
+                        impactFrag.setCarbonNeutral(carbonNeutralModel);
+                    }
+                } catch (Exception e) {
+
                 }
 
                 if (home != null && home.isAdded()) {
@@ -908,8 +867,7 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
                     }
                 }
 
-                if (getIntent().getBooleanExtra("fromNotification", false) &&
-                        getIntent().getBooleanExtra("notifyType", false)) {
+                if (getIntent().getBooleanExtra("fromNotification", false) && getIntent().getBooleanExtra("notifyType", false)) {
                     String notification_id = getIntent().getStringExtra("notification_id");
 
                     String type = getIntent().getStringExtra("type");
@@ -1191,34 +1149,31 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         getContestCount(this, "getContestCount");
         getUserRecommendation(this, "getUserRecommendation");
 
-        FirebaseDynamicLinks.getInstance()
-                .getDynamicLink(getIntent())
-                .addOnSuccessListener(this, pendingDynamicLinkData -> {
-                    // Get deep link from result (may be null if no link is found)
-                    if (pendingDynamicLinkData != null) {
-                        String deepLinkStr = pendingDynamicLinkData.getLink().toString();
+        FirebaseDynamicLinks.getInstance().getDynamicLink(getIntent()).addOnSuccessListener(this, pendingDynamicLinkData -> {
+            // Get deep link from result (may be null if no link is found)
+            if (pendingDynamicLinkData != null) {
+                String deepLinkStr = pendingDynamicLinkData.getLink().toString();
 
-                        if (deepLinkStr.contains("certificate_url=")) {
-                            String questionId = deepLinkStr.split("certificate_url=", 2)[1];
+                if (deepLinkStr.contains("certificate_url=")) {
+                    String questionId = deepLinkStr.split("certificate_url=", 2)[1];
 
-                            Intent intent = new Intent(RBCHomeScreen.this, WebViewActivity.class);
-                            intent.putExtra("webview", 22);
-                            intent.putExtra("url", questionId);
-                            intent.putExtra("isDynamicLink", true);
-                            startActivity(intent);
-                        } else if (deepLinkStr.contains("questionId=")) {
-                            String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
+                    Intent intent = new Intent(RBCHomeScreen.this, WebViewActivity.class);
+                    intent.putExtra("webview", 22);
+                    intent.putExtra("url", questionId);
+                    intent.putExtra("isDynamicLink", true);
+                    startActivity(intent);
+                } else if (deepLinkStr.contains("questionId=")) {
+                    String questionId = deepLinkStr.split("questionId=", 2)[1].split("&answerId=", 2)[0];
 
-                            Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
-                            intent.putExtra("isDynamicLink", true);
-                            intent.putExtra("questionId", Integer.parseInt(questionId));
-                            startActivity(intent);
-                        }
-                    }
-                })
-                .addOnFailureListener(this, e -> {
+                    Intent intent = new Intent(RBCHomeScreen.this, AnswersScreen.class);
+                    intent.putExtra("isDynamicLink", true);
+                    intent.putExtra("questionId", Integer.parseInt(questionId));
+                    startActivity(intent);
+                }
+            }
+        }).addOnFailureListener(this, e -> {
 
-                });
+        });
     }
 
     public void changePassword(String current, String newConfirm) {
@@ -1357,65 +1312,25 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
                 List<ActivityTransition> transitions = new ArrayList<>();
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.IN_VEHICLE)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.IN_VEHICLE).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.IN_VEHICLE)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.IN_VEHICLE).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.WALKING)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.WALKING).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.WALKING)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.WALKING).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.RUNNING)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.RUNNING).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.RUNNING)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.RUNNING).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.ON_BICYCLE)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.ON_BICYCLE).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.ON_BICYCLE)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.ON_BICYCLE).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.STILL)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.STILL).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_ENTER).build());
 
-                transitions.add(
-                        new ActivityTransition.Builder()
-                                .setActivityType(DetectedActivity.STILL)
-                                .setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT)
-                                .build());
+                transitions.add(new ActivityTransition.Builder().setActivityType(DetectedActivity.STILL).setActivityTransition(ActivityTransition.ACTIVITY_TRANSITION_EXIT).build());
 
                 ActivityTransitionRequest request = new ActivityTransitionRequest(transitions);
 
@@ -1445,11 +1360,9 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void showDialogForFirstTimeVisit() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getString(R.string.str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers))
-                .setCancelable(false)
-                .setPositiveButton(getString(R.string.str_okay), (dialog, id) -> {
-                    dialog.dismiss();
-                });
+        builder.setMessage(getString(R.string.str_thank_you_for_taking_the_interview_if_needed_you_can_change_your_initial_responses_through_the_carbon_trackers)).setCancelable(false).setPositiveButton(getString(R.string.str_okay), (dialog, id) -> {
+            dialog.dismiss();
+        });
         AlertDialog alert = builder.create();
         alert.show();
     }
@@ -1461,18 +1374,42 @@ public class RBCHomeScreen extends BaseActivity implements ResponseInterface, Ad
         Task<Void> task = ActivityRecognition.getClient(getAppContext()).requestActivityTransitionUpdates(request, myPendingIntent);
         Log.d(TAG, "ENTEREDENTEREDENTERED ");
 
-        task.addOnSuccessListener(
-                result -> {
-                    Log.d(TAG, "ENTEREDENTEREDENTERED " + result);
-                }
-        );
+        task.addOnSuccessListener(result -> {
+            Log.d(TAG, "ENTEREDENTEREDENTERED " + result);
+        });
 
-        task.addOnFailureListener(
-                e -> {
-                    Log.d(TAG, e.getLocalizedMessage());
-                    // Handle error
-                }
-        );
+        task.addOnFailureListener(e -> {
+            Log.d(TAG, e.getLocalizedMessage());
+            // Handle error
+        });
 
+    }
+
+    private static class ViewPagerAdapter extends FragmentPagerAdapter {
+        private final List<Fragment> mFragmentList = new ArrayList<>();
+
+        private ViewPagerAdapter(FragmentManager manager) {
+            super(manager);
+        }
+
+        @NonNull
+        @Override
+        public Fragment getItem(int position) {
+            return mFragmentList.get(position);
+        }
+
+        @Override
+        public int getCount() {
+            return mFragmentList.size();
+        }
+
+        void addFragment(Fragment fragment) {
+            mFragmentList.add(fragment);
+        }
+
+        @Override
+        public CharSequence getPageTitle(int position) {
+            return null;
+        }
     }
 }
