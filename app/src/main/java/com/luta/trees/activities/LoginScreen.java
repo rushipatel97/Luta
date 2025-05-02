@@ -16,6 +16,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import com.google.gson.JsonElement;
+import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.adapters.SlidingImage_Adapter;
 import com.luta.trees.baseclass.BaseActivity;
@@ -142,6 +143,7 @@ public class LoginScreen extends BaseActivity implements ResponseInterface {
                 return;
             }
             if (Commons.isEcoShiftEnable()) {
+                System.out.println(BuildConfig.BASE_URL);
                 //signInForOakVilleHydro(this, "login_success@test.com", "Tester1234!", "oebApp", loginApiCallForOakVilleHydro);
                 signInForOakVilleHydro(this, emailStr, passwordStr, "ecoshift", loginApiCallForOakVilleHydro);
 

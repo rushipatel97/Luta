@@ -83,7 +83,8 @@ android {
             // Set the base URL for Rogers
             //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
             //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
-            buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+         //   buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+            buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Live Server
         }
         Ecoshift {
            /* Old Password : ecoshift@1710
@@ -93,8 +94,8 @@ android {
 
             dimension 'Luta'
             applicationId 'com.oakvillehydro.ecoshift'
-            versionCode 6
-            versionName '1.0.5'
+            versionCode 7
+            versionName '1.0.6'
             targetSdk 34
             minSdk 23
 
