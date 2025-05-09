@@ -22,13 +22,14 @@ import android.text.Editable;
 import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.View;
 import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.ListPopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
@@ -47,12 +48,11 @@ import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterChallengesComments;
-import com.luta.trees.adapters.AdapterComments;
 import com.luta.trees.adapters.AdapterImages;
+import com.luta.trees.adapters.SearchUserAdapter;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AddChallengesModel;
-import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.LikeModel;
@@ -72,8 +72,10 @@ import java.util.concurrent.TimeUnit;
 
 import okhttp3.MultipartBody;
 
-public class ChallengesDetailsScreen extends BaseActivity implements ResponseInterface, AdapterChallengesComments.LikeApiAnswer, AdapterChallengesComments.ReplyComment,
-        AdapterChallengesComments.ReportUser, AdapterChallengesComments.DeleteAnswer {
+public class ChallengesDetailsScreen extends BaseActivity implements ResponseInterface, AdapterChallengesComments.LikeApiAnswer, AdapterChallengesComments.ReplyComment, AdapterChallengesComments.ReportUser, AdapterChallengesComments.DeleteAnswer {
+    private final HashMap<Uri, String> urisVideo = new HashMap<>();
+    private final HashMap<String, String> hashurls = new HashMap<>();
+    private final HashMap<String, String> fullurls = new HashMap<>();
     private ImageView shareIv;
     private TextView challengesNameTv;
     private TextView startDateTextView;
@@ -101,7 +103,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ImageView sendImageView;
     private int apiCounter = 0;
     private ArrayList<Uri> uris = new ArrayList<>();
-    private HashMap<Uri, String> urisVideo = new HashMap<>();
     private RecyclerView recyclerViewForComments;
     private RecyclerView imagesRecyclerView;
     private RelativeLayout replyRelativeLayout;
@@ -110,15 +111,74 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private int fk_answer_id = 0;
     private ArrayList<String> urls = new ArrayList<>();
     private ProgressDialog progressDialog;
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+        if (uri != null) {
+            if (uri != null) {
+                startTrimActivity(uri);
+            }
+        }
+    });
     private ArrayList<MediaPostModel> imageModels = new ArrayList<>();
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+        if (uri != null) {
+            String realPath = Commons.getRealPathFromUri(this, uri);
+
+            if (realPath != null && !realPath.isEmpty()) {
+                Uri fileUri = Uri.parse(realPath);
+                uris.add(fileUri);
+
+                imageModels = new ArrayList<>();
+                MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                mediaPostModel.media_type = "0";
+                imageModels.add(mediaPostModel);
+
+                AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+                LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+                imagesRecyclerView.setLayoutManager(linearLayout);
+                imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+                imagesRecyclerView.setVisibility(View.VISIBLE);
+                imageUploadImageView.setVisibility(View.GONE);
+            }
+
+        }
+    });
     private AdapterChallengesComments.MyViewHolder holder;
     private ArrayList<UserModel> sendUsersToComment = new ArrayList<>();
     private ListCommentModel answerModel;
     private int total = 0;
     private boolean isFromChallengeFeed = false;
-    private HashMap<String, String> hashurls = new HashMap<>();
-    private HashMap<String, String> fullurls = new HashMap<>();
     private Uri cameraImageUri = null;
+    private final ActivityResultLauncher<Uri> takePictureLauncher = registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
+        if (success) {
+            if (cameraImageUri != null) {
+                String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
+
+                if (realPath != null && !realPath.isEmpty()) {
+                    Uri fileUri = Uri.parse(realPath);
+                    uris.add(fileUri);
+
+                    imageModels = new ArrayList<>();
+                    MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
+                    mediaPostModel.media_type = "0";
+                    imageModels.add(mediaPostModel);
+
+                    AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
+                    LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
+                    imagesRecyclerView.setLayoutManager(linearLayout);
+                    imagesRecyclerView.setAdapter(commentsImageAdapter);
+
+                    imagesRecyclerView.setVisibility(View.VISIBLE);
+                    imageUploadImageView.setVisibility(View.GONE);
+                }
+
+            }
+        }
+    });
+    private ArrayList<UserModel> usersListModels = new ArrayList<>();
+    private ListPopupWindow listPopupWindow;
+    private String selectedUserID = "";
+    private String selectedUser = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -238,29 +298,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             fk_answer_id = 0;
             replyRelativeLayout.setVisibility(View.GONE);
         });
-        answerEditText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                if (charSequence.length() > 0) {
-                    sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                } else {
-                    sendImageView.setImageTintList(null);
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
-                }
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-        });
-
         sendImageView.setOnClickListener(view -> {
 
             String answerStr = answerEditText.getText().toString().trim();
@@ -317,6 +354,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                     answerModel.fk_comment_id = fk_answer_id;
                     postReplayComments(this, answerModel, "postanswer");
                 } else {
+                    answerModel.listuserid =selectedUserID;
+                    Log.d("selectedUserID",answerModel.listuserid );
+
                     postComments(this, answerModel, "postanswer");
                 }
 
@@ -341,6 +381,66 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             commentSubView.setVisibility(View.GONE);
         }
 
+        searchUserComment();
+
+    }
+
+    private void searchUserComment() {
+        listPopupWindow = new ListPopupWindow(this);
+        listPopupWindow.setOnItemClickListener((parent, view, position, id) -> {
+            String newUserName = usersListModels.get(position).full_name;
+            String newUserID= String.valueOf(usersListModels.get(position).id);
+
+            if ( selectedUser.isEmpty()) {
+                selectedUser = newUserName;
+                answerEditText.setText("@" + selectedUser+" ");
+                answerEditText.setSelection(answerEditText.getText().length());
+            } else {
+                selectedUser += "@" + newUserName;
+                answerEditText.setText(" @" + selectedUser+" ");
+                answerEditText.setSelection(answerEditText.getText().length());
+            }
+            if (selectedUserID.isEmpty()) {
+                selectedUserID = newUserID;
+            } else {
+                selectedUserID += "," + newUserID;
+            }
+            listPopupWindow.dismiss();
+            Log.d("CommentUser==>", selectedUser + selectedUserID);
+        });
+
+        answerEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int start, int count, int after) {
+                // No implementation needed
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int start, int before, int after) {
+                int cursorPos = answerEditText.getSelectionStart();
+                String textUpToCursor = charSequence.subSequence(0, cursorPos).toString();
+                int atIndex = textUpToCursor.lastIndexOf('@');
+
+                if (atIndex != -1 && (atIndex == 0 || Character.isWhitespace(textUpToCursor.charAt(atIndex - 1)))) {
+                    String query = textUpToCursor.substring(atIndex + 1);
+                    if (!query.contains(" ") && query.length() >= 2) {
+                        searchUser(ChallengesDetailsScreen.this, query, "searchuser");
+                    }
+                }
+                if (charSequence.length() > 0) {
+                    sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                } else {
+                    sendImageView.setImageTintList(null);
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                // No implementation needed
+            }
+        });
 
     }
 
@@ -423,9 +523,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
         videoTextView.setOnClickListener(view -> {
             dialog.dismiss();
-            pickImageLauncher.launch(new PickVisualMediaRequest.Builder()
-                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                    .build());
+            pickImageLauncher.launch(new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE).build());
         });
 
         dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
@@ -444,60 +542,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             takePictureLauncher.launch(uri);
         }
     }
-
-    private final ActivityResultLauncher<Uri> takePictureLauncher =
-            registerForActivityResult(new ActivityResultContracts.TakePicture(), success -> {
-                if (success) {
-                    if (cameraImageUri != null) {
-                        String realPath = Commons.getRealPathFromUri(this, cameraImageUri);
-
-                        if (realPath != null && !realPath.isEmpty()) {
-                            Uri fileUri = Uri.parse(realPath);
-                            uris.add(fileUri);
-
-                            imageModels = new ArrayList<>();
-                            MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
-                            mediaPostModel.media_type = "0";
-                            imageModels.add(mediaPostModel);
-
-                            AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
-                            LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
-                            imagesRecyclerView.setLayoutManager(linearLayout);
-                            imagesRecyclerView.setAdapter(commentsImageAdapter);
-
-                            imagesRecyclerView.setVisibility(View.VISIBLE);
-                            imageUploadImageView.setVisibility(View.GONE);
-                        }
-
-                    }
-                }
-            });
-
-    private final ActivityResultLauncher<PickVisualMediaRequest> pickImageLauncher =
-            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-                if (uri != null) {
-                    String realPath = Commons.getRealPathFromUri(this, uri);
-
-                    if (realPath != null && !realPath.isEmpty()) {
-                        Uri fileUri = Uri.parse(realPath);
-                        uris.add(fileUri);
-
-                        imageModels = new ArrayList<>();
-                        MediaPostModel mediaPostModel = new MediaPostModel(fileUri.getPath());
-                        mediaPostModel.media_type = "0";
-                        imageModels.add(mediaPostModel);
-
-                        AdapterImages commentsImageAdapter = new AdapterImages(this, imageModels, true);
-                        LinearLayoutManager linearLayout = new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false);
-                        imagesRecyclerView.setLayoutManager(linearLayout);
-                        imagesRecyclerView.setAdapter(commentsImageAdapter);
-
-                        imagesRecyclerView.setVisibility(View.VISIBLE);
-                        imageUploadImageView.setVisibility(View.GONE);
-                    }
-
-                }
-            });
 
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);
@@ -538,9 +582,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             callGalleryPermission(this);
         } else {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                pickVideoLauncher.launch(new PickVisualMediaRequest.Builder()
-                        .setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE)
-                        .build());
+                pickVideoLauncher.launch(new PickVisualMediaRequest.Builder().setMediaType(ActivityResultContracts.PickVisualMedia.VideoOnly.INSTANCE).build());
             } else {
                 Intent intent = new Intent();
                 intent.setType("video/*");
@@ -551,15 +593,6 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
         }
     }
-
-    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
-            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-                if (uri != null) {
-                    if (uri != null) {
-                        startTrimActivity(uri);
-                    }
-                }
-            });
 
     private void addChallengeApiCall() {
         int fkUserId = LutaPreferences.getInstance().getPref().getInt(userId, 0);
@@ -574,7 +607,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         endDateTextView.setText(challengesModel.end_Date);
         noOfDaysTextView.setText(challengesModel.number_of_days);
         incentivesTextView.setText(challengesModel.incentives);
-        pointTextView.setText("" + challengesModel.user_participation_point + getResources().getString(R.string.str_points));
+        pointTextView.setText(challengesModel.user_participation_point + getResources().getString(R.string.str_points));
         descriptionTextView.setText(challengesModel.challenge_description);
         descriptionTextView.setLinkText(challengesModel.challenge_description);
 
@@ -724,6 +757,25 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 }
             }
             setCounter();
+        } else if (apiTag.startsWith("searchuser")) {
+            Gson gson = new Gson();
+            String jsonString = gson.toJson(jsonElement);
+            Log.d("searchUser==>", jsonString);
+            usersListModels.clear();
+            usersListModels = UserModel.getUserModelList(jsonElement);
+            listPopupWindow.setAdapter(new SearchUserAdapter(this, usersListModels));
+            listPopupWindow.setAnchorView(answerEditText);
+            listPopupWindow.setModal(true);
+            listPopupWindow.show();
+            // Set height in dp
+            int popupHeightDp = 200;
+            float density = getResources().getDisplayMetrics().density;
+            int popupHeightPx = (int) (popupHeightDp * density + 0.5f);
+
+            // Set height and offset to show above
+            listPopupWindow.setHeight(popupHeightPx);
+            listPopupWindow.setVerticalOffset(-popupHeightPx);
+
         }
 
     }
@@ -776,6 +828,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 answerModel.fk_comment_id = fk_answer_id;
                 postReplayComments(this, answerModel, "postanswer");
             } else {
+                answerModel.listuserid =selectedUserID;
+                Log.d("selectedUserID",answerModel.listuserid );
+
                 postComments(this, answerModel, "postanswer");
             }
         }
@@ -793,13 +848,10 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
     private void showAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setMessage(getResources().getString(R.string.str_we_ll_miss_you_in_the_challenge_are_you_sure_you_want_to_withdraw))
-                .setCancelable(false)
-                .setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
-                    dialog.dismiss();
-                    addChallengeApiCall();
-                })
-                .setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
+        builder.setMessage(getResources().getString(R.string.str_we_ll_miss_you_in_the_challenge_are_you_sure_you_want_to_withdraw)).setCancelable(false).setPositiveButton(getResources().getString(R.string.str_yes), (dialog, id) -> {
+            dialog.dismiss();
+            addChallengeApiCall();
+        }).setNegativeButton(getResources().getString(R.string.str_no), (dialog, id) -> dialog.dismiss());
         AlertDialog alert = builder.create();
         alert.show();
     }
@@ -917,8 +969,14 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             answerEditText.requestFocus();
 
             answerEditText.setText("@" + username + " ");
-            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.appColor))), 0, username.length() + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.appColor))), 0, username.length() + 1, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            String newUserID= String.valueOf(user.id);
+            if (selectedUserID.isEmpty()) {
+                selectedUserID = newUserID;
+            } else {
+                selectedUserID += "," + newUserID;
+            }
+            Log.d("ReplyselectedUserID",selectedUserID );
 
             int pos = answerEditText.getText().length();
             answerEditText.setSelection(pos);
