@@ -87,7 +87,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
                 public void onPageFinished(WebView view, String url) {
                     super.onPageFinished(view, url);
 
-                    if (url.contains(BuildConfig.BASE_URL_WEBVIEW + "sso/ssoredirect.php?accessToken=")) {
+                    if (url.contains(BuildConfig.BASE_URL_WEBVIEW + "sso/ssoredirect.php")) {
 
                         String cookies = CookieManager.getInstance().getCookie(url);
                         HashMap<String, String> keyValuePairs = new HashMap<>();

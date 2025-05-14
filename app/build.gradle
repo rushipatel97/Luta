@@ -66,9 +66,9 @@ android {
 
             // Set the base URL for Rogers
             //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
-            //buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Rogers Staging
+            buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Rogers Staging
             buildConfigField "String", "BASE_URL_WEBVIEW", '"https://rogersapp.lutaapp.com/"' // Rogers Webview Urls
-            buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+            //buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
     }
 }
