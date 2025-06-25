@@ -121,7 +121,12 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-
+import android.os.Bundle;
+import android.view.View;
+import android.view.WindowInsets;
+import android.view.WindowInsetsController;
+import android.view.Window;
+import androidx.annotation.Nullable;
 public class BaseActivity extends AppCompatActivity {
 
     private ProgressDialog progressDialog;
@@ -130,6 +135,26 @@ public class BaseActivity extends AppCompatActivity {
     private boolean isLogoutDialogShown = false;
     //AirConditionAudit
 
+    @Override
+    protected void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        // This runs AFTER setContentView in child class
+        getWindow().getDecorView().setOnApplyWindowInsetsListener((v, insets) -> {
+            int topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;
+
+            View content = ((View) v.getRootView()).findViewById(android.R.id.content);
+            if (content != null) {
+                content.setPadding(
+                        content.getPaddingLeft(),
+                        topInset,
+                        content.getPaddingRight(),
+                        content.getPaddingBottom()
+                );
+            }
+            return insets;
+        });
+    }
     public void getAirConditionAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");

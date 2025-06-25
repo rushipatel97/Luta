@@ -7,8 +7,10 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.WindowInsets;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.github.mikephil.charting.data.BarData;
@@ -39,7 +41,21 @@ public abstract class SimpleFragment extends Fragment {
         tf = Typeface.createFromAsset(context.getAssets(), "OpenSans-Regular.ttf");
         return super.onCreateView(inflater, container, savedInstanceState);
     }
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
 
+        view.setOnApplyWindowInsetsListener((v, insets) -> {
+            int topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;
+            v.setPadding(
+                    v.getPaddingLeft(),
+                    topInset,
+                    v.getPaddingRight(),
+                    v.getPaddingBottom()
+            );
+            return insets;
+        });
+    }
     protected BarData generateBarData(int count, ArrayList<String> xAxisLables,
                                       ArrayList<String> arrayList, ArrayList<String> daysList) {
 

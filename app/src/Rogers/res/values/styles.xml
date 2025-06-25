@@ -8,6 +8,10 @@
         <item name="colorAccent">@color/appColor</item>
         <item name="android:statusBarColor">@color/headerbackground</item>
         <item name="android:windowLightStatusBar">true</item>
+        <!-- Ensure layout considers system windows -->
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
     <style name="AppTheme.NoActionBar">
@@ -35,6 +39,10 @@
         <item name="colorAccent">@color/colorAccent</item>
         <item name="android:statusBarColor">@color/white</item>
         <item name="android:windowLightStatusBar">true</item>
+        <!-- Ensure layout considers system windows -->
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:fitsSystemWindows">true</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
     </style>
 
     <style name="NewDialog" parent="@android:Theme.Dialog">
