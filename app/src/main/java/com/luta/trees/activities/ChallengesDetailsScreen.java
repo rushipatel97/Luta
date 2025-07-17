@@ -29,6 +29,7 @@ import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListPopupWindow;
 import android.widget.RelativeLayout;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
@@ -38,6 +39,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -67,6 +69,7 @@ import com.tylersuehr.socialtextview.SocialTextView;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
@@ -104,6 +107,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private int apiCounter = 0;
     private ArrayList<Uri> uris = new ArrayList<>();
     private RecyclerView recyclerViewForComments;
+    private ScrollView commentNestedScroll;
     private RecyclerView imagesRecyclerView;
     private RelativeLayout replyRelativeLayout;
     private RelativeLayout commentSubView;
@@ -179,6 +183,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ListPopupWindow listPopupWindow;
     private String selectedUserID = "";
     private String selectedUser = "";
+    private int fkReferenceID = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -210,6 +215,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         commentTextView = findViewById(R.id.commentTextView);
         shareImageView = findViewById(R.id.shareImageView);
         recyclerViewForComments = findViewById(R.id.recyclerViewForComments);
+        commentNestedScroll = findViewById(R.id.commentScroll);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         textViewReply = findViewById(R.id.textViewReply);
         crossImageView = findViewById(R.id.crossImageView);
@@ -222,6 +228,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         Gson gson = new Gson();
         challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
         isFromChallengeFeed = getIntent().getBooleanExtra("isFromChallengeFeed", false);
+        if (getIntent().hasExtra("groupId")){
+            fkReferenceID =   getIntent().getIntExtra("groupId",0);
+        }
         setUI();
 
         backIcon.setOnClickListener(v -> finish());
@@ -691,6 +700,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         }
         return differenceInDays;
     }
+    public int getRelativeTop(View view) {
+        return view.getTop()+ view.getMeasuredHeight();
+    }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
@@ -712,6 +724,24 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             recyclerViewForComments.setLayoutManager(new LinearLayoutManager(this));
             recyclerViewForComments.setAdapter(adapterComments);
 
+            recyclerViewForComments.post(() -> {
+                int notificationAt = 0;
+                List<ListCommentModel> comments =adapterComments.getCommentList();
+                boolean isFound = false;
+                for (int i = 0; i < comments.size(); i++) {
+                    if(isFound){
+                        continue;
+                    }
+                    if (comments.get(i).id == fkReferenceID) {
+                        isFound = true;
+                        notificationAt += getRelativeTop(recyclerViewForComments.getChildAt(i));
+                        break;
+                    }
+                }
+                if(isFound) {
+                    commentNestedScroll.smoothScrollTo(0, notificationAt);
+                }
+            });
             challengesModel.commentCount = answerModels.size();
             commentTextView.setText(String.valueOf(challengesModel.commentCount));
             Commons.commentCount = challengesModel.commentCount;

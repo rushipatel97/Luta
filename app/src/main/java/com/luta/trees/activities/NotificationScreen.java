@@ -1,10 +1,10 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.Get7DaysChallengeTab;
-
 import android.app.NotificationManager;
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
@@ -15,12 +15,14 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterNotifications;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AirConditionAuditModel;
+import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.models.NotificationsModel;
 import com.luta.trees.models.UserModel;
@@ -30,7 +32,7 @@ import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
-public class NotificationScreen extends BaseActivity implements ResponseInterface {
+public class NotificationScreen extends BaseActivity implements ResponseInterface, AdapterNotifications.OnNotificationClickListener {
 
     private RecyclerView recyclerView;
     private TextView text;
@@ -39,6 +41,8 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
     public FurnaceAuditModel furnaceAuditModel;
     public UserModel userModel;
     public double netImpact = 0.0;
+    private int fkReferenceID = -1;
+    private String notificationType = "";
     private Switch vacationSwitchToggle;
     private Switch energySpikeSwitchToggle;
 
@@ -128,7 +132,7 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.listAlerts)) {
             ArrayList<NotificationsModel> notificationsModels = NotificationsModel.getNotifications(jsonElement);
-            AdapterNotifications adapterNotifications = new AdapterNotifications(this, notificationsModels);
+            AdapterNotifications adapterNotifications = new AdapterNotifications(this, notificationsModels, this::onNotificationClick);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterNotifications);
 
@@ -143,6 +147,27 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         } else if (apiTag.equalsIgnoreCase("getProfile")) {
             userModel = UserModel.getUserModel(jsonElement);
             setModeBaseOnStatus();
+        } else if (apiTag.equalsIgnoreCase("getChallengeByCommentId")) {
+            if (notificationType.equals("36")) {
+                String jsonString = jsonElement.toString();
+                ChallengesModel challenge = ChallengesModel.fromJsonString(jsonString);
+
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(challenge);
+
+                Log.d("challengesModelJson==>", challengesModelJson);
+                Intent intent = new Intent(this, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("groupId", fkReferenceID);
+                intent.putExtra("isFromChallengeFeed", true);
+                startActivity(intent);
+            }
+        } else if (apiTag.equalsIgnoreCase("getquestionsbyanswer")) {
+            Gson gson = new Gson();
+            String communityJson = gson.toJson(jsonElement);
+            Intent intent = new Intent(this, AnswersScreen.class);
+            intent.putExtra("questionId", fkReferenceID);
+            startActivity(intent);
         }
     }
 
@@ -153,6 +178,20 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         NotificationManager nMgr = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
         if (nMgr != null) {
             nMgr.cancelAll();
+        }
+    }
+
+    @Override
+    public void onNotificationClick(NotificationsModel model) {
+        if (model.notification_type.equalsIgnoreCase("36") ||
+                model.notification_type.equalsIgnoreCase("37")) {
+            getChallengebycommentId(this, String.valueOf(model.fk_reference_id), "getChallengeByCommentId");
+            fkReferenceID = model.fk_reference_id;
+            notificationType = "36";
+        } else if (model.notification_type.equalsIgnoreCase("16")) {
+            fkReferenceID = model.fk_reference_id;
+            getCommunitycommentId(this, model.fk_reference_id, "getquestionsbyanswer");
+            notificationType = "16";
         }
     }
 }

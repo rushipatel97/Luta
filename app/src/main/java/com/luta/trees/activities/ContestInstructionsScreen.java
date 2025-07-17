@@ -1,25 +1,15 @@
 package com.luta.trees.activities;
 
-import android.app.NotificationManager;
-import android.content.Context;
+
 import android.os.Bundle;
 import android.text.Html;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
-
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterNotifications;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.NotificationsModel;
-import com.luta.trees.utils.Commons;
 
-import java.util.ArrayList;
 
 public class ContestInstructionsScreen extends BaseActivity implements ResponseInterface {
 

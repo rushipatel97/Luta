@@ -32,6 +32,7 @@ import com.luta.trees.activities.ReplyScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.AnswerModel;
+import com.luta.trees.models.ListCommentModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -100,7 +101,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         this.fk_answer_id = fk_answer_id;
         this.fk_question_id = fk_question_id;
     }
-
+    public List<AnswerModel> getCommentList() {
+        return models;
+    }
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {

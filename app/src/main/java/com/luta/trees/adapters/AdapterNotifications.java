@@ -38,6 +38,10 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
     private Context context;
     private final ArrayList<NotificationsModel> models;
     public static final SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'");
+    public interface OnNotificationClickListener {
+        void onNotificationClick(NotificationsModel model);
+    }
+    private OnNotificationClickListener listener;
 
     static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -51,9 +55,10 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
         }
     }
 
-    public AdapterNotifications(Context context, ArrayList<NotificationsModel> models) {
+    public AdapterNotifications(Context context, ArrayList<NotificationsModel> models,OnNotificationClickListener listener) {
         this.context = context;
         this.models = models;
+        this.listener = listener;
     }
 
     @NonNull
@@ -72,7 +77,7 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
             if (model.notification_type.equalsIgnoreCase("9") ||
                     model.notification_type.equalsIgnoreCase("10") ||
                     model.notification_type.equalsIgnoreCase("11") ||
-                    model.notification_type.equalsIgnoreCase("12")) {
+                    model.notification_type.equalsIgnoreCase("12") ) {
                 Intent intent = new Intent(context, AnswersScreen.class);
                 intent.putExtra("isDynamicLink", true);
                 intent.putExtra("questionId", model.fk_reference_id);
@@ -123,6 +128,16 @@ public class AdapterNotifications extends RecyclerView.Adapter<AdapterNotificati
                 Intent intent = new Intent(context, ResourcesHeatCoolActivity1.class);
                 intent.putExtra("isFromResources", false);
                 context.startActivity(intent);
+            } else if (model.notification_type.equalsIgnoreCase("36")||
+                    model.notification_type.equalsIgnoreCase("37")) {
+                if (listener != null) {
+                    listener.onNotificationClick(model);
+                }
+
+            } else if (model.notification_type.equalsIgnoreCase("16")) {
+                if (listener != null) {
+                    listener.onNotificationClick(model);
+                }
             }
         });
 

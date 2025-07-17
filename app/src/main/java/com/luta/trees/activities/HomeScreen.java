@@ -58,6 +58,7 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
@@ -72,6 +73,7 @@ import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
 import com.luta.trees.models.CarbonNeutralModel;
+import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.FlightModel;
 import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.FurnaceAuditModel;
@@ -142,6 +144,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
     private PendingIntent mPendingIntent;
     private Boolean isFromCanada = false;
+    private int fkReferenceID = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -649,6 +652,20 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 unread = 0;
             }
         }
+        else if (apiTag.equalsIgnoreCase("getChallengeByCommentId")) {
+                String jsonString = jsonElement.toString();
+                ChallengesModel challenge = ChallengesModel.fromJsonString(jsonString);
+
+                Gson gson = new Gson();
+                String challengesModelJson = gson.toJson(challenge);
+
+                Log.d("challengesModelJson==>", challengesModelJson);
+                Intent intent = new Intent(this, ChallengesDetailsScreen.class);
+                intent.putExtra("challengesModel", challengesModelJson);
+                intent.putExtra("groupId", fkReferenceID);
+                intent.putExtra("isFromChallengeFeed", true);
+                startActivity(intent);
+        }
     }
 
     @Override
@@ -817,7 +834,9 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 }
 
                 if (getIntent().getBooleanExtra("fromNotification", false) &&
-                        getIntent().getBooleanExtra("notifyType", false)) {
+                        (getIntent().getBooleanExtra("notifyType", false) || getIntent().getBooleanExtra("isChallenge", false))) {
+                        Log.d("checkCounter","isChallenge");
+
                     String notification_id = getIntent().getStringExtra("notification_id");
 
                     String type = getIntent().getStringExtra("type");
@@ -833,25 +852,36 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                             setTab(3);
                             setTitleTextAndIcons(3);
                         }
-                    } else if (type != null && type.equalsIgnoreCase("17")) {
+                    }
+                    else if (type != null && type.equalsIgnoreCase("17")) {
                         Intent intent = new Intent(this, DailyGHGAutomated.class);
                         intent.putExtra("pushNotification", true);
                         startActivity(intent);
-                    } else if (type != null && (type.equalsIgnoreCase("20") || type.equalsIgnoreCase("19"))) {
+                    }
+                    else if (type != null && (type.equalsIgnoreCase("20") || type.equalsIgnoreCase("19"))) {
                         Intent intent = new Intent(this, FlightWeekV1.class);
                         startActivityForResult(intent, 122);
-                    } else if (type != null && (type.equalsIgnoreCase("21") || type.equalsIgnoreCase("18"))) {
+                    }
+                    else if (type != null && (type.equalsIgnoreCase("21") || type.equalsIgnoreCase("18"))) {
                         Intent intent = new Intent(this, FoodEatV1.class);
                         startActivityForResult(intent, 121);
-                    } else if (type != null && (type.equalsIgnoreCase("27") || type.equalsIgnoreCase("28"))) {
+                    }
+                    else if (type != null && (type.equalsIgnoreCase("27") || type.equalsIgnoreCase("28"))) {
                         Intent intent = new Intent(this, ContestsScreen.class);
                         startActivity(intent);
-                    } else if (getIntent().getBooleanExtra("followUser", false)) {
+                    }
+                    else if (getIntent().getBooleanExtra("followUser", false)) {
                         Intent intent = new Intent(HomeScreen.this, OtherUserProfileScreen.class);
                         intent.putExtra("isDynamicLink", true);
                         intent.putExtra("userId", Integer.parseInt(notification_id));
                         startActivity(intent);
-                    } else {
+                    }
+                    else if (getIntent().getBooleanExtra("isChallenge", false)) {
+                        getChallengebycommentId(this,notification_id, "getChallengeByCommentId");
+                        fkReferenceID = Integer.parseInt(notification_id);
+
+                    }
+                    else {
                         String alert_id = getIntent().getStringExtra("alert_id");
                         if (alert_id != null) {
                             readOneMessage(this, alert_id, "accesstoken");

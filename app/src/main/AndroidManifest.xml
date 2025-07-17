@@ -50,6 +50,11 @@
         android:usesCleartextTraffic="true"
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
+
+        <meta-data
+            android:name="com.google.firebase.messaging.default_notification_channel_id"
+            android:value="default notification channel id" />
+
         <activity
             android:name=".activities.SolarRecommendations"
             android:screenOrientation="portrait"
@@ -305,6 +310,7 @@
         <activity
             android:name=".activities.Splash"
             android:exported="true"
+            android:launchMode="singleTop"
             android:screenOrientation="portrait"
             android:theme="@style/FullViewTheme">
             <intent-filter>
@@ -498,6 +504,7 @@
         <activity
             android:name=".activities.AnswersScreen"
             android:screenOrientation="portrait"
+            android:windowSoftInputMode="adjustResize"
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.VideoScreen"

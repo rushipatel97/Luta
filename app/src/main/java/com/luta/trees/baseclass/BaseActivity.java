@@ -114,6 +114,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
 import okhttp3.MediaType;
 import okhttp3.MultipartBody;
@@ -1935,6 +1937,23 @@ public class BaseActivity extends AppCompatActivity {
         ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
         String language = Commons.getSystemLanguage();
         Call<JsonElement> call = apiService.getserviceCall("challenge/getPastChallenge", authToken, language);
+        servicecall(context, call, tag);
+    }
+ public void getChallengebycommentId(Context context,String fkReferenceID,String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Call<JsonElement> call = apiService.getserviceCall("challenge/getChallengebycommentId/"+fkReferenceID, authToken, language);
+        servicecall(context, call, tag);
+    }
+    public void getCommunitycommentId(Context context,int answerid,String tag) {
+        String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+        ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+        String language = Commons.getSystemLanguage();
+        Map<String, Integer> body = new HashMap<>();
+        body.put("answerid", answerid);
+
+        Call<JsonElement> call = apiService.communityHubCall("v1/getquestionsbyanswer", authToken, body,language);
         servicecall(context, call, tag);
     }
 

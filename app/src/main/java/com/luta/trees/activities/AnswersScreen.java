@@ -27,13 +27,16 @@ import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.text.style.ForegroundColorSpan;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import android.widget.ListPopupWindow;
 import android.widget.PopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
@@ -51,6 +54,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
+import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
@@ -58,12 +62,14 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterComments;
 import com.luta.trees.adapters.AdapterFeedQAndA;
 import com.luta.trees.adapters.AdapterImages;
+import com.luta.trees.adapters.SearchUserAdapter;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.AskV1;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.LikeModel;
+import com.luta.trees.models.ListCommentModel;
 import com.luta.trees.models.MediaPostModel;
 import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
@@ -76,6 +82,7 @@ import com.tylersuehr.socialtextview.SocialTextView;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import de.hdodenhof.circleimageview.CircleImageView;
@@ -136,6 +143,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView metaDescriptionTextView;
     private TextView metaUrlTextView;
     private Uri cameraImageUri = null;
+    private ListPopupWindow listPopupWindow;
+    private String selectedUserID = "";
+    private String selectedUser = "";
+    private ImageView sendImageView;
+    private ArrayList<UserModel> usersListModels = new ArrayList<>();
+
+    private int questionId = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -151,7 +165,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         constraint = findViewById(R.id.constraint);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
         answerEditText = findViewById(R.id.answerEditText);
-        ImageView sendImageView = findViewById(R.id.sendImageView);
+        sendImageView = findViewById(R.id.sendImageView);
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         ImageView shareImageView = findViewById(R.id.shareImageView);
         recyclerView = findViewById(R.id.recyclerView);
@@ -306,6 +320,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             }
         });
 
+/*
         answerEditText.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
@@ -328,6 +343,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
             }
         });
+*/
 
         sendImageView.setOnClickListener(view -> {
 
@@ -401,8 +417,98 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
-        int questionId = getIntent().getIntExtra("questionId", 0);
+        questionId = getIntent().getIntExtra("questionId", 0);
         getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
+        searchUserComment();
+    }
+    private void searchUserComment() {
+        listPopupWindow = new ListPopupWindow(this);
+        listPopupWindow.setOnItemClickListener((parent, view, position, id) -> {
+            String newUserName = usersListModels.get(position).full_name;
+            String newUserID= String.valueOf(usersListModels.get(position).id);
+           String commentTag = String.valueOf(answerEditText.getText());
+            if ( selectedUser.isEmpty()) {
+                selectedUser = newUserName;
+                answerEditText.setText("@" + selectedUser+" ");
+                answerEditText.setSelection(answerEditText.getText().length());
+            } else {
+                if (commentTag.contains(selectedUser)){
+                    Log.d("commentTag==>", commentTag);
+
+                }
+                selectedUser += " @" + newUserName;
+                answerEditText.setText("@" + selectedUser+" ");
+                answerEditText.setSelection(answerEditText.getText().length());
+            }
+            if (selectedUserID.isEmpty()) {
+                selectedUserID = newUserID;
+            } else {
+                selectedUserID += "," + newUserID;
+            }
+            listPopupWindow.dismiss();
+            Log.d("CommentUser==>", selectedUser + selectedUserID);
+        });
+
+        answerEditText.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence charSequence, int start, int count, int after) {
+                // No implementation needed
+            }
+
+            @Override
+            public void onTextChanged(CharSequence charSequence, int start, int before, int after) {
+                int cursorPos = answerEditText.getSelectionStart();
+                String textUpToCursor = charSequence.subSequence(0, cursorPos).toString();
+                int atIndex = textUpToCursor.lastIndexOf('@');
+
+                if (atIndex != -1 && (atIndex == 0 || Character.isWhitespace(textUpToCursor.charAt(atIndex - 1)))) {
+                    String query = textUpToCursor.substring(atIndex + 1);
+                    if (!query.contains(" ") && query.length() >= 2) {
+                        searchUser(AnswersScreen.this, query, "searchuser");
+                        answerEditText.requestFocus();
+                        answerEditText.post(() -> {
+                            InputMethodManager imm = (InputMethodManager)
+                                    getSystemService(Context.INPUT_METHOD_SERVICE);
+                            imm.showSoftInput(answerEditText, InputMethodManager.SHOW_IMPLICIT);
+                        });
+                    }
+                }
+                if (charSequence.length() > 0) {
+                    sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                } else {
+                    sendImageView.setImageTintList(null);
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
+                }
+            }
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                String current = editable.toString();
+                Log.d("EditText", "Updated text: " + current);
+
+              //  String updated = current.replace(selectedUser, "");
+
+            }
+        });
+
+    }
+
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            answerEditText.requestFocus();
+            answerEditText.post(() -> {
+                InputMethodManager imm = (InputMethodManager)
+                        getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.showSoftInput(answerEditText, InputMethodManager.SHOW_IMPLICIT);
+            });
+        }
+    }
+
+    public int getRelativeTop(View view) {
+        return view.getBottom() + view.getMeasuredHeight();
     }
 
     @Override
@@ -532,6 +638,24 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             adapterComments = new AdapterComments(this, answerModels);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterComments);
+            recyclerView.post(() -> {
+                int notificationAt = 0;
+                List<AnswerModel> comments =adapterComments.getCommentList();
+                boolean isFound = false;
+                for (int i = 0; i < comments.size(); i++) {
+                    if(isFound){
+                        continue;
+                    }
+                    if (comments.get(i).id == questionId) {
+                        isFound = true;
+                        notificationAt += getRelativeTop(recyclerView.getChildAt(i));
+                        break;
+                    }
+                }
+                if(isFound) {
+                    scrollView.smoothScrollTo(0, notificationAt);
+                }
+            });
             questionModel.replyCount = answerModels.size();
             commentTextView.setText(String.valueOf(questionModel.replyCount));
             Commons.commentCount = questionModel.replyCount;
@@ -578,6 +702,25 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             setCounter();
         } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
             getAnswerV1(this, questionModel.id, 0, whichSelected, Commons.getAnswers);
+        }else if (apiTag.startsWith("searchuser")) {
+            Gson gson = new Gson();
+            String jsonString = gson.toJson(jsonElement);
+            Log.d("searchUser==>", jsonString);
+            usersListModels.clear();
+            usersListModels = UserModel.getUserModelList(jsonElement);
+            listPopupWindow.setAdapter(new SearchUserAdapter(this, usersListModels));
+            listPopupWindow.setAnchorView(answerEditText);
+            listPopupWindow.setModal(true);
+            listPopupWindow.show();
+            // Set height in dp
+            int popupHeightDp = 200;
+            float density = getResources().getDisplayMetrics().density;
+            int popupHeightPx = (int) (popupHeightDp * density + 0.5f);
+
+            // Set height and offset to show above
+            listPopupWindow.setHeight(popupHeightPx);
+            listPopupWindow.setVerticalOffset(-popupHeightPx);
+
         }
     }
 

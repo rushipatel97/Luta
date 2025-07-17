@@ -97,6 +97,7 @@ public class Splash extends AppCompatActivity {
             home.putExtra("type", "");
         }
         home.putExtra("followUser", isFollowUser());
+        home.putExtra("isChallenge", isChallenge());
         return home;
     }
 
@@ -104,12 +105,20 @@ public class Splash extends AppCompatActivity {
         if (getIntent().getExtras() != null && (getIntent().hasExtra("notification_type"))) {
             String nType = getIntent().getExtras().getString("notification_type");
             if (nType != null) {
-                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21") || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
+                return nType.equalsIgnoreCase("9") || nType.equalsIgnoreCase("10") || nType.equalsIgnoreCase("11") || nType.equalsIgnoreCase("12") || nType.equalsIgnoreCase("13") || nType.equalsIgnoreCase("16")|| nType.equalsIgnoreCase("17") || nType.equalsIgnoreCase("18") || nType.equalsIgnoreCase("19") || nType.equalsIgnoreCase("20") || nType.equalsIgnoreCase("21") || nType.equalsIgnoreCase("26") || nType.equalsIgnoreCase("27") || nType.equalsIgnoreCase("28");
             }
         } else if (getIntent().getExtras().containsKey("notifyType")) {
             return getIntent().getBooleanExtra("notifyType", false);
         }
         return false;
+    }
+
+    private boolean isChallenge() {
+        if (getIntent().getExtras() != null && (getIntent().hasExtra("isChallenge"))) {
+            return getIntent().getBooleanExtra("isChallenge", false);
+        } else {
+            return false;
+        }
     }
 
     private boolean isFollowUser() {

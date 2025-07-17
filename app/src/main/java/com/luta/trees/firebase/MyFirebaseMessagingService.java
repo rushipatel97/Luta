@@ -19,6 +19,9 @@ import com.luta.trees.activities.Splash;
 import static androidx.core.app.NotificationCompat.DEFAULT_SOUND;
 import static androidx.core.app.NotificationCompat.DEFAULT_VIBRATE;
 
+import java.util.Objects;
+import java.util.Random;
+
 public class MyFirebaseMessagingService extends FirebaseMessagingService {
 
     @Override
@@ -29,11 +32,13 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
     @Override
     public void onMessageReceived(@NonNull RemoteMessage remoteMessage) {
         super.onMessageReceived(remoteMessage);
-        if (remoteMessage.getData().size() > 0) {
-            sendNotification(getString(R.string.app_name), remoteMessage.getNotification().getTitle(),
-                    remoteMessage.getData().get("notification_type"), remoteMessage.getData().get("notification_id"),
-                    remoteMessage.getData().get("alert_id"));
-        }
+        if (remoteMessage.getData().isEmpty()) return;
+
+        sendNotification(getString(R.string.app_name),
+                remoteMessage.getData().get("body"),
+                remoteMessage.getData().get("notification_type"),
+                remoteMessage.getData().get("notification_id"),
+                remoteMessage.getData().get("alert_id"));
     }
 
     private void sendNotification(String title, String messageBody, String notificationType, String notification_id,
@@ -41,11 +46,12 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
         Intent intent = new Intent(this, Splash.class);
         intent.putExtra("fromNotification", true);
         intent.putExtra("notifyType", isQuestion(notificationType));
+        intent.putExtra("isChallenge", isChallenge(notificationType));
         intent.putExtra("notification_id", notification_id);
         intent.putExtra("alert_id", alert_id);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
         PendingIntent pendingIntent = PendingIntent.getActivity(this,
-                0 /* Request code */, intent, PendingIntent.FLAG_IMMUTABLE);
+                Math.abs(new Random().nextInt()) /* Request code */, intent, PendingIntent.FLAG_IMMUTABLE);
 
         NotificationCompat.Builder notificationBuilder = new NotificationCompat.Builder(this, getString(R.string.app_name));
         Uri defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION);
@@ -90,8 +96,16 @@ public class MyFirebaseMessagingService extends FirebaseMessagingService {
             return nType.equalsIgnoreCase("9") ||
                     nType.equalsIgnoreCase("10") ||
                     nType.equalsIgnoreCase("11") ||
-                    nType.equalsIgnoreCase("12");
+                    nType.equalsIgnoreCase("12") ||
+                    nType.equalsIgnoreCase("16") ||
+                    nType.equalsIgnoreCase("36") ||
+                    nType.equalsIgnoreCase("37") ;
         }
         return false;
+    }
+
+    private boolean isChallenge(String nType){
+        if(nType == null) return false;
+        return nType.equalsIgnoreCase("36") ||  nType.equalsIgnoreCase("37");
     }
 }

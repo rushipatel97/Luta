@@ -1,5 +1,6 @@
 package com.luta.trees.adapters;
 
+import android.app.Activity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -19,7 +20,7 @@ import java.util.Objects;
 
 public class SearchUserAdapter extends ArrayAdapter<UserModel> {
 
-    public SearchUserAdapter(ChallengesDetailsScreen context, ArrayList<UserModel> usersListModels) {
+    public SearchUserAdapter(Activity context, ArrayList<UserModel> usersListModels) {
         super(context, 0, usersListModels);
     }
 

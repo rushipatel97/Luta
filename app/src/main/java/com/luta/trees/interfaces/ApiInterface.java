@@ -35,6 +35,7 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.models.VincentricGasEvCostModel;
 
 import java.util.ArrayList;
+import java.util.Map;
 
 import okhttp3.MultipartBody;
 import retrofit2.Call;
@@ -73,6 +74,9 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> signUpApiCall(@Url String url, @Header("Accesstoken") String authToken, @Body UserModel userModel, @Header("applanguage") String applanguage);
+
+    @POST
+    Call<JsonElement> communityHubCall(@Url String url, @Header("Accesstoken") String authToken, @Body Map<String, Integer> body, @Header("applanguage") String applanguage);
 
 
     @GET

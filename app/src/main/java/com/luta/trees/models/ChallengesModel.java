@@ -6,6 +6,7 @@ import android.os.Parcelable;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.luta.trees.utils.Commons;
 
 import java.text.SimpleDateFormat;
@@ -62,6 +63,12 @@ public class ChallengesModel implements Parcelable {
             }
         }
         return dealsModels;
+    }
+    public static ChallengesModel fromJsonString(String jsonString) {
+        JsonObject jsonObject = JsonParser.parseString(jsonString).getAsJsonObject();
+        ChallengesModel model = new ChallengesModel();
+        model.decodeJson(jsonObject);
+        return model;
     }
 
     public void decodeJson(JsonObject jsonObject) {

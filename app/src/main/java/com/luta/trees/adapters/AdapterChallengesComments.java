@@ -98,7 +98,9 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         this.fk_answer_id = fk_answer_id;
         this.fk_question_id = fk_question_id;
     }
-
+    public List<ListCommentModel> getCommentList() {
+        return models;
+    }
     @NonNull
     @Override
     public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
