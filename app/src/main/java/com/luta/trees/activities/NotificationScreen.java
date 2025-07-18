@@ -17,6 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
+import com.google.gson.JsonParser;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterNotifications;
 import com.luta.trees.baseclass.BaseActivity;
@@ -165,8 +167,12 @@ public class NotificationScreen extends BaseActivity implements ResponseInterfac
         } else if (apiTag.equalsIgnoreCase("getquestionsbyanswer")) {
             Gson gson = new Gson();
             String communityJson = gson.toJson(jsonElement);
+            JsonObject root = jsonElement.getAsJsonObject();
+            // Extract top-level fields
+            int questionId = root.get("id").getAsInt();
             Intent intent = new Intent(this, AnswersScreen.class);
-            intent.putExtra("questionId", fkReferenceID);
+            intent.putExtra("questionId", questionId);
+            intent.putExtra("fkReferenceID", fkReferenceID);
             startActivity(intent);
         }
     }

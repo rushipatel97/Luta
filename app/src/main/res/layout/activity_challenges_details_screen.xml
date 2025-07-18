@@ -65,424 +65,430 @@
         android:layout_above="@+id/bottomOptionLayout"
         android:layout_below="@id/topLayout"
         android:fillViewport="true"
-        android:nestedScrollingEnabled="false"
+        android:nestedScrollingEnabled="true"
         android:overScrollMode="never">
 
         <RelativeLayout
+            android:orientation="vertical"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/linearLayout1"
+            <RelativeLayout
+                android:id="@+id/lytNonScrollView"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/linearLayout2"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical"
-                android:weightSum="2">
-
-                <RelativeLayout
+                android:layout_height="wrap_content">
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/linearLayout1"
                     android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_weight="1"
-                    android:orientation="horizontal">
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/linearLayout2"
+                    android:layout_marginTop="10dp"
+                    android:orientation="vertical"
+                    android:weightSum="2">
 
-                    <TextView
-                        android:id="@+id/noOfDaysTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/numberOfDaysLayout"
-                        android:layout_marginStart="17dp"
-                        android:layout_marginEnd="15dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="end"
-                        android:text="@string/str_gift_hamper"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
-
-                    <androidx.appcompat.widget.LinearLayoutCompat
-                        android:id="@+id/numberOfDaysLayout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-
-                        <ImageView
-                            android:id="@+id/imageView1"
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_marginStart="15dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:padding="2dp"
-                            android:src="@drawable/daily"
-                            android:tint="@color/add_media_icon" />
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_weight="1"
+                        android:orientation="horizontal">
 
                         <TextView
-                            android:id="@+id/textTextView1"
-                            android:layout_width="match_parent"
+                            android:id="@+id/noOfDaysTextView"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="7.5dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:gravity="center|start"
-                            android:text="@string/str_no_of_days"
-                            android:textColor="@color/appColor"
+                            android:layout_below="@+id/numberOfDaysLayout"
+                            android:layout_marginStart="17dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="end"
+                            android:text="@string/str_gift_hamper"
+                            android:textColor="@color/black"
                             android:textSize="16dp" />
 
-                    </androidx.appcompat.widget.LinearLayoutCompat>
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/numberOfDaysLayout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
 
-                </RelativeLayout>
+                            <ImageView
+                                android:id="@+id/imageView1"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_marginStart="15dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:padding="2dp"
+                                android:src="@drawable/daily"
+                                android:tint="@color/add_media_icon" />
 
-                <RelativeLayout
-                    android:id="@+id/rankingLinearLayout"
+                            <TextView
+                                android:id="@+id/textTextView1"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7.5dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:gravity="center|start"
+                                android:text="@string/str_no_of_days"
+                                android:textColor="@color/appColor"
+                                android:textSize="16dp" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/rankingLinearLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical">
+
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/incentiveLayout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp">
+
+                            <ImageView
+                                android:id="@+id/imageView2"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:padding="2dp"
+                                android:src="@drawable/prize"
+                                android:tint="@color/appColor" />
+
+                            <TextView
+                                android:id="@+id/textTextView2"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7.5dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:gravity="center|start"
+                                android:text="@string/str_prize"
+                                android:textColor="@color/appColor"
+                                android:textSize="16dp" />
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <TextView
+                            android:id="@+id/incentivesTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/incentiveLayout"
+                            android:layout_marginStart="17dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="left"
+                            android:text="@string/str_16"
+                            android:textColor="@color/black"
+                            android:textSize="16dp" />
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/pointLinearLayout"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical">
+
+
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/pointLayout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp">
+
+                            <ImageView
+                                android:id="@+id/ecoChampPointIv"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:padding="2dp"
+                                android:src="@drawable/eco_chamipon_points_icon"
+                                android:tint="@color/appColor" />
+
+                            <TextView
+                                android:id="@+id/ecoChampPointTextView"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7.5dp"
+                                android:layout_toEndOf="@+id/ecoChampPointIv"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:gravity="center|start"
+                                android:text="@string/str_eco_champion_points"
+                                android:textColor="@color/appColor"
+                                android:textSize="16dp" />
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                        <TextView
+                            android:id="@+id/pointTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/pointLayout"
+                            android:layout_marginStart="17dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="left"
+                            android:text="@string/str_16"
+                            android:textColor="@color/black"
+                            android:textSize="16dp" />
+
+                    </RelativeLayout>
+
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <androidx.appcompat.widget.LinearLayoutCompat
+                    android:id="@+id/linearLayout2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:weightSum="2">
 
-
-                    <androidx.appcompat.widget.LinearLayoutCompat
-                        android:id="@+id/incentiveLayout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp">
-
-                        <ImageView
-                            android:id="@+id/imageView2"
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:padding="2dp"
-                            android:src="@drawable/prize"
-                            android:tint="@color/appColor" />
+                    <RelativeLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="0dp"
+                        android:layout_marginTop="7.5dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
 
                         <TextView
-                            android:id="@+id/textTextView2"
-                            android:layout_width="match_parent"
+                            android:id="@+id/startDateTextView"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="7.5dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:fontFamily="@font/poppins_semibold"
+                            android:layout_below="@+id/startDateLayout"
+                            android:layout_marginStart="17dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
-                            android:text="@string/str_prize"
-                            android:textColor="@color/appColor"
+                            android:text="@string/str_10th_april"
+                            android:textColor="@color/black"
                             android:textSize="16dp" />
-                    </androidx.appcompat.widget.LinearLayoutCompat>
 
-                    <TextView
-                        android:id="@+id/incentivesTextView"
-                        android:layout_width="wrap_content"
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/startDateLayout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content">
+
+                            <ImageView
+                                android:id="@+id/imageView3"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_marginStart="15dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:contentDescription="@string/app_name"
+                                android:padding="2dp"
+                                android:src="@drawable/starttime"
+                                android:tint="@color/appColor" />
+
+                            <TextView
+                                android:id="@+id/textTextView3"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7.5dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:gravity="center|start"
+                                android:text="@string/str_start_date"
+                                android:textColor="@color/appColor"
+                                android:textSize="16dp" />
+
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+
+                    </RelativeLayout>
+
+                    <RelativeLayout
+                        android:id="@+id/endDateLayout"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_below="@+id/incentiveLayout"
-                        android:layout_marginStart="17dp"
-                        android:layout_marginEnd="15dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="left"
-                        android:text="@string/str_16"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
+                        android:layout_marginTop="10dp"
+                        android:orientation="vertical">
 
-                </RelativeLayout>
+                        <TextView
+                            android:id="@+id/endDateTextView"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_below="@+id/endDatelayout"
+                            android:layout_marginStart="17dp"
+                            android:layout_marginEnd="15dp"
+                            android:fontFamily="@font/poppins_regular"
+                            android:gravity="center|start"
+                            android:text="@string/str_20th_april"
+                            android:textColor="@color/black"
+                            android:textSize="16dp" />
 
-                <RelativeLayout
-                    android:id="@+id/pointLinearLayout"
+                        <androidx.appcompat.widget.LinearLayoutCompat
+                            android:id="@+id/endDatelayout"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="15dp">
+
+                            <ImageView
+                                android:id="@+id/imageView4"
+                                android:layout_width="25dp"
+                                android:layout_height="25dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:padding="2dp"
+                                android:src="@drawable/endtime"
+                                android:tint="@color/appColor" />
+
+                            <TextView
+                                android:id="@+id/textTextView4"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="7.5dp"
+                                android:layout_toEndOf="@+id/imageView"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:gravity="center|start"
+                                android:text="@string/str_end_date"
+                                android:textColor="@color/appColor"
+                                android:textSize="16dp" />
+                        </androidx.appcompat.widget.LinearLayoutCompat>
+                    </RelativeLayout>
+                </androidx.appcompat.widget.LinearLayoutCompat>
+
+                <com.tylersuehr.socialtextview.SocialTextView
+                    android:id="@+id/descriptionTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_below="@+id/linearLayout1"
+                    android:layout_marginStart="17dp"
                     android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="center|start"
+                    android:text="@string/str_moody_march_quizy"
+                    android:textColor="@color/black"
+                    android:textSize="16dp"
+                    app:emailColor="@color/appColor"
+                    app:hashtagColor="@color/appColor"
+                    app:linkModes="email|hashtag|url"
+                    app:urlColor="@color/appColor" />
 
-
-                    <androidx.appcompat.widget.LinearLayoutCompat
-                        android:id="@+id/pointLayout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp">
-
-                        <ImageView
-                            android:id="@+id/ecoChampPointIv"
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:padding="2dp"
-                            android:src="@drawable/eco_chamipon_points_icon"
-                            android:tint="@color/appColor" />
-
-                        <TextView
-                            android:id="@+id/ecoChampPointTextView"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="7.5dp"
-                            android:layout_toEndOf="@+id/ecoChampPointIv"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:gravity="center|start"
-                            android:text="@string/str_eco_champion_points"
-                            android:textColor="@color/appColor"
-                            android:textSize="16dp" />
-                    </androidx.appcompat.widget.LinearLayoutCompat>
-
-                    <TextView
-                        android:id="@+id/pointTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/pointLayout"
-                        android:layout_marginStart="17dp"
-                        android:layout_marginEnd="15dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="left"
-                        android:text="@string/str_16"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
-
-                </RelativeLayout>
-
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-            <androidx.appcompat.widget.LinearLayoutCompat
-                android:id="@+id/linearLayout2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:orientation="vertical"
-                android:weightSum="2">
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="0dp"
-                    android:layout_marginTop="7.5dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/startDateTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/startDateLayout"
-                        android:layout_marginStart="17dp"
-                        android:layout_marginEnd="15dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="center|start"
-                        android:text="@string/str_10th_april"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
-
-                    <androidx.appcompat.widget.LinearLayoutCompat
-                        android:id="@+id/startDateLayout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
-
-                        <ImageView
-                            android:id="@+id/imageView3"
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_marginStart="15dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:contentDescription="@string/app_name"
-                            android:padding="2dp"
-                            android:src="@drawable/starttime"
-                            android:tint="@color/appColor" />
-
-                        <TextView
-                            android:id="@+id/textTextView3"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="7.5dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:gravity="center|start"
-                            android:text="@string/str_start_date"
-                            android:textColor="@color/appColor"
-                            android:textSize="16dp" />
-
-                    </androidx.appcompat.widget.LinearLayoutCompat>
-
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/endDateLayout"
+                <TextView
+                    android:id="@+id/daysCountTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_below="@+id/descriptionTextView"
+                    android:layout_marginStart="15dp"
                     android:layout_marginTop="10dp"
-                    android:orientation="vertical">
+                    android:layout_marginEnd="15dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:gravity="center"
+                    android:text="@string/str_moody_march_quizy"
+                    android:textColor="@color/appColor"
+                    android:textSize="16dp"
+                    android:visibility="visible" />
 
-                    <TextView
-                        android:id="@+id/endDateTextView"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_below="@+id/endDatelayout"
-                        android:layout_marginStart="17dp"
-                        android:layout_marginEnd="15dp"
-                        android:fontFamily="@font/poppins_regular"
-                        android:gravity="center|start"
-                        android:text="@string/str_20th_april"
-                        android:textColor="@color/black"
-                        android:textSize="16dp" />
+                <View
+                    android:id="@+id/viewLine2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="1dp"
+                    android:layout_below="@id/daysCountTextView"
+                    android:layout_marginTop="15dp"
+                    android:layout_marginBottom="8dp"
+                    android:background="#EFEFEF" />
 
-                    <androidx.appcompat.widget.LinearLayoutCompat
-                        android:id="@+id/endDatelayout"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="15dp">
+                <ImageView
+                    android:id="@+id/likeImageView"
+                    android:layout_width="22.8dp"
+                    android:layout_height="24dp"
+                    android:layout_below="@id/viewLine2"
+                    android:layout_gravity="center"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="8dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="3dp"
+                    android:src="@drawable/like_new"
+                    android:tint="@color/appColor" />
 
-                        <ImageView
-                            android:id="@+id/imageView4"
-                            android:layout_width="25dp"
-                            android:layout_height="25dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:padding="2dp"
-                            android:src="@drawable/endtime"
-                            android:tint="@color/appColor" />
-
-                        <TextView
-                            android:id="@+id/textTextView4"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="7.5dp"
-                            android:layout_toEndOf="@+id/imageView"
-                            android:fontFamily="@font/poppins_semibold"
-                            android:gravity="center|start"
-                            android:text="@string/str_end_date"
-                            android:textColor="@color/appColor"
-                            android:textSize="16dp" />
-                    </androidx.appcompat.widget.LinearLayoutCompat>
-                </RelativeLayout>
-            </androidx.appcompat.widget.LinearLayoutCompat>
-
-            <com.tylersuehr.socialtextview.SocialTextView
-                android:id="@+id/descriptionTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/linearLayout1"
-                android:layout_marginStart="17dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="15dp"
-                android:fontFamily="@font/poppins_regular"
-                android:gravity="center|start"
-                android:text="@string/str_moody_march_quizy"
-                android:textColor="@color/black"
-                android:textSize="16dp"
-                app:emailColor="@color/appColor"
-                app:hashtagColor="@color/appColor"
-                app:linkModes="email|hashtag|url"
-                app:urlColor="@color/appColor" />
-
-            <TextView
-                android:id="@+id/daysCountTextView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/descriptionTextView"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="15dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:gravity="center"
-                android:text="@string/str_moody_march_quizy"
-                android:textColor="@color/appColor"
-                android:textSize="16dp"
-                android:visibility="visible" />
-
-            <View
-                android:id="@+id/viewLine2"
-                android:layout_width="wrap_content"
-                android:layout_height="1dp"
-                android:layout_below="@id/daysCountTextView"
-                android:layout_marginTop="15dp"
-                android:layout_marginBottom="8dp"
-                android:background="#EFEFEF" />
-
-            <ImageView
-                android:id="@+id/likeImageView"
-                android:layout_width="22.8dp"
-                android:layout_height="24dp"
-                android:layout_below="@id/viewLine2"
-                android:layout_gravity="center"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="8dp"
-                android:contentDescription="@string/app_name"
-                android:padding="3dp"
-                android:src="@drawable/like_new"
-                android:tint="@color/appColor" />
-
-            <TextView
-                android:id="@+id/likeCountTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="24dp"
-                android:layout_below="@id/viewLine2"
-                android:layout_marginTop="8dp"
-                android:layout_toEndOf="@+id/likeImageView"
-                android:fontFamily="@font/poppins_regular"
-                android:gravity="bottom"
-                android:paddingStart="5dp"
-                android:paddingEnd="5dp"
-                android:textColor="#353635"
-                android:textFontWeight="400"
-                android:textSize="14dp" />
+                <TextView
+                    android:id="@+id/likeCountTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_below="@id/viewLine2"
+                    android:layout_marginTop="8dp"
+                    android:layout_toEndOf="@+id/likeImageView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="bottom"
+                    android:paddingStart="5dp"
+                    android:paddingEnd="5dp"
+                    android:textColor="#353635"
+                    android:textFontWeight="400"
+                    android:textSize="14dp" />
 
 
-            <ImageView
-                android:id="@+id/commentImageView"
-                android:layout_width="22.8dp"
-                android:layout_height="24dp"
-                android:layout_below="@id/viewLine2"
-                android:layout_gravity="center"
-                android:layout_marginTop="8dp"
-                android:layout_toStartOf="@+id/commentTextView"
-                android:contentDescription="@string/app_name"
-                android:padding="3dp"
-                android:src="@drawable/comment_new" />
+                <ImageView
+                    android:id="@+id/commentImageView"
+                    android:layout_width="22.8dp"
+                    android:layout_height="24dp"
+                    android:layout_below="@id/viewLine2"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:layout_toStartOf="@+id/commentTextView"
+                    android:contentDescription="@string/app_name"
+                    android:padding="3dp"
+                    android:src="@drawable/comment_new" />
 
-            <TextView
-                android:id="@+id/commentTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="24dp"
-                android:layout_below="@id/viewLine2"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="10dp"
-                android:layout_toStartOf="@+id/shareImageView"
-                android:fontFamily="@font/poppins_regular"
-                android:gravity="bottom"
-                android:textColor="#353635"
-                android:textFontWeight="400"
-                android:textSize="14dp" />
+                <TextView
+                    android:id="@+id/commentTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="24dp"
+                    android:layout_below="@id/viewLine2"
+                    android:layout_marginStart="5dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_toStartOf="@+id/shareImageView"
+                    android:fontFamily="@font/poppins_regular"
+                    android:gravity="bottom"
+                    android:textColor="#353635"
+                    android:textFontWeight="400"
+                    android:textSize="14dp" />
 
-            <ImageView
-                android:id="@+id/shareImageView"
-                android:layout_width="22.8dp"
-                android:layout_height="24dp"
-                android:layout_below="@id/viewLine2"
-                android:layout_alignParentEnd="true"
-                android:layout_gravity="center"
-                android:layout_marginTop="8dp"
-                android:layout_marginEnd="10dp"
-                android:contentDescription="@string/app_name"
-                android:padding="3dp"
-                android:src="@drawable/share_new" />
+                <ImageView
+                    android:id="@+id/shareImageView"
+                    android:layout_width="22.8dp"
+                    android:layout_height="24dp"
+                    android:layout_below="@id/viewLine2"
+                    android:layout_alignParentEnd="true"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginEnd="10dp"
+                    android:contentDescription="@string/app_name"
+                    android:padding="3dp"
+                    android:src="@drawable/share_new" />
 
-            <View
-                android:id="@+id/viewLine3"
-                android:layout_width="wrap_content"
-                android:layout_height="1dp"
-                android:layout_below="@id/likeImageView"
-                android:layout_marginTop="15dp"
-                android:background="#EFEFEF" />
+                <View
+                    android:id="@+id/viewLine3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="1dp"
+                    android:layout_below="@id/likeImageView"
+                    android:layout_marginTop="15dp"
+                    android:background="#EFEFEF" />
 
-            <TextView
-                android:id="@+id/commentsTextView"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/viewLine3"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="10dp"
-                android:fontFamily="@font/poppins_semibold"
-                android:text="@string/str_comments_photos"
-                android:textColor="@color/appColor"
-                android:textFontWeight="700"
-                android:textSize="15dp" />
+                <TextView
+                    android:id="@+id/commentsTextView"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/viewLine3"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginEnd="10dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/str_comments_photos"
+                    android:textColor="@color/appColor"
+                    android:textFontWeight="700"
+                    android:textSize="15dp" />
+            </RelativeLayout>
 
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/recyclerViewForComments"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/commentsTextView"
+                android:layout_below="@+id/lytNonScrollView"
                 android:nestedScrollingEnabled="false"
                 android:overScrollMode="never" />
 

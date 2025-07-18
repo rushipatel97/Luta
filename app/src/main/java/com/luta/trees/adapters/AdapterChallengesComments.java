@@ -52,6 +52,7 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
     private final ArrayList<ListCommentModel> models;
     private int fk_answer_id = 0;
     private int fk_question_id = 0;
+    private int selectedQuestionId = -1;
 
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
@@ -87,9 +88,10 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         }
     }
 
-    public AdapterChallengesComments(Context context, ArrayList<ListCommentModel> models) {
+    public AdapterChallengesComments(Context context, ArrayList<ListCommentModel> models,int selectedNotificationId) {
         this.context = context;
         this.models = models;
+        this.selectedQuestionId = selectedNotificationId;
     }
 
     public AdapterChallengesComments(Context context, ArrayList<ListCommentModel> models, int fk_answer_id, int fk_question_id) {
@@ -112,7 +114,11 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ListCommentModel model = models.get(position);
-
+        if(selectedQuestionId != -1 && model.id == selectedQuestionId){
+            holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.appColor));
+        }else{
+            holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
+        }
         Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
         holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, model.userModel.profile_image));
 

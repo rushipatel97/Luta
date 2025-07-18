@@ -108,6 +108,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private ArrayList<Uri> uris = new ArrayList<>();
     private RecyclerView recyclerViewForComments;
     private ScrollView commentNestedScroll;
+    private RelativeLayout lytNonScrollView;
     private RecyclerView imagesRecyclerView;
     private RelativeLayout replyRelativeLayout;
     private RelativeLayout commentSubView;
@@ -216,6 +217,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         shareImageView = findViewById(R.id.shareImageView);
         recyclerViewForComments = findViewById(R.id.recyclerViewForComments);
         commentNestedScroll = findViewById(R.id.commentScroll);
+        lytNonScrollView = findViewById(R.id.lytNonScrollView);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         textViewReply = findViewById(R.id.textViewReply);
         crossImageView = findViewById(R.id.crossImageView);
@@ -700,6 +702,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         }
         return differenceInDays;
     }
+
     public int getRelativeTop(View view) {
         return view.getTop()+ view.getMeasuredHeight();
     }
@@ -720,26 +723,58 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 crossImageView.performClick();
             }
 
-            adapterComments = new AdapterChallengesComments(this, answerModels);
+            adapterComments = new AdapterChallengesComments(this, answerModels,fkReferenceID);
             recyclerViewForComments.setLayoutManager(new LinearLayoutManager(this));
             recyclerViewForComments.setAdapter(adapterComments);
 
             recyclerViewForComments.post(() -> {
-                int notificationAt = 0;
+
                 List<ListCommentModel> comments =adapterComments.getCommentList();
                 boolean isFound = false;
+                int foundAt  = 0;
                 for (int i = 0; i < comments.size(); i++) {
                     if(isFound){
                         continue;
                     }
                     if (comments.get(i).id == fkReferenceID) {
                         isFound = true;
-                        notificationAt += getRelativeTop(recyclerViewForComments.getChildAt(i));
+                        foundAt = i;
                         break;
                     }
                 }
                 if(isFound) {
-                    commentNestedScroll.smoothScrollTo(0, notificationAt);
+                    int notificationAt = 0;
+                    int heightOfViewBeforeRecyclerView = lytNonScrollView.getHeight();
+
+// Get the ViewHolder for the item at the given position
+                    RecyclerView.ViewHolder viewHolder = recyclerViewForComments.findViewHolderForAdapterPosition(foundAt);
+
+                    if (viewHolder != null) {
+                        View viewToHighlight = viewHolder.itemView;
+
+                        // Get the top position of the view relative to the RecyclerView
+                        int topOffset = viewToHighlight.getTop();
+
+                        // Total scroll offset = fixed views + offset inside RecyclerView
+                        notificationAt = heightOfViewBeforeRecyclerView + topOffset;
+
+                        commentNestedScroll.smoothScrollTo(0, notificationAt);
+                    } else {
+                        // View is not laid out yet (not visible); optionally scroll to position first
+                        recyclerViewForComments.scrollToPosition(foundAt);
+
+                        // Post scroll action after layout
+                        int finalFoundAt = foundAt;
+                        recyclerViewForComments.post(() -> {
+                            RecyclerView.ViewHolder vh = recyclerViewForComments.findViewHolderForAdapterPosition(finalFoundAt);
+                            if (vh != null) {
+                                int topOffset = vh.itemView.getTop();
+                                int scrollY = lytNonScrollView.getHeight() + topOffset;
+                                commentNestedScroll.smoothScrollTo(0, scrollY);
+                            }
+                        });
+                    }
+
                 }
             });
             challengesModel.commentCount = answerModels.size();

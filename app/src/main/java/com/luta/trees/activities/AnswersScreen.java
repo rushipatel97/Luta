@@ -148,8 +148,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private String selectedUser = "";
     private ImageView sendImageView;
     private ArrayList<UserModel> usersListModels = new ArrayList<>();
+    private RelativeLayout lytNonScrollView;
 
     private int questionId = -1;
+    private int fkReferenceID = -1;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -160,7 +162,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         backIcon.setOnClickListener(view -> finish());
 
         //questionModel = getIntent().getParcelableExtra("questionModel");
-
+        if (getIntent().hasExtra("fkReferenceID")) {
+            fkReferenceID = getIntent().getIntExtra("fkReferenceID",0);
+        }
         scrollView = findViewById(R.id.scrollView);
         constraint = findViewById(R.id.constraint);
         imagesRecyclerView = findViewById(R.id.imagesRecyclerView);
@@ -193,6 +197,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         editTextView = findViewById(R.id.editTextView);
         dialog1 = findViewById(R.id.dialog1);
+        lytNonScrollView = findViewById(R.id.lytNonScrollView);
 
         metaDataView = findViewById(R.id.metaDataView);
         metaImageView = metaDataView.findViewById(R.id.metaImageView);
@@ -508,9 +513,8 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     public int getRelativeTop(View view) {
-        return view.getBottom() + view.getMeasuredHeight();
+        return view.getTop() + view.getMeasuredHeight();
     }
-
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)) {
@@ -635,10 +639,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 crossImageView.performClick();
             }
 
-            adapterComments = new AdapterComments(this, answerModels);
+            adapterComments = new AdapterComments(this, answerModels,fkReferenceID);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterComments);
-            recyclerView.post(() -> {
+       /*     recyclerView.post(() -> {
                 int notificationAt = 0;
                 List<AnswerModel> comments =adapterComments.getCommentList();
                 boolean isFound = false;
@@ -655,7 +659,59 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 if(isFound) {
                     scrollView.smoothScrollTo(0, notificationAt);
                 }
+            });*/
+
+            recyclerView.post(() -> {
+
+                List<AnswerModel> comments =adapterComments.getCommentList();
+                boolean isFound = false;
+                int foundAt  = 0;
+                for (int i = 0; i < comments.size(); i++) {
+                    if(isFound){
+                        continue;
+                    }
+                    if (comments.get(i).id == fkReferenceID) {
+                        isFound = true;
+                        foundAt = i;
+                        break;
+                    }
+                }
+                if(isFound) {
+                    int notificationAt = 0;
+                    int heightOfViewBeforeRecyclerView = lytNonScrollView.getHeight();
+
+// Get the ViewHolder for the item at the given position
+                    RecyclerView.ViewHolder viewHolder = recyclerView.findViewHolderForAdapterPosition(foundAt);
+
+                    if (viewHolder != null) {
+                        View viewToHighlight = viewHolder.itemView;
+
+                        // Get the top position of the view relative to the RecyclerView
+                        int topOffset = viewToHighlight.getTop();
+
+                        // Total scroll offset = fixed views + offset inside RecyclerView
+                        notificationAt = heightOfViewBeforeRecyclerView + topOffset;
+
+                        scrollView.smoothScrollTo(0, notificationAt);
+                    } else {
+                        // View is not laid out yet (not visible); optionally scroll to position first
+                        recyclerView.scrollToPosition(foundAt);
+
+                        // Post scroll action after layout
+                        int finalFoundAt = foundAt;
+                        recyclerView.post(() -> {
+                            RecyclerView.ViewHolder vh = recyclerView.findViewHolderForAdapterPosition(finalFoundAt);
+                            if (vh != null) {
+                                int topOffset = vh.itemView.getTop();
+                                int scrollY = lytNonScrollView.getHeight() + topOffset;
+                                scrollView.smoothScrollTo(0, scrollY);
+                            }
+                        });
+                    }
+
+                }
             });
+
             questionModel.replyCount = answerModels.size();
             commentTextView.setText(String.valueOf(questionModel.replyCount));
             Commons.commentCount = questionModel.replyCount;

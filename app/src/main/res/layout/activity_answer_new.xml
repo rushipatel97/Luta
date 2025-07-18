@@ -3,6 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    xmlns:tools="http://schemas.android.com/tools"
     android:background="@color/white">
 
     <RelativeLayout
@@ -63,9 +64,17 @@
         android:layout_above="@+id/replyRelativeLayout"
         android:layout_below="@+id/topLayout"
         android:layout_marginBottom="10dp"
-        android:paddingTop="14dp">
+        android:paddingTop="14dp"
+        android:fillViewport="true"
+        android:nestedScrollingEnabled="true"
+        android:overScrollMode="never">
+        <RelativeLayout
+            android:orientation="vertical"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
 
         <RelativeLayout
+            android:id="@+id/lytNonScrollView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content">
 
@@ -76,7 +85,7 @@
                 android:layout_marginStart="10dp"
                 android:layout_marginEnd="10dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="@string/str_how_often_do_you_change_your_car"
+                tools:text="@string/str_how_often_do_you_change_your_car"
                 android:textColor="#2F3130"
                 android:textFontWeight="700"
                 android:textSize="18dp" />
@@ -153,15 +162,16 @@
                 android:padding="3dp"
                 android:src="@drawable/sort" />
 
-            <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recyclerView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/commentsTextView"
-                android:nestedScrollingEnabled="false"
-                android:overScrollMode="never" />
-        </RelativeLayout>
 
+        </RelativeLayout>
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@+id/lytNonScrollView"
+            android:nestedScrollingEnabled="false"
+            android:overScrollMode="never" />
+        </RelativeLayout>
     </ScrollView>
 
 
