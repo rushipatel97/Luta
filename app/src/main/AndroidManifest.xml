@@ -305,8 +305,14 @@
             android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.NotificationScreen"
+            android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" />
+            android:theme="@style/LoginAppTheme" >
+            <intent-filter>
+                <action android:name="TOP_STORY_ACTIVITY" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
         <activity
             android:name=".activities.Splash"
             android:exported="true"

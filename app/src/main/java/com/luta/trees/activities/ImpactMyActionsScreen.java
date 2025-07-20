@@ -19,7 +19,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterSustainability;
 import com.luta.trees.baseclass.BaseActivity;

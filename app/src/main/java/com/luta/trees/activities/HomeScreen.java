@@ -60,6 +60,7 @@ import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
 import com.luta.trees.baseclass.BaseActivity;
@@ -666,6 +667,17 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 intent.putExtra("isFromChallengeFeed", true);
                 startActivity(intent);
         }
+        else if (apiTag.equalsIgnoreCase("getquestionsbyanswer")) {
+            Gson gson = new Gson();
+            String communityJson = gson.toJson(jsonElement);
+            JsonObject root = jsonElement.getAsJsonObject();
+            // Extract top-level fields
+            int questionId = root.get("id").getAsInt();
+            Intent intent = new Intent(this, AnswersScreen.class);
+            intent.putExtra("questionId", questionId);
+            intent.putExtra("fkReferenceID", fkReferenceID);
+            startActivity(intent);
+        }
     }
 
     @Override
@@ -879,6 +891,10 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                     else if (getIntent().getBooleanExtra("isChallenge", false)) {
                         getChallengebycommentId(this,notification_id, "getChallengeByCommentId");
                         fkReferenceID = Integer.parseInt(notification_id);
+
+                    }  else if(type != null && type.equalsIgnoreCase("16")) {
+                        fkReferenceID = Integer.parseInt(notification_id);
+                        getCommunitycommentId(this,fkReferenceID, "getquestionsbyanswer");
 
                     }
                     else {
