@@ -2,18 +2,22 @@ package com.luta.trees.adapters;
 
 import static com.luta.trees.utils.Commons.filter;
 import static com.luta.trees.utils.Commons.getMultipleTags;
+import static com.luta.trees.utils.Commons.getMultipleTagsName;
+import static com.luta.trees.utils.Commons.getMultipleUserID;
 import static com.luta.trees.utils.Commons.getMultipleUsername;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.format.DateUtils;
 import android.text.method.LinkMovementMethod;
 import android.text.style.ClickableSpan;
+import android.text.style.ForegroundColorSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -22,17 +26,16 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.PopupMenu;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.ReplyScreen;
 import com.luta.trees.activities.ReplyScreenForChallenges;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
-import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.ListCommentModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
@@ -43,6 +46,8 @@ import com.tylersuehr.socialtextview.SocialTextView;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import de.hdodenhof.circleimageview.CircleImageView;
 
@@ -114,11 +119,11 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ListCommentModel model = models.get(position);
-        if(selectedQuestionId != -1 && model.id == selectedQuestionId){
+       /* if(selectedQuestionId != -1 && model.id == selectedQuestionId){
             holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.appColor));
         }else{
             holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
-        }
+        }*/
         Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
         holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, model.userModel.profile_image));
 
@@ -127,19 +132,59 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         CharSequence dateStr = DateUtils.getRelativeTimeSpanString(model.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
         holder.designationTextView.setText(dateStr);
 
+        int color = ContextCompat.getColor(context, R.color.blue1);
         if (model.comment.contains("@")) {
-            List<String> ss = getMultipleUsername(model.comment);
+            List<String> ss = getMultipleUserID(model.comment);
             List<String> ss1 = new ArrayList<>();
             for (int i = 0; i < ss.size(); i++) {
                 ss1.add(getMultipleTags(ss.get(i), model.comment));
             }
 
-            String comment = model.comment;
+            if (ss.size() != 0 && ss1.size() != 0) {
+                String comment = model.comment;
 
-            for (int i = 0; i < ss1.size(); i++) {
-                comment = comment.replace("<u username=\"" + ss.get(i) + "\">" + ss1.get(i) + "</u>", ss1.get(i));
+                for (int i = 0; i < ss1.size(); i++) {
+                    comment = comment.replace("<u userId=\"" + ss.get(i) + "\">" + ss1.get(i) + "</u>", ss1.get(i));
+                }
+                SpannableString spannable = new SpannableString(comment);
+                Pattern pattern = Pattern.compile("@\\S+");
+                Matcher matcher = pattern.matcher(comment);
+
+                while (matcher.find()) {
+                    spannable.setSpan(
+                            new ForegroundColorSpan(color),
+                            matcher.start(),
+                            matcher.end(),
+                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    );
+                }
+                holder.descriptionTextView.setText(spannable);
+            } else {
+                List<String> userNameStr = getMultipleUsername(model.comment);
+                List<String> userNameStr1 = new ArrayList<>();
+                for (int i = 0; i < userNameStr.size(); i++) {
+                    userNameStr1.add(getMultipleTagsName(userNameStr.get(i), model.comment));
+                }
+                String comment = model.comment;
+
+                for (int i = 0; i < userNameStr1.size(); i++) {
+                    comment = comment.replace("<u username=\"" + userNameStr.get(i) + "\">" + userNameStr1.get(i) + "</u>", userNameStr1.get(i));
+                }
+                SpannableString spannable = new SpannableString(comment);
+                Pattern pattern = Pattern.compile("@\\S+");
+                Matcher matcher = pattern.matcher(comment);
+
+                while (matcher.find()) {
+                    spannable.setSpan(
+                            new ForegroundColorSpan(color),
+                            matcher.start(),
+                            matcher.end(),
+                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                    );
+                }
+                holder.descriptionTextView.setText(spannable);
             }
-            setTextView(holder.descriptionTextView, comment, ss1, ss);
+            //     setTextView(holder.descriptionTextView, comment, ss1, ss);
         } else {
             //holder.descriptionTextView.setText(model.answer);
 
@@ -370,7 +415,7 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         }
         textView.setText(ss);
         textView.setMovementMethod(LinkMovementMethod.getInstance());
-        textView.setHighlightColor(context.getResources().getColor(R.color.appColor));
+        textView.setHighlightColor(context.getResources().getColor(R.color.blue1));
     }
 
     public interface ReportUser {

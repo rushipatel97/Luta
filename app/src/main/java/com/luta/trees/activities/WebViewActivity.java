@@ -5,13 +5,18 @@ import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.os.StrictMode;
 import android.view.KeyEvent;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.webkit.CookieManager;
 import android.webkit.WebStorage;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
 
 import com.bumptech.glide.Glide;
 import com.github.barteksc.pdfviewer.PDFView;
@@ -54,6 +59,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         int titleTextValue = intent.getIntExtra("webview", 0);
 
         boolean isSSOLogin = getIntent().getBooleanExtra("isSSOLogin", false);
+        //  showLoginDialog();
 
         if (isSSOLogin) {
             pdfView.setVisibility(View.GONE);
@@ -324,5 +330,42 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
         if (apiTag.equalsIgnoreCase("SignupApiCall")) {
             parseLoginSignup(this, jsonElement, true);
         }
+    }
+
+    private void showLoginDialog() {
+        LayoutInflater inflater = LayoutInflater.from(this);
+        View dialogView = inflater.inflate(R.layout.dialog_login_rogers_demo, null);
+
+        EditText editTextEmail = dialogView.findViewById(R.id.editTextEmail);
+        Button buttonSignIn = dialogView.findViewById(R.id.buttonSignIn);
+
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setView(dialogView)
+                .setCancelable(true)
+                .create();
+
+        buttonSignIn.setOnClickListener(v -> {
+            String email = editTextEmail.getText().toString().trim();
+            String accessTokenStr = "";
+            UserModel userModel = new UserModel();
+            userModel.username = email;
+            userModel.full_name = email;
+            userModel.profile_image = "";
+            userModel.email_address = email;
+            userModel.rbc_email_address = email;
+            userModel.branch_code = email;
+            userModel.password = String.valueOf(Math.random());
+            userModel.city = "-";
+            userModel.province = "-";
+            userModel.province_territory_livein = "-";
+            userModel.refer_user_id = 0;
+            userModel.is_verified = "1";
+
+            // signUpNewApiCall(WebViewActivity.this, userModel, "SignupApiCall");
+            signInNewApiCallRogers(WebViewActivity.this, userModel, accessTokenStr, "SignupApiCall");
+            dialog.dismiss();
+        });
+
+        dialog.show();
     }
 }

@@ -22,7 +22,6 @@ import android.provider.DocumentsContract;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.text.util.Linkify;
-import android.util.Base64;
 import android.util.Patterns;
 import android.util.TypedValue;
 import android.view.Gravity;
@@ -38,15 +37,13 @@ import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 
 import com.androidadvance.topsnackbar.TSnackbar;
-import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
-import com.luta.trees.activities.ImageScreen;
 import com.luta.trees.activities.HomeScreen;
-import com.luta.trees.activities.WelcomeScreen;
+import com.luta.trees.activities.ImageScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.database.AppDatabase;
 import com.luta.trees.entities.DetectTrip;
@@ -64,6 +61,7 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 
 public class Commons {
@@ -591,7 +589,44 @@ public class Commons {
         return strings;
     }
 
+    public static List<String> getMultipleUserID(String text) {
+
+        List<String> strings = new ArrayList<>();
+        String findStr = "<u userId=";
+        int lastIndex = 0;
+
+        while (lastIndex != -1) {
+
+            lastIndex = text.indexOf(findStr, lastIndex);
+
+            if (lastIndex != -1) {
+                String formatText = text.substring(lastIndex);
+                formatText = formatText.replace("<u userId=\"", "");
+                String[] arr = formatText.split("\">", 2);
+                formatText = arr[0];
+                strings.add(formatText);
+                lastIndex += findStr.length();
+            }
+        }
+
+        return strings;
+    }
+
     public static String getMultipleTags(String text, String mainText) {
+        try {
+            String findStr = "<u userId=\"" + text + "\">";
+            String[] first = mainText.split(findStr, 2);
+            String[] arr = first[1].split("</u>", 2);
+
+            return arr[0];
+        } catch (Exception exception) {
+            return Html.fromHtml(mainText).toString();
+        }
+
+
+    }
+
+    public static String getMultipleTagsName(String text, String mainText) {
         try {
             String findStr = "<u username=\"" + text + "\">";
             String[] first = mainText.split(findStr, 2);
@@ -1204,5 +1239,50 @@ public class Commons {
                 });
         AlertDialog alert = builder.create();
         alert.show();
+    }
+
+    public static String formatMentions(String answerEditText, Map<String, String> mentionToEmailIDMap) {
+
+        // Sort mention keys by length (descending) to prevent partial replacement conflicts
+        List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
+        sortedKeys.sort((a, b) -> b.length() - a.length());
+
+        for (String mentionText : sortedKeys) {
+            String userId = mentionToEmailIDMap.get(mentionText);
+            String plainName = mentionText.startsWith("@") ? mentionText.substring(1) : mentionText;
+
+            // Replace only full @Mention with formatted HTML
+            answerEditText = answerEditText.replace(mentionText, "<u userId=\"" + userId + "\">@" + plainName + "</u>");
+        }
+
+        return answerEditText;
+    }
+
+    public static String cleanUserTag(String commentText) {
+        String cleanedComment = commentText;
+
+        if (commentText.contains("<u username=") && commentText.contains("</u>")) {
+            // Remove <u ...> and </u> tags
+            cleanedComment = commentText.replaceAll("<u[^>]*>", "").replaceAll("</u>", "");
+
+            // Ensure the result starts with '@'
+            cleanedComment = cleanedComment.trim();
+            if (!cleanedComment.startsWith("@")) {
+                int atIndex = cleanedComment.indexOf("@");
+                if (atIndex != -1) {
+                    cleanedComment = cleanedComment.substring(atIndex);
+                }
+            }
+        }
+
+        return cleanedComment;
+    }
+
+    public static String removeAtBeforeUTag(String commentText) {
+        if (commentText.startsWith("@")) {
+            return commentText.substring(1);
+        }
+        return commentText;
+
     }
 }
