@@ -5,13 +5,16 @@ import static com.luta.trees.utils.Commons.getMultipleTags;
 import static com.luta.trees.utils.Commons.getMultipleTagsName;
 import static com.luta.trees.utils.Commons.getMultipleUserID;
 import static com.luta.trees.utils.Commons.getMultipleUsername;
+import static com.luta.trees.utils.MentionParser.parseMentions;
 
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.net.Uri;
 import android.text.Spannable;
 import android.text.SpannableString;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextPaint;
 import android.text.format.DateUtils;
@@ -41,6 +44,7 @@ import com.luta.trees.models.AnswerModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.MentionParser;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
 
@@ -141,55 +145,61 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         int color = ContextCompat.getColor(context, R.color.blue1);
         if (model.answer.contains("@")) {
-            List<String> ss = getMultipleUserID(model.answer);
-            List<String> ss1 = new ArrayList<>();
-            for (int i = 0; i < ss.size(); i++) {
-                ss1.add(getMultipleTags(ss.get(i), model.answer));
-            }
+            List<MentionParser.Mention> mentions = parseMentions(model.answer);
+            if (!mentions.isEmpty()) {
+                SpannableStringBuilder builder = new SpannableStringBuilder();
+                for (MentionParser.Mention m : mentions) {
+                    System.out.println("Text3 Mentions:"+m.attributeName+" "+m.attributeValue+" "+m.innerText+" "+m.afterText);
+                    int startInner = builder.length();
+                    builder.append(m.innerText);
+                    int endInner = builder.length();
 
-            if (ss.size() != 0 && ss1.size() != 0) {
-                String comment = model.answer;
-
-            for (int i = 0; i < ss1.size(); i++) {
-                comment = comment.replace("<u userId=\"" + ss.get(i) + "\">" + ss1.get(i) + "</u>", ss1.get(i));
-            }
-                SpannableString spannable = new SpannableString(comment);
-                Pattern pattern = Pattern.compile("@\\S+");
-                Matcher matcher = pattern.matcher(comment);
-
-                while (matcher.find()) {
-                    spannable.setSpan(
+                    builder.setSpan(
                             new ForegroundColorSpan(color),
-                            matcher.start(),
-                            matcher.end(),
-                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                            startInner, endInner,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                     );
-            }
-                holder.descriptionTextView.setText(spannable);
-            } else {
-                List<String> userNameStr = getMultipleUsername(model.answer);
-                List<String> userNameStr1 = new ArrayList<>();
-                for (int i = 0; i < userNameStr.size(); i++) {
-                    userNameStr1.add(getMultipleTagsName(userNameStr.get(i), model.answer));
-                }
-                String comment = model.answer;
 
-                for (int i = 0; i < userNameStr1.size(); i++) {
-                    comment = comment.replace("<u username=\"" + userNameStr.get(i) + "\">" + userNameStr1.get(i) + "</u>", userNameStr1.get(i));
-                }
-                SpannableString spannable = new SpannableString(comment);
-                Pattern pattern = Pattern.compile("@\\S+");
-                Matcher matcher = pattern.matcher(comment);
+                    if (!m.afterText.isEmpty()) {
+                        builder.append(" ");
+                        int startAfter = builder.length();
+                        builder.append(m.afterText);
+                        int endAfter = builder.length();
 
-                while (matcher.find()) {
-                    spannable.setSpan(
-                            new ForegroundColorSpan(color),
-                            matcher.start(),
-                            matcher.end(),
-                            Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
+                        builder.setSpan(
+                                new ForegroundColorSpan(Color.parseColor("#353635")),
+                                startAfter, endAfter,
+                                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        );
+                    }
+                }
+                holder.descriptionTextView.setText(builder);
+            }else {
+                SpannableStringBuilder builder = new SpannableStringBuilder();
+                builder.append(model.answer);
+                int fullLen = builder.length();
+                if (fullLen > 0) {
+                    builder.setSpan(
+                            new ForegroundColorSpan(Color.parseColor("#352523")),
+                            0, fullLen,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                     );
                 }
-                holder.descriptionTextView.setText(spannable);
+                Pattern mentionPattern = Pattern.compile("@\\w+");
+                Matcher matcher = mentionPattern.matcher(model.answer);
+                while (matcher.find()) {
+                    int start = matcher.start();
+                    int end = matcher.end();
+                    if (start >= 0 && end <= builder.length()) {
+                        builder.setSpan(
+                                new ForegroundColorSpan(color),
+                                start, end,
+                                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        );
+                    }
+                }
+                holder.descriptionTextView.setText(builder);
+
             }
             //setTextView(holder.descriptionTextView, comment, ss1, ss);
         } else {
