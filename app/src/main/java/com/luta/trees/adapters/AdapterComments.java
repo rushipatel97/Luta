@@ -1,10 +1,6 @@
 package com.luta.trees.adapters;
 
 import static com.luta.trees.utils.Commons.filter;
-import static com.luta.trees.utils.Commons.getMultipleTags;
-import static com.luta.trees.utils.Commons.getMultipleTagsName;
-import static com.luta.trees.utils.Commons.getMultipleUserID;
-import static com.luta.trees.utils.Commons.getMultipleUsername;
 import static com.luta.trees.utils.MentionParser.parseMentions;
 
 import android.content.Context;
@@ -12,7 +8,6 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
-import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -37,7 +32,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.ReplyScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.AnswerModel;
@@ -146,10 +140,24 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         int color = ContextCompat.getColor(context, R.color.blue1);
         if (model.answer.contains("@")) {
             List<MentionParser.Mention> mentions = parseMentions(model.answer);
+/*
             if (!mentions.isEmpty()) {
                 SpannableStringBuilder builder = new SpannableStringBuilder();
                 for (MentionParser.Mention m : mentions) {
                     System.out.println("Text3 Mentions:"+m.attributeName+" "+m.attributeValue+" "+m.innerText+" "+m.afterText);
+
+                    if (!m.beforeText.isEmpty()) {
+                        int startAfter = builder.length();
+                        builder.append(m.beforeText);
+                        int endAfter = builder.length();
+                        builder.append(" ");
+
+                        builder.setSpan(
+                                new ForegroundColorSpan(Color.parseColor("#353635")),
+                                startAfter, endAfter,
+                                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        );
+                    }
                     int startInner = builder.length();
                     builder.append(m.innerText);
                     int endInner = builder.length();
@@ -174,8 +182,41 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                     }
                 }
                 holder.descriptionTextView.setText(builder);
-            }else {
-                SpannableStringBuilder builder = new SpannableStringBuilder();
+            }
+*/
+            SpannableStringBuilder builder = new SpannableStringBuilder();
+            if (!mentions.isEmpty()) {
+
+                int lastEnd = 0;
+
+                for (MentionParser.Mention m : mentions) {
+                    // Add text before current <u> (unformatted)
+                    int mentionStart = model.answer.indexOf("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>", lastEnd);
+                    if (mentionStart > lastEnd) {
+                        String before = model.answer.substring(lastEnd, mentionStart);
+                        builder.append(before).append(" ");
+                    }
+
+                    // Add the mention with color span
+                    int start = builder.length();
+                    builder.append(m.innerText).append(" ");
+                    int end = builder.length();
+                    builder.setSpan(
+                            new ForegroundColorSpan(color),
+                            start, end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    );
+
+                    // Update lastEnd after this mention
+                    lastEnd = mentionStart + ("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>").length();
+                }
+
+                // Append remaining text after last mention
+                if (lastEnd < model.answer.length()) {
+                    String tail = model.answer.substring(lastEnd);
+                    builder.append(tail).append(" ");
+                }
+            } else {
                 builder.append(model.answer);
                 int fullLen = builder.length();
                 if (fullLen > 0) {
@@ -198,9 +239,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                         );
                     }
                 }
-                holder.descriptionTextView.setText(builder);
 
             }
+            holder.descriptionTextView.setText(builder);
             //setTextView(holder.descriptionTextView, comment, ss1, ss);
         } else {
             //holder.descriptionTextView.setText(model.answer);
@@ -360,7 +401,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
             popup.setOnMenuItemClickListener(item -> {
 
                 if (item.getItemId() == R.id.edit) {
-                    Intent intent = new Intent(context, ReplyScreen.class);
+                    /*Intent intent = new Intent(context, ReplyScreen.class);
                     intent.putExtra("answerModel", model);
                     intent.putExtra("isEdit", true);
                     intent.putExtra("isReply", fk_answer_id > 0);
@@ -369,7 +410,10 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
                     } else {
                         intent.putExtra("fkParentAnswerId", 0);
                     }
-                    context.startActivity(intent);
+                    context.startActivity(intent);*/
+                    OnEditAnswerListener editAnswer = (OnEditAnswerListener) context;
+                    editAnswer.onEditAnswer(model, true, fk_answer_id > 0, fk_answer_id > 0 ? fk_answer_id : 0);
+
                 } else if (item.getItemId() == R.id.delete) {
                     DeleteAnswer deleteAnswer = (DeleteAnswer) context;
                     deleteAnswer.deleteAnswe(model.id);
@@ -400,6 +444,9 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         void deleteAnswe(int id);
     }
 
+    public interface OnEditAnswerListener {
+        void onEditAnswer(AnswerModel model, boolean isEdit, boolean isReply, int fkParentAnswerId);
+    }
     private void setTextView(TextView textView, String s, List<String> tag, final List<String> username) {
         SpannableString ss = new SpannableString(s);
         for (int j = 0; j < tag.size(); j++) {

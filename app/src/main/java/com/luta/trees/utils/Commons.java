@@ -63,6 +63,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Commons {
 
@@ -1241,7 +1242,38 @@ public class Commons {
         alert.show();
     }
 
-    public static String formatMentions(String answerEditText, Map<String, String> mentionToEmailIDMap) {
+    public static String formatMentions(String commentStr, Map<String, String> mentionToEmailIDMap) {
+        // Sort keys descending by length to avoid partial matching issues
+        List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
+        sortedKeys.sort((a, b) -> b.length() - a.length());
+
+        // Escape all mention texts for regex
+        for (String mentionText : sortedKeys) {
+            String userId = mentionToEmailIDMap.get(mentionText);
+
+            // Escape special regex characters in mentionText
+            String escapedMention = Pattern.quote(mentionText);
+            String plainName = mentionText.startsWith("@") ? mentionText.substring(1) : mentionText;
+
+            // Regex pattern to match exact mention
+            Pattern pattern = Pattern.compile(escapedMention);
+            Matcher matcher = pattern.matcher(commentStr);
+
+            StringBuffer sb = new StringBuffer();
+
+            while (matcher.find()) {
+                String replacement = "<u userId=\"" + userId + "\">@" + plainName + "</u>";
+                matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
+            }
+            matcher.appendTail(sb);
+
+            commentStr = sb.toString(); // Update for next mention
+        }
+
+        return commentStr;
+    }
+
+    public static String formatMentions1(String commentStr, Map<String, String> mentionToEmailIDMap) {
 
         // Sort mention keys by length (descending) to prevent partial replacement conflicts
         List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
@@ -1252,10 +1284,10 @@ public class Commons {
             String plainName = mentionText.startsWith("@") ? mentionText.substring(1) : mentionText;
 
             // Replace only full @Mention with formatted HTML
-            answerEditText = answerEditText.replace(mentionText, "<u userId=\"" + userId + "\">@" + plainName + "</u>");
+            commentStr = commentStr.replace(mentionText, "<u userId=\"" + userId + "\">@" + plainName + "</u>");
         }
 
-        return answerEditText;
+        return commentStr;
     }
 
     public static String cleanUserTag(String commentText) {

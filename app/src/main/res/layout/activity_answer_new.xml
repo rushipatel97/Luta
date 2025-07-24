@@ -251,7 +251,7 @@
                 android:fontFamily="@font/poppins_light"
                 android:hint="@string/str_leave_your_comment_here"
                 android:importantForAutofill="no"
-                android:autoLink="all"
+                android:autoLink="none"
                 android:layout_toStartOf="@+id/imageUploadImageView"
                 android:inputType="textCapSentences|textMultiLine"
                 android:maxLines="6"

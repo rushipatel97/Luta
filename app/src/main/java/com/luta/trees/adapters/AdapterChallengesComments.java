@@ -1,10 +1,6 @@
 package com.luta.trees.adapters;
 
 import static com.luta.trees.utils.Commons.filter;
-import static com.luta.trees.utils.Commons.getMultipleTags;
-import static com.luta.trees.utils.Commons.getMultipleTagsName;
-import static com.luta.trees.utils.Commons.getMultipleUserID;
-import static com.luta.trees.utils.Commons.getMultipleUsername;
 import static com.luta.trees.utils.MentionParser.parseMentions;
 
 import android.content.Context;
@@ -12,7 +8,6 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.net.Uri;
-import android.text.Spannable;
 import android.text.SpannableString;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -36,7 +31,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.OtherUserProfileScreen;
-import com.luta.trees.activities.ReplyScreenForChallenges;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.activities.VideoScreen;
 import com.luta.trees.models.ListCommentModel;
@@ -130,8 +124,11 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         }*/
         Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
         holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, model.userModel.profile_image));
-
-        holder.userNameTextView.setText(model.userModel.full_name);
+        if (model.userModel.full_name == null) {
+            holder.userNameTextView.setText("Deleted User");
+        } else {
+            holder.userNameTextView.setText(model.userModel.full_name);
+        }
 
         CharSequence dateStr = DateUtils.getRelativeTimeSpanString(model.createdtimestamp * 1000, Calendar.getInstance().getTimeInMillis(), DateUtils.MINUTE_IN_MILLIS);
         holder.designationTextView.setText(dateStr);
@@ -139,7 +136,7 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         int color = ContextCompat.getColor(context, R.color.blue1);
         if (model.comment.contains("@")) {
             List<MentionParser.Mention> mentions = parseMentions(model.comment);
-            if (!mentions.isEmpty()) {
+            /*if (!mentions.isEmpty()) {
                 SpannableStringBuilder builder = new SpannableStringBuilder();
                 for (MentionParser.Mention m : mentions) {
                     System.out.println("Text3 Mentions:"+m.attributeName+" "+m.attributeValue+" "+m.innerText+" "+m.afterText);
@@ -164,18 +161,57 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
                                 startAfter, endAfter,
                                 Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
                         );
+                    }else if (!m.beforeText.isEmpty()) {
+                        builder.append(" ");
+                        int startAfter = builder.length();
+                        builder.append(m.beforeText);
+                        int endAfter = builder.length();
+
+                        builder.setSpan(
+                                new ForegroundColorSpan(Color.parseColor("#353635")),
+                                startAfter, endAfter,
+                                Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                        );
                     }
                 }
                 holder.descriptionTextView.setText(builder);
+            }*/
+            SpannableStringBuilder builder = new SpannableStringBuilder();
+            if (!mentions.isEmpty()) {
+
+                int lastEnd = 0;
+
+                for (MentionParser.Mention m : mentions) {
+                    // Add text before current <u> (unformatted)
+                    int mentionStart = model.comment.indexOf("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>", lastEnd);
+                    if (mentionStart > lastEnd) {
+                        String before = model.comment.substring(lastEnd, mentionStart);
+                        builder.append(before).append(" ");
+                    }
+
+                    // Add the mention with color span
+                    int start = builder.length();
+                    builder.append(m.innerText).append(" ");
+                    int end = builder.length();
+                    builder.setSpan(
+                            new ForegroundColorSpan(color),
+                            start, end,
+                            Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                    );
+
+                    // Update lastEnd after this mention
+                    lastEnd = mentionStart + ("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>").length();
+                }
+
+                if (lastEnd < model.comment.length()) {
+                    String tail = model.comment.substring(lastEnd);
+                    builder.append(tail).append(" ");
+                }
+                holder.descriptionTextView.setText(builder);
             }else {
-                SpannableStringBuilder builder = new SpannableStringBuilder();
-
-                // 1. Append full text
                 builder.append(model.comment);
-
                 int fullLen = builder.length();
                 if (fullLen > 0) {
-                    // 2. Apply default custom color
                     builder.setSpan(
                             new ForegroundColorSpan(Color.parseColor("#352523")),
                             0, fullLen,
@@ -183,14 +219,12 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
                     );
                 }
 
-                // 3. Find mentions
                 Pattern mentionPattern = Pattern.compile("@\\w+");
                 Matcher matcher = mentionPattern.matcher(model.comment);
                 while (matcher.find()) {
                     int start = matcher.start();
                     int end = matcher.end();
 
-                    // 4. Validate indices before applying span
                     if (start >= 0 && end <= builder.length()) {
                         builder.setSpan(
                                 new ForegroundColorSpan(color),
@@ -339,7 +373,7 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
             popup.setOnMenuItemClickListener(item -> {
 
                 if (item.getItemId() == R.id.edit) {
-                    Intent intent = new Intent(context, ReplyScreenForChallenges.class);
+                   /* Intent intent = new Intent(context, ReplyScreenForChallenges.class);
                     intent.putExtra("answerModel", model);
                     intent.putExtra("isEdit", true);
                     intent.putExtra("isReply", fk_answer_id > 0);
@@ -348,7 +382,13 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
                     } else {
                         intent.putExtra("fkParentAnswerId", 0);
                     }
-                    context.startActivity(intent);
+                    context.startActivity(intent);*/
+                    OnEditAnswerListener editAnswer = (OnEditAnswerListener) context;
+                    if (fk_answer_id > 0) {
+                        editAnswer.onEditAnswer(model, true, fk_answer_id > 0, fk_answer_id);
+                    } else {
+                        editAnswer.onEditAnswer(model, true, fk_answer_id > 0, 0);
+                    }
 
                 } else if (item.getItemId() == R.id.delete) {
                     DeleteAnswer deleteAnswer = (DeleteAnswer) context;
@@ -381,6 +421,9 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         void commentReply(int id, String username, int position, UserModel user, TextView textView, MyViewHolder holder, boolean isReply);
     }
 
+    public interface OnEditAnswerListener {
+        void onEditAnswer(ListCommentModel model, boolean isEdit, boolean isReply, int fkParentAnswerId);
+    }
     public interface DeleteAnswer {
         void deleteAnswe(int id, boolean isReply);
     }

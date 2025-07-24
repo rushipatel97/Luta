@@ -1,24 +1,26 @@
 package com.luta.trees.activities;
 
-import static android.view.ViewGroup.LayoutParams.MATCH_PARENT;
-import static android.view.ViewGroup.LayoutParams.WRAP_CONTENT;
 import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
-import static com.luta.trees.activities.ReplyScreen.isChangeComment;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.cleanUserTag;
 import static com.luta.trees.utils.Commons.dpToPx;
 import static com.luta.trees.utils.Commons.formatMentions;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.getLevel;
+import static com.luta.trees.utils.Commons.postAnswers;
 import static com.luta.trees.utils.Commons.removeAtBeforeUTag;
 import static com.luta.trees.utils.Commons.showKeyboard;
+import static com.luta.trees.utils.MentionParser.parseMentions;
 
+import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.ContentValues;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Color;
+import android.graphics.PorterDuff;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Build;
@@ -26,6 +28,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.text.Editable;
+import android.text.SpannableStringBuilder;
 import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.format.DateUtils;
@@ -33,6 +36,7 @@ import android.text.style.ForegroundColorSpan;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.view.inputmethod.InputMethodManager;
@@ -51,6 +55,7 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -74,6 +79,7 @@ import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
 import com.tylersuehr.socialtextview.SocialTextView;
@@ -94,14 +100,13 @@ import de.hdodenhof.circleimageview.CircleImageView;
 import okhttp3.MultipartBody;
 
 public class AnswersScreen extends BaseActivity implements ResponseInterface, AdapterComments.LikeApiAnswer, AdapterComments.ReplyComment,
-        AdapterComments.ReportUser, AdapterComments.DeleteAnswer {
+        AdapterComments.ReportUser, AdapterComments.DeleteAnswer, AdapterComments.OnEditAnswerListener {
 
     private RecyclerView recyclerView;
     private TextView sortedTextView;
     private ImageView dislikeImageView;
     private ImageView likeImageView;
     private ImageView crossImageView;
-    private ImageView dialog1;
     private TextView likeCountTextView;
     private TextView dislikeCountTextView;
     private TextView textViewReply;
@@ -116,6 +121,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private RecyclerView imagesRecyclerView;
     private ScrollView scrollView;
     private ImageView imageUploadImageView;
+    private ImageView sendImageView;
     private AdapterComments.MyViewHolder holder;
     private ArrayList<MediaPostModel> imageModels = new ArrayList<>();
     private ArrayList<Uri> uris = new ArrayList<>();
@@ -139,9 +145,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView imagesCountTextView;
     private CircleImageView userImageview;
     private RoundedImageView textCountView;
-    private HashMap<Uri, String> urisVideo = new HashMap<>();
-    private HashMap<String, String> hashurls = new HashMap<>();
-    private HashMap<String, String> fullurls = new HashMap<>();
+    private final HashMap<Uri, String> urisVideo = new HashMap<>();
+    private final HashMap<String, String> hashurls = new HashMap<>();
+    private final HashMap<String, String> fullurls = new HashMap<>();
     private View metaDataView;
     private RoundedImageView metaImageView;
     private TextView metaTitleTextView;
@@ -149,22 +155,135 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView metaUrlTextView;
     private Uri cameraImageUri = null;
     private ListPopupWindow listPopupWindow;
-    private ImageView sendImageView;
     private ArrayList<UserModel> usersListModels = new ArrayList<>();
     private RelativeLayout lytNonScrollView;
-
-    private int questionId = -1;
     private int fkReferenceID = -1;
-    private static final int REPLY_REQUEST_CODE = 1;
     TextWatcher textWatcher;
     boolean isUpdating = false;
     Map<String, String> mentionToEmailMap = new LinkedHashMap<>();
     Map<String, String> mentionToEmailIDMap = new LinkedHashMap<>();
+    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
+            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
+                if (uri != null) {
+                    startTrimActivity(uri);
+                }
+            });
+    private boolean isEdit;
+    private int questionId = -1;
+    private int answerId;
+    private void searchUserComment() {
+        listPopupWindow = new ListPopupWindow(this);
+        listPopupWindow.setOnItemClickListener((parent, view, position, id) -> {
+            String displayName = usersListModels.get(position).full_name;
+            String userID = String.valueOf(usersListModels.get(position).id);
+            String mentionText = "@" + displayName;
+
+            if (!mentionToEmailMap.containsKey(mentionText)) {
+                mentionToEmailMap.put(mentionText, userID);
+                if (!mentionToEmailIDMap.containsKey(mentionText)) {
+                    mentionToEmailIDMap.put(mentionText, userID);
+                }
+                Log.d("MentionDebug", "Added: " + mentionText + " => " + userID);
+
+                int cursorPos = answerEditText.getSelectionStart();
+                Editable editable = answerEditText.getText();
+
+                // 1. Find last `@` before cursor
+                int atIndex = editable.toString().lastIndexOf('@', cursorPos - 1);
+                if (atIndex != -1) {
+                    // 2. Check if it's a valid start (start of line or after space)
+                    if (atIndex == 0 || Character.isWhitespace(editable.charAt(atIndex - 1))) {
+                        // 3. Remove partial mention
+                        editable.delete(atIndex, cursorPos);
+                        cursorPos = atIndex; // update cursor after delete
+                    }
+                }
+                // 4. Insert the selected mention
+                editable.insert(cursorPos, mentionText + " ");
+                answerEditText.setSelection(cursorPos + mentionText.length() + 1);
+
+            }
+            listPopupWindow.dismiss();
+        });
+
+        // TextWatcher to detect manual mention removals
+        textWatcher = new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (isUpdating) return;  // ignore programmatic changes
+
+                int cursorPos = answerEditText.getSelectionStart();
+                String textUpToCursor = s.subSequence(0, cursorPos).toString();
+
+                int atIndex = textUpToCursor.lastIndexOf('@');
+                if (atIndex != -1 && (atIndex == 0 || Character.isWhitespace(textUpToCursor.charAt(atIndex - 1)))) {
+                    String query = textUpToCursor.substring(atIndex + 1);
+                    if (!query.contains(" ") && query.length() >= 2) {
+                        // Call your search method here
+                        searchUser(AnswersScreen.this, query, "searchuser");
+                    }
+                }
+            }
+
+
+            @Override
+            public void afterTextChanged(Editable editable) {
+                String text = editable.toString().trim();
+
+                if (!text.isEmpty()) {
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    sendImageView.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
+                } else {
+                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
+                    sendImageView.setColorFilter(null);  // remove icon color filter (back to original)
+                }
+                if (isUpdating) return;
+
+                String currentText = editable.toString();
+
+                // Match mentions with optional spaces, dots, @, etc.
+                Set<String> mentionsInText = new HashSet<>();
+                Matcher matcher = Pattern.compile("@[\\w@. ]+").matcher(currentText);
+                while (matcher.find()) {
+                    mentionsInText.add(matcher.group().trim());
+                }
+
+                // Remove any no-longer-visible mentions
+                Iterator<Map.Entry<String, String>> iterator = mentionToEmailMap.entrySet().iterator();
+                while (iterator.hasNext()) {
+                    Map.Entry<String, String> entry = iterator.next();
+                    if (!mentionsInText.contains(entry.getKey())) {
+                        iterator.remove();
+                        Log.d("MentionDebug", "Removed: " + entry.getKey());
+                    }
+                }
+            }
+        };
+        answerEditText.addTextChangedListener(textWatcher);
+
+    }
+    @Override
+    public void onWindowFocusChanged(boolean hasFocus) {
+        super.onWindowFocusChanged(hasFocus);
+        if (hasFocus) {
+            answerEditText.requestFocus();
+            answerEditText.post(() -> {
+                InputMethodManager imm = (InputMethodManager)
+                        getSystemService(Context.INPUT_METHOD_SERVICE);
+                imm.showSoftInput(answerEditText, InputMethodManager.SHOW_IMPLICIT);
+            });
+        }
+    }
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_answer_new);
-        isChangeComment = true;
+
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(view -> finish());
 
@@ -203,7 +322,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         textViewReply = findViewById(R.id.textViewReply);
         replyRelativeLayout = findViewById(R.id.replyRelativeLayout);
         editTextView = findViewById(R.id.editTextView);
-        dialog1 = findViewById(R.id.dialog1);
+        ImageView dialog1 = findViewById(R.id.dialog1);
         lytNonScrollView = findViewById(R.id.lytNonScrollView);
 
         metaDataView = findViewById(R.id.metaDataView);
@@ -332,31 +451,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             }
         });
 
-/*
-        answerEditText.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-            }
-
-            @Override
-            public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-                if (charSequence.length() > 0) {
-                    sendImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.white)));
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                } else {
-                    sendImageView.setImageTintList(null);
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
-                }
-            }
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-
-            }
-        });
-*/
-
         sendImageView.setOnClickListener(view -> {
 
             String answerStr = answerEditText.getText().toString().trim();
@@ -398,11 +492,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             } else {
                 commentText = answerEditText.getText().toString().trim();
             }
-            String removeUsertag = "";
+            String removeUsertag;
             if (commentText.contains("<u username=")) {
                 String removeUsertag1 = cleanUserTag(commentText);
-                String removeAtTag = removeAtBeforeUTag(removeUsertag1);
-                removeUsertag = removeAtTag;
+                removeUsertag = removeAtBeforeUTag(removeUsertag1);
             } else {
                 removeUsertag = commentText;
             }
@@ -419,8 +512,16 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
                 answerEditText.setText("");
                 answerEditText.clearFocus();
+                if (isEdit) {
+                    AnswerModel answerModel1 = new AnswerModel();
+                    answerModel1.answer = formattedAnswer;
+                    answerModel1.fkQuestionId = answerModel.fkQuestionId;
+                    answerModel1.fkParentAnswerId = fk_answer_id;
+                    updateAnswer(this, answerId, answerModel1, postAnswers);
+                } else {
+                    postAnswerV1(this, answerModel, "postanswer");
+                }
 
-                postAnswerV1(this, answerModel, "postanswer");
             } else {
                 uploadImags();
             }
@@ -432,118 +533,23 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             startActivity(intent);
         });
 
-        imageUploadImageView.setOnClickListener(view -> {
-            showMediaDialog();
-        });
+        imageUploadImageView.setOnClickListener(view -> showMediaDialog());
 
         sortedTextView.setOnClickListener(view -> shopPopup(this, sortedTextView));
 
         questionId = getIntent().getIntExtra("questionId", 0);
+        getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
         searchUserComment();
-    }
-    private void searchUserComment() {
-        listPopupWindow = new ListPopupWindow(this);
-        listPopupWindow.setOnItemClickListener((parent, view, position, id) -> {
-            String displayName = usersListModels.get(position).full_name;
-            String userID = String.valueOf(usersListModels.get(position).id);
-            String mentionText = "@" + displayName;
-
-            if (!mentionToEmailMap.containsKey(mentionText)) {
-                mentionToEmailMap.put(mentionText, userID);
-                if (!mentionToEmailIDMap.containsKey(mentionText)) {
-                    mentionToEmailIDMap.put(mentionText, userID);
-                }
-                Log.d("MentionDebug", "Added: " + mentionText + " => " + userID);
-
-                int cursorPos = answerEditText.getSelectionStart();
-                Editable editable = answerEditText.getText();
-
-                // 1. Find last `@` before cursor
-                int atIndex = editable.toString().lastIndexOf('@', cursorPos - 1);
-                if (atIndex != -1) {
-                    // 2. Check if it's a valid start (start of line or after space)
-                    if (atIndex == 0 || Character.isWhitespace(editable.charAt(atIndex - 1))) {
-                        // 3. Remove partial mention
-                        editable.delete(atIndex, cursorPos);
-                        cursorPos = atIndex; // update cursor after delete
-                    }
-                }
-                // 4. Insert the selected mention
-                editable.insert(cursorPos, mentionText + " ");
-                answerEditText.setSelection(cursorPos + mentionText.length() + 1);
-
-            }
-            listPopupWindow.dismiss();
-        });
-
-        // TextWatcher to detect manual mention removals
-        textWatcher = new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (isUpdating) return;  // ignore programmatic changes
-
-                int cursorPos = answerEditText.getSelectionStart();
-                String textUpToCursor = s.subSequence(0, cursorPos).toString();
-
-                int atIndex = textUpToCursor.lastIndexOf('@');
-                if (atIndex != -1 && (atIndex == 0 || Character.isWhitespace(textUpToCursor.charAt(atIndex - 1)))) {
-                    String query = textUpToCursor.substring(atIndex + 1);
-                    if (!query.contains(" ") && query.length() >= 2) {
-                        // Call your search method here
-                        searchUser(AnswersScreen.this, query, "searchuser");
-                    }
-                }
-            }
-
-
-            @Override
-            public void afterTextChanged(Editable editable) {
-                if (isUpdating) return;
-
-                String currentText = editable.toString();
-
-                // Match mentions with optional spaces, dots, @, etc.
-                Set<String> mentionsInText = new HashSet<>();
-                Matcher matcher = Pattern.compile("@[\\w@. ]+").matcher(currentText);
-                while (matcher.find()) {
-                    mentionsInText.add(matcher.group().trim());
-                }
-
-                // Remove any no-longer-visible mentions
-                Iterator<Map.Entry<String, String>> iterator = mentionToEmailMap.entrySet().iterator();
-                while (iterator.hasNext()) {
-                    Map.Entry<String, String> entry = iterator.next();
-                    if (!mentionsInText.contains(entry.getKey())) {
-                        iterator.remove();
-                        Log.d("MentionDebug", "Removed: " + entry.getKey());
-                    }
-                }
-            }
-        };
-        answerEditText.addTextChangedListener(textWatcher);
-
     }
 
     @Override
-    public void onWindowFocusChanged(boolean hasFocus) {
-        super.onWindowFocusChanged(hasFocus);
-        if (hasFocus) {
-            answerEditText.requestFocus();
-            answerEditText.post(() -> {
-                InputMethodManager imm = (InputMethodManager)
-                        getSystemService(Context.INPUT_METHOD_SERVICE);
-                imm.showSoftInput(answerEditText, InputMethodManager.SHOW_IMPLICIT);
-            });
-        }
+    public void likeApi(int status, int post_id, int likeType) {
+        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
+        LikeModel likeModel = new LikeModel(0, userId, String.valueOf(likeType), post_id, String.valueOf(status));
+        likeQuestionAnswer(this, likeModel, "");
     }
 
-    public int getRelativeTop(View view) {
-        return view.getTop() + view.getMeasuredHeight();
-    }
+    @SuppressLint("SetTextI18n")
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
         if (apiTag.equalsIgnoreCase(Commons.getQuestionsBYidApi)) {
@@ -671,27 +677,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             adapterComments = new AdapterComments(this, answerModels,fkReferenceID);
             recyclerView.setLayoutManager(new LinearLayoutManager(this));
             recyclerView.setAdapter(adapterComments);
-       /*     recyclerView.post(() -> {
-                int notificationAt = 0;
-                List<AnswerModel> comments =adapterComments.getCommentList();
-                boolean isFound = false;
-                for (int i = 0; i < comments.size(); i++) {
-                    if(isFound){
-                        continue;
-                    }
-                    if (comments.get(i).id == questionId) {
-                        isFound = true;
-                        notificationAt += getRelativeTop(recyclerView.getChildAt(i));
-                        break;
-                    }
-                }
-                if(isFound) {
-                    scrollView.smoothScrollTo(0, notificationAt);
-                }
-            });*/
-
             recyclerView.post(() -> {
-
                 List<AnswerModel> comments =adapterComments.getCommentList();
                 boolean isFound = false;
                 int foundAt  = 0;
@@ -706,10 +692,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     }
                 }
                 if(isFound) {
-                    int notificationAt = 0;
+                    int notificationAt;
                     int heightOfViewBeforeRecyclerView = lytNonScrollView.getHeight();
 
-// Get the ViewHolder for the item at the given position
                     RecyclerView.ViewHolder viewHolder = recyclerView.findViewHolderForAdapterPosition(foundAt);
 
                     if (viewHolder != null) {
@@ -806,14 +791,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             listPopupWindow.setHeight(popupHeightPx);
             listPopupWindow.setVerticalOffset(-popupHeightPx);
 
+        } else if (apiTag.equalsIgnoreCase(postAnswers)) {
+            removeImage();
+            getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
         }
-    }
-
-    @Override
-    public void likeApi(int status, int post_id, int likeType) {
-        int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-        LikeModel likeModel = new LikeModel(0, userId, String.valueOf(likeType), post_id, String.valueOf(status));
-        likeQuestionAnswer(this, likeModel, "");
     }
 
     private void shopPopup(final Activity context, TextView sortedTextView) {
@@ -835,19 +816,19 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 option1ImageView.setVisibility(View.INVISIBLE);
                 option2ImageView.setVisibility(View.INVISIBLE);
                 option3ImageView.setVisibility(View.INVISIBLE);
-                option1.setTextColor(getResources().getColor(R.color.black));
-                option2.setTextColor(getResources().getColor(R.color.black));
-                option3.setTextColor(getResources().getColor(R.color.black));
+                option1.setTextColor(ContextCompat.getColor(context, R.color.black));
+                option2.setTextColor(ContextCompat.getColor(context, R.color.black));
+                option3.setTextColor(ContextCompat.getColor(context, R.color.black));
 
                 if (whichSelected == 0) {
                     option1ImageView.setVisibility(View.VISIBLE);
-                    option1.setTextColor(getResources().getColor(R.color.appColor));
+                    option1.setTextColor(ContextCompat.getColor(context, R.color.appColor));
                 } else if (whichSelected == 1) {
                     option2ImageView.setVisibility(View.VISIBLE);
-                    option2.setTextColor(getResources().getColor(R.color.appColor));
+                    option2.setTextColor(ContextCompat.getColor(context, R.color.appColor));
                 } else if (whichSelected == 2) {
                     option3ImageView.setVisibility(View.VISIBLE);
-                    option3.setTextColor(getResources().getColor(R.color.appColor));
+                    option3.setTextColor(ContextCompat.getColor(context, R.color.appColor));
                 }
 
                 option1.setOnClickListener(view -> {
@@ -895,17 +876,17 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void setLikeDislike() {
         if (questionModel.isLikeByYou == 1) {
-            likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-            likeImageView.setImageDrawable(getResources().getDrawable(R.drawable.like_new_filled));
+            likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new_filled));
         } else {
-            likeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.textGrey)));
-            likeImageView.setImageDrawable(getResources().getDrawable(R.drawable.like_new));
+            likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));
+            likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new));
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            dislikeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+            dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
         } else {
-            dislikeImageView.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.textGrey)));
+            dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));
         }
 
         likeCountTextView.setText(String.valueOf(questionModel.likeCount));
@@ -913,42 +894,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     }
 
     @Override
-    public void commentReply(int id, String username, int position, UserModel user, TextView textView, AdapterComments.MyViewHolder holder,
-                             boolean isReply) {
-        this.fk_answer_id = id;
-        this.holder = holder;
-        if (isReply) {
-            sendUsersToComment.add(user);
-            textViewReply.setText("Replying to " + username);
-            replyRelativeLayout.setVisibility(View.VISIBLE);
-
-            answerEditText.requestFocus();
-
-            mentionToEmailIDMap.clear();
-            mentionToEmailMap.clear();
-            if (!mentionToEmailMap.containsKey(username)) {
-                mentionToEmailMap.put(username, String.valueOf(user.id));
-                if (!mentionToEmailIDMap.containsKey(username)) {
-                    mentionToEmailIDMap.put(username, String.valueOf(user.id));
-                }
-            }
-            answerEditText.setText("@" + username + " ");
-            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.appColor))), 0, username.length() + 1,
-                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-
-            int pos = answerEditText.getText().length();
-            answerEditText.setSelection(pos);
-
-            showKeyboard(this);
-        } else {
-            getAnswerV1(this, questionModel.id, fk_answer_id, whichSelected, Commons.getAnswersChild);
-        }
-    }
-
-    @Override
     public void report(int userId, int post_id) {
-        /*ReportUserModel reportUserModel = new ReportUserModel(0, "1", post_id, userId, userId);
-        reportpost(this, reportUserModel, "");*/
         FlagPostModel reportUserModel = new FlagPostModel(0, userId, post_id, "1");
         flagPost(this, reportUserModel, "");
     }
@@ -1105,14 +1051,40 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         }
     }
 
-    private final ActivityResultLauncher<PickVisualMediaRequest> pickVideoLauncher =
-            registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-                if (uri != null) {
-                    if (uri != null) {
-                        startTrimActivity(uri);
-                    }
+    @SuppressLint("SetTextI18n")
+    @Override
+    public void commentReply(int id, String username, int position, UserModel user, TextView textView, AdapterComments.MyViewHolder holder,
+                             boolean isReply) {
+        this.fk_answer_id = id;
+        this.holder = holder;
+        isEdit = false;
+        if (isReply) {
+            sendUsersToComment.add(user);
+            textViewReply.setText("Replying to " + username);
+            replyRelativeLayout.setVisibility(View.VISIBLE);
+
+            answerEditText.requestFocus();
+
+            mentionToEmailIDMap.clear();
+            mentionToEmailMap.clear();
+            if (!mentionToEmailMap.containsKey(username)) {
+                mentionToEmailMap.put(username, String.valueOf(user.id));
+                if (!mentionToEmailIDMap.containsKey(username)) {
+                    mentionToEmailIDMap.put(username, String.valueOf(user.id));
                 }
-            });
+            }
+            answerEditText.setText("@" + username + " ");
+            answerEditText.getEditableText().setSpan(new ForegroundColorSpan((getResources().getColor(R.color.black))), 0, username.length() + 1,
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+
+            int pos = answerEditText.getText().length();
+            answerEditText.setSelection(pos);
+
+            showKeyboard(this);
+        } else {
+            getAnswerV1(this, questionModel.id, fk_answer_id, whichSelected, Commons.getAnswersChild);
+        }
+    }
 
     private void startTrimActivity(@NonNull Uri uri) {
         progressDialog = ProgressDialog.show(this);
@@ -1142,7 +1114,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             showVideoDialog();
         });
 
-        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
         dialog.show();
     }
 
@@ -1176,7 +1151,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     .build());
         });
 
-        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
         dialog.show();
     }
 
@@ -1247,6 +1225,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 }
             });
 
+    @SuppressLint("SetTextI18n")
     private void showVideoDialog() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -1277,7 +1256,10 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             pickFromGallery();
         });
 
-        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
         dialog.show();
     }
 
@@ -1308,68 +1290,6 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         imagesRecyclerView.setVisibility(View.VISIBLE);
         imageUploadImageView.setVisibility(View.GONE);
     }
-
-    /*class displayMetaData extends AsyncTask<Void, Void, Void> {
-
-        private String url = "";
-        private String title = "";
-        private String descriptionStr = "";
-        private String imageUrl = "";
-
-        public displayMetaData(String url) {
-            this.url = url;
-        }
-
-        @Override
-        protected Void doInBackground(Void... voids) {
-            try {
-                Document document = Jsoup.connect(url).userAgent(UserAgent).get();
-                title = document.title();
-                System.out.println("src :<<<------>>> " + title);
-
-                Elements description = document.select("meta[name=description]");
-                descriptionStr = description.attr("content");
-                System.out.println("src :<<<------>>> " + descriptionStr);
-
-                Elements metaOgImage = document.select("meta[property=og:image]");
-                if (metaOgImage != null) {
-                    imageUrl = metaOgImage.first().attr("content");
-                    System.out.println("src :<<<------>>> " + imageUrl);
-                }
-            } catch (Exception e) {
-                e.printStackTrace();
-            }
-            return null;
-        }
-
-        @Override
-        protected void onPostExecute(Void unused) {
-            super.onPostExecute(unused);
-            metaDataView.setVisibility(View.VISIBLE);
-            metaDataView.setOnClickListener(view -> {
-                Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-                startActivity(browserIntent);
-            });
-
-            //holder.isMetaFound = true;
-
-            if (title == null) {
-                title = "";
-            }
-            if (descriptionStr == null) {
-                descriptionStr = "";
-            }
-            if (imageUrl == null) {
-                imageUrl = "";
-            }
-
-            metaTitleTextView.setText(title);
-            metaDescriptionTextView.setText(descriptionStr);
-            metaUrlTextView.setText(url);
-            Glide.with(AnswersScreen.this).load(imageUrl).into(metaImageView);
-        }
-    }*/
-
     private void showEngagerDialog2() {
         Dialog dialog = new Dialog(this);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -1378,16 +1298,51 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         TextView okText = dialog.findViewById(R.id.okText);
 
         okText.setOnClickListener(view -> dialog.dismiss());
-
-        dialog.getWindow().setLayout(MATCH_PARENT, WRAP_CONTENT);
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
         dialog.show();
     }
-
     @Override
-    protected void onResume() {
-        super.onResume();
-        if (isChangeComment) {
-            getQuestionById(this, questionId, Commons.getQuestionsBYidApi);
+    public void onEditAnswer(AnswerModel model, boolean isEdit1, boolean isReply, int fkParentAnswerId) {
+        isEdit = isEdit1;
+        fk_answer_id = fkParentAnswerId;
+        answerId = model.id;
+        List<MentionParser.Mention> mentions = parseMentions(model.answer);
+        if (!mentions.isEmpty()) {
+
+            SpannableStringBuilder builder = new SpannableStringBuilder();
+            for (MentionParser.Mention m : mentions) {
+                System.out.println("Text3 Mentions:" + m.attributeName + " " + m.attributeValue + " " + m.innerText + " " + m.afterText);
+                builder.append(m.innerText);
+                if (!m.attributeValue.isEmpty()) {
+                    if (!mentionToEmailMap.containsKey(m.innerText)) {
+                        mentionToEmailMap.put(m.innerText, String.valueOf(m.attributeValue));
+                        if (!mentionToEmailIDMap.containsKey(m.innerText)) {
+                            mentionToEmailIDMap.put(m.innerText, String.valueOf(m.attributeValue));
+                        }
+                    }
+                }
+                if (!m.afterText.isEmpty()) {
+                    builder.append(" ");
+                    builder.append(m.afterText);
+                }
+            }
+            answerEditText.setText(builder);
+            int textLength = answerEditText.getText().length();  // no need to convert to string
+            if (textLength > 0) {
+                answerEditText.getEditableText().setSpan(
+                        new ForegroundColorSpan(getResources().getColor(R.color.black)),
+                        0,
+                        textLength,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                );
+            }
+        } else {
+            answerEditText.setText(model.answer);
         }
+
+        answerEditText.setSelection(answerEditText.getText().length());
     }
 }
