@@ -1141,13 +1141,18 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         commentId = model.id;
         fkcommentId = model.fk_comment_id;
         List<MentionParser.Mention> mentions = parseMentions(model.comment);
+        SpannableStringBuilder builder = new SpannableStringBuilder();
         if (!mentions.isEmpty()) {
 
+            int lastEnd = 0;
 
-            SpannableStringBuilder builder = new SpannableStringBuilder();
             for (MentionParser.Mention m : mentions) {
-                System.out.println("Text3 Mentions:" + m.attributeName + " " + m.attributeValue + " " + m.innerText + " " + m.afterText);
-                builder.append(m.innerText);
+                // Add text before current <u> (unformatted)
+                int mentionStart = model.comment.indexOf("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>", lastEnd);
+                if (mentionStart > lastEnd) {
+                    String before = model.comment.substring(lastEnd, mentionStart);
+                    builder.append(before).append(" ");
+                }
                 if (!m.attributeValue.isEmpty()) {
                     if (!mentionToEmailMap.containsKey(m.innerText)) {
                         mentionToEmailMap.put(m.innerText, String.valueOf(m.attributeValue));
@@ -1156,29 +1161,41 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                         }
                     }
                 }
-                if (!m.afterText.isEmpty()) {
-                    builder.append(" ");
-                    builder.append(m.afterText);
-                } else if (!m.beforeText.isEmpty()) {
-                    builder.append(" ");
-                    int startAfter = builder.length();
-                    builder.append(m.beforeText);
-                    int endAfter = builder.length();
+                // Add the mention with color span
+                int start = builder.length();
+                builder.append(m.innerText).append(" ");
+                int end = builder.length();
+                builder.setSpan(
+                        new ForegroundColorSpan(getResources().getColor(R.color.black)),
+                        start, end,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                );
 
-                    builder.setSpan(new ForegroundColorSpan(Color.parseColor("#353635")), startAfter, endAfter, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-                }
+                // Update lastEnd after this mention
+                lastEnd = mentionStart + ("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>").length();
+            }
+
+            if (lastEnd < model.comment.length()) {
+                String tail = model.comment.substring(lastEnd);
+                builder.append(tail).append(" ");
             }
             answerEditText.setText(builder);
             int textLength = answerEditText.getText().length();  // no need to convert to string
             if (textLength > 0) {
-                answerEditText.getEditableText().setSpan(new ForegroundColorSpan(ContextCompat.getColor(this, R.color.black)), 0, textLength, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                answerEditText.getEditableText().setSpan(
+                        new ForegroundColorSpan(getResources().getColor(R.color.black)),
+                        0,
+                        textLength,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                );
             }
         } else {
             answerEditText.setText(model.comment);
-            }
+        }
 
         answerEditText.setSelection(answerEditText.getText().length());
     }
+
 
     private void popupWindowInitialize(){
         /*List Popup Window code*/

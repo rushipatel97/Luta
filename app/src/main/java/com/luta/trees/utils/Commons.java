@@ -1242,7 +1242,7 @@ public class Commons {
         alert.show();
     }
 
-    public static String formatMentions(String commentStr, Map<String, String> mentionToEmailIDMap) {
+    public static String formatMentions2(String commentStr, Map<String, String> mentionToEmailIDMap) {
         // Sort keys descending by length to avoid partial matching issues
         List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
         sortedKeys.sort((a, b) -> b.length() - a.length());
@@ -1268,6 +1268,54 @@ public class Commons {
             matcher.appendTail(sb);
 
             commentStr = sb.toString(); // Update for next mention
+        }
+
+        return commentStr;
+    }
+    public static String formatMentions(String commentStr, Map<String, String> mentionToEmailIDMap) {
+        // Sort keys descending by length to avoid partial matching issues
+        List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
+        sortedKeys.sort((a, b) -> b.length() - a.length());
+
+        // Track replaced regions to avoid overlapping replacements
+        List<int[]> replacedRanges = new ArrayList<>();
+
+        for (String mentionText : sortedKeys) {
+            String userId = mentionToEmailIDMap.get(mentionText);
+            String escapedMention = Pattern.quote(mentionText);
+            String plainName = mentionText.startsWith("@") ? mentionText.substring(1) : mentionText;
+
+            Pattern pattern = Pattern.compile(escapedMention);
+            Matcher matcher = pattern.matcher(commentStr);
+
+            StringBuffer sb = new StringBuffer();
+            int lastIndex = 0;
+
+            while (matcher.find()) {
+                int start = matcher.start();
+                int end = matcher.end();
+
+                // Skip if this region overlaps with an already replaced one
+                boolean overlaps = false;
+                for (int[] range : replacedRanges) {
+                    if (start < range[1] && end > range[0]) {
+                        overlaps = true;
+                        break;
+                    }
+                }
+
+                if (overlaps) {
+                    matcher.appendReplacement(sb, Matcher.quoteReplacement(commentStr.substring(start, end)));
+                    continue;
+                }
+
+                String replacement = "<u userId=\"" + userId + "\">@" + plainName + "</u>";
+                matcher.appendReplacement(sb, Matcher.quoteReplacement(replacement));
+                replacedRanges.add(new int[]{sb.length() - replacement.length(), sb.length()});
+            }
+
+            matcher.appendTail(sb);
+            commentStr = sb.toString();
         }
 
         return commentStr;

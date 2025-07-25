@@ -1314,12 +1314,18 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         fk_answer_id = fkParentAnswerId;
         answerId = model.id;
         List<MentionParser.Mention> mentions = parseMentions(model.answer);
+        SpannableStringBuilder builder = new SpannableStringBuilder();
         if (!mentions.isEmpty()) {
 
-            SpannableStringBuilder builder = new SpannableStringBuilder();
+            int lastEnd = 0;
+
             for (MentionParser.Mention m : mentions) {
-                System.out.println("Text3 Mentions:" + m.attributeName + " " + m.attributeValue + " " + m.innerText + " " + m.afterText);
-                builder.append(m.innerText);
+                // Add text before current <u> (unformatted)
+                int mentionStart = model.answer.indexOf("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>", lastEnd);
+                if (mentionStart > lastEnd) {
+                    String before = model.answer.substring(lastEnd, mentionStart);
+                    builder.append(before).append(" ");
+                }
                 if (!m.attributeValue.isEmpty()) {
                     if (!mentionToEmailMap.containsKey(m.innerText)) {
                         mentionToEmailMap.put(m.innerText, String.valueOf(m.attributeValue));
@@ -1328,10 +1334,23 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                         }
                     }
                 }
-                if (!m.afterText.isEmpty()) {
-                    builder.append(" ");
-                    builder.append(m.afterText);
-                }
+                // Add the mention with color span
+                int start = builder.length();
+                builder.append(m.innerText).append(" ");
+                int end = builder.length();
+                builder.setSpan(
+                        new ForegroundColorSpan(getResources().getColor(R.color.black)),
+                        start, end,
+                        Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
+                );
+
+                // Update lastEnd after this mention
+                lastEnd = mentionStart + ("<u " + m.attributeName + "=\"" + m.attributeValue + "\">" + m.innerText + "</u>").length();
+            }
+
+            if (lastEnd < model.answer.length()) {
+                String tail = model.answer.substring(lastEnd);
+                builder.append(tail).append(" ");
             }
             answerEditText.setText(builder);
             int textLength = answerEditText.getText().length();  // no need to convert to string
