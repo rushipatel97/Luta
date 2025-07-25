@@ -2052,6 +2052,7 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.startsWith("getFutureChallenge") &&
                 !tag.startsWith("searchUsers") &&
                 !tag.startsWith("searchUsersCommunity") &&
+                !tag.equalsIgnoreCase("searchuser") &&
                 !tag.equalsIgnoreCase("searchQuestion")) {
             progressDialog = ProgressDialog.show(context);
         }
@@ -2099,6 +2100,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.startsWith("searchUsers") &&
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase("getContestCount") &&
+                            !tag.equalsIgnoreCase("searchuser") &&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
                     }

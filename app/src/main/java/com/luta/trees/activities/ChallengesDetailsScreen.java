@@ -19,6 +19,7 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
+import android.graphics.Rect;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -199,6 +200,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private boolean isReply;
     private int commentId;
     private int fkcommentId;
+    private SearchUserAdapter searchAdapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -422,7 +424,9 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         }
         searchUserComment();
 
+        popupWindowInitialize();
     }
+
     private void searchUserComment() {
         listPopupWindow = new ListPopupWindow(this);
         listPopupWindow.setOnItemClickListener((parent, view, position, id) -> {
@@ -900,18 +904,16 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             Log.d("searchUser==>", jsonString);
             usersListModels.clear();
             usersListModels = UserModel.getUserModelList(jsonElement);
-            listPopupWindow.setAdapter(new SearchUserAdapter(this, usersListModels));
-            listPopupWindow.setAnchorView(answerEditText);
-            listPopupWindow.setModal(true);
-            listPopupWindow.show();
-            // Set height in dp
-            int popupHeightDp = 200;
-            float density = getResources().getDisplayMetrics().density;
-            int popupHeightPx = (int) (popupHeightDp * density + 0.5f);
 
-            // Set height and offset to show above
-            listPopupWindow.setHeight(popupHeightPx);
-            listPopupWindow.setVerticalOffset(-popupHeightPx);
+            searchAdapter.clear();
+            searchAdapter.addAll(usersListModels);
+            searchAdapter.notifyDataSetChanged();
+
+            if (!usersListModels.isEmpty() && answerEditText.isFocused()) {
+                listPopupWindow.show();
+            } else {
+                listPopupWindow.dismiss();
+            }
 
         } else if (apiTag.equalsIgnoreCase(Commons.postAnswers)) {
             getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
@@ -1176,5 +1178,37 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             }
 
         answerEditText.setSelection(answerEditText.getText().length());
+    }
+
+    private void popupWindowInitialize(){
+        /*List Popup Window code*/
+        searchAdapter = new SearchUserAdapter(this, usersListModels);
+        listPopupWindow.setAdapter(searchAdapter);
+        listPopupWindow.setAnchorView(answerEditText);
+        listPopupWindow.setModal(false);
+        listPopupWindow.setSoftInputMode(ListPopupWindow.INPUT_METHOD_NEEDED);
+        // Set height in dp
+        int popupHeightDp = 220;
+        float density = getResources().getDisplayMetrics().density;
+        int popupHeightPx = (int) (popupHeightDp * density + 0.5f);
+
+        // Set height and offset to show above
+        listPopupWindow.setHeight(popupHeightPx);
+        listPopupWindow.setVerticalOffset(-popupHeightPx);
+
+        answerEditText.getViewTreeObserver().addOnGlobalLayoutListener(() -> {
+            int[] location = new int[2];
+            answerEditText.getLocationOnScreen(location);
+            int anchorY = location[1];
+
+            Rect r = new Rect();
+            answerEditText.getWindowVisibleDisplayFrame(r);
+            int availableHeightAbove = anchorY - r.top;
+
+            int popupHeight = Math.min(availableHeightAbove - 20, popupHeightPx); // Leave 20px margin
+            listPopupWindow.setHeight(popupHeight);
+            listPopupWindow.setAnchorView(answerEditText);
+            listPopupWindow.setVerticalOffset(-(answerEditText.getHeight() + popupHeight));
+        });
     }
 }
