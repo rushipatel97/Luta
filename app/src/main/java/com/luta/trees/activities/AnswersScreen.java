@@ -4,6 +4,7 @@ import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMME
 import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.cleanUserTag;
 import static com.luta.trees.utils.Commons.dpToPx;
+import static com.luta.trees.utils.Commons.extractMentionedUserIds;
 import static com.luta.trees.utils.Commons.formatMentions;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.getLevel;
@@ -503,14 +504,18 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             } else {
                 removeUsertag = commentText;
             }
-
+            String userIds = extractMentionedUserIds(removeUsertag, mentionToEmailIDMap);
+            System.out.println("Mentioned User IDs: " + userIds);
             String formattedAnswer = formatMentions(removeUsertag, mentionToEmailIDMap);
             answerModel = new AnswerModel();
             answerModel.answer = formattedAnswer;
             answerModel.fkQuestionId = questionModel.id;
             answerModel.fkParentAnswerId = fk_answer_id > 0 ? fk_answer_id : 0;
-            answerModel.listuserid = sb.toString();
-
+            if (sb.toString().isEmpty()){
+                answerModel.listuserid = userIds;
+            }else {
+                answerModel.listuserid = sb.toString();
+            }
             if (uris.size() == 0) {
                 answerModel.MediaPostInfo = new ArrayList<>();
 
@@ -521,6 +526,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     answerModel1.answer = formattedAnswer;
                     answerModel1.fkQuestionId = answerModel.fkQuestionId;
                     answerModel1.fkParentAnswerId = fk_answer_id;
+                    answerModel1.listuserid =  userIds;
                     updateAnswer(this, answerId, answerModel1, postAnswers);
                 } else {
                     postAnswerV1(this, answerModel, "postanswer");

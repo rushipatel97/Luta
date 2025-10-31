@@ -59,16 +59,16 @@ android {
 
             dimension 'Luta'
             applicationId 'com.trees.rogers'
-            versionCode 19
-            versionName '1.0.19'
+            versionCode 20
+            versionName '1.0.20'
             targetSdk 35
             minSdk 23
 
             // Set the base URL for Rogers
             //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
-            buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Rogers Staging
+            //buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Rogers Staging
             buildConfigField "String", "BASE_URL_WEBVIEW", '"https://rogersapp.lutaapp.com/"' // Rogers Webview Urls
-           // buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+            buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
     }
 }

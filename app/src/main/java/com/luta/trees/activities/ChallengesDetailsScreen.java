@@ -4,6 +4,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.activities.AskQuestionScreenV2.REQUEST_VIDEO_TRIMMER;
 import static com.luta.trees.utils.Commons.callGalleryPermission;
 import static com.luta.trees.utils.Commons.cleanUserTag;
+import static com.luta.trees.utils.Commons.extractMentionedUserIds;
 import static com.luta.trees.utils.Commons.formatMentions;
 import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.postAnswers;
@@ -371,13 +372,18 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             } else {
                 removeUsertag = commentText;
             }
-
+            String userIds = extractMentionedUserIds(removeUsertag, mentionToEmailIDMap);
+            System.out.println("Mentioned User IDs: " + userIds);
             String formattedAnswer = formatMentions(removeUsertag, mentionToEmailIDMap);
             answerModel = new ListCommentModel();
             answerModel.comment = formattedAnswer;
             answerModel.fk_post_id = challengesModel.id;
             answerModel.comment_type = "1";
-
+            if (sb.toString().isEmpty()){
+                answerModel.listuserid = userIds;
+            }else {
+                answerModel.listuserid = sb.toString();
+            }
             if (uris.size() == 0) {
                 answerModel.MediaPostInfo = new ArrayList<>();
 
@@ -390,6 +396,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                     listCommentModel.fkUserId = userId;
                     listCommentModel.fk_post_id = answerModel.fk_post_id;
                     listCommentModel.comment_type = "1";
+                    listCommentModel.listuserid = userIds;
                     if (isReply) {
                         listCommentModel.fk_comment_id = fkcommentId;
                         updateCommentReply(this, String.valueOf(commentId), listCommentModel, postAnswers);

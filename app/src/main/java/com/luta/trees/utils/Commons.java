@@ -59,9 +59,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -1364,5 +1366,25 @@ public class Commons {
         }
         return commentText;
 
+    }
+    public static String extractMentionedUserIds(String commentStr, Map<String, String> mentionToEmailIDMap) {
+        List<String> sortedKeys = new ArrayList<>(mentionToEmailIDMap.keySet());
+        sortedKeys.sort((a, b) -> b.length() - a.length());
+
+        Set<String> usedUserIds = new LinkedHashSet<>();
+
+        for (String mentionText : sortedKeys) {
+            String userId = mentionToEmailIDMap.get(mentionText);
+            String escapedMention = Pattern.quote(mentionText);
+
+            Pattern pattern = Pattern.compile(escapedMention);
+            Matcher matcher = pattern.matcher(commentStr);
+
+            if (matcher.find()) {
+                usedUserIds.add(userId);
+            }
+        }
+
+        return String.join(",", usedUserIds);
     }
 }
