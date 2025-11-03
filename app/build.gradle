@@ -50,12 +50,23 @@ android {
         abortOnError false
         checkReleaseBuilds false
     }
-
     flavorDimensions 'Luta'
     productFlavors {
+        Beta {
+            dimension 'Luta'
+            applicationId 'com.trees.beta'
+            versionCode 1
+            versionName '1.0.1'
+            targetSdk 34
+            minSdk 21
+
+            // Set the base URL for Beta
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"' // Local
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"'// Beta Server
+        }
         Rogers {
-           /*Password : rogers@2308
-            Alias : Rogers*/
+            /*Password : rogers@2308
+             Alias : Rogers*/
 
             dimension 'Luta'
             applicationId 'com.trees.rogers'
@@ -70,6 +81,56 @@ android {
             buildConfigField "String", "BASE_URL_WEBVIEW", '"https://rogersapp.lutaapp.com/"' // Rogers Webview Urls
             buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
         }
+        LutaDemo {
+            /*Password : rogers@2308
+             Alias : Rogers*/
+
+            dimension 'Luta'
+            applicationId 'com.trees.rogers'
+            versionCode 20
+            versionName '1.0.20'
+            targetSdk 35
+            minSdk 23
+
+            // Set the base URL for Rogers
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/rogers/public/api/"' // Rogers Local
+            //buildConfigField "String", "BASE_URL", '"https://stagingrogersapp.lutaapp.com/api/"' // Rogers Staging
+            buildConfigField "String", "BASE_URL_WEBVIEW", '"https://rogersapp.lutaapp.com/"' // Rogers Webview Urls
+            buildConfigField "String", "BASE_URL", '"https://rogersapp.lutaapp.com/api/"' // Live Server
+        }
+        Ecoshift {
+            /* Old Password : ecoshift@1710
+             Alias : ecoshift
+             New Password : ecoshiftapp@1311
+             Alias : ecoshift*/
+
+            dimension 'Luta'
+            applicationId 'com.oakvillehydro.ecoshift'
+            versionCode 7
+            versionName '1.0.6'
+            targetSdk 34
+            minSdk 23
+
+            // Set the base URL for ecoshift
+            //buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/echoshift/public/api/"' //  Local
+            buildConfigField "String", "BASE_URL", '"https://ecoshift.lutaapp.com/api/"' // Live Server
+        }
+
+        TreeCanada {
+            dimension 'Luta'
+            applicationId 'com.luta.trees'
+            versionCode 23
+            versionName '1.1.6'
+            targetSdk 34
+            minSdk 21
+
+            // Set the base URL for TreeCanada
+            // Local
+            buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/lutatreecanada/public/api/"'
+            // buildConfigField "String", "BASE_URL", '"https://dev.weisetechdev.com/betatesting/public/api/"' // Beta Server
+            // buildConfigField "String", "BASE_URL", '"https://treecanada.lutaapp.com/api/"' // Live
+        }
+
     }
 }
 
