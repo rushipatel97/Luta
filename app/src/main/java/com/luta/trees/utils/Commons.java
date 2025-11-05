@@ -181,6 +181,9 @@ public class Commons {
     public static final String getFlightRefresh = "getFlightRefresh";
     public static final String getFood = "getFood";
     public static final String getFoodRefresh = "getFoodRefresh";
+    public static final String getCustomers = "getCustomers";
+    public static final String loginOTP = "loginOTP";
+    public static final String loginOTPVerify = "loginOTPVerify";
 
     /*Preferences*/
     public static final String userInfoAdded = "userInfoAdded";
@@ -379,9 +382,16 @@ public class Commons {
 
     public static void showSnackbar(Context context, String message, boolean isSuccess) {
         if (context != null && !((Activity) context).isDestroyed()) {
-            TSnackbar snackbar = TSnackbar.make(((Activity) context).findViewById(android.R.id.content), message, TSnackbar.LENGTH_LONG);
+            TSnackbar snackbar = TSnackbar.make(((Activity) context).findViewById(android.R.id.content), message, TSnackbar.LENGTH_SHORT);
             View snackbarView = snackbar.getView();
-            snackbarView.setPadding(0, 0, 0, 0);
+            int topPadding = 50; // in pixels, adjust as needed
+            snackbarView.setPadding(
+                    snackbarView.getPaddingLeft(),
+                    topPadding,
+                    snackbarView.getPaddingRight(),
+                    snackbarView.getPaddingBottom()
+            );
+            //snackbarView.setPadding(0, 0, 0, 0);
             if (isSuccess) {
                 snackbarView.setBackgroundColor(context.getResources().getColor(R.color.rightKnowledgeTestAnswerColor));
             } else {
@@ -1173,6 +1183,10 @@ public class Commons {
 
     public static Boolean isRogersEnable() {
         return BuildConfig.FLAVOR.contains("Rogers");
+        // return true;
+    }
+    public static Boolean isLutaDemoEnable() {
+        return BuildConfig.FLAVOR.contains("LutaDemo");
         // return true;
     }
 

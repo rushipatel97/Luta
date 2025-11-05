@@ -77,6 +77,12 @@ public class WelcomeScreen extends AppCompatActivity {
             exitingUserButton.setVisibility(View.VISIBLE);
             yourToolTextView.setVisibility(View.VISIBLE);
         }
+        if (!Commons.isRogersEnable()) {
+            yourToolTextView.setVisibility(View.GONE);
+            newUserButton.setVisibility(View.GONE);
+            esgEngager.setVisibility(View.VISIBLE);
+            exitingUserButton.setVisibility(View.VISIBLE);
+        }
 
         lutaText.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
 
@@ -99,7 +105,12 @@ public class WelcomeScreen extends AppCompatActivity {
             if (Commons.isRogersEnable()) {
                 intent = new Intent(this, SignUpScreen.class);
             } else {
+                if (Commons.isLutaDemoEnable()) {
+                    intent = new Intent(this, LutaDemoLoginActivity.class);
+
+                } else {
                 intent = new Intent(this, LoginScreen.class);
+                }
             }
             startActivity(intent);
         });

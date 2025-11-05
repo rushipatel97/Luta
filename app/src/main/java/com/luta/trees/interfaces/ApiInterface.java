@@ -53,6 +53,12 @@ public interface ApiInterface {
 
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("applanguage") String applanguage);
+    @GET
+    Call<JsonElement> serviceCall1(@Url String url, @Header("Accesstoken") String authToken);
+    @POST
+    Call<JsonElement> serviceCall(
+            @Url String url,
+            @Body JsonElement body);
 
     @POST
     Call<JsonElement> serviceCall(@Url String url, @Header("Accesstoken") String authToken, @Header("applanguage") String applanguage);

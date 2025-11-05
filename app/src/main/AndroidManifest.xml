@@ -54,7 +54,18 @@
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="default notification channel id" />
-
+        <activity
+            android:name=".activities.LutaDemoLoginOtpVerificationActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:exported="false" />
+        <activity
+            android:name=".activities.LutaDemoLoginActivity"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan|stateHidden"
+            android:exported="false" />
         <activity
             android:name=".activities.SolarRecommendations"
             android:screenOrientation="portrait"
@@ -510,8 +521,8 @@
         <activity
             android:name=".activities.AnswersScreen"
             android:screenOrientation="portrait"
-            android:windowSoftInputMode="adjustResize"
-            android:theme="@style/AppTheme.NoActionBar" />
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".activities.VideoScreen"
             android:screenOrientation="portrait"

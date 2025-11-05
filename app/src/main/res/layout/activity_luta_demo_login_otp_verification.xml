@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:orientation="vertical"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    tools:context=".activities.LutaDemoLoginOtpVerificationActivity">
+    <ImageView
+        android:id="@+id/backImageView2"
+        android:background="@drawable/circle_drawable"
+        android:rotation="180"
+        android:src="@drawable/left_right"
+        android:layout_width="30dp"
+        android:layout_height="30dp"
+        android:padding="8dp"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="10dp"
+        android:contentDescription="@string/app_name"
+        app:tint="@color/white" />
+
+            <!-- Header -->
+            <TextView
+                android:text="OTP Verification"
+                android:textSize="24sp"
+                android:textStyle="bold"
+                android:textColor="#000"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="24dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+            <!-- Info -->
+            <TextView
+                android:id="@+id/tvEmail"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="10dp"
+                android:text="OTP sent to: demo@email.com"
+                android:textColor="#333"
+                android:layout_marginBottom="8dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+
+
+
+            <!-- OTP Inputs -->
+            <LinearLayout
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="10dp"
+                android:layout_marginBottom="20dp">
+
+                <EditText
+                    android:id="@+id/etOtp1"
+                    android:layout_width="48dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textSize="20sp"
+                    android:background="@drawable/edittext_background" />
+
+                <EditText
+                    android:id="@+id/etOtp2"
+                    android:layout_width="48dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textSize="20sp"
+                    android:background="@drawable/edittext_background" />
+
+                <EditText
+                    android:id="@+id/etOtp3"
+                    android:layout_width="48dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textSize="20sp"
+                    android:background="@drawable/edittext_background" />
+
+                <EditText
+                    android:id="@+id/etOtp4"
+                    android:layout_width="48dp"
+                    android:layout_height="56dp"
+                    android:layout_margin="6dp"
+                    android:gravity="center"
+                    android:inputType="number"
+                    android:maxLength="1"
+                    android:textSize="20sp"
+                    android:background="@drawable/edittext_background" />
+
+            </LinearLayout>
+
+            <!-- Verify Button -->
+            <TextView
+                android:id="@+id/btnVerifyOtp"
+                android:layout_width="match_parent"
+                android:layout_height="45dp"
+                android:background="@drawable/selected_button"
+                android:fontFamily="@font/poppins_medium"
+                android:gravity="center"
+                android:text="Verify OTP"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:layout_marginStart="10dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginEnd="10dp"
+                android:textSize="14dp" />
+        </LinearLayout>

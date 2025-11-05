@@ -31,17 +31,21 @@ import android.graphics.Bitmap;
 import android.media.ThumbnailUtils;
 import android.net.ConnectivityManager;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.StrictMode;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
+import android.view.View;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.widget.EditText;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
@@ -123,12 +127,6 @@ import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
-import android.os.Bundle;
-import android.view.View;
-import android.view.WindowInsets;
-import android.view.WindowInsetsController;
-import android.view.Window;
-import androidx.annotation.Nullable;
 public class BaseActivity extends AppCompatActivity {
 
     private ProgressDialog progressDialog;
@@ -2006,6 +2004,45 @@ public class BaseActivity extends AppCompatActivity {
         servicecall(context, call, tag);
     }
 
+    //LutaDemo
+    //User
+    public void lutaDemoCustomerApiCall(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.serviceCall1("customers","Y2ZkOkJqOMmM1ZmVhNWQtMjA3NS00MjE1LTk1OGMtMDlkNTAyNjhjGEyU0x4RWh2bUZCUEJRK0ljMU9");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void lutaDemoLoginApiCall(Context context, String email_address, String fk_customer_id, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            // Create JSON body
+            JsonObject jsonBody = new JsonObject();
+            jsonBody.addProperty("email_address", email_address);
+            jsonBody.addProperty("fk_customer_id", fk_customer_id);
+
+            Call<JsonElement> call = apiService.serviceCall("user/loginv1" , jsonBody);
+            servicecall(context, call, tag);
+        }
+    }
+    public void lutaDemoLoginOTPVerifyApiCall(Context context, String email_address, String otp_token, String fk_customer_id, String tag) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            // Create JSON body
+            JsonObject jsonBody = new JsonObject();
+            jsonBody.addProperty("email_address", email_address);
+            jsonBody.addProperty("otp_token", otp_token);
+            jsonBody.addProperty("fk_customer_id", fk_customer_id);
+
+            Call<JsonElement> call = apiService.serviceCall("user/verifytoken" , jsonBody);
+            servicecall(context, call, tag);
+        }
+    }
+
     private void servicecall(final Context context, Call<JsonElement> call, final String tag) {
 
         if (!isInternetAvailable(context)) {
@@ -2053,7 +2090,8 @@ public class BaseActivity extends AppCompatActivity {
                 !tag.startsWith("searchUsers") &&
                 !tag.startsWith("searchUsersCommunity") &&
                 !tag.equalsIgnoreCase("searchuser") &&
-                !tag.equalsIgnoreCase("searchQuestion")) {
+                !tag.equalsIgnoreCase("searchQuestion") &&
+                !tag.equalsIgnoreCase("getCustomers")) {
             progressDialog = ProgressDialog.show(context);
         }
 
@@ -2101,6 +2139,7 @@ public class BaseActivity extends AppCompatActivity {
                             !tag.equalsIgnoreCase("searchQuestion") &&
                             !tag.equalsIgnoreCase("getContestCount") &&
                             !tag.equalsIgnoreCase("searchuser") &&
+                            !tag.equalsIgnoreCase("getCustomers")&&
                             !tag.equalsIgnoreCase(getNrCanAutomobileAPi)) {
                         dismissDialog(context);
                     }
@@ -2120,7 +2159,15 @@ public class BaseActivity extends AppCompatActivity {
                             if (jsonElement.errorBody() != null) {
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
-                                    String message = jObjError.getString("msg");
+                                    //String message = jObjError.getString("msg");
+                                    String message;
+                                    if (jObjError.has("msg")) {
+                                        message = jObjError.getString("msg");
+                                    } else if (jObjError.has("error")) {
+                                        message = jObjError.getString("error");
+                                    } else {
+                                        message = "Unknown error";
+                                    }
                                     if (message != null) {
 
                                         if (message.equalsIgnoreCase("For security reasons, you were logged out. Please log back in.")) {
