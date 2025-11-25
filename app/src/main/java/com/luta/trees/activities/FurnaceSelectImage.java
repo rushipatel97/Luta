@@ -1,8 +1,13 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.furancePostApi;
+import static com.luta.trees.utils.Commons.furancePutApi;
+import static com.luta.trees.utils.Commons.userId;
+
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -19,10 +24,6 @@ import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.FurnaceAuditModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
-
-import static com.luta.trees.utils.Commons.furancePostApi;
-import static com.luta.trees.utils.Commons.furancePutApi;
-import static com.luta.trees.utils.Commons.userId;
 
 public class FurnaceSelectImage extends BaseActivity implements ResponseInterface {
 
@@ -143,10 +144,31 @@ public class FurnaceSelectImage extends BaseActivity implements ResponseInterfac
 
         if (j == 0) {
             standardEffeciencyView.setBackgroundResource(R.drawable.unselected_button);
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) standardEffeciencyView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                }
+            }
         } else if (j == 1) {
             midEfficiencyView.setBackgroundResource(R.drawable.unselected_button);
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) midEfficiencyView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                }
+            }
         } else if (j == 2) {
             hignEfficiencyView.setBackgroundResource(R.drawable.unselected_button);
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) hignEfficiencyView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                }
+            }
         }
     }
 

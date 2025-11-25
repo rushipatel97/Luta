@@ -32,7 +32,12 @@ public class IntroScreens extends BaseActivity {
         TextView skipTextView = findViewById(R.id.skipTextView);
         ImageView introNext = findViewById(R.id.introNext);
         ImageView introPrevious = findViewById(R.id.introPrevious);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                wormDotsIndicator.setSelectedDotColor(backgroundColor);
+            }
+        }
         FragmentPagerAdapter adapterViewPager = new MyPagerAdapter(getSupportFragmentManager());
         viewPager.setAdapter(adapterViewPager);
         wormDotsIndicator.setViewPager(viewPager);
@@ -45,7 +50,7 @@ public class IntroScreens extends BaseActivity {
 
             @Override
             public void onPageSelected(int position) {
-                if (position == 0) {
+                /*if (position == 0) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.GONE);
                     textView.setText(getString(R.string.str_conveniently_track_the_environmental_impact_of_your_daily_activities_such_as_food_daily_commute_air_travel_and_home_heating_cooling));
@@ -53,23 +58,29 @@ public class IntroScreens extends BaseActivity {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
                     textView.setText(getString(R.string.str_get_easy_tips_to_reduce_your_impact));
-                } else if (position == 2) {
+                } else */
+                if (position == 0) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
                     textView.setText(getString(R.string.str_compete_with_others_and_check_your_progress_on_the_leaderboard));
-                } else if (position == 3) {
+                } else if (position == 1) {
                     skipTextView.setText(getString(R.string.skip));
                     introPrevious.setVisibility(View.VISIBLE);
-                    if (!Commons.isRogersEnable()) {
+                    if (!Commons.isRogersEnable() || !Commons.isLutaDemoEnable()) {
                         textView.setText(getString(R.string.str_plant_trees_to_compensate_for_your_impact_with_a_tap_of_a_button));
                     } else {
                         textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
                     }
 
-                } else if (position == 4) {
+                } else if (position == 2) {
                     introPrevious.setVisibility(View.VISIBLE);
-                    skipTextView.setText(getString(R.string.skip));
-                    if (!Commons.isRogersEnable()) {
+                    if (Commons.isLutaDemoEnable()) {
+                        skipTextView.setText(getString(R.string.str_done));
+                    } else {
+                        skipTextView.setText(getString(R.string.skip));
+
+                    }
+                    if (!Commons.isRogersEnable() || !Commons.isLutaDemoEnable()) {
                         textView.setText(getString(R.string.str_share_your_ideas_pictures_or_videos_and_participate_in_discussions_about_sustainability_in_the_community_hub));
                     } else {
                         textView.setText(getString(R.string.str_participate_in_quizzes_to_earn_rewards_grow_your_knowledge_and_compete_with_your_colleagues_friends));
@@ -103,71 +114,12 @@ public class IntroScreens extends BaseActivity {
                 navigateLogic();
             } else if (Commons.isRogersEnable() && viewPager.getCurrentItem() == 4) {
                 navigateLogic();
+            } else if (Commons.isLutaDemoEnable() && viewPager.getCurrentItem() == 2) {
+                navigateLogic();
             } else {
                 viewPager.setCurrentItem(viewPager.getCurrentItem() + 1);
             }
         });
-    }
-
-    public static class MyPagerAdapter extends FragmentPagerAdapter {
-        public MyPagerAdapter(FragmentManager fragmentManager) {
-            super(fragmentManager);
-        }
-
-        @Override
-        public int getCount() {
-            if (Commons.isRogersEnable()) {
-                return 5;
-            }
-            return 6;
-        }
-
-        @NonNull
-        @Override
-        public Fragment getItem(int position) {
-            switch (position) {
-                case 1:
-                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-                        return new IntroSlidesFragment(R.drawable.french_intro, R.drawable.intro2_back);
-                    } else {
-                        return new IntroSlidesFragment(R.drawable.intro_two, R.drawable.intro2_back);
-                    }
-                case 2:
-                    return new IntroSlidesFragment(R.drawable.intro3, 0);
-                case 3:
-                    if (!Commons.isRogersEnable()) {
-                        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
-                            return new IntroSlidesFragment(R.drawable.intro4_french, R.drawable.intro4_back);
-                        } else {
-                            return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
-                        }
-                    } else {
-                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
-                    }
-
-                case 4:
-                    if (!Commons.isRogersEnable()) {
-                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
-                    } else {
-                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
-                    }
-
-                case 5:
-                    if (!Commons.isRogersEnable()) {
-                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
-                    } else {
-                        return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
-                    }
-
-                default:
-                    return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
-            }
-        }
-
-        @Override
-        public CharSequence getPageTitle(int position) {
-            return "Page " + position;
-        }
     }
 
     private void navigateLogic() {
@@ -189,7 +141,7 @@ public class IntroScreens extends BaseActivity {
                 finish();
                 return;
             }*/
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 /*boolean isOnBoardingVideoComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingVideoComplete, false);
                 if (!isOnBoardingVideoComplete) {
                     Intent intent = new Intent(this, VideoScreen.class);
@@ -214,9 +166,79 @@ public class IntroScreens extends BaseActivity {
             finish();
             return;
         }
+        if (Commons.isLutaDemoEnable()) {
+            Intent intent = new Intent(this, LutaDemoSplashActivity.class);
+            startActivity(intent);
+            finish();
+            return;
 
+        }
         Intent intent = new Intent(this, WelcomeScreen.class);
         startActivity(intent);
         finish();
+    }
+
+    public static class MyPagerAdapter extends FragmentPagerAdapter {
+        public MyPagerAdapter(FragmentManager fragmentManager) {
+            super(fragmentManager);
+        }
+
+        @Override
+        public int getCount() {
+            if (Commons.isRogersEnable()) {
+                return 5;
+            }
+            if (Commons.isLutaDemoEnable()) {
+                return 3;
+            }
+            return 6;
+        }
+
+        @NonNull
+        @Override
+        public Fragment getItem(int position) {
+            switch (position) {
+           /*     case 1:
+                    if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                        return new IntroSlidesFragment(R.drawable.french_intro, R.drawable.intro2_back);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro_two, R.drawable.intro2_back);
+                    }
+                case 2:
+                    return new IntroSlidesFragment(R.drawable.intro3, 0);*/
+                case 0:
+                    if (!Commons.isRogersEnable() || !Commons.isLutaDemoEnable()) {
+                        if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
+                            return new IntroSlidesFragment(R.drawable.intro4_french, R.drawable.intro4_back);
+                        } else {
+                            return new IntroSlidesFragment(R.drawable.intro4_front, R.drawable.intro4_back);
+                        }
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
+                    }
+
+                case 1:
+                    if (!Commons.isRogersEnable() || !Commons.isLutaDemoEnable()) {
+                        return new IntroSlidesFragment(R.drawable.intro5_front, R.drawable.intro5_back);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
+                    }
+
+                case 2:
+                    if (!Commons.isRogersEnable() || !Commons.isLutaDemoEnable()) {
+                        return new IntroSlidesFragment(R.drawable.tournew, R.drawable.tournew);
+                    } else {
+                        return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
+                    }
+
+                default:
+                    return new IntroSlidesFragment(R.drawable.intro1_front, R.drawable.intro1_back);
+            }
+        }
+
+        @Override
+        public CharSequence getPageTitle(int position) {
+            return "Page " + position;
+        }
     }
 }

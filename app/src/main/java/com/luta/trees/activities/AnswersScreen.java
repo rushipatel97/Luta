@@ -335,7 +335,12 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
         metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
         metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                // descriptionTextView.setLinkTextColor(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         editTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, AskQuestionScreenV2.class);
             intent.putExtra("isFromEdit", true);

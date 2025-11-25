@@ -5,6 +5,7 @@ import static com.luta.trees.utils.Commons.getFlight;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -22,11 +23,9 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterFlight;
-import com.luta.trees.adapters.AdapterFood;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.FlightModel;
-import com.luta.trees.models.FoodModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -58,7 +57,12 @@ public class FlightDetailsScreen extends BaseActivity implements ResponseInterfa
         recyclerView = findViewById(R.id.recyclerView);
         thisweekResponseButton = findViewById(R.id.thisweekResponseButton);
         ImageView settingsImageView = findViewById(R.id.settingsImageView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                thisweekResponseButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         settingsImageView.setOnClickListener(view -> {
             showDialogforOptions(this);
         });

@@ -139,6 +139,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="0.6dp"
                     android:layout_below="@id/updateProfileText"
+                    android:visibility="gone"
                     android:layout_marginStart="10dp"
                     android:background="@color/hint" />
 
@@ -151,6 +152,7 @@
                     android:gravity="center|start"
                     android:paddingStart="10dp"
                     android:text="@string/add_my_car"
+                    android:visibility="gone"
                     android:textColor="@color/textGrey"
                     android:textSize="13dp" />
 

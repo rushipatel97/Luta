@@ -5,11 +5,10 @@ import static com.luta.trees.utils.Commons.getSystemLanguage;
 import static com.luta.trees.utils.Commons.round;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.Bundle;
-import android.view.Gravity;
 import android.view.View;
-import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
@@ -62,7 +61,7 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
     private NestedScrollView scrollView;
     private SegmentedButtonGroup tabsViewUsers;
     private SegmentedButton allTimeSegmented;
-    private RelativeLayout nodataRelativeLayout;
+    private RelativeLayout nodataRelativeLayout, relativeUser;
     private TextView noRankingTextView;
     private SegmentedButtonGroup tabsView;
 
@@ -116,12 +115,20 @@ public class LeaderboardV1 extends BaseActivity implements ResponseInterface {
         tabsViewUsers = findViewById(R.id.tabsViewUsers);
         recyclerView = findViewById(R.id.recyclerView);
         allTimeSegmented = findViewById(R.id.allTimeSegmented);
+        relativeUser = findViewById(R.id.relativeUser);
 
         ImageView infoIcon = findViewById(R.id.infoIcon);
         ImageView searchIcon = findViewById(R.id.searchIcon);
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
         groupsImageView.setVisibility(View.GONE);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                relativeUser.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                tabsView.setSelectedBackground(backgroundColor);
+                tabsViewUsers.setSelectedBackground(backgroundColor);
+            }
+        }
         infoIcon.setOnClickListener(view -> showFlightDialogForLeaderboard());
         String systemLanguage = getSystemLanguage();
         if (systemLanguage.equalsIgnoreCase("fr")) {

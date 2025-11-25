@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -12,6 +13,8 @@ import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
 
@@ -38,7 +41,12 @@ public class FurnaceAgeV1 extends BaseActivity implements ResponseInterface {
         elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
         fifteenPlusText = findViewById(R.id.fifteenPlusText);
         TextView nextButton = findViewById(R.id.nextButton);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         oneTo5TextView.setOnClickListener(view -> setRadioButtons(0));
 
         sixTo10TextView.setOnClickListener(view -> setRadioButtons(1));

@@ -5,6 +5,7 @@ import static com.luta.trees.utils.Commons.userId;
 
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -54,7 +55,12 @@ public class ACControlV1 extends BaseActivity implements ResponseInterface {
         TextView nextButton = findViewById(R.id.nextButton);
         ImageView infoTextView = findViewById(R.id.infoTextView);
         TextView skipTextView = findViewById(R.id.skipTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         skipTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, HomeScreen.class);
             intent.putExtra("isFromSkipInterView", true);

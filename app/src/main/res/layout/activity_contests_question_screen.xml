@@ -17,6 +17,7 @@
         android:src="@drawable/new_cross" />
 
     <LinearLayout
+        android:id="@+id/lyStopwatch"
         android:layout_width="wrap_content"
         android:layout_height="34dp"
         android:layout_alignParentEnd="true"
@@ -28,6 +29,7 @@
         android:paddingHorizontal="15dp">
 
         <ImageView
+            android:id="@+id/imgStopwatch"
             android:layout_width="22dp"
             android:layout_height="22dp"
             android:contentDescription="@string/app_name"

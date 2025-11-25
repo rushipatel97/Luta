@@ -16,11 +16,15 @@ public class ThemeUtils {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         prefs.edit().putString(KEY_APP_COLOR, colorHex).apply();
     }
-
     public static int getAppColor(Context context) {
         SharedPreferences prefs = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
-        String colorHex = prefs.getString(KEY_APP_COLOR,
-                context.getString(R.color.appColor)); // fallback to default
+        String colorHex = prefs.getString(KEY_APP_COLOR, null); // no fallback yet
+
+        if (colorHex == null || colorHex.trim().isEmpty()) {
+            // color string is null, empty, or just whitespace
+            colorHex = context.getString(R.color.appColor); // use default
+        }
+
         try {
             return Color.parseColor(colorHex);
         } catch (Exception e) {

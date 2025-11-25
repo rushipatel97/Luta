@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -47,7 +48,12 @@ public class FoodControlV1 extends BaseActivity implements ResponseInterface {
         TextView nextButton = findViewById(R.id.nextButton);
         messageTextView = findViewById(R.id.messageTextView);
         messageTextView2 = findViewById(R.id.messageTextView2);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 0;
             setView(oneTo5TextView, sixTo10TextView, sixTo11TextView, noReadMeatImageView);

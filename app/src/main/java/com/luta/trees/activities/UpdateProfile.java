@@ -62,7 +62,12 @@ public class UpdateProfile extends BaseActivity implements ResponseInterface, Ad
 
         TextView updateButton = findViewById(R.id.updateButton);
         backIcon.setOnClickListener(view -> finish());
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                updateButton.setBackgroundColor(backgroundColor);
+            }
+        }
         //UserModel userModel = getIntent().getParcelableExtra("userModel");
 
         branchEditText.setOnClickListener(view -> showBranchSelection());

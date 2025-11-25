@@ -2,12 +2,8 @@ package com.luta.trees.activities;
 
 import static com.luta.trees.utils.Commons.redeemEcoChampApi;
 
-import androidx.annotation.Nullable;
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
-
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Html;
 import android.view.View;
@@ -16,6 +12,8 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
+import androidx.annotation.Nullable;
+
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
@@ -23,7 +21,6 @@ import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.RedemOptionModel;
-import com.luta.trees.models.ResourcesItemModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
@@ -87,7 +84,12 @@ public class EcoChampionPointsScreen extends BaseActivity implements ResponseInt
         headerTitleTv = findViewById(R.id.headerTitleTv);
         berometerLayout = findViewById(R.id.berometerLayout);
         prizeTv = findViewById(R.id.prizeTv);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         backIcon.setOnClickListener(v -> {
             finish();
         });

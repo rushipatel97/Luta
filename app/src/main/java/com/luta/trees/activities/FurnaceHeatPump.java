@@ -4,6 +4,7 @@ import static com.luta.trees.utils.Commons.furancePutApi;
 import static com.luta.trees.utils.Commons.userId;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -101,6 +102,12 @@ public class FurnaceHeatPump extends BaseActivity implements ResponseInterface {
         electricBackupIv = findViewById(R.id.electricBackupIv);
         skipTextView = findViewById(R.id.skipTextView);
         nextButton = findViewById(R.id.nextButton);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
     }
 
     private void setView() {

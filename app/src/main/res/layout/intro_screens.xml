@@ -42,7 +42,7 @@
         android:fontFamily="@font/poppins_semibold"
         android:gravity="center"
         android:minHeight="100dp"
-        android:text="@string/str_conveniently_track_the_environmental_impact_of_your_daily_activities_such_as_food_daily_commute_air_travel_and_home_heating_cooling"
+        android:text="@string/str_compete_with_others_and_check_your_progress_on_the_leaderboard"
         android:textColor="#353635"
         android:textSize="18dp" />
 

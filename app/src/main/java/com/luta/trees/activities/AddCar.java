@@ -14,6 +14,7 @@ import static com.luta.trees.utils.Commons.pGetYearApi;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -76,7 +77,15 @@ public class AddCar extends BaseActivity implements ResponseInterface {
         carModelSpinner = findViewById(R.id.carModelSpinner);
         SegmentedButtonGroup tabsView = findViewById(R.id.tabsView);
         TextView skipTextView = findViewById(R.id.skipTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                gasolineText.setSelectedBackground(backgroundColor);
+                hybridText.setSelectedBackground(backgroundColor);
+                electricText.setSelectedBackground(backgroundColor);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         isOnBoarding = getIntent().getBooleanExtra("isOnBoarding", false);
         isPermissionChange = getIntent().getBooleanExtra("isPermissionChange", false);
 

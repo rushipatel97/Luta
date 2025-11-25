@@ -1072,6 +1072,7 @@
     <string name="str_participants">Participants</string>
     <string name="str_ongoing_challenges">Ongoing</string>
     <string name="str_challenges">Challenges</string>
+    <string name="str_challenges_event">Challenges/Events</string>
     <string name="str_no_challenges">No Challenges Available!</string>
     <string name="str_no_participants">No Participants Available!</string>
     <string name="str_playstore_link">https://play.google.com/store/apps/details?id=com.luta.trees</string>
@@ -1155,12 +1156,15 @@
     <string name="str_municipality">Municipality</string>
     <string name="str_fedaral">Federal</string>
     <string name="str_eco">Eco</string>
+    <string name="str_csr">CSR</string>
     <string name="str_learn_more">Learn More</string>
     <string name="str_champion_points">Champion Points</string>
     <string name="str_champion_points2">Champion Points</string>
     <string name="str_eco_champion_points">Eco Champion Points</string>
+    <string name="str_csr_champion_points">CSR Champion Points</string>
     <string name="str_tree_plantation">Tree Plantation</string>
     <string name="str_no_points">No points earned yet! Keep engaging to start accumulating your Eco Champion Points!</string>
+    <string name="str_no_points_csr">No points earned yet! Keep engaging to start accumulating your CSR Champion Points!</string>
     <string name="str_earn_points">You have earned %s Points</string>
     <string name="str_total_available_points">Total %s points available for redemption</string>
     <string name="str_required_eco_champ_points">You need %s points to redeem for monthly draw</string>
@@ -1169,16 +1173,18 @@
     <string name="str_points_2">Points</string>
     <string name="str_already_participated_msg">You\'ve already secured your spot in this month\'s draw. Good luck!</string>
     <string name="str_redeem_eco_champ_point">Redeem Eco Champion Points</string>
+    <string name="str_redeem_csr_champ_point">Redeem CSR Champion Points</string>
     <string name="str_error_redeem_points">You do not have enough eco champion points to redeem </string>
+    <string name="str_error_redeem_points_csr">You do not have enough csr champion points to redeem </string>
     <string name="str_alert_msg_for_redeem">Are you sure you want to place redeem request for </string>
     <string name="str_redeem_history">Points Redemption History</string>
-    <string name="str_redeem_success_msg">Thank you for redeeming Eco Champion Points. Your request has been successfully placed.</string>
+    <string name="str_redeem_success_msg">Thank you for redeeming CSR Champion Points. Your request has been successfully placed.</string>
     <string name="str_redeem_success_msg_for_draw">Fantastic! You\'re in this month\'s drawing. Fingers crossed for your big win! </string>
     <string name="str_total_earned_point">Total Earned Points</string>
     <string name="str_tress_will_planted"> tree(s) will be planted</string>
     <string name="str_monthly_draw_info">You\'ve entered to win! Keep your fingers crossed for the announcement on </string>
     <string name="str_congratulations_for_going_carbon_neutral_by_planting2">Planting trees is an effective way to compensate for carbon emissions that are hard to reduce. You need to plant</string>
-    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2">more trees to be carbon neutral this year. You can plant trees by redeeming your Eco Champion Points.</string>
+    <string name="str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for2">more trees to be carbon neutral this year. You can plant trees by redeeming your CSR Champion Points.</string>
     <string name="str_challenges_info">• Complete a Challenge: Earn 25 points!\n• Start a Challenge: Even if you don\'t finish, you\'ll still get 10 points for starting.\n• Difficulty Levels - Some challenges may offer more points for higher difficulty levels. You can find the specific point allocation for each challenge in the their information section.</string>
 
     <string name="str_nbsp_nbsp_nbsp_1_50_users_100_points_for_right_answer_and_25_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #1-50: 10 Points (Correct), 2 Points (Incorrect)<br>]]></string>
@@ -1188,8 +1194,8 @@
     <string name="str_nbsp_nbsp_nbsp_501_and_above_users_80_points_for_right_answer_and_17_points_for_wrong_answer_br2"><![CDATA[• Submitted answers #501+: 5 Points (Correct), 2 Points (Incorrect)<br>]]></string>
     <!--<string name="str_survey_in_popup_text"><![CDATA[• Complete surveys in the Energy tab about heating & cooling, solar and EVs - 50 points for each survey]]></string>-->
     <string name="str_survey_in_popup_text"><![CDATA[• Answer and Collect 50 Points!]]></string>
-    <string name="str_eco_point_popup_title"> User earn Eco Champion Points every time they participate in the Community Hub, Quizzes and Challenges.</string>
-    <string name="str_eco_point_popup_title_eco_shift"> Users earn Eco Champion Points every time they participate in the Community Hub, Quizzes and Surveys. These points can be redeemed for prizes.</string>
+    <string name="str_eco_point_popup_title"> User earn CSR Champion Points every time they participate in the Community Hub, Quizzes and Challenges.</string>
+    <string name="str_eco_point_popup_title_eco_shift"> Users earn CSR Champion Points every time they participate in the Community Hub, Quizzes and Surveys. These points can be redeemed for prizes.</string>
     <string name="str_sustainability">Sustainability</string>
     <string name="str_message">Message</string>
     <string name="str_enter_message">Enter Message</string>

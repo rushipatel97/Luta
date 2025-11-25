@@ -3,11 +3,15 @@ package com.luta.trees.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
+import android.util.Log;
 import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.luta.trees.R;
+import com.luta.trees.models.CustomerModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
@@ -24,7 +28,18 @@ public class Splash extends AppCompatActivity {
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                CustomerModel saved = LutaPreferences.getInstance().getCustomer();
+                Glide.with(this)
+                        .load(saved.app_style.branding_logo)
+                        .diskCacheStrategy(DiskCacheStrategy.ALL)
+                        .into(logoIv);
+            } else {
+                // ⚠️ No customer data saved yet
+                Log.d("Prefs", "No valid customer data found");
+            }
+        }
         new Handler().postDelayed(() -> {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
 
@@ -56,6 +71,13 @@ public class Splash extends AppCompatActivity {
                 startActivity(intent);
                 finish();
                 return;
+            }
+            if (Commons.isLutaDemoEnable()) {
+                Intent intent = new Intent(Splash.this, LutaDemoSplashActivity.class);
+                startActivity(intent);
+                finish();
+                return;
+
             }
             Intent intent = new Intent(Splash.this, WelcomeScreen.class);
             startActivity(intent);

@@ -36,6 +36,7 @@ import android.os.StrictMode;
 import android.provider.MediaStore;
 import android.text.Html;
 import android.util.Log;
+import android.view.LayoutInflater;
 import android.view.View;
 import android.view.Window;
 import android.view.WindowInsets;
@@ -104,6 +105,7 @@ import com.luta.trees.models.UserCarModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.VincentricGasEvCostModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.DynamicColorFactory;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
 
@@ -137,8 +139,20 @@ public class BaseActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                LayoutInflater inflater = getLayoutInflater();
+                inflater.setFactory2(
+                        new DynamicColorFactory(inflater.getFactory2(), backgroundColor));
+            }
+        }
         super.onCreate(savedInstanceState);
+        String activityName = this.getClass().getSimpleName(); // just class name, ex: MainActivity
+        String fullActivityName = this.getClass().getName();   // full package + class, ex: com.luta.app.MainActivity
 
+        Log.d("ActivityName", "Activity: " + activityName);
+        Log.d("ActivityNameFull", "Full Name: " + fullActivityName);
         // This runs AFTER setContentView in child class
         getWindow().getDecorView().setOnApplyWindowInsetsListener((v, insets) -> {
             int topInset = insets.getInsets(WindowInsets.Type.statusBars()).top;
@@ -1540,7 +1554,8 @@ public class BaseActivity extends AppCompatActivity {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
-            Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/trendinghashtag?days=30", language);
+            Call<JsonElement> call = apiService.getserviceCall("hashtag/trendinghashtag?days=30", authToken, language);
+            //    Call<JsonElement> call = apiService.getStatesServiceCall("hashtag/trendinghashtag?days=30", language);
             servicecall(context, call, tag);
         }
     }
@@ -2011,6 +2026,15 @@ public class BaseActivity extends AppCompatActivity {
             ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
             String language = Commons.getSystemLanguage();
             Call<JsonElement> call = apiService.serviceCall1("customers","Y2ZkOkJqOMmM1ZmVhNWQtMjA3NS00MjE1LTk1OGMtMDlkNTAyNjhjGEyU0x4RWh2bUZCUEJRK0ljMU9");
+            servicecall(context, call, tag);
+        }
+    }
+
+    public void lutaDemoCustomerPrefixApiCall(Context context, String tag, String addOrg) {
+        if (context != null && !isDestroyed()) {
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            String language = Commons.getSystemLanguage();
+            Call<JsonElement> call = apiService.serviceCall1("customerbyprefix?prefix=" + addOrg, "Y2ZkOkJqOMmM1ZmVhNWQtMjA3NS00MjE1LTk1OGMtMDlkNTAyNjhjGEyU0x4RWh2bUZCUEJRK0ljMU9");
             servicecall(context, call, tag);
         }
     }

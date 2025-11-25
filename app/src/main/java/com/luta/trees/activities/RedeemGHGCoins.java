@@ -1,5 +1,12 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.UserPutApi;
+import static com.luta.trees.utils.Commons.UsergetApi;
+import static com.luta.trees.utils.Commons.isLutaDemoEnable;
+import static com.luta.trees.utils.Commons.redeemEcoChampPosApi;
+import static com.luta.trees.utils.Commons.redeemPosApi;
+import static com.luta.trees.utils.Commons.showSnackbar;
+
 import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
@@ -19,7 +26,6 @@ import com.google.gson.JsonElement;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterEcoChampionRedeem;
 import com.luta.trees.adapters.AdapterRedeem;
-import com.luta.trees.adapters.AdapterSustainability;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.RedemEcoChampRequestModel;
@@ -32,12 +38,6 @@ import com.luta.trees.utils.LutaPreferences;
 import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.Locale;
-
-import static com.luta.trees.utils.Commons.UserPutApi;
-import static com.luta.trees.utils.Commons.UsergetApi;
-import static com.luta.trees.utils.Commons.redeemEcoChampPosApi;
-import static com.luta.trees.utils.Commons.redeemPosApi;
-import static com.luta.trees.utils.Commons.showSnackbar;
 
 public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, AdapterRedeem.RedeemCoins, AdapterEcoChampionRedeem.RedeemEcoChampionCoins {
 
@@ -83,6 +83,12 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
             greenRelativeLayout.setVisibility(View.GONE);
             rewardsRelativeLayout.setVisibility(View.GONE);
         }
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                greenRelativeLayout.setBackgroundColor(backgroundColor);
+            }
+        }
 
         termsAndCondiText.setOnClickListener(view -> {
             if (!isFromEcoChampion) {
@@ -98,9 +104,16 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
 
         rewardsTotalAmount = findViewById(R.id.rewardsTotalAmount);
         if (isFromEcoChampion) {
-            planted.setText(getResources().getString(R.string.str_eco_champion_points));
+            if (isLutaDemoEnable()) {
+                planted.setText(getResources().getString(R.string.str_csr_champion_points));
+                titleTv.setText(getResources().getString(R.string.str_redeem_csr_champ_point));
+
+            } else {
+                planted.setText(getResources().getString(R.string.str_eco_champion_points));
+                titleTv.setText(getResources().getString(R.string.str_redeem_eco_champ_point));
+
+            }
             getUserDetailsById(this, userId, "getProfile");
-            titleTv.setText(getResources().getString(R.string.str_redeem_eco_champ_point));
             treeImage.setImageDrawable(getResources().getDrawable(R.drawable.eco_champ_points_ic));
 
             int goldenColor = Color.parseColor("#FFD700");
@@ -417,7 +430,11 @@ public class RedeemGHGCoins extends BaseActivity implements ResponseInterface, A
                 showAlert(redemOptionModel, getResources().getString(R.string.str_alert_msg_for_redeem) + " " + redemOptionModel.title + "?");
             }
         } else {
-            showSnackbar(this, getResources().getString(R.string.str_error_redeem_points) + " " + redemOptionModel.title, false);
+            if (isLutaDemoEnable()) {
+                showSnackbar(this, getResources().getString(R.string.str_error_redeem_points_csr) + " " + redemOptionModel.title, false);
+            } else {
+                showSnackbar(this, getResources().getString(R.string.str_error_redeem_points) + " " + redemOptionModel.title, false);
+            }
         }
     }
 

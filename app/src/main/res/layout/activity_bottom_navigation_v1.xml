@@ -190,7 +190,7 @@
                 android:layout_centerHorizontal="true"
                 android:layout_marginTop="2.5dp"
                 android:fontFamily="@font/poppins_regular"
-                android:text="@string/daily"
+                android:text="@string/participate"
                 android:textColor="@color/iconInactiveColor"
                 android:textSize="12dp" />
 

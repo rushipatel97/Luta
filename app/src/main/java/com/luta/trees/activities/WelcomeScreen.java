@@ -106,7 +106,7 @@ public class WelcomeScreen extends AppCompatActivity {
                 intent = new Intent(this, SignUpScreen.class);
             } else {
                 if (Commons.isLutaDemoEnable()) {
-                    intent = new Intent(this, LutaDemoLoginActivity.class);
+                    intent = new Intent(this, LutaDemoSplashActivity.class);
 
                 } else {
                 intent = new Intent(this, LoginScreen.class);

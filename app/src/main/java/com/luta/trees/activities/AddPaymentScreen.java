@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -21,6 +22,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.BuyNowModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.FourDigitCardFormatWatcher;
+import com.luta.trees.utils.LutaPreferences;
 
 public class AddPaymentScreen extends BaseActivity implements ResponseInterface {
 
@@ -42,7 +44,12 @@ public class AddPaymentScreen extends BaseActivity implements ResponseInterface 
         EditText enterexpiryTextView = findViewById(R.id.enterexpiryTextView);
         EditText entercvvTextView = findViewById(R.id.entercvvTextView);
         TextView amountTextView = findViewById(R.id.amountTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                saveCardTextView.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         enterCardNumberTextView.addTextChangedListener(new FourDigitCardFormatWatcher());
         isFromCarbonNeutral = getIntent().getBooleanExtra("isFromCarbonNeutral", false);
         enterexpiryTextView.addTextChangedListener(new TextWatcher() {

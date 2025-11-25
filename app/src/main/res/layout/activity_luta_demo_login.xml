@@ -22,7 +22,8 @@
                 android:id="@+id/topImageView1"
                 android:layout_width="match_parent"
                 android:layout_height="220dp"
-                android:overScrollMode="never" />
+                android:overScrollMode="never"
+                android:visibility="gone" />
 
             <com.tbuonomo.viewpagerdotsindicator.DotsIndicator
                 android:id="@+id/dots_indicator1"
@@ -36,13 +37,22 @@
                 app:dotsSpacing="4dp"
                 app:dotsWidthFactor="1"
                 app:progressMode="false"
+                android:visibility="gone"
                 app:selectedDotColor="@color/appColor" />
+
+            <ImageView
+                android:id="@+id/appLogo"
+                android:layout_width="105dp"
+                android:layout_height="105dp"
+                android:layout_centerHorizontal="true"
+                android:layout_marginTop="55dp"
+                android:src="@drawable/app_logo_new" />
 
             <TextView
                 android:id="@+id/welcomeText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_below="@+id/topImageView1"
+                android:layout_below="@+id/appLogo"
                 android:layout_marginStart="10dp"
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins_medium"
@@ -63,6 +73,7 @@
 
 
                 <RelativeLayout
+                    android:visibility="gone"
                     android:id="@+id/spinnerUserType12"
                     android:layout_below="@id/loginText"
                     android:layout_width="match_parent"
@@ -83,7 +94,7 @@
                         android:paddingEnd="45dp"
                         android:gravity="center_horizontal"
                         android:layout_centerVertical="true"
-                        android:text="Select user type" />
+                        android:text="Select organization" />
                     <Spinner
                         android:id="@+id/spinnerUserType1"
                         android:layout_width="match_parent"

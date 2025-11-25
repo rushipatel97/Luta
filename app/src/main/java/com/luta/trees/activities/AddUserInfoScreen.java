@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.view.View;
@@ -60,6 +61,12 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         TextView showPlantInfoTextView1 = findViewById(R.id.showPlantInfoTextView1);
         TextView showPlantInfoTextView3 = findViewById(R.id.showPlantInfoTextView3);
         TextView showPlantInfoTextView2 = findViewById(R.id.showPlantInfoTextView2);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                addAddress.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
 
         String fullNameStr = LutaPreferences.getInstance().getPref().getString(Commons.fullName, "");
         String emailStr = LutaPreferences.getInstance().getPref().getString(Commons.email, "");

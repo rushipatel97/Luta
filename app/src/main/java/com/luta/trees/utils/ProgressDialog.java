@@ -22,6 +22,12 @@ public class ProgressDialog extends Dialog {
             dialog.setCancelable(false);
 
             View view = View.inflate(context, R.layout.dialog_progressbar, null);
+            if (Commons.isLutaDemoEnable()) {
+                android.widget.ProgressBar progressBar = view.findViewById(R.id.progressBar);
+                int backgroundColor = LutaPreferences.getInstance().getAppColorProgress(context);
+                progressBar.getIndeterminateDrawable().setTint(backgroundColor);
+            }
+
             dialog.addContentView(view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT));
 

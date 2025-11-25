@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.getSystemLanguage;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -27,6 +28,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.BranchModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -116,7 +118,14 @@ public class CommunityLeaderboard extends BaseActivity implements ResponseInterf
 
         ImageView groupsImageView = findViewById(R.id.groupsImageView);
         groupsImageView.setVisibility(View.GONE);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                relativeUser.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                tabsView.setSelectedBackground(backgroundColor);
+                tabsViewUsers.setSelectedBackground(backgroundColor);
+            }
+        }
         String systemLanguage = getSystemLanguage();
         if (systemLanguage.equalsIgnoreCase("fr")) {
             int heightInPixels = Commons.dpToPixels(80, this);

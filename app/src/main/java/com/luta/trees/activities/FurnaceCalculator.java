@@ -4,6 +4,7 @@ import static com.luta.trees.utils.Commons.furancePutApi;
 import static com.luta.trees.utils.Commons.userId;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -105,7 +106,12 @@ public class FurnaceCalculator extends BaseActivity implements ResponseInterface
                 }
             }
         }
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         nextButton.setOnClickListener(view -> {
 
             String furnaceType = "1";

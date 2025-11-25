@@ -8,6 +8,7 @@ import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -160,7 +161,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         TextView nextButton = findViewById(R.id.nextButton);
         LinearLayout dataSource = findViewById(R.id.dataSource);
         ImageView addIcon = findViewById(R.id.addIcon);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         addIcon.setOnClickListener(v -> {
             reset();
             showDialog(this, false, "");
@@ -225,7 +231,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         CheckBox checkBox6 = dialog.findViewById(R.id.checkbox6);
         CheckBox checkBox7 = dialog.findViewById(R.id.checkbox7);
         AppCompatButton weekdaysSelect = dialog.findViewById(R.id.weekdaysSelect);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                addButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         kmsEditText.setHint(getString(R.string.str_average_daily_kms_travelled));
 
         weekdaysSelect.setOnClickListener(v -> {
@@ -234,6 +245,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
             if (weekdaysSelected) {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.white));
                 weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                if (Commons.isLutaDemoEnable()) {
+                    if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                        int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                        weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                    }
+                }
             } else {
                 weekdaysSelect.setTextColor(context.getResources().getColor(R.color.black));
                 weekdaysSelect.setBackgroundTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.grey3)));
@@ -612,21 +629,69 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         if (i == 1) {
             myCarView.setBackgroundResource(R.drawable.unselected_button);
             myCarText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) myCarView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    myCarText.setTextColor(backgroundColor);
+                }
+            }
         } else if (i == 2) {
             publicTransportView.setBackgroundResource(R.drawable.unselected_button);
             publicTransportText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) publicTransportView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    publicTransportText.setTextColor(backgroundColor);
+                }
+            }
         } else if (i == 3) {
             carPoolView.setBackgroundResource(R.drawable.unselected_button);
             carPoolText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) carPoolView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    carPoolText.setTextColor(backgroundColor);
+                }
+            }
         } else if (i == 4) {
             motorBikeView.setBackgroundResource(R.drawable.unselected_button);
             motorBikeText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) motorBikeView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    motorBikeText.setTextColor(backgroundColor);
+                }
+            }
         } else if (i == 5) {
             bikeView.setBackgroundResource(R.drawable.unselected_button);
             bikeText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) bikeView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    bikeText.setTextColor(backgroundColor);
+                }
+            }
         } else if (i == 6) {
             walkView.setBackgroundResource(R.drawable.unselected_button);
             walkText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    GradientDrawable background = (GradientDrawable) walkView.getBackground();
+                    background.setStroke(2, backgroundColor);
+                    walkText.setTextColor(backgroundColor);
+                }
+            }
         }
     }
 
@@ -768,7 +833,12 @@ public class DailyGHGV1 extends BaseActivity implements ResponseInterface, Adapt
         SegmentedButtonGroup tabsView = dialog.findViewById(R.id.tabsView);
 
         cancelIcon.setOnClickListener(view -> dialog.cancel());
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                addButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         myCarView.setOnClickListener(view -> {
             setPopupBoxBackground(1);
             if (carPoolExtraLayout.getVisibility() != View.GONE) {

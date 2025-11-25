@@ -3,9 +3,9 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.addFlight;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.os.Handler;
-import android.os.Message;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
@@ -70,7 +70,12 @@ public class FlightSelectV1 extends BaseActivity implements ResponseInterface {
         AppCompatAutoCompleteTextView toStationEditText = findViewById(R.id.toStationEditText);
         //EditText kmsEditText = findViewById(R.id.kmsEditText);
         NDSpinner citySpinner = findViewById(R.id.citySpinner);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         boolean isEdit = getIntent().getBooleanExtra("isEdit", false);
         inAppEdit = getIntent().getBooleanExtra("inAppEdit", false);
 

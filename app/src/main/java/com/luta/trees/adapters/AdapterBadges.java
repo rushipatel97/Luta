@@ -7,6 +7,7 @@ import static com.luta.trees.utils.Commons.isRogersEnable;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -106,7 +107,12 @@ public class AdapterBadges extends RecyclerView.Adapter<AdapterBadges.MyViewHold
         AppCompatButton shareButton = bottomSheetView.findViewById(R.id.shareButton);
         TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
         closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                shareButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         queTextView.setText(badgeModel.badge_name);
 
         descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type), context));

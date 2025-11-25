@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.addFood;
 import static com.luta.trees.utils.Commons.getStringArrayList;
 
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.EditText;
@@ -22,7 +23,6 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 
-import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class FoodEatV1 extends BaseActivity implements ResponseInterface {
@@ -54,7 +54,12 @@ public class FoodEatV1 extends BaseActivity implements ResponseInterface {
         backIcon.setOnClickListener(view -> finish());
         ouncesEditText = findViewById(R.id.ouncesEditText);
         ouncesTextView = findViewById(R.id.ouncesTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         isEdit = getIntent().getBooleanExtra("isEdit", false);
         /*oneTo5TextView.setOnClickListener(view -> {
             whichIndex = 0;

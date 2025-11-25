@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -13,6 +14,8 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.FurnaceAuditModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class FurnaceControlV1 extends BaseActivity {
 
@@ -37,7 +40,12 @@ public class FurnaceControlV1 extends BaseActivity {
         ImageView backIcon = findViewById(R.id.backIcon);
         backIcon.setOnClickListener(v -> finish());
         TextView skipTextView = findViewById(R.id.skipTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         skipTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, HomeScreen.class);
             intent.putExtra("isFromSkipInterView", true);

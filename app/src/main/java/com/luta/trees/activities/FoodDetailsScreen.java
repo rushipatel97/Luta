@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
@@ -57,7 +58,12 @@ public class FoodDetailsScreen extends BaseActivity implements ResponseInterface
         recyclerView = findViewById(R.id.recyclerView);
         thisweekResponseButton = findViewById(R.id.thisweekResponseButton);
         ImageView settingsImageView = findViewById(R.id.settingsImageView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                thisweekResponseButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         /*String foodValue = getIntent().getStringExtra("foodValue");
         runningTotalTextView.setText("Running Total\n" + foodValue);*/
 

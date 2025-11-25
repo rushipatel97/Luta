@@ -4,6 +4,7 @@ import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -75,7 +76,15 @@ public class AskV1 extends Fragment {
         scrollView = view.findViewById(R.id.scrollView);
         viewLine = view.findViewById(R.id.viewLine);
         trendingTextView = view.findViewById(R.id.trendingTextView);
-
+        TextView currentCampaignTextView = view.findViewById(R.id.currentCampaignTextView);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(requireActivity());
+                rel22.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                askButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                currentCampaignTextView.setTextColor(backgroundColor);
+            }
+        }
         rel22.setOnClickListener(v -> {
             Intent intent = new Intent(getActivity(), ContestsScreen.class);
             startActivity(intent);

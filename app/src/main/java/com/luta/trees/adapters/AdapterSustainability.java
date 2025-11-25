@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.provider.Settings;
 import android.view.LayoutInflater;
@@ -28,6 +29,7 @@ import com.luta.trees.activities.AddUserInfoScreen;
 import com.luta.trees.activities.RedeemGHGCoins;
 import com.luta.trees.models.SustainabilityLocalModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 import java.util.regex.Matcher;
@@ -149,6 +151,12 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
         linearLayout2.setVisibility(View.GONE);
         enterQtyEditText.setText("" + plantTrees);
         view2.setVisibility(View.GONE);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                nextQtyBtn.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         closeImageView.setOnClickListener(view1 -> {
             Commons.hideKeyboard((Activity) context);
             dialog.dismiss();

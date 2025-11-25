@@ -1,6 +1,7 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
@@ -52,7 +53,12 @@ public class FlightWeekV1 extends BaseActivity implements ResponseInterface {
             whichIndex = 0;
             setView(sixTo10TextView, oneTo5TextView);
         });
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         nextButton.setOnClickListener(view -> {
 
             if (whichIndex == 1) {

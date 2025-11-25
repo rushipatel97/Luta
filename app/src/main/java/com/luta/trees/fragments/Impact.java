@@ -8,6 +8,7 @@ import static com.luta.trees.utils.Commons.isRogersEnable;
 import android.app.Activity;
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.net.Uri;
@@ -49,9 +50,9 @@ import com.luta.trees.activities.FlightDetailsScreen;
 import com.luta.trees.activities.FoodControlV1;
 import com.luta.trees.activities.FoodDetailsScreen;
 import com.luta.trees.activities.FurnaceCalculator;
+import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.ImpactMyActionsScreen;
 import com.luta.trees.activities.InterviewPreviewScreen;
-import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.RedeemGHGCoins;
 import com.luta.trees.baseclass.MyMarkerView;
 import com.luta.trees.models.AirConditionAuditModel;
@@ -288,7 +289,13 @@ public class Impact extends Fragment implements OnChartGestureListener {
         acImageView = view.findViewById(R.id.acImageView);
         furnaceTextView = view.findViewById(R.id.furnaceTextView);
         ImageView estimatedInfoImageView = view.findViewById(R.id.estimatedInfoImageView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(requireActivity());
+                myactions.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                graphActionButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         RelativeLayout rell1 = view.findViewById(R.id.rell1);
         RelativeLayout rell2 = view.findViewById(R.id.rell2);
 

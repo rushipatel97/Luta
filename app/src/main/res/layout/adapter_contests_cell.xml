@@ -10,6 +10,7 @@
     android:minHeight="75dp"
     app:cardBackgroundColor="@color/cardBgColor"
     app:cardCornerRadius="15dp"
+    android:id="@+id/crd_view"
     app:cardElevation="5dp">
 
     <RelativeLayout

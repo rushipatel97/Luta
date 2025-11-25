@@ -3,6 +3,7 @@ package com.luta.trees.activities;
 import static com.luta.trees.utils.Commons.userId;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.TextView;
@@ -42,7 +43,12 @@ public class FurnaceBuildingV1 extends BaseActivity implements ResponseInterface
         elevenTo15TextView = findViewById(R.id.elevenTo15TextView);
         TextView nextButton = findViewById(R.id.nextButton);
         TextView skipTextView = findViewById(R.id.skipTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         skipTextView.setOnClickListener(view -> {
             Intent intent = new Intent(this, HomeScreen.class);
             intent.putExtra("isFromSkipInterView", true);

@@ -2,6 +2,7 @@ package com.luta.trees.activities;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -24,6 +25,7 @@ import com.luta.trees.interfaces.PlanSelectionInterface;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.DonationsModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -67,7 +69,12 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
         TextView numberOfTreesTextView = dialog.findViewById(R.id.numberOfTreesTextView);
         TextView totalNumberOfTreesTextView = dialog.findViewById(R.id.totalNumberOfTreesTextView);
         AppCompatButton nextQtyBtn = dialog.findViewById(R.id.nextQtyBtn);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                nextQtyBtn.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         closeImageView.setOnClickListener(view1 -> {
             Commons.hideKeyboard(this);
             dialog.dismiss();
@@ -173,7 +180,13 @@ public class DonationsScreen extends BaseActivity implements ResponseInterface, 
             buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.grey));
         } else {
             buyNowTextView.setText(getResources().getString(R.string.str_buy_now));
-            buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    buyNowTextView.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                }
+            }
+            //buyNowTextView.setBackgroundTintList(getResources().getColorStateList(R.color.appColor));
             this.id = id;
             this.quantity = quantity;
             this.number_of_trees = number_of_trees;

@@ -4,6 +4,8 @@ import static com.luta.trees.utils.Commons.showDialogWithTitle;
 
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,15 +16,16 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.appcompat.widget.LinearLayoutCompat;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.ContestLeaderboard;
 import com.luta.trees.activities.ContestQuestionScreen;
-import com.luta.trees.activities.EducationScreen;
 import com.luta.trees.models.ContestModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -33,54 +36,34 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
     private final ArrayList<ContestModel> models;
     private final int isActive;
 
-    static class MyViewHolder extends RecyclerView.ViewHolder {
-        private RoundedImageView imageView;
-        private TextView titleTextView1;
-        private TextView titleTextView2;
-        private TextView titleTextView3;
-        private TextView titleTextView4;
-        private TextView titleTextView;
-        private ImageView infoImageView;
-        private AppCompatButton startContestButton;
-        private AppCompatButton viewLeaderBoardButton;
-        private RelativeLayout rankingLinearLayout;
-        private AppCompatButton startBoardButton;
-        private LinearLayoutCompat linearLayoutUpcoming;
-
-        MyViewHolder(View view) {
-            super(view);
-            imageView = view.findViewById(R.id.imageView);
-            titleTextView1 = view.findViewById(R.id.titleTextView1);
-            titleTextView2 = view.findViewById(R.id.titleTextView2);
-            titleTextView3 = view.findViewById(R.id.titleTextView3);
-            titleTextView4 = view.findViewById(R.id.titleTextView4);
-            titleTextView = view.findViewById(R.id.titleTextView);
-            startContestButton = view.findViewById(R.id.startContestButton);
-            linearLayoutUpcoming = view.findViewById(R.id.linearLayoutUpcoming);
-            startBoardButton = view.findViewById(R.id.startBoardButton);
-            viewLeaderBoardButton = view.findViewById(R.id.viewLeaderBoardButton);
-            rankingLinearLayout = view.findViewById(R.id.rankingLinearLayout);
-            infoImageView = view.findViewById(R.id.infoImageView);
-        }
-    }
-
-    public AdapterContests(Context context, ArrayList<ContestModel> models, int isActive) {
-        this.context = context;
-        this.models = models;
-        this.isActive = isActive;
-    }
-
-    @NonNull
-    @Override
-    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.adapter_contests_cell, parent, false);
-        return new MyViewHolder(itemView);
-    }
-
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ContestModel contestModel = models.get(position);
+        try {
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    // make it super light
+                    int r = (backgroundColor >> 16) & 0xFF;
+                    int g = (backgroundColor >> 8) & 0xFF;
+                    int b = backgroundColor & 0xFF;
 
+// increase brightness by 80%
+                    float factor = 0.8f; // you can go up to 0.9f for almost white
+
+                    r = Math.min(255, (int) (r + (255 - r) * factor));
+                    g = Math.min(255, (int) (g + (255 - g) * factor));
+                    b = Math.min(255, (int) (b + (255 - b) * factor));
+
+                    int lighterColor = Color.rgb(r, g, b);
+
+                    holder.crd_view.setBackgroundTintList(ColorStateList.valueOf(lighterColor));
+                    holder.startBoardButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                    holder.viewLeaderBoardButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                }
+            }
+        } catch (Exception e) {
+        }
         Glide.with(context).load(contestModel.contest_image).into(holder.imageView);
 
         holder.titleTextView.setText(contestModel.contest_name);
@@ -152,6 +135,51 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
                 //}
             }
         });
+    }
+
+    public AdapterContests(Context context, ArrayList<ContestModel> models, int isActive) {
+        this.context = context;
+        this.models = models;
+        this.isActive = isActive;
+    }
+
+    @NonNull
+    @Override
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        View itemView = LayoutInflater.from(parent.getContext()).inflate(R.layout.adapter_contests_cell, parent, false);
+        return new MyViewHolder(itemView);
+    }
+
+    static class MyViewHolder extends RecyclerView.ViewHolder {
+        private RoundedImageView imageView;
+        private TextView titleTextView1;
+        private TextView titleTextView2;
+        private TextView titleTextView3;
+        private TextView titleTextView4;
+        private TextView titleTextView;
+        private ImageView infoImageView;
+        private AppCompatButton startContestButton;
+        private AppCompatButton viewLeaderBoardButton;
+        private RelativeLayout rankingLinearLayout;
+        private AppCompatButton startBoardButton;
+        private LinearLayoutCompat linearLayoutUpcoming;
+        private CardView crd_view;
+        MyViewHolder(View view) {
+            super(view);
+            imageView = view.findViewById(R.id.imageView);
+            titleTextView1 = view.findViewById(R.id.titleTextView1);
+            titleTextView2 = view.findViewById(R.id.titleTextView2);
+            titleTextView3 = view.findViewById(R.id.titleTextView3);
+            titleTextView4 = view.findViewById(R.id.titleTextView4);
+            titleTextView = view.findViewById(R.id.titleTextView);
+            startContestButton = view.findViewById(R.id.startContestButton);
+            linearLayoutUpcoming = view.findViewById(R.id.linearLayoutUpcoming);
+            startBoardButton = view.findViewById(R.id.startBoardButton);
+            viewLeaderBoardButton = view.findViewById(R.id.viewLeaderBoardButton);
+            rankingLinearLayout = view.findViewById(R.id.rankingLinearLayout);
+            infoImageView = view.findViewById(R.id.infoImageView);
+            crd_view = view.findViewById(R.id.crd_view);
+        }
     }
 
     @Override

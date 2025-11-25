@@ -522,7 +522,7 @@
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins_semibold"
                             android:gravity="center"
-                            android:text="@string/str_eco"
+                            android:text="@string/str_csr"
                             android:textColor="@color/black"
                             android:textSize="20dp" />
 
@@ -624,7 +624,7 @@
                         android:layout_toEndOf="@+id/imageView6"
                         android:fontFamily="@font/poppins_semibold"
                         android:gravity="start"
-                        android:text="@string/str_challenges"
+                        android:text="@string/str_challenges_event"
                         android:textColor="@color/black"
                         android:textSize="20dp" />
 

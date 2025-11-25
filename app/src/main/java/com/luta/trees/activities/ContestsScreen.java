@@ -1,6 +1,5 @@
 package com.luta.trees.activities;
 
-import static com.luta.trees.utils.Commons.getAllActivityApi;
 import static com.luta.trees.utils.Commons.getSystemLanguage;
 
 import android.content.Intent;
@@ -11,8 +10,6 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.widget.AppCompatButton;
-import androidx.appcompat.widget.LinearLayoutCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.LinearSnapHelper;
 import androidx.recyclerview.widget.RecyclerView;
@@ -20,12 +17,10 @@ import androidx.recyclerview.widget.SnapHelper;
 
 import com.google.gson.JsonElement;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterAccountActivity;
 import com.luta.trees.adapters.AdapterContests;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.ContestModel;
-import com.luta.trees.models.GetAllActivityAndGetEarningModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.ProgressDialog;
@@ -58,6 +53,12 @@ public class ContestsScreen extends BaseActivity implements ResponseInterface {
         ImageView backButton = findViewById(R.id.backIcon);
         backButton.setOnClickListener(view -> finish());
         topRelativeLayout = findViewById(R.id.topRelativeLayout);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                topRelativeLayout.setBackgroundColor(backgroundColor);
+            }
+        }
         String systemLanguage = getSystemLanguage();
         if (systemLanguage.equalsIgnoreCase("fr")) {
             int heightInPixels = Commons.dpToPixels(125, this);

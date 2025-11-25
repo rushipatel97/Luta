@@ -92,8 +92,6 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NonSwipeableViewPager;
 import com.luta.trees.utils.ProgressDialog;
 
-import org.json.JSONObject;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -146,11 +144,16 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
     private PendingIntent mPendingIntent;
     private Boolean isFromCanada = false;
     private int fkReferenceID = -1;
-
+    int backgroundColor = 0;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_bottom_navigation_v1);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+            }
+        }
         setIds();
         notificationPermission();
     }
@@ -404,29 +407,52 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             viewPager.setCurrentItem(0, false);
             position = 0;
             lastItem = homeTab;
-            homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-            homeText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                homeTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                homeText.setTextColor(backgroundColor);
+            } else {
+                homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                homeText.setTextColor(getResources().getColor(R.color.appColor));
+            }
+
         } else if (whichTab == 2) {
             setBottomView(position, lastItem);
             position = 1;
             lastItem = rewardsTab;
             viewPager.setCurrentItem(1, false);
-            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-            rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                rewardsTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                rewardsText.setTextColor(backgroundColor);
+            } else {
+                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+            }
+
         } else if (whichTab == 3) {
             setBottomView(position, lastItem);
             position = 2;
             lastItem = resourceTab;
             viewPager.setCurrentItem(2, false);
-            resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-            resourceText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                resourceTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                resourceText.setTextColor(backgroundColor);
+            } else {
+                resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                resourceText.setTextColor(getResources().getColor(R.color.appColor));
+            }
+
         } else if (whichTab == 4) {
             setBottomView(position, lastItem);
             position = 3;
             lastItem = moreTab;
             viewPager.setCurrentItem(3, false);
-            moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-            moreText.setTextColor(getResources().getColor(R.color.appColor));
+            if (Commons.isLutaDemoEnable()) {
+                moreTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                moreText.setTextColor(backgroundColor);
+            } else {
+                moreTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                moreText.setTextColor(getResources().getColor(R.color.appColor));
+            }
         }
     }
 

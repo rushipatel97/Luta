@@ -12,6 +12,7 @@ public class CustomerModel implements Serializable {
     public String customer_plan;
     public long customer_plan_start_date;
     public long customer_plan_expire_date;
+    public String prefix;
     public String created;
     public String updated;
     public CustomerAppStyle app_style;

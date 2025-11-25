@@ -1,12 +1,15 @@
 package com.luta.trees.activities;
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.luta.trees.R;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 public class ThankYouScreen extends AppCompatActivity {
 
@@ -21,7 +24,13 @@ public class ThankYouScreen extends AppCompatActivity {
         TextView thanksTextView = findViewById(R.id.thanksTextView);
         TextView text = findViewById(R.id.text);
         TextView signUpButtonButton = findViewById(R.id.signUpButtonButton);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                signUpButtonButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                thanksTextView.setTextColor(backgroundColor);
+            }
+        }
         boolean isFromBooking = getIntent().getBooleanExtra("isFromBooking", false);
         boolean isFromRedemption = getIntent().getBooleanExtra("isFromRedemption", false);
         boolean isFromEcoChampRedemption = getIntent().getBooleanExtra("isFromEcoChampRedemption", false);

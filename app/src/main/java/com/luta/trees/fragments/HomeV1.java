@@ -2,6 +2,7 @@ package com.luta.trees.fragments;
 
 
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,6 +27,7 @@ import com.luta.trees.activities.WebViewActivity;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.models.YeartodateModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 
 import java.util.ArrayList;
 
@@ -60,9 +62,32 @@ public class HomeV1 extends Fragment {
         RelativeLayout rel6 = view.findViewById(R.id.rel6);
         RelativeLayout relEcoChampionPoints = view.findViewById(R.id.relEcoChampionPoints);
         RelativeLayout mainHomeScreen = view.findViewById(R.id.mainHomeScreen);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(requireActivity());
+                rel1.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel5.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel111.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                relEcoChampionPoints.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel222.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel6.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel22.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel2.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel3.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                rel4.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
 
+            }
+        }
         mainHomeScreen.setVisibility(View.VISIBLE);
         if (Commons.isRogersEnable()) {
+            rel3.setVisibility(View.GONE);
+            rel6.setVisibility(View.VISIBLE);
+            rel6.setOnClickListener(v -> {
+                Intent intent = new Intent(getActivity(), ChallengesScreen.class);
+                startActivity(intent);
+            });
+        }
+        if (Commons.isLutaDemoEnable()) {
             rel3.setVisibility(View.GONE);
             rel6.setVisibility(View.VISIBLE);
             rel6.setOnClickListener(v -> {
@@ -82,6 +107,9 @@ public class HomeV1 extends Fragment {
         });
 
         if (Commons.isRogersEnable()) {
+            rel222.setVisibility(View.GONE);
+        }
+        if (Commons.isLutaDemoEnable()) {
             rel222.setVisibility(View.GONE);
         }
 

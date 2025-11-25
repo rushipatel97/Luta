@@ -11,6 +11,7 @@ import android.os.Handler;
 import android.text.Html;
 import android.view.View;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 
@@ -19,7 +20,6 @@ import androidx.appcompat.widget.AppCompatButton;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.gson.JsonElement;
-import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -85,7 +85,33 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         nextButton = findViewById(R.id.nextButton);
         mainRelativeLayout = findViewById(R.id.mainRelativeLayout);
         cancelImageView = findViewById(R.id.cancelImageView);
+        LinearLayout lyStopwatch = findViewById(R.id.lyStopwatch);
+        ImageView imgStopwatch = findViewById(R.id.imgStopwatch);
+        if (Commons.isLutaDemoEnable()) {
+            try {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    // make it lighter (add offset)
+                    int r = (backgroundColor >> 16) & 0xFF;
+                    int g = (backgroundColor >> 8) & 0xFF;
+                    int b = backgroundColor & 0xFF;
 
+                    float factor = 0.5f; // try 0.6 or 0.7 for even lighter
+
+                    r = Math.min(255, (int) (r + (255 - r) * factor));
+                    g = Math.min(255, (int) (g + (255 - g) * factor));
+                    b = Math.min(255, (int) (b + (255 - b) * factor));
+
+                    int lighterColor = Color.rgb(r, g, b);
+                    nextButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                    lyStopwatch.setBackground(getResources().getDrawable(R.drawable.background_rounded));
+                    lyStopwatch.setBackgroundTintList(ColorStateList.valueOf(lighterColor));
+                    imgStopwatch.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    timerTextView.setTextColor(backgroundColor);
+                }
+            } catch (Exception e) {
+            }
+        }
         cancelImageView.setOnClickListener(v -> {
             isQuit = true;
             selectedAnswer = "5";
@@ -343,7 +369,12 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         closeImageView.setOnClickListener(view -> {
             changePwBottomSheet.dismiss();
         });
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                queTextView.setTextColor(backgroundColor);
+            }
+        }
         if (isQuit) {
             queTextView.setText(getString(R.string.str_sorry_to_see_you_go_the_right_answer_is) + correctAnsString);
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.ashamed));

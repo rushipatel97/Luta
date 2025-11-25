@@ -51,21 +51,28 @@
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
 
+
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="default notification channel id" />
         <activity
-            android:name=".activities.LutaDemoLoginOtpVerificationActivity"
+            android:name=".activities.LutaDemoSplashActivity"
+            android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustPan|stateHidden"
-            android:exported="false" />
+            android:windowSoftInputMode="adjustPan|stateHidden" />
+        <activity
+            android:name=".activities.LutaDemoLoginOtpVerificationActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:windowSoftInputMode="adjustPan|stateHidden" />
         <activity
             android:name=".activities.LutaDemoLoginActivity"
+            android:exported="false"
             android:screenOrientation="portrait"
             android:theme="@style/AppTheme.NoActionBar"
-            android:windowSoftInputMode="adjustPan|stateHidden"
-            android:exported="false" />
+            android:windowSoftInputMode="adjustPan|stateHidden" />
         <activity
             android:name=".activities.SolarRecommendations"
             android:screenOrientation="portrait"
@@ -318,9 +325,10 @@
             android:name=".activities.NotificationScreen"
             android:exported="true"
             android:screenOrientation="portrait"
-            android:theme="@style/LoginAppTheme" >
+            android:theme="@style/LoginAppTheme">
             <intent-filter>
                 <action android:name="TOP_STORY_ACTIVITY" />
+
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

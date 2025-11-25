@@ -291,6 +291,12 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 if (userModel.is_private.equalsIgnoreCase("1")) {
                     tickImageView.setVisibility(View.VISIBLE);
                     privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                            privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                        }
+                    }
                 } else {
                     privateRelativeLayout.setBackgroundTintList(ColorStateList.valueOf(getResources().getColor(R.color.view1)));
                     tickImageView.setVisibility(View.GONE);
@@ -380,12 +386,30 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
                 if (whichSelected == 0) {
                     option1ImageView.setVisibility(View.VISIBLE);
                     option1.setTextColor(getResources().getColor(R.color.appColor));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                            option1.setTextColor(backgroundColor);
+                        }
+                    }
                 } else if (whichSelected == 1) {
                     option2ImageView.setVisibility(View.VISIBLE);
                     option2.setTextColor(getResources().getColor(R.color.appColor));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                            option2.setTextColor(backgroundColor);
+                        }
+                    }
                 } else if (whichSelected == 2) {
                     option3ImageView.setVisibility(View.VISIBLE);
                     option3.setTextColor(getResources().getColor(R.color.appColor));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                            option3.setTextColor(backgroundColor);
+                        }
+                    }
                 }
 
                 option1.setOnClickListener(view -> {
@@ -544,7 +568,12 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         AppCompatButton shareButton = bottomSheetView.findViewById(R.id.shareButton);
         TextView descriptionTextView = bottomSheetView.findViewById(R.id.descriptionTextView);
         closeImageView.setOnClickListener(view -> changePwBottomSheet.dismiss());
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                shareButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         queTextView.setText(badgeModel.badge_name);
 
         descriptionTextView.setText(getBadgeDescription(Integer.parseInt(badgeModel.badge_type), this));

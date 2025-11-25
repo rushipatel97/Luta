@@ -184,6 +184,7 @@ public class Commons {
     public static final String getCustomers = "getCustomers";
     public static final String loginOTP = "loginOTP";
     public static final String loginOTPVerify = "loginOTPVerify";
+    public static final String getCustomerbyprefix = "customerbyprefix";
 
     /*Preferences*/
     public static final String userInfoAdded = "userInfoAdded";
