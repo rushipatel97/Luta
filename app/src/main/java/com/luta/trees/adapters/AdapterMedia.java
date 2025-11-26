@@ -1,6 +1,7 @@
 package com.luta.trees.adapters;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AskQuestionScreenV2;
 import com.luta.trees.models.MediaPostModel;
 import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
 import com.makeramen.roundedimageview.RoundedImageView;
 
 import java.util.ArrayList;
@@ -25,10 +27,11 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
     private Context context;
     public ArrayList<MediaPostModel> mediaPostModels;
 
+    int backgroundColor = 0;
     public static class MyViewHolder extends RecyclerView.ViewHolder {
 
         private RoundedImageView imageView;
-        private ImageView playImageView;
+        private ImageView playImageView,image1;
         private ImageView removeImageView;
         private ImageView imageViewExtra;
         private TextView addMediaTitle;
@@ -38,6 +41,7 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
             super(view);
             playImageView = view.findViewById(R.id.playImageView);
             imageView = view.findViewById(R.id.imageView);
+            image1 = view.findViewById(R.id.image1);
             relativeLayout = view.findViewById(R.id.relativeLayout);
             removeImageView = view.findViewById(R.id.removeImageView);
             imageViewExtra = view.findViewById(R.id.imageViewExtra);
@@ -59,7 +63,13 @@ public class AdapterMedia extends RecyclerView.Adapter<AdapterMedia.MyViewHolder
 
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                holder.image1.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                holder.imageViewExtra.setImageTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         if (position == mediaPostModels.size() - 1) {
             holder.relativeLayout.setVisibility(View.VISIBLE);
             holder.imageView.setVisibility(View.GONE);

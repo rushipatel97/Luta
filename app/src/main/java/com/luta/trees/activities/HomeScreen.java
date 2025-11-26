@@ -15,6 +15,7 @@ import static com.luta.trees.utils.Commons.getFoodRefresh;
 import static com.luta.trees.utils.Commons.getQuestionsApi;
 import static com.luta.trees.utils.Commons.getQuestionsLoadApi;
 import static com.luta.trees.utils.Commons.getQuestionsRefreshApi;
+import static com.luta.trees.utils.Commons.isLutaDemoEnable;
 import static com.luta.trees.utils.Commons.isMyServiceRunning;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
@@ -65,6 +66,7 @@ import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterConnections;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.fragments.AskV1;
+import com.luta.trees.fragments.CSRV1;
 import com.luta.trees.fragments.HomeV1;
 import com.luta.trees.fragments.Impact;
 import com.luta.trees.fragments.More;
@@ -102,13 +104,14 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
     private int position = 1;
     private int prevPosition = 1;
     private ImageView lastItem;
-    private ImageView homeTab, rewardsTab, resourceTab, moreTab;
+    private ImageView homeTab, rewardsTab, resourceTab, moreTab, csrTab;
     private ImageView editCarIcon, addDataIcon, graphIcon, notificationImageView, searchIcon, searchIcon2;
-    private TextView homeText, rewardsText, resourceText, moreText;
+    private TextView homeText, rewardsText, resourceText, moreText,csrText;
     private ImageView helpIcon;
     private TextView titleText;
     private TextView notificationTextView;
     private Impact impactFrag;
+    private CSRV1 csr;
     private HomeV1 home;
     private More more;
     private AskV1 ask;
@@ -189,10 +192,13 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
         RelativeLayout rewardsView = findViewById(R.id.rewardsView);
         RelativeLayout resourcesView = findViewById(R.id.resourcesView);
         RelativeLayout moreView = findViewById(R.id.moreView);
+        RelativeLayout csrView = findViewById(R.id.csrView);
         homeTab = findViewById(R.id.homeTab);
         rewardsTab = findViewById(R.id.rewardsTab);
         resourceTab = findViewById(R.id.resourcesTab);
         moreTab = findViewById(R.id.moreTab);
+        csrTab = findViewById(R.id.csrTab);
+        csrText = findViewById(R.id.csrText);
         homeText = findViewById(R.id.homeText);
         rewardsText = findViewById(R.id.rewardsText);
         resourceText = findViewById(R.id.resourceText);
@@ -291,7 +297,15 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
         } else {
             rewardsView.setVisibility(View.GONE);
         }
+        if (isLutaDemoEnable()) {
+            rewardsView.setVisibility(View.GONE);
+            csrView.setVisibility(View.VISIBLE);
+        }
         rewardsView.setOnClickListener(view -> {
+            setTab(2);
+            setTitleTextAndIcons(2);
+        });
+        csrView.setOnClickListener(view -> {
             setTab(2);
             setTitleTextAndIcons(2);
         });
@@ -360,8 +374,14 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             notificationImageView.setVisibility(View.GONE);
             helpIcon.setVisibility(View.GONE);
 
-            if (editCarIcon.getVisibility() != View.VISIBLE) {
-                editCarIcon.setVisibility(View.VISIBLE);
+            if (isLutaDemoEnable()) {
+                if (editCarIcon.getVisibility() != View.GONE) {
+                    editCarIcon.setVisibility(View.GONE);
+                }
+            } else {
+                if (editCarIcon.getVisibility() != View.VISIBLE) {
+                    editCarIcon.setVisibility(View.VISIBLE);
+                }
             }
 
             if (searchIcon.getVisibility() != View.VISIBLE) {
@@ -389,8 +409,13 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 homeTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
                 homeText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
             } else if (position == 1) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
-                rewardsText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
+                if (isLutaDemoEnable()){
+                    csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
+                    csrText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
+                }else {
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
+                    rewardsText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
+                }
             } else if (position == 2) {
                 resourceTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.iconInactiveColor)));
                 resourceText.setTextColor(getResources().getColor(R.color.iconInactiveColor));
@@ -416,17 +441,32 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             }
 
         } else if (whichTab == 2) {
-            setBottomView(position, lastItem);
-            position = 1;
-            lastItem = rewardsTab;
-            viewPager.setCurrentItem(1, false);
-            if (Commons.isLutaDemoEnable()) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
-                rewardsText.setTextColor(backgroundColor);
-            } else {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+            if (isLutaDemoEnable()) {
+                setBottomView(position, lastItem);
+                position = 1;
+                lastItem = csrTab;
+                viewPager.setCurrentItem(1, false);
+                if (Commons.isLutaDemoEnable()) {
+                    csrTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    csrText.setTextColor(backgroundColor);
+                } else {
+                    csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    csrText.setTextColor(getResources().getColor(R.color.appColor));
+                }
+            }else  {
+                setBottomView(position, lastItem);
+                position = 1;
+                lastItem = rewardsTab;
+                viewPager.setCurrentItem(1, false);
+                if (Commons.isLutaDemoEnable()) {
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    rewardsText.setTextColor(backgroundColor);
+                } else {
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                }
             }
+
 
         } else if (whichTab == 3) {
             setBottomView(position, lastItem);
@@ -748,13 +788,18 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
     private void setViewPager(ViewPager viewPager) {
         home = new HomeV1();
-        impactFrag = new Impact();
+        if (isLutaDemoEnable()){
+            csr = new CSRV1();
+        }else {
+            impactFrag = new Impact();
+        }
         ask = new AskV1();
         more = new More();
 
         ViewPagerAdapter fragmentAdapter = new ViewPagerAdapter(getSupportFragmentManager());
         fragmentAdapter.addFragment(home);
-        fragmentAdapter.addFragment(impactFrag);
+        if (isLutaDemoEnable()){fragmentAdapter.addFragment(csr);}
+        else {fragmentAdapter.addFragment(impactFrag);}
         fragmentAdapter.addFragment(ask);
         fragmentAdapter.addFragment(more);
         viewPager.setAdapter(fragmentAdapter);
@@ -769,26 +814,45 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             setViewPager(viewPager);
 
             if (getIntent().getBooleanExtra("isFromOnBoarding", false) && isFromCanada) {
-                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
-
+                if (isLutaDemoEnable()) {
+                    csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    csrText.setTextColor(getResources().getColor(R.color.appColor));
+                }else {
+                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                }
                 setTab(2);
                 setTitleTextAndIcons(2);
 
                 showDialogForFirstTimeVisit();
             } else if (getIntent().getBooleanExtra("isFromSkipInterView", false) && isFromCanada) {
+                if (isLutaDemoEnable()) {
+                    csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                    csrText.setTextColor(getResources().getColor(R.color.appColor));
+                }else {
                 rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
                 rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                }
                 setTab(2);
                 setTitleTextAndIcons(2);
             } else if (getIntent().getBooleanExtra("isFromCarbonNeutralPayment", false)) {
                 if (isFromCanada) {
-                    rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                    rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                    if (isLutaDemoEnable()) {
+                        csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                        csrText.setTextColor(getResources().getColor(R.color.appColor));
+                    }else {
+                        rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                        rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                    }
                     setTab(2);
                     setTitleTextAndIcons(2);
                 } else {
-                    lastItem = rewardsTab;
+                    if (isLutaDemoEnable()) {
+                        lastItem = csrTab;
+                    }else {
+                        lastItem = rewardsTab;
+                    }
+
                     setTab(3);
                     setTitleTextAndIcons(3);
                 }
@@ -800,7 +864,11 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                     showCarbonNeutralCompleteDialog(number_of_trees);
                 }
             } else {
+                if (isLutaDemoEnable()) {
+                    lastItem = csrTab;
+                }else {
                     lastItem = rewardsTab;
+                }
                     setTab(3);
                     setTitleTextAndIcons(3);
             }
@@ -881,12 +949,21 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
                     if (type != null && type.equalsIgnoreCase("26")) {
                         if (isFromCanada) {
-                            rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
-                            rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                            if (isLutaDemoEnable()) {
+                                csrTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                                csrText.setTextColor(getResources().getColor(R.color.appColor));
+                            }else {
+                                rewardsTab.setImageTintList(ColorStateList.valueOf(getResources().getColor(R.color.appColor)));
+                                rewardsText.setTextColor(getResources().getColor(R.color.appColor));
+                            }
                             setTab(2);
                             setTitleTextAndIcons(2);
                         } else {
-                            lastItem = rewardsTab;
+                            if (isLutaDemoEnable()) {
+                                lastItem = csrTab;
+                            }else {
+                                lastItem = rewardsTab;
+                            }
                             setTab(3);
                             setTitleTextAndIcons(3);
                         }

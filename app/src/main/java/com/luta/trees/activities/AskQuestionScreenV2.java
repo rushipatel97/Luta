@@ -12,6 +12,8 @@ import static com.luta.trees.utils.Commons.updateQuestions;
 import android.app.Dialog;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.AsyncTask;
 import android.os.Build;
@@ -102,12 +104,17 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
     private String detectedurl = "";
     private String imageUrl = "";
     private Uri cameraImageUri = null;
+    int backgroundColor = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.actitivty_ask_que);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+            }
+        }
         setIds();
     }
 
@@ -129,7 +136,13 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
         metaTitleTextView = metaDataView.findViewById(R.id.metaTitleTextView);
         metaDescriptionTextView = metaDataView.findViewById(R.id.metaDescriptionTextView);
         metaUrlTextView = metaDataView.findViewById(R.id.metaUrlTextView);
-
+        Drawable background = submitButton.getBackground().mutate();
+        if (background instanceof GradientDrawable) {
+            ((GradientDrawable) background).setColor(backgroundColor);
+            ((GradientDrawable) background).setStroke(3, backgroundColor);
+        } else {
+            background.setTint(backgroundColor);
+        }
         loadFFmpeg();
 
         keepText2.setOnClickListener(view -> {
@@ -143,14 +156,18 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             showAlert(editQuestionModel.id);
         });
 
-        categories.add(getString(R.string.heating_cooling_add));
+  /*      categories.add(getString(R.string.heating_cooling_add));
         categories.add(getString(R.string.sustainable_fashion));
         categories.add(getString(R.string.single_use_items));
         categories.add(getString(R.string.food_emissions));
         categories.add(getString(R.string.renewable_energy));
         categories.add(getString(R.string.travel));
         categories.add(getString(R.string.water));
-        categories.add(getString(R.string.greenTips));
+        categories.add(getString(R.string.greenTips));*/
+
+        categories.add(getString(R.string.sustainability));
+        categories.add(getString(R.string.corporate_giving));
+        categories.add(getString(R.string.volunteering));
         categories.add(getString(R.string.other));
 
         selectCategoryEditText.setOnClickListener(view -> categorySpinner.performClick());
