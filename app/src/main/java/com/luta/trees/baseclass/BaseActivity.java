@@ -169,6 +169,16 @@ public class BaseActivity extends AppCompatActivity {
             return insets;
         });
     }
+
+    public void getCsr(Context context, String tag) {
+        if (context != null && !isDestroyed()) {
+            String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");
+            String language = Commons.getSystemLanguage();
+            ApiInterface apiService = ApiClient.getClient().create(ApiInterface.class);
+            Call<JsonElement> call = apiService.getserviceCall("csr", authToken, language);
+            servicecall(context, call, tag);
+        }
+    }
     public void getAirConditionAudit(Context context, String tag) {
         if (context != null && !isDestroyed()) {
             String authToken = LutaPreferences.getInstance().getPref().getString(Commons.authToken, "");

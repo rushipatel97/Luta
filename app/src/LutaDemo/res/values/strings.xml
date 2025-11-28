@@ -1149,4 +1149,8 @@
     <string name="imagerogers">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/169865699716818940141_en%20%282%29.png</string>
     <string name="socialbutterfly">https://treecanada-production.s3.ca-central-1.amazonaws.com/images/16818941624_en.png</string>
     <string name="rewardspdf">http://drive.google.com/viewerng/viewer?embedded=true&amp;url=https://treecanada.lutaapp.com/public/rewards_terms_and_conditions_V1.pdf</string>
+    <string name="str_csr_report">CSR Report</string>
+    <string name="str_csr_highlights">CSR Highlights</string>
+    <string name="str_csr_goals">CSR Goals</string>
+    <string name="str_csr_videos">CSR Videos</string>
 </resources>

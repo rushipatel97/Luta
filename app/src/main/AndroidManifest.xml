@@ -50,14 +50,17 @@
         android:usesCleartextTraffic="true"
         tools:ignore="LockedOrientationActivity"
         tools:replace="android:allowBackup,android:label">
-        <activity
-            android:name=".activities.CSRActivity"
-            android:exported="false" />
+
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_channel_id"
             android:value="default notification channel id" />
 
+        <activity
+            android:name=".activities.CSRActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/AppTheme.NoActionBar" />
         <activity
             android:name=".activities.LutaDemoSplashActivity"
             android:exported="false"

@@ -6,6 +6,7 @@ import static com.luta.trees.utils.Commons.NOTIFICATION_PERMISSION_REQUEST_CODE;
 import static com.luta.trees.utils.Commons.UsergetApi;
 import static com.luta.trees.utils.Commons.changePassword;
 import static com.luta.trees.utils.Commons.checkActivityPermission;
+import static com.luta.trees.utils.Commons.getCSRLoadApi;
 import static com.luta.trees.utils.Commons.getCarbonFootPrint;
 import static com.luta.trees.utils.Commons.getCarbonFootPrintNoProgress;
 import static com.luta.trees.utils.Commons.getFlight;
@@ -57,6 +58,7 @@ import com.google.android.gms.location.DetectedActivity;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
+import com.google.common.reflect.TypeToken;
 import com.google.firebase.dynamiclinks.FirebaseDynamicLinks;
 import com.google.firebase.messaging.FirebaseMessaging;
 import com.google.gson.Gson;
@@ -75,6 +77,7 @@ import com.luta.trees.interfaces.ResponseInterface;
 import com.luta.trees.models.AirConditionAuditModel;
 import com.luta.trees.models.AutoMobileAuditModel;
 import com.luta.trees.models.AverageEngagementModel;
+import com.luta.trees.models.CSRModel;
 import com.luta.trees.models.CarbonNeutralModel;
 import com.luta.trees.models.ChallengesModel;
 import com.luta.trees.models.FlightModel;
@@ -94,6 +97,7 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.NonSwipeableViewPager;
 import com.luta.trees.utils.ProgressDialog;
 
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -127,6 +131,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
     public UserModel userModel;
     private ArrayList<QuestionModel> questionModels = new ArrayList<>();
     private ArrayList<MainFeedModel> mainFeedModels = new ArrayList<>();
+    private ArrayList<CSRModel> csrList = new ArrayList<>();
     public boolean isResourcesTab = false;
     public boolean isEditInterests = false;
     public boolean isInterestUpdated = false;
@@ -743,6 +748,32 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             intent.putExtra("questionId", questionId);
             intent.putExtra("fkReferenceID", fkReferenceID);
             startActivity(intent);
+        } else if (apiTag.equalsIgnoreCase(getCSRLoadApi)) {
+            Log.e("CSR_JSON_ELEMENT", "➡ " + jsonElement);
+            try {
+                if (csr == null) {
+                    csr = new CSRV1();  // <-- your fragment/class
+                }
+
+                if (csr.csrModelList == null) {
+                    csr.csrModelList = new ArrayList<>();
+                }
+
+                csr.csrModelList.clear();
+
+                Type listType = new TypeToken<ArrayList<CSRModel>>() {
+                }.getType();
+                csrList = new Gson().fromJson(jsonElement, listType);
+
+                if (csrList != null)
+                    csr.csrModelList.addAll(csrList);
+                csr.setCSRAdapter(csrList);
+
+                Log.d("CSR_DATA", "List Size: " + csrList.size());
+
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
         }
     }
 
@@ -930,7 +961,9 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
                     return;
                 }
-
+                if (csr != null && csr.isAdded()) {
+                    csr.setCSRAdapter(csrList);
+                }
                 if (!isDestroyed() && progressDialog != null && progressDialog.isShowing()) {
                     try {
                         progressDialog.dismiss();
@@ -1221,7 +1254,9 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
         } else {
             getQuestionV1(this, 1, getQuestionsApi);
         }
-
+        if (Commons.isLutaDemoEnable()) {
+            getCsr(this, getCSRLoadApi);
+        }
         listAlert(this, Commons.listAlerts);
         getAirConditionAudit(this, Commons.airGetApi);
         getFurnaceAudit(this, Commons.furanceGetApi);

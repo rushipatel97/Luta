@@ -156,6 +156,7 @@ public class Commons {
     public static final String getQuestionsApi = "getQuestionsApi";
     public static final String getQuestionsRefreshApi = "getQuestionsRefreshApi";
     public static final String getQuestionsLoadApi = "getQuestionsLoadApi";
+    public static final String getCSRLoadApi = "getCSRLoadApi";
     public static final String getQuestionsBYidApi = "getQuestionsBYidApi";
     public static final String bookTestDrive = "bookTestDrive";
     public static final String inhomeConsultation = "inhomeConsultation";
@@ -465,9 +466,15 @@ public class Commons {
         } else if (i == 6) {
             return 6;
         } else if (i == 7) {
-            return 10;
+            return 7;
         } else if (i == 8) {
             return 7;
+        } else if (i == 13) {
+            return 13;
+        } else if (i == 14) {
+            return 14;
+        } else if (i == 15) {
+            return 15;
         }
         return 0;
     }

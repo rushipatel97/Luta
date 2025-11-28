@@ -46,9 +46,7 @@ import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
-import com.iceteck.silicompressorr.SiliCompressor;
 import com.luta.trees.R;
-import com.luta.trees.adapters.AdapterImages;
 import com.luta.trees.adapters.AdapterMedia;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
@@ -411,6 +409,18 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             uploadImags();
         } else {
             if (isFromEdit) {
+                if (selectedCategory == 0) {
+                    selectedCategory = 13;
+
+                } else if (selectedCategory == 1) {
+                    selectedCategory = 14;
+
+                } else if (selectedCategory == 2) {
+                    selectedCategory = 15;
+
+                } else if (selectedCategory == 3) {
+                    selectedCategory = 7;
+                }
                 editQuestionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 editQuestionModel.title = title;
                 editQuestionModel.description = description;
@@ -422,6 +432,18 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
                 }
                 updateQuestion(this, editQuestionModel.id, editQuestionModel, updateQuestions);
             } else {
+                if (selectedCategory == 0) {
+                    selectedCategory = 13;
+
+                } else if (selectedCategory == 1) {
+                    selectedCategory = 14;
+
+                } else if (selectedCategory == 2) {
+                    selectedCategory = 15;
+
+                } else if (selectedCategory == 3) {
+                    selectedCategory = 7;
+                }
                 QuestionModel questionModel = new QuestionModel();
                 questionModel.category = String.valueOf(Commons.categoryIndex(selectedCategory));
                 questionModel.title = title;
