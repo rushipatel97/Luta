@@ -163,7 +163,11 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
                 intent.putExtra("isSearchPeople", true);
                 context.startActivity(intent);
             });
-
+                    if (connectionsList.size()==0){
+                        holder.connectionView.setVisibility(View.GONE);
+                    }else {
+                        holder.connectionView.setVisibility(View.VISIBLE);
+                    }
                 adapterConnections = new AdapterConnections(context, connectionsList);
                 mLayoutManager = new LinearLayoutManager(context, LinearLayoutManager.HORIZONTAL, false);
                 holder.recyclerView.setLayoutManager(mLayoutManager);

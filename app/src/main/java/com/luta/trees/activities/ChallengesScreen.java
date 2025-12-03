@@ -65,9 +65,9 @@ public class ChallengesScreen extends BaseActivity implements ResponseInterface 
         pastnodataTextView = pastChallenge.findViewById(R.id.nodataTextView);
         activenodataTextView = currentChallenge.findViewById(R.id.nodataTextView);
 
-        futurenodataTextView.setText(getString(R.string.no_challenges));
-        pastnodataTextView.setText(getString(R.string.no_challenges));
-        activenodataTextView.setText(getString(R.string.no_challenges));
+        futurenodataTextView.setText(getString(R.string.no_challenges_event));
+        pastnodataTextView.setText(getString(R.string.no_challenges_event));
+        activenodataTextView.setText(getString(R.string.no_challenges_event));
 
         currentTextView.setText(getString(R.string.str_ongoing));
         futureTextView.setText(getString(R.string.availabletojoin));

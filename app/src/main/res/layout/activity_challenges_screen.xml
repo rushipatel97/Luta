@@ -20,7 +20,7 @@
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins_medium"
             android:gravity="center"
-            android:text="@string/str_challenges"
+            android:text="@string/str_challenges_event"
             android:textColor="@color/headertint"
             android:textSize="16dp" />
 

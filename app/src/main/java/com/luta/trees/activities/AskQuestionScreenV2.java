@@ -242,7 +242,18 @@ public class AskQuestionScreenV2 extends BaseActivity implements ResponseInterfa
             selectTitleEditText.setText(editQuestionModel.title);
             descriptionEditText.setText(editQuestionModel.description);
             isFirst = false;
+            if (editQuestionModel.category.equals("13")) {
+                editQuestionModel.category = "1";
 
+            } else if (editQuestionModel.category.equals("14")) {
+                editQuestionModel.category = "2";
+
+            } else if (editQuestionModel.category.equals("15")) {
+                editQuestionModel.category = "3";
+
+            } else if (editQuestionModel.category.equals("7")) {
+                editQuestionModel.category = "4";
+            }
             categorySpinner.setSelection(Commons.categoryIndexRevert(Integer.parseInt(editQuestionModel.category)));
 
             mediaPostModels.addAll(0, editQuestionModel.MediaPostInfo);

@@ -367,7 +367,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 notificationImageView.setVisibility(View.VISIBLE);
             }
         } else if (pageNum == 2) {
-            titleText.setText(getString(R.string.impact));
+            titleText.setText(getString(R.string.str_csr));
             isEditInterests = false;
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
