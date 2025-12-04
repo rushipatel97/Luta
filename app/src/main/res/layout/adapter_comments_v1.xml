@@ -74,7 +74,7 @@
          android:textFontWeight="400"
          android:textSize="14dp" />-->
 
-    <com.tylersuehr.socialtextview.SocialTextView
+    <com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

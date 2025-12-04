@@ -350,7 +350,7 @@
                     </RelativeLayout>
                 </androidx.appcompat.widget.LinearLayoutCompat>
 
-                <com.tylersuehr.socialtextview.SocialTextView
+                <com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView
                     android:id="@+id/descriptionTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

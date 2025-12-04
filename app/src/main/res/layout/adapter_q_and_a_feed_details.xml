@@ -197,7 +197,7 @@
         </FrameLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <com.tylersuehr.socialtextview.SocialTextView
+    <com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView
         android:id="@+id/descriptionTextView"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

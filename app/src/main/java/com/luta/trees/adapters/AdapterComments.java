@@ -39,8 +39,9 @@ import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
+import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-import com.tylersuehr.socialtextview.SocialTextView;
+
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -63,7 +64,7 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
 
         private final TextView userNameTextView;
         private final TextView designationTextView;
-        private SocialTextView descriptionTextView;
+        private WeisetechSocialTextView descriptionTextView;
         private final TextView likeCountTextView;
         private final TextView dislikeCountTextView;
         private final TextView commentTextView;
@@ -128,7 +129,12 @@ public class AdapterComments extends RecyclerView.Adapter<AdapterComments.MyView
         }else{
             holder.itemView.setBackgroundColor(context.getResources().getColor(R.color.white));
         }*/
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                holder.descriptionTextView.setUrlColor(backgroundColor);
+            }
+        }
         Glide.with(context).load(model.userModel.profile_image).placeholder(R.drawable.default_user).into(holder.userImageview);
         holder.userImageview.setOnClickListener(view -> Commons.displayImage(context, model.userModel.profile_image));
 

@@ -60,6 +60,7 @@ public class AdapterContests extends RecyclerView.Adapter<AdapterContests.MyView
                     holder.crd_view.setBackgroundTintList(ColorStateList.valueOf(lighterColor));
                     holder.startBoardButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
                     holder.viewLeaderBoardButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                    holder.startContestButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
                 }
             }
         } catch (Exception e) {

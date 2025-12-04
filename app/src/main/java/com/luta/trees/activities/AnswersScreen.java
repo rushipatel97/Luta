@@ -84,7 +84,7 @@ import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
 import com.makeramen.roundedimageview.RoundedImageView;
-import com.tylersuehr.socialtextview.SocialTextView;
+
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -136,7 +136,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView questionTextView;
     private TextView designationTextView;
     private TextView timeTextView;
-    private SocialTextView descriptionTextView;
+   // private SocialTextView descriptionTextView;
     private TextView commentTextView;
     private RoundedImageView imageView1;
     private RoundedImageView imageView2;
@@ -310,7 +310,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         questionTextView = findViewById(R.id.questionTextView);
         designationTextView = findViewById(R.id.designationTextView);
         timeTextView = findViewById(R.id.timeTextView);
-        descriptionTextView = findViewById(R.id.descriptionTextView);
+        //descriptionTextView = findViewById(R.id.descriptionTextView);
         commentTextView = findViewById(R.id.commentTextView);
         imageView1 = findViewById(R.id.imageView1);
         imageView2 = findViewById(R.id.imageView2);
@@ -583,9 +583,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             timeTextView.setText(dateStr);
 
             String text = questionModel.description;
-            descriptionTextView.setLinkText(text.trim());
+           // descriptionTextView.setLinkText(text.trim());
 
-            descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+           /*descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
                 if (linkType == 16) {
                     Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
                     startActivity(browserIntent);
@@ -594,7 +594,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     intent.putExtra("hashtag", matchedText);
                     startActivity(intent);
                 }
-            });
+            });*/
 
             if (!questionModel.metaUrl.equalsIgnoreCase("") &&
                     !questionModel.metaTitle.equalsIgnoreCase("") &&

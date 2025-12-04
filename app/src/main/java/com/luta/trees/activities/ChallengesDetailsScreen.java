@@ -75,7 +75,8 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
-import com.tylersuehr.socialtextview.SocialTextView;
+import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
+
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -102,7 +103,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     private TextView endDateTextView;
     private TextView noOfDaysTextView;
     private TextView incentivesTextView;
-    private SocialTextView descriptionTextView;
+    private WeisetechSocialTextView descriptionTextView;
     private TextView daysCountTextView;
     private AppCompatButton forfeitButton;
     private AppCompatButton joinButton;
@@ -243,7 +244,15 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         sendImageView = findViewById(R.id.sendImageView);
         pointTextView = findViewById(R.id.pointTextView);
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+               descriptionTextView.setUrlColor(backgroundColor);
+                forfeitButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                participantsButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                joinButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+            }
+        }
         Gson gson = new Gson();
         challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
         isFromChallengeFeed = getIntent().getBooleanExtra("isFromChallengeFeed", false);

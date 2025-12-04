@@ -10,7 +10,8 @@
     android:minHeight="200dp"
     app:cardBackgroundColor="@color/challengeCardBgColor"
     app:cardCornerRadius="15dp"
-    app:cardElevation="5dp">
+    app:cardElevation="5dp"
+    android:id="@+id/cdView">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -66,7 +67,7 @@
                 app:tint="@color/appColor" />
         </RelativeLayout>
 
-        <com.tylersuehr.socialtextview.SocialTextView
+        <com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView
             android:id="@+id/descriptionTextView"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

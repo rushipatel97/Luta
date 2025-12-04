@@ -45,8 +45,9 @@ import com.luta.trees.models.QuestionModel;
 import com.luta.trees.models.UserModel;
 import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-import com.tylersuehr.socialtextview.SocialTextView;
+
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -508,6 +509,12 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
     private void setQuestionViewHolderData(QuestionViewHolder holder, int position, MainFeedModel mainFeedModel) {
         QuestionModel questionModel = mainFeedModel.questioninfo;
         questionModel.userModel = mainFeedModel.user;
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                holder.descriptionTextView.setUrlColor(backgroundColor);
+            }
+        }
         if (questionModel.id == 0 && isFeed) {
             ((QuestionViewHolder) holder).connectionView.setVisibility(View.VISIBLE);
             ((QuestionViewHolder) holder).relativeLayout.setVisibility(View.GONE);
@@ -818,7 +825,7 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         private final TextView userNameTextView;
         private final TextView timeTextView;
         private final TextView designationTextView;
-        private SocialTextView descriptionTextView;
+        private WeisetechSocialTextView descriptionTextView;
         private final TextView viewTextView;
         private final TextView likeCountTextView;
         private final TextView dislikeCountTextView;

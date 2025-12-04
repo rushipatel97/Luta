@@ -5,6 +5,8 @@ import static com.luta.trees.utils.Commons.showDialogWithTitle;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.net.Uri;
 import android.text.Layout;
 import android.util.Log;
@@ -17,6 +19,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.widget.AppCompatButton;
+import androidx.cardview.widget.CardView;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
@@ -26,8 +29,11 @@ import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.models.ChallengesModel;
+import com.luta.trees.utils.Commons;
+import com.luta.trees.utils.LutaPreferences;
+import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-import com.tylersuehr.socialtextview.SocialTextView;
+
 
 import java.util.ArrayList;
 
@@ -40,8 +46,9 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
         private final RoundedImageView imageView;
         private final TextView titleTextView;
         private final ImageView infoImageView;
-        private final SocialTextView descriptionTextView;
+        private final WeisetechSocialTextView descriptionTextView;
         private final AppCompatButton interestedButton;
+        private final CardView cdView;
 
         MyViewHolder(View view) {
             super(view);
@@ -50,6 +57,7 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
             descriptionTextView = view.findViewById(R.id.descriptionTextView);
             interestedButton = view.findViewById(R.id.interestedButton);
             infoImageView = view.findViewById(R.id.infoImageView);
+            cdView = view.findViewById(R.id.cdView);
         }
     }
 
@@ -68,7 +76,36 @@ public class AdapterChallenges extends RecyclerView.Adapter<AdapterChallenges.My
     @Override
     public void onBindViewHolder(@NonNull MyViewHolder holder, int position) {
         ChallengesModel challengesModel = models.get(position);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                holder.descriptionTextView.setUrlColor(backgroundColor);
+            }
+        }
+        try {
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    // make it super light
+                    int r = (backgroundColor >> 16) & 0xFF;
+                    int g = (backgroundColor >> 8) & 0xFF;
+                    int b = backgroundColor & 0xFF;
 
+// increase brightness by 80%
+                    float factor = 0.8f; // you can go up to 0.9f for almost white
+
+                    r = Math.min(255, (int) (r + (255 - r) * factor));
+                    g = Math.min(255, (int) (g + (255 - g) * factor));
+                    b = Math.min(255, (int) (b + (255 - b) * factor));
+
+                    int lighterColor = Color.rgb(r, g, b);
+
+                    holder.cdView.setBackgroundTintList(ColorStateList.valueOf(lighterColor));
+                    holder.interestedButton.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                }
+            }
+        } catch (Exception e) {
+        }
         Glide.with(context).load(challengesModel.challenge_cover_image).into(holder.imageView);
         holder.titleTextView.setText(challengesModel.challenge_name);
 
