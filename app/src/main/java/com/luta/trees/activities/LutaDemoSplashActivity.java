@@ -79,10 +79,11 @@ public class LutaDemoSplashActivity extends BaseActivity implements ResponseInte
 
                 // Convert jsonElement to model
                 CustomerModel customerModel = gson.fromJson(jsonElement, CustomerModel.class);
-
+                if (customerModel.app_style != null) {
                 // Now you can access values:
                 Log.e("CustomerName", customerModel.customer_name);
                 Log.e("PrimaryColor", customerModel.app_style.primary_color);
+                }
                 Intent intent = new Intent(this, LutaDemoLoginActivity.class);
                 intent.putExtra("selectedCustomer", customerModel);
                 startActivity(intent);
