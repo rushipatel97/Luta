@@ -9,7 +9,6 @@ import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.postAnswers;
 import static com.luta.trees.utils.Commons.removeAtBeforeUTag;
 import static com.luta.trees.utils.Commons.showKeyboard;
-import static com.luta.trees.utils.Commons.userId;
 import static com.luta.trees.utils.MentionParser.parseMentions;
 
 import android.annotation.SuppressLint;
@@ -40,17 +39,16 @@ import android.widget.ListPopupWindow;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
-
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
@@ -62,8 +60,7 @@ import com.luta.trees.adapters.AdapterImages;
 import com.luta.trees.adapters.SearchUserAdapter;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.ResponseInterface;
-import com.luta.trees.models.AddChallengesModel;
-import com.luta.trees.models.ChallengesModel;
+import com.luta.trees.models.CSRModel;
 import com.luta.trees.models.FlagPostModel;
 import com.luta.trees.models.LikeModel;
 import com.luta.trees.models.ListCommentModel;
@@ -73,7 +70,6 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -85,7 +81,6 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-
 import okhttp3.MultipartBody;
 
 public class CSRActivity extends BaseActivity implements ResponseInterface, AdapterChallengesComments.LikeApiAnswer, AdapterChallengesComments.ReplyComment, AdapterChallengesComments.ReportUser, AdapterChallengesComments.DeleteAnswer, AdapterChallengesComments.OnEditAnswerListener {
@@ -96,24 +91,17 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
     boolean isUpdating = false;
     Map<String, String> mentionToEmailMap = new LinkedHashMap<>();
     Map<String, String> mentionToEmailIDMap = new LinkedHashMap<>();
-    private ImageView shareIv;
-    private TextView challengesNameTv;
-    private ChallengesModel challengesModel;
-    private TextView likeCountTextView;
-    private TextView commentTextView;
-    private TextView textViewReply;
-    private ImageView likeImageView;
+    private ImageView shareIv,likeImageView, crossImageView,imageUploadImageView,sendImageView,csrImage;
+    private TextView challengesNameTv, likeCountTextView, commentTextView, textViewReply;
+    private CSRModel csrModel;
+
     private AdapterChallengesComments adapterComments;
-    private ImageView crossImageView;
-    private ImageView imageUploadImageView;
-    private ImageView sendImageView;
+
     private int apiCounter = 0;
     private ArrayList<Uri> uris = new ArrayList<>();
-    private RecyclerView recyclerViewForComments;
+    private RecyclerView recyclerViewForComments, imagesRecyclerView;
     private ScrollView commentNestedScroll;
-    private RelativeLayout lytNonScrollView;
-    private RecyclerView imagesRecyclerView;
-    private RelativeLayout replyRelativeLayout;
+    private RelativeLayout lytNonScrollView,replyRelativeLayout;
     private EditText answerEditText;
     private int fk_answer_id = 0;
     private ArrayList<String> urls = new ArrayList<>();
@@ -204,9 +192,7 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         View viewLine2 = findViewById(R.id.viewLine2);
         View viewLine3 = findViewById(R.id.viewLine3);
         likeCountTextView = findViewById(R.id.likeCountTextView);
-        TextView commentsTextView = findViewById(R.id.commentsTextView);
         RelativeLayout commentSubView = findViewById(R.id.commentSubView);
-        AppCompatButton participantsButton = findViewById(R.id.participantsButton);
         likeImageView = findViewById(R.id.likeImageView);
         ImageView commentImageView = findViewById(R.id.commentImageView);
         commentTextView = findViewById(R.id.commentTextView);
@@ -221,10 +207,11 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         answerEditText = findViewById(R.id.answerEditText);
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         sendImageView = findViewById(R.id.sendImageView);
+        csrImage = findViewById(R.id.csrImage);
 
         Gson gson = new Gson();
-        challengesModel = gson.fromJson(getIntent().getStringExtra("challengesModel"), ChallengesModel.class);
-        isFromChallengeFeed = getIntent().getBooleanExtra("isFromChallengeFeed", false);
+        csrModel = gson.fromJson(getIntent().getStringExtra("csrModel"), CSRModel.class);
+        isFromChallengeFeed = getIntent().getBooleanExtra("isFromCSR", false);
         if (getIntent().hasExtra("groupId")) {
             fkReferenceID = getIntent().getIntExtra("groupId", 0);
         }
@@ -235,34 +222,28 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         shareIv.setOnClickListener(v -> createLinkForChallengesShare());
 
 
-        shareImageView.setOnClickListener(view -> createDynamicLink(challengesModel.id, 0, 0, challengesModel.challenge_name, challengesModel.challenge_description, challengesModel.fk_user_id));
-
-        participantsButton.setOnClickListener(v -> {
-            Intent intent = new Intent(this, ParticipantsScreen.class);
-            intent.putExtra("challengeId", challengesModel.id);
-            startActivity(intent);
-        });
+        shareImageView.setOnClickListener(view -> createDynamicLink(csrModel.id, 0, 0, csrModel.name, "", csrModel.fk_customer_id));
 
         likeImageView.setOnClickListener(view -> {
             //0 Upvote, 1 Unvote, 2 Downvote
 
             int status = 0;
-            if (challengesModel.isLikeByYou == 1) {
+            if (csrModel.isLikeByYou == 1) {
                 status = 1;
-                challengesModel.isLikeByYou = 0;
-                challengesModel.likeCount = challengesModel.likeCount - 1;
+                csrModel.isLikeByYou = 0;
+                csrModel.likeCount = csrModel.likeCount - 1;
             } else {
-                challengesModel.isLikeByYou = 1;
-                challengesModel.likeCount = challengesModel.likeCount + 1;
+                csrModel.isLikeByYou = 1;
+                csrModel.likeCount = csrModel.likeCount + 1;
             }
 
-            Commons.likeCount = challengesModel.likeCount;
-            Commons.postId = challengesModel.id;
+            Commons.likeCount = csrModel.likeCount;
+            Commons.postId = csrModel.id;
             Commons.isLikeUpdated = true;
-            Commons.isLiked = challengesModel.isLikeByYou;
+            Commons.isLiked = csrModel.isLikeByYou;
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            LikeModel likeModel = new LikeModel(0, userId, String.valueOf(4), challengesModel.id, String.valueOf(status));
+            LikeModel likeModel = new LikeModel(0, userId, String.valueOf(5), csrModel.id, String.valueOf(status));
             likeQuestionAnswer(this, likeModel, "");
 
             setLikeDislike();
@@ -272,22 +253,22 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             //0 Upvote, 1 Unvote, 2 Downvote
 
             int status = 0;
-            if (challengesModel.isLikeByYou == 1) {
+            if (csrModel.isLikeByYou == 1) {
                 status = 1;
-                challengesModel.isLikeByYou = 0;
-                challengesModel.likeCount = challengesModel.likeCount - 1;
+                csrModel.isLikeByYou = 0;
+                csrModel.likeCount = csrModel.likeCount - 1;
             } else {
-                challengesModel.isLikeByYou = 1;
-                challengesModel.likeCount = challengesModel.likeCount + 1;
+                csrModel.isLikeByYou = 1;
+                csrModel.likeCount = csrModel.likeCount + 1;
             }
 
-            Commons.likeCount = challengesModel.likeCount;
-            Commons.postId = challengesModel.id;
+            Commons.likeCount = csrModel.likeCount;
+            Commons.postId = csrModel.id;
             Commons.isLikeUpdated = true;
-            Commons.isLiked = challengesModel.isLikeByYou;
+            Commons.isLiked = csrModel.isLikeByYou;
 
             int userId = LutaPreferences.getInstance().getPref().getInt(Commons.userId, 0);
-            LikeModel likeModel = new LikeModel(0, userId, String.valueOf(4), challengesModel.id, String.valueOf(status));
+            LikeModel likeModel = new LikeModel(0, userId, String.valueOf(4), csrModel.id, String.valueOf(status));
             likeQuestionAnswer(this, likeModel, "");
 
             setLikeDislike();
@@ -352,8 +333,8 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             String formattedAnswer = formatMentions(removeUsertag, mentionToEmailIDMap);
             answerModel = new ListCommentModel();
             answerModel.comment = formattedAnswer;
-            answerModel.fk_post_id = challengesModel.id;
-            answerModel.comment_type = "1";
+            answerModel.fk_post_id = csrModel.id;
+            answerModel.comment_type = "18";
             if (sb.toString().isEmpty()) {
                 answerModel.listuserid = userIds;
             } else {
@@ -370,7 +351,7 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
                     listCommentModel.comment = formattedAnswer;
                     listCommentModel.fkUserId = userId;
                     listCommentModel.fk_post_id = answerModel.fk_post_id;
-                    listCommentModel.comment_type = "1";
+                    listCommentModel.comment_type = "18";
                     listCommentModel.listuserid = userIds;
                     if (isReply) {
                         listCommentModel.fk_comment_id = fkcommentId;
@@ -391,7 +372,7 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             }
         });
         if (isFromChallengeFeed) {
-            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
+            getListComments(this, String.valueOf(csrModel.id), "18", Commons.getListComments);
         } else {
             viewLine3.setVisibility(View.INVISIBLE);
             viewLine2.setVisibility(View.INVISIBLE);
@@ -400,7 +381,6 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             commentImageView.setVisibility(View.GONE);
             commentTextView.setVisibility(View.GONE);
             shareImageView.setVisibility(View.GONE);
-            commentsTextView.setVisibility(View.GONE);
             recyclerViewForComments.setVisibility(View.GONE);
             commentSubView.setVisibility(View.GONE);
         }
@@ -666,30 +646,19 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         }
     }
 
-    private void addChallengeApiCall() {
-        int fkUserId = LutaPreferences.getInstance().getPref().getInt(userId, 0);
-        int userStatus = Integer.parseInt(challengesModel.status) + 1;
-        AddChallengesModel addChallengesModel = new AddChallengesModel(challengesModel.id, fkUserId, String.valueOf(userStatus));
-        addChallenges(this, addChallengesModel, "addChallenges");
-    }
-
     @SuppressLint("SetTextI18n")
     private void setUI() {
-        challengesNameTv.setText(challengesModel.challenge_name);
-        if (challengesModel.status.equals("1")) {
-            shareIv.setVisibility(View.VISIBLE);
-        } else {
-            shareIv.setVisibility(View.GONE);
-        }
+        challengesNameTv.setText(csrModel.name);
+        Glide.with(this).load(csrModel.image).placeholder(getResources().getDrawable(R.drawable.app_logo_new)).into(csrImage);
 
-        likeCountTextView.setText(String.valueOf(challengesModel.likeCount));
-        commentTextView.setText(String.valueOf(challengesModel.commentCount));
+        likeCountTextView.setText(String.valueOf(csrModel.likeCount));
+        commentTextView.setText(String.valueOf(csrModel.commentCount));
         setLikeDislike();
     }
 
 
     private void setLikeDislike() {
-        if (challengesModel.isLikeByYou == 1) {
+        if (csrModel.isLikeByYou == 1) {
             likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
             likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new_filled));
         } else {
@@ -697,19 +666,12 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new));
         }
 
-        likeCountTextView.setText(String.valueOf(challengesModel.likeCount));
+        likeCountTextView.setText(String.valueOf(csrModel.likeCount));
     }
 
     @Override
     public void success(JsonElement jsonElement, String apiTag) {
-        if (apiTag.equalsIgnoreCase("addChallenges")) {
-            AddChallengesModel addChallengesModel = AddChallengesModel.getAddChallengesModel(jsonElement);
-            challengesModel.status = addChallengesModel.status;
-            if (addChallengesModel.status.equalsIgnoreCase("1")) {
-                challengesModel.currentChallengeDay = "1";
-            }
-            setUI();
-        } else if (apiTag.equalsIgnoreCase(Commons.getListComments)) {
+       if (apiTag.equalsIgnoreCase(Commons.getListComments)) {
             ArrayList<ListCommentModel> answerModels = ListCommentModel.listCommentModels(jsonElement);
 
             if (fk_answer_id != 0) {
@@ -770,25 +732,29 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
 
                 }
             });
-            challengesModel.commentCount = answerModels.size();
-            commentTextView.setText(String.valueOf(challengesModel.commentCount));
-            Commons.commentCount = challengesModel.commentCount;
-            Commons.postId = challengesModel.id;
+            csrModel.commentCount = answerModels.size();
+            commentTextView.setText(String.valueOf(csrModel.commentCount));
+            Commons.commentCount = csrModel.commentCount;
+            Commons.postId = csrModel.id;
             Commons.isCommentUpdated = true;
-        } else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
-            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
-        } else if (apiTag.equalsIgnoreCase(Commons.getAnswersChild)) {
+        }
+       else if (apiTag.equalsIgnoreCase(Commons.deleteAnswers)) {
+            getListComments(this, String.valueOf(csrModel.id), "18", Commons.getListComments);
+        }
+       else if (apiTag.equalsIgnoreCase(Commons.getAnswersChild)) {
             ArrayList<ListCommentModel> answerModels = ListCommentModel.listCommentModels(jsonElement);
             if (fk_answer_id != 0) {
                 if (adapterComments != null) {
-                    adapterComments.setAdapter(answerModels, fk_answer_id, challengesModel.id, holder);
+                    adapterComments.setAdapter(answerModels, fk_answer_id, csrModel.id, holder);
                 }
                 crossImageView.performClick();
             }
-        } else if (apiTag.equalsIgnoreCase("postanswer")) {
+        }
+       else if (apiTag.equalsIgnoreCase("postanswer")) {
             removeImage();
-            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
-        } else if (apiTag.startsWith("imageuploadNew")) {
+            getListComments(this, String.valueOf(csrModel.id), "18", Commons.getListComments);
+        }
+       else if (apiTag.startsWith("imageuploadNew")) {
             String fullImageUrl = Commons.getJsonString(jsonElement.getAsJsonObject(), "fullImageUrl");
             urls.add(fullImageUrl);
             String[] apiTags = apiTag.split(":");
@@ -802,7 +768,8 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
                 }
             }
             setCounter();
-        } else if (apiTag.startsWith("iimageuploadNew")) {
+        }
+       else if (apiTag.startsWith("iimageuploadNew")) {
             String[] apiTags = apiTag.split(":");
             if (apiTags.length > 2) {
                 String uri = apiTags[2];
@@ -815,7 +782,8 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
                 }
             }
             setCounter();
-        } else if (apiTag.startsWith("searchuser")) {
+        }
+       else if (apiTag.startsWith("searchuser")) {
             Gson gson = new Gson();
             String jsonString = gson.toJson(jsonElement);
             Log.d("searchUser==>", jsonString);
@@ -832,10 +800,10 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
                 listPopupWindow.dismiss();
             }
 
-        } else if (apiTag.equalsIgnoreCase(Commons.postAnswers)) {
-            getListComments(this, String.valueOf(challengesModel.id), "1", Commons.getListComments);
         }
-
+       else if (apiTag.equalsIgnoreCase(Commons.postAnswers)) {
+            getListComments(this, String.valueOf(csrModel.id), "18", Commons.getListComments);
+        }
     }
 
     private void setCounter() {
@@ -1106,7 +1074,6 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
 
 
     private void popupWindowInitialize() {
-        /*List Popup Window code*/
         searchAdapter = new SearchUserAdapter(this, usersListModels);
         listPopupWindow.setAdapter(searchAdapter);
         listPopupWindow.setAnchorView(answerEditText);

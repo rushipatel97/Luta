@@ -1,6 +1,7 @@
 package com.luta.trees.adapters;
 
 import android.content.Context;
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,7 +12,10 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.google.gson.Gson;
 import com.luta.trees.R;
+import com.luta.trees.activities.CSRActivity;
+import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.models.CSRModel;
 
 import java.util.List;
@@ -35,11 +39,17 @@ public class CSRAdapter extends RecyclerView.Adapter<CSRAdapter.ViewHolder> {
 
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-        CSRModel item = csrModelList.get(position);
-        Glide.with(context).load(item.image).placeholder(R.drawable.default_user).into(holder.image);
-        holder.title.setText(item.name);
+        CSRModel csrModelItem = csrModelList.get(position);
+        Glide.with(context).load(csrModelItem.image).placeholder(R.drawable.default_user).into(holder.image);
+        holder.title.setText(csrModelItem.name);
 
         holder.itemView.setOnClickListener(v -> {
+            Gson gson = new Gson();
+            String csrModelItemJson = gson.toJson(csrModelItem);
+            Intent intent = new Intent(context, CSRActivity.class);
+            intent.putExtra("csrModel", csrModelItemJson);
+            intent.putExtra("isFromCSR", true);
+            context.startActivity(intent);
         });
     }
 
