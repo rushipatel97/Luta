@@ -157,7 +157,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
         count2.setOnClickListener(view -> showEngagerDialog());
 
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
             scoreTextView.setText(getResources().getString(R.string.str_points_2));
         }
 
@@ -270,7 +270,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
 
             count.setText(String.valueOf(userModel.UserFollowersInfo));
             count1.setText(String.valueOf(userModel.UserFollowingsInfo));
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 count2.setText(String.valueOf(userModel.total_score));
             } else {
                 count2.setText(String.valueOf(userModel.emulative_score));
@@ -472,7 +472,7 @@ public class OtherUserProfileScreen extends BaseActivity implements ResponseInte
         BottomSheetDialog changePwBottomSheet = new BottomSheetDialog(this, R.style.DialogStyle);
         changePwBottomSheet.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         View bottomSheetView = null;
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
             bottomSheetView = getLayoutInflater().inflate(R.layout.dialog_eco_champion, null);
             TextView quizzesInfoTv = bottomSheetView.findViewById(R.id.quizzesInfoTv);
             String quizText =

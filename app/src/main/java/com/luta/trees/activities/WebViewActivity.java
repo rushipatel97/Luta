@@ -195,7 +195,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             pdfView.setVisibility(View.VISIBLE);
             myWebView.setVisibility(View.GONE);
 
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 pdfView.setVisibility(View.GONE);
                 myWebView.setVisibility(View.VISIBLE);
 
@@ -229,7 +229,7 @@ public class WebViewActivity extends BaseActivity implements ResponseInterface {
             pdfView.setVisibility(View.VISIBLE);
             myWebView.setVisibility(View.GONE);
 
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 pdfView.setVisibility(View.GONE);
                 myWebView.setVisibility(View.VISIBLE);
 

@@ -206,7 +206,7 @@ public class UserInformationScreen extends BaseActivity implements ResponseInter
            /* Intent intent = new Intent(UserInformationScreen.this, FurnaceControlV1.class);
             //intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(intent);*/
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 //Intent intent = new Intent(this, VideoScreen.class);
                 intent.putExtra("url", demoVideoUrl);

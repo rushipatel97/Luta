@@ -63,7 +63,7 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
         });
 
         skipTextView.setOnClickListener(view -> {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                 if (!isOnBoardingQuestionComplete) {
                     Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
@@ -189,7 +189,7 @@ public class ProfileImageScreen extends BaseActivity implements ResponseInterfac
             if (isSignup) {
                 /*boolean userInfoAdded = LutaPreferences.getInstance().getPref().getBoolean(Commons.userInfoAdded, false);
                 if (!userInfoAdded) {*/
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                     boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                     if (!isOnBoardingQuestionComplete) {
                         Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);

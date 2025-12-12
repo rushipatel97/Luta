@@ -47,7 +47,7 @@
             android:layout_marginEnd="10dp"
             android:padding="2dp"
             android:src="@drawable/share1"
-            android:tint="@color/appColor" />
+            app:tint="@color/appColor" />
 
 
         <View
@@ -101,7 +101,7 @@
                             android:layout_marginEnd="15dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="end"
-                            android:text="@string/str_gift_hamper"
+                            tools:text="@string/str_gift_hamper"
                             android:textColor="@color/black"
                             android:textSize="16dp" />
 
@@ -118,7 +118,7 @@
                                 android:layout_toEndOf="@+id/imageView"
                                 android:padding="2dp"
                                 android:src="@drawable/daily"
-                                android:tint="@color/add_media_icon" />
+                                app:tint="@color/add_media_icon" />
 
                             <TextView
                                 android:id="@+id/textTextView1"
@@ -157,7 +157,7 @@
                                 android:layout_toEndOf="@+id/imageView"
                                 android:padding="2dp"
                                 android:src="@drawable/prize"
-                                android:tint="@color/appColor" />
+                                app:tint="@color/appColor" />
 
                             <TextView
                                 android:id="@+id/textTextView2"
@@ -181,7 +181,7 @@
                             android:layout_marginEnd="15dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="left"
-                            android:text="@string/str_16"
+                            tools:text="@string/str_16"
                             android:textColor="@color/black"
                             android:textSize="16dp" />
 
@@ -208,7 +208,7 @@
                                 android:layout_toEndOf="@+id/imageView"
                                 android:padding="2dp"
                                 android:src="@drawable/eco_chamipon_points_icon"
-                                android:tint="@color/appColor" />
+                                app:tint="@color/appColor" />
 
                             <TextView
                                 android:id="@+id/ecoChampPointTextView"
@@ -232,7 +232,7 @@
                             android:layout_marginEnd="15dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="left"
-                            android:text="@string/str_16"
+                            tools:text="@string/str_16"
                             android:textColor="@color/black"
                             android:textSize="16dp" />
 
@@ -264,7 +264,7 @@
                             android:layout_marginEnd="15dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
-                            android:text="@string/str_10th_april"
+                            tools:text="@string/str_10th_april"
                             android:textColor="@color/black"
                             android:textSize="16dp" />
 
@@ -282,7 +282,7 @@
                                 android:contentDescription="@string/app_name"
                                 android:padding="2dp"
                                 android:src="@drawable/starttime"
-                                android:tint="@color/appColor" />
+                                app:tint="@color/appColor" />
 
                             <TextView
                                 android:id="@+id/textTextView3"
@@ -316,7 +316,7 @@
                             android:layout_marginEnd="15dp"
                             android:fontFamily="@font/poppins_regular"
                             android:gravity="center|start"
-                            android:text="@string/str_20th_april"
+                            tools:text="@string/str_20th_april"
                             android:textColor="@color/black"
                             android:textSize="16dp" />
 
@@ -333,7 +333,7 @@
                                 android:layout_toEndOf="@+id/imageView"
                                 android:padding="2dp"
                                 android:src="@drawable/endtime"
-                                android:tint="@color/appColor" />
+                                app:tint="@color/appColor" />
 
                             <TextView
                                 android:id="@+id/textTextView4"
@@ -360,7 +360,7 @@
                     android:layout_marginEnd="15dp"
                     android:fontFamily="@font/poppins_regular"
                     android:gravity="center|start"
-                    android:text="@string/str_moody_march_quizy"
+                    tools:text="@string/str_moody_march_quizy"
                     android:textColor="@color/black"
                     android:textSize="16dp"
                     app:emailColor="@color/appColor"
@@ -403,7 +403,7 @@
                     android:contentDescription="@string/app_name"
                     android:padding="3dp"
                     android:src="@drawable/like_new"
-                    android:tint="@color/appColor" />
+                    app:tint="@color/appColor" />
 
                 <TextView
                     android:id="@+id/likeCountTextView"

@@ -44,6 +44,7 @@ import com.luta.trees.BuildConfig;
 import com.luta.trees.R;
 import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.ImageScreen;
+import com.luta.trees.activities.PdfViewScreen;
 import com.luta.trees.api.ApiClient;
 import com.luta.trees.database.AppDatabase;
 import com.luta.trees.entities.DetectTrip;
@@ -1409,4 +1410,17 @@ public class Commons {
 
         return String.join(",", usedUserIds);
     }
+
+    public static void viewPdf(String finalPath, Context context) {
+        if (!finalPath.contains("http")) {
+            if (finalPath.contains("/root_path")) {
+                finalPath = finalPath.replace("/root_path", "");
+            }
+        }
+        Intent intent1 = new Intent(context, PdfViewScreen.class);
+        intent1.putExtra("uri", finalPath);
+        intent1.putExtra("report", "");
+        ((Activity) context).startActivityForResult(intent1, 108);
+    }
+
 }

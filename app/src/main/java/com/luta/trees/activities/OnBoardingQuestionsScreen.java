@@ -30,8 +30,6 @@ import com.luta.trees.utils.LutaPreferences;
 
 import org.json.JSONObject;
 
-import java.text.DecimalFormat;
-import java.text.NumberFormat;
 import java.util.ArrayList;
 
 public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseInterface {
@@ -171,7 +169,7 @@ public class OnBoardingQuestionsScreen extends BaseActivity implements ResponseI
                 mainRelativeLayout.setVisibility(View.VISIBLE);
             }
         } else if (apiTag.equalsIgnoreCase("postBoardingAnswer")) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 try {
                     JSONObject jsonObject = new JSONObject(jsonElement.toString());
 

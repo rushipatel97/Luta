@@ -55,7 +55,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
 
         videoView.setOnCompletionListener(() -> {
             videoView.stop();
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 startActivity(intent);
@@ -65,7 +65,7 @@ public class VideoScreen extends BaseActivity implements OnPreparedListener {
         skipTextView.setOnClickListener(v -> {
             videoView.stop();
             LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);
                 startActivity(intent);
                 finish();

@@ -79,7 +79,7 @@ public class HomeV1 extends Fragment {
             }
         }
         mainHomeScreen.setVisibility(View.VISIBLE);
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
             rel3.setVisibility(View.GONE);
             rel6.setVisibility(View.VISIBLE);
             rel6.setOnClickListener(v -> {
@@ -106,7 +106,7 @@ public class HomeV1 extends Fragment {
             startActivity(intent);
         });
 
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
             rel222.setVisibility(View.GONE);
         }
         if (Commons.isLutaDemoEnable()) {

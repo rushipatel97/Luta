@@ -31,7 +31,7 @@ public class InterviewPreviewScreen extends BaseActivity {
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             imageView.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
             skipTextView.setOnClickListener(view ->
                     finish());
 

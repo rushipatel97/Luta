@@ -41,7 +41,6 @@ import com.luta.trees.utils.MentionParser;
 import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
 
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
@@ -266,7 +265,16 @@ public class AdapterChallengesComments extends RecyclerView.Adapter<AdapterChall
         holder.commentTextView.setText(String.valueOf(model.replyCount));
 
         if (model.isLikeByYou == 1) {
-            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    holder.likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    holder.likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
+            } else {
+                holder.likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+            }
             holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));

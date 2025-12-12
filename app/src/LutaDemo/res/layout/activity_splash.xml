@@ -13,7 +13,7 @@
         android:layout_marginEnd="80dp"
         android:contentDescription="@string/app_name"
         android:paddingStart="5dp"
-        android:src="@drawable/treecanada_logo" />
+        android:src="@drawable/lutademo" />
 
     <ImageView
         android:layout_width="wrap_content"

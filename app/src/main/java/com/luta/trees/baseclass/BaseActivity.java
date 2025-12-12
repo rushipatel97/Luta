@@ -2183,6 +2183,8 @@ public class BaseActivity extends AppCompatActivity {
                             ResponseInterface responseInterface = (ResponseInterface) context;
                             responseInterface.success(jsonElement.body(), tag);
                         }
+                        Log.e("successCheck", "success: " + jsonElement.body() + "url" + jsonElement.raw());
+
                         Log.e("errorCheck", "success: " + jsonElement.body() + "url" + jsonElement.raw());
                     } else {
                         if (context != null && !((Activity) context).isDestroyed() && context instanceof HomeScreen) {
@@ -2191,6 +2193,7 @@ public class BaseActivity extends AppCompatActivity {
 
                         try {
                             if (jsonElement.errorBody() != null) {
+                                Log.e("errorCheck",  "url" + jsonElement.raw()+ "onFailure: " + jsonElement.errorBody().string());
                                 JSONObject jObjError = new JSONObject(jsonElement.errorBody().string());
                                 if (jObjError != null) {
                                     //String message = jObjError.getString("msg");

@@ -83,8 +83,9 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
+import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-
+import com.tylersuehr.socialtextview.SocialTextView;
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -136,7 +137,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private TextView questionTextView;
     private TextView designationTextView;
     private TextView timeTextView;
-   // private SocialTextView descriptionTextView;
+    private WeisetechSocialTextView descriptionTextView;
     private TextView commentTextView;
     private RoundedImageView imageView1;
     private RoundedImageView imageView2;
@@ -174,6 +175,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
     private int questionId = -1;
     private int answerId;
     private SearchUserAdapter searchAdapter;
+    private int backgroundColor = 0;
 
     private void searchUserComment() {
         listPopupWindow = new ListPopupWindow(this);
@@ -209,7 +211,11 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             }
             listPopupWindow.dismiss();
         });
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+            }
+        }
         // TextWatcher to detect manual mention removals
         textWatcher = new TextWatcher() {
             @Override
@@ -239,7 +245,13 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                 String text = editable.toString().trim();
 
                 if (!text.isEmpty()) {
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            sendImageView.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                        }
+                    } else {
+                        sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    }
                     sendImageView.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
                 } else {
                     sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
@@ -310,7 +322,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         questionTextView = findViewById(R.id.questionTextView);
         designationTextView = findViewById(R.id.designationTextView);
         timeTextView = findViewById(R.id.timeTextView);
-        //descriptionTextView = findViewById(R.id.descriptionTextView);
+        descriptionTextView = findViewById(R.id.descriptionTextView);
         commentTextView = findViewById(R.id.commentTextView);
         imageView1 = findViewById(R.id.imageView1);
         imageView2 = findViewById(R.id.imageView2);
@@ -583,9 +595,9 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
             timeTextView.setText(dateStr);
 
             String text = questionModel.description;
-           // descriptionTextView.setLinkText(text.trim());
+           descriptionTextView.setLinkText(text.trim());
 
-           /*descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
+           descriptionTextView.setOnLinkClickListener((linkType, matchedText) -> {
                 if (linkType == 16) {
                     Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(matchedText));
                     startActivity(browserIntent);
@@ -594,7 +606,7 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
                     intent.putExtra("hashtag", matchedText);
                     startActivity(intent);
                 }
-            });*/
+            });
 
             if (!questionModel.metaUrl.equalsIgnoreCase("") &&
                     !questionModel.metaTitle.equalsIgnoreCase("") &&
@@ -891,7 +903,15 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
 
     private void setLikeDislike() {
         if (questionModel.isLikeByYou == 1) {
-            likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+                }
+            } else {
+                likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            }
             likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new_filled));
         } else {
             likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));
@@ -899,7 +919,16 @@ public class AnswersScreen extends BaseActivity implements ResponseInterface, Ad
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    dislikeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+                }
+            } else {
+                dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            }
+
         } else {
             dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));
         }

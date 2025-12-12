@@ -23,6 +23,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -30,8 +31,8 @@ import com.bumptech.glide.Glide;
 import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
-import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.HomeScreen;
+import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.LikeApi;
@@ -42,7 +43,6 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -296,7 +296,16 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         }
 
         if (questionModel.isLikeByYou == 1) {
-            holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    holder.likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    holder.likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
+            } else {
+                holder.likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+            }
             holder.likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             holder.likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
@@ -304,7 +313,16 @@ public class AdapterFeedQAndA extends RecyclerView.Adapter<AdapterFeedQAndA.MyVi
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
+            } else {
+                holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+            }
         } else {
             holder.dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }

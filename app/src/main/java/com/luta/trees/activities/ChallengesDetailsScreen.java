@@ -77,7 +77,6 @@ import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
 import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 
-
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -198,6 +197,7 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
     Map<String, String> mentionToEmailMap = new LinkedHashMap<>();
     Map<String, String> mentionToEmailIDMap = new LinkedHashMap<>();
     private int fkReferenceID = -1;
+    private int backgroundColor = 0;
     private boolean isEdit;
     private boolean isReply;
     private int commentId;
@@ -477,7 +477,11 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
             }
             listPopupWindow.dismiss();
         });
-
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+            }
+        }
         // TextWatcher to detect manual mention removals
         textWatcher = new TextWatcher() {
             @Override
@@ -507,7 +511,15 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
                 String text = editable.toString().trim();
 
                 if (!text.isEmpty()) {
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            sendImageView.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+
+                        }
+                    } else {
+                        sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+
+                    }
                     sendImageView.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
                 } else {
                     sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
@@ -778,7 +790,16 @@ public class ChallengesDetailsScreen extends BaseActivity implements ResponseInt
 
     private void setLikeDislike() {
         if (challengesModel.isLikeByYou == 1) {
-            likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+                    likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+                }
+            } else {
+                likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            }
             likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new_filled));
         } else {
             likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));

@@ -91,7 +91,7 @@ public class WelcomeScreen extends AppCompatActivity {
         }
         newUserButton.setOnClickListener(view -> {
             Intent intent;
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 intent = new Intent(this, WebViewActivity.class);
                 intent.putExtra("isSSOLogin", true);
             } else {
@@ -102,7 +102,7 @@ public class WelcomeScreen extends AppCompatActivity {
 
         exitingUserButton.setOnClickListener(view -> {
             Intent intent;
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                 intent = new Intent(this, SignUpScreen.class);
             } else {
                 if (Commons.isLutaDemoEnable()) {

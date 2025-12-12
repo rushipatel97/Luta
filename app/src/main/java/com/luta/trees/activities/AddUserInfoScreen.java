@@ -1,5 +1,7 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.isLutaDemoEnable;
+
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
@@ -102,7 +104,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
         showPlantInfoTextView2.setVisibility(View.GONE);
         showPlantInfoTextView3.setVisibility(View.GONE);
 
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || isLutaDemoEnable()) {
             if (isFromCarbonNeutral && !isFromMyAction) {
                 if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
                     showPlantInfoTextView1.setText(getString(R.string.str_congratulations_for_going_carbon_neutral_by_planting) + " " + no_off_trees + getString(R.string.str_trees_planting_trees_is_one_way_to_help_compensate_for_carbon_emissions_that_cannot_be_reduced_your_card_will_be_charged_for));
@@ -268,7 +270,7 @@ public class AddUserInfoScreen extends BaseActivity implements ResponseInterface
             buyNowModel.quantity = quantity;
             buyNowModel.fk_donation_id = id;
 
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || isLutaDemoEnable()) {
 
                 buyNowModel.card_name = "";
                 buyNowModel.card_number = "";

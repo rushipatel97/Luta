@@ -101,7 +101,7 @@ public class AdapterSustainability extends RecyclerView.Adapter<AdapterSustainab
                 } else if (sustainabilityLocalModels.get(position).type == 3) {
 
 
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                         Intent intent = new Intent(context, RedeemGHGCoins.class);
                         intent.putExtra("isFromEcoChampion", true);
                         intent.putExtra("isFromPlantTrees", true);

@@ -1,7 +1,7 @@
 <resources>
-    <string name="app_name">Luta Demo</string>
-    <string name="app_name2">Luta Demo</string>
-    <string name="app_name_app">Luta Demo</string>
+    <string name="app_name">Luta</string>
+    <string name="app_name2">Luta</string>
+    <string name="app_name_app">Luta</string>
     <string name="app_name_come">Come join me on Rogers Eco App</string>
     <string name="app_name_come_rogers">Fun way to learn about climate action and win prizes! Join me on Rogers Eco app</string>
     <string name="energy_ghg_footprint"><![CDATA[Energy & GHG footprint]]></string>

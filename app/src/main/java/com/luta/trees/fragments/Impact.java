@@ -323,7 +323,7 @@ public class Impact extends Fragment implements OnChartGestureListener {
                     Intent intent = new Intent(getActivity(), InterviewPreviewScreen.class);
                     startActivity(intent);
                 } else if (graphActionButton.getText().toString().equals(getResources().getString(R.string.str_go_to_carbon_neutral))) {
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                         showAlert(carbonNeutralModel.treetocarbonneutral);
                     } else {
                         Intent intent = new Intent(getActivity(), AddUserInfoScreen.class);

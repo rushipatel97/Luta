@@ -1,5 +1,6 @@
 package com.luta.trees.activities;
 
+import static com.luta.trees.utils.Commons.isLutaDemoEnable;
 import static com.luta.trees.utils.Commons.showSnackbar;
 
 import android.content.Intent;
@@ -222,7 +223,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
             }
         } else if (apiTag.equalsIgnoreCase("postConstestAnswer")) {
             PostModel postModel = PostModel.getPostal(jsonElement);
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() || isLutaDemoEnable()) {
                 try {
                     JSONObject jsonObject = new JSONObject(jsonElement.toString());
 
@@ -301,7 +302,7 @@ public class ContestQuestionScreen extends BaseActivity implements ResponseInter
         answer3TextView.setText(contestQuestionModel.answer_option_3);
         answer4TextView.setText(contestQuestionModel.answer_option_4);
 
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() || isLutaDemoEnable()) {
             hideEmptyTextView(answer1TextView, answer11TextView, contestQuestionModel.answer_option_1);
             hideEmptyTextView(answer2TextView, answer22TextView, contestQuestionModel.answer_option_2);
             hideEmptyTextView(answer3TextView, answer33TextView, contestQuestionModel.answer_option_3);

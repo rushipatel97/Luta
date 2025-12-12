@@ -80,20 +80,60 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:id="@+id/constraint">
-                <FrameLayout
+
+                    <RelativeLayout
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     app:layout_constraintDimensionRatio="W,3:4"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent">
-                <ImageView
-                    android:id="@+id/csrImage"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:src="@drawable/app_logo_new"
-                    />
-                </FrameLayout>
+                        <!-- Progress bar while PDF is loading -->
+                        <ProgressBar
+                            android:id="@+id/csrProgressBar"
+                            android:layout_width="40dp"
+                            android:layout_height="40dp"
+                            android:layout_centerInParent="true"
+                            android:layout_gravity="center"
+                            android:visibility="gone" />
+
+                        <WebView
+                            android:id="@+id/csrWebView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:visibility="gone"/>
+
+                       <ImageView
+                            android:id="@+id/csrImage"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:visibility="gone" />
+                        <com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView
+                            android:id="@+id/youtube_player_view"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:visibility="gone"
+                            />
+                        <androidx.media3.ui.PlayerView
+                            android:id="@+id/csrPlayerView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="#000000"
+                            android:keepScreenOn="true"
+                            android:visibility="gone"
+                            app:resize_mode="fit"
+                            android:src="@drawable/app_logo_new"
+                            app:use_controller="true" />
+
+                        <com.luta.trees.PDFView
+                            android:id="@+id/csrPdfView"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="centerCrop"
+                            android:visibility="gone" />
+                    </RelativeLayout>
+
                 </androidx.constraintlayout.widget.ConstraintLayout>
                 <View
                     android:id="@+id/viewLine2"

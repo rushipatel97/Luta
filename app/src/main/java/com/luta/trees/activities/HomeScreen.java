@@ -393,12 +393,12 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 searchIcon.setVisibility(View.VISIBLE);
             }
 
-            if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
+        /*    if (userModel != null && (userModel.userCategoryInfo == null || userModel.userCategoryInfo.size() == 0)) {
                 Intent intent = new Intent(this, ChooseYourInterest.class);
                 intent.putExtra("userModel", userModel);
                 intent.putExtra("isSignup", true);
                 startActivityForResult(intent, 125);
-            }
+            }*/
         } else if (pageNum == 4) {
             if (notificationImageView.getVisibility() != View.VISIBLE) {
                 notificationImageView.setVisibility(View.VISIBLE);
@@ -527,7 +527,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             }
 
             counter();
-        } else if (apiTag.equalsIgnoreCase("furnaceAudit")) {
+        }  else if (apiTag.equalsIgnoreCase("furnaceAudit")) {
             ArrayList<FurnaceAuditModel> furnaceAuditModels = FurnaceAuditModel.furnaceAuditModels(jsonElement);
             if (furnaceAuditModels.size() > 0) {
                 furnaceAuditModel = furnaceAuditModels.get(furnaceAuditModels.size() - 1);
@@ -589,7 +589,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                     ask.questionModels.clear();
                     ask.mainFeedModels.clear();
                 }
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() ) {
                     getMainFeed(this, 1, getQuestionsRefreshApi);
                 } else {
                     getQuestionV1(this, 1, getQuestionsRefreshApi);
@@ -624,14 +624,14 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() ) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
             } else {
                 questionModels = QuestionModel.getQuestionModels(jsonElement);
             }
             counter();
         } else if (apiTag.equalsIgnoreCase(getQuestionsRefreshApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() ) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.mainFeedModels.clear();
@@ -646,7 +646,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             }
 
         } else if (apiTag.equalsIgnoreCase(getQuestionsLoadApi)) {
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() ) {
                 mainFeedModels = MainFeedModel.getMainFeed(jsonElement);
                 if (ask != null) {
                     ask.setMainFeedAdapterLoad(mainFeedModels, userModel);
@@ -911,7 +911,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
                 }
 
                 if (ask != null) {
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() ) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
@@ -947,7 +947,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
 
                 if (ask != null && ask.isAdded()) {
                     ask.setTrending(trendingHashTagModels);
-                    if (Commons.isRogersEnable()) {
+                    if (Commons.isRogersEnable() ) {
                         ask.setMainFeedAdapter(mainFeedModels, userModel);
                     } else {
                         ask.setAdapter(questionModels, userModel);
@@ -1238,7 +1238,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
             //getdeals(this, Commons.newsLetterApi);
             totalApiCount = 1;
             progressDialog = ProgressDialog.show(this);
-            if (Commons.isRogersEnable()) {
+            if (Commons.isRogersEnable() ) {
                 getMainFeed(this, 1, getQuestionsApi);
             } else {
                 getQuestionV1(this, 1, getQuestionsApi);
@@ -1249,7 +1249,7 @@ public class HomeScreen extends BaseActivity implements ResponseInterface, Adapt
         progressDialog = ProgressDialog.show(this);
 
         getCarbonFootPrintAudit(this, getCarbonFootPrint);
-        if (Commons.isRogersEnable()) {
+        if (Commons.isRogersEnable() ) {
             getMainFeed(this, 1, getQuestionsApi);
         } else {
             getQuestionV1(this, 1, getQuestionsApi);

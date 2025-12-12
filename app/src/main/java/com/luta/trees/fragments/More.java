@@ -24,6 +24,7 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AddCar;
 import com.luta.trees.activities.HomeScreen;
 import com.luta.trees.activities.IntroScreens;
+import com.luta.trees.activities.LutaDemoSplashActivity;
 import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.RedeemHistoryScreen;
 import com.luta.trees.activities.UpdateProfile;
@@ -232,7 +233,7 @@ public class More extends Fragment {
                     LutaPreferences.getInstance().getEditor().putBoolean(Commons.isIntroScreenSeen, true).apply();
                     LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true).apply();
 
-                    Intent intent = new Intent(getActivity(), WelcomeScreen.class);
+                    Intent intent = new Intent(getActivity(), LutaDemoSplashActivity.class);
                     intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
                     startActivity(intent);
                     getActivity().finish();

@@ -8,8 +8,6 @@ import android.widget.ImageView;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.bumptech.glide.Glide;
-import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.luta.trees.R;
 import com.luta.trees.models.CustomerModel;
 import com.luta.trees.utils.Commons;
@@ -24,17 +22,17 @@ public class Splash extends AppCompatActivity {
         ImageView logoIv = findViewById(R.id.logoIv);
 
         LutaPreferences.getInstance().getEditor().putBoolean(Commons.isOnBoardingVideoComplete, true);
-        logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logo));
+        logoIv.setImageDrawable(getResources().getDrawable(R.drawable.lutademo));
         if (Commons.getSystemLanguage().equalsIgnoreCase("fr")) {
             logoIv.setImageDrawable(getResources().getDrawable(R.drawable.treecanada_logoforfrench));
         }
         if (Commons.isLutaDemoEnable()) {
             if (LutaPreferences.getInstance().hasCustomAppColor()) {
                 CustomerModel saved = LutaPreferences.getInstance().getCustomer();
-                Glide.with(this)
+               /* Glide.with(this)
                         .load(saved.app_style.branding_logo)
                         .diskCacheStrategy(DiskCacheStrategy.ALL)
-                        .into(logoIv);
+                        .into(logoIv);*/
             } else {
                 // ⚠️ No customer data saved yet
                 Log.d("Prefs", "No valid customer data found");
@@ -52,7 +50,7 @@ public class Splash extends AppCompatActivity {
                 finish();
                 return;
             } else if (authToken != null && !authToken.equalsIgnoreCase("")) {
-                if (Commons.isRogersEnable()) {
+                if (Commons.isRogersEnable() || Commons.isLutaDemoEnable()) {
                     boolean isOnBoardingQuestionComplete = LutaPreferences.getInstance().getPref().getBoolean(Commons.isOnBoardingQuestionComplete, false);
                     if (!isOnBoardingQuestionComplete) {
                         Intent intent = new Intent(this, OnBoardingQuestionsScreen.class);

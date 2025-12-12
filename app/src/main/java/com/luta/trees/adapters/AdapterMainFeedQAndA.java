@@ -23,6 +23,7 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AlertDialog;
 import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -32,8 +33,8 @@ import com.luta.trees.R;
 import com.luta.trees.activities.AnswersScreen;
 import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.activities.FollowingUnFollowingActivity;
-import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.HomeScreen;
+import com.luta.trees.activities.OtherUserProfileScreen;
 import com.luta.trees.activities.TrendingHashTagQuestions;
 import com.luta.trees.baseclass.BaseActivity;
 import com.luta.trees.interfaces.LikeApi;
@@ -47,7 +48,6 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.weisetechsocialtextview.WeisetechSocialTextView;
 import com.makeramen.roundedimageview.RoundedImageView;
-
 
 import java.util.ArrayList;
 import java.util.Calendar;
@@ -164,7 +164,16 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeJoinedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
 
             if (challengeInfoModel.isLikeByYou == 1) {
-                ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                if (Commons.isLutaDemoEnable()) {
+                    if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                        int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                        ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    } else {
+                        ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                    }
+                } else {
+                    ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
                 ((ChallengeJoinedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
             } else {
                 ((ChallengeJoinedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
@@ -334,7 +343,16 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeAddedViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
 
             if (challengeInfoModel.isLikeByYou == 1) {
-                ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                if (Commons.isLutaDemoEnable()) {
+                    if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                        int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                        ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    } else {
+                        ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                    }
+                } else {
+                    ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
                 ((ChallengeAddedViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
             } else {
                 ((ChallengeAddedViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
@@ -431,7 +449,16 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
             ((ChallengeWinnerViewHolder) holder).commentTextView.setText(String.valueOf(challengeInfoModel.commentCount));
 
             if (challengeInfoModel.isLikeByYou == 1) {
-                ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                if (Commons.isLutaDemoEnable()) {
+                    if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                        int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                        ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                    } else {
+                        ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                    }
+                } else {
+                    ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
                 ((ChallengeWinnerViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
             } else {
                 ((ChallengeWinnerViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
@@ -648,7 +675,16 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
 
 
         if (questionModel.isLikeByYou == 1) {
-            ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+                }
+            } else {
+                ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(context, R.color.appColor)));
+            }
             ((QuestionViewHolder) holder).likeImageView.setImageDrawable(context.getResources().getDrawable(R.drawable.like_new_filled));
         } else {
             ((QuestionViewHolder) holder).likeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
@@ -656,7 +692,16 @@ public class AdapterMainFeedQAndA extends RecyclerView.Adapter<RecyclerView.View
         }
 
         if (questionModel.isDisLikeByYou == 1) {
-            ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    int backgroundColor = LutaPreferences.getInstance().getAppColor(context);
+                    ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+                }
+            } else {
+                ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.appColor)));
+            }
         } else {
             ((QuestionViewHolder) holder).dislikeImageView.setImageTintList(ColorStateList.valueOf(context.getResources().getColor(R.color.textGrey)));
         }

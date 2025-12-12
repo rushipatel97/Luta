@@ -9,6 +9,7 @@ import static com.luta.trees.utils.Commons.galleryPermissionCheck;
 import static com.luta.trees.utils.Commons.postAnswers;
 import static com.luta.trees.utils.Commons.removeAtBeforeUTag;
 import static com.luta.trees.utils.Commons.showKeyboard;
+import static com.luta.trees.utils.Commons.viewPdf;
 import static com.luta.trees.utils.MentionParser.parseMentions;
 
 import android.annotation.SuppressLint;
@@ -16,13 +17,17 @@ import android.app.Dialog;
 import android.content.ContentValues;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.Rect;
+import android.graphics.drawable.Drawable;
+import android.graphics.pdf.PdfRenderer;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
+import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import android.text.Editable;
 import android.text.SpannableStringBuilder;
@@ -30,30 +35,46 @@ import android.text.Spanned;
 import android.text.TextWatcher;
 import android.text.style.ForegroundColorSpan;
 import android.util.Log;
+import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Window;
+import android.webkit.WebChromeClient;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListPopupWindow;
+import android.widget.ProgressBar;
 import android.widget.RelativeLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
+import android.widget.Toast;
+
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.PickVisualMediaRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.core.content.ContextCompat;
+import androidx.media3.common.MediaItem;
+import androidx.media3.exoplayer.ExoPlayer;
+import androidx.media3.ui.PlayerView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.DataSource;
+import com.bumptech.glide.load.engine.GlideException;
+import com.bumptech.glide.request.RequestListener;
+import com.bumptech.glide.request.target.Target;
 import com.github.dhaval2404.imagepicker.ImagePicker;
 import com.google.gson.Gson;
 import com.google.gson.JsonElement;
 import com.iceteck.silicompressorr.FileUtils;
 import com.iceteck.silicompressorr.SiliCompressor;
+import com.luta.trees.PDFView;
 import com.luta.trees.R;
 import com.luta.trees.adapters.AdapterChallengesComments;
 import com.luta.trees.adapters.AdapterImages;
@@ -70,6 +91,18 @@ import com.luta.trees.utils.Commons;
 import com.luta.trees.utils.LutaPreferences;
 import com.luta.trees.utils.MentionParser;
 import com.luta.trees.utils.ProgressDialog;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.YouTubePlayer;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.AbstractYouTubePlayerListener;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.listeners.YouTubePlayerListener;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.options.IFramePlayerOptions;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.utils.YouTubePlayerUtils;
+import com.pierfrancescosoffritti.androidyoutubeplayer.core.player.views.YouTubePlayerView;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.net.HttpURLConnection;
+import java.net.URL;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.HashMap;
@@ -81,6 +114,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+
 import okhttp3.MultipartBody;
 
 public class CSRActivity extends BaseActivity implements ResponseInterface, AdapterChallengesComments.LikeApiAnswer, AdapterChallengesComments.ReplyComment, AdapterChallengesComments.ReportUser, AdapterChallengesComments.DeleteAnswer, AdapterChallengesComments.OnEditAnswerListener {
@@ -92,6 +126,9 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
     Map<String, String> mentionToEmailMap = new LinkedHashMap<>();
     Map<String, String> mentionToEmailIDMap = new LinkedHashMap<>();
     private ImageView shareIv,likeImageView, crossImageView,imageUploadImageView,sendImageView,csrImage;
+    int backgroundColor = 0;
+    private PDFView pdfView;
+
     private TextView challengesNameTv, likeCountTextView, commentTextView, textViewReply;
     private CSRModel csrModel;
 
@@ -177,11 +214,18 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
     private int commentId;
     private int fkcommentId;
     private SearchUserAdapter searchAdapter;
-
+    private PlayerView csrPlayer;
+    private ProgressBar progressBar;
+    private WebView webView;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_csractivity);
+        if (Commons.isLutaDemoEnable()) {
+            if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                backgroundColor = LutaPreferences.getInstance().getAppColor(this);
+            }
+        }
         init();
     }
 
@@ -207,7 +251,11 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         answerEditText = findViewById(R.id.answerEditText);
         imageUploadImageView = findViewById(R.id.imageUploadImageView);
         sendImageView = findViewById(R.id.sendImageView);
+        csrPlayer = findViewById(R.id.csrPlayerView);
         csrImage = findViewById(R.id.csrImage);
+        pdfView = findViewById(R.id.csrPdfView);
+        progressBar = findViewById(R.id.csrProgressBar);
+        webView = findViewById(R.id.csrWebView);
 
         Gson gson = new Gson();
         csrModel = gson.fromJson(getIntent().getStringExtra("csrModel"), CSRModel.class);
@@ -215,7 +263,6 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         if (getIntent().hasExtra("groupId")) {
             fkReferenceID = getIntent().getIntExtra("groupId", 0);
         }
-        setUI();
 
         backIcon.setOnClickListener(v -> finish());
 
@@ -387,6 +434,7 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
         searchUserComment();
 
         popupWindowInitialize();
+        setUI();
     }
 
     private void searchUserComment() {
@@ -453,7 +501,13 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
                 String text = editable.toString().trim();
 
                 if (!text.isEmpty()) {
-                    sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    if (Commons.isLutaDemoEnable()) {
+                        if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                            sendImageView.setBackgroundTintList(ColorStateList.valueOf(backgroundColor));
+                        }
+                    } else {
+                        sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.RED));
+                    }
                     sendImageView.setColorFilter(Color.WHITE, PorterDuff.Mode.SRC_IN);
                 } else {
                     sendImageView.setBackgroundTintList(ColorStateList.valueOf(Color.parseColor("#EFEFEF")));
@@ -649,17 +703,138 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
     @SuppressLint("SetTextI18n")
     private void setUI() {
         challengesNameTv.setText(csrModel.name);
-        Glide.with(this).load(csrModel.image).placeholder(getResources().getDrawable(R.drawable.app_logo_new)).into(csrImage);
+        String urlStr = csrModel.url;
+        int urlStatus = csrModel.status;  // CSR file type: 0=video,1=audio,2=docs,3=image
+        if (urlStatus == 0) {
+            lytNonScrollView.setVisibility(View.VISIBLE);
+            pdfView.setVisibility(View.GONE);
+            csrImage.setVisibility(View.GONE);
+            webView.setVisibility(View.VISIBLE);
+            if (urlStr.contains("youtube.com") || urlStr.contains("youtu.be")) {
+                csrPlayer.setVisibility(View.GONE);
+                String videoId = extractVideoId(urlStr);
+                YouTubePlayerView youTubePlayerView = findViewById(R.id.youtube_player_view);
+                youTubePlayerView.setVisibility(View.VISIBLE);
+
+                // Add lifecycle observer
+                getLifecycle().addObserver(youTubePlayerView);
+
+                // Set player listener
+                youTubePlayerView.addYouTubePlayerListener(new AbstractYouTubePlayerListener() {
+                    @Override
+                    public void onReady(YouTubePlayer youTubePlayer) {
+                        youTubePlayer.loadVideo(videoId, 0);
+                    }
+                });
+            } else {
+                csrPlayer.setVisibility(View.VISIBLE);
+                ExoPlayer player = new ExoPlayer.Builder(this).build();
+                csrPlayer.setPlayer(player);
+
+                MediaItem mediaItem = MediaItem.fromUri(csrModel.url);
+                player.setMediaItem(mediaItem);
+
+                player.prepare();
+                player.play();
+            }
+
+        }
+        else if (urlStatus == 2) {
+            lytNonScrollView.setVisibility(View.VISIBLE);
+            csrPlayer.setVisibility(View.GONE);
+            webView.setVisibility(View.GONE);
+            pdfView.setVisibility(View.VISIBLE);
+            csrImage.setVisibility(View.VISIBLE);
+            loadPdfPreview(urlStr.trim());
+        }
+        else if (urlStatus == 3) {
+            lytNonScrollView.setVisibility(View.VISIBLE);
+            pdfView.setVisibility(View.GONE);
+            webView.setVisibility(View.GONE);
+            csrPlayer.setVisibility(View.GONE);
+            csrImage.setVisibility(View.VISIBLE);
+            // progressBar.setVisibility(View.VISIBLE);
+            Glide.with(this)
+                    .load(csrModel.url)
+                    .listener(new RequestListener<Drawable>() {
+                        @Override
+                        public boolean onLoadFailed(@Nullable GlideException e, Object model,
+                                                    Target<Drawable> target, boolean isFirstResource) {
+                            // Hide progress bar on fail
+                            //  progressBar.setVisibility(View.GONE);
+                            Toast.makeText(getApplicationContext(), "Image load failed", Toast.LENGTH_SHORT).show();
+                            return false; // Glide will handle error placeholder if set
+                        }
+
+                        @Override
+                        public boolean onResourceReady(Drawable resource, Object model,
+                                                       Target<Drawable> target, DataSource dataSource, boolean isFirstResource) {
+                            // Hide progress bar when image is ready
+                            //progressBar.setVisibility(View.GONE);
+                            return false; // Glide will set the image to ImageView
+                        }
+                    })
+                    .into(csrImage);
+        }
+        else if (urlStatus == 4) {
+            lytNonScrollView.setVisibility(View.VISIBLE);
+            csrPlayer.setVisibility(View.GONE);
+            pdfView.setVisibility(View.GONE);
+            csrImage.setVisibility(View.VISIBLE);
+            webView.setVisibility(View.VISIBLE);
+
+            webView.getSettings().setLoadWithOverviewMode(true);
+            webView.getSettings().setUseWideViewPort(true);
+            webView.getSettings().setBuiltInZoomControls(true);
+            webView.getSettings().setDisplayZoomControls(false);
+            webView.setVerticalScrollBarEnabled(false);
+            webView.setHorizontalScrollBarEnabled(false);
+            webView.getSettings().setSupportZoom(false);
+            webView.setOnTouchListener((v, event) -> {
+                return event.getAction() == MotionEvent.ACTION_MOVE;
+            });
+            csrImage.setOnClickListener(v -> {
+                Intent intent1 = new Intent(this, PdfViewScreen.class);
+                intent1.putExtra("uri", csrModel.url);
+                intent1.putExtra("report", "4");
+                startActivityForResult(intent1, 108);
+            });
+            webView.setWebViewClient(new WebViewClient());
+
+            webView.loadUrl(csrModel.url);
+        }
+        else if (urlStatus == 5) {
+            lytNonScrollView.setVisibility(View.GONE);
+        }
 
         likeCountTextView.setText(String.valueOf(csrModel.likeCount));
         commentTextView.setText(String.valueOf(csrModel.commentCount));
+        pdfView.setOnClickListener(view -> {
+            viewPdf(csrModel.url, this);
+
+        });
         setLikeDislike();
     }
+    private String extractVideoId(String url) {
+        Uri uri = Uri.parse(url);
+        String v = uri.getQueryParameter("v");
+        if (v != null) return v;
 
+        List<String> segments = uri.getPathSegments();
+        return segments.get(segments.size() - 1);
+    }
 
     private void setLikeDislike() {
         if (csrModel.isLikeByYou == 1) {
-            likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            if (Commons.isLutaDemoEnable()) {
+                if (LutaPreferences.getInstance().hasCustomAppColor()) {
+                    likeImageView.setImageTintList(ColorStateList.valueOf(backgroundColor));
+                } else {
+                    likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+                }
+            } else {
+                likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.appColor)));
+            }
             likeImageView.setImageDrawable(ContextCompat.getDrawable(this, R.drawable.like_new_filled));
         } else {
             likeImageView.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this, R.color.textGrey)));
@@ -1103,4 +1278,117 @@ public class CSRActivity extends BaseActivity implements ResponseInterface, Adap
             listPopupWindow.setVerticalOffset(-(answerEditText.getHeight() + popupHeight));
         });
     }
+
+    private void loadPdfPreview(String url) {
+        // runOnUiThread(() -> progressBar.setVisibility(View.VISIBLE));
+
+        new Thread(() -> {
+            try {
+                File pdfFile = downloadPdf(url);
+
+                // SAFETY CHECK: File must exist and not be empty
+                if (pdfFile == null || !pdfFile.exists() || pdfFile.length() == 0) {
+                    //  progressBar.setVisibility(View.GONE);
+                    showError("PDF download failed!");
+                    return;
+                }
+
+                // SAFETY: Check Android version
+                if (Build.VERSION.SDK_INT < Build.VERSION_CODES.LOLLIPOP) {
+                    // progressBar.setVisibility(View.GONE);
+                    showError("PDF preview not supported on this device!");
+                    return;
+                }
+
+                Bitmap bitmap = convertPdfToBitmap(pdfFile);
+                if (bitmap == null) {
+                    runOnUiThread(() -> {
+                        //progressBar.setVisibility(View.GONE);
+                        showError("Cannot show PDF preview!");
+                    });
+                    return;
+                }
+
+                // Set bitmap on ImageView and hide progress
+                runOnUiThread(() -> {
+                    // progressBar.setVisibility(View.GONE);
+                    csrImage.setImageBitmap(bitmap);
+                });
+
+
+            } catch (Exception e) {
+                e.printStackTrace();
+                runOnUiThread(() -> {
+                    // progressBar.setVisibility(View.GONE);
+                    showError("Something went wrong. Please try again.");
+                });
+            }
+        }).start();
+    }
+
+    // Show UI error safely
+    private void showError(String msg) {
+        runOnUiThread(() -> Toast.makeText(CSRActivity.this, msg, Toast.LENGTH_LONG).show());
+    }
+
+    // Download PDF file safely
+    private File downloadPdf(String urlStr) {
+        try {
+            URL url = new URL(urlStr);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.connect();
+
+            File file = new File(getCacheDir(), "preview_pdf.pdf");
+            FileOutputStream fos = new FileOutputStream(file);
+            InputStream is = conn.getInputStream();
+
+            byte[] buffer = new byte[1024];
+            int len;
+
+            while ((len = is.read(buffer)) > 0) {
+                fos.write(buffer, 0, len);
+            }
+
+            fos.close();
+            is.close();
+            conn.disconnect();
+
+            return file;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    // SAFE PDF to Bitmap conversion
+    private Bitmap convertPdfToBitmap(File pdfFile) {
+
+        try {
+            ParcelFileDescriptor fd =
+                    ParcelFileDescriptor.open(pdfFile, ParcelFileDescriptor.MODE_READ_ONLY);
+
+            PdfRenderer renderer = new PdfRenderer(fd);
+            PdfRenderer.Page page = renderer.openPage(0);
+
+            Bitmap bitmap = Bitmap.createBitmap(
+                    page.getWidth(),
+                    page.getHeight(),
+                    Bitmap.Config.ARGB_8888
+            );
+
+            page.render(bitmap, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY);
+
+            page.close();
+            renderer.close();
+            fd.close();
+
+            return bitmap;
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
 }

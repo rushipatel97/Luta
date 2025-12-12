@@ -15,7 +15,6 @@ import com.bumptech.glide.Glide;
 import com.google.gson.Gson;
 import com.luta.trees.R;
 import com.luta.trees.activities.CSRActivity;
-import com.luta.trees.activities.ChallengesDetailsScreen;
 import com.luta.trees.models.CSRModel;
 
 import java.util.List;
@@ -40,7 +39,7 @@ public class CSRAdapter extends RecyclerView.Adapter<CSRAdapter.ViewHolder> {
     @Override
     public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
         CSRModel csrModelItem = csrModelList.get(position);
-        Glide.with(context).load(csrModelItem.image).placeholder(R.drawable.default_user).into(holder.image);
+        Glide.with(context).load(csrModelItem.image).placeholder(R.drawable.app_logo_new).into(holder.image);
         holder.title.setText(csrModelItem.name);
 
         holder.itemView.setOnClickListener(v -> {
